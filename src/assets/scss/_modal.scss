@@ -1,0 +1,13 @@
+.modal-static {
+  position: relative;
+  top: auto;
+  right: auto;
+  bottom: auto;
+  left: auto;
+  display: block;
+}
+
+.modal-open,
+.modal-open.modal-static {
+  overflow: auto !important;
+}

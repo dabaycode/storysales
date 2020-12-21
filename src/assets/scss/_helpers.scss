@@ -1,0 +1,29 @@
+.fill-current {
+  fill: currentColor !important;
+}
+
+.stroke-current {
+  stroke: currentColor !important;
+}
+
+.fill-none {
+  fill: none !important;
+}
+
+.d-grid {
+ display: grid;
+}
+
+//.disable-scroll-mobile {
+//  @include media-breakpoint-down('md') {
+//    overflow: hidden;
+//  }
+//}
+
+.dotted {
+  border-bottom: 1px dotted;
+}
+
+.object-cover {
+  object-fit: cover;
+}

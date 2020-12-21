@@ -1,0 +1,59 @@
+//@each $breakpoint in map-keys($grid-breakpoints) {
+//  @include media-breakpoint-up($breakpoint) {
+//    $infix: breakpoint-infix($breakpoint, $grid-breakpoints);
+//
+//    .text#{$infix}-xs {
+//      --font-size: 1rem;
+//      --line-height: 1.5;
+//      font-size: var(--font-size);
+//      line-height: var(--line-height);
+//    }
+//
+//    .text#{$infix}-xs {
+//      --font-size: .9375rem;
+//    }
+//  }
+//}
+
+.text-xs,
+.text-sm,
+.text-md,
+.text-lg {
+  --font-size: 1rem;
+  --line-height: 1.21;
+  font-size: var(--font-size);
+  line-height: var(--line-height);
+}
+
+.text-xs {
+  --font-size: .75rem;
+}
+
+.text-sm {
+  --font-size: .875rem;
+}
+
+.text-md {
+  --font-size: 1rem;
+}
+
+.text-lg {
+  --font-size: 1.125rem;
+}
+
+.clamp-line-1,
+.clamp-line-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: var(--max-lines);
+  -webkit-box-orient: vertical;
+  max-height: calc(var(--font-size) * var(--line-height) * var(--max-lines));
+  overflow: hidden;
+}
+
+.clamp-line-1 {
+  --max-lines: 1;
+}
+
+.clamp-line-2 {
+  --max-lines: 2;
+}

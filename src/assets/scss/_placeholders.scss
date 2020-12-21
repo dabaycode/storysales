@@ -1,0 +1,14 @@
+.placeholder-white::placeholder {
+  --placeholder-opacity: 1;
+  color: rgba($white, var(--placeholder-opacity)) !important;
+
+}
+
+.placeholder-black::placeholder {
+  --placeholder-opacity: 1;
+  color: rgba($black, var(--placeholder-opacity)) !important;
+}
+
+.placeholder-opacity-50::placeholder {
+  --placeholder-opacity: .5;
+}
