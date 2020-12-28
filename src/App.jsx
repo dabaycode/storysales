@@ -1,10 +1,17 @@
 import React, { useState } from 'react';
 import classNames  from 'classnames';
 import './assets/scss/app.scss';
-import { Container, Modal, Form, FormGroup, CustomInput, Label, Input, Button, Row, Col, FormText, Alert, Dropdown, DropdownMenu, DropdownItem, DropdownToggle } from 'reactstrap'; // 1
+import { Container, Modal, Form, CustomInput, Row, Col, Alert, Dropdown, DropdownMenu, DropdownItem, DropdownToggle, ButtonGroup, TabContent, TabPane, Nav, NavItem, NavLink, Navbar, NavbarBrand, UncontrolledDropdown } from 'reactstrap'; // 1
 import ReactTags from 'react-tag-autocomplete';
+import Layout from './components/layout/layout'; // 1
 import Icon from './components/icon/icon'; // 1
-import { themes } from './theme/theme'; // 1
+import { themes } from './theme/theme';
+import Button from './components/button/button';
+import Input from './components/input/input';
+import FormGroup from './components/form/form-group';
+import FormText from './components/form/form-text';
+import Label from './components/form/label';
+import LoginRegisterContainer from './components/login-register/login-register-container';
 
 function App() {
   const reactTags = React.createRef()
@@ -23,23 +30,7 @@ function App() {
 
   const [dropdownOpen, setDropdownOpen] = useState(false);
 
-  const toggle = () => setDropdownOpen(prevState => !prevState);
-
-  const labelClass = classNames({
-    'form-label mb-0_5 d-flex align-items-center': true,
-    'text-white': themes.NIGHT === 'night', // theme === themes.NIGHT
-    // 'text-black': themes.DAY === theme, // theme === themes.DAY
-    // 'text-opacity-50': !focus,
-    // 'text-danger': invalid,
-  });
-
-  const labelClass2 = classNames({
-    'form-label mb-0_5 d-flex align-items-center': true,
-    // 'text-white': themes.NIGHT === 'night', // theme === themes.NIGHT
-    'text-black': themes.DAY === 'day', // theme === themes.DAY
-    // 'text-opacity-50': !focus,
-    // 'text-danger': invalid,
-  });
+  const toggleDropdown = () => setDropdownOpen(prevState => !prevState);
 
   const thClass = classNames({
     'text-sm font-weight-bold text-truncate': true,
@@ -53,6 +44,12 @@ function App() {
     'w-1_125 mx-0_625': true,
   });
 
+  const [activeTab, setActiveTab] = useState('1');
+
+  const toggleTab = tab => {
+    if(activeTab !== tab) setActiveTab(tab);
+  }
+
   function onDelete(i){
     tags.splice(i, 1)
     setTags({ tags })
@@ -64,48 +61,10 @@ function App() {
     setTags({ newTags })
   }
 
-  const labelIconLeftClass = classNames({
-    'form-label-icon w-1_125 h-1_125 mr-0_5': true,
-  });
-
-  const labelIconRightClass = classNames({
-    'form-label-icon w-0_75 h-0_75 ml-0_375': true,
-  });
-
-  const formControlClass = classNames({
-    'placeholder-opacity-50 input-input': true,
-    'bg-black border-black text-white placeholder-white': themes.NIGHT === 'night', // theme === themes.NIGHT
-    // 'bg-blue text-gray-975 placeholder-black placeholder-black-50': themes.DAY === theme, // theme === themes.DAY
-    // 'border-danger': invalid,
-  });
-
-  const formControlClass2 = classNames({
-    'placeholder-opacity-50 input-input': true,
-    // 'bg-black border-black text-white placeholder-white': themes.NIGHT === 'night', // theme === themes.NIGHT
-    'bg-blue border-blue text-gray-975 placeholder-black placeholder-black-50': themes.DAY === 'day', // theme === themes.DAY
-    // 'border-danger': invalid,
-  });
-
-  const formControlClass3 = classNames({
-    'placeholder-opacity-50 input-input': true,
-    // 'bg-black border-black text-white placeholder-white': themes.NIGHT === 'night', // theme === themes.NIGHT
-    'bg-white border-white text-gray-975 placeholder-black placeholder-black-50': themes.DAY === 'day', // theme === themes.DAY
-    // 'border-danger': invalid,
-  });
-
-  const formGroupClass = classNames({
-    'position-relative': true,
-  });
-
   const modalContentClass = classNames({
     'shadow-none': true,
     'modal-theme-night bg-dark text-white': themes.NIGHT === 'night', // theme === themes.NIGHT
     // 'modal-theme-day bg-white text-black': themes.DAY === false, // theme === themes.DAY
-  });
-
-  const buttonClass = classNames({
-    'text-truncate h-2_5 position-relative': true,
-    'btn-with-icon': true, // validWithIcon = true
   });
 
   const buttonOnlyIconClass = classNames({
@@ -117,14 +76,12 @@ function App() {
     'text-sm px-0_875 py-0_5': true,
   });
 
-  const formTextClass = classNames({
-    'text-xs text-opacity-50 mt-0_5 d-block': true,
-    'text-white': themes.NIGHT === 'night', // theme === themes.NIGHT
-    // 'text-black': themes.DAY === theme, // theme === themes.DAY
-  });
-
   const avatarClass = classNames({
     'w-1_5 h-1_5 object-cover rounded-circle mr-0_5': true,
+  });
+
+  const avatarClassLarge = classNames({
+    'w-4_25 h-4_25 object-cover rounded-circle bg-black d-flex align-items-center justify-content-center': true,
   });
 
   const appRows = [1, 2, 3].map((number) => (
@@ -136,20 +93,7 @@ function App() {
         </span>
       </span>
       <span className="grid-table-cell cell-body token text-truncate">
-        <div className="input-container has-icon input-icon-left">
-          <Input
-            type="text"
-            className={classNames({
-              [formControlClass2]: true,
-              'text-sm': true
-            })}
-            readonly
-            value="app_QZHZ6GhAdrcr6G56hjk8u6uKx2Csug"
-          />
-          <span className="input-icon-wrapper">
-            <Icon className="input-icon text-primary" name="copy" />
-          </span>
-        </div>
+        <Input type="text" value="app_QZHZ6GhAdrcr6G56hjk8u6uKx2Csug" color="blue" size="sm" iconName="copy" iconClassName="text-primary" iconPosition="left" readonly />
       </span>
       <span className="grid-table-cell cell-body share">
         <div className="d-inline-flex h-2_5 rounded bg-blue position-relative px-0_625 align-items-center w-4_25">
@@ -160,7 +104,7 @@ function App() {
         <Button className="w-6_25" color="blue"><span className="dotted">O items</span></Button>
       </span>
       <span className="grid-table-cell cell-body actions pr-1_875 text-center">
-        <Dropdown isOpen={dropdownOpen} toggle={toggle}>
+        <Dropdown isOpen={dropdownOpen} toggle={toggleDropdown}>
           <DropdownToggle color="link" className={buttonOnlyIconClass} caret>
             <span className="btn-icon-wrapper d-flex align-items-center justify-content-center" title="More"><Icon className="btn-icon" name="more" /></span>
             <span className="sr-only">More</span>
@@ -214,7 +158,7 @@ function App() {
         <span className="text-sm">platform</span>
       </span>
       <span className="grid-table-cell cell-body actions pr-1_875 text-center">
-        <Dropdown isOpen={dropdownOpen} toggle={toggle}>
+        <Dropdown isOpen={dropdownOpen} toggle={toggleDropdown}>
           <DropdownToggle color="link" className={buttonOnlyIconClass} caret>
             <span className="btn-icon-wrapper d-flex align-items-center justify-content-center" title="More"><Icon className="btn-icon" name="more" /></span>
             <span className="sr-only">More</span>
@@ -267,7 +211,7 @@ function App() {
         </div>
       </span>
       <span className="grid-table-cell cell-body actions pr-1_875 text-center">
-        <Dropdown isOpen={dropdownOpen} toggle={toggle}>
+        <Dropdown isOpen={dropdownOpen} toggle={toggleDropdown}>
           <DropdownToggle color="link" className={buttonOnlyIconClass} caret>
             <span className="btn-icon-wrapper d-flex align-items-center justify-content-center" title="More"><Icon className="btn-icon" name="more" /></span>
             <span className="sr-only">More</span>
@@ -313,7 +257,7 @@ function App() {
         </div>
       </span>
       <span className="grid-table-cell cell-body actions pr-1_875 text-center">
-        <Dropdown isOpen={dropdownOpen} toggle={toggle}>
+        <Dropdown isOpen={dropdownOpen} toggle={toggleDropdown}>
           <DropdownToggle color="link" className={buttonOnlyIconClass} caret>
             <span className="btn-icon-wrapper d-flex align-items-center justify-content-center" title="More"><Icon className="btn-icon" name="more" /></span>
             <span className="sr-only">More</span>
@@ -345,265 +289,13 @@ function App() {
     </div>
   ));
 
-  const invalid = true;
-
   return (
     <div>
-      {/* Sign Up */}
-      <main className="min-vh-100 w-100 d-flex align-items-center justify-content-center form-container">
-        <Container className="px-1_875 py-1_875">
-          <Row noGutters className="justify-content-center">
-            <Col xs={4}>
-              <section className="form-section d-flex flex-column">
-                <h1 className="h4 mb-1_25 text-center">
-                  Sign Up to StorySDK
-                </h1>
-                <div id="form-modal-container-1">
-                  <Modal noBody isOpen fade={false} backdrop={false} modalClassName="modal-static" className="my-0" contentClassName={modalContentClass} container="form-modal-container-1">
-                    <div className="p-1_875">
-                      <Button color="white" className={buttonClass} block>
-                        <span className="btn-icon-wrapper d-flex align-items-center justify-content-center"><Icon className="btn-icon" name="google" /></span>
-                        <span className="text-truncate">Sign Up with Google</span>
-                      </Button>
-                    </div>
-                    <div className="p-1_875 border-top border-white border-opacity-20">
-                      <Form>
-                        <FormGroup className={formGroupClass}>
-                          <Label className={labelClass}>
-                            Email
-                            <sup>*</sup>
-                          </Label>
-                          <Input type="text" placeholder="Enter email" text="seraleev.viktor@gmail.com" required className={formControlClass} />
-                        </FormGroup>
-                        <FormGroup className={formGroupClass}>
-                          <Label className={labelClass}>
-                            Full Name
-                            <sup>*</sup>
-                          </Label>
-                          <Input type="text" placeholder="Full Name" required className={formControlClass} />
-                        </FormGroup>
-                        <FormGroup className={formGroupClass}>
-                          <Label className={labelClass}>Password</Label>
-                          <Input type="password" placeholder="Password" required className={formControlClass} />
-                        </FormGroup>
-                        <div className="my-1_25">
-                          <CustomInput type="checkbox" id="accept" label="Can't click this label to check!" htmlFor="accept" />
-                        </div>
-                        <div className="mt-1_25">
-                          <Button color="primary" block>Sign Up</Button>
-                        </div>
-                      </Form>
-                    </div>
-                  </Modal>
-                </div>
-                <footer className="mt-1_25 text-center">
-                  <a className="text-black" href="">Login</a>
-                  <span className="mx-0_5">-</span>
-                  <a className="text-black" href="">Help</a>
-                </footer>
-              </section>
-            </Col>
-          </Row>
-        </Container>
-      </main>
-      {/* Sign Up 2 */}
-      <main className="min-vh-100 w-100 d-flex align-items-center justify-content-center form-container">
-        <Container className="px-1_875 py-1_875">
-          <Row noGutters className="justify-content-center">
-            <Col xs={4}>
-              <section className="form-section d-flex flex-column">
-                <h1 className="h4 mb-1_25 text-center">
-                  Sign Up to StorySDK
-                </h1>
-                <div id="form-modal-container-2">
-                  <Modal noBody isOpen fade={false} backdrop={false} modalClassName="modal-static" className="my-0" contentClassName={modalContentClass} container="form-modal-container-2">
-                    <div className="p-1_875">
-                      <Button color="white" className={buttonClass} block>
-                        <span className="btn-icon-wrapper d-flex align-items-center justify-content-center"><Icon className="btn-icon" name="google" /></span>
-                        <span className="text-truncate">Sign Up with Google</span>
-                      </Button>
-                    </div>
-                    <div className="p-1_875 border-top border-white border-opacity-20">
-                      <Form>
-                        <FormGroup className={formGroupClass}>
-                          <Label className={labelClass}>
-                            {invalid && <span>↪ </span>}
-                            <span>Email</span>
-                            <sup>*</sup>
-                          </Label>
-                          <Input type="text" placeholder="Email" text="seraleev.viktor@gmail.com" required invalid className={formControlClass} />
-                        </FormGroup>
-                        <FormGroup className={formGroupClass}>
-                          <Label className={labelClass}>
-                            Full Name
-                            <sup>*</sup>
-                          </Label>
-                          <Input type="text" placeholder="Full Name" required className={formControlClass} />
-                        </FormGroup>
-                        <FormGroup className={formGroupClass}>
-                          <Label className={labelClass}>Password</Label>
-                          <Input type="password" placeholder="Password" required className={formControlClass} />
-                        </FormGroup>
-                        <div className="my-1_25">
-                          <CustomInput type="checkbox" id="accept" htmlFor="accept">
-                            {invalid && <span>↪ </span>}
-                            Can&apos;t click this label to check!
-                          </CustomInput>
-                        </div>
-                        <Alert color="danger2" fade={false} className={alertClass}>
-                          Oops! No user exists with such email.
-                        </Alert>
-                        <div className="mt-1_25">
-                          <Button color="primary" block>Sign Up</Button>
-                        </div>
-                      </Form>
-                    </div>
-                  </Modal>
-                </div>
-                <footer className="mt-1_25 text-center">
-                  <a className="text-black" href="">Login</a>
-                  <span className="mx-0_5">-</span>
-                  <a className="text-black" href="">Help</a>
-                </footer>
-              </section>
-            </Col>
-          </Row>
-        </Container>
-      </main>
-      {/* Login */}
-      <main className="min-vh-100 w-100 d-flex align-items-center justify-content-center form-container">
-        <Container className="px-1_875 py-1_875">
-          <Row noGutters className="justify-content-center">
-            <Col xs={4}>
-              <section className="form-section d-flex flex-column">
-                <h1 className="h4 mb-1_25 text-center">
-                  Sign In to StorySDK
-                </h1>
-                <div id="form-modal-container-3">
-                  <Modal noBody isOpen fade={false} backdrop={false} modalClassName="modal-static" className="my-0" contentClassName={modalContentClass} container="form-modal-container-3">
-                    <div className="p-1_875">
-                      <Button color="white" className={buttonClass} block>
-                        <span className="btn-icon-wrapper d-flex align-items-center justify-content-center"><Icon className="btn-icon" name="google" /></span>
-                        <span className="text-truncate">Login with Google</span>
-                      </Button>
-                    </div>
-                    <div className="p-1_875 border-top border-white border-opacity-20">
-                      <Form>
-                        <FormGroup className={formGroupClass}>
-                          <Label className={labelClass}>
-                            Email
-                            <sup>*</sup>
-                          </Label>
-                          <Input type="text" placeholder="Email" text="seraleev.viktor@gmail.com" required className={formControlClass} />
-                        </FormGroup>
-                        <FormGroup className={formGroupClass}>
-                          <Label className={labelClass}>Password</Label>
-                          <Input type="password" placeholder="Password" required className={formControlClass} />
-                        </FormGroup>
-                        <div className="mt-1_25">
-                          <Button color="primary" block>Login</Button>
-                        </div>
-                      </Form>
-                    </div>
-                  </Modal>
-                </div>
-                <footer className="mt-1_25 text-center">
-                  <a className="text-black" href="">Forget Password</a>
-                  <span className="mx-0_5">-</span>
-                  <a className="text-black" href="">Sign Up</a>
-                  <span className="mx-0_5">-</span>
-                  <a className="text-black" href="">Help</a>
-                </footer>
-              </section>
-            </Col>
-          </Row>
-        </Container>
-      </main>
-      {/* Reset password */}
-      <main className="min-vh-100 w-100 d-flex align-items-center justify-content-center form-container">
-        <Container className="px-1_875 py-1_875">
-          <Row noGutters className="justify-content-center">
-            <Col xs={4}>
-              <section className="form-section d-flex flex-column">
-                <h1 className="h4 mb-1_25 text-center">
-                  Reset Password
-                </h1>
-                <div id="form-modal-container-4">
-                  <Modal noBody isOpen fade={false} backdrop={false} modalClassName="modal-static" className="my-0" contentClassName={modalContentClass} container="form-modal-container-4">
-                    <div className="p-1_875">
-                      <Form>
-                        <FormGroup className={formGroupClass}>
-                          <Label className={labelClass}>
-                            Email
-                            <sup>*</sup>
-                          </Label>
-                          <Input type="text" placeholder="Email" required className={formControlClass} />
-                        </FormGroup>
-                        <div className="mt-1_25">
-                          <Button color="primary" block>Reset password</Button>
-                        </div>
-                      </Form>
-                    </div>
-                  </Modal>
-                </div>
-                <footer className="mt-1_25 text-center">
-                  <a className="text-black" href="">Back to Login</a>
-                </footer>
-              </section>
-            </Col>
-          </Row>
-        </Container>
-      </main>
-      {/* Enter code */}
-      <main className="min-vh-100 w-100 d-flex align-items-center justify-content-center form-container">
-        <Container className="px-1_875 py-1_875">
-          <Row noGutters className="justify-content-center">
-            <Col xs={4}>
-              <section className="form-section d-flex flex-column">
-                <h1 className="h4 mb-1_25 text-center">
-                  New Password
-                </h1>
-                <div id="form-modal-container-5">
-                  <Modal noBody isOpen fade={false} backdrop={false} modalClassName="modal-static" className="my-0" contentClassName={modalContentClass} container="form-modal-container-5">
-                    <div className="p-1_875">
-                      <Form>
-                        <FormGroup className={formGroupClass}>
-                          <Label className={labelClass}>
-                            Code from email
-                            <sup>*</sup>
-                          </Label>
-                          <Input type="text" placeholder="Enter Code" required className={formControlClass} />
-                        </FormGroup>
-                        <FormGroup className={formGroupClass}>
-                          <Label className={labelClass}>
-                            New Password
-                            <sup>*</sup>
-                          </Label>
-                          <div className="input-container has-icon">
-                            <Input type="password" placeholder="Password" required className={formControlClass} />
-                            <span className="input-icon-wrapper">
-                              <Icon className="input-icon" name="view" />
-                            </span>
-                          </div>
-                          <FormText class={formTextClass}>Password must contain at least 8 characters</FormText>
-                        </FormGroup>
-                        <div className="mt-1_25">
-                          <Button color="primary" block>Reset password</Button>
-                        </div>
-                      </Form>
-                    </div>
-                  </Modal>
-                </div>
-                <footer className="mt-1_25 text-center">
-                  <a className="text-black" href="">Back to Login</a>
-                </footer>
-              </section>
-            </Col>
-          </Row>
-        </Container>
-      </main>
+      <Layout center>
+        <LoginRegisterContainer />
+      </Layout>
       {/* App settings scheme and token */}
-      <main className="min-vh-100 w-100 d-flex align-items-center justify-content-center form-container">
+      <Layout>
         <Container className="px-1_875 py-1_875">
           <Row noGutters className="justify-content-center">
             <Col xs={4}>
@@ -616,58 +308,20 @@ function App() {
                           <Icon className="mr-0_5 w-1_75 h-1_75" name="story-sdk" />
                           <h6 className="text-sm text-truncate">Ingrid Planner for instagram</h6>
                         </header>
-                        <FormGroup className={formGroupClass}>
-                          <Label className={labelClass}>
-                            <Icon
-                              className={classNames({
-                                [labelIconLeftClass]: true,
-                                'text-white text-opacity-50': true
-                              })}
-                              name="url"
-                            />
+                        <FormGroup>
+                          <Label iconName="url" helpText="xxx">
                             URL Scheme
-                            <Icon
-                              className={classNames({
-                                [labelIconRightClass]: true,
-                                'text-white text-opacity-50': true
-                              })}
-                              name="question"
-                            />
                           </Label>
-                          <div className="input-container has-icon">
-                            <Input type="text" className={formControlClass} value="app://ingripapp" />
-                            <span className="input-icon-wrapper">
-                              <Icon className="input-icon text-primary" name="copy" />
-                            </span>
-                          </div>
+                          <Input type="text" value="app://ingripapp" color="black" iconName="copy" iconClassName="text-primary" iconPosition="right" />
                         </FormGroup>
-                        <FormGroup className={formGroupClass}>
-                          <Label className={labelClass}>
-                            <Icon
-                              className={classNames({
-                                [labelIconLeftClass]: true,
-                                'text-white text-opacity-50': true
-                              })}
-                              name="token"
-                            />
+                        <FormGroup>
+                          <Label iconName="token" helpText="xxx">
                             Test Instance token
-                            <Icon
-                              className={classNames({
-                                [labelIconRightClass]: true,
-                                'text-white text-opacity-50': true
-                              })}
-                              name="question"
-                            />
                           </Label>
-                          <div className="input-container has-icon">
-                            <Input type="text" className={formControlClass} value="app_QZHZ6GhAdrcr6G56hjk8u6uKx2Csug" />
-                            <span className="input-icon-wrapper">
-                              <Icon className="input-icon text-primary" name="copy" />
-                            </span>
-                          </div>
+                          <Input type="text" value="app_QZHZ6GhAdrcr6G56hjk8u6uKx2Csug" color="black" iconName="copy" iconClassName="text-primary" iconPosition="right" />
                         </FormGroup>
                         <div className="mt-1_25">
-                          <Button color="primary" block>Save</Button>
+                          <Button color="primary" text="Save" block />
                         </div>
                       </Form>
                     </div>
@@ -677,9 +331,9 @@ function App() {
             </Col>
           </Row>
         </Container>
-      </main>
+      </Layout>
       {/* Add URL Scheme */}
-      <main className="min-vh-100 w-100 d-flex align-items-center justify-content-center form-container">
+      <Layout>
         <Container className="px-1_875 py-1_875">
           <Row noGutters className="justify-content-center">
             <Col xs={4}>
@@ -692,33 +346,14 @@ function App() {
                           <Icon className="mr-0_5 w-1_75 h-1_75" name="story-sdk" />
                           <h6 className="text-sm text-truncate">Ingrid Planner for instagram</h6>
                         </header>
-                        <FormGroup className={formGroupClass}>
-                          <Label className={labelClass}>
-                            <Icon
-                              className={classNames({
-                                [labelIconLeftClass]: true,
-                                'text-white text-opacity-50': true
-                              })}
-                              name="url"
-                            />
+                        <FormGroup>
+                          <Label iconName="url" helpText="xxx">
                             URL Scheme
-                            <Icon
-                              className={classNames({
-                                [labelIconRightClass]: true,
-                                'text-white text-opacity-50': true
-                              })}
-                              name="question"
-                            />
                           </Label>
-                          <div className="input-container has-icon">
-                            <Input type="text" className={formControlClass} value="app://ingripapp" />
-                            <span className="input-icon-wrapper">
-                              <Icon className="input-icon text-primary" name="copy" />
-                            </span>
-                          </div>
+                          <Input type="text" value="app://ingripapp" color="black" iconName="copy" iconClassName="text-primary" iconPosition="right" />
                         </FormGroup>
                         <div className="mt-1_25">
-                          <Button color="primary" block>Save</Button>
+                          <Button color="primary" text="Save" block />
                         </div>
                       </Form>
                     </div>
@@ -728,9 +363,9 @@ function App() {
             </Col>
           </Row>
         </Container>
-      </main>
+      </Layout>
       {/* New invite */}
-      <main className="min-vh-100 w-100 d-flex align-items-center justify-content-center form-container">
+      <Layout>
         <Container className="px-1_875 py-1_875">
           <Row noGutters className="justify-content-center">
             <Col xs={4}>
@@ -740,11 +375,11 @@ function App() {
                     <div className="p-1_875">
                       <Form>
                         <h4 className="h4 text-truncate mb-1_25">Invite user</h4>
-                        <FormGroup className={formGroupClass}>
-                          <Label className={labelClass}>
+                        <FormGroup>
+                          <Label>
                             Email
                           </Label>
-                          <Input type="text" placeholder="Enter email" text="" className={formControlClass} />
+                          <Input type="text" placeholder="Enter email" color="black" />
                         </FormGroup>
                         <div className="d-flex flex-nowrap align-items-center mb-1_25">
                           <Icon className="mr-0_375 w-1_125 h-1_125" name="unlock" />
@@ -766,7 +401,7 @@ function App() {
                             </div>
                           </Row>
                         </FormGroup>
-                        <FormGroup className={formGroupClass}>
+                        <FormGroup>
                           {/*
                             <ReactTags
                               ref={reactTags}
@@ -789,13 +424,10 @@ function App() {
                               }}
                             />
                           */}
-                          <Input
-                            type="text"
-                            className={formControlClass}
-                          />
+                          <Input type="text" color="black" />
                         </FormGroup>
                         <div className="mt-1_25">
-                          <Button color="primary" block>Invite user</Button>
+                          <Button color="primary" text="Invite user" block />
                         </div>
                       </Form>
                     </div>
@@ -805,9 +437,9 @@ function App() {
             </Col>
           </Row>
         </Container>
-      </main>
+      </Layout>
       {/* Account */}
-      <main className="min-vh-100 w-100 d-flex align-items-center justify-content-center form-container">
+      <Layout>
         <Container className="px-1_875 py-1_875">
           <Row noGutters className="justify-content-center">
             <Col xs={4}>
@@ -816,58 +448,53 @@ function App() {
                   <h4 className="h4 mb-1_875">
                     Accounts settings
                   </h4>
-                  <FormGroup className={formGroupClass}>
-                    <Label className={labelClass2}>
+                  <FormGroup>
+                    <Label color="black">
                       Your Name
                     </Label>
-                    <Input type="text" className={formControlClass3} value="Viktor Seraleev" />
+                    <Input type="text" value="Viktor Seraleev" color="white" />
                   </FormGroup>
-                  <FormGroup className={formGroupClass}>
-                    <Label className={labelClass2}>
+                  <FormGroup>
+                    <Label color="black">
                       Email
                     </Label>
-                    <Input type="text" className={formControlClass3} value="seraleev@yandex.ru" />
+                    <Input type="text" value="seraleev@yandex.ru" color="white" />
                   </FormGroup>
                   <div className="mt-1_875" />
                   <h4 className="h4 mb-1_875">
                     Change Password
                   </h4>
-                  <FormGroup className={formGroupClass}>
-                    <Label className={labelClass2}>
+                  <FormGroup>
+                    <Label color="black">
                       New Password
                     </Label>
-                    <Input type="password" placeholder="Password" className={formControlClass3} />
-                    <FormText class={formTextClass}>Password must contain at least 8 characters</FormText>
+                    <Input type="password" placeholder="Password" color="white" />
+                    <FormText>Password must contain at least 8 characters</FormText>
                   </FormGroup>
-                  <FormGroup className={formGroupClass}>
-                    <Label className={labelClass2}>
+                  <FormGroup>
+                    <Label color="black">
                       Repeat password
                     </Label>
-                    <Input type="password" placeholder="New password" className={formControlClass3} />
+                    <Input type="password" placeholder="New password" color="white" />
                   </FormGroup>
                   <div className="mt-1_25">
-                    <Button color="primary" block>Save Information</Button>
+                    <Button color="primary" text="Save Information" block />
                   </div>
                 </Form>
               </section>
             </Col>
           </Row>
         </Container>
-      </main>
+      </Layout>
       {/* App settings */}
-      <main className="min-vh-100 w-100 d-flex align-items-center justify-content-center form-container">
+      <Layout>
         <Container className="px-1_875 py-1_875">
           <Row noGutters className="justify-content-center">
             <Col xs={12}>
               <section className="d-flex flex-column">
                 <header className="d-flex flex-nowrap align-items-center mb-1_25">
                   <h4 className="h4 text-truncate flex-fill">App Settings</h4>
-                  <Button className="h-2_125" color="primary">
-                    <Icon className="w-0_625 h-0_625 mr-0_5" name="plus" />
-                    <span className="text-xs">
-                      Add new app
-                    </span>
-                  </Button>
+                  <Button color="primary" size="xs" text="Add new app" iconName="plus" />
                 </header>
                 <div className="grid-table bg-white rounded apps-table">
                   <div
@@ -885,21 +512,16 @@ function App() {
             </Col>
           </Row>
         </Container>
-      </main>
+      </Layout>
       {/* Team */}
-      <main className="min-vh-100 w-100 d-flex align-items-center justify-content-center form-container">
+      <Layout>
         <Container className="px-1_875 py-1_875">
           <Row noGutters className="justify-content-center">
             <Col xs={12}>
               <section className="d-flex flex-column">
                 <header className="d-flex flex-nowrap align-items-center mb-1_25">
                   <h4 className="h4 text-truncate flex-fill">Team</h4>
-                  <Button className="h-2_125" color="primary">
-                    <Icon className="w-0_625 h-0_625 mr-0_5" name="plus" />
-                    <span className="text-xs">
-                      Invite User
-                    </span>
-                  </Button>
+                  <Button color="primary" size="xs" text="Invite User" iconName="plus" />
                 </header>
                 <div className="grid-table bg-white rounded team-table">
                   <div
@@ -915,21 +537,16 @@ function App() {
             </Col>
           </Row>
         </Container>
-      </main>
+      </Layout>
       {/* Team invation */}
-      <main className="min-vh-100 w-100 d-flex align-items-center justify-content-center form-container">
+      <Layout>
         <Container className="px-1_875 py-1_875">
           <Row noGutters className="justify-content-center">
             <Col xs={12}>
               <section className="d-flex flex-column">
                 <header className="d-flex flex-nowrap align-items-center mb-1_25">
                   <h4 className="h4 text-truncate flex-fill">Team</h4>
-                  <Button className="h-2_125" color="primary">
-                    <Icon className="w-0_625 h-0_625 mr-0_5" name="plus" />
-                    <span className="text-xs">
-                      Invite User
-                    </span>
-                  </Button>
+                  <Button color="primary" size="xs" text="Invite User" iconName="plus" />
                 </header>
                 <div className="grid-table bg-white rounded team-table">
                   <div
@@ -946,12 +563,7 @@ function App() {
               <section className="d-flex flex-column">
                 <header className="d-flex flex-nowrap align-items-center mb-1_25">
                   <h4 className="h4 text-truncate flex-fill">Invation</h4>
-                  <Button className="h-2_125" color="primary">
-                    <Icon className="w-0_625 h-0_625 mr-0_5" name="plus" />
-                    <span className="text-xs">
-                      Invite User
-                    </span>
-                  </Button>
+                  <Button color="primary" size="xs" text="Invite User" iconName="plus" />
                 </header>
                 <div className="grid-table bg-white rounded invation-table">
                   <div
@@ -967,21 +579,16 @@ function App() {
             </Col>
           </Row>
         </Container>
-      </main>
+      </Layout>
       {/* Devices */}
-      <main className="min-vh-100 w-100 d-flex align-items-center justify-content-center form-container">
+      <Layout>
         <Container className="px-1_875 py-1_875">
           <Row noGutters className="justify-content-center">
             <Col xs={12}>
               <section className="d-flex flex-column">
                 <header className="d-flex flex-nowrap align-items-center mb-1_25">
                   <h4 className="h4 text-truncate flex-fill">Test device</h4>
-                  <Button className="h-2_125" color="primary">
-                    <Icon className="w-0_625 h-0_625 mr-0_5" name="plus" />
-                    <span className="text-xs">
-                      Add news device
-                    </span>
-                  </Button>
+                  <Button color="primary" size="xs" text="Add news device" iconName="plus" />
                 </header>
                 <div className="grid-table bg-white rounded devices-table">
                   <div
@@ -998,7 +605,156 @@ function App() {
             </Col>
           </Row>
         </Container>
-      </main>
+      </Layout>
+      {/* Add app */}
+      <Layout>
+        <Container className="px-1_875 py-1_875">
+          <Row noGutters className="justify-content-center">
+            <Col xs={4}>
+              <section className="form-section d-flex flex-column">
+                <div id="form-modal-container-11">
+                  <Modal noBody isOpen fade={false} backdrop={false} modalClassName="modal-static" className="my-0" contentClassName={modalContentClass} container="form-modal-container-11">
+                    <div className="p-1_875 border-top border-white border-opacity-20">
+                      <Form>
+                        <header className="d-flex flex-nowrap align-items-center mb-1_25">
+                          <h4 className="h4 text-truncate flex-fill">Add your app</h4>
+                          <ButtonGroup className="py-0_125 px-0_1875 bg-black rounded w-12">
+                            <Button color="primary" size="sm" text="Apple" iconName="apple" iconClassName="text-white" onlyIcon className="rounded" />
+                            <Button color="transparent" size="sm" text="Android" iconName="android" iconClassName="text-green" onlyIcon className="rounded" />
+                          </ButtonGroup>
+                        </header>
+                        <FormGroup>
+                          <Label required>
+                            Your App ID
+                          </Label>
+                          <Input type="text" placeholder="Example: id123456789 or com.company.app" required color="black" />
+                        </FormGroup>
+                        <div className="mt-1_25">
+                          <Button color="primary" block disabled text="Add app" />
+                        </div>
+                      </Form>
+                    </div>
+                  </Modal>
+                </div>
+              </section>
+            </Col>
+          </Row>
+        </Container>
+      </Layout>
+      {/* SDK instruction */}
+      <Layout>
+        <Container className="px-1_875 py-1_875">
+          <Row noGutters className="justify-content-center">
+            <Col xs={8}>
+              <section className="form-section d-flex flex-column">
+                <div id="form-modal-container-12">
+                  <Modal noBody isOpen fade={false} backdrop={false} modalClassName="modal-static" className="my-0" contentClassName={modalContentClass} container="form-modal-container-12">
+                    <div className="p-1_875 border-top border-white border-opacity-20">
+                      <Form>
+                        <header className="d-flex flex-nowrap align-items-center mb-1_25">
+                          <h4 className="h4 text-truncate flex-fill">Integrate SDK</h4>
+                          <ButtonGroup className="py-0_125 px-0_1875 bg-black rounded w-12">
+                            <Button color="primary" size="sm" text="Apple" iconName="apple" iconClassName="text-white" onlyIcon className="rounded" />
+                            <Button color="transparent" size="sm" text="Android" iconName="android" iconClassName="text-green" onlyIcon className="rounded" />
+                          </ButtonGroup>
+                        </header>
+                        <Row xs={12} noGutters className="gy-0_9375">
+                          <div className="text-sm-2 rounded p-0_9375 bg-blue text-dark">
+                            <a href="">Learn more</a>
+                            {' '}
+                            about how to install and set up iOS SDK.
+                          </div>
+                          <div className="text-md">Install StorySDK. It can be installed via CocoaPods, Carthage, Swift Package Manager or manually.</div>
+                          <div className="tab-container">
+                            <Nav tabs>
+                              <NavItem>
+                                <NavLink
+                                  className={classNames({ active: activeTab === '1' })}
+                                  onClick={() => { toggleTab('1'); }}
+                                >
+                                  CocoaPods
+                                </NavLink>
+                              </NavItem>
+                              <NavItem>
+                                <NavLink
+                                  className={classNames({ active: activeTab === '2' })}
+                                  onClick={() => { toggleTab('2'); }}
+                                >
+                                  Carthage
+                                </NavLink>
+                              </NavItem>
+                            </Nav>
+                            <TabContent activeTab={activeTab}>
+                              <TabPane className="bg-black p-0_9375 rounded-bottom" tabId="1">
+                                <Row xs={12} noGutters className="gy-0_9375">
+                                  <div className="text-md">Add the following line to your Podfile:</div>
+                                  <div>
+                                    <Input type="text" value="pod 'ApphudSDK'" color="blue" size="sm" iconName="copy" iconPosition="right" readonly />
+                                  </div>
+                                  <div className="text-md">
+                                    In Objective-C project make sure use_frameworks! is added in your Podfile.
+                                    Run in the Terminal:
+                                  </div>
+                                  <div>
+                                    <Input type="text" value="pod install" color="blue" size="sm" iconName="copy" iconPosition="right" readonly />
+                                  </div>
+                                </Row>
+                              </TabPane>
+                              <TabPane className="p-0_9375 bg-black rounded-bottom" tabId="2">
+                                2
+                              </TabPane>
+                            </TabContent>
+                          </div>
+                          <div className="text-md">Import Apphud SDK to AppDelegate:</div>
+                          <div className="text-md">Initialize Apphud in application:didFinishLaunchingWithOptions</div>
+                        </Row>
+                        <footer className="d-flex flex-nowrap align-items-center bg-black rounded-bottom justify-content-end py-1_25 px-1_875 mx-n1_875 mb-n1_875 mt-1_25">
+                          <Button color="outline-blue" iconName="send" text="Send instructions to developer" />
+                          <Button color="primary" text="Next" className="ml-1_25" />
+                        </footer>
+                      </Form>
+                    </div>
+                  </Modal>
+                </div>
+              </section>
+            </Col>
+          </Row>
+        </Container>
+      </Layout>
+      {/* Add group */}
+      <Layout>
+        <Container className="px-1_875 py-1_875">
+          <Row noGutters className="justify-content-center">
+            <Col xs={4}>
+              <section className="form-section d-flex flex-column">
+                <div id="form-modal-container-13">
+                  <Modal noBody isOpen fade={false} backdrop={false} modalClassName="modal-static" className="my-0" contentClassName={modalContentClass} container="form-modal-container-13">
+                    <div className="p-1_875 border-top border-white border-opacity-20">
+                      <Form>
+                        <header className="d-flex flex-nowrap align-items-center mb-1_25">
+                          <h4 className="h4 text-truncate flex-fill">Add new story group</h4>
+                        </header>
+                        <div className={avatarClassLarge}>
+                          <Icon className="w-1_5 h-1_5 text-white text-opacity-50" name="img" />
+                        </div>
+                        <FormGroup>
+                          <Label>
+                            Segment of users
+                          </Label>
+                          <Input type="text" color="black" />
+                        </FormGroup>
+                        <div className="mt-1_25">
+                          <Button color="primary" text="Create Story Group" block />
+                        </div>
+                      </Form>
+                    </div>
+                  </Modal>
+                </div>
+              </section>
+            </Col>
+          </Row>
+        </Container>
+      </Layout>
     </div>
   );
 }

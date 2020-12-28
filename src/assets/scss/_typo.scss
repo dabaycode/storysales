@@ -16,6 +16,7 @@
 //}
 
 .text-xs,
+.text-sm-2,
 .text-sm,
 .text-md,
 .text-lg {
@@ -28,6 +29,11 @@
 .text-xs {
   --font-size: .75rem;
 }
+
+.text-sm-2 {
+  --font-size: .8125rem;
+}
+
 
 .text-sm {
   --font-size: .875rem;

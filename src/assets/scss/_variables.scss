@@ -151,6 +151,8 @@ $spacers: ();
 $spacers: map-merge(
   (
     0: 0,
+    0_125: $spacer * .125, // 2px
+    0_1875: $spacer * .1875, // 3px
     //0_25: $spacer * .25,
     0_375: $spacer * .375, // 6px
     0_5: $spacer * .5, // 8px
@@ -159,7 +161,7 @@ $spacers: map-merge(
     0_875: $spacer * .875, // 14px
     0_9375: $spacer * .9375, // 15px
     1: $spacer, // 16px
-    1_125: $spacer * 1.125,
+    1_125: $spacer * 1.125, // 18px
     1_25: $spacer * 1.25, // 20px
     //1_5: $spacer * 1.5,
     //1_5625: $spacer * 1.5625,

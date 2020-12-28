@@ -7,13 +7,23 @@ import {
   IconToken,
   IconUrl,
   IconCopy,
+  IconCopy2,
   IconQuestion,
   IconStorySdk,
   IconUnlock,
   IconPlus,
+  IconPlusBold,
   IconMore,
   IconDelete,
   IconRefresh,
+  IconApple,
+  IconAndroid,
+  IconSend,
+  IconImg,
+  IconCalendar,
+  IconChevronLeft,
+  IconChart,
+  IconSettings,
 } from './icons';
 
 const icons = {
@@ -22,17 +32,27 @@ const icons = {
   token: IconToken,
   url: IconUrl,
   copy: IconCopy,
+  copy2: IconCopy2,
   question: IconQuestion,
   'story-sdk': IconStorySdk,
   unlock: IconUnlock,
   plus: IconPlus,
+  'plus-bold': IconPlusBold,
   more: IconMore,
   delete: IconDelete,
   refresh: IconRefresh,
+  apple: IconApple,
+  android: IconAndroid,
+  send: IconSend,
+  img: IconImg,
+  calendar: IconCalendar,
+  'chevron-left': IconChevronLeft,
+  chart: IconChart,
+  settings: IconSettings,
 };
 
-const strokeIcons = ['view', 'token', 'unlock', 'delete', 'refresh'];
-const fillIcons = ['url', 'copy', 'question', 'plus', 'more'];
+const strokeIcons = ['view', 'token', 'unlock', 'copy-2', 'delete', 'refresh', 'send', 'img', 'calendar', 'chevron-left', 'settings'];
+const fillIcons = ['url', 'copy', 'chart', 'question', 'plus', 'plus-bold', 'more', 'apple', 'android'];
 
 const Icon = ({ name, className }) => {
   const nameClassName = !!name && `icon-${name}`;

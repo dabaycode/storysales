@@ -3,9 +3,19 @@
   color: rgba($black, var(--text-opacity)) !important;
 }
 
+.text-dark {
+  --text-opacity: 1;
+  color: rgba($dark, var(--text-opacity)) !important;
+}
+
 .text-white {
   --text-opacity: 1;
   color: rgba($white, var(--text-opacity)) !important;
+}
+
+.text-green {
+  --text-opacity: 1;
+  color: rgba($green, var(--text-opacity)) !important;
 }
 
 .text-opacity-50 {

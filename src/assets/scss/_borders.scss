@@ -13,6 +13,11 @@
   border-color: rgba($blue, var(--border-opacity)) !important;
 }
 
+.border-primary {
+  --border-opacity: 1;
+  border-color: rgba($primary, var(--border-opacity)) !important;
+}
+
 .border-opacity-20 {
   --border-opacity: .2;
 }
