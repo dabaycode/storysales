@@ -2,10 +2,9 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import classNames from 'classnames';
 import { Form } from 'reactstrap';
-import FormGroup from '../form/form-group';
-import Label from '../form/label';
-import Input from '../input/input';
-import Button from '../button/button';
+import Button from 'components/button/button';
+import Input from 'components/input/input';
+import { FormGroup, FormLabel as Label } from 'components/form/index';
 
 const FormComponent = ({ className }) => {
   const formClasses = classNames('reset-password-form',

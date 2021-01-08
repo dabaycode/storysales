@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import PropTypes from 'prop-types';
 import classNames from 'classnames';
 import { Input } from 'reactstrap';
-import Icon from '../icon/icon';
+import Icon from 'components/icon/icon';
 import './input.scss';
 
 export const colors = {
@@ -11,11 +11,13 @@ export const colors = {
   WHITE: 'white',
 }
 
-const InputComponent = ({ className, iconName, iconPosition, iconClassName, size, color, invalid, ...props }) => {
+const InputComponent = ({ className, iconName, iconPosition, iconClassName, iconAction, iconActive, size, color, invalid, ...props }) => {
   const [focus, setFocus] = useState(false);
   const hasIcon = !!iconName;
   const hasIconClassName = !!iconClassName;
   const valid = !invalid;
+  const iconRole = !!iconAction && 'button';
+  const iconTabIndex = !!iconAction && '0';
 
   const containerClasses = classNames('input-container position-relative', className, {
     'has-icon': hasIcon,
@@ -41,8 +43,9 @@ const InputComponent = ({ className, iconName, iconPosition, iconClassName, size
   const iconWrapperClasses = 'input-icon-wrapper d-flex align-items-center justify-content-center';
 
   const iconClasses = classNames('input-icon', iconClassName, {
-    'text-white text-opacity-50': !hasIconClassName && [colors.BLACK].includes(color),
-    'text-black text-opacity-50': !hasIconClassName && [colors.BLUE, colors.WHITE].includes(color),
+    'text-white text-opacity-50': !hasIconClassName && !iconActive && [colors.BLACK].includes(color),
+    'text-black text-opacity-50': !hasIconClassName && !iconActive && [colors.BLUE, colors.WHITE].includes(color),
+    'text-primary text-opacity-50': !hasIconClassName && iconActive,
   });
 
   return (
@@ -54,7 +57,12 @@ const InputComponent = ({ className, iconName, iconPosition, iconClassName, size
         onFocus={() => setFocus(true)}
         onBlur={() => setFocus(false)}
       />
-      {hasIcon && (
+      {hasIcon && iconAction && (
+        <span className={iconWrapperClasses} onClick={iconAction} onKeyDown={iconAction} role="button" tabIndex={0}>
+          <Icon className={iconClasses} name={iconName} />
+        </span>
+      )}
+      {hasIcon && !iconAction && (
         <span className={iconWrapperClasses}>
           <Icon className={iconClasses} name={iconName} />
         </span>
@@ -67,6 +75,8 @@ InputComponent.propTypes = {
   iconName: PropTypes.string,
   iconPosition: PropTypes.string,
   iconClassName: PropTypes.string,
+  iconAction: PropTypes.func,
+  iconActive: PropTypes.bool,
   size: PropTypes.string,
   color: PropTypes.string,
   invalid: PropTypes.bool,
@@ -77,6 +87,8 @@ InputComponent.defaultProps = {
   iconName: '',
   iconPosition: 'left',
   iconClassName: '',
+  iconAction: null,
+  iconActive: false,
   size: 'md',
   color: colors.BLACK,
   invalid: false,

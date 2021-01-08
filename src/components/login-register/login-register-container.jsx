@@ -1,25 +1,24 @@
 import React, {useState} from 'react';
 import PropTypes from 'prop-types';
 import classNames from 'classnames'
-import { v4 as uuidv4 } from 'uuid';
 import { Row, Col } from 'reactstrap';
-import Modal from '../modal/modal';
-import Button from '../button/button';
-import LoginForm from './login-form';
-import RegisterForm from './register-form';
-import NewPasswordForm from './new-password-form';
-import ResetPasswordForm from './reset-password-form';
+import Modal from 'components/modal/modal';
+import Button from 'components/button/button';
+import {
+  LoginForm,
+  SignupForm,
+  NewPasswordForm,
+  ResetPasswordForm
+} from './forms/index'
 
 const variants = {
   LOGIN: 'login',
-  REGISTER: 'register',
-  RESET_PASSWORD: 'reset_password',
-  NEW_PASSWORD: 'new_password',
+  REGISTER: 'signup',
+  RESET_PASSWORD: 'reset-password',
+  NEW_PASSWORD: 'new-password',
 }
 
-const LoginRegisterContainer = ({ className, sectionClassName }) => {
-  const [variant, setVariant] = useState('register');
-  const [id] = useState(() => uuidv4());
+const LoginRegisterContainer = ({ variant, className, sectionClassName }) => {
   const isLoginOrRegister = [variants.LOGIN, variants.REGISTER].includes(variant);
   const isLogin = [variants.LOGIN].includes(variant);
   const isRegister = [variants.REGISTER].includes(variant);
@@ -58,8 +57,8 @@ const LoginRegisterContainer = ({ className, sectionClassName }) => {
           <h1 className={titleClasses}>
             {title}
           </h1>
-          <div id={id}>
-            <Modal isStatic container={id}>
+          <div id="login-register-container">
+            <Modal isStatic container="login-register-container">
               {isLoginOrRegister && (
                 <div className="p-1_875">
                   {isRegister && (
@@ -75,7 +74,7 @@ const LoginRegisterContainer = ({ className, sectionClassName }) => {
                   <LoginForm />
                 )}
                 {isRegister && (
-                  <RegisterForm />
+                  <SignupForm />
                 )}
                 {isResetPassword && (
                   <ResetPasswordForm />
@@ -88,23 +87,23 @@ const LoginRegisterContainer = ({ className, sectionClassName }) => {
           </div>
           {isRegister && (
             <footer className={footerClasses}>
-              <a className={footerLinkClasses} href="#" onClick={() => setVariant('login')}>Login</a>
+              <a className={footerLinkClasses} href="/login">Login</a>
               <span className={footerSepClasses}>-</span>
-              <a className={footerLinkClasses} href="">Help</a>
+              <a className={footerLinkClasses} href="/help">Help</a>
             </footer>
           )}
           {isLogin && (
             <footer className={footerClasses}>
-              <a className={footerLinkClasses} href="#" onClick={() => setVariant('reset_password')}>Forget Password</a>
+              <a className={footerLinkClasses} href="/reset-password">Forget Password</a>
               <span className={footerSepClasses}>-</span>
-              <a className={footerLinkClasses} href="#" onClick={() => setVariant('register')}>Sign Up</a>
+              <a className={footerLinkClasses} href="/signup">Sign Up</a>
               <span className={footerSepClasses}>-</span>
-              <a className={footerLinkClasses} href="">Help</a>
+              <a className={footerLinkClasses} href="/help">Help</a>
             </footer>
           )}
           {(isResetPassword || isNewPassword) && (
             <footer className={footerClasses}>
-              <a className={footerLinkClasses} href="#" onClick={() => setVariant('login')}>Back to Login</a>
+              <a className={footerLinkClasses} href="/login">Back to Login</a>
             </footer>
           )}
         </section>
@@ -114,11 +113,13 @@ const LoginRegisterContainer = ({ className, sectionClassName }) => {
 };
 
 LoginRegisterContainer.propTypes = {
+  variant: PropTypes.string,
   className: PropTypes.string,
   sectionClassName: PropTypes.string,
 };
 
 LoginRegisterContainer.defaultProps = {
+  variant: 'login', // login signup news-password reset-password
   className: '',
   sectionClassName: '',
 };

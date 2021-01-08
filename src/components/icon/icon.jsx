@@ -24,7 +24,7 @@ import {
   IconChevronLeft,
   IconChart,
   IconSettings,
-} from './icons';
+} from './icons/index';
 
 const icons = {
   google: IconGoogle,

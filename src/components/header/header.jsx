@@ -2,8 +2,8 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import classNames from 'classnames';
 import { Navbar, NavbarBrand, Nav, UncontrolledDropdown, DropdownToggle, DropdownMenu, DropdownItem } from 'reactstrap';
-import Logo from "../logo/logo";
-import Button from "../button/button";
+import Logo from 'components/logo/logo';
+import Button from 'components/button/button';
 
 const Header = ({ className, ...props }) => {
   const headerClasses = classNames('header flex-nowrap', className)

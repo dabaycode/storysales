@@ -2,7 +2,7 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import classNames from 'classnames';
 import { Label } from 'reactstrap';
-import Icon from '../icon/icon';
+import Icon from 'components/icon/icon';
 
 export const colors = {
   BLACK: 'black',

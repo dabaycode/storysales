@@ -2,11 +2,9 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import classNames from 'classnames';
 import { Form, CustomInput } from 'reactstrap';
-import FormGroup from '../form/form-group';
-import Label from '../form/label';
-import Alert from '../form/form-alert';
-import Input from '../input/input';
-import Button from '../button/button';
+import Button from 'components/button/button';
+import { Input, PasswordInput } from 'components/input/index';
+import { FormGroup, FormLabel as Label, FormAlert } from 'components/form/index';
 
 const FormComponent = ({ className }) => {
   const formClasses = classNames('register-form',
@@ -17,10 +15,10 @@ const FormComponent = ({ className }) => {
     <Form className={formClasses} action="">
       <fieldset>
         <FormGroup>
-          <Label required>
+          <Label required invalid>
             Email
           </Label>
-          <Input type="text" placeholder="Enter email" text="seraleev.viktor@gmail.com" required color="black" />
+          <Input type="text" placeholder="Enter email" text="seraleev.viktor@gmail.com" required color="black" invalid />
         </FormGroup>
         <FormGroup>
           <Label required>
@@ -30,22 +28,25 @@ const FormComponent = ({ className }) => {
         </FormGroup>
         <FormGroup>
           <Label>Password</Label>
-          <Input type="password" placeholder="Password" required color="black" />
+          <PasswordInput type="text" placeholder="Password" required color="black" />
         </FormGroup>
         <div className="my-1_25">
-          <CustomInput type="checkbox" id="accept" htmlFor="accept">
-            Can't click this label to check!
-          </CustomInput>
+          <CustomInput
+            type="checkbox"
+            id="accept"
+            htmlFor="accept"
+            label={(
+              <span className="text-primary">
+                <span>↪ </span>
+                {' '}
+                Can&apos;t click this label to check!
+              </span>
+            )}
+          />
         </div>
-        <div className="my-1_25">
-          <CustomInput type="checkbox" id="accept" htmlFor="accept">
-            <span>↪ </span>
-            Can&apos;t click this label to check!
-          </CustomInput>
-        </div>
-        <Alert>
+        <FormAlert>
           Oops! No user exists with such email.
-        </Alert>
+        </FormAlert>
         <div className="mt-1_25">
           <Button color="primary" text="Sign Up" block />
         </div>

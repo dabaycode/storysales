@@ -10,7 +10,7 @@ const Layout = ({ className, contentClassName, sidemenu, header, children, cente
 
   const contentClasses = classNames('layout-content d-flex flex-column flex-fill', contentClassName, {
     'py-1_875': !hasContentClassName,
-    'align-items-center justify-content-center': !hasContentClassName,
+    'align-items-center justify-content-center': center,
   });
 
   const containerClasses = 'px-1_875';
@@ -33,11 +33,11 @@ const Layout = ({ className, contentClassName, sidemenu, header, children, cente
 Layout.propTypes = {
   sidemenu: PropTypes.oneOfType([
     PropTypes.arrayOf(PropTypes.node),
-    PropTypes.node
+    PropTypes.node,
   ]),
   header: PropTypes.oneOfType([
     PropTypes.arrayOf(PropTypes.node),
-    PropTypes.node
+    PropTypes.node,
   ]),
   children: PropTypes.oneOfType([
     PropTypes.arrayOf(PropTypes.node),

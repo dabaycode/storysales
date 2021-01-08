@@ -191,6 +191,7 @@ $spacers: map-merge(
     //6_25: $spacer * 6.25,
     //7_5: $spacer * 7.5,
     //8_75: $spacer * 8.75,
+    17_5: $spacer * 17.5, // 280px
   ),
   $spacers
 );
@@ -746,20 +747,20 @@ $zindex-modal:                      1050;
 //$zindex-tooltip:                    1070 !default;
 
 
-//// Navs
-//
+// Navs
+
 //$nav-link-padding-y:                .5rem !default;
 //$nav-link-padding-x:                1rem !default;
 //$nav-link-disabled-color:           $gray-600 !default;
-//
-//$nav-tabs-border-color:             $gray-300 !default;
-//$nav-tabs-border-width:             $border-width !default;
-//$nav-tabs-border-radius:            $border-radius !default;
-//$nav-tabs-link-hover-border-color:  $gray-200 $gray-200 $nav-tabs-border-color !default;
-//$nav-tabs-link-active-color:        $gray-700 !default;
-//$nav-tabs-link-active-bg:           $body-bg !default;
-//$nav-tabs-link-active-border-color: $gray-300 $gray-300 $nav-tabs-link-active-bg !default;
-//
+
+$nav-tabs-border-color:             $primary;
+$nav-tabs-border-width:             0;
+$nav-tabs-border-radius:            $border-radius;
+$nav-tabs-link-hover-border-color:  $primary;
+$nav-tabs-link-active-color:        $white;
+$nav-tabs-link-active-bg:           $primary;
+$nav-tabs-link-active-border-color: $primary;
+
 //$nav-pills-border-radius:           $border-radius !default;
 //$nav-pills-link-active-color:       $component-active-color !default;
 //$nav-pills-link-active-bg:          $component-active-bg !default;

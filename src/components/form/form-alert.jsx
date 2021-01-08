@@ -4,7 +4,7 @@ import classNames from 'classnames';
 import { Alert } from 'reactstrap';
 
 const FormAlert = ({ className, children }) => {
-  const alertClasses = classNames('form-alert text-sm px-0_875 py-0_5',
+  const alertClasses = classNames('form-alert text-sm px-0_875 py-0_5 text-white',
     className,
   );
 

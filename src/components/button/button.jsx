@@ -2,7 +2,7 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import classNames from 'classnames';
 import { Button } from 'reactstrap';
-import Icon from '../icon/icon';
+import Icon from 'components/icon/icon';
 import './button.scss';
 
 const ButtonComponent = ({ className, text, iconName, iconClassName, size, onlyIcon, ...props }) => {

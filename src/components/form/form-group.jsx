@@ -2,7 +2,6 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import classNames from 'classnames';
 import { FormGroup } from 'reactstrap';
-import './form-group.scss'
 
 const FormGroupComponent = ({ className, children, ...props }) => {
   const groupClasses = classNames('form-group position-relative', className)

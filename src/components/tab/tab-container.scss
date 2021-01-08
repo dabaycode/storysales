@@ -1,0 +1,14 @@
+.tab-container {
+  .nav-tabs {
+    .nav-link {
+      cursor: pointer;
+      --bg-opacity: .5;
+      background-color: rgba($primary, var(--bg-opacity));
+
+      &.active {
+        --bg-opacity: 1;
+        cursor: default;
+      }
+    }
+  }
+}
