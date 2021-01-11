@@ -4,7 +4,7 @@ import {
 } from 'react-router-dom';
 import Layout from 'components/layout/layout';
 
-const Home = () => {
+const HomePage = () => {
   const pages = [
     { name: "Sign Up", href: "/signup" },
     { name: "Login", href: "/login" },
@@ -12,6 +12,9 @@ const Home = () => {
     { name: "New password", href: "/new-password" },
     { name: "Add app", href: "/add-app" },
     { name: "SDK instruction", href: "/sdk-instruction" },
+    { name: "Settings", href: "/settings" },
+    { name: "Editor", href: "/editor" },
+    { name: "Editor-2", href: "/editor-2" },
   ];
 
   return (
@@ -21,7 +24,7 @@ const Home = () => {
           {
             pages.map((item, index) => (
               <li>
-                <Link to={item.href}>{item.name}</Link>
+                <Link target="_blank" to={item.href}>{item.name}</Link>
               </li>
             ))
           }
@@ -31,4 +34,4 @@ const Home = () => {
   )
 };
 
-export default Home;
+export default HomePage;

@@ -47,6 +47,12 @@
   --font-size: 1.125rem;
 }
 
+.text-button-uppercase {
+  @extend .text-xs;
+  @extend .text-uppercase;
+  @extend .font-weight-medium;
+}
+
 .clamp-line-1,
 .clamp-line-2 {
   display: -webkit-box;
@@ -62,4 +68,8 @@
 
 .clamp-line-2 {
   --max-lines: 2;
+}
+
+.font-weight-medium {
+  font-weight: 500;
 }

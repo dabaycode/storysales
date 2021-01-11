@@ -1,0 +1,93 @@
+.box-how {
+  grid-template-columns: 1fr auto;
+  grid-template-rows: auto auto;
+
+  .box-textarea {
+    grid-column-start: 1;
+    grid-column-end: 2;
+    grid-row-start: 1;
+    grid-row-end: 3;
+  }
+
+  .box-button1 {
+    grid-column-start: 2;
+    grid-column-end: 3;
+  }
+
+  .box-button2 {
+    grid-column-start: 2;
+    grid-column-end: 3;
+  }
+}
+
+.box-sale {
+  grid-template-columns: 1fr auto;
+  grid-template-rows: auto auto auto;
+
+  .box-textarea {
+    grid-column-start: 1;
+    grid-column-end: 2;
+    grid-row-start: 1;
+    grid-row-end: 3;
+  }
+
+  .box-button {
+    grid-column-start: 2;
+    grid-column-end: 3;
+  }
+
+  .box-input {
+    grid-column-start: 1;
+    grid-column-end: 2;
+    grid-row-start: 3;
+    grid-row-end: 4;
+  }
+}
+
+.box-question {
+  grid-template-columns: 1fr auto;
+  grid-template-rows: auto auto;
+
+  .box-textarea {
+    grid-column-start: 1;
+    grid-column-end: 3;
+    grid-row-start: 1;
+    grid-row-end: 2;
+  }
+
+  .box-input1 {
+    grid-column-start: 1;
+    grid-column-end: 2;
+    grid-row-start: 2;
+    grid-row-end: 3;
+  }
+
+  .box-input2 {
+    grid-column-start: 2;
+    grid-column-end: 3;
+    grid-row-start: 2;
+    grid-row-end: 3;
+  }
+}
+
+.box-talk {
+  grid-template-columns: 1fr auto;
+  grid-template-rows: auto auto;
+
+  .box-textarea {
+    grid-column-start: 1;
+    grid-column-end: 2;
+    grid-row-start: 1;
+    grid-row-end: 3;
+  }
+
+  .box-avatar {
+    grid-column-start: 2;
+    grid-column-end: 3;
+  }
+
+  .box-button {
+    grid-column-start: 2;
+    grid-column-end: 3;
+  }
+}

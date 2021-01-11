@@ -71,9 +71,9 @@ $colors: map-merge(
 );
 
 $primary:       $pink;
-//$secondary:     $gray-600 !default;
+$secondary:     $blue;
 $success:       $green;
-//$info:          $cyan !default;
+$info:          $blue;
 //$warning:       $yellow !default;
 $danger:        $pink;
 $danger2:        $red;
@@ -86,12 +86,13 @@ $theme-colors: map-merge(
     "primary":    $primary,
     //"secondary":  $secondary,
     "success":    $success,
-    //"info":       $info,
+    "info":       $info,
     //"warning":    $warning,
     "danger":     $danger,
     "danger2":     $danger2,
     "light":      $light,
     "dark":       $dark,
+    "black":       $black,
     "blue":       $blue,
     "white":      $white
   ),
@@ -163,11 +164,11 @@ $spacers: map-merge(
     1: $spacer, // 16px
     1_125: $spacer * 1.125, // 18px
     1_25: $spacer * 1.25, // 20px
-    //1_5: $spacer * 1.5,
+    1_5: $spacer * 1.5, // 24px
     //1_5625: $spacer * 1.5625,
     1_75: $spacer * 1.75, // 28px
     1_875: $spacer * 1.875, // 30px
-    //2: $spacer * 2,
+    2: $spacer * 2, // 32px
     2_125: $spacer * 2.125, // 34px
     2_375: $spacer * 2.125, // 38px
     2_5: $spacer * 2.5, // 40px
@@ -183,15 +184,19 @@ $spacers: map-merge(
     //4_375: $spacer * 4.375,
     //4_5: $spacer * 4.5,
     //4_75: $spacer * 4.75,
-    //5: $spacer * 5,
+    5: $spacer * 5, // 80px
     //5_25: $spacer * 5.25,
     //5_5: $spacer * 5.5,
-    //5_75: $spacer * 5.75,
+    5_625: $spacer * 5.625, // 90px
     //6: $spacer * 6,
     //6_25: $spacer * 6.25,
     //7_5: $spacer * 7.5,
+    8: $spacer * 8, // 128px
     //8_75: $spacer * 8.75,
+    10: $spacer * 10, // 160px
+    16_5: $spacer * 16.5, // 264px
     17_5: $spacer * 17.5, // 280px
+    29: $spacer * 29, // 463px
   ),
   $spacers
 );
@@ -343,6 +348,7 @@ $font-size-sm:                $font-size-base * .875;
 //$font-weight-light:           300 !default;
 $font-weight-normal:          400;
 $font-weight-bold:            700;
+$font-weight-medium:          500;
 //$font-weight-bolder:          bolder !default;
 
 $font-weight-base:            $font-weight-normal;
@@ -749,8 +755,8 @@ $zindex-modal:                      1050;
 
 // Navs
 
-//$nav-link-padding-y:                .5rem !default;
-//$nav-link-padding-x:                1rem !default;
+$nav-link-padding-y:                .625rem;
+$nav-link-padding-x:                .625rem;
 //$nav-link-disabled-color:           $gray-600 !default;
 
 $nav-tabs-border-color:             $primary;
@@ -1024,9 +1030,9 @@ $modal-header-padding-x:            1.875rem;
 $modal-header-padding:              $modal-header-padding-y $modal-header-padding-x !default; // Keep this for backwards compatibility
 
 //$modal-xl:                          1140px !default;
-//$modal-lg:                          800px !default;
+$modal-lg:                          790px;
 //$modal-md:                          500px !default;
-//$modal-sm:                          300px !default;
+$modal-sm:                          456px;
 
 //$modal-fade-transform:              translate(0, -50px) !default;
 //$modal-show-transform:              none;
@@ -1186,7 +1192,7 @@ $alert-color-level:                 -9;
 
 // Utilities
 
-$displays: none, inline-block, block, flex, inline-flex;
+$displays: none, inline-block, block, flex, inline-flex, grid;
 $overflows: auto, hidden;
 $positions: static, relative, absolute, fixed, sticky;
 $user-selects: all, auto, none;

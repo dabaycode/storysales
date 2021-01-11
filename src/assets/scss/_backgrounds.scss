@@ -24,12 +24,15 @@
 }
 
 .bg-transparent {
-  --bg-opacity: 1;
-  background-color: rgba(transparent, var(--bg-opacity)) !important;
+  background-color: transparent;
 }
 
 .bg-opacity-20 {
   --bg-opacity: .2;
+}
+
+.bg-opacity-40 {
+  --bg-opacity: .4;
 }
 
 .bg-opacity-50 {

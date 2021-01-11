@@ -18,8 +18,30 @@ import IconSend from './icon-send'
 import IconImg from './icon-img'
 import IconCalendar from './icon-calendar'
 import IconChevronLeft from './icon-chevron-left'
+import IconChevronRight from './icon-chevron-right'
 import IconChart from './icon-chart'
 import IconSettings from './icon-settings'
+import IconCaret from './icon-caret'
+import IconTool from './icon-tool'
+import IconSave from './icon-save'
+import IconFlagRu from './icon-flag-ru'
+import IconText1 from './icon-text-1'
+import IconText2 from './icon-text-2'
+import IconLightning from './icon-lightning'
+import IconSticker from './icon-sticker'
+import IconRectangle from './icon-rectangle'
+import IconEllipse from './icon-ellipse'
+import IconChevronCircleUp from './icon-chevron-circle-up'
+import IconBlank from './icon-blank'
+import IconUnsplash from './icon-unsplash'
+import IconYoutube from './icon-youtube'
+import IconGrid from './icon-grid'
+import IconCheckCircle from './icon-check-circle'
+import IconACircle from './icon-a-circle'
+import IconBCircle from './icon-b-circle'
+import IconAlignLeft from './icon-align-left'
+import IconAlignCenter from './icon-align-center'
+import IconAlignRight from './icon-align-right'
 
 export {
   IconGoogle,
@@ -42,6 +64,28 @@ export {
   IconImg,
   IconCalendar,
   IconChevronLeft,
+  IconChevronRight,
   IconChart,
   IconSettings,
+  IconCaret,
+  IconTool,
+  IconFlagRu,
+  IconSave,
+  IconText1,
+  IconText2,
+  IconLightning,
+  IconSticker,
+  IconRectangle,
+  IconEllipse,
+  IconChevronCircleUp,
+  IconBlank,
+  IconUnsplash,
+  IconYoutube,
+  IconGrid,
+  IconCheckCircle,
+  IconACircle,
+  IconBCircle,
+  IconAlignLeft,
+  IconAlignCenter,
+  IconAlignRight,
 };

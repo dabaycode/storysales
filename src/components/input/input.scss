@@ -12,7 +12,7 @@
       position: absolute;
       top: 0;
       bottom: 0;
-      width: var(--input-height);
+      min-width: var(--input-height);
       height: var(--input-height);
 
       &:focus {
@@ -38,6 +38,13 @@
 
     .input-icon-wrapper {
       right: 0;
+    }
+  }
+
+  &.is-textarea {
+    .input-input {
+      height: auto;
+      min-height: var(--input-height);
     }
   }
 }

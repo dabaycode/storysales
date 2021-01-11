@@ -1,0 +1,26 @@
+.header-container {
+  height: var(--header-height);
+
+  .header {
+    height: var(--header-height);
+
+    &,
+    .header-wrapper {
+      display: grid;
+      grid-gap: 1.5rem;
+      flex-wrap: nowrap;
+      grid-auto-flow: column;
+    }
+
+    &.sticky-top {
+      z-index: 1050;
+    }
+
+    .header-actions {
+      display: grid;
+      grid-gap: .75rem;
+      flex-wrap: nowrap;
+      grid-auto-flow: column;
+    }
+  }
+}

@@ -1,0 +1,40 @@
+ .stories-section {
+   --slides-per-view: 4;
+   --space-between: 20px;
+
+   .swiper-container {
+     margin-left: -1.875rem;
+     margin-right: -1.875rem;
+   }
+
+   .swiper-wrapper {
+     padding-left: 1.875rem;
+     padding-right: 1.875rem;
+     padding-top: 1.25rem;
+     padding-bottom: 1.25rem;
+   }
+
+   .stories-slide {
+     width: calc(100% / var(--slides-per-view) - (var(--slides-per-view) - 1) * var(--space-between) / var(--slides-per-view));
+     margin-right: var(--space-between);
+   }
+
+   .stories-card {
+     transition: all 0.2s;
+   }
+
+   .stories-prev,
+   .stories-next {
+     top: 50%;
+     transform: translateY(-50%);
+     z-index: 20;
+   }
+
+   .stories-prev {
+     left: 3rem;
+   }
+
+   .stories-next {
+     right: 3rem;
+   }
+ }
