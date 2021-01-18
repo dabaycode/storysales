@@ -1,0 +1,132 @@
+.Calendar {
+  border-radius: 4px;
+  box-shadow: 0 20px 20px rgba(0, 0, 0, .04);
+  font-family: $LatoFont;
+  font-size: 16px;
+  list-style-type: none;
+  margin: 0;
+  overflow-y: auto;
+  padding: 15px 15px 19px 15px;
+  background-color: #4e4e53;
+  border: 1px solid #4e4e53;
+  color: $White;
+
+  &--toup {
+    box-shadow: 0 -20px 20px rgba(0, 0, 0, .04);
+  }
+
+  &__month {
+    display: flex;
+    font-weight: 700;
+    justify-content: space-between;
+    padding: 0 0 10px;
+
+    &-icon {
+      align-items: center;
+      background-color: transparent;
+      border: none;
+      cursor: pointer;
+      height: 100%;
+      justify-content: center;
+      outline: none;
+      padding: 0;
+
+      &:hover {
+        opacity: .7;
+      }
+    }
+
+    &-name {
+      line-height: 20px;
+      padding: 0 8px;
+      text-align: center;
+      width: 200px;
+    }
+  }
+
+  &__week {
+    display: table;
+    &-name {
+      @include h5;
+
+      display: table-cell;
+      height: 38px;
+      text-align: center;
+      vertical-align: middle;
+      width: 38px;
+
+      &-end {
+        color: rgba(#d1cfd7, .4);
+      }
+    }
+  }
+
+  &__days {
+    position: relative;
+
+    &-day {
+      align-items: center;
+      background-color: transparent;
+      font-family: $LatoFont;
+      font-size: 16px;
+      height: 38px;
+      justify-content: center;
+      outline: none;
+      padding: 0;
+      position: relative;
+      width: 38px;
+
+      border: 1px solid rgba(#d1cfd7, .4);
+      color: $White;
+
+      &:hover {
+        border: 1px solid #fff731;
+        border-radius: 4px;
+        box-sizing: border-box;
+        cursor: pointer;
+      }
+
+      &-empty {
+        background: transparent;
+        border: none;
+        color: #d1cfd7;
+        font-family: $LatoFont;
+        font-size: 16px;
+        width: 38px;
+      }
+
+      &--lastup {
+        border-top-right-radius: 4px;
+      }
+
+      &--firstup {
+        border-top-left-radius: 4px;
+      }
+
+      &--lastdown {
+        border-bottom-right-radius: 4px;
+      }
+
+      &--firstdown {
+        border-bottom-left-radius: 4px;
+      }
+
+      &-now::after {
+        border: 5px solid transparent;
+        border-left: 5px solid #fff731;
+        border-top: 5px solid #fff731;
+        content: "";
+        left: 0;
+        position: absolute;
+        top: 0;
+      }
+
+      &-select {
+        font-weight: 700;
+        background-color: rgba(#fff731, .2);
+        border: 1px solid #fff731;
+        border-radius: 4px;
+      }
+    }
+  }
+}
