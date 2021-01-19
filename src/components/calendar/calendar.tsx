@@ -5,13 +5,14 @@ import { CalendarDayView } from './_components/calendar-day-view'
 import './calendar.scss'
 import { getAllDaysInMonth } from './_utils/all-days-in-month'
 import { CalendarHeader } from './_components/calendar-header'
+import { getDaysOfNextMonth } from './_utils/get-days-of-next-month'
 
 const CLASS_NAME = 'Calendar'
 const cn = classNames
 
 type PropsType = {
   disabled: any
-  id: any
+  id: string
   onClick: any
   openUp: any
   value: any
@@ -58,22 +59,12 @@ export const Calendar = ({
     0,
   )
 
-  const nextfirstDayNextMonth = new Date(
+  const firstDayNextMonth = new Date(
     allDaysInMonth[0].getFullYear(),
     allDaysInMonth[0].getMonth() + 1,
     1,
   )
-
-  let countDays
-  if (nextfirstDayNextMonth.getDay() === 0) {
-    countDays = 1
-  } else if (nextfirstDayNextMonth.getDay() === 1) {
-    countDays = 0
-  } else {
-    countDays = 8 - nextfirstDayNextMonth.getDay()
-  }
-
-  const nextfirstDayOnWeek = Array.from(Array(countDays).keys())
+  const nextfirstDayOnWeek = getDaysOfNextMonth(firstDayNextMonth)
 
   return (
     <div
@@ -121,7 +112,7 @@ export const Calendar = ({
         ))}
         {nextfirstDayOnWeek.map((el, index) => (
           <button className={cn(`${CLASS_NAME}__days-day-empty`)} type="button">
-            {nextfirstDayNextMonth.getDate() + index}
+            {index + 1}
           </button>
         ))}
       </div>
