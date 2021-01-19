@@ -5,18 +5,20 @@
     "prettier"
   ],
   "rules": {
-//    "prettier/prettier": "error",
-//    "no-unused-vars": "warn",
-//    "no-console": "off",
-//    "func-names": "off",
-//    "no-process-exit": "off",
-//    "object-shorthand": "off",
-//    "class-methods-use-this": "off"
+    "prettier/prettier": [
+      "error",
+      {
+        "singleQuote": true,
+        "trailingComma": "all",
+        "useTabs": false,
+        "printWidth": 80
+      },
+    ],
     "import/prefer-default-export": "off",
     "import/extensions": ["error", "never"],
     "import/no-unresolved": 0,
     "react/jsx-props-no-spreading": 0,
-    "react/jsx-filename-extension": [1, { "extensions": [".js", ".jsx"] }],
+    "react/jsx-filename-extension": [1, { "extensions": [".js", ".jsx", ".ts", ".tsx"] }],
     "import/no-extraneous-dependencies": ["error", {"devDependencies": true}],
     "jsx-quotes": [
       1,
