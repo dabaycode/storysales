@@ -1,11 +1,11 @@
-import React, { FC, useCallback, useMemo, useState } from 'react';
+import React, { useCallback, useMemo, useState } from 'react';
 import classNames from 'classnames/bind';
+import IconArrow from 'components/icon/icons/icon-arrow';
 import { Months, WeekDays } from './types';
 import { CalendarDayView } from './_components/calendar-day-view';
 import { PrevDaysInMonth } from './_components/calendar-prev-view';
 import { NextDaysInMonthLast } from './_components/calendar-next-view';
 import './calendar.scss';
-import IconArrow from 'components/icon/icons/icon-arrow';
 
 const CLASS_NAME = 'Calendar';
 const cn = classNames;

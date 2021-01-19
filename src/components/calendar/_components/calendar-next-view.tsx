@@ -1,11 +1,15 @@
 import React from 'react';
 import classNames from 'classnames/bind';
-import '../calendar.module.scss';
+import '../calendar.scss';
 
 const cn = classNames;
 const CLASS_NAME = 'Calendar';
 
-export const NextDaysInMonthLast = ({ dateInMonth }) => {
+type PropsType = {
+  dateInMonth: Array<Date>
+}
+
+export const NextDaysInMonthLast = ({ dateInMonth }: PropsType) => {
   const firstDayNextMonth = new Date(
     dateInMonth[0].getFullYear(),
     dateInMonth[0].getMonth() + 1,

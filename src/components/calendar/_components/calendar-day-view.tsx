@@ -1,7 +1,7 @@
 import React, { FC, SyntheticEvent, useCallback } from 'react';
 import classNames from 'classnames/bind';
 import { Locale } from '../locale';
-import '../calendar.module.scss';
+import '../calendar.scss';
 
 const cn = classNames;
 const CLASS_NAME = 'Calendar';
@@ -27,7 +27,7 @@ export const CalendarDayView = ({
 
   return (
     <button
-          className={cn(`${CLASS_NAME}__days-day`, {
+      className={cn(`${CLASS_NAME}__days-day`, {
         [`${CLASS_NAME}__days-day-now`]:
           day.getTime() === now.getTime(),
         [`${CLASS_NAME}__days-day-select`]:

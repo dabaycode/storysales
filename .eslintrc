@@ -13,7 +13,10 @@
 //    "object-shorthand": "off",
 //    "class-methods-use-this": "off"
     "import/prefer-default-export": "off",
+    "import/extensions": ["error", "never"],
+    "import/no-unresolved": 0,
     "react/jsx-props-no-spreading": 0,
+    "react/jsx-filename-extension": [1, { "extensions": [".js", ".jsx"] }],
     "import/no-extraneous-dependencies": ["error", {"devDependencies": true}],
     "jsx-quotes": [
       1,

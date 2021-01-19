@@ -1,6 +1,6 @@
 {
     "compilerOptions": {
-      "baseUrl": "./",
+      "baseUrl": "./src",
       "target": "esnext",
       "lib": [
         "dom",
@@ -25,6 +25,5 @@
     "include": [
       "src"
     ],
-    "extends": "./config/ts-externals/tsconfig.paths.json"
 }
   

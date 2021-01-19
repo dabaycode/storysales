@@ -3,7 +3,7 @@ import {
   Link
 } from 'react-router-dom';
 import Layout from 'components/layout/layout';
-import Calendar from 'components/calendar';
+import {Calendar} from 'components/calendar';
 
 const HomePage = () => {
   const pages = [
