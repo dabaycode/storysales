@@ -10,8 +10,10 @@ export const Months = [
   'Сентябрь',
   'Октябрь',
   'Ноябрь',
-  'Декабрь',
+  'Декабрь'
 ]
 
 // export const WeekDays = ['ПН', 'ВТ', 'СР', 'ЧТ', 'ПТ', 'СБ', 'ВС'];
 export const WeekDays = ['Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa', 'Su']
+
+export type CalendarTimeType = { minutes: number; hours: number }

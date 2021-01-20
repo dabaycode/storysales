@@ -1,29 +1,29 @@
-import React, { useCallback, useMemo, useState } from 'react'
+import React, { useCallback, useMemo, useRef, useState } from 'react'
 import classNames from 'classnames/bind'
-import { Months, WeekDays } from './types'
+import { CalendarTimeType, Months, WeekDays } from './types'
 import { CalendarDayView } from './_components/calendar-day-view'
-import './calendar.scss'
+import './Calendar.scss'
 import { getAllDaysInMonth } from './_utils/all-days-in-month'
 import { CalendarHeader } from './_components/calendar-header'
 import { getDaysOfNextMonth } from './_utils/get-days-of-next-month'
+import { CalendarTime } from './_components/CalendarTime'
 
 const CLASS_NAME = 'Calendar'
 const cn = classNames
-
 type PropsType = {
-  disabled: any
+  disabled?: boolean
   id: string
   onClick: any
-  openUp: any
   value: any
+  withTime?: boolean
 }
 
 export const Calendar = ({
-  disabled,
+  disabled = false,
   id,
   onClick,
-  openUp,
   value,
+  withTime = false
 }: PropsType) => {
   const [getDate, setDate] = useState(new Date(value))
   const now = new Date()
@@ -31,7 +31,7 @@ export const Calendar = ({
 
   const month: string = useMemo(
     () => `${Months[getDate.getMonth()]} ${getDate.getFullYear()}`,
-    [getDate],
+    [getDate]
   )
 
   const handlePrevMonth = useCallback(() => {
@@ -44,78 +44,106 @@ export const Calendar = ({
     setDate(new Date(nextMont))
   }, [getDate])
 
+  const handleChangeTime = useCallback(
+    ({ minutes, hours }: CalendarTimeType) => {
+      const newDate = getDate
+      getDate.setMinutes(minutes)
+      getDate.setHours(hours)
+      setDate(new Date(newDate))
+    },
+    [getDate]
+  )
+
   const allDaysInMonth = useMemo(() => getAllDaysInMonth(getDate), [getDate])
 
   const prevfirstDayOnWeek = Array.from({
     length:
       allDaysInMonth[0] && allDaysInMonth[0].getDay() === 0
         ? 6
-        : allDaysInMonth[0].getDay() - 1,
+        : allDaysInMonth[0].getDay() - 1
   })
 
   const prevlastDayPrevMonth = new Date(
     allDaysInMonth[0].getFullYear(),
     allDaysInMonth[0].getMonth(),
-    0,
+    0
   )
 
   const firstDayNextMonth = new Date(
     allDaysInMonth[0].getFullYear(),
     allDaysInMonth[0].getMonth() + 1,
-    1,
+    1
   )
+
   const nextfirstDayOnWeek = getDaysOfNextMonth(firstDayNextMonth)
 
   return (
     <div
       className={cn(CLASS_NAME, {
-        [`${CLASS_NAME}--toup`]: openUp,
+        [`${CLASS_NAME}--withTime`]: withTime
       })}
       id={id}
     >
-      <CalendarHeader
-        month={month}
-        onPrevMonth={handlePrevMonth}
-        onNextMonth={handleNextMonth}
-      />
+      <div className={cn(`${CLASS_NAME}__month`)}>
+        <CalendarHeader
+          month={month}
+          onNextMonth={handleNextMonth}
+          onPrevMonth={handlePrevMonth}
+        />
 
-      <div className={cn(`${CLASS_NAME}__week`)}>
-        {WeekDays.map((dayName, key) => (
-          <span
-            key={`w${dayName}`}
-            className={cn(`${CLASS_NAME}__week-name`, {
-              [`${CLASS_NAME}__week-name-end`]: key >= 5,
-            })}
-          >
-            {dayName}
-          </span>
-        ))}
+        <div className={cn(`${CLASS_NAME}__week`)}>
+          {WeekDays.map((dayName, key) => (
+            <span
+              key={`w${dayName}`}
+              className={cn(`${CLASS_NAME}__week-name`, {
+                [`${CLASS_NAME}__week-name-end`]: key >= 5
+              })}
+            >
+              {dayName}
+            </span>
+          ))}
+        </div>
+
+        <div className={cn(`${CLASS_NAME}__days`)}>
+          {prevfirstDayOnWeek.map((el, index) => (
+            <button
+              className={cn(`${CLASS_NAME}__days-day-empty`)}
+              type="button"
+            >
+              {prevlastDayPrevMonth.getDate() -
+                (prevfirstDayOnWeek.length - index - 1)}
+            </button>
+          ))}
+          {allDaysInMonth.map((day, index) => (
+            <CalendarDayView
+              key={day}
+              day={day}
+              disabled={disabled}
+              index={index}
+              length={allDaysInMonth.length}
+              onClick={onClick}
+              value={value}
+            />
+          ))}
+          {nextfirstDayOnWeek.map((el, index) => (
+            <button
+              className={cn(`${CLASS_NAME}__days-day-empty`)}
+              type="button"
+            >
+              {index + 1}
+            </button>
+          ))}
+        </div>
       </div>
-
-      <div className={cn(`${CLASS_NAME}__days`)}>
-        {prevfirstDayOnWeek.map((el, index) => (
-          <button className={cn(`${CLASS_NAME}__days-day-empty`)} type="button">
-            {prevlastDayPrevMonth.getDate() -
-              (prevfirstDayOnWeek.length - index - 1)}
-          </button>
-        ))}
-        {allDaysInMonth.map((day, index) => (
-          <CalendarDayView
-            key={day}
-            day={day}
-            disabled={disabled}
-            index={index}
-            length={allDaysInMonth.length}
-            onClick={onClick}
-            value={value}
+      {withTime && (
+        <div className={cn(`${CLASS_NAME}__time`)}>
+          <CalendarTime
+            hours={getDate.getHours()}
+            minutes={getDate.getMinutes()}
+            onChange={handleChangeTime}
           />
-        ))}
-        {nextfirstDayOnWeek.map((el, index) => (
-          <button className={cn(`${CLASS_NAME}__days-day-empty`)} type="button">
-            {index + 1}
-          </button>
-        ))}
-      </div>
+        </div>
+      )}
     </div>
   )
 }

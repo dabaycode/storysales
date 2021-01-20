@@ -1,7 +1,8 @@
-import React from 'react'
+import React, { useState } from 'react'
 import { Link } from 'react-router-dom'
 import Layout from 'components/layout/layout'
 import { Calendar } from 'components/calendar'
+import { Datepicker } from 'components/datepicker'
 
 const HomePage = () => {
   const pages = [
@@ -13,14 +14,22 @@ const HomePage = () => {
     { name: 'SDK instruction', href: '/sdk-instruction' },
     { name: 'Settings', href: '/settings' },
     { name: 'Editor', href: '/editor' },
-    { name: 'Editor-2', href: '/editor-2' },
+    { name: 'Editor-2', href: '/editor-2' }
   ]
+
+  const [date, setDate] = useState(new Date())
+
+  const handleChange = (params) => {
+    console.log('handleChange', params.value)
+    setDate(params.value)
+  }
 
   return (
     <Layout center>
       <Calendar
-        value={new Date()}
         onClick={({ value }) => console.log(value)}
+        value={new Date()}
+        withTime
       />
       <nav>
         <ul>
@@ -33,6 +42,9 @@ const HomePage = () => {
           ))}
         </ul>
       </nav>
+      <div style={{ width: '300px', height: '400px' }}>
+        <Datepicker id="test" onChange={handleChange} value={date} />
+      </div>
     </Layout>
   )
 }

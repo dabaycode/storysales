@@ -1,7 +1,7 @@
 import React, { memo } from 'react'
 import classNames from 'classnames/bind'
 import IconArrow from 'components/icon/icons/icon-arrow'
-import '../calendar.scss'
+import '../Calendar.scss'
 
 const CLASS_NAME = 'Calendar-header'
 const cn = classNames
@@ -33,5 +33,5 @@ export const CalendarHeader = memo(
         <IconArrow isRight />
       </button>
     </div>
-  ),
+  )
 )

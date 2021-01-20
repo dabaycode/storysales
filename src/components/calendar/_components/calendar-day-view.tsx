@@ -1,7 +1,7 @@
 import React, { FC, SyntheticEvent, useCallback } from 'react'
 import classNames from 'classnames/bind'
 import { Locale } from '../locale'
-import '../calendar.scss'
+import '../Calendar.scss'
 
 const cn = classNames
 const CLASS_NAME = 'Calendar'
@@ -21,7 +21,7 @@ export const CalendarDayView = ({
   onClick,
   index,
   length,
-  value,
+  value
 }: PropsType) => {
   const now = new Date()
   now.setHours(0, 0, 0, 0)
@@ -29,9 +29,12 @@ export const CalendarDayView = ({
   const handleSelect = useCallback(
     (event: SyntheticEvent<HTMLButtonElement>) => {
       const { value: dateClick } = event.currentTarget
+
+      console.log(dateClick)
+
       onClick({ event, value: dateClick })
     },
-    [onClick],
+    [onClick]
   )
 
   return (
@@ -48,7 +51,7 @@ export const CalendarDayView = ({
           (day.getDate() > 24 && day.getDay() === 0),
         [`${CLASS_NAME}__days-day--firstdown`]:
           (day.getDate() === length && day.getDay() === 1) ||
-          (day.getDate() > 24 && day.getDay() === 1),
+          (day.getDate() > 24 && day.getDay() === 1)
       })}
       disabled={disabled}
       onClick={handleSelect}
