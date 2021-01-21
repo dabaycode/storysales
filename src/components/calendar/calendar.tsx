@@ -46,6 +46,7 @@ export const Calendar = ({
 
   const handleChangeTime = useCallback(
     ({ minutes, hours }: CalendarTimeType) => {
+      console.log({ minutes, hours })
       const newDate = getDate
       getDate.setMinutes(minutes)
       getDate.setHours(hours)
