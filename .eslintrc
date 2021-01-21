@@ -15,7 +15,7 @@
         "singleQuote": true,
         "trailingComma": "none",
         "useTabs": false,
-        "printWidth": 80
+        "printWidth": 100
       }
     ],
     "@typescript-eslint/no-var-requires": 0,

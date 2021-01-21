@@ -6,7 +6,7 @@ export const Locale = (inDate: string | Date) => {
     year: 'numeric',
     month: 'numeric',
     day: 'numeric',
-    timeZone: 'UTC',
+    timeZone: 'UTC'
   }
   return dt.toLocaleDateString('en', options)
 }

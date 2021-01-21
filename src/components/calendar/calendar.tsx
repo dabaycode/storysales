@@ -1,7 +1,7 @@
 import React, { useCallback, useMemo, useRef, useState } from 'react'
 import classNames from 'classnames/bind'
 import { CalendarTimeType, Months, WeekDays } from './types'
-import { CalendarDayView } from './_components/calendar-day-view'
+import { CalendarDayView } from './_components/CalendarDayView'
 import './Calendar.scss'
 import { getAllDaysInMonth } from './_utils/all-days-in-month'
 import { CalendarHeader } from './_components/calendar-header'
@@ -18,21 +18,14 @@ type PropsType = {
   withTime?: boolean
 }
 
-export const Calendar = ({
-  disabled = false,
-  id,
-  onClick,
-  value,
-  withTime = false
-}: PropsType) => {
+export const Calendar = ({ disabled = false, id, onClick, value, withTime = false }: PropsType) => {
   const [getDate, setDate] = useState(new Date(value))
   const now = new Date()
   now.setHours(0, 0, 0, 0)
 
-  const month: string = useMemo(
-    () => `${Months[getDate.getMonth()]} ${getDate.getFullYear()}`,
-    [getDate]
-  )
+  const month: string = useMemo(() => `${Months[getDate.getMonth()]} ${getDate.getFullYear()}`, [
+    getDate
+  ])
 
   const handlePrevMonth = useCallback(() => {
     const prevMont = getDate.setMonth(getDate.getMonth() - 1)
@@ -44,9 +37,24 @@ export const Calendar = ({
     setDate(new Date(nextMont))
   }, [getDate])
 
+  const handleChangeDate = useCallback(
+    ({ minutes, hours }: CalendarTimeType) => {
+      const newDate = getDate
+      getDate.setMinutes(minutes)
+      getDate.setHours(hours)
+      setDate(new Date(newDate))
+
+      if (withTime) {
+        onClick()
+      } else {
+        onClick()
+      }
+    },
+    [getDate]
+  )
+
   const handleChangeTime = useCallback(
     ({ minutes, hours }: CalendarTimeType) => {
-      console.log({ minutes, hours })
       const newDate = getDate
       getDate.setMinutes(minutes)
       getDate.setHours(hours)
@@ -59,9 +67,7 @@ export const Calendar = ({
 
   const prevfirstDayOnWeek = Array.from({
     length:
-      allDaysInMonth[0] && allDaysInMonth[0].getDay() === 0
-        ? 6
-        : allDaysInMonth[0].getDay() - 1
+      allDaysInMonth[0] && allDaysInMonth[0].getDay() === 0 ? 6 : allDaysInMonth[0].getDay() - 1
   })
 
   const prevlastDayPrevMonth = new Date(
@@ -70,13 +76,16 @@ export const Calendar = ({
     0
   )
 
-  const firstDayNextMonth = new Date(
-    allDaysInMonth[0].getFullYear(),
-    allDaysInMonth[0].getMonth() + 1,
-    1
+  const firstDayNextMonth = useMemo(
+    () => new Date(allDaysInMonth[0].getFullYear(), allDaysInMonth[0].getMonth() + 1, 1),
+    [allDaysInMonth]
   )
 
-  const nextfirstDayOnWeek = getDaysOfNextMonth(firstDayNextMonth)
+  const nextfirstDayOnWeek = useMemo(() => getDaysOfNextMonth(firstDayNextMonth), [
+    firstDayNextMonth
+  ])
+
+  console.log('value', value)
 
   return (
     <div
@@ -86,11 +95,7 @@ export const Calendar = ({
       id={id}
     >
       <div className={cn(`${CLASS_NAME}__month`)}>
-        <CalendarHeader
-          month={month}
-          onNextMonth={handleNextMonth}
-          onPrevMonth={handlePrevMonth}
-        />
+        <CalendarHeader month={month} onNextMonth={handleNextMonth} onPrevMonth={handlePrevMonth} />
 
         <div className={cn(`${CLASS_NAME}__week`)}>
           {WeekDays.map((dayName, key) => (
@@ -107,12 +112,8 @@ export const Calendar = ({
 
         <div className={cn(`${CLASS_NAME}__days`)}>
           {prevfirstDayOnWeek.map((el, index) => (
-            <button
-              className={cn(`${CLASS_NAME}__days-day-empty`)}
-              type="button"
-            >
-              {prevlastDayPrevMonth.getDate() -
-                (prevfirstDayOnWeek.length - index - 1)}
+            <button className={cn(`${CLASS_NAME}__days-day-empty`)} type="button">
+              {prevlastDayPrevMonth.getDate() - (prevfirstDayOnWeek.length - index - 1)}
             </button>
           ))}
           {allDaysInMonth.map((day, index) => (
@@ -127,10 +128,7 @@ export const Calendar = ({
             />
           ))}
           {nextfirstDayOnWeek.map((el, index) => (
-            <button
-              className={cn(`${CLASS_NAME}__days-day-empty`)}
-              type="button"
-            >
+            <button className={cn(`${CLASS_NAME}__days-day-empty`)} type="button">
               {index + 1}
             </button>
           ))}
