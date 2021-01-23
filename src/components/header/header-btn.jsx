@@ -1,29 +1,28 @@
-import React from 'react';
-import PropTypes from 'prop-types';
-import classNames from 'classnames';
-import Button from 'components/button/button';
+import React from 'react'
+import PropTypes from 'prop-types'
+import classNames from 'classnames'
+import { Button } from 'components/button'
 
 const HeaderBtn = ({ className, color, children, ...props }) => {
   const headerButtonClasses = classNames('header-btn py-0 shadow-none', className)
 
   return (
-    <Button {...props} className={headerButtonClasses} color={color} size="xs" uppercase>{children}</Button>
-  );
-};
+    <Button {...props} className={headerButtonClasses} color={color} size="xs" uppercase>
+      {children}
+    </Button>
+  )
+}
 
 HeaderBtn.propTypes = {
-  children: PropTypes.oneOfType([
-    PropTypes.arrayOf(PropTypes.node),
-    PropTypes.node,
-  ]),
+  children: PropTypes.oneOfType([PropTypes.arrayOf(PropTypes.node), PropTypes.node]),
   className: PropTypes.string,
-  color: PropTypes.string,
-};
+  color: PropTypes.string
+}
 
 HeaderBtn.defaultProps = {
   children: null,
   className: '',
-  color: 'dark',
-};
+  color: 'dark'
+}
 
-export default HeaderBtn;
+export default HeaderBtn

@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { Form, Row, Col } from 'reactstrap'
 import Layout from 'components/layout/layout'
 import Input from 'components/input/input'
-import Button from 'components/button/button'
+import { Button }  from 'components/button'
 import { TabContainer } from 'components/tab/index'
 import { FormGroup, FormLabel as Label, FormText } from 'components/form/index'
 import { AppsTable, TeamsTable, InvationsTable, DevicesTable } from 'components/tables/index'

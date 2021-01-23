@@ -2,7 +2,7 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import classNames from 'classnames';
 import { Form } from 'reactstrap';
-import Button from 'components/button/button';
+import { Button }  from 'components/button';
 import Input from 'components/input/input';
 import { FormGroup, FormLabel as Label, FormText } from 'components/form/index';
 

@@ -21,14 +21,9 @@
     border: none;
     cursor: pointer;
 
-    &:focus {
-      outline: none;
-    }
-
     &--selected {
       border-radius: 5px;
       border: 1px solid #fff731;
-      outline: none;
     }
   }
 }

@@ -34,16 +34,8 @@ export const CalendarTime = memo(({ minutes, hours, onChange }: PropsType) => {
 
   return (
     <div className={cn(`${CLASS_NAME}`)}>
-      <CalendarTimeSelect
-        onChange={handleChangeHours}
-        options={hoursOptions}
-        value={hours}
-      />
-      <CalendarTimeSelect
-        onChange={handleChangeMinutes}
-        options={minutesOptions}
-        value={minutes}
-      />
+      <CalendarTimeSelect onClick={handleChangeHours} options={hoursOptions} value={hours} />
+      <CalendarTimeSelect onClick={handleChangeMinutes} options={minutesOptions} value={minutes} />
     </div>
   )
 })

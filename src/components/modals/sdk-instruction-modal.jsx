@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Form, Row } from 'reactstrap'
 import { Modal, ModalAlert, ModalText, ModalHeader, ModalFooter, ModalContainer } from 'components/modal/index'
-import Button from 'components/button/button'
+import { Button }  from 'components/button'
 import AppButtons from 'components/buttons/app-buttons'
 import { CopyInput } from 'components/input/index'
 import { TabContainer } from 'components/tab/index'

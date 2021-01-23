@@ -3,7 +3,7 @@ import PropTypes from 'prop-types';
 import classNames from 'classnames'
 import { Row, Col } from 'reactstrap';
 import Modal from 'components/modal/modal';
-import Button from 'components/button/button';
+import { Button }  from 'components/button';
 import {
   LoginForm,
   SignupForm,

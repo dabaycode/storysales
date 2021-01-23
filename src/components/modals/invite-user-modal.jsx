@@ -1,10 +1,10 @@
-import React from 'react';
+import React from 'react'
 import { Form, CustomInput, Row } from 'reactstrap'
-import { FormGroup, FormLabel as Label } from 'components/form/index';
+import { FormGroup, FormLabel as Label } from 'components/form/index'
 import { Modal, ModalContainer, ModalHeader, ModalTitle } from 'components/modal/index'
-import { Button } from 'components/button/index'
-import { Input } from 'components/input/index';
-import Icon from 'components/icon/icon';
+import { Button } from 'components/button'
+import { Input } from 'components/input/index'
+import Icon from 'components/icon/icon'
 
 const InviteUserModal = ({ ...props }) => (
   // const reactTags = React.createRef()
@@ -40,28 +40,35 @@ const InviteUserModal = ({ ...props }) => (
           <ModalTitle>Invite user</ModalTitle>
         </ModalHeader>
         <FormGroup>
-          <Label>
-            Email
-          </Label>
-          <Input type="text" placeholder="Enter email" color="black" />
+          <Label>Email</Label>
+          <Input color="black" placeholder="Enter email" type="text" />
         </FormGroup>
         <div className="d-flex flex-nowrap align-items-center mb-1_25">
           <Icon className="mr-0_375 w-1_125 h-1_125" name="unlock" />
           <h4 className="h4 text-truncate">Select role</h4>
         </div>
         <FormGroup>
-          <Row xs={12} noGutters className="gy-0_875">
+          <Row className="gy-0_875" noGutters xs={12}>
             <div className="d-flex flex-column">
-              <CustomInput type="radio" label="Account owner" id="c1" htmlFor="c1" />
-              <small className="text-sm mt-0_625">An account owner creates, edits and publishes any story & story group in the account and app(s). She can add new apps to the account.</small>
+              <CustomInput htmlFor="c1" id="c1" label="Account owner" type="radio" />
+              <small className="text-sm mt-0_625">
+                An account owner creates, edits and publishes any story & story group in the account
+                and app(s). She can add new apps to the account.
+              </small>
             </div>
             <div className="d-flex flex-column">
-              <CustomInput type="radio" label="App admin" id="c2" htmlFor="c2" />
-              <small className="text-sm mt-0_625">An app owner edits and publishes stories & story groups and see overall reports in her own app(s). She CANNOT add an app to the account.</small>
+              <CustomInput htmlFor="c2" id="c2" label="App admin" type="radio" />
+              <small className="text-sm mt-0_625">
+                An app owner edits and publishes stories & story groups and see overall reports in
+                her own app(s). She CANNOT add an app to the account.
+              </small>
             </div>
             <div className="d-flex flex-column">
-              <CustomInput type="radio" label="Story creator" id="c3" htmlFor="c3" />
-              <small className="text-sm mt-0_625">A story creator creates and edits her own stories & story groups but CANNOT activate them. She can see reports of her own stories & story groups. </small>
+              <CustomInput htmlFor="c3" id="c3" label="Story creator" type="radio" />
+              <small className="text-sm mt-0_625">
+                A story creator creates and edits her own stories & story groups but CANNOT activate
+                them. She can see reports of her own stories & story groups.{' '}
+              </small>
             </div>
           </Row>
         </FormGroup>
@@ -88,14 +95,14 @@ const InviteUserModal = ({ ...props }) => (
           }}
           />
           */}
-          <Input type="text" color="black" />
+          <Input color="black" type="text" />
         </FormGroup>
         <div className="mt-1_25">
-          <Button color="primary" text="Invite user" block />
+          <Button block color="primary" text="Invite user" />
         </div>
       </Form>
     </ModalContainer>
   </Modal>
-);
+)
 
-export default InviteUserModal;
+export default InviteUserModal

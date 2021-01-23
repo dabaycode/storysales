@@ -50,7 +50,7 @@ export const Calendar = ({ disabled = false, id, onClick, value, withTime = fals
         onClick()
       }
     },
-    [getDate]
+    [getDate, onClick, withTime]
   )
 
   const handleChangeTime = useCallback(
@@ -65,10 +65,11 @@ export const Calendar = ({ disabled = false, id, onClick, value, withTime = fals
 
   const allDaysInMonth = useMemo(() => getAllDaysInMonth(getDate), [getDate])
 
-  const prevfirstDayOnWeek = Array.from({
-    length:
-      allDaysInMonth[0] && allDaysInMonth[0].getDay() === 0 ? 6 : allDaysInMonth[0].getDay() - 1
-  })
+  const prevfirstDayOnWeek = new Array(
+    allDaysInMonth[0] && allDaysInMonth[0].getDay() === 0 ? 6 : allDaysInMonth[0].getDay() - 1
+  )
+    .fill(1)
+    .map((item, index) => item + index)
 
   const prevlastDayPrevMonth = new Date(
     allDaysInMonth[0].getFullYear(),
@@ -84,8 +85,6 @@ export const Calendar = ({ disabled = false, id, onClick, value, withTime = fals
   const nextfirstDayOnWeek = useMemo(() => getDaysOfNextMonth(firstDayNextMonth), [
     firstDayNextMonth
   ])
-
-  console.log('value', value)
 
   return (
     <div
@@ -112,7 +111,7 @@ export const Calendar = ({ disabled = false, id, onClick, value, withTime = fals
 
         <div className={cn(`${CLASS_NAME}__days`)}>
           {prevfirstDayOnWeek.map((el, index) => (
-            <button className={cn(`${CLASS_NAME}__days-day-empty`)} type="button">
+            <button key={el} className={cn(`${CLASS_NAME}__days-day-empty`)} type="button">
               {prevlastDayPrevMonth.getDate() - (prevfirstDayOnWeek.length - index - 1)}
             </button>
           ))}
@@ -128,7 +127,7 @@ export const Calendar = ({ disabled = false, id, onClick, value, withTime = fals
             />
           ))}
           {nextfirstDayOnWeek.map((el, index) => (
-            <button className={cn(`${CLASS_NAME}__days-day-empty`)} type="button">
+            <button key={el} className={cn(`${CLASS_NAME}__days-day-empty`)} type="button">
               {index + 1}
             </button>
           ))}
