@@ -16,7 +16,7 @@ export const HomePage = memo(() => {
 
   return (
     <Layout center>
-      <Calendar onChange={handleChange} value={date} withTime />
+      {/* <Calendar onChange={handleChange} value={date} withTime /> */}
       <nav>
         <ul>
           {pages.map((item) => (
@@ -28,9 +28,9 @@ export const HomePage = memo(() => {
           ))}
         </ul>
       </nav>
-      {/* <div style={{ width: '300px', height: '400px' }}>
-        <Datepicker id="test" onChange={handleChange} value={date} />
-      </div> */}
+      <div style={{ width: '300px', height: '400px' }}>
+        <Datepicker id="test" lang="ru" onChange={handleChange} value={date} />
+      </div>
     </Layout>
   );
 });

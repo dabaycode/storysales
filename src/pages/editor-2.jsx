@@ -1,13 +1,13 @@
-import React from 'react'
-import classNames from 'classnames'
-import { ButtonGroup } from 'reactstrap'
-import Layout from 'components/layout/layout'
-import { Header, HeaderBtn } from 'components/header/index'
-import { Input } from 'components/input/index'
-import Icon from 'components/icon/icon'
-import { Button, SwitchButton } from 'components/button'
-import { FontDropdown, FontSizeDropdown } from 'components/dropdowns/index'
-import './box.scss'
+import React from 'react';
+import classNames from 'classnames';
+import { ButtonGroup } from 'reactstrap';
+import Layout from 'components/layout/layout';
+import { Header, HeaderBtn } from 'components/header/index';
+import { Input } from 'components/input/index';
+import Icon from 'components/icon/icon';
+import { Button, SwitchButton } from 'components/button';
+import { FontDropdown, FontSizeDropdown } from 'components/dropdowns/index';
+import './box.scss';
 
 const EditorPage = () => {
   const HeaderComponent = () => (
@@ -26,18 +26,18 @@ const EditorPage = () => {
         </div>
       </Header>
     </>
-  )
+  );
 
-  const boxContainerClasses = classNames('box-container p-1_25 bg-dark rounded my-1')
-  const boxWrapperClasses = classNames('box-wrapper d-grid gap-0_75')
+  const boxContainerClasses = classNames('box-container p-1_25 bg-dark rounded my-1');
+  const boxWrapperClasses = classNames('box-wrapper d-grid gap-0_75');
   const boxLineClasses = classNames(
     'd-grid gap-0_75 flex-nowrap grid-cols-auto justify-content-start'
-  )
+  );
 
-  const boxHowClasses = classNames(boxContainerClasses, 'box-how')
-  const boxSaleClasses = classNames(boxContainerClasses, 'box-sale')
-  const boxQuestionClasses = classNames(boxContainerClasses, 'box-question')
-  const boxTalkClasses = classNames(boxContainerClasses, 'box-talk')
+  const boxHowClasses = classNames(boxContainerClasses, 'box-how');
+  const boxSaleClasses = classNames(boxContainerClasses, 'box-sale');
+  const boxQuestionClasses = classNames(boxContainerClasses, 'box-question');
+  const boxTalkClasses = classNames(boxContainerClasses, 'box-talk');
 
   return (
     <Layout contentClassName="py-0" header={HeaderComponent} isHeader isSidemenu isSubmenu>
@@ -319,7 +319,7 @@ const EditorPage = () => {
         </div>
       </div>
     </Layout>
-  )
-}
+  );
+};
 
-export default EditorPage
+export default EditorPage;
