@@ -1,17 +1,17 @@
-import React, { memo, useState } from 'react'
-import { Link } from 'react-router-dom'
-import Layout from 'components/layout/layout'
-import { Calendar } from 'components/calendar'
-import { Datepicker } from 'components/datepicker'
-import { pages } from './_constants'
+import React, { memo, useState } from 'react';
+import { Link } from 'react-router-dom';
+import Layout from 'components/layout/layout';
+import { Calendar } from 'components/calendar';
+import { Datepicker } from 'components/datepicker';
+import { pages } from './_constants';
 
 export const HomePage = memo(() => {
-  const [date, setDate] = useState(new Date())
+  const [date, setDate] = useState(new Date());
 
   const handleChange = (params) => {
-    console.log('handleChange', params.value)
-    setDate(params.value)
-  }
+    console.log('handleChange', params.value);
+    setDate(params.value);
+  };
 
   return (
     <Layout center>
@@ -31,5 +31,5 @@ export const HomePage = memo(() => {
         <Datepicker id="test" onChange={handleChange} value={date} />
       </div>
     </Layout>
-  )
-})
+  );
+});
