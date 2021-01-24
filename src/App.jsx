@@ -1,7 +1,7 @@
 import React from 'react';
 import { BrowserRouter as Router, Switch, Route } from 'react-router-dom';
 import { HomePage } from 'pages/HomePage';
-import LoginPage from 'pages/login';
+import { LoginPage } from 'pages/LoginPage';
 import SignupPage from 'pages/signup';
 import NewPasswordPage from 'pages/new-password';
 import ResetPasswordPage from 'pages/reset-password';

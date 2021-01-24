@@ -1,8 +1,8 @@
 import React from 'react';
 import classNames from 'classnames';
 import { ButtonGroup } from 'reactstrap';
-import Layout from 'components/layout/layout';
-import { Header, HeaderBtn } from 'components/header/index';
+import { Layout } from 'components/layout';
+import { Header, HeaderButton } from 'components/header';
 import { Input } from 'components/input/index';
 import Icon from 'components/icon/icon';
 import { Button, SwitchButton } from 'components/button';
@@ -14,15 +14,15 @@ const EditorPage = () => {
     <>
       <Header>
         <div className="header-actions">
-          <HeaderBtn href="/dashboard" iconName="chevron-left" tag="a" text="Back" />
-          <HeaderBtn iconName="ru" iconVariant="flag" text="Russian" />
+          <HeaderButton href="/dashboard" iconName="chevron-left" tag="a" text="Back" />
+          <HeaderButton iconName="ru" iconVariant="flag" text="Russian" />
         </div>
         <div className="header-actions">
-          <HeaderBtn avatar="http://placehold.it/24x24" text="Group 1" />
+          <HeaderButton avatar="http://placehold.it/24x24" text="Group 1" />
         </div>
         <div className="header-actions">
-          <HeaderBtn text="Cancel" />
-          <HeaderBtn color="primary" iconName="save" text="Save" />
+          <HeaderButton text="Cancel" />
+          <HeaderButton color="primary" iconName="save" text="Save" />
         </div>
       </Header>
     </>

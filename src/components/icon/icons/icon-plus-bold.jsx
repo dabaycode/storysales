@@ -1,32 +1,25 @@
-import React from "react"
-import PropTypes from "prop-types"
+import React from 'react';
+import PropTypes from 'prop-types';
 
 const IconPlusBold = ({ className }) => (
   <svg
-    width={18}
+    className={className}
     height={18}
     viewBox="0 0 18 18"
+    width={18}
     xmlns="http://www.w3.org/2000/svg"
-    className={className}
   >
-    <rect y={7.714} width={18} height={2.571} rx={1.286} />
-    <rect
-      x={7.714}
-      y={18}
-      width={18}
-      height={2.571}
-      rx={1.286}
-      transform="rotate(-90 7.714 18)"
-    />
+    <rect height={2.571} rx={1.286} width={18} y={7.714} />
+    <rect height={2.571} rx={1.286} transform="rotate(-90 7.714 18)" width={18} x={7.714} y={18} />
   </svg>
-)
+);
 
 IconPlusBold.propTypes = {
-  className: PropTypes.string,
+  className: PropTypes.string
 };
 
 IconPlusBold.defaultProps = {
-  className: '',
+  className: ''
 };
 
-export default IconPlusBold
+export default IconPlusBold;

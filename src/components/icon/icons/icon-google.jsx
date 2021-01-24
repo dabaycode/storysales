@@ -1,14 +1,14 @@
-import React from "react"
-import PropTypes from "prop-types";
+import React from 'react';
+import PropTypes from 'prop-types';
 
 const IconGoogle = ({ className }) => (
   <svg
-    width={24}
+    className={className}
+    fill="none"
     height={24}
     viewBox="0 0 24 24"
-    fill="none"
+    width={24}
     xmlns="http://www.w3.org/2000/svg"
-    className={className}
   >
     <g clipPath="url(#prefix__clip0)">
       <path
@@ -30,18 +30,18 @@ const IconGoogle = ({ className }) => (
     </g>
     <defs>
       <clipPath id="prefix__clip0">
-        <path fill="#fff" d="M0 0h24v24H0z" />
+        <path d="M0 0h24v24H0z" fill="#fff" />
       </clipPath>
     </defs>
   </svg>
-)
+);
 
 IconGoogle.propTypes = {
-  className: PropTypes.string,
+  className: PropTypes.string
 };
 
 IconGoogle.defaultProps = {
-  className: '',
+  className: ''
 };
 
-export default IconGoogle
+export default IconGoogle;

@@ -1,6 +1,6 @@
 import React, { memo, useCallback, useState } from 'react';
 import { Link } from 'react-router-dom';
-import Layout from 'components/layout/layout';
+import { Layout } from 'components/layout';
 import { Calendar } from 'components/calendar';
 import { Datepicker } from 'components/datepicker';
 import { pages } from './_constants';

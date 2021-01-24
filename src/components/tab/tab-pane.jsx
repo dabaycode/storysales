@@ -1,10 +1,10 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import classNames from 'classnames';
-import './tab-container.scss'
+import './tab-container.scss';
 
-const TabContainer = ({ className, children, ...props }) => {
-  const tabClasses = classNames('tab-container', className)
+export const TabContainer = ({ className, children, ...props }) => {
+  const tabClasses = classNames('tab-container', className);
 
   return (
     <div className={tabClasses} {...props}>
@@ -14,15 +14,10 @@ const TabContainer = ({ className, children, ...props }) => {
 };
 
 TabContainer.propTypes = {
-  children: PropTypes.oneOfType([
-    PropTypes.arrayOf(PropTypes.node),
-    PropTypes.node
-  ]).isRequired,
-  className: PropTypes.string,
+  children: PropTypes.oneOfType([PropTypes.arrayOf(PropTypes.node), PropTypes.node]).isRequired,
+  className: PropTypes.string
 };
 
 TabContainer.defaultProps = {
-  className: '',
+  className: ''
 };
-
-export default TabContainer;
