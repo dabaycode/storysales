@@ -1,16 +1,16 @@
-import React from 'react'
-import { CustomInput } from 'reactstrap'
-import { Button } from './button'
+import React from 'react';
+import { CustomInput } from 'reactstrap';
+import { Button } from './button';
 
 type PropTypes = {
-  className: string
-  color: string
-  id: string
-  name: string
-  label: string
-  disabled: boolean
-  size: string
-}
+  className: string;
+  color: string;
+  id: string;
+  name: string;
+  label: string;
+  disabled: boolean;
+  size: string;
+};
 
 export const SwitchButton = ({
   className = '',
@@ -25,4 +25,4 @@ export const SwitchButton = ({
   <Button className={className} color={color} disabled={disabled} size={size} tag="div">
     <CustomInput disabled={disabled} id={id} label={label} name={name} type="switch" {...props} />
   </Button>
-)
+);

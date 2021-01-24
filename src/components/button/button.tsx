@@ -1,25 +1,25 @@
-import React from 'react'
-import classNames from 'classnames'
-import { Button as ButtonReactstrap } from 'reactstrap'
-import Icon from 'components/icon/icon'
-import './button.scss'
+import React from 'react';
+import classNames from 'classnames';
+import { Button as ButtonReactstrap } from 'reactstrap';
+import Icon from 'components/icon/icon';
+import './button.scss';
 
 type PropTypes = {
-  children: any
-  text?: string
-  iconName?: string
-  avatar?: string
-  iconClassName?: string
-  iconPosition?: string
-  iconVariant?: string
-  size?: string
-  onlyIcon?: boolean
-  disabled?: boolean
-  uppercase?: boolean
-  className?: string
-  color: string
-  tag?: any
-}
+  children: any;
+  text?: string;
+  iconName?: string;
+  avatar?: string;
+  iconClassName?: string;
+  iconPosition?: string;
+  iconVariant?: string;
+  size?: string;
+  onlyIcon?: boolean;
+  disabled?: boolean;
+  uppercase?: boolean;
+  className?: string;
+  color: string;
+  tag?: any;
+};
 
 export const Button = ({
   children = null,
@@ -36,11 +36,11 @@ export const Button = ({
   color = 'white',
   ...props
 }: PropTypes) => {
-  const hasIcon = !!iconName
-  const hasAvatar = !!avatar
-  const hasText = !!text
-  const validOnlyIcon = hasIcon && (onlyIcon || !hasText)
-  const validWithIcon = hasIcon && hasText && !onlyIcon
+  const hasIcon = !!iconName;
+  const hasAvatar = !!avatar;
+  const hasText = !!text;
+  const validOnlyIcon = hasIcon && (onlyIcon || !hasText);
+  const validWithIcon = hasIcon && hasText && !onlyIcon;
 
   const buttonClasses = classNames(
     'text-truncate d-inline-flex align-items-center justify-content-center position-relative flex-nowrap py-0',
@@ -56,13 +56,13 @@ export const Button = ({
       'btn-icon-right': hasIcon && iconPosition === 'right'
     },
     className
-  )
+  );
 
-  const iconWrapperClasses = 'btn-icon-wrapper d-flex align-items-center justify-content-center'
+  const iconWrapperClasses = 'btn-icon-wrapper d-flex align-items-center justify-content-center';
 
-  const iconClasses = classNames('btn-icon', iconClassName)
+  const iconClasses = classNames('btn-icon', iconClassName);
 
-  const avatarClasses = 'w-1_5 h-1_5 object-cover rounded-circle mr-0_5'
+  const avatarClasses = 'w-1_5 h-1_5 object-cover rounded-circle mr-0_5';
 
   const textClasses = classNames('text-truncate btn-text', {
     'text-lg': size === 'lg',
@@ -71,7 +71,7 @@ export const Button = ({
     'text-xs': !uppercase && size === 'xs',
     'text-button-uppercase': uppercase,
     'sr-only': validOnlyIcon
-  })
+  });
 
   return (
     <ButtonReactstrap className={buttonClasses} color={color} {...props}>
@@ -84,5 +84,5 @@ export const Button = ({
       {hasText && <span className={textClasses}>{text}</span>}
       {children}
     </ButtonReactstrap>
-  )
-}
+  );
+};
