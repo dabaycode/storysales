@@ -1,12 +1,15 @@
 import React from 'react';
-import PropTypes from 'prop-types';
 import classNames from 'classnames';
 import { Form, CustomInput } from 'reactstrap';
 import { Button } from 'components/button';
 import { Input, PasswordInput } from 'components/input/index';
 import { FormGroup, FormLabel as Label, FormAlert } from 'components/form';
 
-const FormComponent = ({ className }) => {
+type PropsType = {
+  className?: string;
+};
+
+export const SignupForm = ({ className = '' }: PropsType) => {
   const formClasses = classNames('register-form', className);
 
   return (
@@ -40,9 +43,8 @@ const FormComponent = ({ className }) => {
             label={
               <span className="text-primary">
                 <span>↪ </span>
-{' '}
-Can&apos;t click this label to check!
-</span>
+                <span>Can&apos;t click this label to check!</span>
+              </span>
             }
             type="checkbox"
           />
@@ -55,13 +57,3 @@ Can&apos;t click this label to check!
     </Form>
   );
 };
-
-FormComponent.propTypes = {
-  className: PropTypes.string
-};
-
-FormComponent.defaultProps = {
-  className: ''
-};
-
-export default FormComponent;

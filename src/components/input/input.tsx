@@ -27,6 +27,7 @@ type PropsType = {
   placeholder?: string;
   required?: boolean;
   size?: string;
+  text?: string;
   type?: InputType;
   value?: any;
 };

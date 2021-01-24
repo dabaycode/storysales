@@ -3,7 +3,7 @@ import classNames from 'classnames';
 import { Row, Col } from 'reactstrap';
 import { Modal } from 'components/modal';
 import { Button } from 'components/button';
-import { LoginForm, SignupForm, NewPasswordForm, ResetPasswordForm } from './forms/index';
+import { LoginForm, SignupForm, NewPasswordForm, ResetPasswordForm } from './forms';
 
 const variants = {
   LOGIN: 'login',

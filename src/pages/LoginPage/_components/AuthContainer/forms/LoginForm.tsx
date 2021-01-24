@@ -1,12 +1,15 @@
 import React from 'react';
-import PropTypes from 'prop-types';
 import classNames from 'classnames';
 import { Form } from 'reactstrap';
 import { Button } from 'components/button';
 import { Input } from 'components/input';
 import { FormGroup, FormLabel as Label } from 'components/form';
 
-const FormComponent = ({ className }) => {
+type PropsType = {
+  className?: string;
+};
+
+export const LoginForm = ({ className = '' }: PropsType) => {
   const formClasses = classNames('login-form', className);
 
   return (
@@ -33,13 +36,3 @@ const FormComponent = ({ className }) => {
     </Form>
   );
 };
-
-FormComponent.propTypes = {
-  className: PropTypes.string
-};
-
-FormComponent.defaultProps = {
-  className: ''
-};
-
-export default FormComponent;

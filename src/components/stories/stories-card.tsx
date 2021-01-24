@@ -1,5 +1,4 @@
 import React from 'react';
-import PropTypes from 'prop-types';
 import classNames from 'classnames';
 import Icon from 'components/icon/icon';
 import { Button } from 'components/button';
@@ -13,7 +12,17 @@ const variants = {
   DEFAULT: 'default'
 };
 
-export const StoriesCard = ({ variant, editor, className }) => {
+type PropsType = {
+  variant?: string;
+  editor?: boolean | string;
+  className?: string;
+};
+
+export const StoriesCard = ({
+  variant = variants.DEFAULT,
+  editor = false,
+  className = ''
+}: PropsType) => {
   const isAdd = variant === variants.ADD;
   const isText = variant === variants.TEXT;
   const isDefault = variant === variants.DEFAULT;
@@ -155,16 +164,4 @@ export const StoriesCard = ({ variant, editor, className }) => {
       </div>
     </div>
   );
-};
-
-StoriesCard.propTypes = {
-  variant: PropTypes.string,
-  editor: PropTypes.bool,
-  className: PropTypes.string
-};
-
-StoriesCard.defaultProps = {
-  variant: variants.DEFAULT,
-  editor: false,
-  className: ''
 };

@@ -3,45 +3,45 @@ import IconView from './icon-view';
 import IconToken from './icon-token';
 import IconUrl from './icon-url';
 import IconCopy from './icon-copy';
-import IconCopy2 from './icon-copy-2'
-import IconQuestion from './icon-question'
-import IconStorySdk from './icon-story-sdk'
-import IconUnlock from './icon-unlock'
-import IconPlus from './icon-plus'
-import IconPlusBold from './icon-plus-bold'
-import IconMore from './icon-more'
-import IconDelete from './icon-delete'
-import IconRefresh from './icon-refresh'
-import IconApple from './icon-apple'
-import IconAndroid from './icon-android'
-import IconSend from './icon-send'
-import IconImg from './icon-img'
-import IconCalendar from './icon-calendar'
-import IconChevronLeft from './icon-chevron-left'
-import IconChevronRight from './icon-chevron-right'
-import IconChart from './icon-chart'
-import IconSettings from './icon-settings'
-import IconCaret from './icon-caret'
-import IconTool from './icon-tool'
-import IconSave from './icon-save'
-import IconFlagRu from './icon-flag-ru'
-import IconText1 from './icon-text-1'
-import IconText2 from './icon-text-2'
-import IconLightning from './icon-lightning'
-import IconSticker from './icon-sticker'
-import IconRectangle from './icon-rectangle'
-import IconEllipse from './icon-ellipse'
-import IconChevronCircleUp from './icon-chevron-circle-up'
-import IconBlank from './icon-blank'
-import IconUnsplash from './icon-unsplash'
-import IconYoutube from './icon-youtube'
-import IconGrid from './icon-grid'
-import IconCheckCircle from './icon-check-circle'
-import IconACircle from './icon-a-circle'
-import IconBCircle from './icon-b-circle'
-import IconAlignLeft from './icon-align-left'
-import IconAlignCenter from './icon-align-center'
-import IconAlignRight from './icon-align-right'
+import IconCopy2 from './icon-copy-2';
+import IconQuestion from './icon-question';
+import IconStorySdk from './icon-story-sdk';
+import IconUnlock from './icon-unlock';
+import IconPlus from './icon-plus';
+import IconPlusBold from './icon-plus-bold';
+import IconMore from './icon-more';
+import IconDelete from './icon-delete';
+import IconRefresh from './icon-refresh';
+import IconApple from './icon-apple';
+import IconAndroid from './icon-android';
+import IconSend from './icon-send';
+import IconImg from './icon-img';
+import IconCalendar from './icon-calendar';
+import IconChevronLeft from './icon-chevron-left';
+import IconChevronRight from './icon-chevron-right';
+import IconChart from './icon-chart';
+import IconSettings from './icon-settings';
+import IconCaret from './icon-caret';
+import IconTool from './icon-tool';
+import IconSave from './icon-save';
+import IconFlagRu from './icon-flag-ru';
+import IconText1 from './icon-text-1';
+import IconText2 from './icon-text-2';
+import IconLightning from './icon-lightning';
+import IconSticker from './icon-sticker';
+import IconRectangle from './icon-rectangle';
+import IconEllipse from './icon-ellipse';
+import IconChevronCircleUp from './icon-chevron-circle-up';
+import IconBlank from './icon-blank';
+import IconUnsplash from './icon-unsplash';
+import IconYoutube from './icon-youtube';
+import IconGrid from './icon-grid';
+import IconCheckCircle from './icon-check-circle';
+import IconACircle from './icon-a-circle';
+import IconBCircle from './icon-b-circle';
+import IconAlignLeft from './icon-align-left';
+import IconAlignCenter from './icon-align-center';
+import IconAlignRight from './icon-align-right';
 
 export {
   IconGoogle,
@@ -87,5 +87,5 @@ export {
   IconBCircle,
   IconAlignLeft,
   IconAlignCenter,
-  IconAlignRight,
+  IconAlignRight
 };
