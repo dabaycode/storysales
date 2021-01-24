@@ -1,18 +1,18 @@
-import React from 'react'
-import { BrowserRouter as Router, Switch, Route } from 'react-router-dom'
-import { HomePage } from 'pages/HomePage'
-import LoginPage from 'pages/login'
-import SignupPage from 'pages/signup'
-import NewPasswordPage from 'pages/new-password'
-import ResetPasswordPage from 'pages/reset-password'
-import AddAppPage from 'pages/add-app'
-import AddGroupPage from 'pages/add-group'
-import DashboardPage from 'pages/dashboard'
-import SDKInstructionPage from 'pages/sdk-instruction'
-import SettingsPage from 'pages/settings'
-import EditorPage from 'pages/editor'
-import Editor2Page from 'pages/editor-2'
-import 'assets/scss/app.scss'
+import React from 'react';
+import { BrowserRouter as Router, Switch, Route } from 'react-router-dom';
+import { HomePage } from 'pages/HomePage';
+import LoginPage from 'pages/login';
+import SignupPage from 'pages/signup';
+import NewPasswordPage from 'pages/new-password';
+import ResetPasswordPage from 'pages/reset-password';
+import AddAppPage from 'pages/add-app';
+import AddGroupPage from 'pages/add-group';
+import DashboardPage from 'pages/dashboard';
+import SDKInstructionPage from 'pages/sdk-instruction';
+import SettingsPage from 'pages/settings';
+import EditorPage from 'pages/editor';
+import Editor2Page from 'pages/editor-2';
+import 'assets/scss/app.scss';
 
 function App() {
   return (
@@ -32,7 +32,7 @@ function App() {
         <Route component={DashboardPage} path="/dashboard" />
       </Switch>
     </Router>
-  )
+  );
 }
 
-export default App
+export default App;

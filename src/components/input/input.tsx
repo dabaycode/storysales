@@ -26,6 +26,7 @@ type PropsType = {
   size?: string;
   type?: InputType;
   value?: any;
+  onClick?: () => void;
 };
 
 const InputComponent = forwardRef(

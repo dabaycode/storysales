@@ -1,1 +1,1 @@
-export { Datepicker } from './datepicker'
+export { Datepicker } from './Datepicker';

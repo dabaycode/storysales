@@ -5,6 +5,8 @@ import { FormGroup } from 'reactstrap';
 import Label from 'reactstrap/lib/Label';
 import { Input } from 'components/input/index';
 
+const CLASS_NAME = 'Datepicker';
+
 type PropsType = {
   id: string;
   label: string;
@@ -16,6 +18,7 @@ type PropsType = {
 
 export const Datepicker = ({ id, label, value, onChange, lang = 'en', withTime }: PropsType) => {
   const [isVisible, setIsVisible] = useState(false);
+  const datepickerRef = useRef<HTMLInputElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const selectRef = useRef<HTMLDivElement>(null);
 
@@ -51,39 +54,24 @@ export const Datepicker = ({ id, label, value, onChange, lang = 'en', withTime }
   );
 
   return (
-    <div>
-      <div>
-        <FormGroup>
-          <Label>{label}</Label>
-          <div ref={inputRef}>
-            {/* <Input
-              className="box-input"
-              color="black"
-              iconClassName="text-primary"
-              iconName="calendar"
-              iconPosition="right"
-              onClick={handleOpenClick}
-              type="text"
-              value={inputValue}
-              // color="black"
-              // iconClassName="text"
-              // iconName="calendar"
-              // iconPosition="right"
-            /> */}
-            <Input
-              className="box-input"
-              color="black"
-              iconClassName="text-primary"
-              iconName="calendar"
-              iconPosition="right"
-              type="text"
-              value="OCT 7, 2019 15:39"
-            />
-          </div>
-        </FormGroup>
-      </div>
+    <div ref={datepickerRef} className={CLASS_NAME}>
+      <FormGroup style={{ marginBottom: '0.25rem' }}>
+        <Label>{label}</Label>
+        <div ref={inputRef} className={`${CLASS_NAME}__input`}>
+          <Input
+            className="box-input"
+            color="black"
+            iconClassName="text-primary"
+            iconName="calendar"
+            iconPosition="right"
+            onClick={handleOpenClick}
+            type="text"
+            value={inputValue}
+          />
+        </div>
+      </FormGroup>
       {isVisible && (
-        <div>
+        <div className={`${CLASS_NAME}__dropdown`}>
           <Calendar id={id} onChange={handleSelect} value={value} withTime={withTime} />
         </div>
       )}
