@@ -1,31 +1,26 @@
-import React from "react"
-import PropTypes from "prop-types"
+import React from 'react';
+import PropTypes from 'prop-types';
 
 const IconChevronCircleUp = ({ className }) => (
   <svg
-    width={18}
+    className={className}
+    fill="none"
     height={18}
     viewBox="0 0 18 18"
-    fill="none"
+    width={18}
     xmlns="http://www.w3.org/2000/svg"
-    className={className}
   >
     <circle cx={9} cy={9} r={8.5} stroke="#fff" />
-    <path
-      d="M12 10L9 7l-3 3"
-      strokeWidth={1.2}
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    />
+    <path d="M12 10L9 7l-3 3" strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.2} />
   </svg>
-)
+);
 
 IconChevronCircleUp.propTypes = {
-  className: PropTypes.string,
+  className: PropTypes.string
 };
 
 IconChevronCircleUp.defaultProps = {
-  className: '',
+  className: ''
 };
 
-export default IconChevronCircleUp
+export default IconChevronCircleUp;

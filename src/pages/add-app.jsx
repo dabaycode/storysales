@@ -1,9 +1,8 @@
 import React, { useState } from 'react';
-import Layout from 'components/layout/layout'
-import { AddAppModal } from 'components/modals/index'
-import { Header, HeaderBtn } from 'components/header/index'
-import { UserHeaderDropdown } from 'components/dropdowns/index'
-
+import { Layout } from 'components/layout';
+import { AddAppModal } from 'components/modals/index';
+import { Header, HeaderButton } from 'components/header';
+import { UserHeaderDropdown } from 'components/dropdowns';
 
 const AddAppPage = () => {
   const [addAppModal, setAddAppModal] = useState(false);
@@ -11,18 +10,18 @@ const AddAppPage = () => {
 
   const HeaderComponent = () => (
     <Header>
-      <HeaderBtn iconName="plus" text="Add new app" onClick={toggleAddAppModal} />
+      <HeaderButton iconName="plus" onClick={toggleAddAppModal} text="Add new app" />
       <div className="ml-auto">
         <UserHeaderDropdown />
       </div>
     </Header>
-  )
+  );
 
   return (
-    <Layout isHeader header={HeaderComponent}>
+    <Layout header={HeaderComponent} isHeader>
       <AddAppModal isOpen={addAppModal} toggle={toggleAddAppModal} />
     </Layout>
-  )
+  );
 };
 
 export default AddAppPage;

@@ -45,7 +45,7 @@ import {
   IconBCircle,
   IconAlignLeft,
   IconAlignCenter,
-  IconAlignRight,
+  IconAlignRight
 } from './icons/index';
 
 const icons = {
@@ -76,11 +76,11 @@ const icons = {
   caret: IconCaret,
   tool: IconTool,
   save: IconSave,
-  check: IconCheckCircle,
+  check: IconCheckCircle
 };
 
 const flagIcons = {
-  ru: IconFlagRu,
+  ru: IconFlagRu
 };
 
 const editorIcons = {
@@ -100,10 +100,10 @@ const editorIcons = {
   video: IconYoutube,
   template: IconGrid,
   check: IconCheckCircle,
-  'add': IconPlusBold,
+  add: IconPlusBold,
   'align-left': IconAlignLeft,
   'align-center': IconAlignCenter,
-  'align-right': IconAlignRight,
+  'align-right': IconAlignRight
   // sentiment-dissatisfied
   // sentiment-neutral
   // sentiment-satisfied
@@ -113,16 +113,59 @@ const editorIcons = {
   // whatshot
   // share
   // thumb-down
-}
+};
 
 const variants = {
   DEFAULT: 'default',
   FLAG: 'flag',
-  EDITOR: 'editor',
-}
+  EDITOR: 'editor'
+};
 
-const fillIcons = ['url', 'copy', 'chart', 'question', 'plus', 'plus-bold', 'more', 'apple', 'android', 'caret', 'text-1', 'text-2', 'sticker', 'rectangle', 'unsplash', 'add'];
-const strokeIcons = ['view', 'token', 'unlock', 'copy-2', 'delete', 'refresh', 'send', 'img', 'image', 'calendar', 'chevron-right', 'chevron-left', 'settings', 'tool', 'save', 'lightning', 'ellipse', 'chevron-circle-up', 'swipe-up', 'blank', 'video', 'template', 'align-left', 'align-center', 'align-right'];
+const fillIcons = [
+  'url',
+  'copy',
+  'chart',
+  'question',
+  'plus',
+  'plus-bold',
+  'more',
+  'apple',
+  'android',
+  'caret',
+  'text-1',
+  'text-2',
+  'sticker',
+  'rectangle',
+  'unsplash',
+  'add'
+];
+const strokeIcons = [
+  'view',
+  'token',
+  'unlock',
+  'copy-2',
+  'delete',
+  'refresh',
+  'send',
+  'img',
+  'image',
+  'calendar',
+  'chevron-right',
+  'chevron-left',
+  'settings',
+  'tool',
+  'save',
+  'lightning',
+  'ellipse',
+  'chevron-circle-up',
+  'swipe-up',
+  'blank',
+  'video',
+  'template',
+  'align-left',
+  'align-center',
+  'align-right'
+];
 
 const Icon = ({ name, variant, className }) => {
   const nameClassName = !!name && `icon-${name}`;
@@ -141,29 +184,26 @@ const Icon = ({ name, variant, className }) => {
       IconSVG = icons[name];
   }
 
-  const iconClasses = classNames('icon flex-shrink-0',
+  const iconClasses = classNames(
+    'icon flex-shrink-0',
     className,
     nameClassName,
     fillClassName,
-    strokeClassName,
-  )
-
-  return (
-    <>
-      {IconSVG && <IconSVG className={iconClasses} />}
-    </>
+    strokeClassName
   );
+
+  return <>{IconSVG && <IconSVG className={iconClasses} />}</>;
 };
 
 Icon.propTypes = {
   name: PropTypes.string.isRequired,
   className: PropTypes.string,
-  variant: PropTypes.string,
+  variant: PropTypes.string
 };
 
 Icon.defaultProps = {
   className: '',
-  variant: variants.DEFAULT,
+  variant: variants.DEFAULT
 };
 
 export default Icon;

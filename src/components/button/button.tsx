@@ -5,20 +5,25 @@ import Icon from 'components/icon/icon';
 import './button.scss';
 
 type PropTypes = {
-  children: any;
-  text?: string;
-  iconName?: string;
+  active?: any;
   avatar?: string;
+  block?: any;
+  children?: any;
+  className?: string;
+  href?: string;
+  color?: string;
+  disabled?: boolean;
   iconClassName?: string;
+  iconName?: string;
   iconPosition?: string;
   iconVariant?: string;
-  size?: string;
   onlyIcon?: boolean;
-  disabled?: boolean;
-  uppercase?: boolean;
-  className?: string;
-  color: string;
+  size?: string;
   tag?: any;
+  text?: string;
+  uppercase?: boolean;
+  onClick?: () => void;
+  onKeyDown?: () => void;
 };
 
 export const Button = ({

@@ -1,26 +1,23 @@
 import React from 'react';
-import Layout from 'components/layout/layout'
-import { Header, HeaderBtn } from 'components/header/index'
-import { GroupNavigation } from 'components/group/index'
-import { UserHeaderDropdown } from 'components/dropdowns/index';
-
+import { Layout } from 'components/layout';
+import { Header, HeaderButton } from 'components/header';
+import { GroupNavigation } from 'components/group/index';
+import { UserHeaderDropdown } from 'components/dropdowns';
 
 const AddGroupPage = () => {
   const HeaderComponent = () => (
     <>
       <Header>
-        <HeaderBtn iconName="plus" text="Add group" />
+        <HeaderButton iconName="plus" text="Add group" />
         <div className="ml-auto">
           <UserHeaderDropdown />
         </div>
       </Header>
       <GroupNavigation />
     </>
-  )
+  );
 
-  return (
-    <Layout isHeader header={HeaderComponent} />
-  )
+  return <Layout header={HeaderComponent} isHeader />;
 };
 
 export default AddGroupPage;

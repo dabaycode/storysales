@@ -1,0 +1,86 @@
+import React, { useState } from 'react';
+import PropTypes from 'prop-types';
+import classNames from 'classnames';
+import Icon from 'components/icon/icon';
+import { AddGroupModal } from 'components/modals/index';
+
+export const colors = {
+  DARK: 'dark'
+};
+
+export const variants = {
+  WIDE: 'wide'
+};
+
+type PropsType = {
+  items: any;
+  className: string;
+  navColor: string;
+  navClassName: string;
+  variant: string;
+};
+
+export const GroupNavigation = ({
+  items = null,
+  className = '',
+  navColor = colors.DARK,
+  navClassName = '',
+  variant = variants.WIDE,
+  ...props
+}: PropsType) => {
+  const [addGroupModal, setAddGroupModal] = useState(false);
+  const toggleAddGroupAppModal = () => setAddGroupModal(!addGroupModal);
+
+  const containerClasses = classNames('group-container sticky-top', className);
+
+  const navContainerClasses = classNames('overflow-hidden max-w-100 h-8', navClassName, {
+    '': [variants.WIDE].includes(variant),
+    'bg-dark': [colors.DARK].includes(navColor)
+  });
+
+  const navWrapperClasses = classNames(
+    'd-flex flex-nowrap pb-2 overflow-x-auto whitespace-nowrap scrolling-touch w-100',
+    {
+      'px-1_25': [variants.WIDE].includes(variant)
+    }
+  );
+
+  const itemClasses =
+    'd-flex flex-column align-items-center justify-content-end px-0_625 pb-1_25 h-8 w-5_625 flex-shrink-0';
+  const itemAddClasses =
+    'w-4 h-4 rounded-circle object-cover bg-white d-flex align-items-center justify-content-center text-black';
+  const itemImageClasses = 'w-4 h-4 rounded-circle object-cover';
+  const itemNameClasses = 'text-sm font-weight-bold text-truncate text-white mt-0_5';
+
+  return (
+    <>
+      <div className={containerClasses} {...props}>
+        <div className={navContainerClasses}>
+          <nav className={navWrapperClasses}>
+            <span
+              aria-label="Add group"
+              className={classNames(itemClasses)}
+              onClick={toggleAddGroupAppModal}
+              onKeyDown={toggleAddGroupAppModal}
+              role="button"
+              tabIndex={0}
+            >
+              <span className={itemAddClasses}>
+                <Icon name="plus-bold" />
+              </span>
+              <span className={itemNameClasses}>Add group</span>
+            </span>
+            {items &&
+              items.map(({ name, image }) => (
+                <span className={classNames(itemClasses)} role="button">
+                  <img alt="" className={itemImageClasses} src={image} />
+                  <span className={itemNameClasses}>{name}</span>
+                </span>
+              ))}
+          </nav>
+        </div>
+      </div>
+      <AddGroupModal isOpen={addGroupModal} toggle={toggleAddGroupAppModal} />
+    </>
+  );
+};

@@ -1,30 +1,30 @@
-import React from "react"
-import PropTypes from "prop-types"
+import React from 'react';
+import PropTypes from 'prop-types';
 
 const IconAlignRight = ({ className }) => (
   <svg
-    width={34}
+    className={className}
+    fill="none"
     height={34}
     viewBox="0 0 34 34"
-    fill="none"
+    width={34}
     xmlns="http://www.w3.org/2000/svg"
-    className={className}
   >
     <path
       d="M25 15H12.556M25 11H9M25 19H9M25 23H12.556"
-      strokeWidth={1.6}
       strokeLinecap="round"
       strokeLinejoin="round"
+      strokeWidth={1.6}
     />
   </svg>
-)
+);
 
 IconAlignRight.propTypes = {
-  className: PropTypes.string,
+  className: PropTypes.string
 };
 
 IconAlignRight.defaultProps = {
-  className: '',
+  className: ''
 };
 
-export default IconAlignRight
+export default IconAlignRight;

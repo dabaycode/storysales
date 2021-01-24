@@ -1,14 +1,14 @@
-import React from "react"
-import PropTypes from "prop-types"
+import React from 'react';
+import PropTypes from 'prop-types';
 
 const IconBCircle = ({ className }) => (
   <svg
-    width={20}
+    className={className}
+    fill="none"
     height={20}
     viewBox="0 0 20 20"
-    fill="none"
+    width={20}
     xmlns="http://www.w3.org/2000/svg"
-    className={className}
   >
     <circle cx={10} cy={10} r={9.5} stroke="#18182E" />
     <path
@@ -16,14 +16,14 @@ const IconBCircle = ({ className }) => (
       fill="#18182E"
     />
   </svg>
-)
+);
 
 IconBCircle.propTypes = {
-  className: PropTypes.string,
+  className: PropTypes.string
 };
 
 IconBCircle.defaultProps = {
-  className: '',
+  className: ''
 };
 
-export default IconBCircle
+export default IconBCircle;

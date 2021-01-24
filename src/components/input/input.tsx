@@ -1,6 +1,6 @@
 import React, { useState, forwardRef, useCallback } from 'react';
 import classNames from 'classnames';
-import { Input } from 'reactstrap';
+import { Input as InputComponent } from 'reactstrap';
 import Icon from 'components/icon/icon';
 import './input.scss';
 import { InputType } from 'reactstrap/lib/Input';
@@ -23,13 +23,15 @@ type PropsType = {
   iconText?: string;
   inputClassName?: string;
   invalid?: boolean;
+  onClick?: () => void;
+  placeholder?: string;
+  required?: boolean;
   size?: string;
   type?: InputType;
   value?: any;
-  onClick?: () => void;
 };
 
-const InputComponent = forwardRef(
+export const Input = forwardRef(
   (
     {
       className = '',
@@ -107,7 +109,7 @@ const InputComponent = forwardRef(
 
     return (
       <div className={containerClasses}>
-        <Input
+        <InputComponent
           ref={ref}
           {...props}
           autofocus={focus}
@@ -139,5 +141,3 @@ const InputComponent = forwardRef(
     );
   }
 );
-
-export default InputComponent;

@@ -1,32 +1,25 @@
-import React from "react"
-import PropTypes from "prop-types"
+import React from 'react';
+import PropTypes from 'prop-types';
 
 const IconBlank = ({ className }) => (
   <svg
-    width={18}
+    className={className}
+    fill="none"
     height={18}
     viewBox="0 0 18 18"
-    fill="none"
+    width={18}
     xmlns="http://www.w3.org/2000/svg"
-    className={className}
   >
-    <rect
-      x={0.7}
-      y={0.7}
-      width={16.6}
-      height={16.6}
-      rx={1.3}
-      strokeWidth={1.4}
-    />
+    <rect height={16.6} rx={1.3} strokeWidth={1.4} width={16.6} x={0.7} y={0.7} />
   </svg>
-)
+);
 
 IconBlank.propTypes = {
-  className: PropTypes.string,
+  className: PropTypes.string
 };
 
 IconBlank.defaultProps = {
-  className: '',
+  className: ''
 };
 
-export default IconBlank
+export default IconBlank;

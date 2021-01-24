@@ -1,10 +1,10 @@
 import React from 'react';
-import Layout from 'components/layout/layout';
-import LoginRegisterContainer from 'components/login-register/login-register-container';
+import { Layout } from 'components/layout';
+import { AuthContainer } from 'pages/LoginPage/_components/AuthContainer';
 
 const SignupPage = () => (
   <Layout center>
-    <LoginRegisterContainer variant="signup" />
+    <AuthContainer variant="signup" />
   </Layout>
 );
 

@@ -1,5 +1,3 @@
-import Input from './input';
-import PasswordInput from './password-input';
-import CopyInput from './copy-input';
-
-export { Input, PasswordInput, CopyInput };
+export { Input } from './input';
+export { PasswordInput } from './password-input';
+export { CopyInput } from './copy-input';
