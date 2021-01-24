@@ -1,9 +1,9 @@
 export const themes = {
   DAY: 'day',
-  NIGHT: 'night',
-}
+  NIGHT: 'night'
+};
 
 export const themeLabelClassMap = {
   [themes.NIGHT]: 'text-white',
-  [themes.DAY]: 'text-black',
-}
+  [themes.DAY]: 'text-black'
+};

@@ -1,54 +1,48 @@
-import { Calendar } from 'components/calendar'
-import React, { useCallback, useEffect, useRef, useState } from 'react'
-import { FormGroup, Input } from 'reactstrap'
-import Label from 'reactstrap/lib/Label'
+import { Calendar } from 'components/calendar';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
+import { FormGroup, Input } from 'reactstrap';
+import Label from 'reactstrap/lib/Label';
 
 type PropsType = {
-  id: string
-  label: string
-  value: Date
-  withTime: boolean
-  onChange: (params: { date: Date }) => void
-}
+  id: string;
+  label: string;
+  value: Date;
+  withTime: boolean;
+  onChange: (params: { date: Date }) => void;
+};
 
-export const Datepicker = ({
-  id,
-  label,
-  value,
-  onChange,
-  withTime
-}: PropsType) => {
-  const [isVisible, setIsVisible] = useState(false)
-  const inputRef = useRef<HTMLInputElement>(null)
-  const selectRef = useRef<HTMLDivElement>(null)
+export const Datepicker = ({ id, label, value, onChange, withTime }: PropsType) => {
+  const [isVisible, setIsVisible] = useState(false);
+  const inputRef = useRef<HTMLInputElement>(null);
+  const selectRef = useRef<HTMLDivElement>(null);
 
   const handleOutsideClick = useCallback(({ target }: any) => {
     if (selectRef.current && !selectRef.current.contains(target)) {
-      setIsVisible(false)
+      setIsVisible(false);
     }
-  }, [])
+  }, []);
 
   useEffect(() => {
-    document.addEventListener('click', handleOutsideClick)
+    document.addEventListener('click', handleOutsideClick);
 
     return () => {
-      document.removeEventListener('click', handleOutsideClick)
-    }
-  })
+      document.removeEventListener('click', handleOutsideClick);
+    };
+  });
 
   const handleOpenClick = useCallback(() => {
-    setIsVisible(!isVisible)
-  }, [])
+    setIsVisible(!isVisible);
+  }, [isVisible]);
 
   const handleSelect = useCallback(
     (date) => {
-      onChange(date)
-      setIsVisible(false)
+      onChange(date);
+      setIsVisible(false);
     },
     [onChange]
-  )
+  );
 
-  console.log(value)
+  console.log(value);
 
   return (
     <div>
@@ -70,14 +64,9 @@ export const Datepicker = ({
       </div>
       {isVisible && (
         <div>
-          <Calendar
-            id={id}
-            onClick={handleSelect}
-            value={value}
-            withTime={withTime}
-          />
+          <Calendar id={id} onChange={handleSelect} value={value} withTime={withTime} />
         </div>
       )}
     </div>
-  )
-}
+  );
+};

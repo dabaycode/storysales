@@ -1,2 +1,2 @@
-export { Button } from './button'
-export { SwitchButton } from './switch-button'
+export { Button } from './button';
+export { SwitchButton } from './switch-button';
