@@ -9,7 +9,7 @@ import AddAppPage from 'pages/add-app';
 import AddGroupPage from 'pages/add-group';
 import DashboardPage from 'pages/dashboard';
 import SDKInstructionPage from 'pages/sdk-instruction';
-import SettingsPage from 'pages/settings';
+import { SettingsPage } from 'pages/SettingsPage/SettingsPage';
 import EditorPage from 'pages/editor';
 import Editor2Page from 'pages/editor-2';
 import 'assets/scss/app.scss';

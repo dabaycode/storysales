@@ -23,6 +23,7 @@ type PropTypes = {
   text?: string;
   uppercase?: boolean;
   onClick?: () => void;
+  onKeyDown?: () => void;
 };
 
 export const Button = ({

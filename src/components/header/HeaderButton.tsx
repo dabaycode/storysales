@@ -3,8 +3,9 @@ import classNames from 'classnames';
 import { Button } from 'components/button';
 
 type PropsType = {
-  color: string;
-  className: string;
+  color?: string;
+  href?: string;
+  className?: string;
   children?: Array<React.ReactNode> | React.ReactNode;
   [key: string]: any;
 };
