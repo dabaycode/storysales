@@ -10,7 +10,8 @@ type PropTypes = {
   block?: any;
   children?: any;
   className?: string;
-  color: string;
+  href?: string;
+  color?: string;
   disabled?: boolean;
   iconClassName?: string;
   iconName?: string;

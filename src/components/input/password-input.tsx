@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
-import Input from './input';
+import { Input } from './input';
 
-const PasswordInput = ({ ...props }) => {
+export const PasswordInput = ({ ...props }) => {
   const [show, setShow] = useState(false);
   const type = show ? 'text' : 'password';
 
@@ -16,5 +16,3 @@ const PasswordInput = ({ ...props }) => {
     />
   );
 };
-
-export default PasswordInput;

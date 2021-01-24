@@ -12,11 +12,27 @@ export const views = {
   CAROUSEL: 'carousel'
 };
 
-export const Stories = ({ className, view, viewCount, editor, items, ...props }) => {
+type PropsType = {
+  items: Array<{ component: React.ReactNode }>;
+  className?: string;
+  editor?: boolean;
+  view?: string;
+  viewCount?: number | 'auto';
+  [key: string]: any;
+};
+
+export const Stories = ({
+  items = null,
+  className = '',
+  editor = false,
+  view = views.TALE, // tale carousel
+  viewCount = 'auto',
+  ...props
+}: PropsType) => {
   const isTale = view === views.TALE;
   const isCarousel = view === views.CAROUSEL;
 
-  const getStyleObject = {
+  const getStyleObject: any = {
     '--slides-per-view': viewCount,
     '--space-between': '20px'
   };
@@ -31,10 +47,10 @@ export const Stories = ({ className, view, viewCount, editor, items, ...props })
     'tale-wrapper overflow-y-auto px-1_875 py-1_25 overflow-hidden px-1_875 d-grid gap-1_25 flex-nowrap justify-content-start grid-cols-auto',
     {
       'grid-cols-auto': !viewCount,
-      'grid-cols-1': viewCount === 1,
-      'grid-cols-2': viewCount === 2,
-      'grid-cols-3': viewCount === 3,
-      'grid-cols-4': viewCount === 4
+      'grid-cols-1': Number(viewCount) === 1,
+      'grid-cols-2': Number(viewCount) === 2,
+      'grid-cols-3': Number(viewCount) === 3,
+      'grid-cols-4': Number(viewCount) === 4
     }
   );
 
@@ -70,7 +86,7 @@ export const Stories = ({ className, view, viewCount, editor, items, ...props })
   const carouseItems =
     items &&
     items.map(({ component }) => {
-      const Component = component;
+      const Component: any = component;
 
       return (
         <div className="d-flex stories-slide">{Component && <Component editor={editor} />}</div>
@@ -80,7 +96,7 @@ export const Stories = ({ className, view, viewCount, editor, items, ...props })
   const taleItems =
     items &&
     items.map(({ component }) => {
-      const Component = component;
+      const Component: any = component;
 
       return <>{Component && <Component editor={editor} />}</>;
     });
@@ -105,23 +121,3 @@ export const Stories = ({ className, view, viewCount, editor, items, ...props })
     </section>
   );
 };
-
-Stories.propTypes = {
-  items: PropTypes.arrayOf({
-    component: PropTypes.node
-  }),
-  className: PropTypes.string,
-  editor: PropTypes.bool,
-  view: PropTypes.string,
-  viewCount: PropTypes.string
-};
-
-Stories.defaultProps = {
-  items: null,
-  className: '',
-  editor: false,
-  view: views.TALE, // tale carousel
-  viewCount: 'auto'
-};
-
-export default Stories;

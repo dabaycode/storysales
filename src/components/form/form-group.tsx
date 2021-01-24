@@ -1,23 +1,19 @@
 import React from 'react';
-import PropTypes from 'prop-types';
 import classNames from 'classnames';
-import { FormGroup } from 'reactstrap';
+import { FormGroup as FormGroupComponent } from 'reactstrap';
 
-export const FormGroupComponent = ({ className, children, ...props }) => {
+type PropsType = {
+  className?: string;
+  children?: Array<React.ReactNode> | React.ReactNode;
+  [key: string]: any;
+};
+
+export const FormGroup = ({ className = '', children, ...props }: PropsType) => {
   const groupClasses = classNames('form-group position-relative', className);
 
   return (
-    <FormGroup className={groupClasses} {...props}>
+    <FormGroupComponent className={groupClasses} {...props}>
       {children}
-    </FormGroup>
+    </FormGroupComponent>
   );
-};
-
-FormGroupComponent.propTypes = {
-  children: PropTypes.oneOfType([PropTypes.arrayOf(PropTypes.node), PropTypes.node]).isRequired,
-  className: PropTypes.string
-};
-
-FormGroupComponent.defaultProps = {
-  className: ''
 };

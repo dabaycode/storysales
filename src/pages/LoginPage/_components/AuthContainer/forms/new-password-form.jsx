@@ -3,7 +3,7 @@ import PropTypes from 'prop-types';
 import classNames from 'classnames';
 import { Form } from 'reactstrap';
 import { Button } from 'components/button';
-import Input from 'components/input/input';
+import { Input } from 'components/input';
 import { FormGroup, FormLabel as Label, FormText } from 'components/form';
 
 const FormComponent = ({ className }) => {

@@ -1,14 +1,25 @@
 import React from 'react';
-import PropTypes from 'prop-types';
 import classNames from 'classnames';
-import { FormText } from 'reactstrap';
+import { FormText as FormTextComponent } from 'reactstrap';
 
 export const colors = {
   BLACK: 'black',
   WHITE: 'white'
 };
 
-export const FormTextComponent = ({ className, children, color, ...props }) => {
+type PropsType = {
+  color?: string;
+  className?: string;
+  children?: Array<React.ReactNode> | React.ReactNode;
+  [key: string]: any;
+};
+
+export const FormText = ({
+  className = '',
+  children,
+  color = colors.WHITE,
+  ...props
+}: PropsType) => {
   const hasClassName = className;
 
   const textClasses = classNames(
@@ -21,19 +32,8 @@ export const FormTextComponent = ({ className, children, color, ...props }) => {
   );
 
   return (
-    <FormText className={textClasses} {...props}>
+    <FormTextComponent className={textClasses} {...props}>
       {children}
-    </FormText>
+    </FormTextComponent>
   );
-};
-
-FormTextComponent.propTypes = {
-  children: PropTypes.oneOfType([PropTypes.arrayOf(PropTypes.node), PropTypes.node]).isRequired,
-  color: PropTypes.string,
-  className: PropTypes.string
-};
-
-FormTextComponent.defaultProps = {
-  color: colors.WHITE,
-  className: ''
 };

@@ -1,22 +1,31 @@
 import React from 'react';
-import PropTypes from 'prop-types';
 import classNames from 'classnames';
-import { Modal } from 'reactstrap';
+import { Modal as ModalComponent } from 'reactstrap';
 
 export const colors = {
   DARK: 'dark',
   WHITE: 'white'
 };
 
-export const ModalComponent = ({
-  className,
-  modalClassName,
-  contentClassName,
-  color,
-  isStatic,
+type PropsType = {
+  color?: string;
+  className?: string;
+  modalClassName?: string;
+  contentClassName?: string;
+  isStatic?: boolean;
+  children?: Array<React.ReactNode> | React.ReactNode;
+  [key: string]: any;
+};
+
+export const Modal = ({
+  className = '',
+  modalClassName = '',
+  contentClassName = '',
+  color = colors.DARK,
+  isStatic = false,
   children,
   ...props
-}) => {
+}: PropsType) => {
   const hasClassName = !className;
 
   const modalClasses = classNames(
@@ -44,7 +53,7 @@ export const ModalComponent = ({
 
   if (isStatic) {
     return (
-      <Modal
+      <ModalComponent
         backdrop={false}
         className={classes}
         contentClassName={contentClasses}
@@ -55,12 +64,12 @@ export const ModalComponent = ({
         {...props}
       >
         {children}
-      </Modal>
+      </ModalComponent>
     );
   }
 
   return (
-    <Modal
+    <ModalComponent
       className={classes}
       contentClassName={contentClasses}
       modalClassName={modalClasses}
@@ -68,23 +77,6 @@ export const ModalComponent = ({
       {...props}
     >
       {children}
-    </Modal>
+    </ModalComponent>
   );
-};
-
-ModalComponent.propTypes = {
-  className: PropTypes.string,
-  modalClassName: PropTypes.string,
-  contentClassName: PropTypes.string,
-  color: PropTypes.string,
-  isStatic: PropTypes.bool,
-  children: PropTypes.oneOfType([PropTypes.arrayOf(PropTypes.node), PropTypes.node]).isRequired
-};
-
-ModalComponent.defaultProps = {
-  className: '',
-  modalClassName: '',
-  contentClassName: '',
-  color: colors.DARK,
-  isStatic: false
 };

@@ -1,8 +1,7 @@
 import React from 'react';
-import PropTypes from 'prop-types';
 import classNames from 'classnames';
 import { Row, Col } from 'reactstrap';
-import Modal from 'components/modal/modal';
+import { Modal } from 'components/modal';
 import { Button } from 'components/button';
 import { LoginForm, SignupForm, NewPasswordForm, ResetPasswordForm } from './forms/index';
 

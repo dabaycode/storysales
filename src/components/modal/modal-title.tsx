@@ -1,18 +1,13 @@
 import React from 'react';
-import PropTypes from 'prop-types';
 import classNames from 'classnames';
 
-export const ModalTitle = ({ className, children }) => {
+type PropsType = {
+  className?: string;
+  children?: Array<React.ReactNode> | React.ReactNode;
+};
+
+export const ModalTitle = ({ className, children }: PropsType) => {
   const titleClasses = classNames('h4 text-truncate flex-fill', className);
 
   return <h4 className={titleClasses}>{children}</h4>;
-};
-
-ModalTitle.propTypes = {
-  className: PropTypes.string,
-  children: PropTypes.oneOfType([PropTypes.arrayOf(PropTypes.node), PropTypes.node]).isRequired
-};
-
-ModalTitle.defaultProps = {
-  className: ''
 };

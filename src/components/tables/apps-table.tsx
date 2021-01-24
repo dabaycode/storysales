@@ -1,8 +1,8 @@
 import React from 'react';
 import { Button, SwitchButton } from 'components/button';
-import { CopyInput } from 'components/input/index';
+import { CopyInput } from 'components/input';
 import Icon from 'components/icon/icon';
-import { Table, TableHead, TableRow, TableCellBody, TableCellHead } from 'components/table/index';
+import { Table, TableHead, TableRow, TableCellBody, TableCellHead } from 'components/table';
 import { AppActionsDropdown } from 'components/dropdowns';
 import './apps-table.scss';
 

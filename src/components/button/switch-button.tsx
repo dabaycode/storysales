@@ -3,13 +3,13 @@ import { CustomInput } from 'reactstrap';
 import { Button } from './button';
 
 type PropTypes = {
-  className: string;
-  color: string;
-  id: string;
-  name: string;
-  label: string;
-  disabled: boolean;
-  size: string;
+  className?: string;
+  color?: string;
+  id?: string;
+  name?: string;
+  label?: string;
+  disabled?: boolean;
+  size?: string;
 };
 
 export const SwitchButton = ({

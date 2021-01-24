@@ -1,33 +1,28 @@
 import React from 'react';
-import PropTypes from 'prop-types';
 import classNames from 'classnames';
-import { DropdownMenu } from 'reactstrap';
+import { DropdownMenu as DropdownMenuComponent } from 'reactstrap';
 
 export const colors = {
   WHITE: 'white',
   BLACK: 'black'
 };
 
-export const DropdownMenuComponent = ({ className, children, color, ...props }) => {
+type PropsType = {
+  color?: string;
+  className?: string;
+  children?: Array<React.ReactNode> | React.ReactNode;
+  [key: string]: any;
+};
+
+export const DropdownMenu = ({ className, children, color = 'white', ...props }: PropsType) => {
   const menuClasses = classNames('opacity-100', className, {
     'bg-black': color === colors.BLACK,
     'bg-white': color === colors.WHITE
   });
 
   return (
-    <DropdownMenu className={menuClasses} {...props}>
+    <DropdownMenuComponent className={menuClasses} {...props}>
       {children}
-    </DropdownMenu>
+    </DropdownMenuComponent>
   );
-};
-
-DropdownMenuComponent.propTypes = {
-  className: PropTypes.string,
-  color: PropTypes.string,
-  children: PropTypes.oneOfType([PropTypes.arrayOf(PropTypes.node), PropTypes.node]).isRequired
-};
-
-DropdownMenuComponent.defaultProps = {
-  className: '',
-  color: 'white'
 };

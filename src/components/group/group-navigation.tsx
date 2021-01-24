@@ -12,14 +12,22 @@ export const variants = {
   WIDE: 'wide'
 };
 
+type PropsType = {
+  items: any;
+  className: string;
+  navColor: string;
+  navClassName: string;
+  variant: string;
+};
+
 export const GroupNavigation = ({
-  className,
-  variant,
-  navColor,
-  navClassName,
-  items,
+  items = null,
+  className = '',
+  navColor = colors.DARK,
+  navClassName = '',
+  variant = variants.WIDE,
   ...props
-}) => {
+}: PropsType) => {
   const [addGroupModal, setAddGroupModal] = useState(false);
   const toggleAddGroupAppModal = () => setAddGroupModal(!addGroupModal);
 
@@ -75,23 +83,4 @@ export const GroupNavigation = ({
       <AddGroupModal isOpen={addGroupModal} toggle={toggleAddGroupAppModal} />
     </>
   );
-};
-
-GroupNavigation.propTypes = {
-  items: PropTypes.arrayOf({
-    name: PropTypes.string,
-    image: PropTypes.text
-  }),
-  className: PropTypes.string,
-  navColor: PropTypes.string,
-  navClassName: PropTypes.string,
-  variant: PropTypes.string
-};
-
-GroupNavigation.defaultProps = {
-  items: null,
-  className: '',
-  navColor: colors.DARK, // dark
-  navClassName: '',
-  variant: variants.WIDE // wide
 };

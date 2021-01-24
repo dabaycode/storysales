@@ -3,7 +3,7 @@ import { Form } from 'reactstrap';
 import { Modal, ModalContainer } from 'components/modal/index';
 import { FormGroup, FormLabel as Label } from 'components/form/index';
 import { Button } from 'components/button';
-import Input from 'components/input/input';
+import { Input } from 'components/input';
 
 export const SendInstructionModal = ({ ...props }) => (
   <Modal {...props} centered size="sm">

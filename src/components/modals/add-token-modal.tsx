@@ -1,9 +1,9 @@
 import React from 'react';
 import { Form } from 'reactstrap';
-import { FormGroup, FormLabel as Label } from 'components/form/index';
-import { Modal, ModalContainer } from 'components/modal/index';
+import { FormGroup, FormLabel as Label } from 'components/form';
+import { Modal, ModalContainer } from 'components/modal';
 import { Button } from 'components/button';
-import { CopyInput } from 'components/input/index';
+import { CopyInput } from 'components/input';
 import Icon from 'components/icon/icon';
 
 export const AddTokenModal = ({ ...props }) => (

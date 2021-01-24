@@ -1,5 +1,4 @@
 import React from 'react';
-import PropTypes from 'prop-types';
 import classNames from 'classnames';
 import { Label } from 'reactstrap';
 import Icon from 'components/icon/icon';
@@ -9,18 +8,31 @@ export const colors = {
   WHITE: 'white'
 };
 
-export const LabelComponent = ({
-  className,
-  iconName,
-  iconClassName,
-  helpText,
-  color,
-  invalid,
-  active,
+type PropsType = {
+  active?: boolean;
+  children?: Array<React.ReactNode> | React.ReactNode;
+  className?: string;
+  color?: string;
+  helpText?: string;
+  iconClassName?: string;
+  iconName?: string;
+  invalid?: boolean;
+  required?: boolean;
+  [key: string]: any;
+};
+
+export const FormLabel = ({
+  active = false,
+  className = '',
   children,
-  required,
+  color = colors.WHITE,
+  helpText = '',
+  iconClassName = '',
+  iconName = '',
+  invalid = false,
+  required = false,
   ...props
-}) => {
+}: PropsType) => {
   const hasIcon = !!iconName;
   const hasIconClassName = !!iconClassName;
   const valid = !invalid;
@@ -63,27 +75,4 @@ export const LabelComponent = ({
       )}
     </Label>
   );
-};
-
-LabelComponent.propTypes = {
-  iconName: PropTypes.string,
-  iconClassName: PropTypes.string,
-  helpText: PropTypes.string,
-  color: PropTypes.string,
-  invalid: PropTypes.bool,
-  active: PropTypes.bool,
-  required: PropTypes.bool,
-  children: PropTypes.oneOfType([PropTypes.arrayOf(PropTypes.node), PropTypes.node]).isRequired,
-  className: PropTypes.string
-};
-
-LabelComponent.defaultProps = {
-  iconName: '',
-  iconClassName: '',
-  helpText: '',
-  color: colors.WHITE,
-  invalid: false,
-  active: false,
-  required: false,
-  className: ''
 };

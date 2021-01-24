@@ -1,9 +1,13 @@
 import React from 'react';
-import PropTypes from 'prop-types';
 import classNames from 'classnames';
 import { Alert } from 'reactstrap';
 
-export const FormAlert = ({ className, children }) => {
+type PropsType = {
+  className?: string;
+  children?: Array<React.ReactNode> | React.ReactNode;
+};
+
+export const FormAlert = ({ className = '', children }: PropsType) => {
   const alertClasses = classNames('form-alert text-sm px-0_875 py-0_5 text-white', className);
 
   return (
@@ -11,13 +15,4 @@ export const FormAlert = ({ className, children }) => {
       {children}
     </Alert>
   );
-};
-
-FormAlert.propTypes = {
-  className: PropTypes.string,
-  children: PropTypes.oneOfType([PropTypes.arrayOf(PropTypes.node), PropTypes.node]).isRequired
-};
-
-FormAlert.defaultProps = {
-  className: ''
 };

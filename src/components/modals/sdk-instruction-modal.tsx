@@ -7,12 +7,12 @@ import {
   ModalHeader,
   ModalFooter,
   ModalContainer
-} from 'components/modal/index';
+} from 'components/modal';
 import { Button } from 'components/button';
-import AppButtons from 'components/buttons/app-buttons';
-import { CopyInput } from 'components/input/index';
-import { TabContainer } from 'components/tab/index';
-import SendInstructionModal from './send-instruction-modal.tsx';
+import { AppButtons } from 'components/buttons/app-buttons';
+import { CopyInput } from 'components/input';
+import { TabContainer } from 'components/tab';
+import { SendInstructionModal } from './send-instruction-modal';
 
 export const SDKInstructionModal = () => {
   const [showSendInstructionModal, setShowSendInstructionModal] = useState(true);
@@ -70,10 +70,11 @@ export const SDKInstructionModal = () => {
             </ModalHeader>
             <Row className="gy-0_9375" noGutters xs={12}>
               <ModalAlert>
-                <a href="">Learn more</a>
-{' '}
-about how to install and set up iOS SDK.
-</ModalAlert>
+                <span>
+                  <a href="#">Learn more</a>
+                  <span>about how to install and set up iOS SDK.</span>
+                </span>
+              </ModalAlert>
               <ModalText>
                 Install StorySDK. It can be installed via CocoaPods, Carthage, Swift Package Manager
                 or manually.

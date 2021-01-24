@@ -1,10 +1,13 @@
 import React from 'react';
-import PropTypes from 'prop-types';
 import classNames from 'classnames';
 import { ButtonToolbar } from 'reactstrap';
 import { Button, SwitchButton } from 'components/button';
 
-export const StoriesActions = ({ className }) => {
+type PropTypes = {
+  className?: string;
+};
+
+export const StoriesActions = ({ className = '' }: PropTypes) => {
   const actionsClasses = classNames(
     'stories-actions d-grid gap-0_75 grid-cols-auto flex-nowrap',
     className
@@ -32,12 +35,4 @@ export const StoriesActions = ({ className }) => {
       <Button color="white" iconName="delete" onlyIcon size="xs" text="Delete" />
     </ButtonToolbar>
   );
-};
-
-StoriesActions.propTypes = {
-  className: PropTypes.string
-};
-
-StoriesActions.defaultProps = {
-  className: ''
 };

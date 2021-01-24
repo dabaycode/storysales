@@ -1,8 +1,14 @@
 import React, { useState, createRef } from 'react';
-import PropTypes from 'prop-types';
-import Input from './input';
+import { Input } from './input';
 
-const CopyInput = ({ onlyIcon, iconPosition, ...props }) => {
+type PropsType = {
+  color?: string;
+  onlyIcon?: boolean;
+  iconPosition?: 'right' | 'left';
+  [key: string]: any;
+};
+
+export const CopyInput = ({ onlyIcon = false, iconPosition = 'right', ...props }: PropsType) => {
   const [copied, setCopied] = useState(false);
   const inputRef = createRef();
   const iconText = (!onlyIcon && (copied ? 'Copied' : 'Copy')) || '';
@@ -26,15 +32,3 @@ const CopyInput = ({ onlyIcon, iconPosition, ...props }) => {
     />
   );
 };
-
-CopyInput.propTypes = {
-  onlyIcon: PropTypes.bool,
-  iconPosition: PropTypes.string
-};
-
-CopyInput.defaultProps = {
-  onlyIcon: false,
-  iconPosition: 'right' // left right
-};
-
-export default CopyInput;

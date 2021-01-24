@@ -1,4 +1,4 @@
-export { SendInstructionModal } from './send-instruction-modal.tsx';
+export { SendInstructionModal } from './send-instruction-modal';
 export { SDKInstructionModal } from './sdk-instruction-modal';
 export { AddAppModal } from './add-app-modal';
 export { AddGroupModal } from './add-group-modal';

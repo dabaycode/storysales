@@ -1,9 +1,14 @@
 import React from 'react';
-import PropTypes from 'prop-types';
 import classNames from 'classnames';
-import ModalTitle from './modal-title';
+import { ModalTitle } from './modal-title';
 
-export const ModalHeader = ({ className, title, children }) => {
+type PropsType = {
+  title?: string;
+  className?: string;
+  children?: Array<React.ReactNode> | React.ReactNode;
+};
+
+export const ModalHeader = ({ className, title = '', children }: PropsType) => {
   const headerClasses = classNames('d-flex flex-nowrap align-items-center mb-1_25', className);
 
   return (
@@ -12,15 +17,4 @@ export const ModalHeader = ({ className, title, children }) => {
       {children}
     </header>
   );
-};
-
-ModalHeader.propTypes = {
-  className: PropTypes.string,
-  title: PropTypes.string,
-  children: PropTypes.oneOfType([PropTypes.arrayOf(PropTypes.node), PropTypes.node]).isRequired
-};
-
-ModalHeader.defaultProps = {
-  title: '',
-  className: ''
 };

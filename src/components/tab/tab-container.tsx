@@ -16,16 +16,32 @@ export const variants = {
   DEFAULT: 'default'
 };
 
+type TabType = {
+  id: string;
+  text: string;
+  component: React.ReactNode;
+};
+
+type PropsType = {
+  tabs: Array<TabType>;
+  noBody?: boolean;
+  paneColor?: string;
+  navColor?: string;
+  className?: string;
+  navClassName?: string;
+  variant?: string;
+};
+
 export const TabContainer = ({
-  className,
+  className = '',
+  navClassName = '',
+  navColor = colors.TRANSPARENT, // black gray blue white transparent
+  noBody = false,
+  paneColor = colors.TRANSPARENT, // black blue white transparent
+  variant = variants.DEFAULT,
   tabs,
-  noBody,
-  paneColor,
-  variant,
-  navColor,
-  navClassName,
   ...props
-}) => {
+}: PropsType) => {
   const isWide = variant === variants.WIDE;
 
   const containerClasses = classNames('tab-container position-relative', className, {
@@ -96,7 +112,7 @@ export const TabContainer = ({
       </div>
       <TabContent activeTab={activeTab}>
         {tabs.map(({ id, component }) => {
-          const Component = component;
+          const Component: any = component;
 
           return (
             <TabPane key={id} className={tabPaneClasses} tabId={id}>
@@ -107,27 +123,4 @@ export const TabContainer = ({
       </TabContent>
     </div>
   );
-};
-
-TabContainer.propTypes = {
-  tabs: PropTypes.arrayOf({
-    id: PropTypes.string,
-    text: PropTypes.text,
-    component: PropTypes.oneOfType([PropTypes.arrayOf(PropTypes.node), PropTypes.node])
-  }).isRequired,
-  noBody: PropTypes.bool,
-  paneColor: PropTypes.string,
-  navColor: PropTypes.string,
-  className: PropTypes.string,
-  navClassName: PropTypes.string,
-  variant: PropTypes.string
-};
-
-TabContainer.defaultProps = {
-  className: '',
-  navClassName: '',
-  paneColor: colors.TRANSPARENT, // black blue white transparent
-  navColor: colors.TRANSPARENT, // black gray blue white transparent
-  noBody: false,
-  variant: variants.DEFAULT // default wide modal
 };

@@ -2,7 +2,7 @@ import React from 'react';
 import classNames from 'classnames';
 
 type PropsType = {
-  className: string;
+  className?: string;
 };
 
 export const Logo = ({ className = '' }: PropsType) => {

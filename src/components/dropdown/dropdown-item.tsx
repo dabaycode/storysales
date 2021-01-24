@@ -1,17 +1,26 @@
 import React from 'react';
-import PropTypes from 'prop-types';
 import classNames from 'classnames';
-import { DropdownItem } from 'reactstrap';
+import { DropdownItem as DropdownItemComponent } from 'reactstrap';
 import Icon from 'components/icon/icon';
 
-export const DropdownItemComponent = ({
-  className,
-  iconName,
-  iconClassName,
-  text,
-  warning,
+type PropTypes = {
+  className?: string;
+  iconName?: string;
+  iconClassName?: string;
+  text?: string;
+  warning?: boolean;
+  onClick?: () => void;
+  onKeyDown?: () => void;
+};
+
+export const DropdownItem = ({
+  className = '',
+  iconName = '',
+  iconClassName = '',
+  text = '',
+  warning = false,
   ...props
-}) => {
+}: PropTypes) => {
   const hasIcon = !!iconName;
 
   const dropdownItemClass = classNames('text-sm py-0_625 pr-0_625', className, {
@@ -22,25 +31,9 @@ export const DropdownItemComponent = ({
   const dropdownItemIconClass = classNames('w-1_125 mx-0_625', iconClassName);
 
   return (
-    <DropdownItem className={dropdownItemClass} {...props}>
+    <DropdownItemComponent className={dropdownItemClass} {...props}>
       {hasIcon && <Icon className={dropdownItemIconClass} name={iconName} />}
       {text}
-    </DropdownItem>
+    </DropdownItemComponent>
   );
-};
-
-DropdownItemComponent.propTypes = {
-  className: PropTypes.string,
-  iconName: PropTypes.string,
-  iconClassName: PropTypes.string,
-  text: PropTypes.string,
-  warning: PropTypes.bool
-};
-
-DropdownItemComponent.defaultProps = {
-  className: '',
-  iconName: '',
-  iconClassName: '',
-  text: '',
-  warning: false
 };

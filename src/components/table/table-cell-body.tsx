@@ -1,19 +1,14 @@
 import React from 'react';
-import PropTypes from 'prop-types';
 import classNames from 'classnames';
 
-export const TableCellBody = ({ className, children, name }) => {
+type PropsType = {
+  name: string;
+  className?: string;
+  children?: Array<React.ReactNode> | React.ReactNode;
+};
+
+export const TableCellBody = ({ className = '', children, name }: PropsType) => {
   const cellBodyClasses = classNames('grid-table-cell cell-body', className, name);
 
   return <div className={cellBodyClasses}>{children}</div>;
-};
-
-TableCellBody.propTypes = {
-  className: PropTypes.string,
-  name: PropTypes.string.isRequired,
-  children: PropTypes.oneOfType([PropTypes.arrayOf(PropTypes.node), PropTypes.node]).isRequired
-};
-
-TableCellBody.defaultProps = {
-  className: ''
 };

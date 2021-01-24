@@ -1,23 +1,19 @@
 import React from 'react';
-import PropTypes from 'prop-types';
 import classNames from 'classnames';
-import { Dropdown } from 'reactstrap';
+import { Dropdown as DropdownComponent } from 'reactstrap';
 
-export const DropdownComponent = ({ className, children, ...props }) => {
+type PropsType = {
+  className?: string;
+  children?: Array<React.ReactNode> | React.ReactNode;
+  [key: string]: any;
+};
+
+export const Dropdown = ({ className = '', children, ...props }: PropsType) => {
   const dropdownClasses = classNames('', className);
 
   return (
-    <Dropdown className={dropdownClasses} {...props}>
+    <DropdownComponent className={dropdownClasses} {...props}>
       {children}
-    </Dropdown>
+    </DropdownComponent>
   );
-};
-
-DropdownComponent.propTypes = {
-  className: PropTypes.string,
-  children: PropTypes.oneOfType([PropTypes.arrayOf(PropTypes.node), PropTypes.node]).isRequired
-};
-
-DropdownComponent.defaultProps = {
-  className: ''
 };
