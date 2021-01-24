@@ -1,7 +1,7 @@
 import React from 'react';
 import { Layout } from 'components/layout';
 import { Header, HeaderButton } from 'components/header';
-import { UserHeaderDropdown } from 'components/dropdowns/index';
+import { UserHeaderDropdown } from 'components/dropdowns';
 import { SDKInstructionModal } from 'components/modals/index';
 
 const SDKInstructionPage = () => {

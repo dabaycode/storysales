@@ -1,6 +1,6 @@
 import React from 'react';
 import { Table, TableHead, TableRow, TableCellBody, TableCellHead } from 'components/table/index';
-import { TeamActionsDropdown } from 'components/dropdowns/index';
+import { TeamActionsDropdown } from 'components/dropdowns';
 import './teams-table.scss';
 
 export const TeamsTable = () => {

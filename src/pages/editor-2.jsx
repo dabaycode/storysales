@@ -6,7 +6,7 @@ import { Header, HeaderButton } from 'components/header';
 import { Input } from 'components/input/index';
 import Icon from 'components/icon/icon';
 import { Button, SwitchButton } from 'components/button';
-import { FontDropdown, FontSizeDropdown } from 'components/dropdowns/index';
+import { FontDropdown, FontSizeDropdown } from 'components/dropdowns';
 import './box.scss';
 
 const EditorPage = () => {

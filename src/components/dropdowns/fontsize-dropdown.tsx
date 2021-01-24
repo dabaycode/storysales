@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Dropdown, DropdownMenu, DropdownItem, DropdownToggle } from 'components/dropdown/index';
+import { Dropdown, DropdownMenu, DropdownItem, DropdownToggle } from 'components/dropdown';
 
 export const FontSizeDropdown = () => {
   const [dropdownOpen, setDropdownOpen] = useState(false);

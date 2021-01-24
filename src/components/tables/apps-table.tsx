@@ -3,7 +3,7 @@ import { Button, SwitchButton } from 'components/button';
 import { CopyInput } from 'components/input/index';
 import Icon from 'components/icon/icon';
 import { Table, TableHead, TableRow, TableCellBody, TableCellHead } from 'components/table/index';
-import { AppActionsDropdown } from 'components/dropdowns/index';
+import { AppActionsDropdown } from 'components/dropdowns';
 import './apps-table.scss';
 
 export const AppsTable = () => {

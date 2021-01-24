@@ -2,7 +2,7 @@ import React from 'react';
 import { Layout } from 'components/layout';
 import { Header, HeaderButton } from 'components/header';
 import { GroupNavigation } from 'components/group/index';
-import { UserHeaderDropdown } from 'components/dropdowns/index';
+import { UserHeaderDropdown } from 'components/dropdowns';
 
 const AddGroupPage = () => {
   const HeaderComponent = () => (
