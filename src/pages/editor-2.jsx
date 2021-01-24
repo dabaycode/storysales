@@ -1,36 +1,38 @@
 import React from 'react';
 import classNames from 'classnames';
 import { ButtonGroup } from 'reactstrap';
-import Layout from 'components/layout/layout'
+import Layout from 'components/layout/layout';
 import { Header, HeaderBtn } from 'components/header/index';
 import { Input } from 'components/input/index';
 import Icon from 'components/icon/icon';
-import { Button, SwitchButton  } from 'components/button/index';
-import  { FontDropdown, FontSizeDropdown } from 'components/dropdowns/index'
-import './box.scss'
+import { Button, SwitchButton } from 'components/button';
+import { FontDropdown, FontSizeDropdown } from 'components/dropdowns/index';
+import './box.scss';
 
 const EditorPage = () => {
   const HeaderComponent = () => (
     <>
       <Header>
         <div className="header-actions">
-          <HeaderBtn iconName="chevron-left" text="Back" tag="a" href="/dashboard" />
-          <HeaderBtn iconName="ru" text="Russian" iconVariant="flag" />
+          <HeaderBtn href="/dashboard" iconName="chevron-left" tag="a" text="Back" />
+          <HeaderBtn iconName="ru" iconVariant="flag" text="Russian" />
         </div>
         <div className="header-actions">
-          <HeaderBtn text="Group 1" avatar="http://placehold.it/24x24" />
+          <HeaderBtn avatar="http://placehold.it/24x24" text="Group 1" />
         </div>
         <div className="header-actions">
           <HeaderBtn text="Cancel" />
-          <HeaderBtn iconName="save" text="Save" color="primary" />
+          <HeaderBtn color="primary" iconName="save" text="Save" />
         </div>
       </Header>
     </>
-  )
+  );
 
   const boxContainerClasses = classNames('box-container p-1_25 bg-dark rounded my-1');
   const boxWrapperClasses = classNames('box-wrapper d-grid gap-0_75');
-  const boxLineClasses = classNames('d-grid gap-0_75 flex-nowrap grid-cols-auto justify-content-start');
+  const boxLineClasses = classNames(
+    'd-grid gap-0_75 flex-nowrap grid-cols-auto justify-content-start'
+  );
 
   const boxHowClasses = classNames(boxContainerClasses, 'box-how');
   const boxSaleClasses = classNames(boxContainerClasses, 'box-sale');
@@ -38,7 +40,7 @@ const EditorPage = () => {
   const boxTalkClasses = classNames(boxContainerClasses, 'box-talk');
 
   return (
-    <Layout isHeader isSidemenu isSubmenu contentClassName="py-0" header={HeaderComponent}>
+    <Layout contentClassName="py-0" header={HeaderComponent} isHeader isSidemenu isSubmenu>
       <div
         className={boxContainerClasses}
         style={{
@@ -49,14 +51,41 @@ const EditorPage = () => {
           <div className={boxLineClasses}>
             <FontDropdown />
             <FontSizeDropdown />
-            <Button size="xs" onlyIcon iconName="align-left" text="Align left" color="black" iconVariant="editor" />
-            <Button size="xs" onlyIcon iconName="align-center" text="Align center" color="black" iconVariant="editor" />
-            <Button size="xs" onlyIcon iconName="align-right" text="Align right" color="black" iconVariant="editor" />
+            <Button
+              color="black"
+              iconName="align-left"
+              iconVariant="editor"
+              onlyIcon
+              size="xs"
+              text="Align left"
+            />
+            <Button
+              color="black"
+              iconName="align-center"
+              iconVariant="editor"
+              onlyIcon
+              size="xs"
+              text="Align center"
+            />
+            <Button
+              color="black"
+              iconName="align-right"
+              iconVariant="editor"
+              onlyIcon
+              size="xs"
+              text="Align right"
+            />
           </div>
           <div className={boxLineClasses}>
-            <Button color="black" size="xs" text="#fff" iconName="color" uppercase />
-            <SwitchButton id="exampleCustomSwitch2" name="customSwitch" label="Fill" color="black" size="xs" />
-            <Button size="xs" iconName="opacity" text="100%" color="black" />
+            <Button color="black" iconName="color" size="xs" text="#fff" uppercase />
+            <SwitchButton
+              color="black"
+              id="exampleCustomSwitch2"
+              label="Fill"
+              name="customSwitch"
+              size="xs"
+            />
+            <Button color="black" iconName="opacity" size="xs" text="100%" />
           </div>
         </div>
       </div>
@@ -67,9 +96,15 @@ const EditorPage = () => {
         }}
       >
         <div className={boxWrapperClasses}>
-          <Input className="box-textarea" type="textarea" color="black" value="How are you?" rows={3} />
-          <Button className="box-button1" onlyIcon iconName="xxx" color="black" />
-          <Button className="box-button2" onlyIcon iconName="xxx" color="black" />
+          <Input
+            className="box-textarea"
+            color="black"
+            rows={3}
+            type="textarea"
+            value="How are you?"
+          />
+          <Button className="box-button1" color="black" iconName="xxx" onlyIcon />
+          <Button className="box-button2" color="black" iconName="xxx" onlyIcon />
         </div>
       </div>
       <div
@@ -78,13 +113,11 @@ const EditorPage = () => {
           width: '294px'
         }}
       >
-        <div
-          className={boxWrapperClasses}
-        >
+        <div className={boxWrapperClasses}>
           <div className={boxLineClasses}>
-            <Button color="black" size="xs" text="#5E50B5" iconName="XXX" uppercase />
-            <Button color="black" size="xs" text="0" iconName="xxx" uppercase />
-            <Button color="black" size="xs" text="100%" iconName="xxx" uppercase />
+            <Button color="black" iconName="XXX" size="xs" text="#5E50B5" uppercase />
+            <Button color="black" iconName="xxx" size="xs" text="0" uppercase />
+            <Button color="black" iconName="xxx" size="xs" text="100%" uppercase />
           </div>
         </div>
       </div>
@@ -98,14 +131,14 @@ const EditorPage = () => {
           <div className={boxLineClasses}>
             <FontDropdown />
             <FontSizeDropdown />
-            <Button color="black" size="xs" text="#fff" iconName="color" uppercase />
+            <Button color="black" iconName="color" size="xs" text="#fff" uppercase />
           </div>
           <div className={boxLineClasses}>
             <Input color="black" text="Swipe up" />
-            <Button iconName="swipe-up" text="menu" color="black" onlyIcon />
+            <Button color="black" iconName="swipe-up" onlyIcon text="menu" />
           </div>
           <div className={boxLineClasses}>
-            <Input color="black" placeholder="Swipe up URL" iconName="url" iconPosition="left" />
+            <Input color="black" iconName="url" iconPosition="left" placeholder="Swipe up URL" />
           </div>
         </div>
       </div>
@@ -116,9 +149,17 @@ const EditorPage = () => {
         }}
       >
         <div className={boxWrapperClasses}>
-          <Input className="box-textarea" type="textarea" color="black" value="Swipe up" rows={3} />
-          <Button className="box-button" onlyIcon iconName="xxx" color="black" />
-          <Input className="box-input" type="text" value="OCT 7, 2019 15:39" color="black" iconName="calendar" iconClassName="text-primary" iconPosition="right" />
+          <Input className="box-textarea" color="black" rows={3} type="textarea" value="Swipe up" />
+          <Button className="box-button" color="black" iconName="xxx" onlyIcon />
+          <Input
+            className="box-input"
+            color="black"
+            iconClassName="text-primary"
+            iconName="calendar"
+            iconPosition="right"
+            type="text"
+            value="OCT 7, 2019 15:39"
+          />
         </div>
       </div>
       <div
@@ -128,9 +169,15 @@ const EditorPage = () => {
         }}
       >
         <div className={boxWrapperClasses}>
-          <Input className="box-textarea" type="textarea" color="black" value="Your question..." rows={2} />
-          <Input className="box-input1" type="text" value="Yes" color="black" />
-          <Input className="box-input2" type="text" value="Yes" color="black" />
+          <Input
+            className="box-textarea"
+            color="black"
+            rows={2}
+            type="textarea"
+            value="Your question..."
+          />
+          <Input className="box-input1" color="black" type="text" value="Yes" />
+          <Input className="box-input2" color="black" type="text" value="Yes" />
         </div>
       </div>
       <div
@@ -140,11 +187,17 @@ const EditorPage = () => {
         }}
       >
         <div className={boxWrapperClasses}>
-          <Input className="box-textarea" type="textarea" color="black" value="How are you?" rows={3} />
+          <Input
+            className="box-textarea"
+            color="black"
+            rows={3}
+            type="textarea"
+            value="How are you?"
+          />
           <span className="box-avatar w-4 h-4 object-cover rounded-circle bg-black d-flex align-items-center justify-content-center">
-            <Icon name="image" className="text-white text-opacity-50" />
+            <Icon className="text-white text-opacity-50" name="image" />
           </span>
-          <Button className="box-button" onlyIcon iconName="xxx" color="black" />
+          <Button className="box-button" color="black" iconName="xxx" onlyIcon />
         </div>
       </div>
       <div
@@ -155,13 +208,37 @@ const EditorPage = () => {
       >
         <div className={boxWrapperClasses}>
           <div className={boxLineClasses}>
-            <SwitchButton id="exampleCustomSwitch2" name="customSwitch" label="Mark Correct Answer" color="black" size="xs" />
+            <SwitchButton
+              color="black"
+              id="exampleCustomSwitch2"
+              label="Mark Correct Answer"
+              name="customSwitch"
+              size="xs"
+            />
           </div>
-          <Input type="textarea" color="black" value="Choose answer" rows={3} />
-          <Input color="black" value="Answer 1" iconName="a" iconPosition="left" iconVariant="editor" />
-          <Input color="black" value="Answer 2" iconName="b" iconPosition="left" iconVariant="editor" />
-          <Input color="black" value="Answer 2" iconName="check" iconPosition="left" iconVariant="editor" />
-          <Button text="Add answer" iconName="add" color="black" iconVariant="editor" />
+          <Input color="black" rows={3} type="textarea" value="Choose answer" />
+          <Input
+            color="black"
+            iconName="a"
+            iconPosition="left"
+            iconVariant="editor"
+            value="Answer 1"
+          />
+          <Input
+            color="black"
+            iconName="b"
+            iconPosition="left"
+            iconVariant="editor"
+            value="Answer 2"
+          />
+          <Input
+            color="black"
+            iconName="check"
+            iconPosition="left"
+            iconVariant="editor"
+            value="Answer 2"
+          />
+          <Button color="black" iconName="add" iconVariant="editor" text="Add answer" />
         </div>
       </div>
       <div
@@ -173,21 +250,31 @@ const EditorPage = () => {
         <div className={boxWrapperClasses}>
           <div className={boxLineClasses}>
             <ButtonGroup className="py-0_125 px-0_1875 bg-black rounded w-100">
-              <Button size="xs" text="Text Settings" className="rounded text-white" color="primary" />
-              <Button size="xs" text="Colors Button" className="rounded text-white" color="transparent" />
+              <Button
+                className="rounded text-white"
+                color="primary"
+                size="xs"
+                text="Text Settings"
+              />
+              <Button
+                className="rounded text-white"
+                color="transparent"
+                size="xs"
+                text="Colors Button"
+              />
             </ButtonGroup>
           </div>
           <div className={boxLineClasses}>
             <FontDropdown />
             <FontSizeDropdown />
-            <Button color="black" size="xs" text="#fff" iconName="color" uppercase />
+            <Button color="black" iconName="color" size="xs" text="#fff" uppercase />
           </div>
           <div className={boxLineClasses}>
             <Input color="black" text="Click me" />
-            <Button iconName="swipe-up" text="menu" color="black" onlyIcon />
+            <Button color="black" iconName="swipe-up" onlyIcon text="menu" />
           </div>
           <div className={boxLineClasses}>
-            <Input color="black" placeholder="Swipe up URL" iconName="url" iconPosition="left" />
+            <Input color="black" iconName="url" iconPosition="left" placeholder="Swipe up URL" />
           </div>
         </div>
       </div>
@@ -200,23 +287,39 @@ const EditorPage = () => {
         <div className={boxWrapperClasses}>
           <div className={boxLineClasses}>
             <ButtonGroup className="py-0_125 px-0_1875 bg-black rounded w-100">
-              <Button size="xs" text="Text Settings" className="rounded text-white" color="transparent" />
-              <Button size="xs" text="Colors of button" className="rounded text-white" color="primary" />
+              <Button
+                className="rounded text-white"
+                color="transparent"
+                size="xs"
+                text="Text Settings"
+              />
+              <Button
+                className="rounded text-white"
+                color="primary"
+                size="xs"
+                text="Colors of button"
+              />
             </ButtonGroup>
           </div>
           <div className={boxLineClasses}>
-            <Button color="black" size="xs" text="0" iconName="opacity" uppercase />
-            <Button color="black" size="xs" text="#fff" iconName="color" uppercase />
+            <Button color="black" iconName="opacity" size="xs" text="0" uppercase />
+            <Button color="black" iconName="color" size="xs" text="#fff" uppercase />
           </div>
           <div className={boxLineClasses}>
-            <SwitchButton id="exampleCustomSwitch2" name="customSwitch" label="Borders" color="black" size="xs" />
-            <Button color="black" size="xs" text="#fff" iconName="color" uppercase />
-            <Button color="black" size="xs" text="1" iconName="border-width" uppercase />
+            <SwitchButton
+              color="black"
+              id="exampleCustomSwitch2"
+              label="Borders"
+              name="customSwitch"
+              size="xs"
+            />
+            <Button color="black" iconName="color" size="xs" text="#fff" uppercase />
+            <Button color="black" iconName="border-width" size="xs" text="1" uppercase />
           </div>
         </div>
       </div>
     </Layout>
-  )
+  );
 };
 
 export default EditorPage;

@@ -2,7 +2,7 @@ import React  from 'react';
 import { Form } from 'reactstrap'
 import { Modal, ModalContainer } from 'components/modal/index'
 import { FormGroup, FormLabel as Label } from 'components/form/index'
-import Button from 'components/button/button'
+import { Button }  from 'components/button'
 import Input from 'components/input/input'
 
 const SendInstructionModal = ({...props}) => (

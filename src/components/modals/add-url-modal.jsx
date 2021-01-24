@@ -1,10 +1,10 @@
-import React from 'react';
+import React from 'react'
 import { Form } from 'reactstrap'
-import { FormGroup, FormLabel as Label } from 'components/form/index';
+import { FormGroup, FormLabel as Label } from 'components/form/index'
 import { Modal, ModalContainer } from 'components/modal/index'
-import { Button } from 'components/button/index'
-import { CopyInput } from 'components/input/index';
-import Icon from 'components/icon/icon';
+import { Button } from 'components/button'
+import { CopyInput } from 'components/input/index'
+import Icon from 'components/icon/icon'
 
 const AddUrlModal = ({ ...props }) => (
   <Modal {...props} centered size="sm">
@@ -15,17 +15,17 @@ const AddUrlModal = ({ ...props }) => (
           <h6 className="text-sm text-truncate flex-fill">Ingrid Planner for instagram</h6>
         </header>
         <FormGroup>
-          <Label iconName="url" helpText="xxx">
+          <Label helpText="xxx" iconName="url">
             URL Scheme
           </Label>
-          <CopyInput value="app://ingripapp" color="black" iconClassName="text-primary" onlyIcon />
+          <CopyInput color="black" iconClassName="text-primary" onlyIcon value="app://ingripapp" />
         </FormGroup>
         <div className="mt-1_25">
-          <Button color="primary" text="Save" block />
+          <Button block color="primary" text="Save" />
         </div>
       </Form>
     </ModalContainer>
   </Modal>
-);
+)
 
-export default AddUrlModal;
+export default AddUrlModal

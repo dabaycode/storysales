@@ -4,16 +4,40 @@
     "react-app",
     "prettier"
   ],
+  "parserOptions": {
+    "ecmaVersion": 2018, // Allows for the parsing of modern ECMAScript features
+    "sourceType": "module" // Allows for the use of imports
+  },
   "rules": {
-//    "prettier/prettier": "error",
-//    "no-unused-vars": "warn",
-//    "no-console": "off",
-//    "func-names": "off",
-//    "no-process-exit": "off",
-//    "object-shorthand": "off",
-//    "class-methods-use-this": "off"
-    "react/jsx-props-no-spreading": 0,
+    "prettier/prettier": [
+      "error",
+      {
+        "singleQuote": true,
+        "trailingComma": "none",
+        "useTabs": false,
+        "printWidth": 100
+      }
+    ],
+    "@typescript-eslint/no-var-requires": 0,
+    "import/prefer-default-export": "off",
+    "import/extensions": ["error", "never"],
+    "import/no-unresolved": 0,
     "import/no-extraneous-dependencies": ["error", {"devDependencies": true}],
+    "react/require-default-props": 0,
+    "react/destructuring-assignment": 0,
+    "react/jsx-props-no-spreading": 0,
+    "react/jsx-sort-props": 2,
+    "react/jsx-filename-extension": [1, { "extensions": [".js", ".jsx", ".ts", ".tsx"] }],
+    "max-classes-per-file": ["error", 2],
+    "prefer-destructuring": 0,
+    "react/no-array-index-key": 0,
+    "react-hooks/rules-of-hooks": "error",
+    "react-hooks/exhaustive-deps": "error",
+    "react/jsx-wrap-multilines": [
+      "error",
+      { "arrow": true, "return": true, "declaration": true , "condition": true, "logical": true},
+    ], // https://github.com/yannickcr/eslint-plugin-react/blob/master/docs/rules/jsx-wrap-multilines.md
+    "jsx-a11y/label-has-for": 0,
     "jsx-quotes": [
       1,
       "prefer-double"
@@ -27,6 +51,7 @@
     }
   },
   "plugins": [
+    "react-hooks",
     "prettier"
   ]
 }

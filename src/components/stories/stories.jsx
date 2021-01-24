@@ -3,7 +3,7 @@ import PropTypes from 'prop-types';
 import classNames from 'classnames';
 import Swiper from 'react-id-swiper'
 import 'swiper/swiper.scss'
-import { Button } from 'components/button/index'
+import { Button } from 'components/button'
 import StoriesActions from './stories-actions';
 import StoriesCard from './stories-card';
 import './stories.scss'

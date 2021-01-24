@@ -1,10 +1,6 @@
 import React from 'react';
-import {
-  BrowserRouter as Router,
-  Switch,
-  Route,
-} from 'react-router-dom';
-import HomePage from 'pages/home';
+import { BrowserRouter as Router, Switch, Route } from 'react-router-dom';
+import { HomePage } from 'pages/HomePage';
 import LoginPage from 'pages/login';
 import SignupPage from 'pages/signup';
 import NewPasswordPage from 'pages/new-password';
@@ -18,22 +14,22 @@ import EditorPage from 'pages/editor';
 import Editor2Page from 'pages/editor-2';
 import 'assets/scss/app.scss';
 
-function  App() {
+function App() {
   return (
     <Router>
       <Switch>
-        <Route exact path="/" component={HomePage} />
-        <Route path="/login" component={LoginPage} />
-        <Route path="/signup" component={SignupPage} />
-        <Route path="/new-password" component={NewPasswordPage} />
-        <Route path="/reset-password" component={ResetPasswordPage} />
-        <Route path="/sdk-instruction" component={SDKInstructionPage} />
-        <Route path="/settings" component={SettingsPage} />
-        <Route path="/editor" component={EditorPage} />
-        <Route path="/editor-2" component={Editor2Page} />
-        <Route path="/add-app" component={AddAppPage} />
-        <Route path="/add-group" component={AddGroupPage} />
-        <Route path="/dashboard" component={DashboardPage} />
+        <Route component={HomePage} exact path="/" />
+        <Route component={LoginPage} path="/login" />
+        <Route component={SignupPage} path="/signup" />
+        <Route component={NewPasswordPage} path="/new-password" />
+        <Route component={ResetPasswordPage} path="/reset-password" />
+        <Route component={SDKInstructionPage} path="/sdk-instruction" />
+        <Route component={SettingsPage} path="/settings" />
+        <Route component={EditorPage} path="/editor" />
+        <Route component={Editor2Page} path="/editor-2" />
+        <Route component={AddAppPage} path="/add-app" />
+        <Route component={AddGroupPage} path="/add-group" />
+        <Route component={DashboardPage} path="/dashboard" />
       </Switch>
     </Router>
   );
