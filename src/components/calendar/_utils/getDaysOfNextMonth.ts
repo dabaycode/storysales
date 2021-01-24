@@ -1,12 +1,12 @@
 export const getDaysOfNextMonth = (firstDayNextMonth: Date) => {
-  let countDays
+  let countDays;
   if (firstDayNextMonth.getDay() === 0) {
-    countDays = 1
+    countDays = 1;
   } else if (firstDayNextMonth.getDay() === 1) {
-    countDays = 0
+    countDays = 0;
   } else {
-    countDays = 8 - firstDayNextMonth.getDay()
+    countDays = 8 - firstDayNextMonth.getDay();
   }
 
-  return Array.from(Array(countDays).keys())
-}
+  return Array.from(Array(countDays).keys());
+};
