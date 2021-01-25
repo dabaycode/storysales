@@ -68,7 +68,6 @@ export const InviteUserModal = ({ ...props }) => (
               <small className="text-sm mt-0_625">
                 A story creator creates and edits her own stories & story groups but CANNOT activate
                 them. She can see reports of her own stories & story groups.
-{' '}
               </small>
             </div>
           </Row>
