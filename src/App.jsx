@@ -14,7 +14,7 @@ import { SettingsPage } from 'pages/SettingsPage/SettingsPage';
 import { EditorPage } from 'pages/EditorPage';
 import Editor2Page from 'pages/editor-2';
 import 'assets/scss/app.scss';
-import { ReduxStore } from './src/store';
+import { ReduxStore } from './store';
 
 function App() {
   return (
