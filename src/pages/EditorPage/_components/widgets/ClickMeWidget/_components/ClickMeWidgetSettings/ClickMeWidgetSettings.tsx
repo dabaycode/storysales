@@ -3,6 +3,7 @@ import classNames from 'classnames';
 import { Button } from 'components/button';
 import { ButtonGroup } from 'reactstrap';
 import { ClickMeWidgetTextSettings, ClickMeWidgetColorSettings } from './_components';
+import { BoxContainerWidgetSettings } from '../../../_components';
 
 const CLASS_NAME = 'ClickMeWidgetSettings';
 
@@ -25,25 +26,27 @@ export const ClickMeWidgetSettings = memo(() => {
 
   return (
     <div className={CLASS_NAME}>
-      <div className={boxLineClasses}>
-        <ButtonGroup className="py-0_125 px-0_1875 bg-black rounded w-100">
-          <Button
-            className="rounded text-white"
-            color={activeVariant === 'text' ? 'primary' : 'transparent'}
-            onClick={handleChangeTextType}
-            size="xs"
-            text="Text Settings"
-          />
-          <Button
-            className="rounded text-white"
-            color={activeVariant === 'color' ? 'primary' : 'transparent'}
-            onClick={handleSelectColorType}
-            size="xs"
-            text="Colors Button"
-          />
-        </ButtonGroup>
-      </div>
-      <SettingsComponent />
+      <BoxContainerWidgetSettings>
+        <div className={boxLineClasses}>
+          <ButtonGroup className="py-0_125 px-0_1875 bg-black rounded w-100">
+            <Button
+              className="rounded text-white"
+              color={activeVariant === 'text' ? 'primary' : 'transparent'}
+              onClick={handleChangeTextType}
+              size="xs"
+              text="Text Settings"
+            />
+            <Button
+              className="rounded text-white"
+              color={activeVariant === 'color' ? 'primary' : 'transparent'}
+              onClick={handleSelectColorType}
+              size="xs"
+              text="Colors Button"
+            />
+          </ButtonGroup>
+        </div>
+        <SettingsComponent />
+      </BoxContainerWidgetSettings>
     </div>
   );
 });
