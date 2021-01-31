@@ -1,19 +1,14 @@
 import React, { memo } from 'react';
-import cn from 'classnames';
 import { Button, SwitchButton } from 'components/button';
-
-// const CLASS_NAME = 'ClickMeWidgetColorSettings';
-
-const boxLineClasses = cn('d-grid gap-0_75 flex-nowrap grid-cols-auto justify-content-start');
+import { BoxLineWidgetSettings } from 'pages/EditorPage/_components/widgets/_components';
 
 export const ClickMeWidgetColorSettings = memo(() => (
-  // <div className={cn(CLASS_NAME)}>
   <>
-    <div className={boxLineClasses}>
+    <BoxLineWidgetSettings>
       <Button color="black" iconName="opacity" size="xs" text="0" uppercase />
       <Button color="black" iconName="color" size="xs" text="#fff" uppercase />
-    </div>
-    <div className={boxLineClasses}>
+    </BoxLineWidgetSettings>
+    <BoxLineWidgetSettings>
       <SwitchButton
         color="black"
         id="exampleCustomSwitch2"
@@ -23,6 +18,6 @@ export const ClickMeWidgetColorSettings = memo(() => (
       />
       <Button color="black" iconName="color" size="xs" text="#fff" uppercase />
       <Button color="black" iconName="border-width" size="xs" text="1" uppercase />
-    </div>
+    </BoxLineWidgetSettings>
   </>
 ));

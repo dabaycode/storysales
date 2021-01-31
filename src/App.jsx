@@ -12,7 +12,6 @@ import DashboardPage from 'pages/dashboard';
 import SDKInstructionPage from 'pages/sdk-instruction';
 import { SettingsPage } from 'pages/SettingsPage/SettingsPage';
 import { EditorPage } from 'pages/EditorPage';
-import Editor2Page from 'pages/editor-2';
 import 'assets/scss/app.scss';
 import { ReduxStore } from './store';
 
@@ -29,7 +28,6 @@ function App() {
           <Route component={SDKInstructionPage} path="/sdk-instruction" />
           <Route component={SettingsPage} path="/settings" />
           <Route component={EditorPage} path="/editor" />
-          <Route component={Editor2Page} path="/editor-2" />
           <Route component={AddAppPage} path="/add-app" />
           <Route component={AddGroupPage} path="/add-group" />
           <Route component={DashboardPage} path="/dashboard" />

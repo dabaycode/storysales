@@ -1,6 +1,6 @@
 import React, { memo } from 'react';
 import cn from 'classnames';
-import './index.scss';
+import './BoxContainerWidgetSettings.scss';
 
 const CLASS_NAME = 'BoxContainerWidgetSettings';
 

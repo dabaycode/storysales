@@ -8,6 +8,5 @@ export const pages = [
   { name: 'SDK instruction', href: '/sdk-instruction' },
   { name: 'Settings', href: '/settings' },
   { name: 'Editor', href: '/editor' },
-  { name: 'Editor-2', href: '/editor-2' },
   { name: 'Dashboard', href: '/dashboard' }
 ];

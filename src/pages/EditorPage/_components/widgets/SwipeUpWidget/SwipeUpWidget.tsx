@@ -1,55 +1,28 @@
 import React, { memo } from 'react';
-import cn from 'classnames';
-import { Button, SwitchButton } from 'components/button';
+// import cn from 'classnames';
+import { Button } from 'components/button';
 import { FontDropdown, FontSizeDropdown } from 'components/dropdowns';
+import { Input } from 'components/input';
 import { BoxContainerWidgetSettings } from '../_components/BoxContainerWidgetSettings';
-
-const boxLineClasses = cn('d-grid gap-0_75 flex-nowrap grid-cols-auto justify-content-start');
+import { BoxLineWidgetSettings } from '../_components';
 
 export const SwipeUpWidget = memo(() => {
   console.log('SwipeUpWidget');
 
   return (
     <BoxContainerWidgetSettings>
-      <div className={boxLineClasses}>
+      <BoxLineWidgetSettings>
         <FontDropdown />
         <FontSizeDropdown />
-        <Button
-          color="black"
-          iconName="align-left"
-          iconVariant="editor"
-          onlyIcon
-          size="xs"
-          text="Align left"
-        />
-        <Button
-          color="black"
-          iconName="align-center"
-          iconVariant="editor"
-          onlyIcon
-          size="xs"
-          text="Align center"
-        />
-        <Button
-          color="black"
-          iconName="align-right"
-          iconVariant="editor"
-          onlyIcon
-          size="xs"
-          text="Align right"
-        />
-      </div>
-      <div className={boxLineClasses}>
         <Button color="black" iconName="color" size="xs" text="#fff" uppercase />
-        <SwitchButton
-          color="black"
-          id="exampleCustomSwitch2"
-          label="Fill"
-          name="customSwitch"
-          size="xs"
-        />
-        <Button color="black" iconName="opacity" size="xs" text="100%" />
-      </div>
+      </BoxLineWidgetSettings>
+      <BoxLineWidgetSettings>
+        <Input color="black" text="Swipe up" />
+        <Button color="black" iconName="swipe-up" onlyIcon text="menu" />
+      </BoxLineWidgetSettings>
+      <BoxLineWidgetSettings>
+        <Input color="black" iconName="url" iconPosition="left" placeholder="Swipe up URL" />
+      </BoxLineWidgetSettings>
     </BoxContainerWidgetSettings>
   );
 });
