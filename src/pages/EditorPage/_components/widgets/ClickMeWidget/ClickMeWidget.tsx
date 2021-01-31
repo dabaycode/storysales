@@ -1,11 +1,12 @@
-import React, { useState } from 'react';
-import classNames from 'classnames';
-import { Input } from 'components/input';
-import { Button } from 'components/button';
-import { ButtonGroup } from 'reactstrap';
-import { FontDropdown, FontSizeDropdown } from 'components/dropdowns';
-import { BoxContainerWidgetSettings } from '../_components';
+import React from 'react';
+import cn from 'classnames';
+
+import { ClickMeWidgetSettings } from './_components/ClickMeWidgetSettings';
 
 const CLASS_NAME = 'ClickMeWidget';
 
-export const ClickMeWidget = () => <ClickMeWidgetSettings />;
+export const ClickMeWidget = () => (
+  <div className={cn(CLASS_NAME)}>
+    <ClickMeWidgetSettings />
+  </div>
+);

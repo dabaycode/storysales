@@ -10,6 +10,7 @@ import { FontDropdown, FontSizeDropdown } from 'components/dropdowns';
 import { SwipeUpWidget } from './EditorPage/_components/widgets';
 import { BoxContainerWidgetSettings } from './EditorPage/_components/widgets/_components';
 import './box.scss';
+import { ClickMeWidget } from './EditorPage/_components/widgets/ClickMeWidget';
 
 const EditorPage = () => {
   const HeaderComponent = () => (
@@ -74,39 +75,7 @@ const EditorPage = () => {
         <Button className="box-button" color="black" iconName="xxx" onlyIcon />
       </BoxContainerWidgetSettings>
 
-      <BoxContainerWidgetSettings>
-        <div className={boxLineClasses}>
-          <ButtonGroup className="py-0_125 px-0_1875 bg-black rounded w-100">
-            <Button
-              className="rounded text-white"
-              color="transparent"
-              size="xs"
-              text="Text Settings"
-            />
-            <Button
-              className="rounded text-white"
-              color="primary"
-              size="xs"
-              text="Colors of button"
-            />
-          </ButtonGroup>
-        </div>
-        <div className={boxLineClasses}>
-          <Button color="black" iconName="opacity" size="xs" text="0" uppercase />
-          <Button color="black" iconName="color" size="xs" text="#fff" uppercase />
-        </div>
-        <div className={boxLineClasses}>
-          <SwitchButton
-            color="black"
-            id="exampleCustomSwitch2"
-            label="Borders"
-            name="customSwitch"
-            size="xs"
-          />
-          <Button color="black" iconName="color" size="xs" text="#fff" uppercase />
-          <Button color="black" iconName="border-width" size="xs" text="1" uppercase />
-        </div>
-      </BoxContainerWidgetSettings>
+      <ClickMeWidget />
     </Layout>
   );
 };
