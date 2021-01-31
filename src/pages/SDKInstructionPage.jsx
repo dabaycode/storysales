@@ -1,10 +1,10 @@
 import React from 'react';
 import { Layout } from 'components/layout';
 import { Header, HeaderButton } from 'components/header';
-import { GroupNavigation } from 'components/group/index';
 import { UserHeaderDropdown } from 'components/dropdowns';
+import { SDKInstructionModal } from 'components/modals/index';
 
-const AddGroupPage = () => {
+export const SDKInstructionPage = () => {
   const HeaderComponent = () => (
     <>
       <Header>
@@ -13,11 +13,12 @@ const AddGroupPage = () => {
           <UserHeaderDropdown />
         </div>
       </Header>
-      <GroupNavigation />
     </>
   );
 
-  return <Layout header={HeaderComponent} isHeader />;
+  return (
+    <Layout header={HeaderComponent} isHeader>
+      <SDKInstructionModal />
+    </Layout>
+  );
 };
-
-export default AddGroupPage;
