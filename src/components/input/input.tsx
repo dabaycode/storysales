@@ -30,6 +30,7 @@ type PropsType = {
   text?: string;
   type?: InputType;
   value?: any;
+  [key: string]: any;
 };
 
 export const Input = forwardRef(
