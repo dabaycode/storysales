@@ -6,6 +6,5 @@ export const pages = [
   { name: 'Add app', href: '/app' },
   { name: 'SDK instruction', href: '/sdk-instruction' },
   { name: 'Settings', href: '/settings' },
-  { name: 'Editor', href: '/editor' },
-  { name: 'Dashboard', href: '/dashboard' }
+  { name: 'Editor', href: '/editor' }
 ];
