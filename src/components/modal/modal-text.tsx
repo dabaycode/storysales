@@ -7,7 +7,7 @@ type PropsType = {
 };
 
 export const ModalText = ({ className, children }: PropsType) => {
-  const textClasses = classNames('text-md', className);
+  const textClasses = cn('text-md', className);
 
   return <div className={textClasses}>{children}</div>;
 };

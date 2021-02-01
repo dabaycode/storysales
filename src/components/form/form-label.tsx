@@ -37,7 +37,7 @@ export const FormLabel = ({
   const hasIconClassName = !!iconClassName;
   const valid = !invalid;
 
-  const labelClasses = classNames(
+  const labelClasses = cn(
     'form-label mb-0_5 d-flex align-items-center flex-nowrap',
     {
       'text-white': valid && color === colors.WHITE,
@@ -48,7 +48,7 @@ export const FormLabel = ({
     className
   );
 
-  const iconClasses = classNames(
+  const iconClasses = cn(
     'form-label-icon w-1_125 h-1_125 mr-0_5',
     {
       'text-white text-opacity-50': !hasIconClassName && [colors.WHITE].includes(color),
@@ -57,7 +57,7 @@ export const FormLabel = ({
     iconClassName
   );
 
-  const iconQuestionClasses = classNames('w-0_75 h-0_75 ml-0_375', {
+  const iconQuestionClasses = cn('w-0_75 h-0_75 ml-0_375', {
     'text-white text-opacity-50': [colors.WHITE].includes(color),
     'text-black text-opacity-50': [colors.BLACK].includes(color)
   });

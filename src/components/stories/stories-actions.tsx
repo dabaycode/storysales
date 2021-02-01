@@ -8,7 +8,7 @@ type PropTypes = {
 };
 
 export const StoriesActions = ({ className = '' }: PropTypes) => {
-  const actionsClasses = classNames(
+  const actionsClasses = cn(
     'stories-actions d-grid gap-0_75 grid-cols-auto flex-nowrap',
     className
   );

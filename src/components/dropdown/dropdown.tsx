@@ -9,7 +9,7 @@ type PropsType = {
 };
 
 export const Dropdown = ({ className = '', children, ...props }: PropsType) => {
-  const dropdownClasses = classNames('', className);
+  const dropdownClasses = cn('', className);
 
   return (
     <DropdownComponent className={dropdownClasses} {...props}>

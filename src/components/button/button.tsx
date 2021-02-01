@@ -47,7 +47,7 @@ export const Button = ({
   const validOnlyIcon = hasIcon && (onlyIcon || !hasText);
   const validWithIcon = hasIcon && hasText && !onlyIcon;
 
-  const buttonClasses = classNames(
+  const buttonClasses = cn(
     'text-truncate d-inline-flex align-items-center justify-content-center position-relative flex-nowrap py-0',
     {
       'shadow-none': ['black', 'blue', 'dark', 'secondary'].includes(color),
@@ -65,11 +65,11 @@ export const Button = ({
 
   const iconWrapperClasses = 'btn-icon-wrapper d-flex align-items-center justify-content-center';
 
-  const iconClasses = classNames('btn-icon', iconClassName);
+  const iconClasses = cn('btn-icon', iconClassName);
 
   const avatarClasses = 'w-1_5 h-1_5 object-cover rounded-circle mr-0_5';
 
-  const textClasses = classNames('text-truncate btn-text', {
+  const textClasses = cn('text-truncate btn-text', {
     'text-lg': size === 'lg',
     'text-md': size === 'md',
     'text-sm': size === 'sm',

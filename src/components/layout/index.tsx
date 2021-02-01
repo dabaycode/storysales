@@ -32,7 +32,7 @@ export const Layout = ({
 }: PropsType) => {
   const hasContentClassName = !!contentClassName;
 
-  const layoutClasses = classNames(
+  const layoutClasses = cn(
     'layout d-flex flex-row flex-nowrap align-items-stretch mx-auto min-vh-100 min-w-0',
     className,
     {
@@ -43,7 +43,7 @@ export const Layout = ({
 
   const mainClasses = 'overflow-auto d-flex flex-column flex-fill';
 
-  const contentClasses = classNames(
+  const contentClasses = cn(
     'layout-content overflow-hidden d-flex flex-column flex-fill',
     contentClassName,
     {

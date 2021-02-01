@@ -7,7 +7,7 @@ type PropsType = {
 };
 
 export const ModalContainer = ({ className = '', children }: PropsType) => {
-  const containerClasses = classNames('p-1_875', className);
+  const containerClasses = cn('p-1_875', className);
 
   return <div className={containerClasses}>{children}</div>;
 };

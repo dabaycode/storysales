@@ -28,14 +28,14 @@ export const Modal = ({
 }: PropsType) => {
   const hasClassName = !className;
 
-  const modalClasses = classNames(
+  const modalClasses = cn(
     {
       'modal-static': isStatic
     },
     modalClassName
   );
 
-  const contentClasses = classNames(
+  const contentClasses = cn(
     'shadow-none',
     {
       'modal-color-dark bg-dark text-white': color === colors.DARK,
@@ -44,7 +44,7 @@ export const Modal = ({
     contentClassName
   );
 
-  const classes = classNames(
+  const classes = cn(
     {
       'my-0': !hasClassName && isStatic
     },

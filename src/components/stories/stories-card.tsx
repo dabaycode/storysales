@@ -27,11 +27,11 @@ export const StoriesCard = ({
   const isText = variant === variants.TEXT;
   const isDefault = variant === variants.DEFAULT;
 
-  const cardContainerClasses = classNames('d-block position-relative flex-shrink-0', {
+  const cardContainerClasses = cn('d-block position-relative flex-shrink-0', {
     hoverable: isDefault
   });
 
-  const cardClasses = classNames(
+  const cardClasses = cn(
     'stories-card d-flex flex-shrink-0 bg-white rounded position-relative',
     className,
     {
@@ -42,7 +42,7 @@ export const StoriesCard = ({
   const cardOverlayClasses =
     'stories-card-overlay position-absolute d-flex flex-column align-items-center justify-content-end p-0_625 rounded bg-black bg-opacity-50';
 
-  const cardAddClasses = classNames(
+  const cardAddClasses = cn(
     'stories-card d-flex flex-shrink-0 shadow bg-blue rounded position-relative',
     className,
     {
@@ -55,7 +55,7 @@ export const StoriesCard = ({
   const cardAddIconClasses =
     'w-2_75 h-2_75 rounded-circle object-cover bg-white d-flex align-items-center justify-content-center text-black';
 
-  const cardTextClasses = classNames(
+  const cardTextClasses = cn(
     'stories-card d-flex flex-shrink-0 shadow bg-blue rounded position-relative',
     className,
     {

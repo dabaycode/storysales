@@ -10,13 +10,13 @@ type PropsType = {
 };
 
 export const Sidemenu = ({ className = '' }: PropsType) => {
-  const sidemenuContainerClasses = classNames(
+  const sidemenuContainerClasses = cn(
     'sidemenu-container bg-black d-flex flex-column align-items-center position-fixed',
     className
   );
   const sidemenuClasses = 'sidemenu d-flex flex-column w-100';
 
-  const submenuContainerClasses = classNames(
+  const submenuContainerClasses = cn(
     'sidemenu-submenu-container bg-dark d-flex flex-column align-items-center w-13_75 position-fixed',
     className
   );

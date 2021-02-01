@@ -15,7 +15,7 @@ type PropsType = {
 };
 
 export const DropdownMenu = ({ className, children, color = 'white', ...props }: PropsType) => {
-  const menuClasses = classNames('opacity-100', className, {
+  const menuClasses = cn('opacity-100', className, {
     'bg-black': color === colors.BLACK,
     'bg-white': color === colors.WHITE
   });

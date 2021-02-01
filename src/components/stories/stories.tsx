@@ -36,13 +36,13 @@ export const Stories = ({
     '--space-between': '20px'
   };
 
-  const sectionClassName = classNames('stories-section', className);
+  const sectionClassName = cn('stories-section', className);
   const headerClassName = 'stories-header d-flex flex-nowrap align-items-center pt-1_25';
   const titleClassName = 'stories-title h4 text-truncate flex-fill';
   const titleCountClassName = 'text-md font-weight-normal ml-0_5';
 
   const taleContainerClassName = 'tale-container overflow-hidden mx-n1_875';
-  const taleWrapperClassName = classNames(
+  const taleWrapperClassName = cn(
     'tale-wrapper overflow-y-auto px-1_875 py-1_25 overflow-hidden px-1_875 d-grid gap-1_25 flex-nowrap justify-content-start grid-cols-auto',
     {
       'grid-cols-auto': !viewCount,

@@ -1,5 +1,4 @@
 import React, { useState } from 'react';
-import PropTypes from 'prop-types';
 import cn from 'classnames';
 import { Nav, NavItem, NavLink, TabPane, TabContent } from 'reactstrap';
 import './tab-container.scss';
@@ -44,11 +43,11 @@ export const TabContainer = ({
 }: PropsType) => {
   const isWide = variant === variants.WIDE;
 
-  const containerClasses = classNames('tab-container position-relative', className, {
+  const containerClasses = cn('tab-container position-relative', className, {
     'tab-container-wide': isWide
   });
 
-  const navContainerClasses = classNames(
+  const navContainerClasses = cn(
     'overflow-hidden max-w-100 tab-nav-container position-relative',
     navClassName,
     {
@@ -62,7 +61,7 @@ export const TabContainer = ({
     }
   );
 
-  const navWrapperClasses = classNames(
+  const navWrapperClasses = cn(
     'flex-nowrap pb-2 overflow-x-auto whitespace-nowrap scrolling-touch w-100',
     {
       'px-1_875': [variants.WIDE].includes(variant)
@@ -71,7 +70,7 @@ export const TabContainer = ({
 
   const tabClasses = 'd-flex align-items-center px-0_625 py-0 h-2_5 w-10';
 
-  const tabPaneClasses = classNames('', {
+  const tabPaneClasses = cn('', {
     'border border-primary bg-black': [colors.BLACK].includes(paneColor),
     'bg-blue': [colors.BLUE].includes(paneColor),
     'bg-white': [colors.WHITE].includes(paneColor),
@@ -90,7 +89,7 @@ export const TabContainer = ({
       {tabs.map(({ id, text }) => (
         <NavItem key={id}>
           <NavLink
-            className={classNames(tabClasses, { active: activeTab === id })}
+            className={cn(tabClasses, { active: activeTab === id })}
             onClick={() => {
               toggleTab(id);
             }}

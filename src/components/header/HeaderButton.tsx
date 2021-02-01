@@ -16,7 +16,7 @@ export const HeaderButton = ({
   children = null,
   ...props
 }: PropsType) => {
-  const headerButtonClasses = classNames('header-btn py-0 shadow-none', className);
+  const headerButtonClasses = cn('header-btn py-0 shadow-none', className);
 
   return (
     <Button {...props} className={headerButtonClasses} color={color} size="xs" uppercase>

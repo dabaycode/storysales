@@ -1,11 +1,13 @@
+@import 'src/variables.scss';
+
 .tab-container {
   .nav-tabs {
     .nav-link {
       cursor: pointer;
-      --bg-opacity: .5;
-      --text-opacity: .5;
-      background-color: rgba($primary, var(--bg-opacity));
-      color: rgba($white, var(--text-opacity));
+      --bg-opacity: 0.5;
+      --text-opacity: 0.5;
+      background-color: rgba($pink, var(--bg-opacity));
+      color: rgba(#fff, var(--text-opacity));
 
       &.active {
         --bg-opacity: 1;

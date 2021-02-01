@@ -184,7 +184,7 @@ const Icon = ({ name, variant, className }) => {
       IconSVG = icons[name];
   }
 
-  const iconClasses = classNames(
+  const iconClasses = cn(
     'icon flex-shrink-0',
     className,
     nameClassName,

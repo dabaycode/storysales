@@ -7,7 +7,7 @@ type PropsType = {
 };
 
 export const ModalFooter = ({ className = '', children }: PropsType) => {
-  const footerClasses = classNames(
+  const footerClasses = cn(
     'd-flex flex-nowrap align-items-center bg-black rounded-bottom justify-content-end py-1_25 px-1_875 mx-n1_875 mb-n1_875 mt-1_25',
     className
   );

@@ -7,7 +7,7 @@ type PropsType = {
 };
 
 export const TableRow = ({ className = '', children }: PropsType) => {
-  const rowClasses = classNames(
+  const rowClasses = cn(
     'grid-table-row d-grid gap-1_875 align-items-center justify-content-between border-bottom border-color-blue relative h-3',
     className
   );

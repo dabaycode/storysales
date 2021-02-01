@@ -6,11 +6,11 @@ import { Button } from 'components/button';
 import './stories-editor-actions.scss';
 
 export const StoriesEditorActions = ({ className }) => {
-  const containerClasses = classNames(
+  const containerClasses = cn(
     'stories-editor-actions-container align-items-center justify-content-between my-0_75',
     className
   );
-  const actionsClasses = classNames('stories-editor-actions');
+  const actionsClasses = cn('stories-editor-actions');
 
   return (
     <ButtonToolbar className={containerClasses}>

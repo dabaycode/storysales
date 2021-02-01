@@ -6,7 +6,7 @@ type PropsType = {
 };
 
 export const Logo = ({ className = '' }: PropsType) => {
-  const logoClasses = classNames('logo flex-shrink-0', className);
+  const logoClasses = cn('logo flex-shrink-0', className);
 
   return (
     <svg

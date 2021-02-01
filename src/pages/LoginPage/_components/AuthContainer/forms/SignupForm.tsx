@@ -10,7 +10,7 @@ type PropsType = {
 };
 
 export const SignupForm = ({ className = '' }: PropsType) => {
-  const formClasses = classNames('register-form', className);
+  const formClasses = cn('register-form', className);
 
   return (
     <Form action="" className={formClasses}>

@@ -8,7 +8,7 @@ type PropsType = {
 };
 
 export const TabPane = ({ className = '', children, ...props }: PropsType) => {
-  const tabClasses = classNames('tab-container', className);
+  const tabClasses = cn('tab-container', className);
 
   return (
     <div className={tabClasses} {...props}>

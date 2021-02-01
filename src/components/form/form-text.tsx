@@ -22,7 +22,7 @@ export const FormText = ({
 }: PropsType) => {
   const hasClassName = className;
 
-  const textClasses = classNames(
+  const textClasses = cn(
     'form-text text-xs text-opacity-50 mt-0_5 d-block',
     {
       'text-white': !hasClassName && color === colors.WHITE,

@@ -8,7 +8,7 @@ type PropsType = {
 };
 
 export const FormAlert = ({ className = '', children }: PropsType) => {
-  const alertClasses = classNames('form-alert text-sm px-0_875 py-0_5 text-white', className);
+  const alertClasses = cn('form-alert text-sm px-0_875 py-0_5 text-white', className);
 
   return (
     <Alert className={alertClasses} color="danger2" fade={false}>

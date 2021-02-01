@@ -47,8 +47,8 @@ export const AuthContainer = ({
       title = '';
   }
 
-  const containerClasses = classNames('login-register-container justify-content-center', className);
-  const sectionClasses = classNames('login-register-section d-flex flex-column', sectionClassName);
+  const containerClasses = cn('login-register-container justify-content-center', className);
+  const sectionClasses = cn('login-register-section d-flex flex-column', sectionClassName);
   const titleClasses = 'login-register-title h4 mb-1_25 text-center';
   const footerClasses = 'mt-1_25 text-center';
   const footerLinkClasses = 'text-black';

@@ -8,7 +8,7 @@ type PropsType = {
 };
 
 export const TableCellHead = ({ className = '', children, name }: PropsType) => {
-  const cellHeadClasses = classNames('grid-table-cell cell-heading text-truncate', className, name);
+  const cellHeadClasses = cn('grid-table-cell cell-heading text-truncate', className, name);
 
   return <div className={cellHeadClasses}>{children}</div>;
 };

@@ -5,98 +5,98 @@
 
 // Color system
 
-$white:    #fff;
+$white: #fff;
 //$gray-100: #f8f9fa !default;
-$gray-200: #EAEAEA;
+$gray-200: #eaeaea;
 //$gray-300: #dee2e6 !default;
-$gray-400: #C4C4C4;
-$gray-500: #AFAFAF;
+$gray-400: #c4c4c4;
+$gray-500: #afafaf;
 //$gray-600: #6c757d !default;
 //$gray-700: #495057 !default;
 //$gray-800: #343a40 !default;
 //$gray-900: #212529 !default;
-$gray-950: #1A344B;
-$gray-975: #18182E;
-$black: #05051D;
+$gray-950: #1a344b;
+$gray-975: #18182e;
+$black: #05051d;
 
 $grays: ();
 $grays: map-merge(
   (
     //"100": $gray-100,
-    "200": $gray-200,
+    '200': $gray-200,
     //"300": $gray-300,
-    "400": $gray-400,
-    "500": $gray-500,
+    '400': $gray-400,
+    '500': $gray-500,
     //"600": $gray-600,
     //"700": $gray-700,
     //"800": $gray-800,
     //"900": $gray-900,
-    "950": $gray-950,
-    "975": $gray-975,
+    '950': $gray-950,
+    '975': $gray-975
   ),
   $grays
 );
 
-$blue:    #EDF5FF;
-$blue-dark:    #D9E3EB;
+$blue: #edf5ff;
+$blue-dark: #d9e3eb;
 //$indigo:  #6610f2 !default;
 //$purple:  #6f42c1 !default;
-$pink:    #FF00D0;
-$red:     #C13939;
+$pink: #ff00d0;
+$red: #c13939;
 //$orange:  #fd7e14 !default;
 //$yellow:  #ffc107 !default;
-$green:   #32DE84;
+$green: #32de84;
 //$teal:    #20c997 !default;
 //$cyan:    #17a2b8 !default;
 
 $colors: ();
 $colors: map-merge(
   (
-    "blue":       $blue,
-    "blue-dark":       $blue-dark,
+    'blue': $blue,
+    'blue-dark': $blue-dark,
     //"indigo":     $indigo,
     //"purple":     $purple,
-    "pink":       $pink,
-    "red":        $red,
+    'pink': $pink,
+    'red': $red,
     //"orange":     $orange,
     //"yellow":     $yellow,
-    "green":      $green,
+    'green': $green,
     //"teal":       $teal,
     //"cyan":       $cyan,
-    "white":      $white,
+    'white': $white,
     //"gray":       $gray-600,
     //"gray-dark":  $gray-800
   ),
   $colors
 );
 
-$primary:       $pink;
-$secondary:     $blue;
-$success:       $green;
-$info:          $blue;
+$primary: $pink;
+$secondary: $blue;
+$success: $green;
+$info: $blue;
 //$warning:       $yellow !default;
-$danger:        $pink;
-$danger2:        $red;
-$light:         $gray-200;
-$dark:          $gray-975;
+$danger: $pink;
+$danger2: $red;
+$light: $gray-200;
+$dark: $gray-975;
 
 $theme-colors: ();
 $theme-colors: map-merge(
   (
-    "primary":    $primary,
+    'primary': $primary,
     //"secondary":  $secondary,
-    "success":    $success,
-    "info":       $info,
+    'success': $success,
+    'info': $info,
     //"warning":    $warning,
-    "danger":     $danger,
-    "danger2":     $danger2,
-    "light":      $light,
-    "dark":       $dark,
-    "black":       $black,
-    "blue":       $blue,
-    "white":      $white
+    'danger': $danger,
+    'danger2': $danger2,
+    'light': $light,
+    'dark': $dark,
+    'black': $black,
+    'blue': $blue,
+    'white': $white
   ),
-  $theme-colors,
+  $theme-colors
 );
 
 //// Set a specific jump point for requesting color jumps
@@ -118,28 +118,26 @@ $theme-colors: map-merge(
 //  (")", "%29"),
 //) !default;
 
-
 // Options
 //
 // Quickly modify global styling by enabling or disabling optional features.
 
-$enable-caret:                                false;
-$enable-rounded:                              true;
-$enable-shadows:                              true;
-$enable-gradients:                            false;
-$enable-transitions:                          true;
-$enable-prefers-reduced-motion-media-query:   true;
-$enable-hover-media-query:                    false; // Deprecated, no longer affects any compiled CSS
-$enable-grid-classes:                         true;
-$enable-pointer-cursor-for-buttons:           true;
-$enable-print-styles:                         false;
-$enable-responsive-font-sizes:                false;
-$enable-validation-icons:                     false;
-$enable-deprecation-messages:                 true;
+$enable-caret: false;
+$enable-rounded: true;
+$enable-shadows: true;
+$enable-gradients: false;
+$enable-transitions: true;
+$enable-prefers-reduced-motion-media-query: true;
+$enable-hover-media-query: false; // Deprecated, no longer affects any compiled CSS
+$enable-grid-classes: true;
+$enable-pointer-cursor-for-buttons: true;
+$enable-print-styles: false;
+$enable-responsive-font-sizes: false;
+$enable-validation-icons: false;
+$enable-deprecation-messages: true;
 
 // Prefix for :root CSS variables
-$variable-prefix:             bs-; // v5
-
+$variable-prefix: bs-; // v5
 
 // Spacing
 //
@@ -152,51 +150,80 @@ $spacers: ();
 $spacers: map-merge(
   (
     0: 0,
-    0_125: $spacer * .125, // 2px
-    0_1875: $spacer * .1875, // 3px
+    0_125: $spacer * 0.125,
+    // 2px
+    0_1875: $spacer * 0.1875,
+    // 3px
     //0_25: $spacer * .25,
-    0_375: $spacer * .375, // 6px
-    0_5: $spacer * .5, // 8px
-    0_625: $spacer * .625, // 10px
-    0_75: $spacer * .75, // 12px
-    0_875: $spacer * .875, // 14px
-    0_9375: $spacer * .9375, // 15px
-    1: $spacer, // 16px
-    1_125: $spacer * 1.125, // 18px
-    1_25: $spacer * 1.25, // 20px
-    1_5: $spacer * 1.5, // 24px
+    0_375: $spacer * 0.375,
+    // 6px
+    0_5: $spacer * 0.5,
+    // 8px
+    0_625: $spacer * 0.625,
+    // 10px
+    0_75: $spacer * 0.75,
+    // 12px
+    0_875: $spacer * 0.875,
+    // 14px
+    0_9375: $spacer * 0.9375,
+    // 15px
+    1: $spacer,
+    // 16px
+    1_125: $spacer * 1.125,
+    // 18px
+    1_25: $spacer * 1.25,
+    // 20px
+    1_5: $spacer * 1.5,
+    // 24px
     //1_5625: $spacer * 1.5625,
-    1_75: $spacer * 1.75, // 28px
-    1_875: $spacer * 1.875, // 30px
-    2: $spacer * 2, // 32px
-    2_125: $spacer * 2.125, // 34px
-    2_375: $spacer * 2.125, // 38px
-    2_5: $spacer * 2.5, // 40px
-    2_75: $spacer * 2.75, // 44px
+    1_75: $spacer * 1.75,
+    // 28px
+    1_875: $spacer * 1.875,
+    // 30px
+    2: $spacer * 2,
+    // 32px
+    2_125: $spacer * 2.125,
+    // 34px
+    2_375: $spacer * 2.125,
+    // 38px
+    2_5: $spacer * 2.5,
+    // 40px
+    2_75: $spacer * 2.75,
+    // 44px
     3: $spacer * 3,
     //3_125: $spacer * 3.125,
     //3_25: $spacer * 3.25,
     //3_5: $spacer * 3.5,
-    3_625: $spacer * 3.625, // 58px
+    3_625: $spacer * 3.625,
+    // 58px
     //3_75: $spacer * 3.75, 60px
-    4: $spacer * 4, // 64px
-    4_25: $spacer * 4.25, // 68px
+    4: $spacer * 4,
+    // 64px
+    4_25: $spacer * 4.25,
+    // 68px
     //4_375: $spacer * 4.375,
     //4_5: $spacer * 4.5,
     //4_75: $spacer * 4.75,
-    5: $spacer * 5, // 80px
+    5: $spacer * 5,
+    // 80px
     //5_25: $spacer * 5.25,
     //5_5: $spacer * 5.5,
-    5_625: $spacer * 5.625, // 90px
+    5_625: $spacer * 5.625,
+    // 90px
     //6: $spacer * 6,
     //6_25: $spacer * 6.25,
     //7_5: $spacer * 7.5,
-    8: $spacer * 8, // 128px
+    8: $spacer * 8,
+    // 128px
     //8_75: $spacer * 8.75,
-    10: $spacer * 10, // 160px
-    16_5: $spacer * 16.5, // 264px
-    17_5: $spacer * 17.5, // 280px
-    29: $spacer * 29, // 463px
+    10: $spacer * 10,
+    // 160px
+    16_5: $spacer * 16.5,
+    // 264px
+    17_5: $spacer * 17.5,
+    // 280px
+    29: $spacer * 29,
+    // 463px
   ),
   $spacers
 );
@@ -221,18 +248,17 @@ $gaps: $spacers;
 //
 // Settings for the `<body>` element.
 
-$body-bg:                   $blue;
-$body-color:                $black;
-
+$body-bg: $blue;
+$body-color: $black;
 
 // Links
 //
 // Style anchor elements.
 
-$link-color:                              theme-color("primary");
-$link-decoration:                         none;
-$link-hover-color:                        darken($link-color, 15%);
-$link-hover-decoration:                   none;
+$link-color: $primary;
+$link-decoration: none;
+$link-hover-color: darken($link-color, 15%);
+$link-hover-decoration: none;
 // Darken percentage for links with `.text-*` class (e.g. `.text-success`)
 $emphasized-link-hover-darken-percentage: 15%;
 
@@ -241,7 +267,6 @@ $emphasized-link-hover-darken-percentage: 15%;
 // Style p element.
 
 $paragraph-margin-bottom: 0;
-
 
 // Grid breakpoints
 //
@@ -256,9 +281,8 @@ $grid-breakpoints: (
   //xl: 1200px
 );
 
-@include _assert-ascending($grid-breakpoints, "$grid-breakpoints");
-@include _assert-starts-at-zero($grid-breakpoints, "$grid-breakpoints");
-
+@include _assert-ascending($grid-breakpoints, '$grid-breakpoints');
+@include _assert-starts-at-zero($grid-breakpoints, '$grid-breakpoints');
 
 // Grid containers
 //
@@ -271,51 +295,49 @@ $container-max-widths: (
   xl: 1234px
 );
 
-@include _assert-ascending($container-max-widths, "$container-max-widths");
-
+@include _assert-ascending($container-max-widths, '$container-max-widths');
 
 // Grid columns
 //
 // Set the number of columns and specify the width of the gutters.
 
-$grid-columns:                12;
-$grid-gutter-width:           1.875rem; // 30px
-$grid-row-columns:            6;
+$grid-columns: 12;
+$grid-gutter-width: 1.875rem; // 30px
+$grid-row-columns: 6;
 
 $gutters: $spacers; // v5
 
 // Container padding
 $container-padding-x: $grid-gutter-width; // v5
 
-
 // Components
 //
 // Define common padding and border radius sizes and more.
 
-$line-height-lg:              1.21;
-$line-height-sm:              1.21;
+$line-height-lg: 1.21;
+$line-height-sm: 1.21;
 
-$border-width:                1px;
-$border-color:                $blue-dark;
+$border-width: 1px;
+$border-color: $blue-dark;
 
-$border-radius:               .5rem;
-$border-radius-lg:            .5rem;
-$border-radius-sm:            .5rem;
+$border-radius: 0.5rem;
+$border-radius-lg: 0.5rem;
+$border-radius-sm: 0.5rem;
 
-$rounded-pill:                50rem;
+$rounded-pill: 50rem;
 
-$box-shadow-sm:               0 0 .25rem rgba(0, 0, 0, 0.15);
+$box-shadow-sm: 0 0 0.25rem rgba(0, 0, 0, 0.15);
 //$box-shadow:                  0 .5rem 1rem rgba($black, .15) !default;
 //$box-shadow-lg:               0 1rem 3rem rgba($black, .175) !default;
 
-$component-active-color:      $white;
-$component-active-bg:         theme-color("primary");
+$component-active-color: $white;
+$component-active-bg: theme-color('primary');
 
 //$caret-width:                 .3em !default;
 //$caret-vertical-align:        $caret-width * .85 !default;
 //$caret-spacing:               $caret-width * .85 !default;
 
-$transition-base:             all .2s ease-in-out;
+$transition-base: all 0.2s ease-in-out;
 //$transition-fade:             opacity .15s linear !default;
 //$transition-collapse:         height .35s ease !default;
 
@@ -335,37 +357,38 @@ $transition-base:             all .2s ease-in-out;
 // Font, line-height, and color for body text, headings, and more.
 
 // stylelint-disable value-keyword-case
-$font-family-sans-serif:      "Inter", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+$font-family-sans-serif: 'Inter', Roboto, 'Helvetica Neue', Arial, 'Noto Sans', sans-serif,
+  'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
 //$font-family-monospace:       SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace !default;
-$font-family-base:            $font-family-sans-serif;
+$font-family-base: $font-family-sans-serif;
 // stylelint-enable value-keyword-case
 
-$font-size-base:              1rem; // Assumes the browser default, typically `16px`
-$font-size-lg:                $font-size-base * 1.125;
-$font-size-sm:                $font-size-base * .875;
+$font-size-base: 1rem; // Assumes the browser default, typically `16px`
+$font-size-lg: $font-size-base * 1.125;
+$font-size-sm: $font-size-base * 0.875;
 
 //$font-weight-lighter:         lighter !default;
 //$font-weight-light:           300 !default;
-$font-weight-normal:          400;
-$font-weight-bold:            700;
-$font-weight-medium:          500;
+$font-weight-normal: 400;
+$font-weight-bold: 700;
+$font-weight-medium: 500;
 //$font-weight-bolder:          bolder !default;
 
-$font-weight-base:            $font-weight-normal;
-$line-height-base:            1.21;
+$font-weight-base: $font-weight-normal;
+$line-height-base: 1.21;
 
-$h1-font-size:                $font-size-base * 1.125; // 18px
-$h2-font-size:                $font-size-base * 1.125; // 18px
-$h3-font-size:                $font-size-base * 1.125; // 18px
-$h4-font-size:                $font-size-base * 1.125; // 18px
-$h5-font-size:                $font-size-base;         // 16px
-$h6-font-size:                $font-size-base * 0.875; // 14px
+$h1-font-size: $font-size-base * 1.125; // 18px
+$h2-font-size: $font-size-base * 1.125; // 18px
+$h3-font-size: $font-size-base * 1.125; // 18px
+$h4-font-size: $font-size-base * 1.125; // 18px
+$h5-font-size: $font-size-base; // 16px
+$h6-font-size: $font-size-base * 0.875; // 14px
 
-$headings-margin-bottom:      0;
-$headings-font-family:        null;
-$headings-font-weight:        700;
-$headings-line-height:        1.21;
-$headings-color:              null;
+$headings-margin-bottom: 0;
+$headings-font-family: null;
+$headings-font-weight: 700;
+$headings-line-height: 1.21;
+$headings-color: null;
 
 //$display1-size:               6rem !default;
 //$display2-size:               5.5rem !default;
@@ -383,14 +406,14 @@ $headings-color:              null;
 
 //$small-font-size:             80% !default;
 
-$text-muted: rgba($black, .5);
+$text-muted: rgba($black, 0.5);
 
 //$blockquote-small-color:      $gray-600 !default;
 //$blockquote-small-font-size:  $small-font-size !default;
 //$blockquote-font-size:        $font-size-base * 1.25 !default;
 
-$hr-border-color:             $blue-dark;
-$hr-border-width:             $border-width;
+$hr-border-color: $blue-dark;
+$hr-border-width: $border-width;
 
 //$mark-padding:                .2em !default;
 
@@ -404,7 +427,6 @@ $hr-border-width:             $border-width;
 //$mark-bg:                     #fcf8e3 !default;
 
 //$hr-margin-y:                 $spacer !default;
-
 
 //// Tables
 ////
@@ -441,16 +463,15 @@ $hr-border-width:             $border-width;
 //$table-bg-level:              -9 !default;
 //$table-border-level:          -6 !default;
 
-
 // Buttons + Forms
 //
 // Shared variables that are reassigned to `$input-` and `$btn-` specific variables.
 
-$input-btn-padding-y:         .5875rem;
-$input-btn-padding-x:         .75rem;
-$input-btn-font-family:       null;
-$input-btn-font-size:         $font-size-base;
-$input-btn-line-height:       $line-height-base;
+$input-btn-padding-y: 0.5875rem;
+$input-btn-padding-x: 0.75rem;
+$input-btn-font-family: null;
+$input-btn-font-size: $font-size-base;
+$input-btn-line-height: $line-height-base;
 
 //$input-btn-focus-width:       .2rem !default;
 //$input-btn-focus-color:       rgba($component-active-bg, .25) !default;
@@ -466,8 +487,7 @@ $input-btn-line-height:       $line-height-base;
 //$input-btn-font-size-lg:      $font-size-lg !default;
 //$input-btn-line-height-lg:    $line-height-lg !default;
 
-$input-btn-border-width:      $border-width;
-
+$input-btn-border-width: $border-width;
 
 //// Buttons
 ////
@@ -478,7 +498,7 @@ $input-btn-border-width:      $border-width;
 //$btn-font-family:             $input-btn-font-family !default;
 //$btn-font-size:               $input-btn-font-size !default;
 //$btn-line-height:             $input-btn-line-height !default;
-$btn-white-space:             nowrap; // Set to `nowrap` to prevent text wrapping
+$btn-white-space: nowrap; // Set to `nowrap` to prevent text wrapping
 
 //$btn-padding-y-sm:            $input-btn-padding-y-sm !default;
 //$btn-padding-x-sm:            $input-btn-padding-x-sm !default;
@@ -510,17 +530,16 @@ $btn-white-space:             nowrap; // Set to `nowrap` to prevent text wrappin
 //
 //$btn-transition:              color .15s ease-in-out, background-color .15s ease-in-out, border-color .15s ease-in-out, box-shadow .15s ease-in-out !default;
 
-
 // Forms
 
-$label-margin-bottom:                   0;
+$label-margin-bottom: 0;
 
-$input-padding-y:                       $input-btn-padding-y;
-$input-padding-x:                       $input-btn-padding-x;
-$input-font-family:                     $input-btn-font-family;
-$input-font-size:                       $input-btn-font-size;
-$input-font-weight:                     $font-weight-base;
-$input-line-height:                     $input-btn-line-height;
+$input-padding-y: $input-btn-padding-y;
+$input-padding-x: $input-btn-padding-x;
+$input-font-family: $input-btn-font-family;
+$input-font-size: $input-btn-font-size;
+$input-font-weight: $font-weight-base;
+$input-line-height: $input-btn-line-height;
 
 //$input-padding-y-sm:                    $input-btn-padding-y-sm !default;
 //$input-padding-x-sm:                    $input-btn-padding-x-sm !default;
@@ -532,15 +551,15 @@ $input-line-height:                     $input-btn-line-height;
 //$input-font-size-lg:                    $input-btn-font-size-lg !default;
 //$input-line-height-lg:                  $input-btn-line-height-lg !default;
 
-$input-bg:                              $white;
-$input-disabled-bg:                     $gray-200;
+$input-bg: $white;
+$input-disabled-bg: $gray-200;
 
-$input-color:                           $black;
-$input-border-color:                    $white;
-$input-border-width:                    $input-btn-border-width;
-$input-box-shadow:                      none;
+$input-color: $black;
+$input-border-color: $white;
+$input-border-width: $input-btn-border-width;
+$input-box-shadow: none;
 
-$input-border-radius:                   $border-radius;
+$input-border-radius: $border-radius;
 //$input-border-radius-lg:                $border-radius-lg !default;
 //$input-border-radius-sm:                $border-radius-sm !default;
 
@@ -550,22 +569,25 @@ $input-border-radius:                   $border-radius;
 //$input-focus-width:                     $input-btn-focus-width !default;
 //$input-focus-box-shadow:                $input-btn-focus-box-shadow !default;
 
-$input-placeholder-color:               rgba($black, .5);
+$input-placeholder-color: rgba($black, 0.5);
 //$input-plaintext-color:                 $body-color !default;
 
-$input-height-border:                   $input-border-width * 2;
+$input-height-border: $input-border-width * 2;
 
-$input-height-inner:                    add($input-line-height * 1em, $input-padding-y * 2);
-$input-height-inner-half:               add($input-line-height * .5em, $input-padding-y);
-$input-height-inner-quarter:            add($input-line-height * .25em, $input-padding-y / 2);
+$input-height-inner: add($input-line-height * 1em, $input-padding-y * 2);
+$input-height-inner-half: add($input-line-height * 0.5em, $input-padding-y);
+$input-height-inner-quarter: add($input-line-height * 0.25em, $input-padding-y / 2);
 
-$input-height:                          add($input-line-height * 1em, add($input-padding-y * 2, $input-height-border, false));
+$input-height: add(
+  $input-line-height * 1em,
+  add($input-padding-y * 2, $input-height-border, false)
+);
 //$input-height-sm:                       add($input-line-height-sm * 1em, add($input-padding-y-sm * 2, $input-height-border, false)) !default;
 //$input-height-lg:                       add($input-line-height-lg * 1em, add($input-padding-y-lg * 2, $input-height-border, false)) !default;
 
-$input-transition:                      border-color .15s ease-in-out, box-shadow .15s ease-in-out !default;
+$input-transition: border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out !default;
 
-$form-text-margin-top:                  .5rem;
+$form-text-margin-top: 0.5rem;
 
 //$form-check-input-gutter:               1.25rem !default;
 //$form-check-input-margin-y:             .3rem !default;
@@ -575,7 +597,7 @@ $form-text-margin-top:                  .5rem;
 //$form-check-inline-input-margin-x:      .3125rem !default;
 //
 //$form-grid-gutter-width:                10px !default;
-$form-group-margin-bottom:              1.25rem;
+$form-group-margin-bottom: 1.25rem;
 
 //$input-group-addon-color:               $input-color !default;
 //$input-group-addon-bg:                  $gray-200 !default;
@@ -587,11 +609,11 @@ $form-group-margin-bottom:              1.25rem;
 //$custom-control-spacer-x:               1rem !default;
 //$custom-control-cursor:                 null !default;
 //
-$custom-control-indicator-size:         .75rem;
+$custom-control-indicator-size: 0.75rem;
 //$custom-control-indicator-bg:           $input-bg;
 
 //$custom-control-indicator-bg-size:      50% 50%;
-$custom-control-indicator-box-shadow:   none;
+$custom-control-indicator-box-shadow: none;
 //$custom-control-indicator-border-color: $white;
 $custom-control-indicator-border-width: 0;
 
@@ -600,7 +622,7 @@ $custom-control-indicator-border-width: 0;
 //$custom-control-indicator-disabled-bg:          $input-disabled-bg !default;
 //$custom-control-label-disabled-color:           $gray-600 !default;
 
-$custom-control-indicator-checked-color:        $component-active-color;
+$custom-control-indicator-checked-color: $component-active-color;
 //$custom-control-indicator-checked-bg:           $component-active-bg !default;
 //$custom-control-indicator-checked-disabled-bg:  rgba(theme-color("primary"), .5) !default;
 //$custom-control-indicator-checked-box-shadow:   null !default;
@@ -623,12 +645,15 @@ $custom-control-indicator-checked-color:        $component-active-color;
 //$custom-checkbox-indicator-indeterminate-box-shadow:   null !default;
 //$custom-checkbox-indicator-indeterminate-border-color: $custom-checkbox-indicator-indeterminate-bg !default;
 
-$custom-radio-indicator-border-radius:          50%;
-$custom-radio-indicator-icon-checked:           url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='-4 -4 8 8'><circle r='3' fill='#{$custom-control-indicator-checked-color}'/></svg>");
+$custom-radio-indicator-border-radius: 50%;
+$custom-radio-indicator-icon-checked: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='-4 -4 8 8'><circle r='3' fill='#{$custom-control-indicator-checked-color}'/></svg>");
 
-$custom-switch-width:                           $custom-control-indicator-size * 1.75;
-$custom-switch-indicator-border-radius:         $custom-control-indicator-size / 2;
-$custom-switch-indicator-size:                  subtract($custom-control-indicator-size, $custom-control-indicator-border-width * 4);
+$custom-switch-width: $custom-control-indicator-size * 1.75;
+$custom-switch-indicator-border-radius: $custom-control-indicator-size / 2;
+$custom-switch-indicator-size: subtract(
+  $custom-control-indicator-size,
+  $custom-control-indicator-border-width * 4
+);
 
 //$custom-select-padding-y:           $input-padding-y !default;
 //$custom-select-padding-x:           $input-padding-x !default;
@@ -711,7 +736,6 @@ $custom-switch-indicator-size:                  subtract($custom-control-indicat
 //  en: "Browse"
 //) !default;
 
-
 //// Form validation
 //
 //$form-feedback-margin-top:          $form-text-margin-top !default;
@@ -744,27 +768,26 @@ $custom-switch-indicator-size:                  subtract($custom-control-indicat
 // Warning: Avoid customizing these values. They're used for a bird's eye view
 // of components dependent on the z-axis and are designed to all work together.
 
-$zindex-dropdown:                   1000;
+$zindex-dropdown: 1000;
 //$zindex-sticky:                     1020 !default;
 //$zindex-fixed:                      1030 !default;
-$zindex-modal-backdrop:             1040;
-$zindex-modal:                      1050;
+$zindex-modal-backdrop: 1040;
+$zindex-modal: 1050;
 //$zindex-popover:                    1060 !default;
 //$zindex-tooltip:                    1070 !default;
 
-
 // Navs
 
-$nav-link-padding-y:                .625rem;
-$nav-link-padding-x:                .625rem;
+$nav-link-padding-y: 0.625rem;
+$nav-link-padding-x: 0.625rem;
 //$nav-link-disabled-color:           $gray-600 !default;
 
-$nav-tabs-border-color:             $primary;
-$nav-tabs-border-width:             0;
-$nav-tabs-border-radius:            $border-radius;
-$nav-tabs-link-hover-border-color:  $primary;
-$nav-tabs-link-active-color:        $white;
-$nav-tabs-link-active-bg:           $primary;
+$nav-tabs-border-color: $primary;
+$nav-tabs-border-width: 0;
+$nav-tabs-border-radius: $border-radius;
+$nav-tabs-link-hover-border-color: $primary;
+$nav-tabs-link-active-color: $white;
+$nav-tabs-link-active-bg: $primary;
 $nav-tabs-link-active-border-color: $primary;
 
 //$nav-pills-border-radius:           $border-radius !default;
@@ -773,7 +796,6 @@ $nav-tabs-link-active-border-color: $primary;
 //
 //$nav-divider-color:                 $gray-200 !default;
 //$nav-divider-margin-y:              $spacer / 2 !default;
-
 
 //// Navbar
 //
@@ -812,22 +834,21 @@ $nav-tabs-link-active-border-color: $primary;
 //$navbar-dark-brand-color:                 $navbar-dark-active-color !default;
 //$navbar-dark-brand-hover-color:           $navbar-dark-active-color !default;
 
-
 // Dropdowns
 //
 // Dropdown menu container and contents.
 
-$dropdown-min-width:                10rem;
-$dropdown-padding-x:                0;
+$dropdown-min-width: 10rem;
+$dropdown-padding-x: 0;
 //$dropdown-padding-y:                .625rem;
 //$dropdown-spacer:                   .125rem !default;
-$dropdown-font-size:                .875rem;
-$dropdown-color:                    $body-color;
-$dropdown-bg:                       $white;
-$dropdown-border-color:             transparent;
-$dropdown-border-radius:            $border-radius;
-$dropdown-border-width:             0;
-$dropdown-inner-border-radius:      subtract($dropdown-border-radius, $dropdown-border-width);
+$dropdown-font-size: 0.875rem;
+$dropdown-color: $body-color;
+$dropdown-bg: $white;
+$dropdown-border-color: transparent;
+$dropdown-border-radius: $border-radius;
+$dropdown-border-width: 0;
+$dropdown-inner-border-radius: subtract($dropdown-border-radius, $dropdown-border-width);
 //$dropdown-divider-bg:               $gray-200 !default;
 //$dropdown-divider-margin-y:         $nav-divider-margin-y !default;
 //$dropdown-box-shadow:               0 .5rem 1rem rgba($black, .175) !default;
@@ -846,7 +867,6 @@ $dropdown-inner-border-radius:      subtract($dropdown-border-radius, $dropdown-
 //
 //$dropdown-header-color:             $gray-600 !default;
 //$dropdown-header-padding:           $dropdown-padding-y $dropdown-item-padding-x !default;
-
 
 //// Pagination
 //
@@ -878,13 +898,11 @@ $dropdown-inner-border-radius:      subtract($dropdown-border-radius, $dropdown-
 //$pagination-disabled-bg:            $white !default;
 //$pagination-disabled-border-color:  $gray-300 !default;
 
-
 //// Jumbotron
 //
 //$jumbotron-padding:                 2rem !default;
 //$jumbotron-color:                   null !default;
 //$jumbotron-bg:                      $gray-200 !default;
-
 
 //// Cards
 //
@@ -909,7 +927,6 @@ $dropdown-inner-border-radius:      subtract($dropdown-border-radius, $dropdown-
 //$card-columns-gap:                  1.25rem !default;
 //$card-columns-margin:               $card-spacer-y !default;
 
-
 //// Tooltips
 //
 //$tooltip-font-size:                 $font-size-sm !default;
@@ -933,7 +950,6 @@ $dropdown-inner-border-radius:      subtract($dropdown-border-radius, $dropdown-
 //$form-feedback-tooltip-line-height:   $line-height-base !default;
 //$form-feedback-tooltip-opacity:       $tooltip-opacity !default;
 //$form-feedback-tooltip-border-radius: $tooltip-border-radius !default;
-
 
 //// Popovers
 //
@@ -961,7 +977,6 @@ $dropdown-inner-border-radius:      subtract($dropdown-border-radius, $dropdown-
 //
 //$popover-arrow-outer-color:         fade-in($popover-border-color, .05) !default;
 
-
 //// Toasts
 //
 //$toast-max-width:                   350px !default;
@@ -979,7 +994,6 @@ $dropdown-inner-border-radius:      subtract($dropdown-border-radius, $dropdown-
 //$toast-header-background-color:     rgba($white, .85) !default;
 //$toast-header-border-color:         rgba(0, 0, 0, .05) !default;
 
-
 //// Badges
 //
 //$badge-font-size:                   75% !default;
@@ -995,7 +1009,6 @@ $dropdown-inner-border-radius:      subtract($dropdown-border-radius, $dropdown-
 //// Use a higher than normal value to ensure completely rounded edges when
 //// customizing padding or font-size on labels.
 //$badge-pill-border-radius:          10rem !default;
-
 
 // Modals
 
@@ -1025,20 +1038,19 @@ $dropdown-inner-border-radius:      subtract($dropdown-border-radius, $dropdown-
 //$modal-footer-border-color:         $modal-header-border-color !default;
 //$modal-header-border-width:         $modal-content-border-width !default;
 //$modal-footer-border-width:         $modal-header-border-width !default;
-$modal-header-padding-y:            1.875rem;
-$modal-header-padding-x:            1.875rem;
-$modal-header-padding:              $modal-header-padding-y $modal-header-padding-x !default; // Keep this for backwards compatibility
+$modal-header-padding-y: 1.875rem;
+$modal-header-padding-x: 1.875rem;
+$modal-header-padding: $modal-header-padding-y $modal-header-padding-x !default; // Keep this for backwards compatibility
 
 //$modal-xl:                          1140px !default;
-$modal-lg:                          790px;
+$modal-lg: 790px;
 //$modal-md:                          500px !default;
-$modal-sm:                          456px;
+$modal-sm: 456px;
 
 //$modal-fade-transform:              translate(0, -50px) !default;
 //$modal-show-transform:              none;
 //$modal-transition:                  transform .3s ease-out !default;
-$modal-scale-transform:             scale(1);
-
+$modal-scale-transform: scale(1);
 
 // Alerts
 //
@@ -1051,10 +1063,9 @@ $modal-scale-transform:             scale(1);
 //$alert-link-font-weight:            $font-weight-bold !default;
 //$alert-border-width:                $border-width !default;
 
-$alert-bg-level:                    0;
-$alert-border-level:                0;
-$alert-color-level:                 -9;
-
+$alert-bg-level: 0;
+$alert-border-level: 0;
+$alert-color-level: -9;
 
 //// Progress bars
 //
@@ -1067,7 +1078,6 @@ $alert-color-level:                 -9;
 //$progress-bar-bg:                   theme-color("primary") !default;
 //$progress-bar-animation-timing:     1s linear infinite !default;
 //$progress-bar-transition:           width .6s ease !default;
-
 
 //// List group
 //
@@ -1094,7 +1104,6 @@ $alert-color-level:                 -9;
 //$list-group-action-active-color:    $body-color !default;
 //$list-group-action-active-bg:       $gray-200 !default;
 
-
 //// Image thumbnails
 //
 //$thumbnail-padding:                 .25rem !default;
@@ -1104,12 +1113,10 @@ $alert-color-level:                 -9;
 //$thumbnail-border-radius:           $border-radius !default;
 //$thumbnail-box-shadow:              0 1px 2px rgba($black, .075) !default;
 
-
 //// Figures
 //
 //$figure-caption-font-size:          .875rem;
 //$figure-caption-color:              $gray-500;
-
 
 //// Breadcrumbs
 //
@@ -1127,7 +1134,6 @@ $alert-color-level:                 -9;
 //$breadcrumb-divider:                quote("/") !default;
 //
 //$breadcrumb-border-radius:          $border-radius !default;
-
 
 //// Carousel
 //
@@ -1155,7 +1161,6 @@ $alert-color-level:                 -9;
 //$carousel-transition-duration:       .6s !default;
 //$carousel-transition:                transform $carousel-transition-duration ease-in-out !default; // Define transform transition first if using multiple transitions (e.g., `transform 2s ease, opacity .5s ease-out`)
 
-
 //// Spinners
 //
 //$spinner-width:         2rem !default;
@@ -1166,14 +1171,12 @@ $alert-color-level:                 -9;
 //$spinner-height-sm:       $spinner-width-sm !default;
 //$spinner-border-width-sm: .2em !default;
 
-
 //// Close
 //
 //$close-font-size:                   $font-size-base * 1.5 !default;
 //$close-font-weight:                 $font-weight-bold !default;
 //$close-color:                       $black !default;
 //$close-text-shadow:                 0 1px 0 $white !default;
-
 
 //// Code
 //
@@ -1189,14 +1192,12 @@ $alert-color-level:                 -9;
 //$pre-color:                         $gray-900 !default;
 //$pre-scrollable-max-height:         340px !default;
 
-
 // Utilities
 
 $displays: none, inline-block, block, flex, inline-flex, grid;
 $overflows: auto, hidden;
 $positions: static, relative, absolute, fixed, sticky;
 $user-selects: all, auto, none;
-
 
 //// Printing
 //

@@ -9,7 +9,7 @@ type PropsType = {
 };
 
 export const FormGroup = ({ className = '', children, ...props }: PropsType) => {
-  const groupClasses = classNames('form-group position-relative', className);
+  const groupClasses = cn('form-group position-relative', className);
 
   return (
     <FormGroupComponent className={groupClasses} {...props}>

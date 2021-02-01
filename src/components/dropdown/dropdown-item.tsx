@@ -23,12 +23,12 @@ export const DropdownItem = ({
 }: PropTypes) => {
   const hasIcon = !!iconName;
 
-  const dropdownItemClass = classNames('text-sm py-0_625 pr-0_625', className, {
+  const dropdownItemClass = cn('text-sm py-0_625 pr-0_625', className, {
     'pl-0': hasIcon,
     'text-primary': warning
   });
 
-  const dropdownItemIconClass = classNames('w-1_125 mx-0_625', iconClassName);
+  const dropdownItemIconClass = cn('w-1_125 mx-0_625', iconClassName);
 
   return (
     <DropdownItemComponent className={dropdownItemClass} {...props}>

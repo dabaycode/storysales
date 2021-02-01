@@ -9,7 +9,7 @@ type PropsType = {
 };
 
 export const ModalHeader = ({ className, title = '', children }: PropsType) => {
-  const headerClasses = classNames('d-flex flex-nowrap align-items-center mb-1_25', className);
+  const headerClasses = cn('d-flex flex-nowrap align-items-center mb-1_25', className);
 
   return (
     <header className={headerClasses}>

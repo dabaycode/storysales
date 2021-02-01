@@ -1,5 +1,4 @@
 import React, { useState } from 'react';
-import PropTypes from 'prop-types';
 import cn from 'classnames';
 import Icon from 'components/icon/icon';
 import { AddGroupModal } from 'components/modals/index';
@@ -31,14 +30,14 @@ export const GroupNavigation = ({
   const [addGroupModal, setAddGroupModal] = useState(false);
   const toggleAddGroupAppModal = () => setAddGroupModal(!addGroupModal);
 
-  const containerClasses = classNames('group-container sticky-top', className);
+  const containerClasses = cn('group-container sticky-top', className);
 
-  const navContainerClasses = classNames('overflow-hidden max-w-100 h-8', navClassName, {
+  const navContainerClasses = cn('overflow-hidden max-w-100 h-8', navClassName, {
     '': [variants.WIDE].includes(variant),
     'bg-dark': [colors.DARK].includes(navColor)
   });
 
-  const navWrapperClasses = classNames(
+  const navWrapperClasses = cn(
     'd-flex flex-nowrap pb-2 overflow-x-auto whitespace-nowrap scrolling-touch w-100',
     {
       'px-1_25': [variants.WIDE].includes(variant)

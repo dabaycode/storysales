@@ -11,7 +11,7 @@ type PropsType = {
 };
 
 export const Header = ({ className = '', children = null, ...props }: PropsType) => {
-  const headerClasses = classNames('header flex-nowrap py-0 px-1_875 fixed-top', className);
+  const headerClasses = cn('header flex-nowrap py-0 px-1_875 fixed-top', className);
 
   return (
     <div className="header-container">

@@ -8,7 +8,7 @@ type PropsType = {
 };
 
 export const ModalAlert = ({ className = '', children }: PropsType) => {
-  const alertClasses = classNames('text-sm-2 rounded p-0_9375 bg-blue text-dark', className);
+  const alertClasses = cn('text-sm-2 rounded p-0_9375 bg-blue text-dark', className);
 
   return (
     <Alert className={alertClasses} color="info" fade={false}>

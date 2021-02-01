@@ -7,7 +7,7 @@ type PropsType = {
 };
 
 export const ModalTitle = ({ className, children }: PropsType) => {
-  const titleClasses = classNames('h4 text-truncate flex-fill', className);
+  const titleClasses = cn('h4 text-truncate flex-fill', className);
 
   return <h4 className={titleClasses}>{children}</h4>;
 };

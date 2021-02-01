@@ -6,7 +6,7 @@ import { Button } from 'components/button';
 import './stories-card-actions.scss';
 
 export const StoriesCardActions = ({ className }) => {
-  const actionsClasses = classNames(
+  const actionsClasses = cn(
     'stories-card-actions align-items-center justify-content-between',
     className
   );

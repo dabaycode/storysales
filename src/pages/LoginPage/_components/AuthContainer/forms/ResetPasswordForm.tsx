@@ -10,7 +10,7 @@ type PropsType = {
 };
 
 export const ResetPasswordForm = ({ className = '' }: PropsType) => {
-  const formClasses = classNames('reset-password-form', className);
+  const formClasses = cn('reset-password-form', className);
 
   return (
     <Form action="" className={formClasses}>

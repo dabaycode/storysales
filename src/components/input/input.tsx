@@ -60,7 +60,7 @@ export const Input = forwardRef(
     const valid = !invalid;
     const isTextarea = type === 'textarea';
 
-    const containerClasses = classNames('input-container position-relative', className, {
+    const containerClasses = cn('input-container position-relative', className, {
       'has-icon': hasIcon,
       'is-textarea': isTextarea,
       'input-icon-left': hasIcon && iconPosition === 'left',
@@ -69,7 +69,7 @@ export const Input = forwardRef(
       'opacity-50': disabled
     });
 
-    const inputClasses = classNames('input-input placeholder-opacity-50', inputClassName, {
+    const inputClasses = cn('input-input placeholder-opacity-50', inputClassName, {
       'text-sm': size === 'md',
       'bg-black': color === colors.BLACK,
       'bg-blue': color === colors.BLUE,
@@ -86,7 +86,7 @@ export const Input = forwardRef(
     const iconWrapperClasses =
       'input-icon-wrapper d-flex align-items-center justify-content-center';
 
-    const iconClasses = classNames('input-icon', iconClassName, {
+    const iconClasses = cn('input-icon', iconClassName, {
       'text-white text-opacity-50':
         !hasIconClassName && !iconActive && [colors.BLACK].includes(color),
       'text-black text-opacity-50':
@@ -94,7 +94,7 @@ export const Input = forwardRef(
       'text-primary text-opacity-50': !hasIconClassName && iconActive
     });
 
-    const iconTextClasses = classNames(
+    const iconTextClasses = cn(
       'input-icon-text text-sm font-weight-bold ml-0_375 mr-0_75',
       iconClassName,
       {

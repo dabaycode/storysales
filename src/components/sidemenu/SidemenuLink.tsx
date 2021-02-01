@@ -17,7 +17,7 @@ export const SidemenuLink = ({
   active = false,
   iconName
 }: PropsType) => {
-  const linkClasses = classNames(
+  const linkClasses = cn(
     'sidemenu-link d-flex align-items-center justify-content-center h-3_625 w-100',
     className,
     {
@@ -26,7 +26,7 @@ export const SidemenuLink = ({
     }
   );
 
-  const iconClasses = classNames(
+  const iconClasses = cn(
     'sidemenu-link d-flex align-items-center justify-content-center',
     className,
     {

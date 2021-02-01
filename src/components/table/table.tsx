@@ -7,7 +7,7 @@ type PropsType = {
 };
 
 export const Table = ({ className = '', children }: PropsType) => {
-  const tableClasses = classNames('grid-table bg-white rounded', className);
+  const tableClasses = cn('grid-table bg-white rounded', className);
 
   return <div className={tableClasses}>{children}</div>;
 };
