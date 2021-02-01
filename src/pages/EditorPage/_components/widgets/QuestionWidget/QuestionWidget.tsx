@@ -1,5 +1,5 @@
 import React from 'react';
-import classNames from 'classnames';
+import cn from 'classnames';
 import { Input } from 'components/input';
 import { BoxContainerWidgetSettings } from '../_components';
 

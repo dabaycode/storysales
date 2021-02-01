@@ -1,5 +1,5 @@
 import React from 'react';
-import classNames from 'classnames';
+import cn from 'classnames';
 import { FormGroup as FormGroupComponent } from 'reactstrap';
 
 type PropsType = {

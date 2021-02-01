@@ -1,5 +1,5 @@
 import React from 'react';
-import classNames from 'classnames';
+import cn from 'classnames';
 import Icon from 'components/icon/icon';
 import { Button } from 'components/button';
 import { StoriesCardActions } from './stories-card-actions';

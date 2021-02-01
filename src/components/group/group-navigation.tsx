@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import PropTypes from 'prop-types';
-import classNames from 'classnames';
+import cn from 'classnames';
 import Icon from 'components/icon/icon';
 import { AddGroupModal } from 'components/modals/index';
 

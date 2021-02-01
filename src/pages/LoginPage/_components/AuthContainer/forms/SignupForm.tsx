@@ -1,5 +1,5 @@
 import React from 'react';
-import classNames from 'classnames';
+import cn from 'classnames';
 import { Form, CustomInput } from 'reactstrap';
 import { Button } from 'components/button';
 import { Input, PasswordInput } from 'components/input/index';

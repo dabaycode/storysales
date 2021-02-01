@@ -1,17 +1,42 @@
-import React from 'react';
-import classNames from 'classnames';
+import React, { useCallback } from 'react';
+import cn from 'classnames';
 import { Input } from 'components/input';
 import { Button } from 'components/button';
 import { BoxContainerWidgetSettings } from '../_components';
+import { Slider } from './_components/Slider';
 
 const CLASS_NAME = 'SliderWidget';
 
-export const SliderWidget = () => (
-  <div className={CLASS_NAME}>
-    <BoxContainerWidgetSettings className="box-how">
-      <Input className="box-textarea" color="black" rows={3} type="textarea" value="How are you?" />
-      <Button className="box-button1" color="black" iconName="xxx" onlyIcon />
-      <Button className="box-button2" color="black" iconName="xxx" onlyIcon />
-    </BoxContainerWidgetSettings>
-  </div>
-);
+type PropsType = {
+  color: any;
+  text: any;
+  value: number | string;
+  onChange: (params: number) => void;
+};
+
+export const SliderWidget = ({ color, text, value, onChange }: PropsType) => {
+  const handleChange = useCallback((params) => onChange(params), [onChange]);
+  return (
+    <div
+      className={cn(CLASS_NAME, {
+        [`${CLASS_NAME}--${color}`]: Boolean(color)
+      })}
+    >
+      <div className={cn(`${CLASS_NAME}__text`)}>{text}</div>
+      <div>
+        <Slider onChange={handleChange} value={value} />
+      </div>
+      <BoxContainerWidgetSettings className="box-how">
+        <Input
+          className="box-textarea"
+          color="black"
+          rows={3}
+          type="textarea"
+          value="How are you?"
+        />
+        <Button className="box-button1" color="black" iconName="xxx" onlyIcon />
+        <Button className="box-button2" color="black" iconName="xxx" onlyIcon />
+      </BoxContainerWidgetSettings>
+    </div>
+  );
+};

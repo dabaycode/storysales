@@ -1,5 +1,5 @@
 import React from 'react';
-import classNames from 'classnames';
+import cn from 'classnames';
 import { Row, Col } from 'reactstrap';
 import { Modal } from 'components/modal';
 import { Button } from 'components/button';

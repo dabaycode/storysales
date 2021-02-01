@@ -1,6 +1,6 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import classNames from 'classnames';
+import cn from 'classnames';
 import { ButtonToolbar } from 'reactstrap';
 import { Button } from 'components/button';
 import './stories-card-actions.scss';

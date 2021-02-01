@@ -1,5 +1,5 @@
 import React from 'react';
-import classNames from 'classnames';
+import cn from 'classnames';
 import { Container } from 'reactstrap';
 import { Header } from 'components/header';
 import { Sidemenu } from 'components/sidemenu';

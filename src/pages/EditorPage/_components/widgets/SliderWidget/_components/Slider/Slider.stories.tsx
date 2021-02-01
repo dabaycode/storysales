@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { storiesOf } from '@storybook/react';
-import { Slider2 } from './Slider2';
+import { Slider } from './Slider';
 
 const Slider2StoryContainer = ({ children }: any) => {
   const [value, setValue] = useState(55);
@@ -15,16 +15,16 @@ const Slider2StoryContainer = ({ children }: any) => {
   });
 };
 
-storiesOf('Slider2', module)
+storiesOf('Slider', module)
   .addParameters({
-    component: Slider2,
+    component: Slider,
     componentSubtitle: ''
   })
   .add('Drop simple', () => (
     <Slider2StoryContainer>
       {({ value, onChange }: any) => (
         <div style={{ padding: '20px 40px' }}>
-          <Slider2 onChange={onChange} value={value} />
+          <Slider onChange={onChange} value={value} />
         </div>
       )}
     </Slider2StoryContainer>

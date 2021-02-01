@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import PropTypes from 'prop-types';
-import classNames from 'classnames';
+import cn from 'classnames';
 import { Nav, NavItem, NavLink, TabPane, TabContent } from 'reactstrap';
 import './tab-container.scss';
 

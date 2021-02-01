@@ -1,5 +1,5 @@
 import React, { useState, forwardRef, useCallback } from 'react';
-import classNames from 'classnames';
+import cn from 'classnames';
 import { Input as InputComponent } from 'reactstrap';
 import Icon from 'components/icon/icon';
 import './input.scss';
