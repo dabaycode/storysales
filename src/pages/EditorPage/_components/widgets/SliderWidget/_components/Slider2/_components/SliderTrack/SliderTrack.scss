@@ -1,0 +1,11 @@
+.SliderTrack {
+  top: 0;
+  bottom: 0;
+  background: linear-gradient(90deg, #ce25ca 0%, #ea0e4e 97.37%);
+  border-radius: 999px;
+  height: 10px;
+
+  &--selected {
+    background: rgba(#05051d, 0.15);
+  }
+}
