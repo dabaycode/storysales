@@ -58,7 +58,7 @@ export const GroupNavigation = ({
           <nav className={navWrapperClasses}>
             <span
               aria-label="Add group"
-              className={classNames(itemClasses)}
+              className={cn(itemClasses)}
               role="button"
               tabIndex={0}
               onClick={toggleAddGroupAppModal}
@@ -71,7 +71,7 @@ export const GroupNavigation = ({
             </span>
             {items &&
               items.map(({ name, image }) => (
-                <span className={classNames(itemClasses)} role="button">
+                <span className={cn(itemClasses)} role="button">
                   <img alt="" className={itemImageClasses} src={image} />
                   <span className={itemNameClasses}>{name}</span>
                 </span>
