@@ -28,16 +28,16 @@ export const ClickMeWidgetSettings = memo(() => {
             <Button
               className="rounded text-white"
               color={activeVariant === 'text' ? 'primary' : 'transparent'}
-              onClick={handleChangeTextType}
               size="xs"
               text="Text Settings"
+              onClick={handleChangeTextType}
             />
             <Button
               className="rounded text-white"
               color={activeVariant === 'color' ? 'primary' : 'transparent'}
-              onClick={handleSelectColorType}
               size="xs"
               text="Colors Button"
+              onClick={handleSelectColorType}
             />
           </ButtonGroup>
         </BoxLineWidgetSettings>

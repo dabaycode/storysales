@@ -28,13 +28,13 @@ export class Drop extends React.PureComponent<Props, StateType> {
     this.dropdownRef = React.createRef();
 
     this.state = {
-      isVisible: false,
-      openToTop: false,
-      openToLeft: false,
       controlHeight: '',
-      dropdownHeight: '',
       controlWidth: '',
-      dropdownWidth: ''
+      dropdownHeight: '',
+      dropdownWidth: '',
+      isVisible: false,
+      openToLeft: false,
+      openToTop: false
     };
   }
 
@@ -48,8 +48,8 @@ export class Drop extends React.PureComponent<Props, StateType> {
     if (this.controlRef.current && this.dropdownRef.current) {
       this.setState({
         controlHeight: this.controlRef.current.scrollHeight,
-        dropdownHeight: this.dropdownRef.current.scrollHeight,
         controlWidth: this.controlRef.current.scrollWidth,
+        dropdownHeight: this.dropdownRef.current.scrollHeight,
         dropdownWidth: this.dropdownRef.current.scrollWidth
       });
     }
@@ -73,8 +73,8 @@ export class Drop extends React.PureComponent<Props, StateType> {
       // eslint-disable-next-line react/no-did-update-set-state
       this.setState({
         controlHeight: this.controlRef.current.scrollHeight,
-        dropdownHeight: this.dropdownRef.current.scrollHeight,
         controlWidth: this.controlRef.current.scrollWidth,
+        dropdownHeight: this.dropdownRef.current.scrollHeight,
         dropdownWidth: this.dropdownRef.current.scrollWidth
       });
     }
@@ -144,9 +144,9 @@ export class Drop extends React.PureComponent<Props, StateType> {
       <div className={CLASS_NAME} ref={this.wrapperRef}>
         <button
           className={`${CLASS_NAME}__control-wrapper`}
-          onClick={this.handleOnControl}
           ref={this.controlRef}
           type="button"
+          onClick={this.handleOnControl}
         >
           {control}
         </button>

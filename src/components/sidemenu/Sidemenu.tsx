@@ -35,7 +35,7 @@ export const Sidemenu = ({ className = '' }: PropsType) => {
         <div className={sidemenuClasses}>
           {items &&
             items.map(({ iconName, text, id, active }) => (
-              <SidemenuLink key={id} active={active} iconName={iconName} text={text} />
+              <SidemenuLink active={active} iconName={iconName} key={id} text={text} />
             ))}
         </div>
       </nav>

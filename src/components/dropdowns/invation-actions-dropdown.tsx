@@ -7,7 +7,7 @@ export const InvationActionsDropdown = () => {
 
   return (
     <Dropdown isOpen={dropdownOpen} toggle={toggleDropdown}>
-      <DropdownToggle color="link" iconName="more" onClick={toggleDropdown} onlyIcon text="More" />
+      <DropdownToggle color="link" iconName="more" onlyIcon text="More" onClick={toggleDropdown} />
       <DropdownMenu right>
         <DropdownItem iconName="refresh" text="Resend invation" />
         <DropdownItem iconName="delete" text="Revoke invation" warning />

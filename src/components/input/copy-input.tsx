@@ -24,11 +24,11 @@ export const CopyInput = ({ onlyIcon = false, iconPosition = 'right', ...props }
   return (
     <Input
       {...props}
-      ref={inputRef}
       iconAction={copyToClipboard}
       iconName="copy"
       iconPosition={iconPosition}
       iconText={iconText}
+      ref={inputRef}
     />
   );
 };

@@ -1,13 +1,13 @@
 import React, { memo } from 'react';
-// import cn from 'classnames';
+import cn from 'classnames';
 import { Input } from 'components/input';
 import { Button, SwitchButton } from 'components/button';
 import { BoxContainerWidgetSettings, BoxLineWidgetSettings } from '../_components';
 
-// const CLASS_NAME = 'ChooseAnswerWidget';
+const CLASS_NAME = 'ChooseAnswerWidget';
 
 export const ChooseAnswerWidget = memo(() => (
-  <BoxContainerWidgetSettings>
+  <BoxContainerWidgetSettings className={cn(CLASS_NAME)}>
     <BoxLineWidgetSettings>
       <SwitchButton
         color="black"

@@ -46,10 +46,10 @@ storiesOf('Widgets', module)
         <div style={{ padding: '20px 40px' }}>
           <SliderWidget
             color={select('Colors', options, options[0])}
-            onChange={onChange}
-            onChangeText={onChangeText}
             text={text}
             value={value}
+            onChange={onChange}
+            onChangeText={onChangeText}
           />
         </div>
       )}

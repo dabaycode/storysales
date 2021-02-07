@@ -18,22 +18,22 @@ export const AppActionsDropdown = () => {
         <DropdownToggle
           color="link"
           iconName="more"
-          onClick={toggleDropdown}
           onlyIcon
           text="More"
+          onClick={toggleDropdown}
         />
         <DropdownMenu right>
           <DropdownItem
             iconName="url"
+            text="Add Url Scheme"
             onClick={toggleAddUrlModal}
             onKeyDown={toggleAddUrlModal}
-            text="Add Url Scheme"
           />
           <DropdownItem
             iconName="token"
+            text="Add Instance token"
             onClick={toggleAddTokenModal}
             onKeyDown={toggleAddTokenModal}
-            text="Add Instance token"
           />
           <DropdownItem iconName="url" text="Delete app" warning />
         </DropdownMenu>

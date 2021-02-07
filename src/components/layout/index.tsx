@@ -1,7 +1,7 @@
 import React from 'react';
 import cn from 'classnames';
 import { Container } from 'reactstrap';
-import { Header } from 'components/header';
+import { Header } from 'components/Header';
 import { Sidemenu } from 'components/sidemenu';
 import './layout.scss';
 

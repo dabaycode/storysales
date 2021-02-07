@@ -1,14 +1,14 @@
 import React from 'react';
-// import classNames from 'classnames';
+import cn from 'classnames';
 import { Input } from 'components/input';
 import { Button } from 'components/button';
 import Icon from 'components/icon/icon';
 import { BoxContainerWidgetSettings } from '../_components';
 
-// const CLASS_NAME = 'TalkAboutWidget';
+const CLASS_NAME = 'TalkAboutWidget';
 
 export const TalkAboutWidget = () => (
-  <BoxContainerWidgetSettings className="box-talk">
+  <BoxContainerWidgetSettings className={cn('box-talk', CLASS_NAME)}>
     <Input className="box-textarea" color="black" rows={3} type="textarea" value="How are you?" />
     <span className="box-avatar w-4 h-4 object-cover rounded-circle bg-black d-flex align-items-center justify-content-center">
       <Icon className="text-white text-opacity-50" name="image" />

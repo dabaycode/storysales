@@ -90,10 +90,10 @@ export const TabContainer = ({
         <NavItem key={id}>
           <NavLink
             className={cn(tabClasses, { active: activeTab === id })}
+            role="tab"
             onClick={() => {
               toggleTab(id);
             }}
-            role="tab"
           >
             {text}
           </NavLink>
@@ -114,7 +114,7 @@ export const TabContainer = ({
           const Component: any = component;
 
           return (
-            <TabPane key={id} className={tabPaneClasses} tabId={id}>
+            <TabPane className={tabPaneClasses} key={id} tabId={id}>
               {Component && <Component />}
             </TabPane>
           );

@@ -29,10 +29,10 @@ export const Slider = memo(({ value, min, max, onChange, customThumb: CustomThum
       <ReactSlider
         max={max}
         min={min}
-        onChange={handleChange}
         renderThumb={CustomThumb || SliderThumb}
         renderTrack={SliderTrack}
         value={[value]}
+        onChange={handleChange}
       />
     </div>
   );

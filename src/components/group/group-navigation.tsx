@@ -59,10 +59,10 @@ export const GroupNavigation = ({
             <span
               aria-label="Add group"
               className={classNames(itemClasses)}
-              onClick={toggleAddGroupAppModal}
-              onKeyDown={toggleAddGroupAppModal}
               role="button"
               tabIndex={0}
+              onClick={toggleAddGroupAppModal}
+              onKeyDown={toggleAddGroupAppModal}
             >
               <span className={itemAddClasses}>
                 <Icon name="plus-bold" />

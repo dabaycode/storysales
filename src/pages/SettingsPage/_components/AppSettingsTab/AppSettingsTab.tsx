@@ -21,10 +21,10 @@ export const AppSettingsTab = () => {
           <Button
             color="primary"
             iconName="plus"
-            onClick={toggleAddAppModal}
-            onKeyDown={toggleAddAppModal}
             size="xs"
             text="Add new app"
+            onClick={toggleAddAppModal}
+            onKeyDown={toggleAddAppModal}
           />
         </header>
         <AppsTable />

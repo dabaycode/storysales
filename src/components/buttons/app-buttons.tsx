@@ -15,10 +15,10 @@ export const AppButtons = () => {
         color={buttonAppleColor}
         iconClassName="text-white"
         iconName="apple"
-        onClick={() => setRSelected(1)}
         onlyIcon
         size="sm"
         text="Apple"
+        onClick={() => setRSelected(1)}
       />
       <Button
         active={isSelected === 2}
@@ -26,10 +26,10 @@ export const AppButtons = () => {
         color={buttonAndroidColor}
         iconClassName="text-green"
         iconName="android"
-        onClick={() => setRSelected(2)}
         onlyIcon
         size="sm"
         text="Android"
+        onClick={() => setRSelected(2)}
       />
     </ButtonGroup>
   );

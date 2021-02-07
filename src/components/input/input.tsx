@@ -117,17 +117,17 @@ export const Input = forwardRef(
           autofocus={focus}
           className={inputClasses}
           disabled={disabled}
+          type={type}
           onBlur={handleBlur}
           onFocus={handleFocus}
-          type={type}
         />
         {hasIcon && iconAction && (
           <span
             className={iconWrapperClasses}
-            onClick={iconAction}
-            onKeyDown={iconAction}
             role="button"
             tabIndex={0}
+            onClick={iconAction}
+            onKeyDown={iconAction}
           >
             <Icon className={iconClasses} name={iconName} />
             {hasIconText && <span className={iconTextClasses}>{iconText}</span>}

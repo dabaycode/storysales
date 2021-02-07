@@ -24,7 +24,7 @@ storiesOf('Slider', module)
     <Slider2StoryContainer>
       {({ value, onChange }: any) => (
         <div style={{ padding: '20px 40px' }}>
-          <Slider onChange={onChange} value={value} />
+          <Slider value={value} onChange={onChange} />
         </div>
       )}
     </Slider2StoryContainer>

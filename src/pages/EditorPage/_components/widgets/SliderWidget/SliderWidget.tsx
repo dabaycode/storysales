@@ -36,7 +36,7 @@ export const SliderWidget = ({
         >
           <div className={cn(`${CLASS_NAME}__text`)}>{text}</div>
           <div>
-            <Slider onChange={handleChange} value={value} />
+            <Slider value={value} onChange={handleChange} />
           </div>
         </div>
       }
@@ -45,10 +45,10 @@ export const SliderWidget = ({
           <Input
             className="box-textarea"
             color="black"
-            onChange={handleChangeText}
             rows={3}
             type="textarea"
             value="How are you?"
+            onChange={handleChangeText}
           />
           <Button className="box-button1" color="black" iconName="xxx" onlyIcon />
           <Button className="box-button2" color="black" iconName="xxx" onlyIcon />

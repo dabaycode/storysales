@@ -90,8 +90,8 @@ export const SDKInstructionModal = () => {
                   className="flex-grow-1 flex-basis-0 w-17_5"
                   color="outline-blue"
                   iconName="send"
-                  onClick={toggleSendInstructionModal}
                   text="Send instructions to developer"
+                  onClick={toggleSendInstructionModal}
                 />
                 <Button
                   className="ml-1_25 flex-grow-1 flex-basis-0 w-17_5"

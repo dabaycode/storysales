@@ -30,13 +30,13 @@ export const CalendarTimeSelectOption = memo(
 
     return (
       <button
-        key={id}
-        ref={refOption}
         className={cn(`${CLASS_NAME}`, {
           [`${CLASS_NAME}--selected`]: isSelected
         })}
-        onClick={handleClick}
+        key={id}
+        ref={refOption}
         type="button"
+        onClick={handleClick}
       >
         {label}
       </button>

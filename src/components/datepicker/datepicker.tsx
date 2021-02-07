@@ -53,25 +53,25 @@ export const Datepicker = ({ id, label, value, onChange, lang = 'en', withTime }
   );
 
   return (
-    <div ref={datepickerRef} className={CLASS_NAME}>
+    <div className={CLASS_NAME} ref={datepickerRef}>
       <FormGroup style={{ marginBottom: '0.25rem' }}>
         <Label>{label}</Label>
-        <div ref={inputRef} className={`${CLASS_NAME}__input`}>
+        <div className={`${CLASS_NAME}__input`} ref={inputRef}>
           <Input
             className="box-input"
             color="black"
             iconClassName="text-primary"
             iconName="calendar"
             iconPosition="right"
-            onClick={handleOpenClick}
             type="text"
             value={inputValue}
+            onClick={handleOpenClick}
           />
         </div>
       </FormGroup>
       {isVisible && (
         <div className={`${CLASS_NAME}__dropdown`}>
-          <Calendar id={id} onChange={handleSelect} value={value} withTime={withTime} />
+          <Calendar id={id} value={value} withTime={withTime} onChange={handleSelect} />
         </div>
       )}
     </div>

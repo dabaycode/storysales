@@ -1,16 +1,18 @@
 import React, { memo } from 'react';
-// import cn from 'classnames';
+import cn from 'classnames';
 import { Button } from 'components/button';
 import { FontDropdown, FontSizeDropdown } from 'components/dropdowns';
 import { Input } from 'components/input';
 import { BoxContainerWidgetSettings } from '../_components/BoxContainerWidgetSettings';
 import { BoxLineWidgetSettings } from '../_components';
 
+const CLASS_NAME = 'SwipeUpWidget';
+
 export const SwipeUpWidget = memo(() => {
   console.log('SwipeUpWidget');
 
   return (
-    <BoxContainerWidgetSettings>
+    <BoxContainerWidgetSettings className={cn(CLASS_NAME)}>
       <BoxLineWidgetSettings>
         <FontDropdown />
         <FontSizeDropdown />

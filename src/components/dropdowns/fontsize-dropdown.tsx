@@ -11,9 +11,9 @@ export const FontSizeDropdown = () => {
         color="black"
         iconName="caret"
         iconPosition="right"
-        onClick={toggleDropdown}
         size="xs"
         text="14"
+        onClick={toggleDropdown}
       />
       <DropdownMenu color="black">
         <DropdownItem text="12" />

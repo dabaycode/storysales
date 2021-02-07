@@ -11,9 +11,9 @@ export const FontDropdown = () => {
         color="black"
         iconName="caret"
         iconPosition="right"
-        onClick={toggleDropdown}
         size="xs"
         text="Roboto"
+        onClick={toggleDropdown}
       />
       <DropdownMenu color="black">
         <DropdownItem text="Roboto" />

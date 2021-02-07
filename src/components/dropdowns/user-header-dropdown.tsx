@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Dropdown, DropdownMenu, DropdownItem, DropdownToggle } from 'components/dropdown';
-import { HeaderButton } from 'components/header';
+import { HeaderButton } from 'components/Header';
 
 export const UserHeaderDropdown = () => {
   const [dropdownOpen, setDropdownOpen] = useState(false);
@@ -12,8 +12,8 @@ export const UserHeaderDropdown = () => {
         component={HeaderButton}
         iconName="caret"
         iconPosition="right"
-        onClick={toggleDropdown}
         text="Viktor Seraleev"
+        onClick={toggleDropdown}
       />
       <DropdownMenu className="position-absolute" right>
         <DropdownItem text="item 1" />

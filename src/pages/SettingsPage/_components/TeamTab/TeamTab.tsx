@@ -22,10 +22,10 @@ export const TeamTab = () => {
           <Button
             color="primary"
             iconName="plus"
-            onClick={toggleInviteUserModal}
-            onKeyDown={toggleInviteUserModal}
             size="xs"
             text="Invite User"
+            onClick={toggleInviteUserModal}
+            onKeyDown={toggleInviteUserModal}
           />
         </header>
         <TeamsTable />
