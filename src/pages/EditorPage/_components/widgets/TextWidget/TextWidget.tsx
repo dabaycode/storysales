@@ -1,54 +1,27 @@
 import React, { memo } from 'react';
-// import cn from 'classnames';
-import { Button, SwitchButton } from 'components/button';
-import { FontDropdown, FontSizeDropdown } from 'components/dropdowns';
-import { BoxContainerWidgetSettings } from '../_components/BoxContainerWidgetSettings';
-import { BoxLineWidgetSettings } from '../_components';
+import cn from 'classnames';
+import { Drop } from '../_components/Drop';
+import { TextWidgetControl, TextWidgetIcon } from './_components';
+import { TextWidgetDropdown } from './_components/TextWidgetDropdown/TextWidgetDropdown';
+import './TextWidget.scss';
 
-export const TextWidget = memo(() => {
+const CLASS_NAME = 'TextWidget';
+
+type PropsType = {
+  value: string;
+  isEditor?: boolean;
+};
+
+export const TextWidget = memo(({ value, isEditor = false }: PropsType) => {
   console.log('TextWidget');
 
+  if (isEditor) {
+    return <Drop control={<TextWidgetControl value={value} />} dropdown={<TextWidgetDropdown />} />;
+  }
+
   return (
-    <BoxContainerWidgetSettings>
-      <BoxLineWidgetSettings>
-        <FontDropdown />
-        <FontSizeDropdown />
-        <Button
-          color="black"
-          iconName="align-left"
-          iconVariant="editor"
-          onlyIcon
-          size="xs"
-          text="Align left"
-        />
-        <Button
-          color="black"
-          iconName="align-center"
-          iconVariant="editor"
-          onlyIcon
-          size="xs"
-          text="Align center"
-        />
-        <Button
-          color="black"
-          iconName="align-right"
-          iconVariant="editor"
-          onlyIcon
-          size="xs"
-          text="Align right"
-        />
-      </BoxLineWidgetSettings>
-      <BoxLineWidgetSettings>
-        <Button color="black" iconName="color" size="xs" text="#fff" uppercase />
-        <SwitchButton
-          color="black"
-          id="exampleCustomSwitch2"
-          label="Fill"
-          name="customSwitch"
-          size="xs"
-        />
-        <Button color="black" iconName="opacity" size="xs" text="100%" />
-      </BoxLineWidgetSettings>
-    </BoxContainerWidgetSettings>
+    <div className={cn(CLASS_NAME)}>
+      <TextWidgetIcon className={cn(`${CLASS_NAME}__icon`)} />
+    </div>
   );
 });
