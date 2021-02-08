@@ -31,15 +31,15 @@ storiesOf('Widgets', module)
     <TextWidgetStoryContainer>
       {() => (
         <div style={{ padding: '20px 40px' }}>
-          <TextWidget
+          {/* <TextWidget
             isEditor={boolean('isEditor', false)}
-            value={text('text', 'defaut')}
+            // value={text('text', 'defaut')}
             // color={select('Colors', options, options[0])}
             // text={text}
             // value={value}
             // onChange={onChange}
             // onChangeText={onChangeText}
-          />
+          /> */}
         </div>
       )}
     </TextWidgetStoryContainer>

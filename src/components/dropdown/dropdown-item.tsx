@@ -9,8 +9,10 @@ type PropTypes = {
   iconClassName?: string;
   text?: string;
   warning?: boolean;
+  isSelected?: boolean;
   onClick?: () => void;
   onKeyDown?: () => void;
+  [key: string]: any;
 };
 
 export const DropdownItem = ({
@@ -19,11 +21,12 @@ export const DropdownItem = ({
   iconClassName = '',
   text = '',
   warning = false,
+  isSelected = false,
   ...props
 }: PropTypes) => {
   const hasIcon = !!iconName;
 
-  const dropdownItemClass = cn('text-sm py-0_625 pr-0_625', className, {
+  const dropdownItemClass = cn('text-sm text-white py-0_625 pr-0_625', className, {
     'pl-0': hasIcon,
     'text-primary': warning
   });
@@ -31,7 +34,7 @@ export const DropdownItem = ({
   const dropdownItemIconClass = cn('w-1_125 mx-0_625', iconClassName);
 
   return (
-    <DropdownItemComponent className={dropdownItemClass} {...props}>
+    <DropdownItemComponent active={isSelected} className={dropdownItemClass} {...props}>
       {hasIcon && <Icon className={dropdownItemIconClass} name={iconName} />}
       {text}
     </DropdownItemComponent>

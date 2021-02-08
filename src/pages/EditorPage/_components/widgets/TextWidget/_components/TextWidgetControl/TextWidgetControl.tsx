@@ -4,11 +4,15 @@ import cn from 'classnames';
 const CLASS_NAME = 'TextWidgetControl';
 
 type PropsType = {
-  value: string;
+  params: any;
 };
 
-export const TextWidgetControl = memo(({ value }: PropsType) => {
-  console.log('TextWidgetControl', value);
+export const TextWidgetControl = memo(({ params: { text, ...rest } }: PropsType) => {
+  console.log('TextWidgetControl', { text, ...rest });
 
-  return <div className={cn(CLASS_NAME)}>{value}</div>;
+  return (
+    <div className={cn(CLASS_NAME)} style={rest}>
+      {text}
+    </div>
+  );
 });

@@ -5,7 +5,7 @@ import { Button } from 'components/button';
 import { BoxContainerWidgetSettings } from '../_components';
 import { Slider } from './_components/Slider';
 import { Drop } from '../_components/Drop';
-import './SliderWidget';
+import './SliderWidget.scss';
 
 const CLASS_NAME = 'SliderWidget';
 
@@ -35,7 +35,7 @@ export const SliderWidget = ({
           })}
         >
           <div className={cn(`${CLASS_NAME}__text`)}>{text}</div>
-          <div>
+          <div className={cn(`${CLASS_NAME}__slider`)}>
             <Slider value={value} onChange={handleChange} />
           </div>
         </div>

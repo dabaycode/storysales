@@ -4,24 +4,40 @@ import { Drop } from '../_components/Drop';
 import { TextWidgetControl, TextWidgetIcon } from './_components';
 import { TextWidgetDropdown } from './_components/TextWidgetDropdown/TextWidgetDropdown';
 import './TextWidget.scss';
+import 'assets/scss/app.scss';
 
 const CLASS_NAME = 'TextWidget';
 
 type PropsType = {
-  value: string;
+  params: any;
+  fontFamilies: any;
+  fontSizes: any;
   isEditor?: boolean;
+  onChange: (params: any) => void;
 };
 
-export const TextWidget = memo(({ value, isEditor = false }: PropsType) => {
-  console.log('TextWidget');
+export const TextWidget = memo(
+  ({ params, fontFamilies, fontSizes, isEditor = false, onChange }: PropsType) => {
+    if (isEditor) {
+      return (
+        <Drop
+          control={<TextWidgetControl params={params} />}
+          dropdown={
+            <TextWidgetDropdown
+              fontFamilies={fontFamilies}
+              fontSizes={fontSizes}
+              params={params}
+              onChange={onChange}
+            />
+          }
+        />
+      );
+    }
 
-  if (isEditor) {
-    return <Drop control={<TextWidgetControl value={value} />} dropdown={<TextWidgetDropdown />} />;
+    return (
+      <div className={cn(CLASS_NAME)}>
+        <TextWidgetIcon className={cn(`${CLASS_NAME}__icon`)} />
+      </div>
+    );
   }
-
-  return (
-    <div className={cn(CLASS_NAME)}>
-      <TextWidgetIcon className={cn(`${CLASS_NAME}__icon`)} />
-    </div>
-  );
-});
+);
