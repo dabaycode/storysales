@@ -15,6 +15,7 @@
         "singleQuote": true,
         "trailingComma": "none",
         "useTabs": false,
+        "endOfLine": "auto",
         "printWidth": 100
       }
     ],
