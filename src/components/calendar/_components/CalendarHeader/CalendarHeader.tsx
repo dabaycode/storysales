@@ -1,6 +1,6 @@
 import React, { memo } from 'react';
 import classNames from 'classnames/bind';
-import { IconArrow } from './_components/IconArrow';
+import { IconArrow } from './_components';
 import './CalendarHeader.scss';
 
 const CLASS_NAME = 'CalendarHeader';
