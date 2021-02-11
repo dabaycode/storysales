@@ -14,7 +14,7 @@ const TextWidgetWrapper = () => {
     fontSize: 16,
     align: 'center',
     color: '#000000',
-    isFilled: false
+    withFill: false
   });
 
   const handleChange = useCallback((newParams) => setParams(newParams), []);

@@ -1,4 +1,4 @@
-import React, { memo } from 'react';
+import React, { memo, useMemo } from 'react';
 import cn from 'classnames';
 import { Drop } from '../_components/Drop';
 import { TextWidgetControl, TextWidgetIcon } from './_components';
@@ -16,20 +16,33 @@ type PropsType = {
   onChange: (params: any) => void;
 };
 
+const TextWidgetEditorMode = memo(({ fontFamilies, fontSizes, params, onChange }: any) => {
+  const control = useMemo(() => <TextWidgetControl params={params} />, [params]);
+
+  const dropdown = useMemo(
+    () => (
+      <TextWidgetDropdown
+        fontFamilies={fontFamilies}
+        fontSizes={fontSizes}
+        params={params}
+        onChange={onChange}
+      />
+    ),
+    [fontFamilies, fontSizes, params, onChange]
+  );
+
+  return <Drop control={control} dropdown={dropdown} />;
+});
+
 export const TextWidget = memo(
   ({ params, fontFamilies, fontSizes, isEditor = false, onChange }: PropsType) => {
     if (isEditor) {
       return (
-        <Drop
-          control={<TextWidgetControl params={params} />}
-          dropdown={
-            <TextWidgetDropdown
-              fontFamilies={fontFamilies}
-              fontSizes={fontSizes}
-              params={params}
-              onChange={onChange}
-            />
-          }
+        <TextWidgetEditorMode
+          fontFamilies={fontFamilies}
+          fontSizes={fontSizes}
+          params={params}
+          onChange={onChange}
         />
       );
     }

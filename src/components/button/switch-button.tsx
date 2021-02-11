@@ -10,6 +10,8 @@ type PropTypes = {
   label?: string;
   disabled?: boolean;
   size?: string;
+  onClick?: () => void;
+  [key: string]: any;
 };
 
 export const SwitchButton = ({

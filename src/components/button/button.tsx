@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useCallback } from 'react';
 import cn from 'classnames';
 import { Button as ButtonReactstrap } from 'reactstrap';
 import Icon from 'components/icon/icon';
@@ -16,19 +16,21 @@ type PropTypes = {
   iconClassName?: string;
   iconName?: string;
   iconPosition?: string;
+  id?: string;
   iconVariant?: string;
   onlyIcon?: boolean;
   size?: string;
   tag?: any;
   text?: string;
   uppercase?: boolean;
-  onClick?: () => void;
+  onClick?: (params: any) => void;
   onKeyDown?: () => void;
 };
 
 export const Button = ({
   children = null,
   text = '',
+  id = '',
   iconName = '',
   avatar = '',
   iconClassName = '',
@@ -39,6 +41,7 @@ export const Button = ({
   className = '',
   uppercase = false,
   color = 'white',
+  onClick = () => {},
   ...props
 }: PropTypes) => {
   const hasIcon = !!iconName;
@@ -78,8 +81,16 @@ export const Button = ({
     'sr-only': validOnlyIcon
   });
 
+  const handleClick = useCallback((event) => onClick({ event, params: { id } }), [id, onClick]);
+
   return (
-    <ButtonReactstrap className={buttonClasses} color={color} {...props}>
+    <ButtonReactstrap
+      className={buttonClasses}
+      color={color}
+      id={id}
+      onClick={handleClick}
+      {...props}
+    >
       {hasIcon && (
         <span className={iconWrapperClasses}>
           <Icon className={iconClasses} name={iconName} variant={iconVariant} />
