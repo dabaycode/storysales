@@ -14,14 +14,16 @@ type PropsType = {
   params: any;
   fontSizes: any;
   fontFamilies: any;
+  opacities: any;
   onChange: (params: any) => void;
 };
 
 export const TextWidgetDropdown = memo(
   ({
     params,
-    params: { fontSize, fontFamily, color, withFill },
+    params: { fontSize, fontFamily, color, withFill, opacity },
     fontFamilies,
+    opacities,
     fontSizes,
     onChange
   }: PropsType) => {
@@ -115,7 +117,13 @@ export const TextWidgetDropdown = memo(
               value={withFill}
               onClick={handleChangeFill}
             />
-            <Button color="black" iconName="opacity" size="xs" text="100%" />
+            <Select
+              fieldName="opacity"
+              iconName="opacity"
+              options={opacities}
+              selected={opacity}
+              onChange={handleChange}
+            />
           </BoxLineWidgetSettings>
         </BoxContainerWidgetSettings>
       </div>

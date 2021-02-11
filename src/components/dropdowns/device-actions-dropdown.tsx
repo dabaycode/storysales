@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Dropdown, DropdownMenu, DropdownItem, DropdownToggle } from 'components/dropdown';
+import { Dropdown, DropdownMenu, DropdownItem, DropdownToggle } from 'components/Dropdown';
 
 export const DeviceActionsDropdown = () => {
   const [dropdownOpen, setDropdownOpen] = useState(false);

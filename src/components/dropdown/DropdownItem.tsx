@@ -2,6 +2,9 @@ import React from 'react';
 import cn from 'classnames';
 import { DropdownItem as DropdownItemComponent } from 'reactstrap';
 import Icon from 'components/icon/icon';
+import './DropdownItem.scss';
+
+const CLASS_NAME = 'DropdownItem';
 
 type PropTypes = {
   className?: string;
@@ -26,7 +29,7 @@ export const DropdownItem = ({
 }: PropTypes) => {
   const hasIcon = !!iconName;
 
-  const dropdownItemClass = cn('text-sm text-white py-0_625 pr-0_625', className, {
+  const dropdownItemClass = cn('text-sm text-white py-0_625 pr-0_625', CLASS_NAME, className, {
     'pl-0': hasIcon,
     'text-primary': warning
   });

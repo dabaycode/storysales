@@ -4,21 +4,17 @@ import { Header, HeaderButton } from 'components/Header';
 import { UserHeaderDropdown } from 'components/dropdowns';
 import { SDKInstructionModal } from 'components/modals/index';
 
-export const SDKInstructionPage = () => {
-  const HeaderComponent = () => (
-    <>
-      <Header>
-        <HeaderButton iconName="plus" text="Add group" />
-        <div className="ml-auto">
-          <UserHeaderDropdown />
-        </div>
-      </Header>
-    </>
-  );
+const HeaderComponent = () => (
+  <Header>
+    <HeaderButton iconName="plus" text="Add group" />
+    <div className="ml-auto">
+      <UserHeaderDropdown />
+    </div>
+  </Header>
+);
 
-  return (
-    <Layout header={HeaderComponent} isHeader>
-      <SDKInstructionModal />
-    </Layout>
-  );
-};
+export const SDKInstructionPage = () => (
+  <Layout header={HeaderComponent} isHeader>
+    <SDKInstructionModal />
+  </Layout>
+);

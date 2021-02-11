@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Dropdown, DropdownMenu, DropdownItem, DropdownToggle } from 'components/dropdown';
+import { Dropdown, DropdownMenu, DropdownItem, DropdownToggle } from 'components/Dropdown';
 import { HeaderButton } from 'components/Header';
 
 export const UserHeaderDropdown = () => {

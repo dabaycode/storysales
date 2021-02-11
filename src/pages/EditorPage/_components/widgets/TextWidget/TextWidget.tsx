@@ -1,10 +1,9 @@
-import React, { memo, useMemo } from 'react';
+import React, { memo } from 'react';
 import cn from 'classnames';
-import { Drop } from '../_components/Drop';
-import { TextWidgetControl, TextWidgetIcon } from './_components';
-import { TextWidgetDropdown } from './_components/TextWidgetDropdown/TextWidgetDropdown';
+import { TextWidgetIcon } from './_components';
 import './TextWidget.scss';
 import 'assets/scss/app.scss';
+import { TextWidgetEditorMode } from './_components/TextWidgetEditorMode';
 
 const CLASS_NAME = 'TextWidget';
 
@@ -12,35 +11,19 @@ type PropsType = {
   params: any;
   fontFamilies: any;
   fontSizes: any;
+  opacities: any;
   isEditor?: boolean;
   onChange: (params: any) => void;
 };
 
-const TextWidgetEditorMode = memo(({ fontFamilies, fontSizes, params, onChange }: any) => {
-  const control = useMemo(() => <TextWidgetControl params={params} />, [params]);
-
-  const dropdown = useMemo(
-    () => (
-      <TextWidgetDropdown
-        fontFamilies={fontFamilies}
-        fontSizes={fontSizes}
-        params={params}
-        onChange={onChange}
-      />
-    ),
-    [fontFamilies, fontSizes, params, onChange]
-  );
-
-  return <Drop control={control} dropdown={dropdown} />;
-});
-
 export const TextWidget = memo(
-  ({ params, fontFamilies, fontSizes, isEditor = false, onChange }: PropsType) => {
+  ({ params, opacities, fontFamilies, fontSizes, isEditor = false, onChange }: PropsType) => {
     if (isEditor) {
       return (
         <TextWidgetEditorMode
           fontFamilies={fontFamilies}
           fontSizes={fontSizes}
+          opacities={opacities}
           params={params}
           onChange={onChange}
         />

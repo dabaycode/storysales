@@ -1,9 +1,10 @@
 import React, { useCallback, useState } from 'react';
-import { Dropdown, DropdownMenu, DropdownItem, DropdownToggle } from 'components/dropdown';
+import { Dropdown, DropdownMenu, DropdownItem, DropdownToggle } from 'components/Dropdown';
 
 type PropsTypes = {
   selected: any;
   fieldName: any;
+  iconName?: string;
   options: any;
   size?: any;
   onChange: any;
@@ -13,6 +14,7 @@ export const Select = ({
   fieldName = '',
   selected,
   size = 'xs',
+  iconName = 'caret',
   options,
   onChange
 }: PropsTypes) => {
@@ -20,13 +22,11 @@ export const Select = ({
 
   const toggleDropdown = useCallback(() => setDropdownOpen(!dropdownOpen), [dropdownOpen]);
 
-  console.log('options', selected, options);
-
   return (
     <Dropdown isOpen={dropdownOpen} toggle={toggleDropdown}>
       <DropdownToggle
         color="black"
-        iconName="caret"
+        iconName={iconName}
         iconPosition="right"
         size={size}
         text={selected}

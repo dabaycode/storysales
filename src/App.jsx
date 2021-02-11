@@ -1,7 +1,7 @@
 import React from 'react';
 import { Provider } from 'react-redux';
 import { BrowserRouter as Router, Switch, Route } from 'react-router-dom';
-import SignupPage from 'pages/signup';
+import { RegistrationPage } from 'pages/RegistrationPage';
 import { NewPasswordPage } from 'pages/NewPasswordPage';
 import { ResetPasswordPage } from 'pages/ResetPasswordPage';
 import { AppPage, HomePage, LoginPage, EditorPage, SettingsPage } from 'pages';
@@ -16,7 +16,7 @@ function App() {
         <Switch>
           <Route component={HomePage} exact path="/" />
           <Route component={LoginPage} path="/login" />
-          <Route component={SignupPage} path="/signup" />
+          <Route component={RegistrationPage} path="/signup" />
           <Route component={NewPasswordPage} path="/new-password" />
           <Route component={ResetPasswordPage} path="/reset-password" />
           <Route component={SettingsPage} path="/settings" />
