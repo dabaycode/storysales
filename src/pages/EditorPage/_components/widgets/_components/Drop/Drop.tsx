@@ -39,7 +39,7 @@ export class Drop extends React.PureComponent<Props, StateType> {
   }
 
   componentDidMount(): void {
-    const { isOpened } = this.props;
+    const { isOpened = false, isSubDrop } = this.props;
     if (isOpened) {
       this.setState({ isVisible: isOpened }, () => {
         this.controlRef.current.click();
@@ -49,8 +49,12 @@ export class Drop extends React.PureComponent<Props, StateType> {
       this.setState({
         controlHeight: this.controlRef.current.scrollHeight,
         controlWidth: this.controlRef.current.scrollWidth,
-        dropdownHeight: this.dropdownRef.current.scrollHeight,
-        dropdownWidth: this.dropdownRef.current.scrollWidth
+        dropdownHeight: isSubDrop
+          ? this.dropdownRef.current.scrollHeight
+          : this.dropdownRef.current.clientHeight,
+        dropdownWidth: isSubDrop
+          ? this.dropdownRef.current.scrollWidth
+          : this.dropdownRef.current.clientWidth
       });
     }
   }
@@ -107,9 +111,12 @@ export class Drop extends React.PureComponent<Props, StateType> {
     this.setState(
       ({ isVisible }) => {
         const openToTop =
-          bottomSpace <= this.dropdownRef.current.scrollHeight && bottomSpace < topSpace;
+          bottomSpace <= this.dropdownRef.current.getBoundingClientRect().height &&
+          bottomSpace < topSpace;
         const openToLeft =
-          rightSpace <= this.dropdownRef.current.scrollWidth && rightSpace < leftSpace;
+          rightSpace <= this.dropdownRef.current.getBoundingClientRect().width &&
+          rightSpace < leftSpace;
+
         return { isVisible: !isVisible, openToTop, openToLeft };
       },
       () => {

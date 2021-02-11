@@ -43,7 +43,11 @@ export const HomePage = memo(() => (
         ))}
       </ul>
     </nav>
-
+    <br />
+    <br />
+    <br />
+    <br />
+    <br />
     <TextWidgetWrapper />
   </Layout>
 ));

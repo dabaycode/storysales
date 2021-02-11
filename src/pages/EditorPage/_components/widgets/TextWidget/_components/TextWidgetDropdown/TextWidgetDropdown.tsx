@@ -104,6 +104,7 @@ export const TextWidgetDropdown = memo(
             <Drop
               control={<Button color="black" iconName="color" size="xs" text={color} uppercase />}
               dropdown={dropdownColor}
+              isSubDrop
             />
             <SwitchButton
               color="black"
