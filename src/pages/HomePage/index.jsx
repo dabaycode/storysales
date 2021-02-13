@@ -1,7 +1,7 @@
 import React, { memo, useCallback, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Layout } from 'components/layout';
-import { TextWidget } from 'pages/EditorPage/_components/widgets';
+import { TextWidget, SliderWidget } from 'pages/EditorPage/_components/widgets';
 import { getArrayOfNumbers } from 'utils';
 import { pages } from './_constants';
 
@@ -38,6 +38,26 @@ const TextWidgetWrapper = () => {
   );
 };
 
+const SliderWidgetWrapper = () => {
+  const [value, setValue] = useState(50);
+  const [params, setParams] = useState({
+    value: 50,
+    text: 'default text'
+  });
+
+  const handleChange = useCallback((newValue) => setValue(newValue), []);
+  const handleChangeParams = useCallback((newParams) => setParams(newParams), []);
+
+  return (
+    <SliderWidget
+      params={params}
+      value={value}
+      onChange={handleChange}
+      onChangeParams={handleChangeParams}
+    />
+  );
+};
+
 export const HomePage = memo(() => (
   <Layout center>
     <nav>
@@ -57,5 +77,12 @@ export const HomePage = memo(() => (
     <br />
     <br />
     <TextWidgetWrapper />
+
+    <br />
+    <br />
+    <br />
+    <br />
+    <br />
+    <SliderWidgetWrapper />
   </Layout>
 ));

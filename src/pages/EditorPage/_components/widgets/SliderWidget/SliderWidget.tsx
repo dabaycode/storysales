@@ -1,59 +1,20 @@
-import React, { useCallback } from 'react';
-import cn from 'classnames';
-import { Input } from 'components/input';
-import { Button } from 'components/button';
-import { BoxContainerWidgetSettings } from '../_components';
-import { Slider } from './_components/Slider';
+import React, { memo, useCallback } from 'react';
 import { Drop } from '../_components/Drop';
-import './SliderWidget.scss';
-
-const CLASS_NAME = 'SliderWidget';
+import { SliderWidgetControl, SliderWidgetDropdown } from './_components';
 
 type PropsType = {
-  color: any;
-  text?: any;
   value: number | string;
-  onChange: (params: number) => void;
-  onChangeText: (params: any) => void;
+  params: {
+    color: string;
+    text?: string;
+  };
+  onChange: (params: any) => void;
+  onChangeParams: (params: any) => void;
 };
 
-export const SliderWidget = ({
-  color = 'white',
-  text = '',
-  value,
-  onChange,
-  onChangeText
-}: PropsType) => {
-  const handleChange = useCallback((params) => onChange(params), [onChange]);
-  const handleChangeText = useCallback((params) => onChangeText(params), [onChangeText]);
-  return (
-    <Drop
-      control={
-        <div
-          className={cn(CLASS_NAME, {
-            [`${CLASS_NAME}--${color}`]: Boolean(color)
-          })}
-        >
-          <div className={cn(`${CLASS_NAME}__text`)}>{text}</div>
-          <div className={cn(`${CLASS_NAME}__slider`)}>
-            <Slider value={value} onChange={handleChange} />
-          </div>
-        </div>
-      }
-      dropdown={
-        <BoxContainerWidgetSettings className="box-how">
-          <Input
-            className="box-textarea"
-            color="black"
-            rows={3}
-            type="textarea"
-            value="How are you?"
-            onChange={handleChangeText}
-          />
-          <Button className="box-button1" color="black" iconName="xxx" onlyIcon />
-          <Button className="box-button2" color="black" iconName="xxx" onlyIcon />
-        </BoxContainerWidgetSettings>
-      }
-    />
-  );
-};
+export const SliderWidget = memo(({ value = 50, params, onChange, onChangeParams }: PropsType) => (
+  <Drop
+    control={<SliderWidgetControl params={params} value={value} onChange={onChange} />}
+    dropdown={<SliderWidgetDropdown params={params} onChange={onChangeParams} />}
+  />
+));

@@ -44,13 +44,13 @@ storiesOf('Widgets', module)
     <Slider2StoryContainer>
       {({ value, text, onChange, onChangeText }: any) => (
         <div style={{ padding: '20px 40px' }}>
-          <SliderWidget
+          {/* <SliderWidget
             color={select('Color', options, options[0])}
             text={text}
             value={value}
             onChange={onChange}
             onChangeText={onChangeText}
-          />
+          /> */}
         </div>
       )}
     </Slider2StoryContainer>

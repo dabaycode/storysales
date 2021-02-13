@@ -1,18 +1,19 @@
 @import 'src/variables.scss';
 
-.SliderWidget {
-  width: 100px;
-  height: 100px;
-  padding: 20px 24px;
-  box-shadow: 0px 0px 4px rgba(0, 0, 0, 0.15);
-  border-radius: 10px;
+.SliderWidgetDropdown {
+  display: flex;
+  padding: 20px;
+  background: #18182E;
+  border: 1px solid #05051D;
+  box-sizing: border-box;
+  border-radius: 8px;
 
-  @each $name, $color in $theme-colors {
-    &.SliderWidget--#{$name} {
-      background: $color;
-    }
+  &__buttons {
+    display: flex;
+    flex-direction: column;
+    margin-left: 12px;
   }
-
+  
   &__text {
     font-family: Inter;
     font-style: normal;
