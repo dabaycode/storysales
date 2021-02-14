@@ -11,8 +11,10 @@ const AUTH_PREFIX = '/api/v1/auth';
 class AuthStore {
   isLoading: boolean;
 
+  user: any;
+
   constructor() {
-    extendObservable(this, { isLoading: false });
+    extendObservable(this, { isLoading: false, user: null });
 
     makeObservable(this, {
       isLoading: observable,
@@ -62,15 +64,12 @@ class AuthStore {
       },
       request: () =>
         ApiService.post({
-          url: `${AUTH_PREFIX}/refresh-token`,
-          params: {
-            body
-          }
+          url: `${AUTH_PREFIX}/refresh-token`
         })
     });
   }
 
-  registration() {
+  registration(body) {
     getAsincAction({
       startAction: this.startLoading,
       stopAction: this.stopLoading,
@@ -87,7 +86,7 @@ class AuthStore {
     });
   }
 
-  resetPassword() {
+  resetPassword(body) {
     getAsincAction({
       startAction: this.startLoading,
       stopAction: this.stopLoading,
@@ -103,6 +102,23 @@ class AuthStore {
         })
     });
   }
+
+  newPassword(body) {
+    getAsincAction({
+      startAction: this.startLoading,
+      stopAction: this.stopLoading,
+      callback: (data) => {
+        ApiService.setToken(data);
+      },
+      request: () =>
+        ApiService.post({
+          url: `${AUTH_PREFIX}/new-password`,
+          params: {
+            body
+          }
+        })
+    });
+  }
 }
 
-export { AuthStore };
+export const authStore = new AuthStore();

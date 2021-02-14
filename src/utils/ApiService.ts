@@ -1,6 +1,6 @@
 type RequestParamsType = {
   url: string;
-  params: {
+  params?: {
     headers?: object;
     body?: any;
     [key: string]: any;
