@@ -8,7 +8,14 @@ export const SliderThumb = (props: any, state) => {
   const { className, ...rest } = props;
 
   return (
-    <div className={cn(className, CLASS_NAME)} {...rest}>
+    <div
+      className={cn(className, CLASS_NAME)}
+      {...rest}
+      role="button"
+      tabIndex="0"
+      onClick={(e) => e.stopPropagation()}
+      onKeyUp={(e) => e.stopPropagation()}
+    >
       {state.valueNow}
     </div>
   );

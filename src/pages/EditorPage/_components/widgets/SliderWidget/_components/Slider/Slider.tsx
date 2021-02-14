@@ -16,9 +16,7 @@ const CLASS_NAME = 'Slider';
 
 export const Slider = memo(({ value, min, max, onChange, customThumb: CustomThumb }: PropsType) => {
   const handleChange = useCallback(
-    (...params) => {
-      console.log('Slider handleChange', params);
-
+    (params) => {
       onChange(params);
     },
     [onChange]

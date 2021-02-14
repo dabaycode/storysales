@@ -4,6 +4,7 @@ import { Layout } from 'components/layout';
 import { TextWidget, SliderWidget } from 'pages/EditorPage/_components/widgets';
 import { getArrayOfNumbers } from 'utils';
 import { pages } from './_constants';
+import { WidgetThemes } from '../EditorPage/_components/widgets/_components/WidgetThemes';
 
 const fontFamilies = ['Roboto', 'Arial', 'Calibry', 'Imact', 'Lobster'];
 const fontSizes = [8, 10, 12, 14, 16, 18, 24, 30, 36, 48, 60, 72];
@@ -58,6 +59,16 @@ const SliderWidgetWrapper = () => {
   );
 };
 
+const WidgetThemesWrapper = () => {
+  const [value, setValue] = useState('white');
+
+  const handleChange = useCallback((newValue) => setValue(newValue), []);
+
+  console.log(value);
+
+  return <WidgetThemes selectedColor={value} onChange={handleChange} />;
+};
+
 export const HomePage = memo(() => (
   <Layout center>
     <nav>
@@ -84,5 +95,7 @@ export const HomePage = memo(() => (
     <br />
     <br />
     <SliderWidgetWrapper />
+
+    <WidgetThemesWrapper />
   </Layout>
 ));
