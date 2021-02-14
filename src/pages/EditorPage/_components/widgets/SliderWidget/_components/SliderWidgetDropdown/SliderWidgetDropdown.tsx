@@ -3,6 +3,8 @@ import cn from 'classnames/bind';
 import { Button } from 'components/button';
 import { Input } from 'components/input';
 import './SliderWidgetDropdown.scss';
+import { Drop, WidgetThemes } from '../../../_components';
+import { WidgetThemesColor } from '../../../_components/WidgetThemes';
 
 const CLASS_NAME = 'SliderWidgetDropdown';
 
@@ -14,11 +16,18 @@ type PropsType = {
   onChange: (params: any) => void;
 };
 
-export const SliderWidgetDropdown = memo(({ params, onChange }: PropsType) => {
+export const SliderWidgetDropdown = memo(({ params, params: { color }, onChange }: PropsType) => {
   const handleChangeText = useCallback(
-    (rrrr) => {
+    (...rrrr) => {
       console.log(rrrr);
       onChange(params);
+    },
+    [params, onChange]
+  );
+
+  const handleChangeColor = useCallback(
+    (newColor) => {
+      onChange({ ...params, color: newColor });
     },
     [params, onChange]
   );
@@ -36,7 +45,10 @@ export const SliderWidgetDropdown = memo(({ params, onChange }: PropsType) => {
       />
       <div className={cn(`${CLASS_NAME}__buttons`)}>
         <Button className="box-button1" color="black" iconName="xxx" onlyIcon />
-        <Button className="box-button2" color="black" iconName="xxx" onlyIcon />
+        <Drop
+          control={<WidgetThemesColor color={color} hasDarkBackground />}
+          dropdown={<WidgetThemes selectedColor={color} onChange={handleChangeColor} />}
+        />
       </div>
     </div>
   );

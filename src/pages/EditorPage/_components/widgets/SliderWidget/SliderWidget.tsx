@@ -1,4 +1,4 @@
-import React, { memo, useCallback } from 'react';
+import React, { memo } from 'react';
 import { Drop } from '../_components/Drop';
 import { SliderWidgetControl, SliderWidgetDropdown } from './_components';
 

@@ -42,6 +42,7 @@ const TextWidgetWrapper = () => {
 const SliderWidgetWrapper = () => {
   const [value, setValue] = useState(50);
   const [params, setParams] = useState({
+    color: 'white',
     value: 50,
     text: 'default text'
   });
