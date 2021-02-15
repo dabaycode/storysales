@@ -1,12 +1,12 @@
 @import 'src/variables.scss';
 
 .SliderWidgetDropdown {
-  display: flex;
-  padding: 20px;
   background: #18182E;
+  border-radius: 8px;
   border: 1px solid #05051D;
   box-sizing: border-box;
-  border-radius: 8px;
+  display: flex;
+  padding: 20px;
 
   &__buttons {
     display: flex;
@@ -16,14 +16,16 @@
   }
   
   &__text {
-    font-family: Inter;
-    font-style: normal;
-    font-weight: 500;
-    font-size: 16px;
-    line-height: 19px;
-    display: flex;
     align-items: center;
-    text-transform: capitalize;
     color: #ffffff;
+    display: flex;
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 19px;
+    text-transform: capitalize;
+  }
+
+  &__input  {
+    resize: none;
   }
 }

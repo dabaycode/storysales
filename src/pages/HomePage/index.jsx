@@ -61,6 +61,7 @@ const SliderWidgetWrapper = () => {
 
   return (
     <SliderWidget
+      isEditor
       params={params}
       value={value}
       onChange={handleChange}

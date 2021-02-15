@@ -1,35 +1,36 @@
-import React, { useCallback } from 'react';
+import React from 'react';
 import cn from 'classnames';
-import './SliderWidgetControl.scss';
 import { Slider } from '../Slider';
+import './SliderWidgetControl.scss';
+import { SliderWidgetParamsType } from '../../_types';
 
 const CLASS_NAME = 'SliderWidgetControl';
 
 type PropsType = {
   value: number | string;
-  params: {
-    color: string;
-    text?: string;
-  };
+  params: SliderWidgetParamsType;
   onChange: (params: any) => void;
 };
 
 export const SliderWidgetControl = ({
   value,
-  params: { color = 'white', text = '' },
+  params: { emoji, color = 'white', text = '' },
   onChange
-}: PropsType) => {
-  const handleChange = useCallback((newValue) => onChange(newValue), [onChange]);
-  return (
+}: PropsType) => (
+  <div
+    className={cn(CLASS_NAME, {
+      [`${CLASS_NAME}--${color}`]: Boolean(color)
+    })}
+  >
     <div
-      className={cn(CLASS_NAME, {
-        [`${CLASS_NAME}--${color}`]: Boolean(color)
+      className={cn(`${CLASS_NAME}__text`, {
+        [`${CLASS_NAME}__text--white`]: color !== 'white'
       })}
     >
-      <div className={cn(`${CLASS_NAME}__text`)}>{text}</div>
-      <div className={cn(`${CLASS_NAME}__slider`)}>
-        <Slider value={value} onChange={handleChange} />
-      </div>
+      {text}
     </div>
-  );
-};
+    <div className={cn(`${CLASS_NAME}__slider`)}>
+      <Slider emoji={emoji} value={value} onChange={onChange} />
+    </div>
+  </div>
+);

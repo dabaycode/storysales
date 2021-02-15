@@ -2,10 +2,11 @@
   top: 0;
   bottom: 0;
   background: linear-gradient(90deg, #ce25ca 0%, #ea0e4e 97.37%);
-  border-radius: 999px;
+  border-radius: 10px;
   height: 10px;
+  margin-left: 4px;
 
   &--selected {
-    background: rgba(#05051d, 0.15);
+    background:rgba(100, 100, 100, 0.25);
   }
 }

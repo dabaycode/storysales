@@ -1,20 +1,22 @@
 import React, { memo, useCallback } from 'react';
 import ReactSlider from 'react-slider';
 import cn from 'classnames';
+import { Emoji } from 'emoji-mart';
+import { SliderTrack } from './_components';
+import { SliderWidgetParamsType } from '../../_types';
 import './Slider.scss';
-import { SliderThumb, SliderTrack } from './_components';
 
 type PropsType = {
   value: number | string;
   onChange: (params: any) => void;
   min?: number;
   max?: number;
-  customThumb?: React.ReactNode;
+  emoji: SliderWidgetParamsType;
 };
 
 const CLASS_NAME = 'Slider';
 
-export const Slider = memo(({ value, min, max, onChange, customThumb: CustomThumb }: PropsType) => {
+export const Slider = memo(({ value, emoji, min = 0, max, onChange }: PropsType) => {
   const handleChange = useCallback(
     (params) => {
       onChange(params);
@@ -22,12 +24,29 @@ export const Slider = memo(({ value, min, max, onChange, customThumb: CustomThum
     [onChange]
   );
 
+  const Thumb = useCallback(
+    (props: any) => (
+      <div
+        {...props}
+        className={cn(`${CLASS_NAME}__thumb`)}
+        id={props.key}
+        role="button"
+        tabIndex="0"
+        onClick={(e) => e.stopPropagation()}
+        onKeyUp={(e) => e.stopPropagation()}
+      >
+        <Emoji emoji={emoji} set="apple" size={34} theme="dark" />
+      </div>
+    ),
+    [emoji]
+  );
+
   return (
     <div className={cn(CLASS_NAME)}>
       <ReactSlider
         max={max}
         min={min}
-        renderThumb={CustomThumb || SliderThumb}
+        renderThumb={Thumb}
         renderTrack={SliderTrack}
         value={[value]}
         onChange={handleChange}

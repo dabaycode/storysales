@@ -112,14 +112,14 @@ export const Input = forwardRef(
     return (
       <div className={containerClasses}>
         <InputComponent
-          ref={ref}
-          {...props}
           autoFocus={focus}
           className={inputClasses}
           disabled={disabled}
+          ref={ref}
           type={type}
           onBlur={handleBlur}
           onFocus={handleFocus}
+          {...props}
         />
         {hasIcon && iconAction && (
           <span
