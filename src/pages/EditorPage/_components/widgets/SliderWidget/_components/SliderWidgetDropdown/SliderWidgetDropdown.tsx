@@ -17,13 +17,9 @@ type PropsType = {
 };
 
 export const SliderWidgetDropdown = memo(({ params, params: { color }, onChange }: PropsType) => {
-  const handleChangeText = useCallback(
-    (...rrrr) => {
-      console.log(rrrr);
-      onChange(params);
-    },
-    [params, onChange]
-  );
+  const handleChangeText = useCallback(() => {
+    onChange(params);
+  }, [params, onChange]);
 
   const handleChangeColor = useCallback(
     (newColor) => {

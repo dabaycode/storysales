@@ -22,7 +22,7 @@ const ApiServiceConstructor = () => {
       const { data, error } = await response.json();
 
       if (error) {
-        console.log('error', error);
+        throw new Error(error);
       }
       return data;
     }

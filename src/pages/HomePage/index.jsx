@@ -65,8 +65,6 @@ const WidgetThemesWrapper = () => {
 
   const handleChange = useCallback((newValue) => setValue(newValue), []);
 
-  console.log(value);
-
   return <WidgetThemes selectedColor={value} onChange={handleChange} />;
 };
 
@@ -75,8 +73,8 @@ export const HomePage = memo(() => (
     <nav>
       <ul>
         {pages.map((item) => (
-          <li>
-            <Link key={item.name} target="_blank" to={item.href}>
+          <li key={item.name}>
+            <Link target="_blank" to={item.href}>
               {item.name}
             </Link>
           </li>

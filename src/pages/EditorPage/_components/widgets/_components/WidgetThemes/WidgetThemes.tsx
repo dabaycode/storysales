@@ -27,7 +27,12 @@ export const WidgetThemes = memo(({ selectedColor, onChange }: PropsType) => (
     <div className={cn(`${CLASS_NAME}__title`)}>THEMES</div>
     <div className={cn(`${CLASS_NAME}__colors`)}>
       {WIDGET_THEMES_COLORS.map((colorName) => (
-        <WidgetThemesColor color={colorName} selectedColor={selectedColor} onChange={onChange} />
+        <WidgetThemesColor
+          color={colorName}
+          key={colorName}
+          selectedColor={selectedColor}
+          onChange={onChange}
+        />
       ))}
     </div>
   </div>

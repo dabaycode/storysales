@@ -1,10 +1,9 @@
-import { makeObservable, action, observable, extendObservable } from 'mobx';
+import { makeObservable, action, extendObservable } from 'mobx';
 import { ApiService, getAsincAction } from 'utils';
 
 const AUTH_PREFIX = '/api/v1/auth';
 
 //   @computed get nickName() {
-//     console.log('here');
 //     return `${this.firstName} - ${this.age}`;
 //   }
 
@@ -28,7 +27,6 @@ class AuthStore {
   // Sync actions
 
   startLoading() {
-    console.log(this);
     this.isLoading = true;
   }
 
@@ -39,8 +37,6 @@ class AuthStore {
   // Async actions
 
   login(body) {
-    // console.clear();
-    // console.log(body);
     getAsincAction({
       startAction: this.startLoading,
       stopAction: this.stopLoading,

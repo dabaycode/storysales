@@ -71,7 +71,7 @@ export const SDKInstructionModal = () => {
             <Row className="gy-0_9375" noGutters xs={12}>
               <ModalAlert>
                 <span>
-                  <a href="#">Learn more</a>
+                  <a href="#learn">Learn more</a>
                   <span>about how to install and set up iOS SDK.</span>
                 </span>
               </ModalAlert>

@@ -1,9 +1,9 @@
 import React from 'react';
-import cn from 'classnames';
+// import cn from 'classnames';
 import { Input } from 'components/input';
 import { BoxContainerWidgetSettings } from '../_components';
 
-const CLASS_NAME = 'QuestionWidget';
+// const CLASS_NAME = 'QuestionWidget';
 
 export const QuestionWidget = () => (
   <BoxContainerWidgetSettings className="box-question">

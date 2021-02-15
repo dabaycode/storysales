@@ -1,5 +1,4 @@
 import React from 'react';
-// import { Provider } from 'react-redux';
 import { BrowserRouter as Router, Switch, Route } from 'react-router-dom';
 import {
   AppPage,
@@ -13,11 +12,9 @@ import {
   SDKInstructionPage
 } from 'pages';
 import 'assets/scss/app.scss';
-// import { ReduxStore } from './ReduxStore';
 
 function App() {
   return (
-    // <Provider store={ReduxStore}>
     <Router>
       <Switch>
         <Route component={HomePage} exact path="/" />
@@ -31,7 +28,6 @@ function App() {
         <Route component={SettingsPage} path="/settings" />
       </Switch>
     </Router>
-    // </Provider>
   );
 }
 

@@ -7,12 +7,8 @@ type PropsType = {
   params: any;
 };
 
-export const TextWidgetControl = memo(({ params: { text, ...rest } }: PropsType) => {
-  console.log('TextWidgetControl', { text, ...rest });
-
-  return (
-    <div className={cn(CLASS_NAME)} style={rest}>
-      {text}
-    </div>
-  );
-});
+export const TextWidgetControl = memo(({ params: { text, ...rest } }: PropsType) => (
+  <div className={cn(CLASS_NAME)} style={rest}>
+    {text}
+  </div>
+));

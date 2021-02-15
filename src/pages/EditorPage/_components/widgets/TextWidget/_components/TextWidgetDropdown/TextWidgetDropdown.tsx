@@ -27,8 +27,6 @@ export const TextWidgetDropdown = memo(
     fontSizes,
     onChange
   }: PropsType) => {
-    console.log('TextWidgetDropdown', params);
-
     const handleChange = useCallback(
       ({ fieldName, value }) => onChange({ ...params, [fieldName]: value }),
       [params, onChange]

@@ -1,2 +1,1 @@
-export * from './AuthStoreHOC';
-export * from './UserStoreHOC';
+export * from './checkUserPermission';
