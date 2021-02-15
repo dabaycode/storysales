@@ -5,6 +5,7 @@ import { SliderWidgetControl, SliderWidgetDropdown } from './_components';
 type PropsType = {
   value: number | string;
   params: {
+    emoji: string;
     color: string;
     text?: string;
   };
