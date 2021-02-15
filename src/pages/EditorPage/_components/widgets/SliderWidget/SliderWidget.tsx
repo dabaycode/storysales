@@ -1,11 +1,12 @@
 import React, { memo } from 'react';
+import { EmojiProps } from 'emoji-mart';
 import { Drop } from '../_components/Drop';
 import { SliderWidgetControl, SliderWidgetDropdown } from './_components';
 
 type PropsType = {
   value: number | string;
   params: {
-    emoji: string;
+    emoji: EmojiProps;
     color: string;
     text?: string;
   };

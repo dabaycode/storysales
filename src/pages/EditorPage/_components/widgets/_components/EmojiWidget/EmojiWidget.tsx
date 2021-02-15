@@ -7,15 +7,14 @@ import { Picker } from 'emoji-mart';
 const CLASS_NAME = 'EmojiWidget';
 
 type PropsType = {
-  selectedEmoji?: string;
+  selectedEmoji?: any;
   onChange: (color: string) => void;
 };
 
 export const EmojiWidget = memo(({ selectedEmoji, onChange }: PropsType) => {
   const handleChange = useCallback(
     (emoji) => {
-      console.log(emoji);
-      onChange(emoji.native);
+      onChange(emoji);
     },
     [onChange]
   );

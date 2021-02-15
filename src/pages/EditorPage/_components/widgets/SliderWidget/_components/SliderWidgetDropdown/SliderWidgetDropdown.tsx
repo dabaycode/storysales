@@ -3,6 +3,7 @@ import cn from 'classnames/bind';
 import { Button } from 'components/button';
 import { Input } from 'components/input';
 import './SliderWidgetDropdown.scss';
+import { Emoji, EmojiProps } from 'emoji-mart';
 import { Drop, WidgetThemes } from '../../../_components';
 import { WidgetThemesColor } from '../../../_components/WidgetThemes';
 import { EmojiWidget } from '../../../_components/EmojiWidget';
@@ -13,7 +14,7 @@ const CLASS_NAME = 'SliderWidgetDropdown';
 type PropsType = {
   params: {
     color: string;
-    emoji: string;
+    emoji: EmojiProps;
     text?: string;
   };
   onChange: (params: any) => void;
@@ -54,7 +55,7 @@ export const SliderWidgetDropdown = memo(
           <Drop
             control={
               <Button className="box-button1" color="black" iconName="xxx" onlyIcon>
-                {emoji}
+                <Emoji emoji={emoji} set="apple" size={24} theme="dark" />
               </Button>
             }
             dropdown={<EmojiWidget selectedEmoji={emoji} onChange={handleChangeEmoji} />}

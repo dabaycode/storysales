@@ -43,7 +43,16 @@ const SliderWidgetWrapper = () => {
   const [value, setValue] = useState(50);
   const [params, setParams] = useState({
     color: 'white',
-    emoji: '',
+    emoji: {
+      colons: ':slightly_smiling_face:',
+      emoticons: (3)[(':)', '(:', ':-)')],
+      id: 'slightly_smiling_face',
+      name: 'Slightly Smiling Face',
+      native: '🙂',
+      short_names: ['slightly_smiling_face'],
+      skin: null,
+      unified: '1f642'
+    },
     text: 'default text'
   });
 
