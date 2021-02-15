@@ -40,7 +40,10 @@ export const SliderWidgetDropdown = memo(({ params, params: { color }, onChange 
         onChange={handleChangeText}
       />
       <div className={cn(`${CLASS_NAME}__buttons`)}>
-        <Button className="box-button1" color="black" iconName="xxx" onlyIcon />
+        <Drop
+          control={<Button className="box-button1" color="black" iconName="xxx" onlyIcon />}
+          dropdown={<WidgetThemes selectedColor={color} onChange={handleChangeColor} />}
+        />
         <Drop
           control={<WidgetThemesColor color={color} hasDarkBackground />}
           dropdown={<WidgetThemes selectedColor={color} onChange={handleChangeColor} />}

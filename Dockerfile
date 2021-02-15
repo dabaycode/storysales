@@ -1,11 +1,11 @@
 FROM node:12-alpine
 
-WORKDIR /app
+WORKDIR /src
 
-COPY package.json /app/package.json
+COPY package.json /src/package.json
 
 RUN npm install --only=prod
 
-COPY . /app
+COPY . /src
 
 RUN npm run build
