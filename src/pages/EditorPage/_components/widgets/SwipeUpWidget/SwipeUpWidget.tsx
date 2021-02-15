@@ -1,26 +1,25 @@
 import React, { memo } from 'react';
-import cn from 'classnames';
-import { Button } from 'components/button';
-import { FontDropdown, FontSizeDropdown } from 'components/dropdowns';
-import { Input } from 'components/input';
-import { BoxContainerWidgetSettings } from '../_components/BoxContainerWidgetSettings';
-import { BoxLineWidgetSettings } from '../_components';
+import { Drop } from '../_components/Drop';
+import { SwipeUpWidgetControl, SwipeUpWidgetDropdown } from './_components';
+import { SwipeUpWidgetParamsType } from './_types';
 
-const CLASS_NAME = 'SwipeUpWidget';
+// const CLASS_NAME = 'SwipeUpWidget';
 
-export const SwipeUpWidget = memo(() => (
-  <BoxContainerWidgetSettings className={cn(CLASS_NAME)}>
-    <BoxLineWidgetSettings>
-      <FontDropdown />
-      <FontSizeDropdown />
-      <Button color="black" iconName="color" size="xs" text="#fff" uppercase />
-    </BoxLineWidgetSettings>
-    <BoxLineWidgetSettings>
-      <Input color="black" text="Swipe up" />
-      <Button color="black" iconName="swipe-up" onlyIcon text="menu" />
-    </BoxLineWidgetSettings>
-    <BoxLineWidgetSettings>
-      <Input color="black" iconName="url" iconPosition="left" placeholder="Swipe up URL" />
-    </BoxLineWidgetSettings>
-  </BoxContainerWidgetSettings>
-));
+type PropsType = {
+  isEditor?: boolean;
+  params: SwipeUpWidgetParamsType;
+  onChangeParams: (params: any) => void;
+};
+
+export const SwipeUpWidget = memo(({ isEditor = false, params, onChangeParams }: PropsType) => {
+  if (isEditor) {
+    return (
+      <Drop
+        control={<SwipeUpWidgetControl params={params} />}
+        dropdown={<SwipeUpWidgetDropdown params={params} onChange={onChangeParams} />}
+      />
+    );
+  }
+
+  return <SwipeUpWidgetControl params={params} />;
+});
