@@ -5,6 +5,7 @@ import { Input } from 'components/input';
 import './SliderWidgetDropdown.scss';
 import { Drop, WidgetThemes } from '../../../_components';
 import { WidgetThemesColor } from '../../../_components/WidgetThemes';
+import { EmojiWidget } from '../../../_components/EmojiWidget';
 
 const CLASS_NAME = 'SliderWidgetDropdown';
 
@@ -42,7 +43,7 @@ export const SliderWidgetDropdown = memo(({ params, params: { color }, onChange 
       <div className={cn(`${CLASS_NAME}__buttons`)}>
         <Drop
           control={<Button className="box-button1" color="black" iconName="xxx" onlyIcon />}
-          dropdown={<WidgetThemes selectedColor={color} onChange={handleChangeColor} />}
+          dropdown={<EmojiWidget selectedEmoji={color} onChange={handleChangeColor} />}
         />
         <Drop
           control={<WidgetThemesColor color={color} hasDarkBackground />}
