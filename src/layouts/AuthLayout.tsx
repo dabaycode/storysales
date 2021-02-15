@@ -12,7 +12,7 @@ type PropsType = {
   footer: React.ElementType<any>;
 };
 
-export const AuthContainer = ({
+export const AuthLayout = ({
   withGoogle = false,
   title = '',
   googleTitle = '',

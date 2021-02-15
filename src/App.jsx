@@ -1,31 +1,37 @@
 import React from 'react';
-import { Provider } from 'react-redux';
+// import { Provider } from 'react-redux';
 import { BrowserRouter as Router, Switch, Route } from 'react-router-dom';
-import { RegistrationPage } from 'pages/RegistrationPage';
-import { NewPasswordPage } from 'pages/NewPasswordPage';
-import { ResetPasswordPage } from 'pages/ResetPasswordPage';
-import { AppPage, HomePage, LoginPage, EditorPage, SettingsPage } from 'pages';
-import { SDKInstructionPage } from 'pages/SDKInstructionPage';
+import {
+  AppPage,
+  EditorPage,
+  HomePage,
+  LoginPage,
+  NewPasswordPage,
+  RegistrationPage,
+  ResetPasswordPage,
+  SettingsPage,
+  SDKInstructionPage
+} from 'pages';
 import 'assets/scss/app.scss';
-import { ReduxStore } from './store';
+// import { ReduxStore } from './ReduxStore';
 
 function App() {
   return (
-    <Provider store={ReduxStore}>
-      <Router>
-        <Switch>
-          <Route component={HomePage} exact path="/" />
-          <Route component={LoginPage} path="/login" />
-          <Route component={RegistrationPage} path="/signup" />
-          <Route component={NewPasswordPage} path="/new-password" />
-          <Route component={ResetPasswordPage} path="/reset-password" />
-          <Route component={SettingsPage} path="/settings" />
-          <Route component={EditorPage} path="/editor" />
-          <Route component={AppPage} path="/app" />
-          <Route component={SDKInstructionPage} path="/sdk-instruction" />
-        </Switch>
-      </Router>
-    </Provider>
+    // <Provider store={ReduxStore}>
+    <Router>
+      <Switch>
+        <Route component={HomePage} exact path="/" />
+        <Route component={AppPage} path="/app" />
+        <Route component={EditorPage} path="/editor" />
+        <Route component={LoginPage} path="/login" />
+        <Route component={NewPasswordPage} path="/new-password" />
+        <Route component={RegistrationPage} path="/signup" />
+        <Route component={ResetPasswordPage} path="/reset-password" />
+        <Route component={SDKInstructionPage} path="/sdk-instruction" />
+        <Route component={SettingsPage} path="/settings" />
+      </Switch>
+    </Router>
+    // </Provider>
   );
 }
 

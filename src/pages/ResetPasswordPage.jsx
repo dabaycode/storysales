@@ -1,6 +1,6 @@
 import React from 'react';
 import { Layout } from 'components/layout';
-import { AuthContainer } from 'pages/auth/LoginPage/_components/AuthContainer';
+import { AuthLayout } from 'layouts';
 
 const Footer = () => (
   <footer className="mt-1_25 text-center">
@@ -12,6 +12,6 @@ const Footer = () => (
 
 export const ResetPasswordPage = () => (
   <Layout center>
-    <AuthContainer footer={Footer} title="Reset Password" />
+    <AuthLayout footer={Footer} title="Reset Password" />
   </Layout>
 );

@@ -1,4 +1,4 @@
-import { makeObservable, action, extendObservable, observable } from 'mobx';
+import { makeObservable, action, observable, extendObservable } from 'mobx';
 import { ApiService, getAsincAction } from 'utils';
 
 const AUTH_PREFIX = '/api/v1/auth';
@@ -11,24 +11,24 @@ const AUTH_PREFIX = '/api/v1/auth';
 class AuthStore {
   isLoading: boolean;
 
-  user: any;
+  user: any = null;
 
   constructor() {
-    extendObservable(this, { isLoading: false, user: null });
+    extendObservable(this, { isLoading: false });
 
     makeObservable(this, {
-      isLoading: observable,
       login: action,
       refreshToken: action,
       registration: action,
-      startLoading: action,
-      stopLoading: action
+      startLoading: action.bound,
+      stopLoading: action.bound
     });
   }
 
   // Sync actions
 
   startLoading() {
+    console.log(this);
     this.isLoading = true;
   }
 
@@ -39,6 +39,8 @@ class AuthStore {
   // Async actions
 
   login(body) {
+    // console.clear();
+    // console.log(body);
     getAsincAction({
       startAction: this.startLoading,
       stopAction: this.stopLoading,

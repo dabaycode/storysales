@@ -1,6 +1,9 @@
 import React from 'react';
+// import React, { useCallback, useState } from 'react';
 import { Layout } from 'components/layout';
 import { AuthLayout } from 'layouts';
+// import { authStore } from '_store';
+import { observer } from 'mobx-react';
 import { LoginForm } from '../forms';
 
 const Footer = () => (
@@ -19,8 +22,15 @@ const Footer = () => (
   </footer>
 );
 
-export const LoginPage = () => (
+const LoginPage = observer(() => (
+  // const [form, setForm] = useState({});
+
+  // const handleSubmit = useCallback(() => {
+  //   authStore.login(form);
+  // });
   <Layout center>
     <AuthLayout footer={Footer} form={LoginForm} title="Sign In to StorySDK" />
   </Layout>
-);
+));
+
+export { LoginPage };

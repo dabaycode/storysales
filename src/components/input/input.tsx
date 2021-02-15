@@ -114,7 +114,7 @@ export const Input = forwardRef(
         <InputComponent
           ref={ref}
           {...props}
-          autofocus={focus}
+          autoFocus={focus}
           className={inputClasses}
           disabled={disabled}
           type={type}

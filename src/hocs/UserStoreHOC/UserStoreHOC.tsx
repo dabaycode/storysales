@@ -8,4 +8,4 @@ class AuthHOCWrapped extends React.Component {
   }
 }
 
-export const AuthHOC = <AuthHOCWrapped />;
+export const UserStoreHOC = <AuthHOCWrapped />;
