@@ -8,7 +8,7 @@ import { SwipeUpWidgetParamsType } from './_types';
 type PropsType = {
   isEditor?: boolean;
   params: SwipeUpWidgetParamsType;
-  onChangeParams: (params: any) => void;
+  onChangeParams: (params: SwipeUpWidgetParamsType) => void;
 };
 
 export const SwipeUpWidget = memo(({ isEditor = false, params, onChangeParams }: PropsType) => {

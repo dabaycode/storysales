@@ -1,17 +1,30 @@
-before_script:
-  - npm install
+stages:
+  - build
 
-cache:
-  paths:
-    - node_modules/
+build:
+  stage: build
+  image: node
+  script: 
+    - echo "Start building App"
+    - npm install
+    - npm build
+    - echo "Build successfully!"
 
-pages:
-  script:
-    - npm run build
-    - rm -rf public
-    - mv build public
-  artifacts:
-    paths:
-      - public
-  only:
-    - master
+
+# before_script:
+#   - npm install
+
+# cache:
+#   paths:
+#     - node_modules/
+
+# pages:
+#   script:
+#     - npm run build
+#     - rm -rf public
+#     - mv build public
+#   artifacts:
+#     paths:
+#       - public
+#   only:
+#     - master

@@ -4,12 +4,16 @@ import { Button } from 'components/button';
 import { FontDropdown, FontSizeDropdown } from 'components/dropdowns';
 import { Input } from 'components/input';
 import { BoxContainerWidgetSettings, BoxLineWidgetSettings } from '../../../_components';
+import { SwipeUpWidgetParamsType } from '../../_types';
 
 const CLASS_NAME = 'SwipeUpWidgetDropdown';
 
-type PropsType = {};
+type PropsType = {
+  params: SwipeUpWidgetParamsType;
+  onChange: (params: SwipeUpWidgetParamsType) => void;
+};
 
-export const SwipeUpWidgetDropdown = memo(() => (
+export const SwipeUpWidgetDropdown = memo(({ params, onChange }: PropsType) => (
   <BoxContainerWidgetSettings className={cn(CLASS_NAME)}>
     <BoxLineWidgetSettings>
       <FontDropdown />
