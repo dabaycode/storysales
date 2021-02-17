@@ -6,20 +6,31 @@ import { SwipeUpWidgetParamsType } from './_types';
 // const CLASS_NAME = 'SwipeUpWidget';
 
 type PropsType = {
+  fontFamilies: any;
+  fontSizes: any;
   isEditor?: boolean;
-  params: SwipeUpWidgetParamsType;
   onChangeParams: (params: SwipeUpWidgetParamsType) => void;
+  params: SwipeUpWidgetParamsType;
 };
 
-export const SwipeUpWidget = memo(({ isEditor = false, params, onChangeParams }: PropsType) => {
-  if (isEditor) {
-    return (
-      <Drop
-        control={<SwipeUpWidgetControl params={params} />}
-        dropdown={<SwipeUpWidgetDropdown params={params} onChange={onChangeParams} />}
-      />
-    );
-  }
+export const SwipeUpWidget = memo(
+  ({ isEditor = false, params, fontFamilies, fontSizes, onChangeParams }: PropsType) => {
+    if (isEditor) {
+      return (
+        <Drop
+          control={<SwipeUpWidgetControl params={params} />}
+          dropdown={
+            <SwipeUpWidgetDropdown
+              fontFamilies={fontFamilies}
+              fontSizes={fontSizes}
+              params={params}
+              onChange={onChangeParams}
+            />
+          }
+        />
+      );
+    }
 
-  return <SwipeUpWidgetControl params={params} />;
-});
+    return <SwipeUpWidgetControl params={params} />;
+  }
+);

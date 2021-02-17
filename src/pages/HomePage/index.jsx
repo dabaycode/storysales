@@ -6,9 +6,21 @@ import { getArrayOfNumbers } from 'utils';
 import { pages } from './_constants';
 import { WidgetThemes } from '../EditorPage/_components/widgets/_components/WidgetThemes';
 
+const fontFamilies = ['Roboto', 'Arial', 'Calibry', 'Imact', 'Lobster'];
+const fontSizes = [8, 10, 12, 14, 16, 18, 24, 30, 36, 48, 60, 72];
+const opacities = getArrayOfNumbers({
+  length: 101,
+  isStrings: true,
+  postfix: '%'
+});
+
 const SwipeUpWrapper = () => {
   const [params, setParams] = useState({
-    text: 'default text'
+    text: 'default text',
+    fontFamily: 'Roboto',
+    fontSize: 16,
+    color: '#000000',
+    link: ''
   });
 
   const handleChange = useCallback((newParams) => setParams(newParams), []);
@@ -17,18 +29,16 @@ const SwipeUpWrapper = () => {
     <>
       <SwipeUpWidget params={params} onChange={handleChange} />
       <br />
-      <SwipeUpWidget isEditor params={params} onChange={handleChange} />
+      <SwipeUpWidget
+        fontFamilies={fontFamilies}
+        fontSizes={fontSizes}
+        isEditor
+        params={params}
+        onChange={handleChange}
+      />
     </>
   );
 };
-
-const fontFamilies = ['Roboto', 'Arial', 'Calibry', 'Imact', 'Lobster'];
-const fontSizes = [8, 10, 12, 14, 16, 18, 24, 30, 36, 48, 60, 72];
-const opacities = getArrayOfNumbers({
-  length: 101,
-  isStrings: true,
-  postfix: '%'
-});
 
 const TextWidgetWrapper = () => {
   const [params, setParams] = useState({
