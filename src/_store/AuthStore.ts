@@ -62,7 +62,7 @@ class AuthStore {
       },
       request: () =>
         ApiService.post({
-          url: `${AUTH_PREFIX}/refresh-token`
+          url: `${AUTH_PREFIX}/refresh`
         })
     });
   }

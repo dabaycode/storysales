@@ -1,10 +1,26 @@
 import React, { memo, useCallback, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Layout } from 'components/layout';
-import { TextWidget, SliderWidget } from 'pages/EditorPage/_components/widgets';
+import { SwipeUpWidget, TextWidget, SliderWidget } from 'pages/EditorPage/_components/widgets';
 import { getArrayOfNumbers } from 'utils';
 import { pages } from './_constants';
 import { WidgetThemes } from '../EditorPage/_components/widgets/_components/WidgetThemes';
+
+const SwipeUpWrapper = () => {
+  const [params, setParams] = useState({
+    text: 'default text'
+  });
+
+  const handleChange = useCallback((newParams) => setParams(newParams), []);
+
+  return (
+    <>
+      <SwipeUpWidget params={params} onChange={handleChange} />
+      <br />
+      <SwipeUpWidget isEditor params={params} onChange={handleChange} />
+    </>
+  );
+};
 
 const fontFamilies = ['Roboto', 'Arial', 'Calibry', 'Imact', 'Lobster'];
 const fontSizes = [8, 10, 12, 14, 16, 18, 24, 30, 36, 48, 60, 72];
@@ -91,6 +107,12 @@ export const HomePage = memo(() => (
         ))}
       </ul>
     </nav>
+    <br />
+    <br />
+    <br />
+    <br />
+    <br />
+    <SwipeUpWrapper />
     <br />
     <br />
     <br />
