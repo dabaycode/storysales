@@ -20,7 +20,7 @@ const SwipeUpWrapper = () => {
     fontFamily: 'Roboto',
     fontSize: 16,
     color: '#000000',
-    link: ''
+    url: ''
   });
 
   const handleChange = useCallback((newParams) => setParams(newParams), []);

@@ -1,12 +1,11 @@
-import React, { memo, useCallback, useMemo } from 'react';
+import React, { memo, useCallback } from 'react';
 import cn from 'classnames';
-import { SketchPicker } from 'react-color';
 import { Select } from 'components';
 import { Button, SwitchButton } from 'components/button';
 import { BoxContainerWidgetSettings } from '../../../_components/BoxContainerWidgetSettings';
 import { BoxLineWidgetSettings } from '../../../_components/BoxLineWidgetSettings';
 import './TextWidgetDropdown.scss';
-import { Drop } from '../../../_components/Drop';
+import { ColorPicker } from '../../../_components';
 
 const CLASS_NAME = 'TextWidgetDropdown';
 
@@ -42,16 +41,6 @@ export const TextWidgetDropdown = memo(
     const handleChangeFill = useCallback(() => {
       onChange({ ...params, withFill: !withFill });
     }, [params, withFill, onChange]);
-
-    const handleChangeColor = useCallback(
-      (colorParams) => onChange({ ...params, color: colorParams.hex }),
-      [params, onChange]
-    );
-
-    const dropdownColor = useMemo(
-      () => <SketchPicker color={color} onChangeComplete={handleChangeColor} />,
-      [color, handleChangeColor]
-    );
 
     return (
       <div className={cn(CLASS_NAME)}>
@@ -101,11 +90,7 @@ export const TextWidgetDropdown = memo(
             />
           </BoxLineWidgetSettings>
           <BoxLineWidgetSettings>
-            <Drop
-              control={<Button color="black" iconName="color" size="xs" text={color} uppercase />}
-              dropdown={dropdownColor}
-              isSubDrop
-            />
+            <ColorPicker color={color} fieldName="color" onChange={handleChange} />
             <SwitchButton
               color="black"
               id="exampleCustomSwitch2"

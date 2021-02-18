@@ -12,6 +12,7 @@ export const colors = {
 };
 
 type PropsType = {
+  fieldName?: string;
   className?: string;
   color?: string;
   disabled?: boolean;
@@ -23,6 +24,7 @@ type PropsType = {
   iconText?: string;
   inputClassName?: string;
   invalid?: boolean;
+  onChange?: (params: any) => void;
   onClick?: () => void;
   placeholder?: string;
   required?: boolean;
@@ -36,6 +38,7 @@ type PropsType = {
 export const Input = forwardRef(
   (
     {
+      fieldName = '',
       className = '',
       color = colors.BLACK,
       disabled = false,
@@ -49,6 +52,7 @@ export const Input = forwardRef(
       invalid = false,
       size = 'md',
       type = 'text',
+      onChange = () => {},
       ...props
     }: PropsType,
     ref: any
@@ -106,6 +110,13 @@ export const Input = forwardRef(
       }
     );
 
+    const handleChange = useCallback(
+      (event) => {
+        onChange({ fieldName, value: event.target.value, event });
+      },
+      [fieldName, onChange]
+    );
+
     const handleBlur = useCallback(() => setFocus(false), []);
     const handleFocus = useCallback(() => setFocus(true), []);
 
@@ -118,6 +129,7 @@ export const Input = forwardRef(
           ref={ref}
           type={type}
           onBlur={handleBlur}
+          onChange={handleChange}
           onFocus={handleFocus}
           {...props}
         />
