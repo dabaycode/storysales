@@ -1,5 +1,7 @@
 export type SwipeUpWidgetParamsType = {
-  color: string;
+  text: string;
   fontFamily: string;
-  fontSize: string;
+  fontSize: number;
+  color: string;
+  url: string;
 };

@@ -36,9 +36,6 @@ export const SwipeUpWidgetDropdown = memo(
     return (
       <BoxContainerWidgetSettings className={cn(CLASS_NAME)}>
         <BoxLineWidgetSettings>
-          {/* <FontDropdown />
-          <FontSizeDropdown /> */}
-          {/* <Button color="black" iconName="color" size="xs" text="#fff" uppercase /> */}
           <Select
             fieldName="fontFamily"
             options={fontFamilies}
@@ -64,6 +61,7 @@ export const SwipeUpWidgetDropdown = memo(
             iconName="url"
             iconPosition="left"
             placeholder="Swipe up URL"
+            onCange={handleChange}
           />
         </BoxLineWidgetSettings>
       </BoxContainerWidgetSettings>

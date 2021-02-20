@@ -27,14 +27,14 @@ const SwipeUpWrapper = () => {
 
   return (
     <>
-      <SwipeUpWidget params={params} onChange={handleChange} />
+      <SwipeUpWidget params={params} onChangeParams={handleChange} />
       <br />
       <SwipeUpWidget
         fontFamilies={fontFamilies}
         fontSizes={fontSizes}
         isEditor
         params={params}
-        onChange={handleChange}
+        onChangeParams={handleChange}
       />
     </>
   );
