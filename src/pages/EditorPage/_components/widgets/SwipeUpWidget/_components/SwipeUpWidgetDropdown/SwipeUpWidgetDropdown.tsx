@@ -74,3 +74,5 @@ export const SwipeUpWidgetDropdown = memo(
     );
   }
 );
+
+SwipeUpWidgetDropdown.displayName = 'SwipeUpWidgetDropdown';

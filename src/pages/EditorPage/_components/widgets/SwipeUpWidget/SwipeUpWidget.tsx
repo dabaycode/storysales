@@ -34,3 +34,5 @@ export const SwipeUpWidget = memo(
     return <SwipeUpWidgetControl isReadOnly params={params} />;
   }
 );
+
+SwipeUpWidget.displayName = 'SwipeUpWidget';

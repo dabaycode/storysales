@@ -1,5 +1,6 @@
 import React, { memo } from 'react';
 import cn from 'classnames';
+import Icon from 'components/icon/icon';
 import { SwipeUpWidgetParamsType } from '../../_types';
 import './SwipeUpWidgetControl.scss';
 
@@ -13,14 +14,18 @@ type PropsType = {
 export const SwipeUpWidgetControl = memo(
   ({ isReadOnly = false, params: { text = '', ...styles } }: PropsType) => {
     if (isReadOnly) {
-      <div
-        className={cn(CLASS_NAME, {
-          [`${CLASS_NAME}--isReadOnly`]: isReadOnly
-        })}
-        style={styles}
-      >
-        {text}
-      </div>;
+      return (
+        <div
+          className={cn(CLASS_NAME, {
+            [`${CLASS_NAME}--isReadOnly`]: isReadOnly
+          })}
+        >
+          <div className={cn(`${CLASS_NAME}__icon`)}>
+            <Icon name="swipe-up" variant="editor" />
+          </div>
+          {text}
+        </div>
+      );
     }
     return (
       <div className={cn(CLASS_NAME)} style={styles}>
@@ -29,3 +34,5 @@ export const SwipeUpWidgetControl = memo(
     );
   }
 );
+
+SwipeUpWidgetControl.displayName = 'SwipeUpWidgetControl';
