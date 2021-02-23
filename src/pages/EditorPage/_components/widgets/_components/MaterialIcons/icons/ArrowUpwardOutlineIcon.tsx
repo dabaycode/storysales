@@ -1,6 +1,6 @@
 import React from 'react';
 
-export const ArrowUpwardOutline = () => (
+export const ArrowUpwardOutlineIcon = () => (
   <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
     <g data-name="Layer 2">
       <g data-name="arrow-upward">
