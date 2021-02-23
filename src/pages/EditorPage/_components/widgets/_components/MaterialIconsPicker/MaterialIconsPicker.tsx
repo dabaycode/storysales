@@ -1,0 +1,28 @@
+import React, { memo, useMemo } from 'react';
+import cn from 'classnames';
+import { Drop } from '../Drop';
+
+const CLASS_NAME = 'MaterialIcons';
+
+type PropsType = {
+  value: string;
+  onSelect: ({ value: string }) => void;
+};
+
+export const MaterialIconsPicker = memo(
+  ({ fieldName = 'colorPickerName', color = '#fff', onChange }: PropsType) => {
+    const handleChangeColor = useCallback(
+      (colorParams) => onChange({ fieldName, value: colorParams.hex }),
+      [fieldName, onChange]
+    );
+
+    const colorButton = useMemo(
+      () => <Button color="black" iconName="color" size="xs" text={color} uppercase />,
+      [color]
+    );
+
+    const dropdownColor = useMemo(() => <MaterialIcons />, [color, handleChangeColor]);
+
+    return <Drop control={colorButton} dropdown={dropdownColor} isSubDrop />;
+  }
+);
