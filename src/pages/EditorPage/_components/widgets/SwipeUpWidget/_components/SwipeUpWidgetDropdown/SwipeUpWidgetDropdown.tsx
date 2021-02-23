@@ -1,7 +1,6 @@
 import React, { memo, useCallback } from 'react';
 import cn from 'classnames';
 import { Button } from 'components/button';
-// import { FontDropdown, FontSizeDropdown } from 'components/dropdowns';
 import { Input } from 'components/input';
 import { Select } from 'components';
 import {
@@ -25,7 +24,7 @@ export const SwipeUpWidgetDropdown = memo(
     fontFamilies,
     fontSizes,
     params,
-    params: { color, fontFamily, fontSize },
+    params: { url, text, color, fontFamily, fontSize },
     onChange
   }: PropsType) => {
     const handleChange = useCallback(
@@ -51,7 +50,13 @@ export const SwipeUpWidgetDropdown = memo(
           <ColorPicker color={color} fieldName="color" onChange={handleChange} />
         </BoxLineWidgetSettings>
         <BoxLineWidgetSettings>
-          <Input color="black" fieldName="text" text="Swipe up" />
+          <Input
+            color="black"
+            fieldName="text"
+            text="Swipe up"
+            value={text}
+            onChange={handleChange}
+          />
           <Button color="black" iconName="swipe-up" onlyIcon text="menu" />
         </BoxLineWidgetSettings>
         <BoxLineWidgetSettings>
@@ -61,7 +66,8 @@ export const SwipeUpWidgetDropdown = memo(
             iconName="url"
             iconPosition="left"
             placeholder="Swipe up URL"
-            onCange={handleChange}
+            value={url}
+            onChange={handleChange}
           />
         </BoxLineWidgetSettings>
       </BoxContainerWidgetSettings>

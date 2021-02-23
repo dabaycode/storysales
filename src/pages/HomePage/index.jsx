@@ -23,6 +23,8 @@ const SwipeUpWrapper = () => {
     url: ''
   });
 
+  console.log('params', params);
+
   const handleChange = useCallback((newParams) => setParams(newParams), []);
 
   return (
