@@ -19,6 +19,7 @@ import {
   ShareLineIcon,
   UploadOutlineIcon
 } from './icons';
+import { MaterialIconValueType } from './_types';
 
 const materialIcons = {
   ArrowCircleUpOutlineIcon,
@@ -41,29 +42,32 @@ const materialIcons = {
 };
 
 const CLASS_NAME = 'MaterialIcon';
+const defaultValue = { name: 'ArrowCircleUpOutlineIcon' };
 
 type PropsType = {
   isSelected: boolean;
-  value: string;
-  onClick: ({ value: string }) => void;
+  value: MaterialIconValueType;
+  onClick: (params: { value: MaterialIconValueType }) => void;
 };
 
-export const MaterialIcon = memo(({ value, isSelected, onClick }: PropsType) => {
-  const Icon = useMemo(() => materialIcons[value], [value]);
+export const MaterialIcon = memo(
+  ({ value: { name } = defaultValue, isSelected, onClick }: PropsType) => {
+    const Icon = useMemo(() => materialIcons[name], [name]);
 
-  const handleSelect = useCallback(() => {
-    onClick({ value });
-  }, [value, onClick]);
+    const handleSelect = useCallback(() => {
+      onClick({ value: { name, Icon } });
+    }, [name, Icon, onClick]);
 
-  return (
-    <button
-      className={cn(`${CLASS_NAME}`, {
-        [`${CLASS_NAME}--isSelected`]: isSelected
-      })}
-      type="button"
-      onClick={handleSelect}
-    >
-      <Icon />
-    </button>
-  );
-});
+    return (
+      <button
+        className={cn(`${CLASS_NAME}`, {
+          [`${CLASS_NAME}--isSelected`]: isSelected
+        })}
+        type="button"
+        onClick={handleSelect}
+      >
+        <Icon />
+      </button>
+    );
+  }
+);
