@@ -1,46 +1,9 @@
-import React, { memo, useCallback, useMemo } from 'react';
+import React, { memo, useMemo } from 'react';
 import cn from 'classnames';
-import {
-  ArrowCircleUpOutlineIcon,
-  ArrowheadUpOutlineIcon,
-  ArrowUpIcon,
-  ArrowUpCircleIcon,
-  ArrowUpCircleFillIcon,
-  ArrowUpCircleLineIcon,
-  ArrowUpFillIcon,
-  ArrowUpLineIcon,
-  ArrowUpOutlineIcon,
-  ArrowUpsFillIcon,
-  ArrowUpsLineIcon,
-  ArrowUpwardOutlineIcon,
-  ChevronUpOutlineIcon,
-  LinkIcon,
-  LinksLineIcon,
-  ShareLineIcon,
-  UploadOutlineIcon
-} from './icons';
 import { MaterialIcon } from './MaterialIcon';
 import { MaterialIconChangeType, MaterialIconValueType } from './_types';
-
-const materialIcons = {
-  ArrowCircleUpOutlineIcon,
-  ArrowheadUpOutlineIcon,
-  ArrowUpIcon,
-  ArrowUpCircleIcon,
-  ArrowUpCircleFillIcon,
-  ArrowUpCircleLineIcon,
-  ArrowUpFillIcon,
-  ArrowUpLineIcon,
-  ArrowUpOutlineIcon,
-  ArrowUpsFillIcon,
-  ArrowUpsLineIcon,
-  ArrowUpwardOutlineIcon,
-  ChevronUpOutlineIcon,
-  LinkIcon,
-  LinksLineIcon,
-  ShareLineIcon,
-  UploadOutlineIcon
-};
+import './MaterialIcons.scss';
+import { MATERIAL_ICONS } from './_constants';
 
 const CLASS_NAME = 'MaterialIcons';
 
@@ -50,7 +13,7 @@ type PropsType = {
 };
 
 export const MaterialIcons = memo(({ value, onChange }: PropsType) => {
-  const icons = useMemo(() => Object.keys(materialIcons), []);
+  const icons = useMemo(() => Object.keys(MATERIAL_ICONS), []);
 
   return (
     <div className={cn(CLASS_NAME)}>

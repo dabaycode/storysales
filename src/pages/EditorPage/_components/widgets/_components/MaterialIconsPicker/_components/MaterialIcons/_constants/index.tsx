@@ -1,0 +1,39 @@
+import {
+  ArrowCircleUpOutlineIcon,
+  ArrowheadUpOutlineIcon,
+  ArrowUpIcon,
+  ArrowUpCircleIcon,
+  ArrowUpCircleFillIcon,
+  ArrowUpCircleLineIcon,
+  ArrowUpFillIcon,
+  ArrowUpLineIcon,
+  ArrowUpOutlineIcon,
+  ArrowUpsFillIcon,
+  ArrowUpsLineIcon,
+  ArrowUpwardOutlineIcon,
+  ChevronUpOutlineIcon,
+  LinkIcon,
+  LinksLineIcon,
+  ShareLineIcon,
+  UploadOutlineIcon
+} from '../icons';
+
+export const MATERIAL_ICONS = {
+  ArrowCircleUpOutlineIcon,
+  ArrowheadUpOutlineIcon,
+  ArrowUpIcon,
+  ArrowUpCircleIcon,
+  ArrowUpCircleFillIcon,
+  ArrowUpCircleLineIcon,
+  ArrowUpFillIcon,
+  ArrowUpLineIcon,
+  ArrowUpOutlineIcon,
+  ArrowUpsFillIcon,
+  ArrowUpsLineIcon,
+  ArrowUpwardOutlineIcon,
+  ChevronUpOutlineIcon,
+  LinkIcon,
+  LinksLineIcon,
+  ShareLineIcon,
+  UploadOutlineIcon
+};

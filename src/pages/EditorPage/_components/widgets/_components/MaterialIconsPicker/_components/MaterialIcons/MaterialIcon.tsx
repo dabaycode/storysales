@@ -1,45 +1,8 @@
 import React, { memo, useCallback, useMemo } from 'react';
 import cn from 'classnames';
-import {
-  ArrowCircleUpOutlineIcon,
-  ArrowheadUpOutlineIcon,
-  ArrowUpIcon,
-  ArrowUpCircleIcon,
-  ArrowUpCircleFillIcon,
-  ArrowUpCircleLineIcon,
-  ArrowUpFillIcon,
-  ArrowUpLineIcon,
-  ArrowUpOutlineIcon,
-  ArrowUpsFillIcon,
-  ArrowUpsLineIcon,
-  ArrowUpwardOutlineIcon,
-  ChevronUpOutlineIcon,
-  LinkIcon,
-  LinksLineIcon,
-  ShareLineIcon,
-  UploadOutlineIcon
-} from './icons';
 import { MaterialIconChangeType } from './_types';
-
-export const MATERIAL_ICONS = {
-  ArrowCircleUpOutlineIcon,
-  ArrowheadUpOutlineIcon,
-  ArrowUpIcon,
-  ArrowUpCircleIcon,
-  ArrowUpCircleFillIcon,
-  ArrowUpCircleLineIcon,
-  ArrowUpFillIcon,
-  ArrowUpLineIcon,
-  ArrowUpOutlineIcon,
-  ArrowUpsFillIcon,
-  ArrowUpsLineIcon,
-  ArrowUpwardOutlineIcon,
-  ChevronUpOutlineIcon,
-  LinkIcon,
-  LinksLineIcon,
-  ShareLineIcon,
-  UploadOutlineIcon
-};
+import { MATERIAL_ICONS } from './_constants';
+import './MaterialIcon.scss';
 
 const CLASS_NAME = 'MaterialIcon';
 

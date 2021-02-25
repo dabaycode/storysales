@@ -3,10 +3,9 @@ import React, { memo, useCallback, useMemo } from 'react';
 import { Button } from 'components/button';
 import Icon from 'components/icon/icon';
 import { Drop } from '../Drop';
-import { MaterialIcons } from './_components/MaterialIcons';
+import { MaterialIcons, MATERIAL_ICONS } from './_components/MaterialIcons';
 import { MaterialIconsPickerChangeType } from './_types';
 import { MaterialIconValueType } from './_components/MaterialIcons/_types';
-import { MATERIAL_ICONS } from './_components/MaterialIcons/MaterialIcon';
 
 // const CLASS_NAME = 'MaterialIcons';
 
