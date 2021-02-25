@@ -19,9 +19,9 @@ import {
   ShareLineIcon,
   UploadOutlineIcon
 } from './icons';
-import { MaterialIconValueType } from './_types';
+import { MaterialIconChangeType } from './_types';
 
-const materialIcons = {
+export const MATERIAL_ICONS = {
   ArrowCircleUpOutlineIcon,
   ArrowheadUpOutlineIcon,
   ArrowUpIcon,
@@ -42,20 +42,19 @@ const materialIcons = {
 };
 
 const CLASS_NAME = 'MaterialIcon';
-const defaultValue = { name: 'ArrowCircleUpOutlineIcon' };
 
 type PropsType = {
   isSelected: boolean;
-  value: MaterialIconValueType;
-  onClick: (params: { value: MaterialIconValueType }) => void;
+  name: string;
+  onClick: MaterialIconChangeType;
 };
 
 export const MaterialIcon = memo(
-  ({ value: { name } = defaultValue, isSelected, onClick }: PropsType) => {
-    const Icon = useMemo(() => materialIcons[name], [name]);
+  ({ name = 'ArrowCircleUpOutlineIcon', isSelected, onClick }: PropsType) => {
+    const Icon = useMemo(() => MATERIAL_ICONS[name], [name]);
 
     const handleSelect = useCallback(() => {
-      onClick({ value: { name, Icon } });
+      onClick({ name, MaterialIcon: Icon });
     }, [name, Icon, onClick]);
 
     return (

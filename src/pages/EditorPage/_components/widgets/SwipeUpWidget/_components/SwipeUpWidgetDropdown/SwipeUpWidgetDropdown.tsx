@@ -9,6 +9,7 @@ import {
   ColorPicker
 } from '../../../_components';
 import { SwipeUpWidgetParamsType } from '../../_types';
+import { MaterialIconsPicker } from '../../../_components/MaterialIconsPicker';
 
 const CLASS_NAME = 'SwipeUpWidgetDropdown';
 
@@ -24,7 +25,7 @@ export const SwipeUpWidgetDropdown = memo(
     fontFamilies,
     fontSizes,
     params,
-    params: { url, text, color, fontFamily, fontSize },
+    params: { url, text, color, icon, fontFamily, fontSize },
     onChange
   }: PropsType) => {
     const handleChange = useCallback(
@@ -57,7 +58,8 @@ export const SwipeUpWidgetDropdown = memo(
             value={text}
             onChange={handleChange}
           />
-          <Button color="black" iconName="swipe-up" onlyIcon text="menu" />
+          <MaterialIconsPicker fieldName="icon" value={icon} onChange={handleChange} />
+          {/* <Button color="black" iconName="swipe-up" onlyIcon text="menu" /> */}
         </BoxLineWidgetSettings>
         <BoxLineWidgetSettings>
           <Input

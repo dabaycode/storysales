@@ -1,11 +1,11 @@
 import React from 'react';
 
-export const ArrowUpLineIcon = () => (
+export const ArrowUpCircleFillIcon = () => (
   <svg height="24" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
     <path d="M0 0h24v24H0z" fill="none" />
     <path
-      d="M13 7.828V20h-2V7.828l-5.364 5.364-1.414-1.414L12 4l7.778 7.778-1.414 1.414L13 7.828z"
-      fill="#000"
+      d="M12 2c5.52 0 10 4.48 10 10s-4.48 10-10 10S2 17.52 2 12 6.48 2 12 2zm1 10h3l-4-4-4 4h3v4h2v-4z"
+      fill="#fff"
     />
   </svg>
 );

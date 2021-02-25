@@ -20,6 +20,7 @@ import {
   UploadOutlineIcon
 } from './icons';
 import { MaterialIcon } from './MaterialIcon';
+import { MaterialIconChangeType, MaterialIconValueType } from './_types';
 
 const materialIcons = {
   ArrowCircleUpOutlineIcon,
@@ -44,18 +45,18 @@ const materialIcons = {
 const CLASS_NAME = 'MaterialIcons';
 
 type PropsType = {
-  value: string;
-  onSelect: ({ value: string }) => void;
+  value: MaterialIconValueType;
+  onChange: MaterialIconChangeType;
 };
 
-export const MaterialIcons = memo(({ value, onSelect }: PropsType) => {
+export const MaterialIcons = memo(({ value, onChange }: PropsType) => {
   const icons = useMemo(() => Object.keys(materialIcons), []);
 
   return (
     <div className={cn(CLASS_NAME)}>
       {icons.map((key) => (
         <div className={cn(`${CLASS_NAME}__icon`)}>
-          <MaterialIcon isSelected={key === value} key={key} value={key} onClick={onSelect} />
+          <MaterialIcon isSelected={key === value.name} key={key} name={key} onClick={onChange} />
         </div>
       ))}
     </div>
