@@ -158,7 +158,7 @@ const strokeIcons = [
   'save',
   'send',
   'settings',
-  'swipe-up',
+  // 'swipe-up',
   'template',
   'token',
   'tool',

@@ -31,7 +31,7 @@ import IconLightning from './icon-lightning';
 import IconSticker from './icon-sticker';
 import IconRectangle from './icon-rectangle';
 import IconEllipse from './icon-ellipse';
-import IconChevronCircleUp from './icon-chevron-circle-up';
+import { IconChevronCircleUp } from './icon-chevron-circle-up';
 import IconBlank from './icon-blank';
 import IconUnsplash from './icon-unsplash';
 import IconYoutube from './icon-youtube';

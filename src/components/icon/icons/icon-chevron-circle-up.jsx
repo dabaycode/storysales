@@ -1,9 +1,10 @@
 import React from 'react';
+import cn from 'classnames';
 import PropTypes from 'prop-types';
 
-const IconChevronCircleUp = ({ className }) => (
+export const IconChevronCircleUp = ({ className }) => (
   <svg
-    className={className}
+    className={cn(className, 'stroke-current')}
     fill="none"
     height={18}
     viewBox="0 0 18 18"
@@ -22,5 +23,3 @@ IconChevronCircleUp.propTypes = {
 IconChevronCircleUp.defaultProps = {
   className: ''
 };
-
-export default IconChevronCircleUp;

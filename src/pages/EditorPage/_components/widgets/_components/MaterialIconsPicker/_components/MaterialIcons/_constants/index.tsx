@@ -1,3 +1,5 @@
+import { IconChevronCircleUp } from 'components/icon/icons';
+
 import {
   ArrowCircleUpOutlineIcon,
   ArrowheadUpOutlineIcon,
@@ -10,7 +12,7 @@ import {
   ArrowUpOutlineIcon,
   ArrowUpsFillIcon,
   ArrowUpsLineIcon,
-  ArrowUpwardOutlineIcon,
+  // ArrowUpwardOutlineIcon,
   ChevronUpOutlineIcon,
   LinkIcon,
   LinksLineIcon,
@@ -19,6 +21,7 @@ import {
 } from '../icons';
 
 export const MATERIAL_ICONS = {
+  IconChevronCircleUp,
   ArrowCircleUpOutlineIcon,
   ArrowheadUpOutlineIcon,
   ArrowUpIcon,
@@ -30,7 +33,7 @@ export const MATERIAL_ICONS = {
   ArrowUpOutlineIcon,
   ArrowUpsFillIcon,
   ArrowUpsLineIcon,
-  ArrowUpwardOutlineIcon,
+  // ArrowUpwardOutlineIcon,
   ChevronUpOutlineIcon,
   LinkIcon,
   LinksLineIcon,

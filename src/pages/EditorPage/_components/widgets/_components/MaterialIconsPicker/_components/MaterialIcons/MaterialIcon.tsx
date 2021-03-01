@@ -20,6 +20,8 @@ export const MaterialIcon = memo(
       onClick({ name, MaterialIcon: Icon });
     }, [name, Icon, onClick]);
 
+    console.log(name, Icon);
+
     return (
       <button
         className={cn(`${CLASS_NAME}`, {

@@ -10,8 +10,8 @@ import { MaterialIconValueType } from './_components/MaterialIcons/_types';
 // const CLASS_NAME = 'MaterialIcons';
 
 const defaultValue = {
-  name: 'ArrowCircleUpOutlineIcon',
-  MaterialIcon: MATERIAL_ICONS.ArrowCircleUpOutlineIcon
+  name: 'IconChevronCircleUp',
+  MaterialIcon: MATERIAL_ICONS.IconChevronCircleUp
 };
 
 type PropsType = {
