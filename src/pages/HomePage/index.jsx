@@ -1,7 +1,12 @@
 import React, { memo, useCallback, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Layout } from 'components/layout';
-import { SwipeUpWidget, TextWidget, SliderWidget } from 'pages/EditorPage/_components/widgets';
+import {
+  SwipeUpWidget,
+  TextWidget,
+  SliderWidget,
+  MATERIAL_ICONS
+} from 'pages/EditorPage/_components/widgets';
 import { getArrayOfNumbers } from 'utils';
 import { pages } from './_constants';
 import { WidgetThemes } from '../EditorPage/_components/widgets/_components/WidgetThemes';
@@ -20,10 +25,12 @@ const SwipeUpWrapper = () => {
     fontFamily: 'Roboto',
     fontSize: 16,
     color: '#000000',
-    url: ''
+    url: '',
+    icon: {
+      name: 'IconChevronCircleUp',
+      MaterialIcon: MATERIAL_ICONS.IconChevronCircleUp
+    }
   });
-
-  console.log('params', params);
 
   const handleChange = useCallback((newParams) => setParams(newParams), []);
 

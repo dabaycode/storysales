@@ -3,5 +3,7 @@ export * from './ClickMeWidget';
 export * from './QuestionWidget';
 export * from './SliderWidget';
 export * from './SwipeUpWidget';
+export * from './TalkAboutWidget';
 export * from './TextWidget';
 export * from './TimerWidget';
+export * from './_components';

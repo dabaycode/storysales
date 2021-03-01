@@ -3,13 +3,14 @@ import React, { memo, useCallback, useMemo } from 'react';
 import { Button } from 'components/button';
 import Icon from 'components/icon/icon';
 import { Drop } from '../Drop';
-import { MaterialIcons, MATERIAL_ICONS } from './_components/MaterialIcons';
+import { MaterialIcons } from './_components/MaterialIcons';
 import { MaterialIconsPickerChangeType } from './_types';
 import { MaterialIconValueType } from './_components/MaterialIcons/_types';
+import { MATERIAL_ICONS } from './_constants';
 
 // const CLASS_NAME = 'MaterialIcons';
 
-const defaultValue = {
+const DEFAUL_MATERIAL_ICON = {
   name: 'IconChevronCircleUp',
   MaterialIcon: MATERIAL_ICONS.IconChevronCircleUp
 };
@@ -21,7 +22,11 @@ type PropsType = {
 };
 
 export const MaterialIconsPicker = memo(
-  ({ fieldName = 'materialIconsPickerName', value = defaultValue, onChange }: PropsType) => {
+  ({
+    fieldName = 'materialIconsPickerName',
+    value = DEFAUL_MATERIAL_ICON,
+    onChange
+  }: PropsType) => {
     const { MaterialIcon } = value;
 
     const handleChange = useCallback((newValue) => onChange({ fieldName, value: newValue }), [

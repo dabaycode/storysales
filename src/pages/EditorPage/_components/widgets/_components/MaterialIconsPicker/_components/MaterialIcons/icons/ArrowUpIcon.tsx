@@ -1,6 +1,10 @@
 import React from 'react';
 
-export const ArrowUpIcon = () => (
+type PropsType = {
+  color?: string;
+};
+
+export const ArrowUpIcon = ({ color = '#fff' }: PropsType) => (
   <svg
     className="feather feather-arrow-up"
     fill="none"

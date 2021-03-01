@@ -3,7 +3,7 @@ import cn from 'classnames';
 import { MaterialIcon } from './MaterialIcon';
 import { MaterialIconChangeType, MaterialIconValueType } from './_types';
 import './MaterialIcons.scss';
-import { MATERIAL_ICONS } from './_constants';
+import { MATERIAL_ICONS } from '../../_constants';
 
 const CLASS_NAME = 'MaterialIcons';
 

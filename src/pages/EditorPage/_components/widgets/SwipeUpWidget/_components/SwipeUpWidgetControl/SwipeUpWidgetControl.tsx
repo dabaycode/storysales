@@ -12,7 +12,14 @@ type PropsType = {
 };
 
 export const SwipeUpWidgetControl = memo(
-  ({ isReadOnly = false, params: { text = '', ...styles } }: PropsType) => {
+  ({
+    isReadOnly = false,
+    params: {
+      text = '',
+      icon: { MaterialIcon },
+      ...styles
+    }
+  }: PropsType) => {
     if (isReadOnly) {
       return (
         <div
@@ -29,6 +36,9 @@ export const SwipeUpWidgetControl = memo(
     }
     return (
       <div className={cn(CLASS_NAME)} style={styles}>
+        <div className={cn(`${CLASS_NAME}__icon`)}>
+          <MaterialIcon />
+        </div>
         {text}
       </div>
     );

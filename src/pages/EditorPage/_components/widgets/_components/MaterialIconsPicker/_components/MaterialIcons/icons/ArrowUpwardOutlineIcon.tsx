@@ -1,6 +1,10 @@
 import React from 'react';
 
-export const ArrowUpwardOutlineIcon = () => (
+type PropsType = {
+  color?: string;
+};
+
+export const ArrowUpwardOutlineIcon = ({ color = '#fff' }: PropsType) => (
   <svg height="24" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
     <g data-name="Layer 2">
       <g data-name="arrow-upward">

@@ -1,6 +1,5 @@
 import React, { memo, useCallback } from 'react';
 import cn from 'classnames';
-import { Button } from 'components/button';
 import { Input } from 'components/input';
 import { Select } from 'components';
 import {
@@ -59,7 +58,6 @@ export const SwipeUpWidgetDropdown = memo(
             onChange={handleChange}
           />
           <MaterialIconsPicker fieldName="icon" value={icon} onChange={handleChange} />
-          {/* <Button color="black" iconName="swipe-up" onlyIcon text="menu" /> */}
         </BoxLineWidgetSettings>
         <BoxLineWidgetSettings>
           <Input

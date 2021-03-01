@@ -1,12 +1,16 @@
 import React from 'react';
 
-export const UploadOutlineIcon = () => (
+type PropsType = {
+  color?: string;
+};
+
+export const UploadOutlineIcon = ({ color = '#fff' }: PropsType) => (
   <svg height="24" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
     <g data-name="Layer 2">
       <g data-name="upload">
-        <rect fill="#fff" height="24" opacity="0" transform="rotate(180 12 12)" width="24" />
+        <rect fill={color} height="24" opacity="0" transform="rotate(180 12 12)" width="24" />
         <rect
-          fill="#fff"
+          fill={color}
           height="2"
           rx="1"
           ry="1"
@@ -16,7 +20,7 @@ export const UploadOutlineIcon = () => (
           y="4"
         />
         <rect
-          fill="#fff"
+          fill={color}
           height="2"
           rx="1"
           ry="1"
@@ -26,7 +30,7 @@ export const UploadOutlineIcon = () => (
           y="5"
         />
         <rect
-          fill="#fff"
+          fill={color}
           height="2"
           rx="1"
           ry="1"
@@ -37,9 +41,9 @@ export const UploadOutlineIcon = () => (
         />
         <path
           d="M8 14a1 1 0 0 1-.8-.4 1 1 0 0 1 .2-1.4l4-3a1 1 0 0 1 1.18 0l4 2.82a1 1 0 0 1 .24 1.39 1 1 0 0 1-1.4.24L12 11.24 8.6 13.8a1 1 0 0 1-.6.2z"
-          fill="#fff"
+          fill={color}
         />
-        <path d="M12 21a1 1 0 0 1-1-1v-8a1 1 0 0 1 2 0v8a1 1 0 0 1-1 1z" fill="#fff" />
+        <path d="M12 21a1 1 0 0 1-1-1v-8a1 1 0 0 1 2 0v8a1 1 0 0 1-1 1z" fill={color} />
       </g>
     </g>
   </svg>

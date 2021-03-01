@@ -1,7 +1,7 @@
 import React, { memo, useCallback, useMemo } from 'react';
 import cn from 'classnames';
 import { MaterialIconChangeType } from './_types';
-import { MATERIAL_ICONS } from './_constants';
+import { MATERIAL_ICONS } from '../../_constants';
 import './MaterialIcon.scss';
 
 const CLASS_NAME = 'MaterialIcon';
@@ -19,8 +19,6 @@ export const MaterialIcon = memo(
     const handleSelect = useCallback(() => {
       onClick({ name, MaterialIcon: Icon });
     }, [name, Icon, onClick]);
-
-    console.log(name, Icon);
 
     return (
       <button

@@ -18,7 +18,7 @@ import {
   LinksLineIcon,
   ShareLineIcon,
   UploadOutlineIcon
-} from '../icons';
+} from '../_components/MaterialIcons/icons';
 
 export const MATERIAL_ICONS = {
   IconChevronCircleUp,
