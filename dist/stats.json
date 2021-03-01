@@ -4,15 +4,17 @@
     "\nsrc\\pages\\AppPage\\children-routes\\AppByIdPage\\AppByIdPage.jsx\n  \u001b[1mLine 13:11:\u001b[22m  'path' is assigned a value but never used  \u001b[33m\u001b[4mno-unused-vars\u001b[24m\u001b[39m\n\n"
   ],
   "version": "4.44.2",
-  "hash": "4d19a54f36def2d8281a",
-  "time": 392,
-  "builtAt": 1614590150795,
+  "hash": "78b0ca497112adc0ddc4",
+  "time": 1354,
+  "builtAt": 1614593568683,
   "publicPath": "/",
   "outputPath": "C:\\Users\\diavilov\\a\\my\\storysdk\\dist",
   "assetsByChunkName": {
     "main": [
       "static/js/main.chunk.js",
-      "static/js/main.chunk.js.map"
+      "main.da66130f07c9aa9120ea.hot-update.js",
+      "static/js/main.chunk.js.map",
+      "main.da66130f07c9aa9120ea.hot-update.js.map"
     ],
     "runtime-main": [
       "static/js/bundle.js",
@@ -22,11 +24,54 @@
   "assets": [
     {
       "name": "asset-manifest.json",
-      "size": 552,
+      "size": 599,
       "chunks": [],
       "chunkNames": [],
       "info": {
-        "size": 552
+        "size": 599
+      },
+      "emitted": true
+    },
+    {
+      "name": "da66130f07c9aa9120ea.hot-update.json",
+      "size": 46,
+      "chunks": [],
+      "chunkNames": [],
+      "info": {
+        "hotModuleReplacement": true,
+        "immutable": true,
+        "size": 46
+      },
+      "emitted": true
+    },
+    {
+      "name": "main.da66130f07c9aa9120ea.hot-update.js",
+      "size": 8212,
+      "chunks": [
+        "main"
+      ],
+      "chunkNames": [
+        "main"
+      ],
+      "info": {
+        "hotModuleReplacement": true,
+        "immutable": true,
+        "size": 8212
+      },
+      "emitted": true
+    },
+    {
+      "name": "main.da66130f07c9aa9120ea.hot-update.js.map",
+      "size": 2001,
+      "chunks": [
+        "main"
+      ],
+      "chunkNames": [
+        "main"
+      ],
+      "info": {
+        "development": true,
+        "size": 2001
       },
       "emitted": true
     },
@@ -92,7 +137,7 @@
       "info": {
         "size": 38793
       },
-      "emitted": false
+      "emitted": true
     },
     {
       "name": "static/js/bundle.js.map",
@@ -107,11 +152,11 @@
         "development": true,
         "size": 40215
       },
-      "emitted": false
+      "emitted": true
     },
     {
       "name": "static/js/main.chunk.js",
-      "size": 2710486,
+      "size": 2710554,
       "chunks": [
         "main"
       ],
@@ -119,13 +164,13 @@
         "main"
       ],
       "info": {
-        "size": 2710486
+        "size": 2710554
       },
-      "emitted": false
+      "emitted": true
     },
     {
       "name": "static/js/main.chunk.js.map",
-      "size": 1259629,
+      "size": 1259825,
       "chunks": [
         "main"
       ],
@@ -134,9 +179,9 @@
       ],
       "info": {
         "development": true,
-        "size": 1259629
+        "size": 1259825
       },
-      "emitted": false
+      "emitted": true
     }
   ],
   "filteredAssets": 0,
@@ -153,7 +198,9 @@
         "static/js/0.chunk.js",
         "static/js/0.chunk.js.map",
         "static/js/main.chunk.js",
-        "static/js/main.chunk.js.map"
+        "main.da66130f07c9aa9120ea.hot-update.js",
+        "static/js/main.chunk.js.map",
+        "main.da66130f07c9aa9120ea.hot-update.js.map"
       ],
       "children": {},
       "childAssets": {}
@@ -172,7 +219,9 @@
         "static/js/0.chunk.js",
         "static/js/0.chunk.js.map",
         "static/js/main.chunk.js",
-        "static/js/main.chunk.js.map"
+        "main.da66130f07c9aa9120ea.hot-update.js",
+        "static/js/main.chunk.js.map",
+        "main.da66130f07c9aa9120ea.hot-update.js.map"
       ],
       "children": {},
       "childAssets": {}
@@ -115783,7 +115832,7 @@
               "moduleName": "./src/pages/EditorPage/_components/widgets/_components/MaterialIconsPicker/_components/MaterialIcons/icons/ArrowUpCircleIcon.tsx",
               "type": "harmony import specifier",
               "userRequest": "react/jsx-dev-runtime",
-              "loc": "28:25-32"
+              "loc": "29:25-32"
             },
             {
               "moduleId": "./src/pages/EditorPage/_components/widgets/_components/MaterialIconsPicker/_components/MaterialIcons/icons/ArrowUpCircleIcon.tsx",
@@ -115792,7 +115841,7 @@
               "moduleName": "./src/pages/EditorPage/_components/widgets/_components/MaterialIconsPicker/_components/MaterialIcons/icons/ArrowUpCircleIcon.tsx",
               "type": "harmony import specifier",
               "userRequest": "react/jsx-dev-runtime",
-              "loc": "34:25-32"
+              "loc": "36:25-32"
             },
             {
               "moduleId": "./src/pages/EditorPage/_components/widgets/_components/MaterialIconsPicker/_components/MaterialIcons/icons/ArrowUpCircleLineIcon.tsx",
@@ -115900,7 +115949,7 @@
               "moduleName": "./src/pages/EditorPage/_components/widgets/_components/MaterialIconsPicker/_components/MaterialIcons/icons/ArrowUpIcon.tsx",
               "type": "harmony import specifier",
               "userRequest": "react/jsx-dev-runtime",
-              "loc": "29:25-32"
+              "loc": "30:25-32"
             },
             {
               "moduleId": "./src/pages/EditorPage/_components/widgets/_components/MaterialIconsPicker/_components/MaterialIcons/icons/ArrowUpLineIcon.tsx",
@@ -147393,18 +147442,20 @@
     },
     {
       "id": "main",
-      "rendered": false,
+      "rendered": true,
       "initial": true,
       "entry": false,
-      "size": 1917693,
+      "size": 1917850,
       "names": [
         "main"
       ],
       "files": [
         "static/js/main.chunk.js",
-        "static/js/main.chunk.js.map"
+        "main.da66130f07c9aa9120ea.hot-update.js",
+        "static/js/main.chunk.js.map",
+        "main.da66130f07c9aa9120ea.hot-update.js.map"
       ],
-      "hash": "27525aadd69145908b37",
+      "hash": "dba893f63a28e6a77bec",
       "siblings": [
         0,
         "runtime-main"
@@ -165739,7 +165790,7 @@
               "moduleName": "./src/pages/EditorPage/_components/widgets/_components/MaterialIconsPicker/_constants/index.tsx",
               "type": "harmony import specifier",
               "userRequest": "components/icon/icons",
-              "loc": "8:2-21"
+              "loc": "9:2-21"
             }
           ],
           "providedExports": [
@@ -176545,9 +176596,9 @@
           "name": "./src/pages/EditorPage/_components/widgets/SwipeUpWidget/_components/SwipeUpWidgetControl/SwipeUpWidgetControl.tsx",
           "index": 1015,
           "index2": 1007,
-          "size": 4639,
+          "size": 4674,
           "cacheable": true,
-          "built": false,
+          "built": true,
           "optional": false,
           "prefetched": false,
           "chunks": [
@@ -180662,7 +180713,7 @@
           "index2": 895,
           "size": 4450,
           "cacheable": true,
-          "built": true,
+          "built": false,
           "optional": false,
           "prefetched": false,
           "chunks": [
@@ -180858,7 +180909,7 @@
           "name": "./src/pages/EditorPage/_components/widgets/_components/MaterialIconsPicker/_components/MaterialIcons/icons/ArrowUpCircleIcon.tsx",
           "index": 914,
           "index2": 898,
-          "size": 3881,
+          "size": 3938,
           "cacheable": true,
           "built": false,
           "optional": false,
@@ -181155,7 +181206,7 @@
           "name": "./src/pages/EditorPage/_components/widgets/_components/MaterialIconsPicker/_components/MaterialIcons/icons/ArrowUpIcon.tsx",
           "index": 913,
           "index2": 897,
-          "size": 3675,
+          "size": 3713,
           "cacheable": true,
           "built": false,
           "optional": false,
@@ -181353,7 +181404,7 @@
           "name": "./src/pages/EditorPage/_components/widgets/_components/MaterialIconsPicker/_components/MaterialIcons/icons/ArrowUpOutlineIcon.tsx",
           "index": 919,
           "index2": 903,
-          "size": 4137,
+          "size": 4158,
           "cacheable": true,
           "built": false,
           "optional": false,
@@ -182413,7 +182464,7 @@
               "moduleName": "./src/pages/EditorPage/_components/widgets/_components/MaterialIconsPicker/_constants/index.tsx",
               "type": "harmony side effect evaluation",
               "userRequest": "../_components/MaterialIcons/icons",
-              "loc": "5:0-6:126"
+              "loc": "5:0-7:104"
             },
             {
               "moduleId": "./src/pages/EditorPage/_components/widgets/_components/MaterialIconsPicker/_constants/index.tsx",
@@ -182422,7 +182473,7 @@
               "moduleName": "./src/pages/EditorPage/_components/widgets/_components/MaterialIconsPicker/_constants/index.tsx",
               "type": "harmony import specifier",
               "userRequest": "../_components/MaterialIcons/icons",
-              "loc": "9:2-26"
+              "loc": "10:2-26"
             },
             {
               "moduleId": "./src/pages/EditorPage/_components/widgets/_components/MaterialIconsPicker/_constants/index.tsx",
@@ -182431,7 +182482,7 @@
               "moduleName": "./src/pages/EditorPage/_components/widgets/_components/MaterialIconsPicker/_constants/index.tsx",
               "type": "harmony import specifier",
               "userRequest": "../_components/MaterialIcons/icons",
-              "loc": "10:2-24"
+              "loc": "11:2-24"
             },
             {
               "moduleId": "./src/pages/EditorPage/_components/widgets/_components/MaterialIconsPicker/_constants/index.tsx",
@@ -182440,7 +182491,7 @@
               "moduleName": "./src/pages/EditorPage/_components/widgets/_components/MaterialIconsPicker/_constants/index.tsx",
               "type": "harmony import specifier",
               "userRequest": "../_components/MaterialIcons/icons",
-              "loc": "11:2-13"
+              "loc": "12:2-13"
             },
             {
               "moduleId": "./src/pages/EditorPage/_components/widgets/_components/MaterialIconsPicker/_constants/index.tsx",
@@ -182449,16 +182500,7 @@
               "moduleName": "./src/pages/EditorPage/_components/widgets/_components/MaterialIconsPicker/_constants/index.tsx",
               "type": "harmony import specifier",
               "userRequest": "../_components/MaterialIcons/icons",
-              "loc": "12:2-19"
-            },
-            {
-              "moduleId": "./src/pages/EditorPage/_components/widgets/_components/MaterialIconsPicker/_constants/index.tsx",
-              "moduleIdentifier": "C:\\Users\\diavilov\\a\\my\\storysdk\\node_modules\\babel-loader\\lib\\index.js??ref--5-oneOf-2!C:\\Users\\diavilov\\a\\my\\storysdk\\src\\pages\\EditorPage\\_components\\widgets\\_components\\MaterialIconsPicker\\_constants\\index.tsx",
-              "module": "./src/pages/EditorPage/_components/widgets/_components/MaterialIconsPicker/_constants/index.tsx",
-              "moduleName": "./src/pages/EditorPage/_components/widgets/_components/MaterialIconsPicker/_constants/index.tsx",
-              "type": "harmony import specifier",
-              "userRequest": "../_components/MaterialIcons/icons",
-              "loc": "13:2-23"
+              "loc": "13:2-19"
             },
             {
               "moduleId": "./src/pages/EditorPage/_components/widgets/_components/MaterialIconsPicker/_constants/index.tsx",
@@ -182476,7 +182518,7 @@
               "moduleName": "./src/pages/EditorPage/_components/widgets/_components/MaterialIconsPicker/_constants/index.tsx",
               "type": "harmony import specifier",
               "userRequest": "../_components/MaterialIcons/icons",
-              "loc": "15:2-17"
+              "loc": "15:2-23"
             },
             {
               "moduleId": "./src/pages/EditorPage/_components/widgets/_components/MaterialIconsPicker/_constants/index.tsx",
@@ -182494,7 +182536,7 @@
               "moduleName": "./src/pages/EditorPage/_components/widgets/_components/MaterialIconsPicker/_constants/index.tsx",
               "type": "harmony import specifier",
               "userRequest": "../_components/MaterialIcons/icons",
-              "loc": "17:2-20"
+              "loc": "17:2-17"
             },
             {
               "moduleId": "./src/pages/EditorPage/_components/widgets/_components/MaterialIconsPicker/_constants/index.tsx",
@@ -182503,7 +182545,7 @@
               "moduleName": "./src/pages/EditorPage/_components/widgets/_components/MaterialIconsPicker/_constants/index.tsx",
               "type": "harmony import specifier",
               "userRequest": "../_components/MaterialIcons/icons",
-              "loc": "18:2-18"
+              "loc": "18:2-20"
             },
             {
               "moduleId": "./src/pages/EditorPage/_components/widgets/_components/MaterialIconsPicker/_constants/index.tsx",
@@ -182521,7 +182563,7 @@
               "moduleName": "./src/pages/EditorPage/_components/widgets/_components/MaterialIconsPicker/_constants/index.tsx",
               "type": "harmony import specifier",
               "userRequest": "../_components/MaterialIcons/icons",
-              "loc": "21:2-22"
+              "loc": "20:2-18"
             },
             {
               "moduleId": "./src/pages/EditorPage/_components/widgets/_components/MaterialIconsPicker/_constants/index.tsx",
@@ -182530,16 +182572,7 @@
               "moduleName": "./src/pages/EditorPage/_components/widgets/_components/MaterialIconsPicker/_constants/index.tsx",
               "type": "harmony import specifier",
               "userRequest": "../_components/MaterialIcons/icons",
-              "loc": "22:2-10"
-            },
-            {
-              "moduleId": "./src/pages/EditorPage/_components/widgets/_components/MaterialIconsPicker/_constants/index.tsx",
-              "moduleIdentifier": "C:\\Users\\diavilov\\a\\my\\storysdk\\node_modules\\babel-loader\\lib\\index.js??ref--5-oneOf-2!C:\\Users\\diavilov\\a\\my\\storysdk\\src\\pages\\EditorPage\\_components\\widgets\\_components\\MaterialIconsPicker\\_constants\\index.tsx",
-              "module": "./src/pages/EditorPage/_components/widgets/_components/MaterialIconsPicker/_constants/index.tsx",
-              "moduleName": "./src/pages/EditorPage/_components/widgets/_components/MaterialIconsPicker/_constants/index.tsx",
-              "type": "harmony import specifier",
-              "userRequest": "../_components/MaterialIcons/icons",
-              "loc": "23:2-15"
+              "loc": "23:2-10"
             },
             {
               "moduleId": "./src/pages/EditorPage/_components/widgets/_components/MaterialIconsPicker/_constants/index.tsx",
@@ -182557,7 +182590,16 @@
               "moduleName": "./src/pages/EditorPage/_components/widgets/_components/MaterialIconsPicker/_constants/index.tsx",
               "type": "harmony import specifier",
               "userRequest": "../_components/MaterialIcons/icons",
-              "loc": "25:2-19"
+              "loc": "25:2-15"
+            },
+            {
+              "moduleId": "./src/pages/EditorPage/_components/widgets/_components/MaterialIconsPicker/_constants/index.tsx",
+              "moduleIdentifier": "C:\\Users\\diavilov\\a\\my\\storysdk\\node_modules\\babel-loader\\lib\\index.js??ref--5-oneOf-2!C:\\Users\\diavilov\\a\\my\\storysdk\\src\\pages\\EditorPage\\_components\\widgets\\_components\\MaterialIconsPicker\\_constants\\index.tsx",
+              "module": "./src/pages/EditorPage/_components/widgets/_components/MaterialIconsPicker/_constants/index.tsx",
+              "moduleName": "./src/pages/EditorPage/_components/widgets/_components/MaterialIconsPicker/_constants/index.tsx",
+              "type": "harmony import specifier",
+              "userRequest": "../_components/MaterialIcons/icons",
+              "loc": "26:2-19"
             }
           ],
           "providedExports": [
@@ -182680,7 +182722,7 @@
           "name": "./src/pages/EditorPage/_components/widgets/_components/MaterialIconsPicker/_constants/index.tsx",
           "index": 909,
           "index2": 913,
-          "size": 3405,
+          "size": 3411,
           "cacheable": true,
           "built": false,
           "optional": false,
@@ -185903,7 +185945,7 @@
     },
     {
       "id": "runtime-main",
-      "rendered": false,
+      "rendered": true,
       "initial": true,
       "entry": true,
       "size": 0,
@@ -306058,7 +306100,7 @@
           "moduleName": "./src/pages/EditorPage/_components/widgets/_components/MaterialIconsPicker/_components/MaterialIcons/icons/ArrowUpCircleIcon.tsx",
           "type": "harmony import specifier",
           "userRequest": "react/jsx-dev-runtime",
-          "loc": "28:25-32"
+          "loc": "29:25-32"
         },
         {
           "moduleId": "./src/pages/EditorPage/_components/widgets/_components/MaterialIconsPicker/_components/MaterialIcons/icons/ArrowUpCircleIcon.tsx",
@@ -306067,7 +306109,7 @@
           "moduleName": "./src/pages/EditorPage/_components/widgets/_components/MaterialIconsPicker/_components/MaterialIcons/icons/ArrowUpCircleIcon.tsx",
           "type": "harmony import specifier",
           "userRequest": "react/jsx-dev-runtime",
-          "loc": "34:25-32"
+          "loc": "36:25-32"
         },
         {
           "moduleId": "./src/pages/EditorPage/_components/widgets/_components/MaterialIconsPicker/_components/MaterialIcons/icons/ArrowUpCircleLineIcon.tsx",
@@ -306175,7 +306217,7 @@
           "moduleName": "./src/pages/EditorPage/_components/widgets/_components/MaterialIconsPicker/_components/MaterialIcons/icons/ArrowUpIcon.tsx",
           "type": "harmony import specifier",
           "userRequest": "react/jsx-dev-runtime",
-          "loc": "29:25-32"
+          "loc": "30:25-32"
         },
         {
           "moduleId": "./src/pages/EditorPage/_components/widgets/_components/MaterialIconsPicker/_components/MaterialIcons/icons/ArrowUpLineIcon.tsx",
@@ -351436,7 +351478,7 @@
           "moduleName": "./src/pages/EditorPage/_components/widgets/_components/MaterialIconsPicker/_constants/index.tsx",
           "type": "harmony import specifier",
           "userRequest": "components/icon/icons",
-          "loc": "8:2-21"
+          "loc": "9:2-21"
         }
       ],
       "providedExports": [
@@ -362242,9 +362284,9 @@
       "name": "./src/pages/EditorPage/_components/widgets/SwipeUpWidget/_components/SwipeUpWidgetControl/SwipeUpWidgetControl.tsx",
       "index": 1015,
       "index2": 1007,
-      "size": 4639,
+      "size": 4674,
       "cacheable": true,
-      "built": false,
+      "built": true,
       "optional": false,
       "prefetched": false,
       "chunks": [
@@ -366359,7 +366401,7 @@
       "index2": 895,
       "size": 4450,
       "cacheable": true,
-      "built": true,
+      "built": false,
       "optional": false,
       "prefetched": false,
       "chunks": [
@@ -366555,7 +366597,7 @@
       "name": "./src/pages/EditorPage/_components/widgets/_components/MaterialIconsPicker/_components/MaterialIcons/icons/ArrowUpCircleIcon.tsx",
       "index": 914,
       "index2": 898,
-      "size": 3881,
+      "size": 3938,
       "cacheable": true,
       "built": false,
       "optional": false,
@@ -366852,7 +366894,7 @@
       "name": "./src/pages/EditorPage/_components/widgets/_components/MaterialIconsPicker/_components/MaterialIcons/icons/ArrowUpIcon.tsx",
       "index": 913,
       "index2": 897,
-      "size": 3675,
+      "size": 3713,
       "cacheable": true,
       "built": false,
       "optional": false,
@@ -367050,7 +367092,7 @@
       "name": "./src/pages/EditorPage/_components/widgets/_components/MaterialIconsPicker/_components/MaterialIcons/icons/ArrowUpOutlineIcon.tsx",
       "index": 919,
       "index2": 903,
-      "size": 4137,
+      "size": 4158,
       "cacheable": true,
       "built": false,
       "optional": false,
@@ -368110,7 +368152,7 @@
           "moduleName": "./src/pages/EditorPage/_components/widgets/_components/MaterialIconsPicker/_constants/index.tsx",
           "type": "harmony side effect evaluation",
           "userRequest": "../_components/MaterialIcons/icons",
-          "loc": "5:0-6:126"
+          "loc": "5:0-7:104"
         },
         {
           "moduleId": "./src/pages/EditorPage/_components/widgets/_components/MaterialIconsPicker/_constants/index.tsx",
@@ -368119,7 +368161,7 @@
           "moduleName": "./src/pages/EditorPage/_components/widgets/_components/MaterialIconsPicker/_constants/index.tsx",
           "type": "harmony import specifier",
           "userRequest": "../_components/MaterialIcons/icons",
-          "loc": "9:2-26"
+          "loc": "10:2-26"
         },
         {
           "moduleId": "./src/pages/EditorPage/_components/widgets/_components/MaterialIconsPicker/_constants/index.tsx",
@@ -368128,7 +368170,7 @@
           "moduleName": "./src/pages/EditorPage/_components/widgets/_components/MaterialIconsPicker/_constants/index.tsx",
           "type": "harmony import specifier",
           "userRequest": "../_components/MaterialIcons/icons",
-          "loc": "10:2-24"
+          "loc": "11:2-24"
         },
         {
           "moduleId": "./src/pages/EditorPage/_components/widgets/_components/MaterialIconsPicker/_constants/index.tsx",
@@ -368137,7 +368179,7 @@
           "moduleName": "./src/pages/EditorPage/_components/widgets/_components/MaterialIconsPicker/_constants/index.tsx",
           "type": "harmony import specifier",
           "userRequest": "../_components/MaterialIcons/icons",
-          "loc": "11:2-13"
+          "loc": "12:2-13"
         },
         {
           "moduleId": "./src/pages/EditorPage/_components/widgets/_components/MaterialIconsPicker/_constants/index.tsx",
@@ -368146,16 +368188,7 @@
           "moduleName": "./src/pages/EditorPage/_components/widgets/_components/MaterialIconsPicker/_constants/index.tsx",
           "type": "harmony import specifier",
           "userRequest": "../_components/MaterialIcons/icons",
-          "loc": "12:2-19"
-        },
-        {
-          "moduleId": "./src/pages/EditorPage/_components/widgets/_components/MaterialIconsPicker/_constants/index.tsx",
-          "moduleIdentifier": "C:\\Users\\diavilov\\a\\my\\storysdk\\node_modules\\babel-loader\\lib\\index.js??ref--5-oneOf-2!C:\\Users\\diavilov\\a\\my\\storysdk\\src\\pages\\EditorPage\\_components\\widgets\\_components\\MaterialIconsPicker\\_constants\\index.tsx",
-          "module": "./src/pages/EditorPage/_components/widgets/_components/MaterialIconsPicker/_constants/index.tsx",
-          "moduleName": "./src/pages/EditorPage/_components/widgets/_components/MaterialIconsPicker/_constants/index.tsx",
-          "type": "harmony import specifier",
-          "userRequest": "../_components/MaterialIcons/icons",
-          "loc": "13:2-23"
+          "loc": "13:2-19"
         },
         {
           "moduleId": "./src/pages/EditorPage/_components/widgets/_components/MaterialIconsPicker/_constants/index.tsx",
@@ -368173,7 +368206,7 @@
           "moduleName": "./src/pages/EditorPage/_components/widgets/_components/MaterialIconsPicker/_constants/index.tsx",
           "type": "harmony import specifier",
           "userRequest": "../_components/MaterialIcons/icons",
-          "loc": "15:2-17"
+          "loc": "15:2-23"
         },
         {
           "moduleId": "./src/pages/EditorPage/_components/widgets/_components/MaterialIconsPicker/_constants/index.tsx",
@@ -368191,7 +368224,7 @@
           "moduleName": "./src/pages/EditorPage/_components/widgets/_components/MaterialIconsPicker/_constants/index.tsx",
           "type": "harmony import specifier",
           "userRequest": "../_components/MaterialIcons/icons",
-          "loc": "17:2-20"
+          "loc": "17:2-17"
         },
         {
           "moduleId": "./src/pages/EditorPage/_components/widgets/_components/MaterialIconsPicker/_constants/index.tsx",
@@ -368200,7 +368233,7 @@
           "moduleName": "./src/pages/EditorPage/_components/widgets/_components/MaterialIconsPicker/_constants/index.tsx",
           "type": "harmony import specifier",
           "userRequest": "../_components/MaterialIcons/icons",
-          "loc": "18:2-18"
+          "loc": "18:2-20"
         },
         {
           "moduleId": "./src/pages/EditorPage/_components/widgets/_components/MaterialIconsPicker/_constants/index.tsx",
@@ -368218,7 +368251,7 @@
           "moduleName": "./src/pages/EditorPage/_components/widgets/_components/MaterialIconsPicker/_constants/index.tsx",
           "type": "harmony import specifier",
           "userRequest": "../_components/MaterialIcons/icons",
-          "loc": "21:2-22"
+          "loc": "20:2-18"
         },
         {
           "moduleId": "./src/pages/EditorPage/_components/widgets/_components/MaterialIconsPicker/_constants/index.tsx",
@@ -368227,16 +368260,7 @@
           "moduleName": "./src/pages/EditorPage/_components/widgets/_components/MaterialIconsPicker/_constants/index.tsx",
           "type": "harmony import specifier",
           "userRequest": "../_components/MaterialIcons/icons",
-          "loc": "22:2-10"
-        },
-        {
-          "moduleId": "./src/pages/EditorPage/_components/widgets/_components/MaterialIconsPicker/_constants/index.tsx",
-          "moduleIdentifier": "C:\\Users\\diavilov\\a\\my\\storysdk\\node_modules\\babel-loader\\lib\\index.js??ref--5-oneOf-2!C:\\Users\\diavilov\\a\\my\\storysdk\\src\\pages\\EditorPage\\_components\\widgets\\_components\\MaterialIconsPicker\\_constants\\index.tsx",
-          "module": "./src/pages/EditorPage/_components/widgets/_components/MaterialIconsPicker/_constants/index.tsx",
-          "moduleName": "./src/pages/EditorPage/_components/widgets/_components/MaterialIconsPicker/_constants/index.tsx",
-          "type": "harmony import specifier",
-          "userRequest": "../_components/MaterialIcons/icons",
-          "loc": "23:2-15"
+          "loc": "23:2-10"
         },
         {
           "moduleId": "./src/pages/EditorPage/_components/widgets/_components/MaterialIconsPicker/_constants/index.tsx",
@@ -368254,7 +368278,16 @@
           "moduleName": "./src/pages/EditorPage/_components/widgets/_components/MaterialIconsPicker/_constants/index.tsx",
           "type": "harmony import specifier",
           "userRequest": "../_components/MaterialIcons/icons",
-          "loc": "25:2-19"
+          "loc": "25:2-15"
+        },
+        {
+          "moduleId": "./src/pages/EditorPage/_components/widgets/_components/MaterialIconsPicker/_constants/index.tsx",
+          "moduleIdentifier": "C:\\Users\\diavilov\\a\\my\\storysdk\\node_modules\\babel-loader\\lib\\index.js??ref--5-oneOf-2!C:\\Users\\diavilov\\a\\my\\storysdk\\src\\pages\\EditorPage\\_components\\widgets\\_components\\MaterialIconsPicker\\_constants\\index.tsx",
+          "module": "./src/pages/EditorPage/_components/widgets/_components/MaterialIconsPicker/_constants/index.tsx",
+          "moduleName": "./src/pages/EditorPage/_components/widgets/_components/MaterialIconsPicker/_constants/index.tsx",
+          "type": "harmony import specifier",
+          "userRequest": "../_components/MaterialIcons/icons",
+          "loc": "26:2-19"
         }
       ],
       "providedExports": [
@@ -368377,7 +368410,7 @@
       "name": "./src/pages/EditorPage/_components/widgets/_components/MaterialIconsPicker/_constants/index.tsx",
       "index": 909,
       "index2": 913,
-      "size": 3405,
+      "size": 3411,
       "cacheable": true,
       "built": false,
       "optional": false,

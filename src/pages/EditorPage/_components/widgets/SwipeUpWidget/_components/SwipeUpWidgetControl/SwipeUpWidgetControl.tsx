@@ -34,10 +34,11 @@ export const SwipeUpWidgetControl = memo(
         </div>
       );
     }
+
     return (
       <div className={cn(CLASS_NAME)} style={styles}>
         <div className={cn(`${CLASS_NAME}__icon`)}>
-          <MaterialIcon />
+          <MaterialIcon color={styles.color} />
         </div>
         {text}
       </div>
