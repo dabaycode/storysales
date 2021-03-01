@@ -1,20 +1,39 @@
-import React from 'react';
+import React, { memo } from 'react';
 // import cn from 'classnames';
-import { Input } from 'components/input';
-import { BoxContainerWidgetSettings } from '../_components';
+import { Drop } from '../_components/Drop';
+import { QuestionWidgetDropdown } from './_components';
+import { QuestionWidgetParamsType } from './_types';
 
 // const CLASS_NAME = 'QuestionWidget';
 
-export const QuestionWidget = () => (
-  <BoxContainerWidgetSettings className="box-question">
-    <Input
-      className="box-textarea"
-      color="black"
-      rows={2}
-      type="textarea"
-      value="Your question..."
-    />
-    <Input className="box-input1" color="black" type="text" value="Yes" />
-    <Input className="box-input2" color="black" type="text" value="Yes" />
-  </BoxContainerWidgetSettings>
+type PropsType = {
+  fontFamilies: any;
+  fontSizes: any;
+  isEditor?: boolean;
+  onChangeParams: (params: QuestionWidgetParamsType) => void;
+  params: QuestionWidgetParamsType;
+};
+
+export const QuestionWidget = memo(
+  ({ isEditor = false, params, fontFamilies, fontSizes, onChangeParams }: PropsType) => {
+    if (isEditor) {
+      return (
+        <Drop
+          control={<QuestionWidgetControl params={params} />}
+          dropdown={
+            <QuestionWidgetDropdown
+              fontFamilies={fontFamilies}
+              fontSizes={fontSizes}
+              params={params}
+              onChange={onChangeParams}
+            />
+          }
+        />
+      );
+    }
+
+    return <QuestionWidgetControl isReadOnly params={params} />;
+  }
 );
+
+QuestionWidget.displayName = 'QuestionWidget';
