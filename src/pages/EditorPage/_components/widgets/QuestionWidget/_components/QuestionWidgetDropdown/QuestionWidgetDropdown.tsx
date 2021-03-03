@@ -2,11 +2,15 @@ import React, { memo } from 'react';
 // import cn from 'classnames';
 import { Input } from 'components/input';
 import { BoxContainerWidgetSettings } from '../../../_components';
+import { QuestionWidgetParamsType } from '../../_types';
 // const CLASS_NAME = 'QuestionWidgetDropdown';
 
-type PropsType = {};
+type PropsType = {
+  onChange: (params: QuestionWidgetParamsType) => void;
+  params: QuestionWidgetParamsType;
+};
 
-export const QuestionWidgetDropdown = memo(({}: PropsType) => (
+export const QuestionWidgetDropdown = memo(({ params, onChange }: PropsType) => (
   <BoxContainerWidgetSettings className="box-question">
     <Input
       className="box-textarea"

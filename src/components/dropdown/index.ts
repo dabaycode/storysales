@@ -1,4 +1,4 @@
 export { Dropdown } from './Dropdown';
-export { DropdownMenu } from './dropdown-menu';
+export { DropdownMenu } from './DropdownMenu';
 export { DropdownItem } from './DropdownItem';
-export { DropdownToggle } from './dropdown-toggle';
+export { DropdownToggle } from './DropdownToggle';

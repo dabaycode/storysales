@@ -9,7 +9,7 @@ const CLASS_NAME = 'QuestionWidgetControl';
 type PropsType = {
   isReadOnly?: boolean;
   params: QuestionWidgetParamsType;
-  onChange: (params: any) => void;
+  onChange?: (params: any) => void;
 };
 
 export const QuestionWidgetControl = memo(
