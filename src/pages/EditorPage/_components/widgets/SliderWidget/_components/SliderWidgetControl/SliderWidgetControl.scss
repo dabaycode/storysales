@@ -1,0 +1,26 @@
+@import 'src/variables.scss';
+
+.SliderWidgetControl {
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0px 0px 4px rgba(0, 0, 0, 0.15);
+  box-shadow: 0px 0px 4px rgba(0, 0, 0, 0.15);
+  color: #05051d;
+  padding: 20px 20px 30px;
+  width: 196px;
+
+  @each $name, $color in $theme-colors {
+    &.SliderWidgetControl--#{$name} {
+      background: $color;
+    }
+  }
+
+  &__text {
+    margin-bottom: 12px;
+    color: #000;
+
+    &--white {
+      color: #fff;
+    }
+  }
+}

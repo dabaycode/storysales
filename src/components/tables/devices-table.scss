@@ -1,0 +1,13 @@
+.devices-table {
+  .grid-table-head,
+  .grid-table-row {
+    grid-template-columns: 1fr 1fr 1fr 90px;
+  }
+
+  .grid-table-head,
+  .grid-table-row {
+    &:last-child {
+      border-bottom: none !important;
+    }
+  }
+}

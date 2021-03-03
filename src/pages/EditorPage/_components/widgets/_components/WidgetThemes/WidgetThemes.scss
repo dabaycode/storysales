@@ -1,0 +1,18 @@
+.WidgetThemes {
+    width: 234px;
+    background: #18182E;
+    border: 1px solid #05051D;
+    box-sizing: border-box;
+    border-radius: 8px;
+    padding: 16px;
+
+    &__title {
+        color: #ffffff;
+    }
+
+    &__colors {
+        display: flex;
+        justify-content: flex-start;
+        flex-wrap: wrap;
+    }
+}

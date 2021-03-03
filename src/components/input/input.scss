@@ -1,0 +1,50 @@
+.input-container {
+  --input-height: 2.5rem;
+
+  .input-input {
+    height: var(--input-height);
+    padding-left: .75rem;
+    padding-right: .75rem;
+  }
+
+  &.has-icon {
+    .input-icon-wrapper {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      min-width: var(--input-height);
+      height: var(--input-height);
+
+      &:focus {
+        outline: none;
+      }
+    }
+  }
+
+  &.input-icon-left {
+    .input-input {
+      padding-left: var(--input-height);
+    }
+
+    .input-icon-wrapper {
+      left: 0;
+    }
+  }
+
+  &.input-icon-right {
+    .input-input {
+      padding-right: var(--input-height);
+    }
+
+    .input-icon-wrapper {
+      right: 0;
+    }
+  }
+
+  &.is-textarea {
+    .input-input {
+      height: auto;
+      min-height: var(--input-height);
+    }
+  }
+}

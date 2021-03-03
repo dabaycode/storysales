@@ -1,0 +1,27 @@
+.border-black {
+  --border-opacity: 1;
+  border-color: rgba($black, var(--border-opacity)) !important;
+}
+
+.border-white {
+  --border-opacity: 1;
+  border-color: rgba(white, var(--border-opacity)) !important;
+}
+
+.border-blue {
+  --border-opacity: 1;
+  border-color: rgba($blue, var(--border-opacity)) !important;
+}
+
+.border-primary {
+  --border-opacity: 1;
+  border-color: rgba($primary, var(--border-opacity)) !important;
+}
+
+.border-opacity-20 {
+  --border-opacity: .2;
+}
+
+.border-opacity-50 {
+  --border-opacity: .5;
+}
