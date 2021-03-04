@@ -1,11 +1,10 @@
 import React from 'react';
 import { Form } from 'reactstrap';
 import { Modal, ModalContainer, ModalHeader, ModalTitle } from '@components/modal/index';
-import { Button } from '@components/button';
+import { Button, SwitchButton } from '@components/button';
 import Icon from '@components/icon/icon';
 import { FormGroup, FormLabel as Label } from '@components/form/index';
 import { Input } from '@components/input';
-import { SwitchButton } from '../button';
 
 export const AddGroupModal = ({ ...props }) => {
   const avatarClass =

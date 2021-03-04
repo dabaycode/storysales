@@ -6,7 +6,7 @@ import {
   TextWidget,
   SliderWidget,
   MATERIAL_ICONS
-} from 'pages/EditorPage/_components/widgets';
+} from '@/pages/EditorPage/_components/widgets';
 import { getArrayOfNumbers } from 'utils';
 import { pages } from './_constants';
 import { WidgetThemes } from '../EditorPage/_components/widgets/_components/WidgetThemes';

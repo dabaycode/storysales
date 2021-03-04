@@ -1,8 +1,8 @@
 import React from 'react';
 import cn from 'classnames';
 import { Navbar, NavbarBrand } from 'reactstrap';
-import './Header.scss';
 import { Logo } from '@components/logo/logo';
+import './Header.scss';
 
 type PropsType = {
   className?: string;

@@ -10,24 +10,21 @@ import {
   ResetPasswordPage,
   SettingsPage,
   SDKInstructionPage
-} from 'pages';
+} from '@/pages';
 // import 'assets/scss/app.scss';
 
-export const App = () =>  {
-  return (
-    <Router>
-      <Switch>
-        <Route component={HomePage} exact path="/" />
-        <Route component={AppPage} path="/app" />
-        <Route component={EditorPage} path="/editor" />
-        <Route component={LoginPage} path="/login" />
-        <Route component={NewPasswordPage} path="/new-password" />
-        <Route component={RegistrationPage} path="/signup" />
-        <Route component={ResetPasswordPage} path="/reset-password" />
-        <Route component={SDKInstructionPage} path="/sdk-instruction" />
-        <Route component={SettingsPage} path="/settings" />
-      </Switch>
-    </Router>
-  );
-}
-
+export const App = () => (
+  <Router>
+    <Switch>
+      <Route component={HomePage} exact path="/" />
+      <Route component={AppPage} path="/app" />
+      <Route component={EditorPage} path="/editor" />
+      <Route component={LoginPage} path="/login" />
+      <Route component={NewPasswordPage} path="/new-password" />
+      <Route component={RegistrationPage} path="/signup" />
+      <Route component={ResetPasswordPage} path="/reset-password" />
+      <Route component={SDKInstructionPage} path="/sdk-instruction" />
+      <Route component={SettingsPage} path="/settings" />
+    </Switch>
+  </Router>
+);

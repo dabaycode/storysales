@@ -3,7 +3,7 @@ import React, { memo } from 'react';
 import { Button } from '@components/button';
 import { FontDropdown, FontSizeDropdown } from '@components/dropdowns';
 import { Input } from '@components/input';
-import { BoxLineWidgetSettings } from 'pages/EditorPage/_components/widgets/_components';
+import { BoxLineWidgetSettings } from '@/pages/EditorPage/_components/widgets/_components';
 
 // const CLASS_NAME = 'ClickMeWidgetTextSettings';
 
