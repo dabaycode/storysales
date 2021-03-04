@@ -1,8 +1,8 @@
 import React, { memo } from 'react';
 // import cn from 'classnames';
-import { Button } from 'components/button';
-import { FontDropdown, FontSizeDropdown } from 'components/dropdowns';
-import { Input } from 'components/input';
+import { Button } from '@components/button';
+import { FontDropdown, FontSizeDropdown } from '@components/dropdowns';
+import { Input } from '@components/input';
 import { BoxLineWidgetSettings } from 'pages/EditorPage/_components/widgets/_components';
 
 // const CLASS_NAME = 'ClickMeWidgetTextSettings';

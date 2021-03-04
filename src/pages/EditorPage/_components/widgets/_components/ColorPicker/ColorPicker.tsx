@@ -1,7 +1,7 @@
 import React, { memo, useCallback, useMemo } from 'react';
 // import cn from 'classnames';
 import { SketchPicker } from 'react-color';
-import { Button } from 'components/button';
+import { Button } from '@components/button';
 // import './ColorPicker.scss';
 import { Drop } from '../Drop';
 

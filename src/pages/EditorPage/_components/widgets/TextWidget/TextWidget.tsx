@@ -2,7 +2,7 @@ import React, { memo } from 'react';
 import cn from 'classnames';
 import { TextWidgetIcon } from './_components';
 import './TextWidget.scss';
-import 'assets/scss/app.scss';
+// import 'assets/scss/app.scss';
 import { TextWidgetEditorMode } from './_components/TextWidgetEditorMode';
 
 const CLASS_NAME = 'TextWidget';

@@ -1,7 +1,7 @@
 import React from 'react';
-import { Table, TableHead, TableRow, TableCellBody, TableCellHead } from 'components/table/index';
-import { DeviceActionsDropdown } from 'components/dropdowns';
-import Icon from 'components/icon/icon';
+import { Table, TableHead, TableRow, TableCellBody, TableCellHead } from '@components/table/index';
+import { DeviceActionsDropdown } from '@components/dropdowns';
+import Icon from '@components/icon/icon';
 import './devices-table.scss';
 
 export const DevicesTable = () => {

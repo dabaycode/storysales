@@ -1,8 +1,8 @@
 import React from 'react';
 import cn from 'classnames';
 import { Row, Col } from 'reactstrap';
-import { Modal } from 'components/modal';
-import { Button } from 'components/button';
+import { Modal } from '@components/modal';
+import { Button } from '@components/button';
 
 type PropsType = {
   withGoogle?: boolean;

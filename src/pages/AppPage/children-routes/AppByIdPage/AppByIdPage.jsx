@@ -1,8 +1,8 @@
 import React from 'react';
 import cn from 'classnames';
 import { useRouteMatch } from 'react-router-dom';
-import { GroupNavigation } from 'components/group/index';
-import { Stories, StoriesCard } from 'components/stories/index';
+import { GroupNavigation } from '@components/group/index';
+import { Stories, StoriesCard } from '@components/stories/index';
 import './AppByIdPage.scss';
 
 const CLASS_NAME = 'AppByIdPage';

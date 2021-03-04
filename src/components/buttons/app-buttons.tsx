@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { ButtonGroup } from 'reactstrap';
-import { Button } from 'components/button';
+import { Button } from '@components/button';
 
 export const AppButtons = () => {
   const [isSelected, setRSelected] = useState(1);

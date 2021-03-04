@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
-import { Dropdown, DropdownMenu, DropdownItem, DropdownToggle } from 'components/Dropdown';
-import { HeaderButton } from 'components/Header';
+import { Dropdown, DropdownMenu, DropdownItem, DropdownToggle } from '@components/Dropdown';
+import { HeaderButton } from '@components/Header';
 
 export const UserHeaderDropdown = () => {
   const [dropdownOpen, setDropdownOpen] = useState(false);

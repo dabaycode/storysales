@@ -1,7 +1,7 @@
 import React from 'react';
-import { Layout } from 'components/layout';
-import { TabContainer } from 'components/tab/index';
-import { Header, HeaderButton } from 'components/Header';
+import { Layout } from '@components/layout';
+import { TabContainer } from '@components/tab/index';
+import { Header, HeaderButton } from '@components/Header';
 import { settingsPageTabs } from './_constants';
 
 export const SettingsPage = () => {

@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import cn from 'classnames';
-import Icon from 'components/icon/icon';
-import { AddGroupModal } from 'components/modals/index';
+import Icon from '@components/icon/icon';
+import { AddGroupModal } from '@components/modals/index';
 
 export const colors = {
   DARK: 'dark'

@@ -1,8 +1,8 @@
 import React from 'react';
 import cn from 'classnames';
 import { Container } from 'reactstrap';
-import { Header } from 'components/Header';
-import { Sidemenu } from 'components/Sidemenu';
+import { Header } from '@components/Header';
+import { Sidemenu } from '@components/Sidemenu';
 import './layout.scss';
 
 type PropsType = {

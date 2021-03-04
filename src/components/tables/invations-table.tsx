@@ -1,6 +1,6 @@
 import React from 'react';
-import { Table, TableHead, TableRow, TableCellBody, TableCellHead } from 'components/table/index';
-import { InvationActionsDropdown } from 'components/dropdowns';
+import { Table, TableHead, TableRow, TableCellBody, TableCellHead } from '@components/table/index';
+import { InvationActionsDropdown } from '@components/dropdowns';
 import './invations-table.scss';
 
 export const InvationsTable = () => {

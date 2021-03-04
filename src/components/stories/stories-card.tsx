@@ -1,7 +1,7 @@
 import React from 'react';
 import cn from 'classnames';
-import Icon from 'components/icon/icon';
-import { Button } from 'components/button';
+import Icon from '@components/icon/icon';
+import { Button } from '@components/button';
 import { StoriesCardActions } from './stories-card-actions';
 import { StoriesEditorActions } from './stories-editor-actions';
 import './stories-card.scss';

@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
-import { Dropdown, DropdownMenu, DropdownItem, DropdownToggle } from 'components/Dropdown';
-import { AddUrlModal, AddTokenModal } from 'components/modals/index';
+import { Dropdown, DropdownMenu, DropdownItem, DropdownToggle } from '@components/Dropdown';
+import { AddUrlModal, AddTokenModal } from '@components/modals/index';
 
 export const AppActionsDropdown = () => {
   const [dropdownOpen, setDropdownOpen] = useState(false);

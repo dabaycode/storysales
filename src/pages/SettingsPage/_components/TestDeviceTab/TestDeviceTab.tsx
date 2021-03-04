@@ -1,6 +1,6 @@
 import React from 'react';
-import { Button } from 'components/button';
-import { DevicesTable } from 'components/tables/index';
+import { Button } from '@components/button';
+import { DevicesTable } from '@components/tables/index';
 
 const sectionClasses = 'd-flex flex-column';
 const headerClasses = 'd-flex flex-nowrap align-items-center mb-1_25';

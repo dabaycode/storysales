@@ -1,10 +1,10 @@
 import React from 'react';
 import { Form, CustomInput, Row } from 'reactstrap';
-import { FormGroup, FormLabel as Label } from 'components/form/index';
-import { Modal, ModalContainer, ModalHeader, ModalTitle } from 'components/modal/index';
-import { Button } from 'components/button';
-import { Input } from 'components/input/index';
-import Icon from 'components/icon/icon';
+import { FormGroup, FormLabel as Label } from '@components/form/index';
+import { Modal, ModalContainer, ModalHeader, ModalTitle } from '@components/modal/index';
+import { Button } from '@components/button';
+import { Input } from '@components/input/index';
+import Icon from '@components/icon/icon';
 
 export const InviteUserModal = ({ ...props }) => (
   // const reactTags = React.createRef()

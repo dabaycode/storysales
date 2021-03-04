@@ -1,5 +1,5 @@
 import React, { useCallback, useState } from 'react';
-import { Dropdown, DropdownMenu, DropdownItem, DropdownToggle } from 'components/Dropdown';
+import { Dropdown, DropdownMenu, DropdownItem, DropdownToggle } from '@components/Dropdown';
 
 type PropsTypes = {
   selected: any;

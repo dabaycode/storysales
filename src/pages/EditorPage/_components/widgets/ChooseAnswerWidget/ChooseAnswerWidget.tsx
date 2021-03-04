@@ -1,7 +1,7 @@
 import React, { memo } from 'react';
 import cn from 'classnames';
-import { Input } from 'components/input';
-import { Button, SwitchButton } from 'components/button';
+import { Input } from '@components/input';
+import { Button, SwitchButton } from '@components/button';
 import { BoxContainerWidgetSettings, BoxLineWidgetSettings } from '../_components';
 
 const CLASS_NAME = 'ChooseAnswerWidget';

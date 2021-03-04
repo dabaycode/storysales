@@ -1,7 +1,7 @@
 import React, { memo, useCallback } from 'react';
 import cn from 'classnames';
 import { Select } from 'components';
-import { Button, SwitchButton } from 'components/button';
+import { Button, SwitchButton } from '@components/button';
 import { BoxContainerWidgetSettings } from '../../../_components/BoxContainerWidgetSettings';
 import { BoxLineWidgetSettings } from '../../../_components/BoxLineWidgetSettings';
 import './TextWidgetDropdown.scss';

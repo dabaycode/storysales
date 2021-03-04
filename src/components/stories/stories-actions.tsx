@@ -1,7 +1,7 @@
 import React from 'react';
 import cn from 'classnames';
 import { ButtonToolbar } from 'reactstrap';
-import { Button, SwitchButton } from 'components/button';
+import { Button, SwitchButton } from '@components/button';
 
 type PropTypes = {
   className?: string;

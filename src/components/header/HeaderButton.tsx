@@ -1,6 +1,6 @@
 import React from 'react';
 import cn from 'classnames';
-import { Button } from 'components/button';
+import { Button } from '@components/button';
 
 type PropsType = {
   color?: string;

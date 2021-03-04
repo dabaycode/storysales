@@ -7,11 +7,11 @@ import {
   ModalHeader,
   ModalFooter,
   ModalContainer
-} from 'components/modal';
-import { Button } from 'components/button';
-import { AppButtons } from 'components/buttons/app-buttons';
-import { CopyInput } from 'components/input';
-import { TabContainer } from 'components/tab';
+} from '@components/modal';
+import { Button } from '@components/button';
+import { AppButtons } from '@components/buttons/app-buttons';
+import { CopyInput } from '@components/input';
+import { TabContainer } from '@components/tab';
 import { SendInstructionModal } from './send-instruction-modal';
 
 export const SDKInstructionModal = () => {

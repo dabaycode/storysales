@@ -1,10 +1,10 @@
 import React from 'react';
 import { Form } from 'reactstrap';
-import { Modal, ModalContainer, ModalHeader, ModalTitle } from 'components/modal/index';
-import { Button } from 'components/button';
-import { AppButtons } from 'components/buttons/app-buttons';
-import { FormGroup, FormLabel as Label } from 'components/form/index';
-import { Input } from 'components/input';
+import { Modal, ModalContainer, ModalHeader, ModalTitle } from '@components/modal/index';
+import { Button } from '@components/button';
+import { AppButtons } from '@components/buttons/app-buttons';
+import { FormGroup, FormLabel as Label } from '@components/form/index';
+import { Input } from '@components/input';
 
 export const AddAppModal = ({ ...props }) => (
   <Modal {...props} centered size="sm">

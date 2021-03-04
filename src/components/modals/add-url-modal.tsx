@@ -1,10 +1,10 @@
 import React from 'react';
 import { Form } from 'reactstrap';
-import { FormGroup, FormLabel as Label } from 'components/form';
-import { Modal, ModalContainer } from 'components/modal';
-import { Button } from 'components/button';
-import { CopyInput } from 'components/input';
-import Icon from 'components/icon/icon';
+import { FormGroup, FormLabel as Label } from '@components/form';
+import { Modal, ModalContainer } from '@components/modal';
+import { Button } from '@components/button';
+import { CopyInput } from '@components/input';
+import Icon from '@components/icon/icon';
 
 export const AddUrlModal = ({ ...props }) => (
   <Modal {...props} centered size="sm">

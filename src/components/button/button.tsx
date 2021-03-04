@@ -1,7 +1,7 @@
 import React, { useCallback } from 'react';
 import cn from 'classnames';
 import { Button as ButtonReactstrap } from 'reactstrap';
-import Icon from 'components/icon/icon';
+import Icon from '@components/icon/icon';
 import './button.scss';
 
 type PropTypes = {

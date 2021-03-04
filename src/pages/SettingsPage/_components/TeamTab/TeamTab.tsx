@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
-import { Button } from 'components/button';
-import { TeamsTable, InvationsTable } from 'components/tables/index';
-import { InviteUserModal } from 'components/modals/index';
+import { Button } from '@components/button';
+import { TeamsTable, InvationsTable } from '@components/tables/index';
+import { InviteUserModal } from '@components/modals/index';
 
 const sectionClasses = 'd-flex flex-column';
 const headerClasses = 'd-flex flex-nowrap align-items-center mb-1_25';

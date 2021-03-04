@@ -2,7 +2,7 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import cn from 'classnames';
 import { ButtonToolbar } from 'reactstrap';
-import { Button } from 'components/button';
+import { Button } from '@components/button';
 import './stories-card-actions.scss';
 
 export const StoriesCardActions = ({ className }) => {
