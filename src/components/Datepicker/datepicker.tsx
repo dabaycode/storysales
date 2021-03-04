@@ -77,4 +77,4 @@ export const Datepicker = ({ id, label, value, onChange, lang = 'en', withTime }
       )}
     </div>
   );
-}
+};
