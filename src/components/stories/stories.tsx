@@ -1,9 +1,9 @@
 import React from 'react';
 import cn from 'classnames';
 import Swiper from 'react-id-swiper';
-import 'swiper/swiper.scss';
 import { Button } from '@components/button';
 import { StoriesActions } from './stories-actions';
+import 'swiper/swiper.scss';
 import './stories.scss';
 
 export const views = {
