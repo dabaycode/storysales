@@ -80,7 +80,7 @@ export const TabContainer = ({
 
   const [activeTab, setActiveTab] = useState('1');
 
-  const toggleTab = (tab) => {
+  const toggleTab = (tab: any) => {
     if (activeTab !== tab) setActiveTab(tab);
   };
 

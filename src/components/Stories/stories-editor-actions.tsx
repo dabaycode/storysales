@@ -5,7 +5,7 @@ import { ButtonToolbar } from 'reactstrap';
 import { Button } from '@components';
 import './stories-editor-actions.scss';
 
-export const StoriesEditorActions = ({ className }) => {
+export const StoriesEditorActions = ({ className }: any) => {
   const containerClasses = cn(
     'stories-editor-actions-container align-items-center justify-content-between my-0_75',
     className

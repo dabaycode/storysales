@@ -12,7 +12,7 @@ export const views = {
 };
 
 type PropsType = {
-  items: Array<{ component: React.ReactNode }>;
+  items?: Array<{ component: React.ReactNode }>;
   className?: string;
   editor?: boolean;
   view?: string;
@@ -21,7 +21,7 @@ type PropsType = {
 };
 
 export const Stories = ({
-  items = null,
+  items = [],
   className = '',
   editor = false,
   view = views.TALE, // tale carousel

@@ -21,7 +21,7 @@ class Api implements IApi {
     this.refreshRequest = null;
 
     this.client.interceptors.request.use(
-      (config) => {
+      (config: any) => {
         if (!this.token) {
           return config;
         }
@@ -33,12 +33,12 @@ class Api implements IApi {
         newConfig.headers.Authorization = `Bearer ${this.token}`;
         return newConfig;
       },
-      (error) => Promise.reject(error)
+      (error: any) => Promise.reject(error)
     );
 
     this.client.interceptors.response.use(
-      (response) => response,
-      async (error) => {
+      (response: any) => response,
+      async (error: any) => {
         if (!this.refreshToken || error.response.status !== 401 || error.config.retry) {
           throw error;
         }
@@ -75,12 +75,12 @@ class Api implements IApi {
   async logout() {
     await this.client.post('/auth/logout');
 
-    this.token = null;
-    this.refreshToken = null;
+    this.token = '';
+    this.refreshToken = '';
   }
 
   async getUsers() {
-    return this.client('/users').then(({ data }) => data);
+    return this.client('/users').then(({ data }: any) => data);
   }
 }
 

@@ -11,11 +11,12 @@ export const variants = {
 };
 
 type PropsType = {
-  items: any;
-  className: string;
-  navColor: string;
-  navClassName: string;
-  variant: string;
+  items?: any;
+  className?: string;
+  navColor?: string;
+  navClassName?: string;
+  variant?: string;
+  [key: string]: any;
 };
 
 export const GroupNavigation = ({
@@ -69,7 +70,7 @@ export const GroupNavigation = ({
               <span className={itemNameClasses}>Add group</span>
             </span>
             {items &&
-              items.map(({ name, image }) => (
+              items.map(({ name, image }: any) => (
                 <span className={cn(itemClasses)} role="button">
                   <img alt="" className={itemImageClasses} src={image} />
                   <span className={itemNameClasses}>{name}</span>

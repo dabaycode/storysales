@@ -13,7 +13,7 @@ export const CopyInput = ({ onlyIcon = false, iconPosition = 'right', ...props }
   const inputRef = createRef();
   const iconText = (!onlyIcon && (copied ? 'Copied' : 'Copy')) || '';
 
-  const copyToClipboard = (event) => {
+  const copyToClipboard = (event: any) => {
     // inputRef.select();
     document.execCommand('copy');
     event.target.focus();

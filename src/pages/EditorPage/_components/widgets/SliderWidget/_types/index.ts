@@ -1,7 +1,8 @@
-import { EmojiProps } from 'emoji-mart';
+// import { EmojiProps } from 'emoji-mart';
 
 export type SliderWidgetParamsType = {
   color: string;
-  emoji: EmojiProps;
+  emoji: string;
+  // emoji: EmojiProps;
   text?: string;
 };

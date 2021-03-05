@@ -33,7 +33,7 @@ export const Select = ({
         onClick={toggleDropdown}
       />
       <DropdownMenu color="black">
-        {options.map((item) => {
+        {options.map((item: any) => {
           const handleClick = () => onChange({ fieldName, value: item });
 
           const isSelected = selected === item;

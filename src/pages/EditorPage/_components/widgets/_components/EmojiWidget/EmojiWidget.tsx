@@ -6,7 +6,8 @@ import { Picker, EmojiProps } from 'emoji-mart';
 const CLASS_NAME = 'EmojiWidget';
 
 type PropsType = {
-  selectedEmoji?: EmojiProps;
+  selectedEmoji?: string;
+  // selectedEmoji?: EmojiProps;
   onChange: (color: string) => void;
 };
 

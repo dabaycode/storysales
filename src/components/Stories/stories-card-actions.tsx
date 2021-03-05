@@ -5,7 +5,7 @@ import { ButtonToolbar } from 'reactstrap';
 import { Button } from '@components';
 import './stories-card-actions.scss';
 
-export const StoriesCardActions = ({ className }) => {
+export const StoriesCardActions = ({ className }: any) => {
   const actionsClasses = cn(
     'stories-card-actions align-items-center justify-content-between',
     className
