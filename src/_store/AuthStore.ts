@@ -1,5 +1,5 @@
 import { makeObservable, action, extendObservable } from 'mobx';
-import { ApiService, getAsincAction } from 'utils';
+import { ApiService, getAsincAction } from '@utils';
 
 const AUTH_PREFIX = '/api/v1/auth';
 

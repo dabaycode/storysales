@@ -10,7 +10,7 @@ import {
   ResetPasswordPage,
   SettingsPage,
   SDKInstructionPage
-} from '@/pages';
+} from '@pages';
 // import 'assets/scss/app.scss';
 
 export const App = () => (

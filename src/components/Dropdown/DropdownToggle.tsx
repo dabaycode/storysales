@@ -1,6 +1,6 @@
 import React from 'react';
 import { DropdownToggle as DropdownToggleComponent } from 'reactstrap';
-import { Button } from '@components/button';
+import { Button } from '@components';
 
 type PropsType = {
   component?: React.ReactNode;

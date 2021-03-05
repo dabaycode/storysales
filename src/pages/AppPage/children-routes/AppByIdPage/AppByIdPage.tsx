@@ -1,16 +1,13 @@
 import React from 'react';
 import cn from 'classnames';
-import { useRouteMatch } from 'react-router-dom';
-import { GroupNavigation } from '@components/group/index';
-import { Stories, StoriesCard } from '@components/stories/index';
+import { GroupNavigation, Stories, StoriesCard } from '@components';
+
 import './AppByIdPage.scss';
 
 const CLASS_NAME = 'AppByIdPage';
 
 export const AppByIdPage = () => {
   const groupNavigationItems = [{ name: 'Group1', image: 'https://via.placeholder.com/64x64' }];
-
-  const { path } = useRouteMatch();
 
   const StoriesCardAdd = () => <StoriesCard variant="add" />;
 

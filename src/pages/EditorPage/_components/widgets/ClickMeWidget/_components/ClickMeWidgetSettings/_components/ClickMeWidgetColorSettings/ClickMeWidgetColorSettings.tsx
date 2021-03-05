@@ -1,6 +1,6 @@
 import React, { memo } from 'react';
-import { Button, SwitchButton } from '@components/button';
-import { BoxLineWidgetSettings } from '@/pages/EditorPage/_components/widgets/_components';
+import { Button, SwitchButton } from '@components';
+import { BoxLineWidgetSettings } from '@pages/EditorPage/_components/widgets/_components';
 
 export const ClickMeWidgetColorSettings = memo(() => (
   <>

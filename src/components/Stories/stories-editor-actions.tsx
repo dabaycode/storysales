@@ -1,0 +1,35 @@
+import React from 'react';
+import PropTypes from 'prop-types';
+import cn from 'classnames';
+import { ButtonToolbar } from 'reactstrap';
+import { Button } from '@components';
+import './stories-editor-actions.scss';
+
+export const StoriesEditorActions = ({ className }) => {
+  const containerClasses = cn(
+    'stories-editor-actions-container align-items-center justify-content-between my-0_75',
+    className
+  );
+  const actionsClasses = cn('stories-editor-actions');
+
+  return (
+    <ButtonToolbar className={containerClasses}>
+      <ButtonToolbar className={actionsClasses}>
+        <Button color="white" size="xs" text="1" uppercase />
+        <Button color="white" iconName="color" size="xs" text="#3E87F8" uppercase />
+      </ButtonToolbar>
+      <ButtonToolbar className={actionsClasses}>
+        <Button color="white" iconName="copy-2" size="xs" text="Copy" uppercase />
+        <Button color="white" iconName="delete" onlyIcon size="xs" text="Delete" />
+      </ButtonToolbar>
+    </ButtonToolbar>
+  );
+};
+
+StoriesEditorActions.propTypes = {
+  className: PropTypes.string
+};
+
+StoriesEditorActions.defaultProps = {
+  className: ''
+};

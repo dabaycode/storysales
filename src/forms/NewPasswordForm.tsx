@@ -1,9 +1,7 @@
 import React from 'react';
 import cn from 'classnames';
 import { Form } from 'reactstrap';
-import { Button } from '@components/button';
-import { Input } from '@components/input';
-import { FormGroup, FormLabel as Label, FormText } from '@components/form';
+import { Button, Input, FormGroup, FormLabel as Label, FormText } from '@components';
 
 type PropsType = {
   className?: string;

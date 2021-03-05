@@ -1,8 +1,6 @@
 import React from 'react';
 import { Form, Row, Col } from 'reactstrap';
-import { Input } from '@components/input';
-import { Button } from '@components/button';
-import { FormGroup, FormLabel as Label, FormText } from '@components/form/index';
+import { Input, Button, FormGroup, FormLabel as Label, FormText } from '@components';
 
 export const AccountsTabs = () => (
   <Row noGutters>

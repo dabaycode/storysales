@@ -1,9 +1,8 @@
 import React, { useState } from 'react';
 import cn from 'classnames';
 import { Switch, Route, useRouteMatch } from 'react-router-dom';
-import { AddAppModal } from '@components/modals/index';
-import { Header, HeaderButton } from '@components/Header';
-import { UserHeaderDropdown } from '@components/dropdowns';
+import { AddAppModal, Header, HeaderButton, UserHeaderDropdown } from '@components';
+
 import { AppByIdPage } from './children-routes';
 
 const CLASS_NAME = 'AppPage';

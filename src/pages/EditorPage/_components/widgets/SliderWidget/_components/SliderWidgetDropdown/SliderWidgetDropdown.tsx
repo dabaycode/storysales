@@ -1,7 +1,7 @@
 import React, { memo, useCallback } from 'react';
 import cn from 'classnames/bind';
-import { Button } from '@components/button';
-import { Input } from '@components/input';
+import { Button, Input } from '@components';
+
 import './SliderWidgetDropdown.scss';
 import { Emoji } from 'emoji-mart';
 import { Drop, WidgetThemes } from '../../../_components';

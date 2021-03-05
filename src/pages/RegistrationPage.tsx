@@ -1,6 +1,6 @@
 import React from 'react';
-import { Layout } from '@components/layout';
-import { AuthLayout } from 'layouts';
+import { Layout } from '@components';
+import { AuthLayout } from '@layouts';
 
 const Footer = () => (
   <footer className="mt-1_25 text-center">

@@ -1,7 +1,7 @@
 import React from 'react';
 import cn from 'classnames';
 import { DropdownItem as DropdownItemComponent } from 'reactstrap';
-import Icon from '@components/icon/icon';
+import { Icon } from '@components';
 import './DropdownItem.scss';
 
 const CLASS_NAME = 'DropdownItem';
