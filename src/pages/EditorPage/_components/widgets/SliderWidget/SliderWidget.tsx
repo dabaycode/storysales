@@ -5,7 +5,7 @@ import { SliderWidgetParamsType } from './_types';
 
 type PropsType = {
   isEditor?: boolean;
-  value: number | string;
+  value: number;
   params: SliderWidgetParamsType;
   onChange: (params: any) => void;
   onChangeParams: (params: any) => void;

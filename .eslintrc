@@ -56,6 +56,10 @@
       "alias": {
         "map": [
           ["@components", "./src/components"],
+          ["@pages", "./src/pages"],
+          ["@layouts", "./src/layouts"],
+          ["@utils", "./src/utils"],
+          ["@/", "./src/"],
         ],
         "extensions": [".ts", ".js", ".jsx", ".json"]
       }

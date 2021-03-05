@@ -1,21 +1,32 @@
-type RequestParamsType = {
-  url: string;
-  params?: {
-    headers?: object;
-    body?: any;
-    [key: string]: any;
-  };
+type ParamsType = {
+  headers?: object;
+  body?: any;
+  [key: string]: any;
 };
 
+type RequestParamsType = {
+  url: string;
+  params?: ParamsType;
+};
+
+type MakeRequestParamsType = { url: string; params?: ParamsType; method: string };
+
 const ApiServiceConstructor = () => {
-  let token = null;
+  let token: null | string = null;
 
   const getHeaders = () => ({
     ...(token ? { Authorization: `Bearer ${token}` } : {})
   });
 
-  const makeRequest = async (url, params, method) => {
-    const response = await fetch(url, { ...params, ...getHeaders(), method });
+  const makeRequest = async ({ url, params = {}, method }: MakeRequestParamsType) => {
+    const response = await fetch(url, {
+      ...params,
+      headers: {
+        ...params.headers,
+        ...getHeaders()
+      },
+      method
+    });
 
     // 200-299
     if (response.ok) {
@@ -29,16 +40,18 @@ const ApiServiceConstructor = () => {
     return `Ошибка HTTP: ${response.status}`;
   };
 
-  const getRequest = async ({ url, params }: RequestParamsType) => makeRequest(url, params, 'GET');
+  const getRequest = async ({ url, params }: RequestParamsType) =>
+    makeRequest({ url, params, method: 'GET' });
   const postRequest = async ({ url, params }: RequestParamsType) =>
-    makeRequest(url, params, 'POST');
+    makeRequest({ url, params, method: 'POST' });
   const deleteRequest = async ({ url, params }: RequestParamsType) =>
-    makeRequest(url, params, 'DELETE');
-  const putRequest = async ({ url, params }: RequestParamsType) => makeRequest(url, params, 'PUT');
+    makeRequest({ url, params, method: 'DELETE' });
+  const putRequest = async ({ url, params }: RequestParamsType) =>
+    makeRequest({ url, params, method: 'PUT' });
 
   return {
     // setters
-    setToken: (newToken) => {
+    setToken: (newToken: string) => {
       token = newToken;
     },
 

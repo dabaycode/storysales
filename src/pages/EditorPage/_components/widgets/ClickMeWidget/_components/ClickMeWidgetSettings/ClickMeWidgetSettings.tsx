@@ -7,7 +7,7 @@ import { BoxContainerWidgetSettings, BoxLineWidgetSettings } from '../../../_com
 
 const CLASS_NAME = 'ClickMeWidgetSettings';
 
-const settingsVariants = {
+const settingsVariants: any = {
   text: ClickMeWidgetTextSettings,
   color: ClickMeWidgetColorSettings
 };

@@ -55,7 +55,7 @@ export const SliderWidgetDropdown = memo(
           <Drop
             control={
               <Button className="box-button1" color="black" iconName="xxx" onlyIcon>
-                <Emoji emoji={emoji} set="apple" size={24} theme="dark" />
+                <Emoji emoji={emoji} set="apple" size={24} />
               </Button>
             }
             dropdown={<EmojiWidget selectedEmoji={emoji} onChange={handleChangeEmoji} />}

@@ -1,7 +1,7 @@
 import React, { memo, useCallback } from 'react';
 import cn from 'classnames';
 import './EmojiWidget.scss';
-import { Picker, EmojiProps } from 'emoji-mart';
+import { Picker } from 'emoji-mart';
 
 const CLASS_NAME = 'EmojiWidget';
 

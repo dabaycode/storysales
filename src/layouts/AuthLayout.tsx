@@ -7,8 +7,8 @@ type PropsType = {
   withGoogle?: boolean;
   title: string;
   googleTitle?: string;
-  form: React.ElementType<any>;
-  footer: React.ElementType<any>;
+  form?: any;
+  footer?: any;
 };
 
 export const AuthLayout = ({
