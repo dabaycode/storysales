@@ -1,11 +1,11 @@
 apiVersion: v1
-name: storysdk-backend
+name: storysdk-react
 appVersion: "1.0"
 description: 
-name: storysdk-backend
+name: storysdk-react
 version: 0.1.0
 keywords:
-- storysdk-backend
+- storysdk-react
 maintainers:
 - name: IT
   email: lustovs@gmail.com
