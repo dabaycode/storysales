@@ -1,0 +1,24 @@
+html {
+  font-size: 16px;
+
+  //@media (max-width: 374.98px) {
+  //  font-size: calc(12px + 6 * ((100vw - 320px) / 680));
+  //}
+}
+
+body {
+  min-width: 1235px;
+}
+
+.container-fluid {
+  max-width: 1235px;
+}
+
+.full-width-container {
+  width: 100vw;
+  position: relative;
+  left: 50%;
+  right: 50%;
+  margin-left: -50vw;
+  margin-right: -50vw;
+}

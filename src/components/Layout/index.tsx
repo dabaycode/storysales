@@ -1,8 +1,9 @@
 import React from 'react';
 import cn from 'classnames';
-import { Container } from 'reactstrap';
 import { Header, Sidemenu } from '@components';
-import './layout.scss';
+import './Layout.scss';
+
+const CLASS_NAME = 'Layout';
 
 type PropsType = {
   sidemenu?: any;
@@ -18,7 +19,6 @@ type PropsType = {
 };
 
 export const Layout = ({
-  sidemenu = null,
   header = null,
   className = '',
   contentClassName = '',
@@ -29,42 +29,35 @@ export const Layout = ({
   children,
   ...props
 }: PropsType) => {
-  const hasContentClassName = !!contentClassName;
-
-  const layoutClasses = cn(
-    'layout d-flex flex-row flex-nowrap align-items-stretch mx-auto min-vh-100 min-w-0',
-    className,
-    {
-      'is-sidemenu': isSidemenu,
-      'is-submenu': isSubmenu
-    }
-  );
-
-  const mainClasses = 'overflow-auto d-flex flex-column flex-fill';
-
-  const contentClasses = cn(
-    'layout-content overflow-hidden d-flex flex-column flex-fill',
-    contentClassName,
-    {
-      'py-1_875': !hasContentClassName,
-      'align-items-center justify-content-center': center
-    }
-  );
-
-  const containerClasses = 'px-1_875';
-
   const HeaderComponent = header;
-  const SidemenuComponent = sidemenu;
 
   return (
-    <div className={layoutClasses} {...props}>
-      {isSidemenu && (sidemenu ? <SidemenuComponent /> : <Sidemenu />)}
-      <main className={mainClasses} role="main">
-        {isHeader && (header ? <HeaderComponent /> : <Header />)}
-        <div className={contentClasses}>
-          <Container className={containerClasses} fluid>
-            {children}
-          </Container>
+    <div
+      className={cn(
+        CLASS_NAME,
+        {
+          [`${CLASS_NAME}--isSidemenu`]: isSidemenu,
+          [`${CLASS_NAME}--isSubmenu`]: isSubmenu
+        },
+        className
+      )}
+      {...props}
+    >
+      {isHeader && (
+        <div className={cn(`${CLASS_NAME}__header`)}>
+          {header ? <HeaderComponent /> : <Header />}
+        </div>
+      )}
+      <main className={cn(`${CLASS_NAME}__main`)} role="main">
+        {isSidemenu && (
+          <div className={cn(`${CLASS_NAME}__sidebar`)}>
+            <Sidemenu />
+          </div>
+        )}
+        <div
+          className={cn(`${CLASS_NAME}__content`, { [`${CLASS_NAME}__content--isCenter`]: center })}
+        >
+          {children}
         </div>
       </main>
     </div>

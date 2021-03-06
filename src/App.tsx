@@ -11,7 +11,12 @@ import {
   SettingsPage,
   SDKInstructionPage
 } from '@pages';
-// import 'assets/scss/app.scss';
+// import './assets/css/bootstrap-reboot.min.css';
+// import './assets/css/bootstrap.min.css';
+// import './assets/css/bootstrap-grid.min.css';
+// import './assets/css/bootstrap-utilities.min.css';
+import './assets/scss/bootstrap.scss';
+import './assets/scss-my/app.scss';
 
 export const App = () => (
   <Router>

@@ -8,6 +8,8 @@ type PropsType = {
 };
 
 export const DropdownToggle = ({ component = null, ...props }: PropsType) => {
+  console.log(props);
+
   if (component) {
     const Component: any = component;
 

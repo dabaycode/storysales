@@ -43,7 +43,6 @@ export const Sidemenu = ({ className = '' }: PropsType) => {
         <div className={submenuClasses}>
           <Button
             className={submenuButtonClasses}
-            color="black"
             iconName="text-2"
             iconVariant="editor"
             size="lg"
@@ -51,7 +50,6 @@ export const Sidemenu = ({ className = '' }: PropsType) => {
           />
           <Button
             className={submenuButtonClasses}
-            color="black"
             iconName="rectangle"
             iconVariant="editor"
             size="lg"
@@ -59,7 +57,6 @@ export const Sidemenu = ({ className = '' }: PropsType) => {
           />
           <Button
             className={submenuButtonClasses}
-            color="black"
             iconName="ellipse"
             iconVariant="editor"
             size="lg"
