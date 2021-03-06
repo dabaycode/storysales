@@ -29,7 +29,7 @@ export const App = () => (
       <Route component={RegistrationPage} path="/signup" />
       <Route component={ResetPasswordPage} path="/reset-password" />
       <Route component={SDKInstructionPage} path="/sdk-instruction" />
-      <Route component={SettingsPage} path="/settings" />
+      <Route component={SettingsPage} path="/settings/:tab" />
     </Switch>
   </Router>
 );

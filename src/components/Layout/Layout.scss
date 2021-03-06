@@ -30,8 +30,6 @@ $sidebarWidth: 278px;
     flex: 1 1 auto;
     flex-direction: column;
     overflow: hidden;
-    padding: 0 20px 20px;
-    width: calc(100% - $sidebarWidth);
 
     &--isCenter {
       align-items: center;

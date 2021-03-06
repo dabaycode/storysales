@@ -3,6 +3,7 @@
     "baseUrl": "./src/",
     "paths": {
       "@components": ["./components"],
+      "@constants": ["./constants"],
       "@layouts": ["./layouts"],
       "@pages": ["./pages"],
       "@utils": ["./utils"],
