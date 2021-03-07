@@ -1,8 +1,11 @@
-import React from 'react';
-import { AppLayout, AuthLayout } from '@layouts';
+import React, { useCallback } from 'react';
+import { AuthLayout } from '@layouts';
+import { withRouter } from 'react-router';
+import { LOGIN_ROUTE } from '@constants';
+import { NewPasswordForm } from './_components';
 
 const Footer = () => (
-  <footer className="mt-1_25 text-center">
+  <>
     <a className="text-black" href="/login">
       Login
     </a>
@@ -10,13 +13,17 @@ const Footer = () => (
     <a className="text-black" href="/help">
       Help
     </a>
-  </footer>
+  </>
 );
 
-export const NewPasswordPage = () => (
-  <AppLayout center>
+export const NewPasswordPage = withRouter(({ history }) => {
+  const handleGoLogin = useCallback(() => {
+    history.replace(LOGIN_ROUTE);
+  }, [history]);
+
+  return (
     <AuthLayout footer={Footer} title="New Password">
-      <div>new password</div>
+      <NewPasswordForm />
     </AuthLayout>
-  </AppLayout>
-);
+  );
+});

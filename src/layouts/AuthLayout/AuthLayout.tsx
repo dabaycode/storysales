@@ -39,7 +39,9 @@ export const AuthLayout = ({
         <div className={cn(`${CLASS_NAME}__form-wrapper`)}>{children}</div>
       </section>
       <footer className={`${CLASS_NAME}__links`}>
-        <Footer />
+        <a className="text-black" href="/login">
+          Back to Login
+        </a>
       </footer>
     </div>
   );

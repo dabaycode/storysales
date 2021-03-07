@@ -1,18 +1,25 @@
-import React from 'react';
-import { AppLayout, AuthLayout } from '@layouts';
+import React, { useCallback } from 'react';
+import { AuthLayout } from '@layouts';
+import { withRouter } from 'react-router';
+import { LOGIN_ROUTE } from '@constants';
+import { ResetPasswordForm } from './_components';
 
 const Footer = () => (
-  <footer className="mt-1_25 text-center">
+  <>
     <a className="text-black" href="/login">
       Back to Login
     </a>
-  </footer>
+  </>
 );
 
-export const ResetPasswordPage = () => (
-  <AppLayout center>
+export const ResetPasswordPage = withRouter(({ history }) => {
+  const handleGoLogin = useCallback(() => {
+    history.replace(LOGIN_ROUTE);
+  }, [history]);
+
+  return (
     <AuthLayout footer={Footer} title="Reset Password">
-      <div>reset password</div>
+      <ResetPasswordForm />
     </AuthLayout>
-  </AppLayout>
-);
+  );
+});

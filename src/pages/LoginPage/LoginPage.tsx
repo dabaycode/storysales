@@ -1,11 +1,13 @@
-import React from 'react';
-import { AppLayout, AuthLayout } from '@layouts';
+import React, { useCallback } from 'react';
+import { AuthLayout } from '@layouts';
 // import { authStore } from '_store';
 import { observer } from 'mobx-react';
-import { LoginForm } from '../../forms';
+import { LOGIN_ROUTE } from '@constants';
+import { withRouter } from 'react-router-dom';
+import { LoginForm } from './_components';
 
 const Footer = () => (
-  <footer className="mt-1_25 text-center">
+  <>
     <a className="text-black" href="/reset-password">
       Forget Password
     </a>
@@ -17,18 +19,24 @@ const Footer = () => (
     <a className="text-black" href="/help">
       Help
     </a>
-  </footer>
+  </>
 );
 
-const LoginPage = observer(() => (
-  // const [form, setForm] = useState({});
+// const [form, setForm] = useState({});
 
-  // const handleSubmit = useCallback(() => {
-  //   authStore.login(form);
-  // });
-  <AuthLayout footer={Footer} title="Sign In to StorySDK">
-    <LoginForm />
-  </AuthLayout>
-));
+// const handleSubmit = useCallback(() => {
+//   authStore.login(form);
+// });
+export const LoginPage = observer(
+  withRouter(({ history }) => {
+    const handleGoLogin = useCallback(() => {
+      history.replace(LOGIN_ROUTE);
+    }, [history]);
 
-export { LoginPage };
+    return (
+      <AuthLayout footer={Footer} title="Sign In to StorySDK">
+        <LoginForm />
+      </AuthLayout>
+    );
+  })
+);
