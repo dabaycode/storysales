@@ -9,7 +9,6 @@ export * from './GroupNavigation';
 export * from './Header';
 export * from './Icon';
 export * from './Input';
-export * from './Layout';
 export * from './Logo';
 export * from './Modal';
 export * from './Modals';

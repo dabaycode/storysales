@@ -1,6 +1,5 @@
 import React from 'react';
-import { Layout } from '@components';
-import { AuthLayout } from '@layouts';
+import { AppLayout, AuthLayout } from '@layouts';
 
 const Footer = () => (
   <footer className="mt-1_25 text-center">
@@ -15,7 +14,9 @@ const Footer = () => (
 );
 
 export const NewPasswordPage = () => (
-  <Layout center>
-    <AuthLayout footer={Footer} title="New Password" />
-  </Layout>
+  <AppLayout center>
+    <AuthLayout footer={Footer} title="New Password">
+      <div>new password</div>
+    </AuthLayout>
+  </AppLayout>
 );

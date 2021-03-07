@@ -1,0 +1,46 @@
+import React, { useCallback } from 'react';
+import cn from 'classnames';
+import { Button } from '@components';
+import './AuthLayout.scss';
+
+type PropsType = {
+  withGoogle?: boolean;
+  title: string;
+  googleTitle?: string;
+  footer: any;
+  children: any;
+};
+
+const CLASS_NAME = 'AuthLayout';
+
+export const AuthLayout = ({
+  withGoogle = false,
+  title = '',
+  googleTitle = '',
+  footer: Footer,
+  children
+}: PropsType) => {
+  const hadnleGoodle = useCallback(() => {}, []);
+  return (
+    <div className={cn(`${CLASS_NAME}`)}>
+      <h2 className={cn(`${CLASS_NAME}__title`)}>{title}</h2>
+      <section className={cn(`${CLASS_NAME}__content`)}>
+        {withGoogle && (
+          <div className={cn(`${CLASS_NAME}__google`)}>
+            <Button
+              block
+              color="white"
+              iconName="google"
+              text={googleTitle}
+              onClick={hadnleGoodle}
+            />
+          </div>
+        )}
+        <div className={cn(`${CLASS_NAME}__form-wrapper`)}>{children}</div>
+      </section>
+      <footer className={`${CLASS_NAME}__links`}>
+        <Footer />
+      </footer>
+    </div>
+  );
+};

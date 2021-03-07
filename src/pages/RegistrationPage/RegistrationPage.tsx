@@ -1,6 +1,6 @@
 import React from 'react';
-import { Layout } from '@components';
 import { AuthLayout } from '@layouts';
+import { RegistrationForm } from './_components';
 
 const Footer = () => (
   <footer className="mt-1_25 text-center">
@@ -11,7 +11,7 @@ const Footer = () => (
 );
 
 export const RegistrationPage = () => (
-  <Layout center>
-    <AuthLayout footer={Footer} title="Sign Up to StorySDK" />
-  </Layout>
+  <AuthLayout footer={Footer} title="Sign Up to StorySDK">
+    <RegistrationForm />
+  </AuthLayout>
 );

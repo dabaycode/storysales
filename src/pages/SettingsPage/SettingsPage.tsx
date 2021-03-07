@@ -1,7 +1,8 @@
 import React, { useCallback, useState } from 'react';
-import { Layout, Header, HeaderButton } from '@components';
+import { Header, HeaderButton } from '@components';
+import { AppLayout } from '@layouts';
 import cn from 'classnames';
-import { Redirect, Route, Switch, withRouter } from 'react-router-dom';
+import { Route, Switch, withRouter } from 'react-router-dom';
 import { SETTINGS_ACCOUNTS_ROUTE, SETTINGS_ROUTE, SETTINGS_TEAM_ROUTE } from '@constants';
 import { settingsPageTabs } from './_constants';
 import { Tabs } from './_components/Tabs';
@@ -82,7 +83,7 @@ export const SettingsPage = withRouter(({ location, history, match }) => {
   );
 
   return (
-    <Layout contentClassName="py-0" header={HeaderComponent} isHeader>
+    <AppLayout contentClassName="py-0" header={HeaderComponent} isHeader>
       <div className={cn(CLASS_NAME)}>
         <div className={cn(`${CLASS_NAME}__tabs-wrapper`)}>
           <Tabs activeTab={activeTab} tabs={settingsPageTabs} onChange={handleChange} />
@@ -96,6 +97,6 @@ export const SettingsPage = withRouter(({ location, history, match }) => {
           </Switch>
         </div>
       </div>
-    </Layout>
+    </AppLayout>
   );
 });

@@ -1,5 +1,6 @@
 import React from 'react';
-import { Layout, Stories, StoriesCard, Header, HeaderButton } from '@components';
+import { Stories, StoriesCard, Header, HeaderButton } from '@components';
+import { AppLayout } from '@layouts';
 
 import 'emoji-mart/css/emoji-mart.css';
 
@@ -27,7 +28,7 @@ const storiesItems = [
 ];
 
 export const EditorPage = () => (
-  <Layout contentClassName="py-0" header={HeaderComponent} isHeader isSidemenu isSubmenu>
+  <AppLayout contentClassName="py-0" header={HeaderComponent} isHeader isSidemenu isSubmenu>
     <Stories editor items={storiesItems} view="tale" />
-  </Layout>
+  </AppLayout>
 );

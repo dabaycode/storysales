@@ -1,6 +1,9 @@
 import React from 'react';
 import { DropdownToggle as DropdownToggleComponent } from 'reactstrap';
 import { Button } from '@components';
+import './DropdownToggle.scss';
+
+const CLASS_NAME = 'DropdownToggle';
 
 type PropsType = {
   component?: React.ReactNode;
@@ -16,7 +19,7 @@ export const DropdownToggle = ({ component = null, ...props }: PropsType) => {
     return (
       <div className="d-flex flex-row flex-nowrap">
         <DropdownToggleComponent className="w-0 px-0 flex-basis-0" color="link" split />
-        <Component {...props} />
+        <Component className={`${CLASS_NAME}`} {...props} />
       </div>
     );
   }
@@ -24,7 +27,7 @@ export const DropdownToggle = ({ component = null, ...props }: PropsType) => {
   return (
     <div className="d-flex flex-row flex-nowrap">
       <DropdownToggleComponent className="w-0 px-0" color="link" split />
-      <Button {...props} />
+      <Button className={`${CLASS_NAME}`} {...props} />
     </div>
   );
 };

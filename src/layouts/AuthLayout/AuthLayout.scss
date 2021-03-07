@@ -1,0 +1,34 @@
+.AuthLayout{
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+
+    &__title{
+        margin-bottom: 20px;
+        font-size: 18px;
+        font-weight: 700;
+        line-height: 22px;
+    }
+
+    &__content {
+        background: #18182E;
+        border: 1px solid #05051D;
+        box-sizing: border-box;
+        color: #fff;
+        border-radius: 8px;
+        padding: 30px;
+    }
+
+    &__google {
+        margin-bottom: 30px;
+        border: 1px solid #FFFFFF;
+    }
+
+    &__form-wrapper {}
+
+    &__links {
+        color: #05051D;
+    } 
+}

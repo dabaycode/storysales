@@ -1,5 +1,6 @@
 import React from 'react';
-import { Layout, SDKInstructionModal, Header, HeaderButton, UserHeaderDropdown } from '@components';
+import { SDKInstructionModal, Header, HeaderButton, UserHeaderDropdown } from '@components';
+import { AppLayout } from '@layouts';
 
 const HeaderComponent = () => (
   <Header>
@@ -11,7 +12,7 @@ const HeaderComponent = () => (
 );
 
 export const SDKInstructionPage = () => (
-  <Layout header={HeaderComponent} isHeader>
+  <AppLayout header={HeaderComponent} isHeader>
     <SDKInstructionModal />
-  </Layout>
+  </AppLayout>
 );

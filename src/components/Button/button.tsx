@@ -65,7 +65,8 @@ export const Button = ({
       'btn-icon-left': hasIcon && iconPosition === 'left',
       'btn-icon-right': hasIcon && iconPosition === 'right'
     },
-    className
+    className,
+    'Button'
   );
 
   const iconWrapperClasses = 'btn-icon-wrapper d-flex align-items-center justify-content-center';

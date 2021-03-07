@@ -1,6 +1,6 @@
 import React, { memo, useCallback, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Layout } from '@components';
+import { AppLayout } from '@layouts';
 import {
   SwipeUpWidget,
   TextWidget,
@@ -114,7 +114,7 @@ const WidgetThemesWrapper = () => {
 };
 
 export const HomePage = memo(() => (
-  <Layout center>
+  <AppLayout center>
     <nav>
       <ul>
         {pages.map((item) => (
@@ -147,5 +147,5 @@ export const HomePage = memo(() => (
     <SliderWidgetWrapper />
 
     <WidgetThemesWrapper />
-  </Layout>
+  </AppLayout>
 ));

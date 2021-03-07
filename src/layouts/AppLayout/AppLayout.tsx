@@ -1,9 +1,9 @@
 import React from 'react';
 import cn from 'classnames';
 import { Header, Sidemenu } from '@components';
-import './Layout.scss';
+import './AppLayout.scss';
 
-const CLASS_NAME = 'Layout';
+const CLASS_NAME = 'AppLayout';
 
 type PropsType = {
   sidemenu?: any;
@@ -18,7 +18,7 @@ type PropsType = {
   [keys: string]: any;
 };
 
-export const Layout = ({
+export const AppLayout = ({
   header = null,
   className = '',
   contentClassName = '',

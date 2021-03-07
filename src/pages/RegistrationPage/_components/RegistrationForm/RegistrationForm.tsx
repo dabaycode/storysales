@@ -14,7 +14,7 @@ type PropsType = {
   className?: string;
 };
 
-export const SignupForm = ({ className = '' }: PropsType) => {
+export const RegistrationForm = ({ className = '' }: PropsType) => {
   const formClasses = cn('register-form', className);
 
   return (
