@@ -1,7 +1,7 @@
 import React, { memo } from 'react';
 import cn from 'classnames';
-import { Input } from 'components/input';
-import { Button } from 'components/button';
+import { Input, Button } from '@components';
+
 import { BoxContainerWidgetSettings } from '../_components';
 
 const CLASS_NAME = 'TimerWidget';

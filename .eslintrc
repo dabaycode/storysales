@@ -47,9 +47,22 @@
     ]
   },
   "settings": {
+    "import/ignore": [".scss"],
     "import/resolver": {
       "node": {
         "paths": ["src"]
+      },
+      
+      "alias": {
+        "map": [
+          ["@components", "./src/components"],
+          ["@constants", "./src/constants"],
+          ["@layouts", "./src/layouts"],
+          ["@pages", "./src/pages"],
+          ["@utils", "./src/utils"],
+          ["@/", "./src/"],
+        ],
+        "extensions": [".ts", ".js", ".jsx", ".json"]
       }
     }
   },

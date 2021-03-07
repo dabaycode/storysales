@@ -1,7 +1,7 @@
 import React, { memo, useCallback } from 'react';
 import cn from 'classnames/bind';
-import { Button } from 'components/button';
-import { Input } from 'components/input';
+import { Button, Input } from '@components';
+
 import './SliderWidgetDropdown.scss';
 import { Emoji } from 'emoji-mart';
 import { Drop, WidgetThemes } from '../../../_components';
@@ -55,7 +55,7 @@ export const SliderWidgetDropdown = memo(
           <Drop
             control={
               <Button className="box-button1" color="black" iconName="xxx" onlyIcon>
-                <Emoji emoji={emoji} set="apple" size={24} theme="dark" />
+                <Emoji emoji={emoji} set="apple" size={24} />
               </Button>
             }
             dropdown={<EmojiWidget selectedEmoji={emoji} onChange={handleChangeEmoji} />}

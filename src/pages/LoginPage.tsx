@@ -1,7 +1,7 @@
 import React from 'react';
 // import React, { useCallback, useState } from 'react';
-import { Layout } from 'components/layout';
-import { AuthLayout } from 'layouts';
+import { Layout } from '@components';
+import { AuthLayout } from '@layouts';
 // import { authStore } from '_store';
 import { observer } from 'mobx-react';
 import { LoginForm } from '../forms';

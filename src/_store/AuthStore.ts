@@ -1,5 +1,5 @@
 import { makeObservable, action, extendObservable } from 'mobx';
-import { ApiService, getAsincAction } from 'utils';
+import { ApiService, getAsincAction } from '@utils';
 
 const AUTH_PREFIX = '/api/v1/auth';
 
@@ -8,7 +8,7 @@ const AUTH_PREFIX = '/api/v1/auth';
 //   }
 
 class AuthStore {
-  isLoading: boolean;
+  isLoading: boolean | undefined;
 
   user: any = null;
 
@@ -36,11 +36,11 @@ class AuthStore {
 
   // Async actions
 
-  login(body) {
+  login(body: any) {
     getAsincAction({
       startAction: this.startLoading,
       stopAction: this.stopLoading,
-      callback: (data) => {
+      callback: (data: any) => {
         ApiService.setToken(data);
       },
       request: () =>
@@ -57,7 +57,7 @@ class AuthStore {
     getAsincAction({
       startAction: this.startLoading,
       stopAction: this.stopLoading,
-      callback: (data) => {
+      callback: (data: any) => {
         ApiService.setToken(data);
       },
       request: () =>
@@ -67,11 +67,11 @@ class AuthStore {
     });
   }
 
-  registration(body) {
+  registration(body: any) {
     getAsincAction({
       startAction: this.startLoading,
       stopAction: this.stopLoading,
-      callback: (data) => {
+      callback: (data: any) => {
         ApiService.setToken(data);
       },
       request: () =>
@@ -84,11 +84,11 @@ class AuthStore {
     });
   }
 
-  resetPassword(body) {
+  resetPassword(body: any) {
     getAsincAction({
       startAction: this.startLoading,
       stopAction: this.stopLoading,
-      callback: (data) => {
+      callback: (data: any) => {
         ApiService.setToken(data);
       },
       request: () =>
@@ -101,11 +101,11 @@ class AuthStore {
     });
   }
 
-  newPassword(body) {
+  newPassword(body: any) {
     getAsincAction({
       startAction: this.startLoading,
       stopAction: this.stopLoading,
-      callback: (data) => {
+      callback: (data: any) => {
         ApiService.setToken(data);
       },
       request: () =>

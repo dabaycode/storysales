@@ -1,15 +1,14 @@
 import React from 'react';
 import cn from 'classnames';
 import { Row, Col } from 'reactstrap';
-import { Modal } from 'components/modal';
-import { Button } from 'components/button';
+import { Modal, Button } from '@components';
 
 type PropsType = {
   withGoogle?: boolean;
   title: string;
   googleTitle?: string;
-  form: React.ElementType<any>;
-  footer: React.ElementType<any>;
+  form?: any;
+  footer?: any;
 };
 
 export const AuthLayout = ({

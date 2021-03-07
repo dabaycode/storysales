@@ -1,0 +1,46 @@
+@import "./variables";
+
+.bg-black {
+  --bg-opacity: 1;
+  background-color: rgba($black, var(--bg-opacity)) !important;
+}
+
+.bg-white {
+  --bg-opacity: 1;
+  background-color: rgba($white, var(--bg-opacity)) !important;
+}
+
+.bg-dark {
+  --bg-opacity: 1;
+  background-color: rgba($dark, var(--bg-opacity)) !important;
+}
+
+.bg-light {
+  --bg-opacity: 1;
+  background-color: rgba($light, var(--bg-opacity)) !important;
+}
+
+.bg-blue {
+  --bg-opacity: 1;
+  background-color: rgba($blue, var(--bg-opacity)) !important;
+}
+
+.bg-transparent {
+  background-color: transparent;
+}
+
+.bg-opacity-20 {
+  --bg-opacity: .2;
+}
+
+.bg-opacity-40 {
+  --bg-opacity: .4;
+}
+
+.bg-opacity-50 {
+  --bg-opacity: .5;
+}
+
+.bg-opacity-60 {
+  --bg-opacity: .6;
+}

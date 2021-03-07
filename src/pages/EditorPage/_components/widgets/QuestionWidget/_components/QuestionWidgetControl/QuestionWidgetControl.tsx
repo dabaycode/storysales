@@ -1,6 +1,5 @@
 import React, { memo } from 'react';
 import cn from 'classnames';
-import Icon from 'components/icon/icon';
 import './QuestionWidgetControl.scss';
 import { QuestionWidgetParamsType } from '../../_types';
 
@@ -19,7 +18,7 @@ export const QuestionWidgetControl = memo(
     onChange
   }: PropsType) => {
     const handleChange = () => {
-      if (!isReadOnly) {
+      if (!isReadOnly && onChange) {
         onChange({});
       }
     };

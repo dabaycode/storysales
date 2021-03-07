@@ -7,7 +7,7 @@ import { SliderWidgetParamsType } from '../../_types';
 const CLASS_NAME = 'SliderWidgetControl';
 
 type PropsType = {
-  value: number | string;
+  value: number;
   params: SliderWidgetParamsType;
   onChange: (params: any) => void;
 };

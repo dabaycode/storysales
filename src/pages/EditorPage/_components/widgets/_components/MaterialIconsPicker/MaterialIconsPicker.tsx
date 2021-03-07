@@ -1,7 +1,6 @@
 import React, { memo, useCallback, useMemo } from 'react';
 // import cn from 'classnames';
-import { Button } from 'components/button';
-import Icon from 'components/icon/icon';
+import { Button, Icon } from '@components';
 import { Drop } from '../Drop';
 import { MaterialIcons } from './_components/MaterialIcons';
 import { MaterialIconsPickerChangeType } from './_types';

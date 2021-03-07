@@ -1,4 +1,4 @@
-import { IconChevronCircleUp } from 'components/icon/icons';
+import { IconChevronCircleUp } from '@components';
 
 import {
   ArrowCircleUpOutlineIcon,
@@ -20,7 +20,7 @@ import {
   UploadOutlineIcon
 } from '../_components/MaterialIcons/icons';
 
-export const MATERIAL_ICONS = {
+export const MATERIAL_ICONS: any = {
   IconChevronCircleUp,
   ArrowCircleUpOutlineIcon,
   ArrowheadUpOutlineIcon,

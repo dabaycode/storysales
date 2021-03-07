@@ -1,5 +1,5 @@
 import React, { memo, useMemo } from 'react';
-import 'assets/scss/app.scss';
+// import 'assets/scss/app.scss';
 import { TextWidgetControl } from './TextWidgetControl';
 import { TextWidgetDropdown } from './TextWidgetDropdown';
 import { Drop } from '../../_components/Drop';

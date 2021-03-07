@@ -1,12 +1,12 @@
 import { makeObservable, action, extendObservable } from 'mobx';
-import { ApiService, getAsincAction } from 'utils';
+import { ApiService, getAsincAction } from '@utils';
 
 const USER_API_PREFIX = '/api/v1/user';
 
 class UserStore {
-  isLoading: boolean;
+  isLoading: boolean | undefined;
 
-  userInfo: string;
+  userInfo: string | undefined;
 
   constructor() {
     extendObservable(this, { isLoading: false, userInfo: null });
@@ -29,17 +29,17 @@ class UserStore {
     this.isLoading = false;
   }
 
-  setUserInfo(data) {
+  setUserInfo(data: any) {
     this.userInfo = data;
   }
 
   // Async actions
 
-  getUserInfo(body) {
+  getUserInfo(body: any) {
     getAsincAction({
       startAction: this.startLoadingUserInfo,
       stopAction: this.stopLoadingUserInfo,
-      callback: (data) => {
+      callback: (data: any) => {
         this.setUserInfo(data);
       },
       request: () =>

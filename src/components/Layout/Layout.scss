@@ -1,0 +1,51 @@
+$sidebarWidth: 278px;
+
+.Layout {
+  display:  flex;
+  min-height: 100vh;
+  margin-right: auto;
+  margin-left: auto;
+  align-items: stretch;
+  flex-wrap: nowrap;
+  flex-direction: column;
+
+  &__sidebar {
+    width: $sidebarWidth;
+  }
+  
+  &__header {
+    width: 100%;
+  }
+
+  &__main {
+    display:  flex;
+    width: 100%;
+    // flex: 1 1 auto;
+    // flex-direction: column;
+    // overflow: auto;
+  }
+
+  &__content {
+    display:  flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    overflow: hidden;
+
+    &--isCenter {
+      align-items: center;
+      justify-content: center;
+    }
+  }
+
+  // &--isSidemenu {
+  //   .layout-content {
+  //     padding-left: var(--sidemenu-width);
+  //   }
+  // }
+
+  // &--isSubmenu {
+  //   .layout-content {
+  //     padding-left: calc(var(--sidemenu-width) + var(--submenu-width))
+  //   }
+  // }
+}

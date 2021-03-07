@@ -3,47 +3,39 @@
 // Used in conjunction with global variables to enable certain theme features.
 
 // Vendor
-@import "~bootstrap/scss/vendor/rfs";
+@import "vendor/rfs";
 
 // Deprecate
-@import "~bootstrap/scss/mixins/deprecate";
+@import "mixins/deprecate";
+
+// Helpers
+@import "mixins/breakpoints";
+@import "mixins/image";
+@import "mixins/resize";
+@import "mixins/visually-hidden";
+@import "mixins/reset-text";
+@import "mixins/text-truncate";
 
 // Utilities
-@import "~bootstrap/scss/mixins/breakpoints";
-@import "~bootstrap/scss/mixins/hover";
-@import "~bootstrap/scss/mixins/image";
-@import "~bootstrap/scss/mixins/badge";
-@import "~bootstrap/scss/mixins/resize";
-@import "~bootstrap/scss/mixins/screen-reader";
-@import "~bootstrap/scss/mixins/size";
-@import "~bootstrap/scss/mixins/reset-text";
-@import "~bootstrap/scss/mixins/text-emphasis";
-@import "~bootstrap/scss/mixins/text-hide";
-@import "~bootstrap/scss/mixins/text-truncate";
-@import "~bootstrap/scss/mixins/visibility";
+@import "mixins/utilities";
 
 // Components
-@import "~bootstrap/scss/mixins/alert";
-@import "~bootstrap/scss/mixins/buttons";
-@import "~bootstrap/scss/mixins/caret";
-@import "~bootstrap/scss/mixins/pagination";
-@import "~bootstrap/scss/mixins/lists";
-@import "~bootstrap/scss/mixins/list-group";
-@import "~bootstrap/scss/mixins/nav-divider";
-@import "~bootstrap/scss/mixins/forms";
-@import "~bootstrap/scss/mixins/table-row";
+@import "mixins/alert";
+@import "mixins/buttons";
+@import "mixins/caret";
+@import "mixins/pagination";
+@import "mixins/lists";
+@import "mixins/list-group";
+@import "mixins/forms";
+@import "mixins/table-variants";
 
 // Skins
-@import "~bootstrap/scss/mixins/background-variant";
-@import "~bootstrap/scss/mixins/border-radius";
-@import "~bootstrap/scss/mixins/box-shadow";
-@import "~bootstrap/scss/mixins/gradients";
-@import "~bootstrap/scss/mixins/transition";
+@import "mixins/border-radius";
+@import "mixins/box-shadow";
+@import "mixins/gradients";
+@import "mixins/transition";
 
 // Layout
-@import "~bootstrap/scss/mixins/clearfix";
-//@import "~bootstrap/scss/mixins/grid-framework";
-//@import "~bootstrap/scss/mixins/grid";
-@import "mixins/container-v5";
-@import "mixins/grid-v5";
-@import "~bootstrap/scss/mixins/float";
+@import "mixins/clearfix";
+@import "mixins/container";
+@import "mixins/grid";

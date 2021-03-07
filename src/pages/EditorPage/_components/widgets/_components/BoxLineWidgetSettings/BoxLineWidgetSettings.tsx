@@ -10,11 +10,5 @@ type PropsType = {
 };
 
 export const BoxLineWidgetSettings = memo(({ children, className = '' }: PropsType) => (
-  <div
-    className={cn(
-      `${CLASS_NAME} d-grid gap-0_75 flex-nowrap grid-cols-auto justify-content-start ${className}`
-    )}
-  >
-    {children}
-  </div>
+  <div className={cn(`${CLASS_NAME}  ${className}`)}>{children}</div>
 ));

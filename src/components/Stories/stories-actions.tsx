@@ -1,0 +1,38 @@
+import React from 'react';
+import cn from 'classnames';
+import { ButtonToolbar } from 'reactstrap';
+import { Button, SwitchButton } from '@components';
+
+type PropTypes = {
+  className?: string;
+};
+
+export const StoriesActions = ({ className = '' }: PropTypes) => {
+  const actionsClasses = cn(
+    'stories-actions d-grid gap-0_75 grid-cols-auto flex-nowrap',
+    className
+  );
+
+  return (
+    <ButtonToolbar className={actionsClasses}>
+      <SwitchButton
+        color="white"
+        id="exampleCustomSwitch2"
+        label="Active"
+        name="customSwitch"
+        size="xs"
+      />
+      <Button color="white" iconName="chart" size="xs" text="Analytics" uppercase />
+      <Button
+        color="white"
+        href="/settings"
+        iconName="settings"
+        size="xs"
+        tag="a"
+        text="Settings"
+        uppercase
+      />
+      <Button color="white" iconName="delete" onlyIcon size="xs" text="Delete" />
+    </ButtonToolbar>
+  );
+};

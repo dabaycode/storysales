@@ -1,7 +1,5 @@
 import React, { useCallback, useState } from 'react';
-import { Button } from 'components/button';
-import { AppsTable } from 'components/tables';
-import { AddAppModal } from 'components/modals';
+import { AppsTable, Button, AddAppModal } from '@components';
 
 const sectionClasses = 'd-flex flex-column';
 const headerClasses = 'd-flex flex-nowrap align-items-center mb-1_25';

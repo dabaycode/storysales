@@ -1,6 +1,6 @@
 import React, { memo } from 'react';
 // import cn from 'classnames';
-import { Input } from 'components/input';
+import { Input } from '@components';
 import { BoxContainerWidgetSettings } from '../../../_components';
 import { QuestionWidgetParamsType } from '../../_types';
 // const CLASS_NAME = 'QuestionWidgetDropdown';
