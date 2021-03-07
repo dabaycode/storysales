@@ -1,0 +1,65 @@
+replicaCount: 3
+
+name: storysdk-react
+
+imagePullSecret: awsregistry
+
+image:
+  pullPolicy: Always
+
+service:
+  type: ClusterIP
+  port: 80
+  internalPort: 8080
+  targetport: 8080
+  name: storysdk-react
+
+configmaps:
+  name: storysdk-react
+
+secret:
+  name: storysdk-react
+
+strategy:
+   type: RollingUpdate
+   rollingUpdate:
+     maxSurge: 0
+     maxUnavailable: 1
+
+ingress:
+  enabled: true
+  annotations:
+     kubernetes.io/ingress.class: nginx
+     kubernetes.io/tls-acme: "true"
+     ingress.kubernetes.io/ssl-redirect: "true"
+     nginx.ingress.kubernetes.io/proxy-body-size: "100m"
+     nginx.ingress.kubernetes.io/enable-cors: "true"
+     nginx.ingress.kubernetes.io/cors-allow-origin: "*"
+  hosts:
+    - diffapp.link
+    - www.diffapp.link
+  tls:
+    - secretName: storysdk-react-staging-tls
+      hosts:
+        - diffapp.link
+        - www.diffapp.link
+
+certbot:
+  enabled: true
+  clusterissuer: storysdk-react-staging-issuer
+  secret: storysdk-react-staging-tls
+
+nodeSelector:
+  environment: production
+
+resources: 
+  limits:
+   cpu: 100m
+   memory: 128Mi
+  requests:
+   cpu: 100m
+   memory: 128Mi
+
+tolerations: []
+
+affinity: {}
