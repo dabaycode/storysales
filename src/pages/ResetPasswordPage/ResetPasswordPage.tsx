@@ -1,6 +1,6 @@
 import React, { useCallback } from 'react';
 import { AuthLayout } from '@layouts';
-import { withRouter } from 'react-router';
+import { withRouter } from 'react-router-dom';
 import { LOGIN_ROUTE } from '@constants';
 import { ResetPasswordForm } from './_components';
 
