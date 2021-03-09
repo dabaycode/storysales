@@ -14,7 +14,7 @@ const CLASS_NAME = 'Select';
 export const Select = ({ value: { id, label }, onChange }: PropsType) => {
   const control = useMemo(() => <SelectButton text={label} />, [label]);
 
-  const dropdown = useMemo(() => <SelectDropdown onChange={onChange} />, []);
+  const dropdown = useMemo(() => <SelectDropdown onChange={onChange} />, [onChange]);
 
   return (
     <div className={cn(CLASS_NAME)}>
