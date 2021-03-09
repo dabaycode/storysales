@@ -6,6 +6,7 @@ import { QuestionWidgetParamsType } from '../../_types';
 const CLASS_NAME = 'QuestionWidgetControl';
 
 type PropsType = {
+  value?: 'confirm' | 'decline' | '';
   isReadOnly?: boolean;
   params: QuestionWidgetParamsType;
   onChange?: (params: any) => void;
@@ -13,6 +14,7 @@ type PropsType = {
 
 export const QuestionWidgetControl = memo(
   ({
+    value = '',
     isReadOnly = false,
     params: { question = '', confirm = 'yes', decline = 'no' },
     onChange
@@ -39,10 +41,22 @@ export const QuestionWidgetControl = memo(
       <div className={cn(CLASS_NAME)}>
         <div className={cn(`${CLASS_NAME}__question`)}>{question}</div>
         <div className={cn(`${CLASS_NAME}__buttons`)}>
-          <button className={cn(`${CLASS_NAME}__confirm`)} type="button" onClick={handleChange}>
+          <button
+            className={cn(`${CLASS_NAME}__confirm`, {
+              [`${CLASS_NAME}__confirm--seleted`]: value === 'confirm'
+            })}
+            type="button"
+            onClick={handleChange}
+          >
             {confirm}
           </button>
-          <button className={cn(`${CLASS_NAME}__decline`)} type="button" onClick={handleChange}>
+          <button
+            className={cn(`${CLASS_NAME}__decline`, {
+              [`${CLASS_NAME}__decline--seleted`]: value === 'decline'
+            })}
+            type="button"
+            onClick={handleChange}
+          >
             {decline}
           </button>
         </div>

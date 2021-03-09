@@ -1,10 +1,15 @@
 @mixin buttons () {
     align-items: center;
-    background-color: #fff;
     box-shadow: 0px 0px 4px rgba(0, 0, 0, 0.15);
     display: flex;
     justify-content: center;
     width: 50%;
+    height: 50px;
+    font-size: 24px;
+    border: none;
+    padding: 0;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
 }
 
 .QuestionWidgetControl {
@@ -17,17 +22,25 @@
         padding-bottom: 10px;
         width: 100%;
     }
+
+    &__buttons {
+        display: flex;
+        background-color: #fff;
+        border-radius: 10px
+    }
+
     &__confirm {
-        @include buttons();
-        color: linear-gradient(90deg, #37D9BC 0%, #44D937 100%);
         border-top-left-radius: 10px;
         border-bottom-left-radius: 10px;
         border-right:  2px solid #05051d;
-    }
-    &__decline {
+        background: -webkit-linear-gradient(90deg, #37D9BC 0%, #44D937 100%);
         @include buttons();
-        color: linear-gradient(90deg, #CE25CA 0%, #EA0E4E 97.37%);
+    }
+
+    &__decline {
         border-top-right-radius: 10px;
         border-bottom-right-radius: 10px;
+        background: -webkit-linear-gradient(90deg, #CE25CA 0%, #EA0E4E 97.37%);
+        @include buttons();
     }
 }

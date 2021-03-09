@@ -1,12 +1,7 @@
 import React, { memo, useCallback, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { AppLayout } from '@layouts';
-import {
-  SwipeUpWidget,
-  TextWidget,
-  SliderWidget,
-  MATERIAL_ICONS
-} from '@pages/EditorPage/_components/widgets';
+import { SwipeUpWidget, TextWidget, SliderWidget, QuestionWidget, MATERIAL_ICONS } from '@pages';
 import { getArrayOfNumbers } from '@utils';
 import { pages } from './_constants';
 import { WidgetThemes } from '../EditorPage/_components/widgets/_components/WidgetThemes';
@@ -78,16 +73,17 @@ const SliderWidgetWrapper = () => {
   const [value, setValue] = useState(50);
   const [params, setParams] = useState({
     color: 'white',
-    emoji: {
-      colons: ':slightly_smiling_face:',
-      emoticons: (3)[(':)', '(:', ':-)')],
-      id: 'slightly_smiling_face',
-      name: 'Slightly Smiling Face',
-      native: '🙂',
-      short_names: ['slightly_smiling_face'],
-      skin: null,
-      unified: '1f642'
-    },
+    emoji: '🙂',
+    // : {
+    //   colons: ':slightly_smiling_face:',
+    //   emoticons: (3)[(':)', '(:', ':-)')],
+    //   id: 'slightly_smiling_face',
+    //   name: 'Slightly Smiling Face',
+    //   native: '🙂',
+    //   short_names: ['slightly_smiling_face'],
+    //   skin: null,
+    //   unified: '1f642'
+    // },
     text: 'default text'
   });
 
@@ -113,6 +109,28 @@ const WidgetThemesWrapper = () => {
   return <WidgetThemes selectedColor={value} onChange={handleChange} />;
 };
 
+const QuestionWidgetWrapper = ({ isEditor }: any) => {
+  const [selected, seSelected] = useState();
+  const [params, setParams] = useState({
+    question: 'question',
+    confirm: 'Yes',
+    decline: 'No'
+  });
+
+  const handleChange = useCallback((value) => seSelected(value), []);
+  const handleChangeParams = useCallback((newValue) => setParams(newValue), []);
+
+  return (
+    <QuestionWidget
+      isEditor={isEditor}
+      params={params}
+      value={selected}
+      onChange={handleChange}
+      onChangeParams={handleChangeParams}
+    />
+  );
+};
+
 export const HomePage = memo(() => (
   <AppLayout center>
     <nav>
@@ -131,21 +149,43 @@ export const HomePage = memo(() => (
     <br />
     <br />
     <br />
-    <SwipeUpWrapper />
-    <br />
-    <br />
-    <br />
-    <br />
-    <br />
-    <TextWidgetWrapper />
 
-    <br />
-    <br />
-    <br />
-    <br />
-    <br />
-    <SliderWidgetWrapper />
+    <div
+      style={{
+        display: 'flex',
+        width: '100%',
+        marginBottom: '30px',
+        justifyContent: 'space-around'
+      }}
+    >
+      <div>
+        <QuestionWidgetWrapper />
+      </div>
+      <div>
+        <QuestionWidgetWrapper isEditor />
+      </div>
+      <div>
+        <TextWidgetWrapper />
+      </div>
+    </div>
 
-    <WidgetThemesWrapper />
+    <div
+      style={{
+        display: 'flex',
+        width: '100%',
+        marginBottom: '30px',
+        justifyContent: 'space-around'
+      }}
+    >
+      <div>
+        <SliderWidgetWrapper />
+      </div>
+      <div>
+        <WidgetThemesWrapper />
+      </div>
+      <div>
+        <SwipeUpWrapper />
+      </div>
+    </div>
   </AppLayout>
 ));

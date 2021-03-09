@@ -5,7 +5,7 @@ import cn from 'classnames';
 import { Route, Switch, withRouter } from 'react-router-dom';
 import { SETTINGS_ACCOUNTS_ROUTE, SETTINGS_ROUTE, SETTINGS_TEAM_ROUTE } from '@constants';
 import { settingsPageTabs } from './_constants';
-import { Tabs } from './_components/Tabs';
+import { Tabs } from '../../custom/Tabs';
 import { TeamTab } from './_components/TeamTab';
 import { AccountsTabs } from './_components/AccountsTabs';
 import './SettingsPage.scss';

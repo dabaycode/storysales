@@ -12,7 +12,7 @@ import {
   SDKInstructionPage
 } from '@pages';
 import './assets/scss/bootstrap.scss';
-import './assets/scss-my/app.scss';
+// import './assets/scss-my/app.scss';
 
 export const App = () => (
   <Router>

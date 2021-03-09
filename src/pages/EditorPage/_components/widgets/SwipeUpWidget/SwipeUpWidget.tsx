@@ -6,8 +6,8 @@ import { SwipeUpWidgetParamsType } from './_types';
 // const CLASS_NAME = 'SwipeUpWidget';
 
 type PropsType = {
-  fontFamilies: any;
-  fontSizes: any;
+  fontFamilies?: any;
+  fontSizes?: any;
   isEditor?: boolean;
   onChangeParams: (params: SwipeUpWidgetParamsType) => void;
   params: SwipeUpWidgetParamsType;

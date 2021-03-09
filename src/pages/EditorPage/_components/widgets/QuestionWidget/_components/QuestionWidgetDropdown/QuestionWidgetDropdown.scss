@@ -1,1 +1,12 @@
-.QuestionWidgetDropdown {}
+.QuestionWidgetDropdown {
+    
+    &__line {
+        
+    }
+    &__input {
+        box-sizing: border-box;
+        &--half {
+            width: 50%;
+        }
+    }
+}
