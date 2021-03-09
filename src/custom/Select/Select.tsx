@@ -1,25 +1,24 @@
-import React from 'react';
+import React, { useMemo } from 'react';
 import cn from 'classnames';
-import { Tab } from './_components';
+import { Drop } from '@pages';
+import { SelectButton, SelectDropdown } from './_components';
 import './Select.scss';
 
-type TabType = {
-  id: string;
-  text: string;
-};
-
 type PropsType = {
-  tabs: Array<TabType>;
-  activeTab: string;
+  value: any;
   onChange: (params: any) => void;
 };
 
 const CLASS_NAME = 'Select';
 
-export const Select = ({ tabs, activeTab, onChange }: PropsType) => (
-  <div className={cn(CLASS_NAME)}>
-    {tabs.map(({ id, text }) => (
-      <Tab activeTab={activeTab} id={id} key={id} text={text} onChangeTab={onChange} />
-    ))}
-  </div>
-);
+export const Select = ({ value: { id, label }, onChange }: PropsType) => {
+  const control = useMemo(() => <SelectButton text={label} />, [label]);
+
+  const dropdown = useMemo(() => <SelectDropdown onChange={onChange} />, []);
+
+  return (
+    <div className={cn(CLASS_NAME)}>
+      <Drop control={control} dropdown={dropdown} />
+    </div>
+  );
+};

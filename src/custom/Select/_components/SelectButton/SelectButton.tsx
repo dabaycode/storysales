@@ -1,28 +1,15 @@
-import React, { useCallback } from 'react';
+import React from 'react';
 import cn from 'classnames';
 import './SelectButton.scss';
 
 type PropsType = {
-  id: string;
-  text: string;
-  activeTab: string;
-  onChangeTab: (params: any) => void;
+  text?: string;
 };
 
 const CLASS_NAME = 'SelectButton';
 
-export const SelectButton = ({ id, text, activeTab, onChangeTab }: PropsType) => {
-  const handleChange = useCallback(() => {
-    onChangeTab({ id });
-  }, [id, onChangeTab]);
-
-  return (
-    <button
-      className={cn(CLASS_NAME, { [`${CLASS_NAME}--active`]: activeTab === id })}
-      type="button"
-      onClick={handleChange}
-    >
-      {text}
-    </button>
-  );
-};
+export const SelectButton = ({ text }: PropsType) => (
+  <button className={cn(CLASS_NAME)} type="button">
+    {text}
+  </button>
+);

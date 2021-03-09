@@ -3,18 +3,18 @@ import cn from 'classnames';
 import './SelectDropdown.scss';
 
 type PropsType = {
-  id: string;
-  text: string;
-  activeTab: string;
-  onChangeTab: (params: any) => void;
+  id?: string;
+  text?: string;
+  activeTab?: string;
+  onChange: (params: any) => void;
 };
 
 const CLASS_NAME = 'SelectDropdown';
 
-export const SelectDropdown = ({ id, text, activeTab, onChangeTab }: PropsType) => {
+export const SelectDropdown = ({ id, text, activeTab, onChange }: PropsType) => {
   const handleChange = useCallback(() => {
-    onChangeTab({ id });
-  }, [id, onChangeTab]);
+    onChange({ id });
+  }, [id, onChange]);
 
   return (
     <button
