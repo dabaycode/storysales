@@ -1,6 +1,8 @@
 import React, { memo, useCallback } from 'react';
 import cn from 'classnames';
-import { Input, Select } from '@components';
+// import { Input, Select } from '@components';
+import { Input } from '@components';
+import { Select } from '@custom';
 import {
   BoxContainerWidgetSettings,
   BoxLineWidgetSettings,

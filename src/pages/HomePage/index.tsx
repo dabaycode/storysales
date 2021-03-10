@@ -7,13 +7,16 @@ import { Select } from '@custom';
 import { pages } from './_constants';
 import { WidgetThemes } from '../EditorPage/_components/widgets/_components/WidgetThemes';
 
-const fontFamilies = ['Roboto', 'Arial', 'Calibry', 'Imact', 'Lobster'];
-const fontSizes = [8, 10, 12, 14, 16, 18, 24, 30, 36, 48, 60, 72];
+const fontFamilies = ['Roboto', 'Arial', 'Calibry', 'Imact', 'Lobster'].map((i) => ({
+  id: i,
+  label: i
+}));
+const fontSizes = [8, 10, 12, 14, 16, 18, 24, 30, 36, 48, 60, 72].map((i) => ({ id: i, label: i }));
 const opacities = getArrayOfNumbers({
   length: 101,
   isStrings: true,
   postfix: '%'
-});
+}).map((i) => ({ id: i, label: i }));
 
 const SwipeUpWrapper = () => {
   const [params, setParams] = useState({
@@ -139,9 +142,10 @@ const SelectWrapper = () => {
 
   return (
     <Select
-      options={fontFamilies.map((i) => ({ id: i, label: i }))}
+      fieldName="Select option"
+      options={fontFamilies}
       placeholder="Select option"
-      value={selected}
+      selected={selected}
       onChange={handleChange}
     />
   );

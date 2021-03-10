@@ -5,6 +5,7 @@ import './SelectDropdownItem.scss';
 
 type PropsType = {
   selectedId?: string;
+  fieldName: string;
   option: SelectOptionType;
   onChange: (params: any) => void;
 };
@@ -13,15 +14,16 @@ const CLASS_NAME = 'SelectDropdownItem';
 
 export const SelectDropdownItem = ({
   selectedId = '',
+  fieldName,
   option,
   option: { id, label },
   onChange
 }: PropsType) => {
   const handleChange = useCallback(
     (event) => {
-      onChange({ event, value: option });
+      onChange({ event, value: option, fieldName });
     },
-    [option, onChange]
+    [fieldName, option, onChange]
   );
 
   return (

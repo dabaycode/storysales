@@ -1,6 +1,8 @@
 import React, { memo, useCallback } from 'react';
 import cn from 'classnames';
-import { Select, Button, SwitchButton } from '@components';
+import { Select } from '@custom';
+import { Button, SwitchButton } from '@components';
+// import { Select, Button, SwitchButton } from '@components';
 import { BoxContainerWidgetSettings } from '../../../_components/BoxContainerWidgetSettings';
 import { BoxLineWidgetSettings } from '../../../_components/BoxLineWidgetSettings';
 import './TextWidgetDropdown.scss';
@@ -101,7 +103,7 @@ export const TextWidgetDropdown = memo(
             />
             <Select
               fieldName="opacity"
-              iconName="opacity"
+              // iconName="opacity"
               options={opacities}
               selected={opacity}
               onChange={handleChange}

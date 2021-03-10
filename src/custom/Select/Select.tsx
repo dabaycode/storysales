@@ -6,7 +6,8 @@ import './Select.scss';
 import { SelectOptionType } from './_types';
 
 type PropsType = {
-  value?: any;
+  selected?: any;
+  fieldName: string;
   placeholder?: string;
   options: Array<SelectOptionType>;
   onChange: (params: any) => void;
@@ -15,7 +16,8 @@ type PropsType = {
 const CLASS_NAME = 'Select';
 
 export const Select = ({
-  value: { id, label } = {},
+  selected: { id, label } = {},
+  fieldName,
   placeholder,
   options,
   onChange
@@ -26,11 +28,11 @@ export const Select = ({
   ]);
 
   const dropdown = useMemo(
-    () => <SelectDropdown options={options} selectedId={id} onChange={onChange} />,
-    [id, options, onChange]
+    () => (
+      <SelectDropdown fieldName={fieldName} options={options} selectedId={id} onChange={onChange} />
+    ),
+    [id, fieldName, options, onChange]
   );
-  console.clear();
-  console.log('options', options);
 
   return (
     <div className={cn(CLASS_NAME)}>

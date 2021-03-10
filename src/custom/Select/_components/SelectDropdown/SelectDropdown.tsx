@@ -5,6 +5,7 @@ import { SelectOptionType } from '../../_types';
 import { SelectDropdownItem } from './SelectDropdownItem';
 
 type PropsType = {
+  fieldName: string;
   selectedId?: string;
   options: Array<SelectOptionType>;
   onChange: (params: any) => void;
@@ -12,10 +13,11 @@ type PropsType = {
 
 const CLASS_NAME = 'SelectDropdown';
 
-export const SelectDropdown = ({ selectedId = '', options, onChange }: PropsType) => (
+export const SelectDropdown = ({ fieldName, selectedId = '', options, onChange }: PropsType) => (
   <div className={cn(CLASS_NAME)}>
     {options.map((option: SelectOptionType) => (
       <SelectDropdownItem
+        fieldName={fieldName}
         key={option.id}
         option={option}
         selectedId={selectedId}
