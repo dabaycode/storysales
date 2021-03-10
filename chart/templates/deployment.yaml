@@ -31,11 +31,6 @@ spec:
             - name: http
               containerPort: 8080
               protocol: TCP
-          envFrom:
-          - configMapRef:
-              name: {{ .Values.configmaps.name }}
-          - secretRef:
-              name: {{ .Values.secret.name }}
           resources:
             {{- toYaml .Values.resources | nindent 12 }}
       imagePullSecrets:
