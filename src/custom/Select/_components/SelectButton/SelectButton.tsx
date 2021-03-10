@@ -1,15 +1,20 @@
 import React from 'react';
 import cn from 'classnames';
 import './SelectButton.scss';
+import { SelectArrowIcon } from '../SelectArrowIcon';
 
 type PropsType = {
   text?: string;
+  placeholder?: string;
 };
 
 const CLASS_NAME = 'SelectButton';
 
-export const SelectButton = ({ text }: PropsType) => (
+export const SelectButton = ({ text = '', placeholder = '' }: PropsType) => (
   <button className={cn(CLASS_NAME)} type="button">
-    {text}
+    <span className={cn(`${CLASS_NAME}__text`)}>{text || placeholder}</span>
+    <span className={cn(`${CLASS_NAME}__arrow`)}>
+      <SelectArrowIcon />
+    </span>
   </button>
 );

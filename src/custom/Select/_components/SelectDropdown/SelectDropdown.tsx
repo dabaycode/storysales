@@ -1,28 +1,26 @@
-import React, { useCallback } from 'react';
+import React from 'react';
 import cn from 'classnames';
 import './SelectDropdown.scss';
+import { SelectOptionType } from '../../_types';
+import { SelectDropdownItem } from './SelectDropdownItem';
 
 type PropsType = {
-  id?: string;
-  text?: string;
-  activeTab?: string;
+  selectedId?: string;
+  options: Array<SelectOptionType>;
   onChange: (params: any) => void;
 };
 
 const CLASS_NAME = 'SelectDropdown';
 
-export const SelectDropdown = ({ id, text, activeTab, onChange }: PropsType) => {
-  const handleChange = useCallback(() => {
-    onChange({ id });
-  }, [id, onChange]);
-
-  return (
-    <button
-      className={cn(CLASS_NAME, { [`${CLASS_NAME}--active`]: activeTab === id })}
-      type="button"
-      onClick={handleChange}
-    >
-      {text}
-    </button>
-  );
-};
+export const SelectDropdown = ({ selectedId = '', options, onChange }: PropsType) => (
+  <div className={cn(CLASS_NAME)}>
+    {options.map((option: SelectOptionType) => (
+      <SelectDropdownItem
+        key={option.id}
+        option={option}
+        selectedId={selectedId}
+        onChange={onChange}
+      />
+    ))}
+  </div>
+);

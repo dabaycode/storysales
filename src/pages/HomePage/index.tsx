@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { AppLayout } from '@layouts';
 import { SwipeUpWidget, TextWidget, SliderWidget, QuestionWidget, MATERIAL_ICONS } from '@pages';
 import { getArrayOfNumbers } from '@utils';
+import { Select } from '@custom';
 import { pages } from './_constants';
 import { WidgetThemes } from '../EditorPage/_components/widgets/_components/WidgetThemes';
 
@@ -131,6 +132,21 @@ const QuestionWidgetWrapper = ({ isEditor }: any) => {
   );
 };
 
+const SelectWrapper = () => {
+  const [selected, seSelected] = useState();
+
+  const handleChange = useCallback(({ value }) => seSelected(value), []);
+
+  return (
+    <Select
+      options={fontFamilies.map((i) => ({ id: i, label: i }))}
+      placeholder="Select option"
+      value={selected}
+      onChange={handleChange}
+    />
+  );
+};
+
 export const HomePage = memo(() => (
   <AppLayout center>
     <nav>
@@ -165,7 +181,7 @@ export const HomePage = memo(() => (
         <QuestionWidgetWrapper isEditor />
       </div>
       <div>
-        <TextWidgetWrapper />
+        <SelectWrapper />
       </div>
     </div>
 
@@ -185,6 +201,7 @@ export const HomePage = memo(() => (
       </div>
       <div>
         <SwipeUpWrapper />
+        <TextWidgetWrapper />
       </div>
     </div>
   </AppLayout>
