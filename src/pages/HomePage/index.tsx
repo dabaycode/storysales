@@ -152,6 +152,32 @@ const SelectWrapper = () => {
   );
 };
 
+const RectangleWrapper = ({ isEditor, isStory }: any) => {
+  const [params, setParams] = useState({
+    question: 'question',
+    confirm: 'Yes',
+    decline: 'No'
+  });
+
+  const handleChangeParams = useCallback((newValue) => setParams(newValue), []);
+
+  return (
+    <RectangleWidget
+      isEditor={isEditor}
+      isStory={isStory}
+      params={params}
+      onChangeParams={handleChangeParams}
+    />
+  );
+};
+
+const style = {
+  display: 'flex',
+  width: '100%',
+  marginBottom: '30px',
+  justifyContent: 'space-around'
+};
+
 export const HomePage = memo(() => (
   <AppLayout center>
     <nav>
@@ -171,14 +197,19 @@ export const HomePage = memo(() => (
     <br />
     <br />
 
-    <div
-      style={{
-        display: 'flex',
-        width: '100%',
-        marginBottom: '30px',
-        justifyContent: 'space-around'
-      }}
-    >
+    <div style={style}>
+      <div>
+        <RectangleWrapper />
+      </div>
+      <div>
+        <RectangleWrapper isEditor />
+      </div>
+      <div>
+        <RectangleWrapper isStory />
+      </div>
+    </div>
+
+    <div style={style}>
       <div>
         <QuestionWidgetWrapper />
       </div>
@@ -190,14 +221,7 @@ export const HomePage = memo(() => (
       </div>
     </div>
 
-    <div
-      style={{
-        display: 'flex',
-        width: '100%',
-        marginBottom: '30px',
-        justifyContent: 'space-around'
-      }}
-    >
+    <div style={style}>
       <div>
         <SliderWidgetWrapper />
       </div>
@@ -210,14 +234,7 @@ export const HomePage = memo(() => (
         <TextWidgetWrapper />
       </div>
 
-      <div
-        style={{
-          display: 'flex',
-          width: '100%',
-          marginBottom: '30px',
-          justifyContent: 'space-around'
-        }}
-      >
+      <div style={style}>
         <div>
           <SwipeUpWrapper />
         </div>

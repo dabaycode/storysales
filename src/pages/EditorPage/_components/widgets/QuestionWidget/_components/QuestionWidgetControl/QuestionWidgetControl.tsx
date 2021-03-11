@@ -44,8 +44,8 @@ export const QuestionWidgetControl = memo(
         <div className={cn(`${CLASS_NAME}__question`)}>{question}</div>
         <div className={cn(`${CLASS_NAME}__buttons`)}>
           <button
-            className={cn(`${CLASS_NAME}__confirm`, `${CLASS_NAME}__button`, {
-              [`${CLASS_NAME}__button--isActive`]: value === 'confirm'
+            className={cn(`${CLASS_NAME}__confirm`, {
+              [`${CLASS_NAME}__confirm--isActive`]: value === 'confirm'
             })}
             id="confirm"
             type="button"
@@ -54,8 +54,8 @@ export const QuestionWidgetControl = memo(
             {confirm}
           </button>
           <button
-            className={cn(`${CLASS_NAME}__decline`, `${CLASS_NAME}__button`, {
-              [`${CLASS_NAME}__button--isActive`]: value === 'decline'
+            className={cn(`${CLASS_NAME}__decline`, {
+              [`${CLASS_NAME}__decline--isActive`]: value === 'decline'
             })}
             id="decline"
             type="button"
