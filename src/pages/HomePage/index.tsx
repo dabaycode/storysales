@@ -4,8 +4,8 @@ import { AppLayout } from '@layouts';
 import { SwipeUpWidget, TextWidget, SliderWidget, QuestionWidget, MATERIAL_ICONS } from '@pages';
 import { getArrayOfNumbers } from '@utils';
 import { Select } from '@custom';
+import { RectangleWidget, WidgetThemes } from '../EditorPage/_components/widgets';
 import { pages } from './_constants';
-import { WidgetThemes } from '../EditorPage/_components/widgets/_components/WidgetThemes';
 
 const fontFamilies = ['Roboto', 'Arial', 'Calibry', 'Imact', 'Lobster'].map((i) => ({
   id: i,
@@ -16,7 +16,7 @@ const opacities = getArrayOfNumbers({
   length: 101,
   isStrings: true,
   postfix: '%'
-}).map((i) => ({ id: i, label: i }));
+});
 
 const SwipeUpWrapper = () => {
   const [params, setParams] = useState({

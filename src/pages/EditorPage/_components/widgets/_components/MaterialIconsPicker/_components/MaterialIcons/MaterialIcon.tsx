@@ -1,7 +1,7 @@
 import React, { memo, useCallback, useMemo } from 'react';
 import cn from 'classnames';
-import { MaterialIconChangeType } from './_types';
 import { MATERIAL_ICONS } from '../../_constants';
+import { MaterialIconChangeType } from './_types';
 import './MaterialIcon.scss';
 
 const CLASS_NAME = 'MaterialIcon';

@@ -1,9 +1,9 @@
 import React, { memo, useCallback, useMemo, useState } from 'react';
 import cn from 'classnames';
-import { Button } from '@components';
 import { ButtonGroup } from 'reactstrap';
-import { ClickMeWidgetTextSettings, ClickMeWidgetColorSettings } from './_components';
+import { Button } from '@components';
 import { BoxContainerWidgetSettings, BoxLineWidgetSettings } from '../../../_components';
+import { ClickMeWidgetTextSettings, ClickMeWidgetColorSettings } from './_components';
 
 const CLASS_NAME = 'ClickMeWidgetSettings';
 

@@ -1,8 +1,8 @@
 import React, { memo } from 'react';
 import { Drop } from '@custom';
+import { ReadOnlyWidgetControl } from '../_components';
 import { SwipeUpWidgetControl, SwipeUpWidgetDropdown } from './_components';
 import { SwipeUpWidgetParamsType } from './_types';
-import { ReadOnlyWidgetControl } from '../_components';
 
 // const CLASS_NAME = 'SwipeUpWidget';
 

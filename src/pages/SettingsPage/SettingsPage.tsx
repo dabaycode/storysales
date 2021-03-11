@@ -1,14 +1,14 @@
 import React, { useCallback, useState } from 'react';
-import { Header, HeaderButton } from '@components';
-import { AppLayout } from '@layouts';
 import cn from 'classnames';
 import { Route, Switch, withRouter } from 'react-router-dom';
+import { Header, HeaderButton } from '@components';
+import './SettingsPage.scss';
+import { AppLayout } from '@layouts';
 import { SETTINGS_ACCOUNTS_ROUTE, SETTINGS_ROUTE, SETTINGS_TEAM_ROUTE } from '@constants';
-import { settingsPageTabs } from './_constants';
 import { Tabs } from '../../custom/Tabs';
+import { settingsPageTabs } from './_constants';
 import { TeamTab } from './_components/TeamTab';
 import { AccountsTabs } from './_components/AccountsTabs';
-import './SettingsPage.scss';
 
 // export const TabPane = ({
 //   className = '',

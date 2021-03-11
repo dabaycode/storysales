@@ -1,7 +1,7 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { Calendar, Input } from '@components';
 import { FormGroup } from 'reactstrap';
 import Label from 'reactstrap/lib/Label';
+import { Calendar, Input } from '@components';
 import './Datepicker.scss';
 
 const CLASS_NAME = 'Datepicker';

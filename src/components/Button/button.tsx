@@ -50,8 +50,6 @@ export const Button = ({
   const validOnlyIcon = hasIcon && (onlyIcon || !hasText);
   const validWithIcon = hasIcon && hasText && !onlyIcon;
 
-  console.log(color);
-
   const buttonClasses = cn(
     'text-truncate d-inline-flex align-items-center justify-content-center position-relative flex-nowrap py-0',
     {

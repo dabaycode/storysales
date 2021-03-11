@@ -4,16 +4,19 @@ import { Input } from '@components';
 import { BoxContainerWidgetSettings, ColorPicker } from '../../../_components';
 import { RectangleWidgetChangeParamsType, RectangleWidgetParamsType } from '../../_types';
 import './RectangleWidgetDropdown.scss';
+import { Select } from '@custom';
 
 const CLASS_NAME = 'RectangleWidgetDropdown';
 
 type PropsType = {
+  opacities: any;
   onChange: RectangleWidgetChangeParamsType;
   params: RectangleWidgetParamsType;
 };
 
 export const RectangleWidgetDropdown = memo(
   ({
+    opacities,
     params,
     params: { fillColor, fillOpacity, strokeColor, strokeOpacity },
     onChange
@@ -39,6 +42,14 @@ export const RectangleWidgetDropdown = memo(
             value={question}
             onChange={handleChange}
           /> */}
+
+          <Select
+            fieldName="fillOpacity"
+            // iconName="opacity"
+            options={opacities}
+            selected={fillOpacity}
+            onChange={handleChange}
+          />
         </div>
         <div className={cn(`${CLASS_NAME}__line`)}>
           <ColorPicker color={strokeColor} fieldName="color" onChange={handleChange} />

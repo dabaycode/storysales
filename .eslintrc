@@ -4,6 +4,11 @@
     "react-app",
     "prettier"
   ],
+  "plugins": [
+    "import",
+    "react-hooks",
+    "prettier"
+  ],
   "parserOptions": {
     "ecmaVersion": 2018, // Allows for the parsing of modern ECMAScript features
     "sourceType": "module" // Allows for the use of imports
@@ -24,6 +29,19 @@
     "import/extensions": ["error", "never"],
     "import/no-unresolved": 0,
     "import/no-extraneous-dependencies": ["error", {"devDependencies": true}],
+    "import/order": [ // https://github.com/benmosher/eslint-plugin-import/blob/master/docs/rules/order.md
+      "error", 
+      { 
+        "newlines-between": "never",
+        "groups": [
+          "builtin", "external", "internal", "parent", "sibling", "index"
+        ]
+        // "alphabetize": {"order": "asc", "caseInsensitive": true},
+        // "pathGroups": [
+        //   {"pattern": "@components", "group": "internal"}
+        // ]
+      }
+    ],
     "react/require-default-props": 0,
     "react/destructuring-assignment": 0,
     "react/jsx-props-no-spreading": 0,
@@ -61,14 +79,10 @@
           ["@layouts", "./src/layouts"],
           ["@pages", "./src/pages"],
           ["@utils", "./src/utils"],
-          ["@/", "./src/"],
+          ["@", "./src"]
         ],
-        "extensions": [".ts", ".js", ".jsx", ".json"]
+        "extensions": [".ts", ".js", ".jsx", ".tsx", ".json"]
       }
     }
-  },
-  "plugins": [
-    "react-hooks",
-    "prettier"
-  ]
+  }
 }

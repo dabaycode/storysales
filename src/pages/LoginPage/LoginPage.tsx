@@ -1,9 +1,9 @@
 import React, { useCallback } from 'react';
+import { observer } from 'mobx-react';
+import { withRouter } from 'react-router-dom';
 import { AuthLayout } from '@layouts';
 // import { authStore } from '_store';
-import { observer } from 'mobx-react';
 import { LOGIN_ROUTE } from '@constants';
-import { withRouter } from 'react-router-dom';
 import { LoginForm } from './_components';
 
 const Footer = () => (
