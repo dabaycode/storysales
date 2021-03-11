@@ -1,10 +1,10 @@
 import React from 'react';
 
 type PropsType = {
-  className: string;
+  className?: string;
 };
 
-export const TextWidgetIcon = ({ className }: PropsType) => (
+export const TextWidgetIcon = ({ className = '' }: PropsType) => (
   <svg
     className={className}
     fill="none"

@@ -3,7 +3,7 @@ import React, { memo, useCallback, useMemo } from 'react';
 import { SketchPicker } from 'react-color';
 import { Button } from '@components';
 // import './ColorPicker.scss';
-import { Drop } from '../Drop';
+import { Drop } from '../../../../../../custom/Drop';
 
 // const CLASS_NAME = 'ColorPicker';
 

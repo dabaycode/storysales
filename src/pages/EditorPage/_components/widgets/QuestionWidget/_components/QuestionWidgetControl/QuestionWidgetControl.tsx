@@ -7,7 +7,6 @@ const CLASS_NAME = 'QuestionWidgetControl';
 
 type PropsType = {
   value?: 'confirm' | 'decline' | '';
-  isReadOnly?: boolean;
   params: QuestionWidgetParamsType;
   onChange?: (params: any) => void;
 };
@@ -15,29 +14,14 @@ type PropsType = {
 export const QuestionWidgetControl = memo(
   ({
     value = '',
-    isReadOnly = false,
     params: { question = '', confirm = 'yes', decline = 'no' },
     onChange
   }: PropsType) => {
     const handleChange = ({ target }: any) => {
-      if (!isReadOnly && onChange) {
+      if (onChange) {
         onChange({ value: target.id });
       }
     };
-
-    if (isReadOnly) {
-      return (
-        <div className={cn(CLASS_NAME)}>
-          <div className={cn(`${CLASS_NAME}__question`)}>{question}</div>
-          <div className={cn(`${CLASS_NAME}__buttons`)}>
-            <div className={cn(`${CLASS_NAME}__confirm`)}>{confirm}</div>
-            <div className={cn(`${CLASS_NAME}__decline`)}>{decline}</div>
-          </div>
-        </div>
-      );
-    }
-
-    console.log(value);
 
     return (
       <div className={cn(CLASS_NAME)}>

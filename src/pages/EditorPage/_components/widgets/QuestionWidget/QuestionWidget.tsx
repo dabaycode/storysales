@@ -1,19 +1,30 @@
 import React, { memo } from 'react';
-import { Drop } from '../_components/Drop';
-import { QuestionWidgetControl, QuestionWidgetDropdown } from './_components';
+import { Drop } from '../../../../../custom/Drop';
+import {
+  QuestionWidgetControl,
+  QuestionWidgetControlReadOnly,
+  QuestionWidgetDropdown
+} from './_components';
 import { QuestionWidgetChangeParamsType, QuestionWidgetParamsType } from './_types';
 
 type PropsType = {
   value?: 'confirm' | 'decline';
   isEditor?: boolean;
-  isStory?: boolean;
+  isReadOnly?: boolean;
   onChange: (params: any) => void;
   onChangeParams: QuestionWidgetChangeParamsType;
   params: QuestionWidgetParamsType;
 };
 
 export const QuestionWidget = memo(
-  ({ isEditor = false, isStory = false, value, params, onChange, onChangeParams }: PropsType) => {
+  ({
+    isEditor = false,
+    isReadOnly = false,
+    value,
+    params,
+    onChange,
+    onChangeParams
+  }: PropsType) => {
     if (isEditor) {
       return (
         <Drop
@@ -23,11 +34,11 @@ export const QuestionWidget = memo(
       );
     }
 
-    if (isStory) {
-      return <QuestionWidgetControl params={params} value={value} onChange={onChange} />;
+    if (isReadOnly) {
+      return <QuestionWidgetControlReadOnly params={params} />;
     }
 
-    return <QuestionWidgetControl isReadOnly params={params} />;
+    return <QuestionWidgetControl params={params} value={value} onChange={onChange} />;
   }
 );
 

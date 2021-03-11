@@ -1,8 +1,8 @@
 import React, { memo, useMemo } from 'react';
 // import 'assets/scss/app.scss';
+import { Drop } from '@custom';
 import { TextWidgetControl } from './TextWidgetControl';
 import { TextWidgetDropdown } from './TextWidgetDropdown';
-import { Drop } from '../../_components/Drop';
 
 // const CLASS_NAME = 'TextWidgetEditorMode';
 

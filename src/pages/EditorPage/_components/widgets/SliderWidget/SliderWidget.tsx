@@ -1,5 +1,5 @@
 import React, { memo } from 'react';
-import { Drop } from '../_components/Drop';
+import { Drop } from '@custom';
 import { SliderWidgetControl, SliderWidgetDropdown } from './_components';
 import { SliderWidgetParamsType } from './_types';
 

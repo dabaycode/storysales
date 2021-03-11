@@ -1,33 +1,43 @@
 import React, { memo } from 'react';
-import { Drop } from '../_components/Drop';
-import { QuestionWidgetControl, QuestionWidgetDropdown } from './_components';
-import { QuestionWidgetChangeParamsType, QuestionWidgetParamsType } from './_types';
+import { Drop } from '@custom';
+import { ReadOnlyWidgetControl } from '@pages';
+import { RectangleWidgetControl, RectangleWidgetDropdown } from './_components';
+import { RectangleWidgetChangeParamsType, RectangleWidgetParamsType } from './_types';
 
 type PropsType = {
   value?: 'confirm' | 'decline';
+  title?: string;
   isEditor?: boolean;
-  isStory?: boolean;
+  isReadOnly?: boolean;
   onChange: (params: any) => void;
-  onChangeParams: QuestionWidgetChangeParamsType;
-  params: QuestionWidgetParamsType;
+  onChangeParams: RectangleWidgetChangeParamsType;
+  params: RectangleWidgetParamsType;
 };
 
 export const RectangleWidget = memo(
-  ({ isEditor = false, isStory = false, value, params, onChange, onChangeParams }: PropsType) => {
+  ({
+    title = '',
+    isEditor = false,
+    isReadOnly = false,
+    value,
+    params,
+    onChange,
+    onChangeParams
+  }: PropsType) => {
     if (isEditor) {
       return (
         <Drop
-          control={<QuestionWidgetControl params={params} value={value} />}
-          dropdown={<QuestionWidgetDropdown params={params} onChange={onChangeParams} />}
+          control={<RectangleWidgetControl params={params} value={value} />}
+          dropdown={<RectangleWidgetDropdown params={params} onChange={onChangeParams} />}
         />
       );
     }
 
-    if (isStory) {
-      return <QuestionWidgetControl params={params} value={value} onChange={onChange} />;
+    if (isReadOnly) {
+      return <ReadOnlyWidgetControl iconType="rectangle" text={title} />;
     }
 
-    return <QuestionWidgetControl isReadOnly params={params} />;
+    return <RectangleWidgetControl params={params} onChange={onChange} />;
   }
 );
 

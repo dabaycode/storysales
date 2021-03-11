@@ -1,7 +1,8 @@
 import React, { memo } from 'react';
-import { Drop } from '../_components/Drop';
+import { Drop } from '@custom';
 import { SwipeUpWidgetControl, SwipeUpWidgetDropdown } from './_components';
 import { SwipeUpWidgetParamsType } from './_types';
+import { ReadOnlyWidgetControl } from '../_components';
 
 // const CLASS_NAME = 'SwipeUpWidget';
 
@@ -9,12 +10,20 @@ type PropsType = {
   fontFamilies?: any;
   fontSizes?: any;
   isEditor?: boolean;
+  isReadOnly?: boolean;
   onChangeParams: (params: SwipeUpWidgetParamsType) => void;
   params: SwipeUpWidgetParamsType;
 };
 
 export const SwipeUpWidget = memo(
-  ({ isEditor = false, params, fontFamilies, fontSizes, onChangeParams }: PropsType) => {
+  ({
+    isEditor = false,
+    isReadOnly = false,
+    params,
+    fontFamilies,
+    fontSizes,
+    onChangeParams
+  }: PropsType) => {
     if (isEditor) {
       return (
         <Drop
@@ -31,7 +40,11 @@ export const SwipeUpWidget = memo(
       );
     }
 
-    return <SwipeUpWidgetControl isReadOnly params={params} />;
+    if (isReadOnly) {
+      return <ReadOnlyWidgetControl iconType="swipe-up" text={params.text} />;
+    }
+
+    return <SwipeUpWidgetControl params={params} />;
   }
 );
 

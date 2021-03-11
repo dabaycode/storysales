@@ -1,5 +1,4 @@
 import React from 'react';
-import PropTypes from 'prop-types';
 import cn from 'classnames';
 import {
   IconGoogle,
@@ -48,7 +47,7 @@ import {
   IconAlignRight
 } from './icons/index';
 
-const icons = {
+const icons: any = {
   google: IconGoogle,
   view: IconView,
   token: IconToken,
@@ -79,11 +78,11 @@ const icons = {
   check: IconCheckCircle
 };
 
-const flagIcons = {
+const flagIcons: any = {
   ru: IconFlagRu
 };
 
-const editorIcons = {
+const editorIcons: any = {
   'text-1': IconText1,
   'text-2': IconText2,
   lightning: IconLightning,
@@ -115,13 +114,13 @@ const editorIcons = {
   // thumb-down
 };
 
-const variants = {
+const variants: any = {
   DEFAULT: 'default',
   FLAG: 'flag',
   EDITOR: 'editor'
 };
 
-const fillIcons = [
+const fillIcons: any = [
   'url',
   'copy',
   'chart',
@@ -139,7 +138,7 @@ const fillIcons = [
   'unsplash',
   'add'
 ];
-const strokeIcons = [
+const strokeIcons: any = [
   'align-center',
   'align-left',
   'align-right',
@@ -167,7 +166,13 @@ const strokeIcons = [
   'view'
 ];
 
-export const Icon = ({ name, variant, className }) => {
+type PropTypes = {
+  name: string;
+  className?: string;
+  variant?: string;
+};
+
+export const Icon = ({ name, variant = variants.DEFAULT, className }: PropTypes) => {
   const nameClassName = !!name && `icon-${name}`;
   const strokeClassName = strokeIcons.includes(name) && 'stroke-current';
   const fillClassName = fillIcons.includes(name) && 'fill-current';
@@ -193,15 +198,4 @@ export const Icon = ({ name, variant, className }) => {
   );
 
   return <>{IconSVG && <IconSVG className={iconClasses} />}</>;
-};
-
-Icon.propTypes = {
-  name: PropTypes.string.isRequired,
-  className: PropTypes.string,
-  variant: PropTypes.string
-};
-
-Icon.defaultProps = {
-  className: '',
-  variant: variants.DEFAULT
 };

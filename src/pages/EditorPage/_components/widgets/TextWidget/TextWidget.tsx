@@ -4,6 +4,7 @@ import { TextWidgetIcon } from './_components';
 import './TextWidget.scss';
 // import 'assets/scss/app.scss';
 import { TextWidgetEditorMode } from './_components/TextWidgetEditorMode';
+import { ReadOnlyWidgetControl } from '@pages';
 
 const CLASS_NAME = 'TextWidget';
 
@@ -13,11 +14,20 @@ type PropsType = {
   fontSizes: any;
   opacities: any;
   isEditor?: boolean;
+  isReadOnly?: boolean;
   onChange: (params: any) => void;
 };
 
 export const TextWidget = memo(
-  ({ params, opacities, fontFamilies, fontSizes, isEditor = false, onChange }: PropsType) => {
+  ({
+    params,
+    opacities,
+    fontFamilies,
+    fontSizes,
+    isEditor = false,
+    isReadOnly = false,
+    onChange
+  }: PropsType) => {
     if (isEditor) {
       return (
         <TextWidgetEditorMode
@@ -28,6 +38,10 @@ export const TextWidget = memo(
           onChange={onChange}
         />
       );
+    }
+
+    if (isReadOnly) {
+      return <ReadOnlyWidgetControl icon={TextWidgetIcon} iconType="swipe-up" text={params.text} />;
     }
 
     return (
