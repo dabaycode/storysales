@@ -1,7 +1,7 @@
 import React, { memo, useCallback } from 'react';
 import cn from 'classnames';
 import { Input } from '@components';
-import { BoxContainerWidgetSettings } from '../../../_components';
+import { BoxContainerWidgetSettings, ColorPicker } from '../../../_components';
 import { RectangleWidgetChangeParamsType, RectangleWidgetParamsType } from '../../_types';
 import './RectangleWidgetDropdown.scss';
 
@@ -13,7 +13,11 @@ type PropsType = {
 };
 
 export const RectangleWidgetDropdown = memo(
-  ({ params, params: { question, confirm, decline }, onChange }: PropsType) => {
+  ({
+    params,
+    params: { fillColor, fillOpacity, strokeColor, strokeOpacity },
+    onChange
+  }: PropsType) => {
     const handleChange = useCallback(
       ({ fieldName, value }) => {
         onChange({ ...params, [fieldName]: value });
@@ -24,7 +28,9 @@ export const RectangleWidgetDropdown = memo(
     return (
       <BoxContainerWidgetSettings className="box-question">
         <div className={cn(`${CLASS_NAME}__line`)}>
-          <Input
+          <ColorPicker color={fillColor} fieldName="color" onChange={handleChange} />
+
+          {/* <Input
             className={cn(`${CLASS_NAME}__input`, 'box-textarea')}
             color="black"
             fieldName="question"
@@ -32,23 +38,10 @@ export const RectangleWidgetDropdown = memo(
             type="textarea"
             value={question}
             onChange={handleChange}
-          />
+          /> */}
         </div>
         <div className={cn(`${CLASS_NAME}__line`)}>
-          <Input
-            className={cn(`${CLASS_NAME}__input--half`)}
-            fieldName="confirm"
-            type="text"
-            value={confirm}
-            onChange={handleChange}
-          />
-          <Input
-            className={cn(`${CLASS_NAME}__input--half`)}
-            fieldName="decline"
-            type="text"
-            value={decline}
-            onChange={handleChange}
-          />
+          <ColorPicker color={strokeColor} fieldName="color" onChange={handleChange} />
         </div>
       </BoxContainerWidgetSettings>
     );

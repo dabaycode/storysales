@@ -9,7 +9,7 @@ type PropsType = {
   selected?: any;
   fieldName: string;
   placeholder?: string;
-  options: Array<SelectOptionType>;
+  options: Array<SelectOptionType | string>;
   onChange: (params: any) => void;
 };
 
