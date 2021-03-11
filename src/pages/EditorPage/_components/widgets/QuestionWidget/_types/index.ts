@@ -3,3 +3,5 @@ export type QuestionWidgetParamsType = {
   confirm: string;
   decline: string;
 };
+
+export type QuestionWidgetChangeParamsType = (params: QuestionWidgetParamsType) => void;

@@ -1,9 +1,9 @@
 import React, { useMemo } from 'react';
-import cn from 'classnames';
+// import cn from 'classnames';
 import { Drop } from '@pages';
 import { SelectButton, SelectDropdown } from './_components';
-import './Select.scss';
 import { SelectOptionType } from './_types';
+import './Select.scss';
 
 type PropsType = {
   selected?: any;
@@ -13,7 +13,7 @@ type PropsType = {
   onChange: (params: any) => void;
 };
 
-const CLASS_NAME = 'Select';
+// const CLASS_NAME = 'Select';
 
 export const Select = ({
   selected: { id, label } = {},
@@ -35,8 +35,8 @@ export const Select = ({
   );
 
   return (
-    <div className={cn(CLASS_NAME)}>
-      <Drop control={control} dropdown={dropdown} />
-    </div>
+    // <div className={cn(CLASS_NAME)}>
+    <Drop control={control} dropdown={dropdown} />
+    // </div>
   );
 };

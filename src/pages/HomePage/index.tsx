@@ -113,7 +113,7 @@ const WidgetThemesWrapper = () => {
   return <WidgetThemes selectedColor={value} onChange={handleChange} />;
 };
 
-const QuestionWidgetWrapper = ({ isEditor }: any) => {
+const QuestionWidgetWrapper = ({ isEditor, isStory }: any) => {
   const [selected, seSelected] = useState();
   const [params, setParams] = useState({
     question: 'question',
@@ -121,12 +121,13 @@ const QuestionWidgetWrapper = ({ isEditor }: any) => {
     decline: 'No'
   });
 
-  const handleChange = useCallback((value) => seSelected(value), []);
+  const handleChange = useCallback(({ value }) => seSelected(value), []);
   const handleChangeParams = useCallback((newValue) => setParams(newValue), []);
 
   return (
     <QuestionWidget
       isEditor={isEditor}
+      isStory={isStory}
       params={params}
       value={selected}
       onChange={handleChange}
@@ -185,7 +186,7 @@ export const HomePage = memo(() => (
         <QuestionWidgetWrapper isEditor />
       </div>
       <div>
-        <SelectWrapper />
+        <QuestionWidgetWrapper isStory />
       </div>
     </div>
 
@@ -205,7 +206,27 @@ export const HomePage = memo(() => (
       </div>
       <div>
         <SwipeUpWrapper />
+        <SelectWrapper />
         <TextWidgetWrapper />
+      </div>
+
+      <div
+        style={{
+          display: 'flex',
+          width: '100%',
+          marginBottom: '30px',
+          justifyContent: 'space-around'
+        }}
+      >
+        <div>
+          <SwipeUpWrapper />
+        </div>
+        <div>
+          <SelectWrapper />
+        </div>
+        <div>
+          <div />
+        </div>
       </div>
     </div>
   </AppLayout>

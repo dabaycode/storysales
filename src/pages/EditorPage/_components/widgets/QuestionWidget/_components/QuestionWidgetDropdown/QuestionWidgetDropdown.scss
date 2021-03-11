@@ -1,12 +1,13 @@
 .QuestionWidgetDropdown {
-    
     &__line {
-        
+        display: flex;
+        justify-content: space-between;
     }
     &__input {
+        width: 100%;
         box-sizing: border-box;
         &--half {
-            width: 50%;
+            width: 48%;
         }
     }
 }

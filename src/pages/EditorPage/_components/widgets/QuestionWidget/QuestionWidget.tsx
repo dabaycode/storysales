@@ -1,28 +1,30 @@
 import React, { memo } from 'react';
-// import cn from 'classnames';
 import { Drop } from '../_components/Drop';
 import { QuestionWidgetControl, QuestionWidgetDropdown } from './_components';
-import { QuestionWidgetParamsType } from './_types';
-
-// const CLASS_NAME = 'QuestionWidget';
+import { QuestionWidgetChangeParamsType, QuestionWidgetParamsType } from './_types';
 
 type PropsType = {
   value?: 'confirm' | 'decline';
   isEditor?: boolean;
+  isStory?: boolean;
   onChange: (params: any) => void;
-  onChangeParams: (params: QuestionWidgetParamsType) => void;
+  onChangeParams: QuestionWidgetChangeParamsType;
   params: QuestionWidgetParamsType;
 };
 
 export const QuestionWidget = memo(
-  ({ isEditor = false, value, params, onChange, onChangeParams }: PropsType) => {
+  ({ isEditor = false, isStory = false, value, params, onChange, onChangeParams }: PropsType) => {
     if (isEditor) {
       return (
         <Drop
-          control={<QuestionWidgetControl params={params} value={value} onChange={onChange} />}
+          control={<QuestionWidgetControl params={params} value={value} />}
           dropdown={<QuestionWidgetDropdown params={params} onChange={onChangeParams} />}
         />
       );
+    }
+
+    if (isStory) {
+      return <QuestionWidgetControl params={params} value={value} onChange={onChange} />;
     }
 
     return <QuestionWidgetControl isReadOnly params={params} />;

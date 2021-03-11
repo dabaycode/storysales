@@ -114,3 +114,5 @@ export const TextWidgetDropdown = memo(
     );
   }
 );
+
+TextWidgetDropdown.displayName = 'TextWidgetDropdown';

@@ -1,28 +1,58 @@
-import React, { memo } from 'react';
-// import cn from 'classnames';
+import React, { memo, useCallback } from 'react';
+import cn from 'classnames';
 import { Input } from '@components';
 import { BoxContainerWidgetSettings } from '../../../_components';
-import { QuestionWidgetParamsType } from '../../_types';
+import { QuestionWidgetChangeParamsType, QuestionWidgetParamsType } from '../../_types';
+import './QuestionWidgetDropdown.scss';
 
 const CLASS_NAME = 'QuestionWidgetDropdown';
 
 type PropsType = {
-  onChange: (params: QuestionWidgetParamsType) => void;
+  onChange: QuestionWidgetChangeParamsType;
   params: QuestionWidgetParamsType;
 };
 
 export const QuestionWidgetDropdown = memo(
-  ({ params: { question, confirm, decline }, onChange }: PropsType) => (
-    <BoxContainerWidgetSettings className="box-question">
-      <div className={`${CLASS_NAME}__line`}>
-        <Input className="box-textarea" color="black" rows={2} type="textarea" value={question} />
-      </div>
-      <div className={`${CLASS_NAME}__line`}>
-        <Input className={`${CLASS_NAME}__input--half`} type="text" value={confirm} />
-        <Input className={`${CLASS_NAME}__input--half`} type="text" value={decline} />
-      </div>
-    </BoxContainerWidgetSettings>
-  )
+  ({ params, params: { question, confirm, decline }, onChange }: PropsType) => {
+    const handleChange = useCallback(
+      ({ fieldName, value }) => {
+        onChange({ ...params, [fieldName]: value });
+      },
+      [params, onChange]
+    );
+
+    return (
+      <BoxContainerWidgetSettings className="box-question">
+        <div className={cn(`${CLASS_NAME}__line`)}>
+          <Input
+            className={cn(`${CLASS_NAME}__input`, 'box-textarea')}
+            color="black"
+            fieldName="question"
+            rows={2}
+            type="textarea"
+            value={question}
+            onChange={handleChange}
+          />
+        </div>
+        <div className={cn(`${CLASS_NAME}__line`)}>
+          <Input
+            className={cn(`${CLASS_NAME}__input--half`)}
+            fieldName="confirm"
+            type="text"
+            value={confirm}
+            onChange={handleChange}
+          />
+          <Input
+            className={cn(`${CLASS_NAME}__input--half`)}
+            fieldName="decline"
+            type="text"
+            value={decline}
+            onChange={handleChange}
+          />
+        </div>
+      </BoxContainerWidgetSettings>
+    );
+  }
 );
 
-QuestionWidgetDropdown.displayName = 'QuestionWidget';
+QuestionWidgetDropdown.displayName = 'QuestionWidgetDropdown';
