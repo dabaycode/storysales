@@ -1,13 +1,14 @@
 import React, { memo, useCallback } from 'react';
 import cn from 'classnames/bind';
-import { Button, Input } from '@components';
-
-import './SliderWidgetDropdown.scss';
 import { Emoji } from 'emoji-mart';
-import { Drop, WidgetThemes } from '../../../_components';
+import { Button, Input } from '@components';
+import { Drop } from '@custom';
+import { WidgetThemes } from '../../../_components';
 import { WidgetThemesColor } from '../../../_components/WidgetThemes';
 import { EmojiWidget } from '../../../_components/EmojiWidget';
 import { SliderWidgetParamsType } from '../../_types';
+
+import './SliderWidgetDropdown.scss';
 
 const CLASS_NAME = 'SliderWidgetDropdown';
 

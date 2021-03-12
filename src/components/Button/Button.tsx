@@ -2,7 +2,7 @@ import React, { useCallback } from 'react';
 import cn from 'classnames';
 import { Button as ButtonReactstrap } from 'reactstrap';
 import { Icon } from '@components';
-import './button.scss';
+import './Button.scss';
 
 type PropTypes = {
   active?: any;

@@ -1,7 +1,6 @@
 import React from 'react';
 import { Stories, StoriesCard, Header, HeaderButton } from '@components';
 import { AppLayout } from '@layouts';
-
 import 'emoji-mart/css/emoji-mart.css';
 
 const StoriesCardText = () => <StoriesCard editor="editor" variant="text" />;

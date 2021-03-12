@@ -1,10 +1,11 @@
 import React, { memo, useCallback } from 'react';
 import cn from 'classnames';
 import { Input } from '@components';
+import { Select } from '@custom';
 import { BoxContainerWidgetSettings, ColorPicker } from '../../../_components';
 import { RectangleWidgetChangeParamsType, RectangleWidgetParamsType } from '../../_types';
+
 import './RectangleWidgetDropdown.scss';
-import { Select } from '@custom';
 
 const CLASS_NAME = 'RectangleWidgetDropdown';
 
@@ -18,7 +19,14 @@ export const RectangleWidgetDropdown = memo(
   ({
     opacities,
     params,
-    params: { fillColor, fillOpacity, strokeColor, strokeOpacity },
+    params: {
+      fillColor,
+      fillBorderRadius,
+      fillOpacity,
+      strokeThickness,
+      strokeColor,
+      strokeOpacity
+    },
     onChange
   }: PropsType) => {
     const handleChange = useCallback(

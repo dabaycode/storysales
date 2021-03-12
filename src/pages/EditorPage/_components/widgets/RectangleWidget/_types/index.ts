@@ -1,6 +1,8 @@
 export type RectangleWidgetParamsType = {
   fillColor: string;
+  fillBorderRadius: string;
   fillOpacity: string;
+  strokeThickness: string;
   strokeColor: string;
   strokeOpacity: string;
 };

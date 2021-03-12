@@ -1,7 +1,6 @@
 import React from 'react';
 import cn from 'classnames';
 import { Icon, Input, Button } from '@components';
-
 import { BoxContainerWidgetSettings } from '../_components';
 
 const CLASS_NAME = 'TalkAboutWidget';

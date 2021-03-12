@@ -1,10 +1,10 @@
 import React, { memo } from 'react';
 import cn from 'classnames';
-import { TextWidgetIcon } from './_components';
-import './TextWidget.scss';
-// import 'assets/scss/app.scss';
-import { TextWidgetEditorMode } from './_components/TextWidgetEditorMode';
 import { ReadOnlyWidgetControl } from '@pages';
+import { TextWidgetIcon } from './_components';
+import { TextWidgetEditorMode } from './_components/TextWidgetEditorMode';
+
+import './TextWidget.scss';
 
 const CLASS_NAME = 'TextWidget';
 

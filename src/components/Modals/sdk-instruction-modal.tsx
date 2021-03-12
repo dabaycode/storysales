@@ -12,7 +12,6 @@ import {
   CopyInput,
   TabContainer
 } from '@components';
-
 import { SendInstructionModal } from './send-instruction-modal';
 
 export const SDKInstructionModal = () => {

@@ -1,5 +1,4 @@
 import { IconChevronCircleUp } from '@components';
-
 import {
   ArrowCircleUpOutlineIcon,
   ArrowheadUpOutlineIcon,

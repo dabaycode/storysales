@@ -1,9 +1,9 @@
 import React, { useState, forwardRef, useCallback } from 'react';
 import cn from 'classnames';
 import { Input as InputComponent } from 'reactstrap';
+import { InputType } from 'reactstrap/lib/Input';
 import { Icon } from '@components';
 import './input.scss';
-import { InputType } from 'reactstrap/lib/Input';
 
 export const colors = {
   BLACK: 'black',

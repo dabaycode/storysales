@@ -1,6 +1,6 @@
 import React, { useMemo } from 'react';
 // import cn from 'classnames';
-import { Drop } from '@pages';
+import { Drop } from '@custom';
 import { SelectButton, SelectDropdown } from './_components';
 import { SelectOptionType } from './_types';
 import './Select.scss';
