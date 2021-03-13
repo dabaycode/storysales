@@ -1,7 +1,7 @@
 import React, { memo } from 'react';
 import { Drop } from '@custom';
-import { ReadOnlyWidgetControl } from '@pages';
-import { EllipseWidgetControl, EllipseWidgetDropdown } from './_components';
+import { ReadOnlyWidgetControl, ShapeWidgetDropdown } from '@pages';
+import { EllipseWidgetControl } from './_components';
 import { EllipseWidgetChangeParamsType, EllipseWidgetParamsType } from './_types';
 
 type PropsType = {
@@ -10,8 +10,8 @@ type PropsType = {
   isEditor?: boolean;
   isReadOnly?: boolean;
   onChange: (params: any) => void;
-  onChangeParams: EllipseWidgetChangeParamsType;
-  params: EllipseWidgetParamsType;
+  onChangeParams: any;
+  params: any;
 };
 
 export const EllipseWidget = memo(
@@ -28,7 +28,7 @@ export const EllipseWidget = memo(
       return (
         <Drop
           control={<EllipseWidgetControl params={params} value={value} />}
-          dropdown={<EllipseWidgetDropdown params={params} onChange={onChangeParams} />}
+          dropdown={<ShapeWidgetDropdown params={params} onChange={onChangeParams} />}
         />
       );
     }

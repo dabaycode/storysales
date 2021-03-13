@@ -5,4 +5,5 @@ export * from './EmojiWidget';
 export * from './Input';
 export * from './MaterialIconsPicker';
 export * from './ReadOnlyWidgetControl';
+export * from './ShapeWidgetDropdown';
 export * from './WidgetThemes';

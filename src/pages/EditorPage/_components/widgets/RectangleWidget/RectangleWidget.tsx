@@ -1,8 +1,12 @@
 import React, { memo } from 'react';
 import { Drop } from '@custom';
-import { ReadOnlyWidgetControl } from '@pages';
-import { RectangleWidgetControl, RectangleWidgetDropdown } from './_components';
-import { RectangleWidgetChangeParamsType, RectangleWidgetParamsType } from './_types';
+import {
+  ReadOnlyWidgetControl,
+  ShapeWidgetChangeParamsType,
+  ShapeWidgetDropdown,
+  ShapeWidgetParamsType
+} from '@pages';
+import { RectangleWidgetControl } from './_components';
 
 type PropsType = {
   value?: 'confirm' | 'decline';
@@ -10,8 +14,8 @@ type PropsType = {
   isEditor?: boolean;
   isReadOnly?: boolean;
   onChange: (params: any) => void;
-  onChangeParams: RectangleWidgetChangeParamsType;
-  params: RectangleWidgetParamsType;
+  onChangeParams: ShapeWidgetChangeParamsType;
+  params: ShapeWidgetParamsType;
 };
 
 export const RectangleWidget = memo(
@@ -28,7 +32,9 @@ export const RectangleWidget = memo(
       return (
         <Drop
           control={<RectangleWidgetControl params={params} value={value} />}
-          dropdown={<RectangleWidgetDropdown params={params} onChange={onChangeParams} />}
+          dropdown={
+            <ShapeWidgetDropdown params={params} withBorderRadius onChange={onChangeParams} />
+          }
         />
       );
     }

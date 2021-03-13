@@ -1,12 +1,12 @@
 import React, { memo } from 'react';
 import cn from 'classnames';
-import { RectangleWidgetParamsType } from '../../_types';
 import './RectangleWidgetControl.scss';
+import { ShapeWidgetParamsType } from '@pages';
 
 const CLASS_NAME = 'RectangleWidgetControl';
 
 type PropsType = {
-  params: RectangleWidgetParamsType;
+  params: ShapeWidgetParamsType;
 };
 
 export const RectangleWidgetControl = memo(
