@@ -7,6 +7,7 @@ const CLASS_NAME = 'RectangleWidgetControl';
 
 type PropsType = {
   params: ShapeWidgetParamsType;
+  onChange?: (params: any) => void;
 };
 
 export const RectangleWidgetControl = memo(
@@ -18,14 +19,15 @@ export const RectangleWidgetControl = memo(
       strokeThickness,
       strokeColor,
       strokeOpacity
-    }
+    },
+    onChange
   }: PropsType) => (
     <div
       className={cn(CLASS_NAME)}
       style={{
         background: fillColor,
         borderRadius: fillBorderRadius,
-        opacity: fillOpacity,
+        opacity: fillOpacity || strokeOpacity,
         border: `${strokeThickness}px solid rgba(${strokeColor})`
       }}
     />

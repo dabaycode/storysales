@@ -3,7 +3,7 @@ import cn from 'classnames';
 import { Input } from '@components';
 import { Select } from '@custom';
 import { BoxContainerWidgetSettings, ColorPicker } from '..';
-import { r, ShapeWidgetChangeParamsType, ShapeWidgetParamsType } from './_types';
+import { ShapeWidgetChangeParamsType, ShapeWidgetParamsType } from './_types';
 
 import './ShapeWidgetDropdown.scss';
 
@@ -66,9 +66,9 @@ export const ShapeWidgetDropdown = memo(
           <Input
             className={cn(`${CLASS_NAME}__input`, 'box-textarea')}
             color="black"
-            fieldName="fillBorderRadius"
+            fieldName="strokeThickness"
             type="textarea"
-            value={fillBorderRadius}
+            value={strokeThickness}
             onChange={handleChange}
           />
           <Select

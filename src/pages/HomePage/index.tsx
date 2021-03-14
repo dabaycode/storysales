@@ -4,7 +4,7 @@ import { AppLayout } from '@layouts';
 import { SwipeUpWidget, TextWidget, SliderWidget, QuestionWidget, MATERIAL_ICONS } from '@pages';
 import { getArrayOfNumbers } from '@utils';
 import { Select } from '@custom';
-import { RectangleWidget, WidgetThemes } from '../EditorPage/_components/widgets';
+import { EllipseWidget, RectangleWidget, WidgetThemes } from '../EditorPage/_components/widgets';
 import { pages } from './_constants';
 
 const fontFamilies = ['Roboto', 'Arial', 'Calibry', 'Imact', 'Lobster'].map((i) => ({
@@ -113,7 +113,7 @@ const WidgetThemesWrapper = () => {
   return <WidgetThemes selectedColor={value} onChange={handleChange} />;
 };
 
-const QuestionWidgetWrapper = ({ isEditor, isStory }: any) => {
+const QuestionWidgetWrapper = ({ isEditor, isReadOnly }: any) => {
   const [selected, seSelected] = useState();
   const [params, setParams] = useState({
     question: 'question',
@@ -127,7 +127,7 @@ const QuestionWidgetWrapper = ({ isEditor, isStory }: any) => {
   return (
     <QuestionWidget
       isEditor={isEditor}
-      isStory={isStory}
+      isReadOnly={isReadOnly}
       params={params}
       value={selected}
       onChange={handleChange}
@@ -152,11 +152,14 @@ const SelectWrapper = () => {
   );
 };
 
-const RectangleWrapper = ({ isEditor, isStory }: any) => {
+const RectangleWrapper = ({ isEditor, isReadOnly }: any) => {
   const [params, setParams] = useState({
-    question: 'question',
-    confirm: 'Yes',
-    decline: 'No'
+    fillColor: '',
+    fillBorderRadius: '',
+    fillOpacity: '',
+    strokeThickness: '',
+    strokeColor: '',
+    strokeOpacity: ''
   });
 
   const handleChangeParams = useCallback((newValue) => setParams(newValue), []);
@@ -164,8 +167,33 @@ const RectangleWrapper = ({ isEditor, isStory }: any) => {
   return (
     <RectangleWidget
       isEditor={isEditor}
-      isStory={isStory}
+      isReadOnly={isReadOnly}
+      opacities={opacities}
       params={params}
+      title="Rectangle"
+      onChangeParams={handleChangeParams}
+    />
+  );
+};
+
+const EllipseWrapper = ({ isEditor, isReadOnly }: any) => {
+  const [params, setParams] = useState({
+    fillColor: '',
+    fillOpacity: '',
+    strokeThickness: '',
+    strokeColor: '',
+    strokeOpacity: ''
+  });
+
+  const handleChangeParams = useCallback((newValue) => setParams(newValue), []);
+
+  return (
+    <EllipseWidget
+      isEditor={isEditor}
+      isReadOnly={isReadOnly}
+      opacities={opacities}
+      params={params}
+      title="Ellipse"
       onChangeParams={handleChangeParams}
     />
   );
@@ -199,13 +227,25 @@ export const HomePage = memo(() => (
 
     <div style={style}>
       <div>
+        <EllipseWrapper />
+      </div>
+      <div>
+        <EllipseWrapper isEditor />
+      </div>
+      <div>
+        <EllipseWrapper isReadOnly />
+      </div>
+    </div>
+
+    <div style={style}>
+      <div>
         <RectangleWrapper />
       </div>
       <div>
         <RectangleWrapper isEditor />
       </div>
       <div>
-        <RectangleWrapper isStory />
+        <RectangleWrapper isReadOnly />
       </div>
     </div>
 
@@ -217,7 +257,7 @@ export const HomePage = memo(() => (
         <QuestionWidgetWrapper isEditor />
       </div>
       <div>
-        <QuestionWidgetWrapper isStory />
+        <QuestionWidgetWrapper isReadOnly />
       </div>
     </div>
 

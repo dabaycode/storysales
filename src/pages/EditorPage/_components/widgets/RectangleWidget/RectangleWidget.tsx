@@ -13,7 +13,8 @@ type PropsType = {
   title?: string;
   isEditor?: boolean;
   isReadOnly?: boolean;
-  onChange: (params: any) => void;
+  opacities: any;
+  onChange?: (params: any) => void;
   onChangeParams: ShapeWidgetChangeParamsType;
   params: ShapeWidgetParamsType;
 };
@@ -24,6 +25,7 @@ export const RectangleWidget = memo(
     isEditor = false,
     isReadOnly = false,
     value,
+    opacities,
     params,
     onChange,
     onChangeParams
@@ -33,7 +35,12 @@ export const RectangleWidget = memo(
         <Drop
           control={<RectangleWidgetControl params={params} value={value} />}
           dropdown={
-            <ShapeWidgetDropdown params={params} withBorderRadius onChange={onChangeParams} />
+            <ShapeWidgetDropdown
+              opacities={opacities}
+              params={params}
+              withBorderRadius
+              onChange={onChangeParams}
+            />
           }
         />
       );
