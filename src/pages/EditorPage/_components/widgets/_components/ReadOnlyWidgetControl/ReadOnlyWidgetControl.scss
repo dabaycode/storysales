@@ -5,12 +5,20 @@
   box-shadow: 0px 0px 4px rgba(0, 0, 0, 0.15);
   color: #fff;
   display: flex;
-  flex-direction: column;
   height: 69px;
   justify-content: center;
   width: 196px;
 
-  &__icon {
-    margin-bottom: 2px;
+  &--isVertical{
+    flex-direction: column;
+  }
+
+  &__icon-wrapper {
+    margin-bottom: 2px;    
+    margin-right: 6px; 
+
+    &--isVertical{
+      margin: 0;
+    }   
   }
 }

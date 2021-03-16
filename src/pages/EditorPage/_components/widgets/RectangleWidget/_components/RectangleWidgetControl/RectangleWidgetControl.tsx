@@ -25,10 +25,12 @@ export const RectangleWidgetControl = memo(
     <div
       className={cn(CLASS_NAME)}
       style={{
+        width: '100px',
+        height: '100px',
         background: fillColor,
         borderRadius: fillBorderRadius,
         opacity: fillOpacity || strokeOpacity,
-        border: `${strokeThickness}px solid rgba(${strokeColor})`
+        border: `${strokeThickness}px solid ${strokeColor}`
       }}
     />
   )

@@ -6,34 +6,33 @@ import {
   ShapeWidgetDropdown,
   ShapeWidgetParamsType
 } from '@pages';
+import { RectangleIcon } from '../_components';
 import { RectangleWidgetControl } from './_components';
 
 type PropsType = {
-  value?: 'confirm' | 'decline';
-  title?: string;
   isEditor?: boolean;
   isReadOnly?: boolean;
-  opacities: any;
   onChange?: (params: any) => void;
-  onChangeParams: ShapeWidgetChangeParamsType;
+  onChangeParams?: ShapeWidgetChangeParamsType;
+  opacities: Array<string>;
   params: ShapeWidgetParamsType;
+  title?: string;
 };
 
 export const RectangleWidget = memo(
   ({
-    title = '',
     isEditor = false,
     isReadOnly = false,
-    value,
+    onChange,
+    onChangeParams,
     opacities,
     params,
-    onChange,
-    onChangeParams
+    title = ''
   }: PropsType) => {
-    if (isEditor) {
+    if (isEditor && onChangeParams) {
       return (
         <Drop
-          control={<RectangleWidgetControl params={params} value={value} />}
+          control={<RectangleWidgetControl params={params} />}
           dropdown={
             <ShapeWidgetDropdown
               opacities={opacities}
@@ -47,7 +46,7 @@ export const RectangleWidget = memo(
     }
 
     if (isReadOnly) {
-      return <ReadOnlyWidgetControl iconType="rectangle" text={title} />;
+      return <ReadOnlyWidgetControl icon={RectangleIcon} text={title} />;
     }
 
     return <RectangleWidgetControl params={params} onChange={onChange} />;

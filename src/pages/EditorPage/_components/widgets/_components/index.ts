@@ -2,6 +2,7 @@ export * from './BoxContainerWidgetSettings';
 export * from './BoxLineWidgetSettings';
 export * from './ColorPicker';
 export * from './EmojiWidget';
+export * from './icons';
 export * from './Input';
 export * from './MaterialIconsPicker';
 export * from './ReadOnlyWidgetControl';

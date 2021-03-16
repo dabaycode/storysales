@@ -1,29 +1,30 @@
 import React, { memo } from 'react';
 import { Drop } from '@custom';
-import { ReadOnlyWidgetControl, ShapeWidgetDropdown } from '@pages';
+import { ReadOnlyWidgetControl, ShapeWidgetDropdown, ShapeWidgetParamsType } from '@pages';
+import { EllipseIcon } from '../_components';
 import { EllipseWidgetControl } from './_components';
 
 type PropsType = {
-  title?: string;
   isEditor?: boolean;
   isReadOnly?: boolean;
-  onChange: (params: any) => void;
-  onChangeParams: any;
-  params: any;
-  opacities: any;
+  onChange?: (params: any) => void;
+  onChangeParams?: (params: ShapeWidgetParamsType) => void;
+  opacities: Array<string>;
+  params: ShapeWidgetParamsType;
+  title?: string;
 };
 
 export const EllipseWidget = memo(
   ({
-    title = '',
     isEditor = false,
     isReadOnly = false,
-    params,
-    opacities,
     onChange,
-    onChangeParams
+    onChangeParams,
+    opacities,
+    params,
+    title = ''
   }: PropsType) => {
-    if (isEditor) {
+    if (isEditor && onChangeParams) {
       return (
         <Drop
           control={<EllipseWidgetControl params={params} />}
@@ -35,7 +36,7 @@ export const EllipseWidget = memo(
     }
 
     if (isReadOnly) {
-      return <ReadOnlyWidgetControl iconType="ellipse" text={title} />;
+      return <ReadOnlyWidgetControl icon={EllipseIcon} text={title} />;
     }
 
     return <EllipseWidgetControl params={params} onChange={onChange} />;

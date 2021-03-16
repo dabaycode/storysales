@@ -12,13 +12,13 @@ const fontFamilies = ['Roboto', 'Arial', 'Calibry', 'Imact', 'Lobster'].map((i) 
   label: i
 }));
 const fontSizes = [8, 10, 12, 14, 16, 18, 24, 30, 36, 48, 60, 72].map((i) => ({ id: i, label: i }));
-const opacities = getArrayOfNumbers({
+const opacities: Array<string> = getArrayOfNumbers({
   length: 101,
   isStrings: true,
   postfix: '%'
 });
 
-const SwipeUpWrapper = () => {
+const SwipeUpWrapper = ({ isEditor, isReadOnly }: any) => {
   const [params, setParams] = useState({
     text: 'default text',
     fontFamily: 'Roboto',
@@ -34,21 +34,18 @@ const SwipeUpWrapper = () => {
   const handleChange = useCallback((newParams) => setParams(newParams), []);
 
   return (
-    <>
-      <SwipeUpWidget params={params} onChangeParams={handleChange} />
-      <br />
-      <SwipeUpWidget
-        fontFamilies={fontFamilies}
-        fontSizes={fontSizes}
-        isEditor
-        params={params}
-        onChangeParams={handleChange}
-      />
-    </>
+    <SwipeUpWidget
+      fontFamilies={fontFamilies}
+      fontSizes={fontSizes}
+      isEditor={isEditor}
+      isReadOnly={isReadOnly}
+      params={params}
+      onChangeParams={handleChange}
+    />
   );
 };
 
-const TextWidgetWrapper = () => {
+const TextWidgetWrapper = ({ isEditor, isReadOnly }: any) => {
   const [params, setParams] = useState({
     text: 'default text',
     fontFamily: 'Roboto',
@@ -65,7 +62,8 @@ const TextWidgetWrapper = () => {
     <TextWidget
       fontFamilies={fontFamilies}
       fontSizes={fontSizes}
-      isEditor
+      isEditor={isEditor}
+      isReadOnly={isReadOnly}
       opacities={opacities}
       params={params}
       onChange={handleChange}
@@ -154,14 +152,15 @@ const SelectWrapper = () => {
 
 const RectangleWrapper = ({ isEditor, isReadOnly }: any) => {
   const [params, setParams] = useState({
-    fillColor: '',
-    fillBorderRadius: '',
-    fillOpacity: '',
-    strokeThickness: '',
-    strokeColor: '',
+    fillColor: 'red',
+    fillBorderRadius: '5px',
+    fillOpacity: '1',
+    strokeThickness: '3',
+    strokeColor: 'green',
     strokeOpacity: ''
   });
 
+  const handleChange = useCallback(() => {}, []);
   const handleChangeParams = useCallback((newValue) => setParams(newValue), []);
 
   return (
@@ -171,6 +170,7 @@ const RectangleWrapper = ({ isEditor, isReadOnly }: any) => {
       opacities={opacities}
       params={params}
       title="Rectangle"
+      onChange={handleChange}
       onChangeParams={handleChangeParams}
     />
   );
@@ -178,13 +178,14 @@ const RectangleWrapper = ({ isEditor, isReadOnly }: any) => {
 
 const EllipseWrapper = ({ isEditor, isReadOnly }: any) => {
   const [params, setParams] = useState({
-    fillColor: '',
-    fillOpacity: '',
-    strokeThickness: '',
-    strokeColor: '',
+    fillColor: 'red',
+    fillOpacity: '1',
+    strokeThickness: '3',
+    strokeColor: 'green',
     strokeOpacity: ''
   });
 
+  const handleChange = useCallback(() => {}, []);
   const handleChangeParams = useCallback((newValue) => setParams(newValue), []);
 
   return (
@@ -194,6 +195,7 @@ const EllipseWrapper = ({ isEditor, isReadOnly }: any) => {
       opacities={opacities}
       params={params}
       title="Ellipse"
+      onChange={handleChange}
       onChangeParams={handleChangeParams}
     />
   );
@@ -251,6 +253,30 @@ export const HomePage = memo(() => (
 
     <div style={style}>
       <div>
+        <SwipeUpWrapper />
+      </div>
+      <div>
+        <SwipeUpWrapper isEditor />
+      </div>
+      <div>
+        <SwipeUpWrapper isReadOnly />
+      </div>
+    </div>
+
+    <div style={style}>
+      <div>
+        <TextWidgetWrapper />
+      </div>
+      <div>
+        <TextWidgetWrapper isEditor />
+      </div>
+      <div>
+        <TextWidgetWrapper isReadOnly />
+      </div>
+    </div>
+
+    <div style={style}>
+      <div>
         <QuestionWidgetWrapper />
       </div>
       <div>
@@ -269,15 +295,10 @@ export const HomePage = memo(() => (
         <WidgetThemesWrapper />
       </div>
       <div>
-        <SwipeUpWrapper />
         <SelectWrapper />
-        <TextWidgetWrapper />
       </div>
 
       <div style={style}>
-        <div>
-          <SwipeUpWrapper />
-        </div>
         <div>
           <SelectWrapper />
         </div>

@@ -1,6 +1,6 @@
 import React, { memo } from 'react';
 import { Drop } from '@custom';
-import { ReadOnlyWidgetControl } from '../_components';
+import { ReadOnlyWidgetControl, SwipeUpIcon } from '../_components';
 import { SwipeUpWidgetControl, SwipeUpWidgetDropdown } from './_components';
 import { SwipeUpWidgetParamsType } from './_types';
 
@@ -41,7 +41,7 @@ export const SwipeUpWidget = memo(
     }
 
     if (isReadOnly) {
-      return <ReadOnlyWidgetControl iconType="swipe-up" text={params.text} />;
+      return <ReadOnlyWidgetControl icon={SwipeUpIcon} isVertical text={params.text} />;
     }
 
     return <SwipeUpWidgetControl params={params} />;

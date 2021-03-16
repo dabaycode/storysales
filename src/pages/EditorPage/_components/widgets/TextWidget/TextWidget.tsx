@@ -1,9 +1,9 @@
 import React, { memo } from 'react';
 import cn from 'classnames';
 import { ReadOnlyWidgetControl } from '@pages';
+import { TextIcon } from '../_components';
 import { TextWidgetIcon } from './_components';
 import { TextWidgetEditorMode } from './_components/TextWidgetEditorMode';
-
 import './TextWidget.scss';
 
 const CLASS_NAME = 'TextWidget';
@@ -41,7 +41,7 @@ export const TextWidget = memo(
     }
 
     if (isReadOnly) {
-      return <ReadOnlyWidgetControl icon={TextWidgetIcon} iconType="swipe-up" text={params.text} />;
+      return <ReadOnlyWidgetControl icon={TextIcon} text={params.text} />;
     }
 
     return (
