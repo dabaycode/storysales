@@ -1,1 +1,9 @@
-.SwipeUpWidgetDropdown {}
+.SwipeUpWidgetDropdown {
+    &__font-family {
+        width: 140px;
+    }
+
+    &__font-size {
+        width: 60px;
+    }
+}

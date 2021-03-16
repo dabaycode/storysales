@@ -11,6 +11,8 @@ import {
 import { SwipeUpWidgetParamsType } from '../../_types';
 import { MaterialIconsPicker } from '../../../_components/MaterialIconsPicker';
 
+import './SwipeUpWidgetDropdown.scss';
+
 const CLASS_NAME = 'SwipeUpWidgetDropdown';
 
 type PropsType = {
@@ -37,12 +39,14 @@ export const SwipeUpWidgetDropdown = memo(
       <BoxContainerWidgetSettings className={cn(CLASS_NAME)}>
         <BoxLineWidgetSettings>
           <Select
+            buttonClassName={cn(`${CLASS_NAME}__font-family`)}
             fieldName="fontFamily"
             options={fontFamilies}
             selected={fontFamily}
             onChange={handleChange}
           />
           <Select
+            buttonClassName={cn(`${CLASS_NAME}__font-size`)}
             fieldName="fontSize"
             options={fontSizes}
             selected={fontSize}

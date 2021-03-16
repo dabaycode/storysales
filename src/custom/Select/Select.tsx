@@ -6,9 +6,11 @@ import { SelectOptionType } from './_types';
 import './Select.scss';
 
 type PropsType = {
-  selected?: any;
+  selected?: SelectOptionType | string;
   fieldName: string;
   placeholder?: string;
+  buttonClassName?: string;
+  dropdownClassName?: string;
   options: Array<SelectOptionType | string>;
   onChange: (params: any) => void;
 };
@@ -16,22 +18,36 @@ type PropsType = {
 // const CLASS_NAME = 'Select';
 
 export const Select = ({
-  selected: { id, label } = {},
+  selected = { id: '', label: '' },
   fieldName,
   placeholder,
   options,
+  buttonClassName = '',
+  dropdownClassName = '',
   onChange
 }: PropsType) => {
-  const control = useMemo(() => <SelectButton placeholder={placeholder} text={label} />, [
-    label,
-    placeholder
-  ]);
+  const control = useMemo(
+    () => (
+      <SelectButton
+        className={buttonClassName}
+        placeholder={placeholder}
+        text={typeof selected === 'string' ? selected : selected.label}
+      />
+    ),
+    [selected, placeholder, buttonClassName]
+  );
 
   const dropdown = useMemo(
     () => (
-      <SelectDropdown fieldName={fieldName} options={options} selectedId={id} onChange={onChange} />
+      <SelectDropdown
+        className={dropdownClassName}
+        fieldName={fieldName}
+        options={options}
+        selectedId={typeof selected === 'string' ? selected : selected.id}
+        onChange={onChange}
+      />
     ),
-    [id, fieldName, options, onChange]
+    [selected, fieldName, options, onChange, dropdownClassName]
   );
 
   return (

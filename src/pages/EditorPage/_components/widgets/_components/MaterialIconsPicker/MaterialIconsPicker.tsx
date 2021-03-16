@@ -35,7 +35,7 @@ export const MaterialIconsPicker = memo(
 
     const colorButton = useMemo(
       () => (
-        <Button color="black" iconName="color" size="xs" uppercase>
+        <Button color="black" iconName="color" size="s" uppercase>
           {MaterialIcon ? <MaterialIcon /> : <Icon name="swipe-up" variant="editor" />}
         </Button>
       ),

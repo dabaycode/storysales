@@ -1,9 +1,9 @@
 import React, { memo, useCallback, useMemo } from 'react';
 import cn from 'classnames';
 import { SketchPicker } from 'react-color';
-import { Button } from '@components';
-// import './ColorPicker.scss';
-import { Drop } from '../../../../../../custom/Drop';
+// import { Button } from '@components';
+import './ColorPicker.scss';
+import { Drop } from '@custom';
 
 const CLASS_NAME = 'ColorPicker';
 

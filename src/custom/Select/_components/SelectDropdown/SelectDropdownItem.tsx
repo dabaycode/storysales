@@ -1,7 +1,10 @@
 import React, { useCallback, useMemo } from 'react';
 import cn from 'classnames';
 import { SelectOptionType } from '../../_types';
+
 import './SelectDropdownItem.scss';
+
+const CLASS_NAME = 'SelectDropdownItem';
 
 type PropsType = {
   selectedId?: string;
@@ -9,8 +12,6 @@ type PropsType = {
   option: SelectOptionType | string;
   onChange: (params: any) => void;
 };
-
-const CLASS_NAME = 'SelectDropdownItem';
 
 export const SelectDropdownItem = ({ selectedId = '', fieldName, option, onChange }: PropsType) => {
   const handleChange = useCallback(
@@ -24,6 +25,7 @@ export const SelectDropdownItem = ({ selectedId = '', fieldName, option, onChang
     () => (typeof option === 'string' ? selectedId === option : selectedId === option.id),
     [option, selectedId]
   );
+
   const text = useMemo(
     () => (typeof option === 'string' ? selectedId === option : selectedId === option.label),
     [option, selectedId]
