@@ -8,9 +8,11 @@ import './Select.scss';
 type PropsType = {
   selected?: SelectOptionType | string;
   fieldName: string;
+  withArrow?: boolean;
   placeholder?: string;
   buttonClassName?: string;
   dropdownClassName?: string;
+  icon?: any;
   options: Array<SelectOptionType | string>;
   onChange: (params: any) => void;
 };
@@ -22,6 +24,8 @@ export const Select = ({
   fieldName,
   placeholder,
   options,
+  icon,
+  withArrow = false,
   buttonClassName = '',
   dropdownClassName = '',
   onChange
@@ -30,11 +34,13 @@ export const Select = ({
     () => (
       <SelectButton
         className={buttonClassName}
+        icon={icon}
         placeholder={placeholder}
         text={typeof selected === 'string' ? selected : selected.label}
+        withArrow={withArrow}
       />
     ),
-    [selected, placeholder, buttonClassName]
+    [icon, withArrow, selected, placeholder, buttonClassName]
   );
 
   const dropdown = useMemo(

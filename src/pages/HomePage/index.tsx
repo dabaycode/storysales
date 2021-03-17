@@ -157,7 +157,7 @@ const RectangleWrapper = ({ isEditor, isReadOnly }: any) => {
     fillOpacity: '1',
     strokeThickness: '3',
     strokeColor: 'green',
-    strokeOpacity: ''
+    strokeOpacity: '1'
   });
 
   const handleChange = useCallback(() => {}, []);
@@ -182,7 +182,7 @@ const EllipseWrapper = ({ isEditor, isReadOnly }: any) => {
     fillOpacity: '1',
     strokeThickness: '3',
     strokeColor: 'green',
-    strokeOpacity: ''
+    strokeOpacity: '1'
   });
 
   const handleChange = useCallback(() => {}, []);

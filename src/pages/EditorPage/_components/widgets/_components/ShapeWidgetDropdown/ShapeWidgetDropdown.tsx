@@ -1,8 +1,14 @@
 import React, { memo, useCallback } from 'react';
 import cn from 'classnames';
-import { Input } from '@components';
-import { Select } from '@custom';
-import { BoxContainerWidgetSettings, ColorPicker } from '..';
+// import { Input } from '@components';
+import { Input, Select } from '@custom';
+import {
+  BorderRadiusIcon,
+  BoxContainerWidgetSettings,
+  ColorPicker,
+  DropIcon,
+  ThicknessIcon
+} from '..';
 import { ShapeWidgetChangeParamsType, ShapeWidgetParamsType } from './_types';
 
 import './ShapeWidgetDropdown.scss';
@@ -40,45 +46,55 @@ export const ShapeWidgetDropdown = memo(
 
     return (
       <BoxContainerWidgetSettings className="box-question">
-        <div className={cn(`${CLASS_NAME}__line`)}>FILL</div>
+        <div className={cn(`${CLASS_NAME}__title`)}>FILL</div>
         <div className={cn(`${CLASS_NAME}__line`)}>
-          <ColorPicker color={fillColor} fieldName="color" onChange={handleChange} />
+          <ColorPicker
+            buttonClassName={cn(`${CLASS_NAME}__fill-color`)}
+            color={fillColor}
+            fieldName="color"
+            onChange={handleChange}
+          />
           {withBorderRadius && (
             <Input
-              className={cn(`${CLASS_NAME}__input`, 'box-textarea')}
-              color="black"
+              className={cn(`${CLASS_NAME}__fill-border-radius`)}
               fieldName="fillBorderRadius"
-              type="textarea"
+              icon={BorderRadiusIcon}
               value={fillBorderRadius}
               onChange={handleChange}
             />
           )}
           <Select
+            buttonClassName={cn(`${CLASS_NAME}__fill-opacity`)}
             fieldName="fillOpacity"
-            // iconName="opacity"
+            icon={DropIcon}
             options={opacities}
             selected={fillOpacity}
             onChange={handleChange}
           />
         </div>
-        <div className={cn(`${CLASS_NAME}__line`)}>STROKE</div>
+        <div className={cn(`${CLASS_NAME}__title`)}>STROKE</div>
         <div className={cn(`${CLASS_NAME}__line`)}>
           <Input
-            className={cn(`${CLASS_NAME}__input`, 'box-textarea')}
-            color="black"
+            className={cn(`${CLASS_NAME}__stroke-thickness`)}
             fieldName="strokeThickness"
-            type="textarea"
+            icon={ThicknessIcon}
             value={strokeThickness}
             onChange={handleChange}
           />
           <Select
+            buttonClassName={cn(`${CLASS_NAME}__stroke-opacity`)}
             fieldName="strokeOpacity"
-            // iconName="opacity"
+            icon={DropIcon}
             options={opacities}
             selected={strokeOpacity}
             onChange={handleChange}
           />
-          <ColorPicker color={strokeColor} fieldName="color" onChange={handleChange} />
+          <ColorPicker
+            buttonClassName={cn(`${CLASS_NAME}__stroke-color`)}
+            color={strokeColor}
+            fieldName="color"
+            onChange={handleChange}
+          />
         </div>
       </BoxContainerWidgetSettings>
     );

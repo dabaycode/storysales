@@ -13,13 +13,19 @@ export type ColorPickerChangeParamsType = {
 };
 
 type PropsType = {
+  buttonClassName?: string;
   fieldName?: string;
   color?: string;
   onChange: (params: ColorPickerChangeParamsType) => void;
 };
 
 export const ColorPicker = memo(
-  ({ fieldName = 'colorPickerName', color = '#fff', onChange }: PropsType) => {
+  ({
+    fieldName = 'colorPickerName',
+    color = '#fff',
+    buttonClassName = '',
+    onChange
+  }: PropsType) => {
     const handleChangeColor = useCallback(
       (colorParams) => onChange({ fieldName, value: colorParams.hex }),
       [fieldName, onChange]
@@ -27,13 +33,12 @@ export const ColorPicker = memo(
 
     const colorButton = useMemo(
       () => (
-        <button className={cn(`${CLASS_NAME}__button`)} type="button">
+        <button className={cn(`${CLASS_NAME}__button`, buttonClassName)} type="button">
           <span className={cn(`${CLASS_NAME}__color`)} style={{ background: color }} />
           {color}
         </button>
       ),
-      // () => <Button color="black" iconName="color" size="xs" text={color} uppercase />,
-      [color]
+      [buttonClassName, color]
     );
 
     const dropdownColor = useMemo(
