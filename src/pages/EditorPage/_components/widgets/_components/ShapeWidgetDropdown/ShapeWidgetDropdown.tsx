@@ -58,7 +58,7 @@ export const ShapeWidgetDropdown = memo(
             <Input
               className={cn(`${CLASS_NAME}__fill-border-radius`)}
               fieldName="fillBorderRadius"
-              icon={BorderRadiusIcon}
+              leftIcon={BorderRadiusIcon}
               value={fillBorderRadius}
               onChange={handleChange}
             />
@@ -77,7 +77,7 @@ export const ShapeWidgetDropdown = memo(
           <Input
             className={cn(`${CLASS_NAME}__stroke-thickness`)}
             fieldName="strokeThickness"
-            icon={ThicknessIcon}
+            leftIcon={ThicknessIcon}
             value={strokeThickness}
             onChange={handleChange}
           />

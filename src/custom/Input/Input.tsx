@@ -1,30 +1,32 @@
-import React, { useCallback } from 'react';
+import React, { useCallback, useState } from 'react';
 import cn from 'classnames';
 
 import './Input.scss';
 
-const CLASS_NAME = 'Input';
+const CLASS_NAME = 'Input2';
 
 type PropsType = {
   id?: string;
-  label?: string;
+  // label?: string;
   fieldName: string;
   className?: string;
   value?: string;
   isReadOnly?: boolean;
-  icon?: any;
+  leftIcon?: any;
+  rightIcon?: any;
   onChange: (params: any) => void;
   [key: string]: any;
 };
 
 export const Input = ({
   id,
-  label,
+  // label,
   fieldName,
   className = '',
   value = '',
   isReadOnly = false,
-  icon: Icon,
+  leftIcon: LeftIcon,
+  rightIcon: RightIcon,
   onChange
 }: PropsType) => {
   const handleChange = useCallback(
@@ -37,16 +39,32 @@ export const Input = ({
   );
 
   return (
-    <div className={cn(`${CLASS_NAME}__wrapper`)}>
-      {Boolean(label) && <label htmlFor={id}>{label}</label>}
-      <div className={`${CLASS_NAME}__icon`}>{Icon && <Icon />}</div>
+    <div className={cn(`${CLASS_NAME}__wrapper`, className)}>
+      {/* {Boolean(label) && <label htmlFor={id}>{label}</label>} */}
+      {LeftIcon && (
+        <LeftIcon
+          className={cn(`${CLASS_NAME}__icon`, {
+            [`${CLASS_NAME}__icon--withLeftIcon`]: LeftIcon
+          })}
+        />
+      )}
       <input
-        className={cn(`${CLASS_NAME}`, className)}
+        className={cn(`${CLASS_NAME}`, {
+          [`${CLASS_NAME}--withLeftIcon`]: LeftIcon,
+          [`${CLASS_NAME}--withRightIcon`]: RightIcon
+        })}
         id={id}
         type="text"
         value={value}
         onChange={handleChange}
       />
+      {RightIcon && (
+        <RightIcon
+          className={cn(`${CLASS_NAME}__icon`, {
+            [`${CLASS_NAME}__icon--withRightIcon`]: RightIcon
+          })}
+        />
+      )}
     </div>
   );
 };
