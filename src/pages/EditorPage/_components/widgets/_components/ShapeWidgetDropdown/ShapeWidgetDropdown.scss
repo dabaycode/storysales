@@ -1,8 +1,5 @@
 .ShapeWidgetDropdown {
-    background: #18182E;
-    border: 1px solid #05051D;
-    box-sizing: border-box;
-    border-radius: 8px;
+    width: auto;
 
     &__title {
         color: #fff;
@@ -11,7 +8,6 @@
 
     &__line {
         display: flex;
-        justify-content: space-between;
         margin-bottom: 8px;
         
         &:last-child {
@@ -20,21 +16,25 @@
     }
 
     &__fill-color {
-        width: 100px
+        width: 100px;
+        margin-right: 8px;
     }
     &__fill-border-radius {
-        width: 60px
+        width: 60px;
+        margin-right: 8px;
     }
     &__fill-opacity {
-        width: 75px
+        width: 75px;
     }
     &__stroke-thickness {
-        width: 60px
+        width: 60px;
+        margin-right: 8px;
     }
     &__stroke-opacity {
-        width: 75px
+        width: 75px;
+        margin-right: 8px;
     }
     &__stroke-color {
-        width: 100px
+        width: 100px;
     }
 }

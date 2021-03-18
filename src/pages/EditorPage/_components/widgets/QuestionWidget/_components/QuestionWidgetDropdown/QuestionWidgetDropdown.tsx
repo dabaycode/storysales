@@ -22,7 +22,7 @@ export const QuestionWidgetDropdown = memo(
     );
 
     return (
-      <BoxContainerWidgetSettings className="box-question">
+      <BoxContainerWidgetSettings>
         <div className={cn(`${CLASS_NAME}__line`)}>
           <Input
             className={cn(`${CLASS_NAME}__input`, 'box-textarea')}

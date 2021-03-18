@@ -45,7 +45,7 @@ export const ShapeWidgetDropdown = memo(
     );
 
     return (
-      <BoxContainerWidgetSettings className="box-question">
+      <BoxContainerWidgetSettings className={cn(`${CLASS_NAME}`)}>
         <div className={cn(`${CLASS_NAME}__title`)}>FILL</div>
         <div className={cn(`${CLASS_NAME}__line`)}>
           <ColorPicker
