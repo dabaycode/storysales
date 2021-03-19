@@ -1,13 +1,7 @@
 import React, { memo, useCallback } from 'react';
 import cn from 'classnames';
-// import { Input, Select } from '@components';
-import { Input } from '@components';
-import { Select } from '@custom';
-import {
-  BoxContainerWidgetSettings,
-  BoxLineWidgetSettings,
-  ColorPicker
-} from '../../../_components';
+import { Select, Input } from '@custom';
+import { BoxContainerWidgetSettings, ColorPicker, LinkIcon } from '../../../_components';
 import { SwipeUpWidgetParamsType } from '../../_types';
 import { MaterialIconsPicker } from '../../../_components/MaterialIconsPicker';
 
@@ -37,7 +31,7 @@ export const SwipeUpWidgetDropdown = memo(
 
     return (
       <BoxContainerWidgetSettings className={cn(CLASS_NAME)}>
-        <BoxLineWidgetSettings>
+        <div className={cn(`${CLASS_NAME}__line`)}>
           <Select
             buttonClassName={cn(`${CLASS_NAME}__font-family`)}
             fieldName="fontFamily"
@@ -53,28 +47,26 @@ export const SwipeUpWidgetDropdown = memo(
             onChange={handleChange}
           />
           <ColorPicker color={color} fieldName="color" onChange={handleChange} />
-        </BoxLineWidgetSettings>
-        <BoxLineWidgetSettings>
+        </div>
+        <div className={cn(`${CLASS_NAME}__line`)}>
           <Input
-            color="black"
+            className={cn(`${CLASS_NAME}__text`)}
             fieldName="text"
-            text="Swipe up"
             value={text}
             onChange={handleChange}
           />
           <MaterialIconsPicker fieldName="icon" value={icon} onChange={handleChange} />
-        </BoxLineWidgetSettings>
-        <BoxLineWidgetSettings>
+        </div>
+        <div className={cn(`${CLASS_NAME}__line`)}>
           <Input
-            color="black"
+            className={cn(`${CLASS_NAME}__url`)}
             fieldName="url"
-            iconName="url"
-            iconPosition="left"
+            leftIcon={LinkIcon}
             placeholder="Swipe up URL"
             value={url}
             onChange={handleChange}
           />
-        </BoxLineWidgetSettings>
+        </div>
       </BoxContainerWidgetSettings>
     );
   }

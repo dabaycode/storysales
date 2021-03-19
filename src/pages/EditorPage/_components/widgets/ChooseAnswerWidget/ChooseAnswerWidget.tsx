@@ -1,13 +1,13 @@
 import React, { memo } from 'react';
 import cn from 'classnames';
 import { Input, Button, SwitchButton } from '@components';
-import { BoxContainerWidgetSettings, BoxLineWidgetSettings } from '../_components';
+import { BoxContainerWidgetSettings } from '../_components';
 
 const CLASS_NAME = 'ChooseAnswerWidget';
 
 export const ChooseAnswerWidget = memo(() => (
   <BoxContainerWidgetSettings className={cn(CLASS_NAME)}>
-    <BoxLineWidgetSettings>
+    <div className={cn(`${CLASS_NAME}__line`)}>
       <SwitchButton
         color="black"
         id="exampleCustomSwitch2"
@@ -15,7 +15,7 @@ export const ChooseAnswerWidget = memo(() => (
         name="customSwitch"
         size="xs"
       />
-    </BoxLineWidgetSettings>
+    </div>
     <Input color="black" rows={3} type="textarea" value="Choose answer" />
     <Input color="black" iconName="a" iconPosition="left" iconVariant="editor" value="Answer 1" />
     <Input color="black" iconName="b" iconPosition="left" iconVariant="editor" value="Answer 2" />

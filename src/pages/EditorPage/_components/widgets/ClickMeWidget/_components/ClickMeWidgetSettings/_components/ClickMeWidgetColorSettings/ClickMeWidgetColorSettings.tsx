@@ -1,14 +1,16 @@
 import React, { memo } from 'react';
+import cn from 'classnames';
 import { Button, SwitchButton } from '@components';
-import { BoxLineWidgetSettings } from '@pages';
+
+const CLASS_NAME = '';
 
 export const ClickMeWidgetColorSettings = memo(() => (
   <>
-    <BoxLineWidgetSettings>
+    <div className={cn(`${CLASS_NAME}__line`)}>
       <Button color="black" iconName="opacity" size="xs" text="0" uppercase />
       <Button color="black" iconName="color" size="xs" text="#fff" uppercase />
-    </BoxLineWidgetSettings>
-    <BoxLineWidgetSettings>
+    </div>
+    <div className={cn(`${CLASS_NAME}__line`)}>
       <SwitchButton
         color="black"
         id="exampleCustomSwitch2"
@@ -18,6 +20,6 @@ export const ClickMeWidgetColorSettings = memo(() => (
       />
       <Button color="black" iconName="color" size="xs" text="#fff" uppercase />
       <Button color="black" iconName="border-width" size="xs" text="1" uppercase />
-    </BoxLineWidgetSettings>
+    </div>
   </>
 ));

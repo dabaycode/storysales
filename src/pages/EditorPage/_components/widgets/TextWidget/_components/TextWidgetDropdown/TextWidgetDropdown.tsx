@@ -2,9 +2,7 @@ import React, { memo, useCallback } from 'react';
 import cn from 'classnames';
 import { Select } from '@custom';
 import { Button, SwitchButton } from '@components';
-// import { Select, Button, SwitchButton } from '@components';
 import { BoxContainerWidgetSettings } from '../../../_components/BoxContainerWidgetSettings';
-import { BoxLineWidgetSettings } from '../../../_components/BoxLineWidgetSettings';
 import './TextWidgetDropdown.scss';
 import { ColorPicker } from '../../../_components';
 
@@ -46,7 +44,7 @@ export const TextWidgetDropdown = memo(
     return (
       <div className={cn(CLASS_NAME)}>
         <BoxContainerWidgetSettings>
-          <BoxLineWidgetSettings>
+          <div className={cn(`${CLASS_NAME}__line`)}>
             <Select
               fieldName="fontFamily"
               options={fontFamilies}
@@ -89,8 +87,8 @@ export const TextWidgetDropdown = memo(
               text="Align right"
               onClick={handleClickAlign}
             />
-          </BoxLineWidgetSettings>
-          <BoxLineWidgetSettings>
+          </div>
+          <div className={cn(`${CLASS_NAME}__line`)}>
             <ColorPicker color={color} fieldName="color" onChange={handleChange} />
             <SwitchButton
               color="black"
@@ -108,7 +106,7 @@ export const TextWidgetDropdown = memo(
               selected={opacity}
               onChange={handleChange}
             />
-          </BoxLineWidgetSettings>
+          </div>
         </BoxContainerWidgetSettings>
       </div>
     );

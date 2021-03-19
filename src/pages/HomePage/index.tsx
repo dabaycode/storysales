@@ -153,7 +153,7 @@ const SelectWrapper = () => {
 const RectangleWrapper = ({ isEditor, isReadOnly }: any) => {
   const [params, setParams] = useState({
     fillColor: 'red',
-    fillBorderRadius: '5px',
+    fillBorderRadius: '5',
     fillOpacity: '1',
     strokeThickness: '3',
     strokeColor: 'green',

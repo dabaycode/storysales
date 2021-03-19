@@ -2,7 +2,7 @@ import React, { memo, useCallback, useMemo, useState } from 'react';
 import cn from 'classnames';
 import { ButtonGroup } from 'reactstrap';
 import { Button } from '@components';
-import { BoxContainerWidgetSettings, BoxLineWidgetSettings } from '../../../_components';
+import { BoxContainerWidgetSettings } from '../../../_components';
 import { ClickMeWidgetTextSettings, ClickMeWidgetColorSettings } from './_components';
 
 const CLASS_NAME = 'ClickMeWidgetSettings';
@@ -23,7 +23,7 @@ export const ClickMeWidgetSettings = memo(() => {
   return (
     <div className={cn(CLASS_NAME)}>
       <BoxContainerWidgetSettings>
-        <BoxLineWidgetSettings>
+        <div className={cn(`${CLASS_NAME}__line`)}>
           <ButtonGroup className="py-0_125 px-0_1875 bg-black rounded w-100">
             <Button
               className="rounded text-white"
@@ -40,7 +40,7 @@ export const ClickMeWidgetSettings = memo(() => {
               onClick={handleSelectColorType}
             />
           </ButtonGroup>
-        </BoxLineWidgetSettings>
+        </div>
         <SettingsComponent />
       </BoxContainerWidgetSettings>
     </div>
