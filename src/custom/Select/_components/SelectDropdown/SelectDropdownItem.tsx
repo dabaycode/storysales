@@ -26,10 +26,7 @@ export const SelectDropdownItem = ({ selectedId = '', fieldName, option, onChang
     [option, selectedId]
   );
 
-  const text = useMemo(
-    () => (typeof option === 'string' ? selectedId === option : selectedId === option.label),
-    [option, selectedId]
-  );
+  const text = useMemo(() => (typeof option === 'string' ? option : option.label), [option]);
 
   return (
     <button

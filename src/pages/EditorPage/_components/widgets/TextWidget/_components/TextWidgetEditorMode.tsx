@@ -1,13 +1,13 @@
 import React, { memo, useMemo } from 'react';
-// import 'assets/scss/app.scss';
 import { Drop } from '@custom';
+import { TextWidgetParamsType } from '../_types';
 import { TextWidgetControl } from './TextWidgetControl';
 import { TextWidgetDropdown } from './TextWidgetDropdown';
 
 // const CLASS_NAME = 'TextWidgetEditorMode';
 
 type PropsType = {
-  params: any;
+  params: TextWidgetParamsType;
   fontFamilies: any;
   fontSizes: any;
   opacities: any;

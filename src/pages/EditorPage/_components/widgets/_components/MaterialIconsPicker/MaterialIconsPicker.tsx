@@ -1,13 +1,15 @@
 import React, { memo, useCallback, useMemo } from 'react';
-// import cn from 'classnames';
-import { Button, Icon } from '@components';
+import cn from 'classnames';
+import { Icon } from '@components';
 import { Drop } from '@custom';
 import { MaterialIcons } from './_components/MaterialIcons';
 import { MaterialIconsPickerChangeType } from './_types';
 import { MaterialIconValueType } from './_components/MaterialIcons/_types';
 import { MATERIAL_ICONS } from './_constants';
 
-// const CLASS_NAME = 'MaterialIcons';
+import './MaterialIconsPicker.scss';
+
+const CLASS_NAME = 'MaterialIconsPicker';
 
 const DEFAUL_MATERIAL_ICON = {
   name: 'IconChevronCircleUp',
@@ -35,9 +37,9 @@ export const MaterialIconsPicker = memo(
 
     const colorButton = useMemo(
       () => (
-        <Button color="black" iconName="color" size="s" uppercase>
+        <button className={cn(`${CLASS_NAME}__button`)} type="button">
           {MaterialIcon ? <MaterialIcon /> : <Icon name="swipe-up" variant="editor" />}
-        </Button>
+        </button>
       ),
       [MaterialIcon]
     );

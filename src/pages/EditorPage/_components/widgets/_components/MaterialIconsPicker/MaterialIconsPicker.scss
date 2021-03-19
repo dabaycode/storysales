@@ -1,2 +1,15 @@
 .MaterialIconsPicker {
+    width: 100%;
+    &__button {
+        width: 100%;
+        border: none;
+        background: #05051D;
+        border-radius: 8px;
+        color: #fff;
+        padding: 8px 8px;
+        display: flex;
+        align-items: center;
+        font-size: 12px;
+        line-height: 14px;
+    }
 }

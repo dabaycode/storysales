@@ -62,7 +62,8 @@
     "jsx-quotes": [
       1,
       "prefer-double"
-    ]
+    ], 
+    "react/button-has-type": "off"
   },
   "settings": {
     "import/ignore": [".scss"],

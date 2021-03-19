@@ -46,7 +46,12 @@ export const SwipeUpWidgetDropdown = memo(
             selected={fontSize}
             onChange={handleChange}
           />
-          <ColorPicker color={color} fieldName="color" onChange={handleChange} />
+          <ColorPicker
+            buttonClassName={cn(`${CLASS_NAME}__color`)}
+            color={color}
+            fieldName="color"
+            onChange={handleChange}
+          />
         </div>
         <div className={cn(`${CLASS_NAME}__line`)}>
           <Input

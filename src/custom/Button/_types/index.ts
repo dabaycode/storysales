@@ -8,3 +8,7 @@ export type SelectChangeType = {
   value: SelectOptionType;
   event: any;
 };
+
+export type ButtonColorsType = 'black' | 'grey-dark' | 'pink';
+
+export type ButtonType = 'button' | 'submit' | 'reset';

@@ -1,7 +1,8 @@
 .SwipeUpWidgetDropdown {
     &__line {
         display: flex;
-        margin-bottom: 8px;
+        width: 320px;
+        margin-bottom: 12px;
         
         &:last-child {
             margin-bottom: 0;
@@ -9,14 +10,20 @@
     }
     &__font-family {
         width: 140px;
-        margin-right: 8px;
+        margin-right: 10px;
     }
 
     &__font-size {
         width: 60px;
-        margin-right: 8px;
+        margin-right: 10px;
     }
+
+    &__color {
+        width: 100px;
+    }
+
     &__text {
-        margin-right: 8px;
+        width: calc(100% - 44px);
+        margin-right: 10px;
     }
 }

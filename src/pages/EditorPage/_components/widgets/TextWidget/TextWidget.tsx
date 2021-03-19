@@ -4,12 +4,14 @@ import { ReadOnlyWidgetControl } from '@pages';
 import { TextIcon } from '../_components';
 import { TextWidgetIcon } from './_components';
 import { TextWidgetEditorMode } from './_components/TextWidgetEditorMode';
+import { TextWidgetParamsType } from './_types';
+
 import './TextWidget.scss';
 
 const CLASS_NAME = 'TextWidget';
 
 type PropsType = {
-  params: any;
+  params: TextWidgetParamsType;
   fontFamilies: any;
   fontSizes: any;
   opacities: any;

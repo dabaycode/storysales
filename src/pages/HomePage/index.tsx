@@ -46,10 +46,10 @@ const SwipeUpWrapper = ({ isEditor, isReadOnly }: any) => {
 };
 
 const TextWidgetWrapper = ({ isEditor, isReadOnly }: any) => {
-  const [params, setParams] = useState({
+  const [params, setParams] = useState<any>({
     text: 'default text',
     fontFamily: 'Roboto',
-    fontSize: 16,
+    fontSize: '16',
     align: 'center',
     color: '#000000',
     withFill: false,
