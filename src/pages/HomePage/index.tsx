@@ -1,9 +1,10 @@
 import React, { memo, useCallback, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { Modal } from 'custom/Modal';
 import { AppLayout } from '@layouts';
 import { SwipeUpWidget, TextWidget, SliderWidget, QuestionWidget, MATERIAL_ICONS } from '@pages';
 import { getArrayOfNumbers } from '@utils';
-import { Select } from '@custom';
+import { Button, Select } from '@custom';
 import { EllipseWidget, RectangleWidget, WidgetThemes } from '../EditorPage/_components/widgets';
 import { pages } from './_constants';
 
@@ -208,6 +209,21 @@ const style = {
   justifyContent: 'space-around'
 };
 
+const ModalWrapper = () => {
+  const [withModal, setWithModal] = useState(false);
+
+  return (
+    <>
+      <Button text="open modal" onClick={() => setWithModal(!withModal)} />
+      {withModal && (
+        <Modal color="dark" onClose={() => setWithModal(false)}>
+          <div>regjnerjgnreijn</div>
+        </Modal>
+      )}
+    </>
+  );
+};
+
 export const HomePage = memo(() => (
   <AppLayout center>
     <nav>
@@ -223,10 +239,10 @@ export const HomePage = memo(() => (
     </nav>
     <br />
     <br />
-    <br />
-    <br />
-    <br />
 
+    <br />
+    <br />
+    <br />
     <div style={style}>
       <div>
         <EllipseWrapper />
@@ -238,7 +254,6 @@ export const HomePage = memo(() => (
         <EllipseWrapper isReadOnly />
       </div>
     </div>
-
     <div style={style}>
       <div>
         <RectangleWrapper />
@@ -250,7 +265,6 @@ export const HomePage = memo(() => (
         <RectangleWrapper isReadOnly />
       </div>
     </div>
-
     <div style={style}>
       <div>
         <SwipeUpWrapper />
@@ -262,7 +276,6 @@ export const HomePage = memo(() => (
         <SwipeUpWrapper isReadOnly />
       </div>
     </div>
-
     <div style={style}>
       <div>
         <TextWidgetWrapper />
@@ -274,7 +287,6 @@ export const HomePage = memo(() => (
         <TextWidgetWrapper isReadOnly />
       </div>
     </div>
-
     <div style={style}>
       <div>
         <QuestionWidgetWrapper />
@@ -286,7 +298,6 @@ export const HomePage = memo(() => (
         <QuestionWidgetWrapper isReadOnly />
       </div>
     </div>
-
     <div style={style}>
       <div>
         <SliderWidgetWrapper />
