@@ -1,6 +1,6 @@
 import React, { memo, useCallback, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Modal } from 'custom/Modal';
+import { Modal } from '@components';
 import { AppLayout } from '@layouts';
 import { SwipeUpWidget, TextWidget, SliderWidget, QuestionWidget, MATERIAL_ICONS } from '@pages';
 import { getArrayOfNumbers } from '@utils';

@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect } from 'react';
 import cn from 'classnames';
-import { KEY_CODES } from 'custom/_custom';
+import { KEY_CODES } from '@custom';
 
 import './Modal.scss';
 
