@@ -12,12 +12,10 @@ type PropsType = {
 
 export const DropdownToggle = ({ component = null, ...props }: PropsType) => {
   if (component) {
-    const Component: any = component;
-
     return (
       <div className="d-flex flex-row flex-nowrap">
         <DropdownToggleComponent className="w-0 px-0 flex-basis-0" color="link" split />
-        <Component className={CLASS_NAME} {...props} />
+        {component}
       </div>
     );
   }
