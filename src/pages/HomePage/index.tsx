@@ -4,7 +4,7 @@ import { Modal } from '@components';
 import { AppLayout } from '@layouts';
 import { SwipeUpWidget, TextWidget, SliderWidget, QuestionWidget, MATERIAL_ICONS } from '@pages';
 import { getArrayOfNumbers } from '@utils';
-import { Button, Select } from '@custom';
+import { Select } from '@custom';
 import { EllipseWidget, RectangleWidget, WidgetThemes } from '../EditorPage/_components/widgets';
 import { pages } from './_constants';
 
@@ -170,7 +170,7 @@ const RectangleWrapper = ({ isEditor, isReadOnly }: any) => {
       isReadOnly={isReadOnly}
       opacities={opacities}
       params={params}
-      title="Rectangle"
+      readOnlyTitle="Rectangle"
       onChange={handleChange}
       onChangeParams={handleChangeParams}
     />
@@ -195,7 +195,7 @@ const EllipseWrapper = ({ isEditor, isReadOnly }: any) => {
       isReadOnly={isReadOnly}
       opacities={opacities}
       params={params}
-      title="Ellipse"
+      readOnlyTitle="Ellipse"
       onChange={handleChange}
       onChangeParams={handleChangeParams}
     />
@@ -207,21 +207,6 @@ const style = {
   width: '100%',
   marginBottom: '30px',
   justifyContent: 'space-around'
-};
-
-const ModalWrapper = () => {
-  const [withModal, setWithModal] = useState(false);
-
-  return (
-    <>
-      <Button text="open modal" onClick={() => setWithModal(!withModal)} />
-      {withModal && (
-        <Modal color="dark" onClose={() => setWithModal(false)}>
-          <div>regjnerjgnreijn</div>
-        </Modal>
-      )}
-    </>
-  );
 };
 
 export const HomePage = memo(() => (

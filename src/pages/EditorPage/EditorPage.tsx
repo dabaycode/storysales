@@ -1,25 +1,8 @@
 import React from 'react';
-import { Stories, StoriesCard, Header, HeaderButton } from '@components';
-import { AppLayout } from '@layouts';
-import 'emoji-mart/css/emoji-mart.css';
+import { Stories, StoriesCard } from '@components';
+import { EditorLayout } from './_components';
 
 const StoriesCardText = () => <StoriesCard editor="editor" variant="text" />;
-
-const HeaderComponent = () => (
-  <Header>
-    <div className="header-actions">
-      <HeaderButton href="/dashboard" iconName="chevron-left" tag="a" text="Back" />
-      <HeaderButton iconName="ru" iconVariant="flag" text="Russian" />
-    </div>
-    <div className="header-actions">
-      <HeaderButton avatar="http://placehold.it/24x24" text="Group 1" />
-    </div>
-    <div className="header-actions">
-      <HeaderButton text="Cancel" />
-      <HeaderButton color="primary" iconName="save" text="Save" />
-    </div>
-  </Header>
-);
 
 const storiesItems = [
   { id: '1', component: StoriesCard },
@@ -27,7 +10,7 @@ const storiesItems = [
 ];
 
 export const EditorPage = () => (
-  <AppLayout contentClassName="py-0" header={HeaderComponent} isHeader isSidemenu isSubmenu>
+  <EditorLayout>
     <Stories editor items={storiesItems} view="tale" />
-  </AppLayout>
+  </EditorLayout>
 );

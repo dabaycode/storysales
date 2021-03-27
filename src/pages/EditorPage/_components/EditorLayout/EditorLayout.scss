@@ -1,0 +1,32 @@
+$sidebarWidth: 278px;
+
+.EditorLayout {
+  display:  flex;
+  min-height: 100vh;
+  margin-right: auto;
+  margin-left: auto;
+  align-items: stretch;
+  flex-wrap: nowrap;
+  flex-direction: column;
+
+  &__main {
+    display:  flex;
+    height: calc(100vh - 58px);
+    width: calc(100% - $sidebarWidth);
+  }
+
+  &__sidebar {
+    width: $sidebarWidth;
+  }
+
+  &__content {
+    display:  flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+
+    &--isCenter {
+      align-items: center;
+      justify-content: center;
+    }
+  }
+}

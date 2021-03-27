@@ -11,13 +11,14 @@ import './TextWidget.scss';
 const CLASS_NAME = 'TextWidget';
 
 type PropsType = {
-  params: TextWidgetParamsType;
-  fontFamilies: any;
-  fontSizes: any;
-  opacities: any;
+  params?: TextWidgetParamsType;
+  fontFamilies?: any;
+  fontSizes?: any;
+  opacities?: any;
   isEditor?: boolean;
+  readOnlyTitle?: string;
   isReadOnly?: boolean;
-  onChange: (params: any) => void;
+  onChange?: (params: any) => void;
 };
 
 export const TextWidget = memo(
@@ -28,9 +29,10 @@ export const TextWidget = memo(
     fontSizes,
     isEditor = false,
     isReadOnly = false,
+    readOnlyTitle = '',
     onChange
   }: PropsType) => {
-    if (isEditor) {
+    if (isEditor && params && onChange) {
       return (
         <TextWidgetEditorMode
           fontFamilies={fontFamilies}
@@ -43,7 +45,7 @@ export const TextWidget = memo(
     }
 
     if (isReadOnly) {
-      return <ReadOnlyWidgetControl icon={TextIcon} text={params.text} />;
+      return <ReadOnlyWidgetControl icon={TextIcon} text={readOnlyTitle} />;
     }
 
     return (

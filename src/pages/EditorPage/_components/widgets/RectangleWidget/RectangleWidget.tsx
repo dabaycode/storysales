@@ -14,9 +14,9 @@ type PropsType = {
   isReadOnly?: boolean;
   onChange?: (params: any) => void;
   onChangeParams?: ShapeWidgetChangeParamsType;
-  opacities: Array<string>;
-  params: ShapeWidgetParamsType;
-  title?: string;
+  opacities?: Array<string>;
+  params?: ShapeWidgetParamsType;
+  readOnlyTitle?: string;
 };
 
 export const RectangleWidget = memo(
@@ -27,9 +27,9 @@ export const RectangleWidget = memo(
     onChangeParams,
     opacities,
     params,
-    title = ''
+    readOnlyTitle = ''
   }: PropsType) => {
-    if (isEditor && onChangeParams) {
+    if (isEditor && params && opacities && onChangeParams) {
       return (
         <Drop control={<RectangleWidgetControl params={params} />}>
           <ShapeWidgetDropdown
@@ -42,12 +42,10 @@ export const RectangleWidget = memo(
       );
     }
 
-    if (isReadOnly) {
-      return <ReadOnlyWidgetControl icon={RectangleIcon} text={title} />;
+    if (isReadOnly || !params) {
+      return <ReadOnlyWidgetControl icon={RectangleIcon} text={readOnlyTitle} />;
     }
 
     return <RectangleWidgetControl params={params} onChange={onChange} />;
   }
 );
-
-RectangleWidget.displayName = 'RectangleWidget';

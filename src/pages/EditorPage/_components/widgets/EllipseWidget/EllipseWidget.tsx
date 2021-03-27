@@ -9,9 +9,9 @@ type PropsType = {
   isReadOnly?: boolean;
   onChange?: (params: any) => void;
   onChangeParams?: (params: ShapeWidgetParamsType) => void;
-  opacities: Array<string>;
-  params: ShapeWidgetParamsType;
-  title?: string;
+  opacities?: Array<string>;
+  params?: ShapeWidgetParamsType;
+  readOnlyTitle?: string;
 };
 
 export const EllipseWidget = memo(
@@ -22,9 +22,9 @@ export const EllipseWidget = memo(
     onChangeParams,
     opacities,
     params,
-    title = ''
+    readOnlyTitle = ''
   }: PropsType) => {
-    if (isEditor && onChangeParams) {
+    if (isEditor && params && onChangeParams && opacities) {
       return (
         <Drop control={<EllipseWidgetControl params={params} />}>
           <ShapeWidgetDropdown opacities={opacities} params={params} onChange={onChangeParams} />
@@ -32,12 +32,10 @@ export const EllipseWidget = memo(
       );
     }
 
-    if (isReadOnly) {
-      return <ReadOnlyWidgetControl icon={EllipseIcon} text={title} />;
+    if (isReadOnly || !params) {
+      return <ReadOnlyWidgetControl icon={EllipseIcon} text={readOnlyTitle} />;
     }
 
     return <EllipseWidgetControl params={params} onChange={onChange} />;
   }
 );
-
-EllipseWidget.displayName = 'EllipseWidget';

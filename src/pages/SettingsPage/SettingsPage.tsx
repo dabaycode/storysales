@@ -74,8 +74,6 @@ export const SettingsPage = withRouter(({ location, history, match }) => {
 
   const handleChange = useCallback(
     ({ id }) => {
-      console.log('tab', id);
-      console.log('history', history);
       setActiveTab(id);
       history.replace(`${SETTINGS_ROUTE}/${id}`);
     },

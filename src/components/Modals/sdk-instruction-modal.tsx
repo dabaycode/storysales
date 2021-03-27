@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Form, Row } from 'reactstrap';
+import { ButtonGroup, Form, Row } from 'reactstrap';
 import {
   Modal,
   ModalAlert,
@@ -8,7 +8,6 @@ import {
   ModalFooter,
   ModalContainer,
   Button,
-  AppButtons,
   CopyInput,
   TabContainer
 } from '@components';
@@ -16,6 +15,11 @@ import { SendInstructionModal } from './send-instruction-modal';
 
 export const SDKInstructionModal = () => {
   const [showSendInstructionModal, setShowSendInstructionModal] = useState(true);
+  const [isSelected, setRSelected] = useState(1);
+
+  const buttonAppleColor = isSelected === 1 ? 'primary' : 'transparent';
+  const buttonAndroidColor = isSelected === 2 ? 'primary' : 'transparent';
+
   const toggleSendInstructionModal = () => setShowSendInstructionModal(!showSendInstructionModal);
 
   const CocoaComponent = () => (
@@ -66,7 +70,30 @@ export const SDKInstructionModal = () => {
         <ModalContainer>
           <Form>
             <ModalHeader title="Integrate SDK">
-              <AppButtons />
+              <ButtonGroup className="py-0_125 px-0_1875 bg-black rounded w-12">
+                <Button
+                  active={isSelected === 1}
+                  className="rounded"
+                  color={buttonAppleColor}
+                  iconClassName="text-white"
+                  iconName="apple"
+                  onlyIcon
+                  size="sm"
+                  text="Apple"
+                  onClick={() => setRSelected(1)}
+                />
+                <Button
+                  active={isSelected === 2}
+                  className="rounded"
+                  color={buttonAndroidColor}
+                  iconClassName="text-green"
+                  iconName="android"
+                  onlyIcon
+                  size="sm"
+                  text="Android"
+                  onClick={() => setRSelected(2)}
+                />
+              </ButtonGroup>
             </ModalHeader>
             <Row className="gy-0_9375" noGutters xs={12}>
               <ModalAlert>
