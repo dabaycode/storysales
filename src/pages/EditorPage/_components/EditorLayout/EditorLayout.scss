@@ -1,5 +1,3 @@
-$sidebarWidth: 278px;
-
 .EditorLayout {
   display:  flex;
   min-height: 100vh;
@@ -12,11 +10,11 @@ $sidebarWidth: 278px;
   &__main {
     display:  flex;
     height: calc(100vh - 58px);
-    width: calc(100% - $sidebarWidth);
+    width: calc(100% - 278px);
   }
 
   &__sidebar {
-    width: $sidebarWidth;
+    width: 278px;
   }
 
   &__content {
