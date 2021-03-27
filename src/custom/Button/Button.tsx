@@ -22,7 +22,7 @@ export const Button = ({
   text = '',
   leftIcon: LeftIcon,
   rightIcon: RightIcon,
-  color = 'black',
+  color = 'pink',
   buttonClassName,
   type = 'button',
   onClick

@@ -1,5 +1,8 @@
 import React, { useCallback, useState } from 'react';
-import { Dropdown, DropdownMenu, DropdownToggle } from '@components';
+import { DropdownToggle, Dropdown, DropdownMenu } from 'reactstrap';
+import './Drop.scss';
+
+const CLASS_NAME = 'Drop';
 
 type PropsTypes = {
   control: any;
@@ -12,9 +15,11 @@ export const Drop = ({ control, children }: PropsTypes) => {
   const toggleDropdown = useCallback(() => setDropdownOpen(!dropdownOpen), [dropdownOpen]);
 
   return (
-    <Dropdown isOpen={dropdownOpen} toggle={toggleDropdown}>
-      <DropdownToggle color="black" component={control} onClick={toggleDropdown} />
-      <DropdownMenu color="black">{children}</DropdownMenu>
+    <Dropdown className={CLASS_NAME} isOpen={dropdownOpen} toggle={toggleDropdown}>
+      <DropdownToggle className={`${CLASS_NAME}__toggle`} color="transperent">
+        {control}
+      </DropdownToggle>
+      <DropdownMenu className={`${CLASS_NAME}__dropdown`}>{children}</DropdownMenu>
     </Dropdown>
   );
 };

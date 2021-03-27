@@ -1,0 +1,14 @@
+.Drop { 
+    &__toggle {
+        outline: none;
+        margin: 0;
+        padding: 0;
+        height: auto;
+    }
+    &__dropdown {
+        height: auto;
+        background-color: transparent;
+        outline: none;
+        border: none;
+    }
+}

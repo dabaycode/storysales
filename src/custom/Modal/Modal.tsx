@@ -1,48 +1,82 @@
-import React, { useCallback, useEffect } from 'react';
+import React from 'react';
 import cn from 'classnames';
-import { KEY_CODES } from '@custom';
+import { Modal as ModalComponent } from 'reactstrap';
 
-import './Modal.scss';
-
-const CLASS_NAME = 'Modal';
-
-type PropsType = {
-  color: 'white' | 'dark';
-  // modalClassName: string;
-  children: React.ReactNode;
-  onClose: any;
+export const colors = {
+  DARK: 'dark',
+  WHITE: 'white'
 };
 
-export const Modal = ({ color, children, onClose }: PropsType) => {
-  useEffect(() => {
-    document.addEventListener('keydown', handleDocumentKeyDown);
+type PropsType = {
+  color?: string;
+  className?: string;
+  modalClassName?: string;
+  contentClassName?: string;
+  isStatic?: boolean;
+  children?: Array<React.ReactNode> | React.ReactNode;
+  [key: string]: any;
+};
 
-    return () => {
-      document.removeEventListener('keydown', handleDocumentKeyDown);
-    };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+export const Modal = ({
+  className = '',
+  modalClassName = '',
+  contentClassName = '',
+  color = colors.DARK,
+  isStatic = false,
+  children,
+  ...props
+}: PropsType) => {
+  const hasClassName = !className;
 
-  const handleDocumentKeyDown = useCallback(
-    ({ keyCode }) => {
-      if (keyCode === KEY_CODES.ESCAPE) {
-        onClose();
-      }
+  const modalClasses = cn(
+    {
+      'modal-static': isStatic
     },
-    [onClose]
+    modalClassName
   );
 
-  const handleClickOutside = useCallback(() => {
-    onClose();
-  }, [onClose]);
+  const contentClasses = cn(
+    'shadow-none',
+    {
+      'modal-color-dark bg-dark text-white': color === colors.DARK,
+      'modal-color-white bg-white text-black': color === colors.WHITE
+    },
+    contentClassName
+  );
+
+  const classes = cn(
+    {
+      'my-0': !hasClassName && isStatic
+    },
+    className
+  );
+
+  if (isStatic) {
+    return (
+      <ModalComponent
+        backdrop={false}
+        className={classes}
+        contentClassName={contentClasses}
+        fade={false}
+        isOpen
+        modalClassName={modalClasses}
+        noBody
+        {...props}
+      >
+        {children}
+      </ModalComponent>
+    );
+  }
 
   return (
-    <div
-      className={cn(CLASS_NAME, {
-        [`${CLASS_NAME}--${color}`]: color
-      })}
+    <ModalComponent
+      className={classes}
+      contentClassName={contentClasses}
+      modalClassName={modalClasses}
+      noBody
+      {...props}
     >
       {children}
-    </div>
+    </ModalComponent>
   );
 };

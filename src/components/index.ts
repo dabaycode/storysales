@@ -1,4 +1,3 @@
-export * from './AppButtons';
 export * from './Button';
 export * from './Calendar';
 export * from './Datepicker';
@@ -12,7 +11,6 @@ export * from './Input';
 export * from './Logo';
 export * from './Modal';
 export * from './Modals';
-export * from './Select';
 export * from './Sidemenu';
 export * from './Stories';
 export * from './Tab';
