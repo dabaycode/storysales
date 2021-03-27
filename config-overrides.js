@@ -1,5 +1,5 @@
-const { override, addWebpackAlias } = require('customize-cra');
 const path = require('path');
+const { override, addWebpackAlias } = require('customize-cra');
 
 module.exports = override(
   addWebpackAlias({
@@ -8,7 +8,6 @@ module.exports = override(
     '@constants': path.resolve(__dirname, `./src/constants`),
     '@layouts': path.resolve(__dirname, `./src/layouts`),
     '@pages': path.resolve(__dirname, `./src/pages`),
-    '@utils': path.resolve(__dirname, `./src/utils`),
-    '@/': path.resolve(__dirname, `./src/`)
+    '@utils': path.resolve(__dirname, `./src/utils`)
   })
 );

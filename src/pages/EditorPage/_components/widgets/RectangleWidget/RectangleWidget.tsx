@@ -31,17 +31,14 @@ export const RectangleWidget = memo(
   }: PropsType) => {
     if (isEditor && onChangeParams) {
       return (
-        <Drop
-          control={<RectangleWidgetControl params={params} />}
-          dropdown={
-            <ShapeWidgetDropdown
-              opacities={opacities}
-              params={params}
-              withBorderRadius
-              onChange={onChangeParams}
-            />
-          }
-        />
+        <Drop control={<RectangleWidgetControl params={params} />}>
+          <ShapeWidgetDropdown
+            opacities={opacities}
+            params={params}
+            withBorderRadius
+            onChange={onChangeParams}
+          />
+        </Drop>
       );
     }
 

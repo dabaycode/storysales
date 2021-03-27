@@ -15,10 +15,9 @@ export const SliderWidget = memo(
   ({ isEditor = false, value = 50, params, onChange, onChangeParams }: PropsType) => {
     if (isEditor) {
       return (
-        <Drop
-          control={<SliderWidgetControl params={params} value={value} onChange={onChange} />}
-          dropdown={<SliderWidgetDropdown params={params} onChange={onChangeParams} />}
-        />
+        <Drop control={<SliderWidgetControl params={params} value={value} onChange={onChange} />}>
+          <SliderWidgetDropdown params={params} onChange={onChangeParams} />
+        </Drop>
       );
     }
 

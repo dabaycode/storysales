@@ -41,11 +41,10 @@ export const ColorPicker = memo(
       [buttonClassName, color]
     );
 
-    const dropdownColor = useMemo(
-      () => <SketchPicker color={color} onChangeComplete={handleChangeColor} />,
-      [color, handleChangeColor]
+    return (
+      <Drop control={colorButton}>
+        <SketchPicker color={color} onChangeComplete={handleChangeColor} />
+      </Drop>
     );
-
-    return <Drop control={colorButton} dropdown={dropdownColor} isSubDrop />;
   }
 );

@@ -51,10 +51,10 @@
     "react-scripts": "4.0.3",
     "react-slider": "1.1.4",
     "reactstrap": "8.9.0",
+    "story-webgl": "file:./webgl/",
     "swiper": "6.4.15",
     "typescript": "4.2.2",
-    "web-vitals": "1.1.0",
-    "story-webgl": "file:./webgl/"
+    "web-vitals": "1.1.0"
   },
   "devDependencies": {
     "@types/classnames": "2.2.11",

@@ -44,11 +44,10 @@ export const MaterialIconsPicker = memo(
       [MaterialIcon]
     );
 
-    const dropdownColor = useMemo(() => <MaterialIcons value={value} onChange={handleChange} />, [
-      value,
-      handleChange
-    ]);
-
-    return <Drop control={colorButton} dropdown={dropdownColor} isSubDrop />;
+    return (
+      <Drop control={colorButton}>
+        <MaterialIcons value={value} onChange={handleChange} />
+      </Drop>
+    );
   }
 );

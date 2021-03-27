@@ -26,17 +26,14 @@ export const SwipeUpWidget = memo(
   }: PropsType) => {
     if (isEditor) {
       return (
-        <Drop
-          control={<SwipeUpWidgetControl params={params} />}
-          dropdown={
-            <SwipeUpWidgetDropdown
-              fontFamilies={fontFamilies}
-              fontSizes={fontSizes}
-              params={params}
-              onChange={onChangeParams}
-            />
-          }
-        />
+        <Drop control={<SwipeUpWidgetControl params={params} />}>
+          <SwipeUpWidgetDropdown
+            fontFamilies={fontFamilies}
+            fontSizes={fontSizes}
+            params={params}
+            onChange={onChangeParams}
+          />
+        </Drop>
       );
     }
 

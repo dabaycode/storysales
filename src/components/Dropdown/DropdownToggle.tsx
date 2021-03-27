@@ -11,15 +11,13 @@ type PropsType = {
 };
 
 export const DropdownToggle = ({ component = null, ...props }: PropsType) => {
-  console.log(props);
-
   if (component) {
     const Component: any = component;
 
     return (
       <div className="d-flex flex-row flex-nowrap">
         <DropdownToggleComponent className="w-0 px-0 flex-basis-0" color="link" split />
-        <Component className={`${CLASS_NAME}`} {...props} />
+        <Component className={CLASS_NAME} {...props} />
       </div>
     );
   }
@@ -27,7 +25,7 @@ export const DropdownToggle = ({ component = null, ...props }: PropsType) => {
   return (
     <div className="d-flex flex-row flex-nowrap">
       <DropdownToggleComponent className="w-0 px-0" color="link" split />
-      <Button className={`${CLASS_NAME}`} {...props} />
+      <Button className={CLASS_NAME} {...props} />
     </div>
   );
 };

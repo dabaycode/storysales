@@ -43,8 +43,8 @@ export const Select = ({
     [icon, withArrow, selected, placeholder, buttonClassName]
   );
 
-  const dropdown = useMemo(
-    () => (
+  return (
+    <Drop control={control}>
       <SelectDropdown
         className={dropdownClassName}
         fieldName={fieldName}
@@ -52,13 +52,6 @@ export const Select = ({
         selectedId={typeof selected === 'string' ? selected : selected.id}
         onChange={onChange}
       />
-    ),
-    [selected, fieldName, options, onChange, dropdownClassName]
-  );
-
-  return (
-    // <div className={cn(CLASS_NAME)}>
-    <Drop control={control} dropdown={dropdown} />
-    // </div>
+    </Drop>
   );
 };

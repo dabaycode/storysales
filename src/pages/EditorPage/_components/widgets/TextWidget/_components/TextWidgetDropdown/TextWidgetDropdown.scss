@@ -1,6 +1,10 @@
 .TextWidgetDropdown {
     width: 380px;
 
+    &__red {
+        background-color: brown !important;
+    }
+
     &__line {
         display: flex;
         margin-bottom: 12px;

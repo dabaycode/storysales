@@ -26,12 +26,9 @@ export const EllipseWidget = memo(
   }: PropsType) => {
     if (isEditor && onChangeParams) {
       return (
-        <Drop
-          control={<EllipseWidgetControl params={params} />}
-          dropdown={
-            <ShapeWidgetDropdown opacities={opacities} params={params} onChange={onChangeParams} />
-          }
-        />
+        <Drop control={<EllipseWidgetControl params={params} />}>
+          <ShapeWidgetDropdown opacities={opacities} params={params} onChange={onChangeParams} />
+        </Drop>
       );
     }
 

@@ -18,8 +18,8 @@ export const TextWidgetEditorMode = memo(
   ({ fontFamilies, opacities, fontSizes, params, onChange }: PropsType) => {
     const control = useMemo(() => <TextWidgetControl params={params} />, [params]);
 
-    const dropdown = useMemo(
-      () => (
+    return (
+      <Drop control={control}>
         <TextWidgetDropdown
           fontFamilies={fontFamilies}
           fontSizes={fontSizes}
@@ -27,10 +27,7 @@ export const TextWidgetEditorMode = memo(
           params={params}
           onChange={onChange}
         />
-      ),
-      [fontFamilies, opacities, fontSizes, params, onChange]
+      </Drop>
     );
-
-    return <Drop control={control} dropdown={dropdown} />;
   }
 );

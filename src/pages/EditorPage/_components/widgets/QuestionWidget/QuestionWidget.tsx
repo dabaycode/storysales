@@ -27,10 +27,9 @@ export const QuestionWidget = memo(
   }: PropsType) => {
     if (isEditor) {
       return (
-        <Drop
-          control={<QuestionWidgetControl params={params} value={value} />}
-          dropdown={<QuestionWidgetDropdown params={params} onChange={onChangeParams} />}
-        />
+        <Drop control={<QuestionWidgetControl params={params} value={value} />}>
+          <QuestionWidgetDropdown params={params} onChange={onChangeParams} />
+        </Drop>
       );
     }
 

@@ -59,12 +59,12 @@ export const SliderWidgetDropdown = memo(
                 <Emoji emoji={emoji} set="apple" size={24} />
               </Button>
             }
-            dropdown={<EmojiWidget selectedEmoji={emoji} onChange={handleChangeEmoji} />}
-          />
-          <Drop
-            control={<WidgetThemesColor color={color} hasDarkBackground />}
-            dropdown={<WidgetThemes selectedColor={color} onChange={handleChangeColor} />}
-          />
+          >
+            <EmojiWidget selectedEmoji={emoji} onChange={handleChangeEmoji} />
+          </Drop>
+          <Drop control={<WidgetThemesColor color={color} hasDarkBackground />}>
+            <WidgetThemes selectedColor={color} onChange={handleChangeColor} />
+          </Drop>
         </div>
       </div>
     );
