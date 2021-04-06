@@ -45,7 +45,7 @@ ingress:
         - www.diffapp.link
 
 certbot:
-  enabled: true
+  enabled: false
   clusterissuer: storysdk-react-staging-issuer
   secret: storysdk-react-staging-tls
 
