@@ -38,11 +38,11 @@ ingress:
   hosts:
     - diffapp.link
     - www.diffapp.link
-  tls:
-    - secretName: storysdk-react-staging-tls
-      hosts:
-        - diffapp.link
-        - www.diffapp.link
+#  tls:
+#    - secretName: storysdk-react-staging-tls
+#      hosts:
+#        - diffapp.link
+#        - www.diffapp.link
 
 certbot:
   enabled: false
