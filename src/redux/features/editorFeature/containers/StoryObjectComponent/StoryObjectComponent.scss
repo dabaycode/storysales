@@ -1,0 +1,13 @@
+.storyObjectComponent {
+  position: absolute;
+  background-color: #5151e7;
+  cursor: grab;
+
+  &_dragging {
+    cursor: grabbing;
+  }
+
+  &_isSelected {
+    background-color: #e75192;
+  }
+}

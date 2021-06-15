@@ -2,6 +2,10 @@
    --slides-per-view: 4;
    --space-between: 20px;
 
+   .stories-flex {
+     display: flex;
+   }
+
    .swiper-container {
      margin-left: -1.875rem;
      margin-right: -1.875rem;
