@@ -14,8 +14,11 @@ export const EditorSimpleTab = ({ className = '' }: PropsType) => {
     dispatch(
       editorSlice.actions.pushObject({
         position: {
-          x: 50,
-          y: 50
+          left: '50%',
+          top: '50%',
+          width: '200px',
+          height: '200px',
+          rotation: '0deg'
         },
         size: {
           width: 150,

@@ -9,8 +9,11 @@ export interface StoryObject {
   id: number;
   type?: StoryObjectType;
   position: {
-    y: number;
-    x: number;
+    left: string;
+    top: string;
+    width: string;
+    height: string;
+    rotation: string;
   };
   size: {
     width: number;

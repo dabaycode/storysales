@@ -64,6 +64,7 @@
         "callbacksLast": true
       }
     ],
+    "react/prop-types": [2, { "ignore": ["children"] }],
     "react/jsx-filename-extension": [
       1,
       {
