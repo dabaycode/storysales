@@ -1,20 +1,17 @@
 import React from 'react';
 import { EllipseWidget, RectangleWidget, TextWidget } from '../../../../widgets';
+import { WidgetList, WidgetItem } from './WidgetList/WidgetList';
 
-type PropsType = {
-  className?: string;
-};
-
-export const EditorWidgetsTab = ({ className = '' }: PropsType) => (
-  <>
-    <div className={className}>
+export const EditorWidgetsTab = () => (
+  <WidgetList>
+    <WidgetItem>
       <TextWidget isReadOnly readOnlyTitle="Text" />
-    </div>
-    <div className={className}>
+    </WidgetItem>
+    <WidgetItem>
       <RectangleWidget isReadOnly readOnlyTitle="Rectangle" />
-    </div>
-    <div className={className}>
+    </WidgetItem>
+    <WidgetItem>
       <EllipseWidget isReadOnly readOnlyTitle="Ellipse" />
-    </div>
-  </>
+    </WidgetItem>
+  </WidgetList>
 );

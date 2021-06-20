@@ -1,0 +1,31 @@
+.HeaderButton {
+  display: flex;
+  align-items: center;
+  height: 34px;
+  padding: 0 12px;
+  border-radius: 8px;
+  color: #ffffff;
+  text-transform: uppercase;
+  border: none;
+  font-size: 12px;
+  line-height: 15px;
+  font-weight: 500;
+
+  &:focus {
+    outline: none;
+  }
+
+  &__icon {
+    margin-right: 6px;
+  }
+
+  &_color {
+    &_primary {
+      background-color: #18182E;
+    }
+
+    &_accent {
+      background-color: #FF00D0;
+    }
+  }
+}

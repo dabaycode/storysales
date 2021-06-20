@@ -44,7 +44,9 @@ import {
   IconBCircle,
   IconAlignLeft,
   IconAlignCenter,
-  IconAlignRight
+  IconAlignRight,
+  IconChevronDown,
+  IconBack
 } from './icons/index';
 
 const icons: any = {
@@ -100,6 +102,8 @@ const editorIcons: any = {
   template: IconGrid,
   check: IconCheckCircle,
   add: IconPlusBold,
+  back: IconBack,
+  'chevron-down': IconChevronDown,
   'align-left': IconAlignLeft,
   'align-center': IconAlignCenter,
   'align-right': IconAlignRight

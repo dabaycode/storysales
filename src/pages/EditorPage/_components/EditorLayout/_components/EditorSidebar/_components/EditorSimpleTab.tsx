@@ -2,12 +2,9 @@ import React from 'react';
 import { EllipseWidget, RectangleWidget, TextWidget } from '../../../../widgets';
 import { useAppDispatch } from '../../../../../../../redux/store';
 import editorSlice from '../../../../../../../redux/features/editorFeature/editorSlice';
+import { WidgetList, WidgetItem } from './WidgetList/WidgetList';
 
-type PropsType = {
-  className?: string;
-};
-
-export const EditorSimpleTab = ({ className = '' }: PropsType) => {
+export const EditorSimpleTab = () => {
   const dispatch = useAppDispatch();
 
   const createRectangle = () =>
@@ -29,16 +26,16 @@ export const EditorSimpleTab = ({ className = '' }: PropsType) => {
     );
 
   return (
-    <>
-      <div className={className}>
+    <WidgetList>
+      <WidgetItem onClick={createRectangle}>
         <TextWidget isReadOnly readOnlyTitle="Text" />
-      </div>
-      <button className={className} onClick={createRectangle}>
+      </WidgetItem>
+      <WidgetItem onClick={createRectangle}>
         <RectangleWidget isReadOnly readOnlyTitle="Rectangle" />
-      </button>
-      <div className={className}>
+      </WidgetItem>
+      <WidgetItem onClick={createRectangle}>
         <EllipseWidget isReadOnly readOnlyTitle="Ellipse" />
-      </div>
-    </>
+      </WidgetItem>
+    </WidgetList>
   );
 };

@@ -1,0 +1,13 @@
+.WidgetList {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  padding: 12px;
+
+  &__item {
+    margin-bottom: 12px;
+    border: none;
+    padding: 0;
+    background: none;
+  }
+}

@@ -6,7 +6,37 @@
 
   &__navigation {
     display: flex;
+    flex-direction: column;
+    width: 58px;
     height: 100%;
-    background: #05051D;
+    background-color: #05051D;
+  }
+
+  &__link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 58px;
+
+    &_active {
+      background-color: #18182E;
+    }
+
+    &:focus {
+      outline: none;
+    }
+  }
+
+  &__link_active &__icon {
+    fill: #FF00D0;
+  }
+
+  &__icon {
+    fill: #ffffff;
+  }
+
+  &__main {
+    max-width: 220px;
+    width: 220px;
   }
 }
