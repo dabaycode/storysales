@@ -1,6 +1,7 @@
 import React from 'react';
 import { Stories, StoriesCard } from '@components';
 import { EditorLayout } from './_components';
+import StoriesGroup from './_components/StoriesGroup/StoriesGroup';
 
 const StoriesCardText = () => <StoriesCard editor="editor" variant="text" />;
 
@@ -11,6 +12,6 @@ const storiesItems = [
 
 export const EditorPage = () => (
   <EditorLayout>
-    <Stories editor items={storiesItems} view="tale" />
+    <StoriesGroup />
   </EditorLayout>
 );

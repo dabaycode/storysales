@@ -10,7 +10,7 @@ const IconChevronDown = ({ className }) => (
     width="8"
     xmlns="http://www.w3.org/2000/svg"
   >
-    <path d="M8 1L7 0L4 1L1 0L0 1L4 4L8 1Z" fill="white" />
+    <path d="M8 1L7 0L4 1L1 0L0 1L4 4L8 1Z" />
   </svg>
 );
 
