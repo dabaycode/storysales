@@ -18,8 +18,8 @@ export const EllipseWidgetControl = memo(
     <div
       className={cn(CLASS_NAME)}
       style={{
-        width: '100px',
-        height: '100px',
+        width: '100%',
+        height: '100%',
         borderRadius: '50%',
         background: fillColor,
         opacity: fillOpacity || strokeOpacity,

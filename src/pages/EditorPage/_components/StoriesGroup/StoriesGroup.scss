@@ -8,11 +8,18 @@
   }
 
   &__carousel-item {
+    position: relative;
     margin-right: 26px;
   }
 
   &__toolbar-wrapper {
     margin-top: 12px;
+  }
+
+  &__widget-popup-wrapper {
+    position: absolute;
+    left: 0;
+    top: 0;
   }
 
   &__card {

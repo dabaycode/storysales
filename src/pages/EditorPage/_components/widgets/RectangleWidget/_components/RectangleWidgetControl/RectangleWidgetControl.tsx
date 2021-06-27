@@ -25,8 +25,8 @@ export const RectangleWidgetControl = memo(
     <div
       className={cn(CLASS_NAME)}
       style={{
-        width: '100px',
-        height: '100px',
+        width: '100%',
+        height: '100%',
         background: fillColor,
         borderRadius: fillBorderRadius,
         opacity: fillOpacity || strokeOpacity,

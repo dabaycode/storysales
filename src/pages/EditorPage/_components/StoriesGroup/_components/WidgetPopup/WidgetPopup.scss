@@ -1,0 +1,8 @@
+.WidgetPopup {
+  position: absolute;
+  display: none;
+
+  &_view {
+    display: block;
+  }
+}

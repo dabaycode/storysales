@@ -4,6 +4,7 @@ import './StoriesGroup.scss';
 import StoryEditor from '../../../../redux/features/editorFeature/containers/StoryEditor/StoryEditor';
 import AddStory from './_components/AddStory/AddStory';
 import ToolBar from './_components/ToolBar/ToolBar';
+import WidgetPopup from './_components/WidgetPopup/WidgetPopup';
 
 const b = block('StoriesGroup');
 
@@ -16,6 +17,9 @@ const StoriesGroup: FunctionComponent = (props) => (
         </div>
         <div className={b('toolbar-wrapper')}>
           <ToolBar />
+        </div>
+        <div className={b('widget-popup-wrapper')}>
+          <WidgetPopup />
         </div>
       </li>
       <li className={b('carousel-item')}>
