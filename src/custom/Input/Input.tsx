@@ -17,6 +17,7 @@ type PropsType = {
   rightIcon?: any;
   onChange: (params: any) => void;
   [key: string]: any;
+  type?: string;
 };
 
 export const Input = ({
@@ -29,7 +30,8 @@ export const Input = ({
   isReadOnly = false,
   leftIcon: LeftIcon,
   rightIcon: RightIcon,
-  onChange
+  onChange,
+  type
 }: PropsType) => {
   const handleChange = useCallback(
     (event) => {
@@ -57,7 +59,7 @@ export const Input = ({
         })}
         id={id}
         placeholder={placeholder}
-        type="text"
+        type={type || 'text'}
         value={value}
         onChange={handleChange}
       />

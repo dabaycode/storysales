@@ -2,9 +2,10 @@ import React, { FunctionComponent } from 'react';
 import block from 'bem-cn';
 import './StoryEditor.scss';
 import { useSelector } from 'react-redux';
-import Moveable from 'react-moveable';
-import { RootState } from '../../../../store';
+import KeyboardEventHandler from 'react-keyboard-event-handler';
+import { RootState, useAppDispatch } from '../../../../store';
 import StoryObjectComponent from '../StoryObjectComponent/StoryObjectComponent';
+import editorSlice from '../../editorSlice';
 
 const b = block('StoryEditor');
 
@@ -12,9 +13,19 @@ interface Props {}
 
 const StoryEditor: FunctionComponent<Props> = (props) => {
   const state = useSelector((store: RootState) => store.editor);
+  const dispatch = useAppDispatch();
+
+  const handleRemoveObject = () => {
+    dispatch(editorSlice.actions.removeObject());
+  };
+
+  const handleDiscardSelect = () => {
+    dispatch(editorSlice.actions.discardSelect());
+  };
 
   return (
-    <div className={b()}>
+    // eslint-disable-next-line jsx-a11y/click-events-have-key-events,jsx-a11y/no-static-element-interactions
+    <div className={b()} onClick={handleDiscardSelect}>
       {state.objects.map((object) => (
         <StoryObjectComponent
           content={object.content}
@@ -24,6 +35,7 @@ const StoryEditor: FunctionComponent<Props> = (props) => {
           position={object.position}
         />
       ))}
+      <KeyboardEventHandler handleKeys={['delete']} onKeyEvent={handleRemoveObject} />
     </div>
   );
 };

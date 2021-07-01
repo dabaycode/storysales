@@ -28,7 +28,7 @@ export const RectangleWidgetControl = memo(
         width: '100%',
         height: '100%',
         background: fillColor,
-        borderRadius: fillBorderRadius,
+        borderRadius: `${fillBorderRadius}px`,
         opacity: fillOpacity || strokeOpacity,
         border: `${strokeThickness}px solid ${strokeColor}`
       }}

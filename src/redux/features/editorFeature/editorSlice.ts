@@ -60,12 +60,12 @@ const editorSlice = createSlice({
         ...action.payload,
         id: newId
       });
-      // eslint-disable-next-line no-param-reassign
       state.lastIndex += 1;
     },
-    removeObject: (state, action) => {},
+    removeObject: (state) => {
+      state.objects = state.objects.filter(({ id }) => id !== state.selectedObject);
+    },
     updateObject: (state, action) => {
-      // eslint-disable-next-line no-param-reassign
       state.objects = state.objects.map((object) => {
         if (object.id === action.payload.id) {
           return {
@@ -78,12 +78,13 @@ const editorSlice = createSlice({
       });
     },
     selectObject: (state, action) => {
-      // eslint-disable-next-line no-param-reassign
       state.selectedObject = action.payload;
     },
     setViewWidgetSettings: (state, action) => {
-      // eslint-disable-next-line no-param-reassign
       state.viewWidgetSettings = action.payload;
+    },
+    discardSelect: (state) => {
+      state.selectedObject = null;
     }
   }
 });

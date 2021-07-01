@@ -1,28 +1,17 @@
-import React, { FunctionComponent } from 'react';
+import React from 'react';
 import cn from 'classnames';
-import { Positionable, Position } from 're-position';
 import Moveable from 'react-moveable';
 import './StoryObjectComponent.scss';
-import {
-  EllipseWidget,
-  RectangleWidget,
-  TextWidget,
-  ShapeWidgetChangeParamsType,
-  ShapeWidgetParamsType
-} from '@pages';
+import { EllipseWidget, RectangleWidget } from '@pages';
 import { getArrayOfNumbers } from '@utils';
 import editorSlice, { StoryObject, StoryObjectType } from '../../editorSlice';
 import { useAppDispatch } from '../../../../store';
+import { TextWidgetControl } from '../../../../../pages/EditorPage/_components/widgets/TextWidget/_components';
 
 interface Props extends StoryObject {
   isSelected: boolean;
 }
 
-const fontSizes = [8, 10, 12, 14, 16, 18, 24, 30, 36, 48, 60, 72].map((i) => ({ id: i, label: i }));
-const fontFamilies = ['Roboto', 'Arial', 'Calibry', 'Imact', 'Lobster'].map((i) => ({
-  id: i,
-  label: i
-}));
 const opacities: Array<string> = getArrayOfNumbers({
   length: 101,
   isStrings: true,
@@ -36,7 +25,7 @@ const renderWidget = (props: Props) => {
     case StoryObjectType.ELLIPSE:
       return <EllipseWidget opacities={opacities} params={props.content.style} />;
     case StoryObjectType.TEXT:
-      return <TextWidget opacities={opacities} params={props.content.style} />;
+      return <TextWidgetControl params={props.content.style} />;
     default:
       return <RectangleWidget isEditor />;
   }
@@ -45,7 +34,7 @@ const renderWidget = (props: Props) => {
 const StoryObjectComponent = (props: Props) => {
   const dispatch = useAppDispatch();
 
-  const [frame, setFrame] = React.useState({
+  const [frame] = React.useState({
     rotate: 0,
     translate: [0, 0]
   });
@@ -54,17 +43,14 @@ const StoryObjectComponent = (props: Props) => {
 
   const { position, id, isSelected } = props;
 
-  React.useEffect(() => {
-    console.log(frame);
-  }, [frame]);
-
-  const handleClick = () => {
+  const handleSelectObject = (e: any) => {
+    e.stopPropagation();
     dispatch(editorSlice.actions.selectObject(id));
   };
 
   return (
     <>
-      {/* eslint-disable-next-line jsx-a11y/no-static-element-interactions */}
+      {/* eslint-disable-next-line jsx-a11y/no-static-element-interactions,jsx-a11y/click-events-have-key-events */}
       <div
         className={cn('storyObjectComponent', { storyObjectComponent_isSelected: isSelected })}
         ref={targetRef}
@@ -72,7 +58,7 @@ const StoryObjectComponent = (props: Props) => {
           width: `${position.width}px`,
           height: `${position.height}px`
         }}
-        onMouseDown={handleClick}
+        onClick={handleSelectObject}
       >
         <div className="storyObjectComponent__handle">{renderWidget(props)}</div>
       </div>

@@ -1,6 +1,6 @@
 import React, { memo, useCallback } from 'react';
 import cn from 'classnames';
-import { Select, Button } from '@custom';
+import { Select, Button, Input } from '@custom';
 import { SwitchButton } from '@components';
 import { BoxContainerWidgetSettings } from '../../../_components/BoxContainerWidgetSettings';
 import {
@@ -107,12 +107,12 @@ export const TextWidgetDropdown = memo(
             value={withFill}
             onClick={handleChangeFill}
           />
-          <Select
-            buttonClassName={cn(`${CLASS_NAME}__opacity`)}
+          <Input
+            className={cn(`${CLASS_NAME}__opacity`)}
             fieldName="opacity"
             icon={DropIcon}
-            options={opacities}
-            selected={opacity}
+            type="number"
+            value={opacity}
             onChange={handleChange}
           />
         </div>

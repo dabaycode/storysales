@@ -100,7 +100,8 @@
       1,
       "prefer-double"
     ],
-    "react/button-has-type": "off"
+    "react/button-has-type": "off",
+    "no-param-reassign": 0
   },
   "settings": {
     "import/ignore": [

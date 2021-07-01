@@ -74,10 +74,11 @@ const WidgetPopup: React.FunctionComponent = (props) => {
   const selectedObject = state.objects.find(({ id }) => id === state.selectedObject);
 
   if (!selectedObject) {
-    return <div>...</div>;
+    return null;
   }
 
   const handleChangeParams = (params: ShapeWidgetParamsType) => {
+    console.log(params);
     dispatch(
       editorSlice.actions.updateObject({
         ...selectedObject,

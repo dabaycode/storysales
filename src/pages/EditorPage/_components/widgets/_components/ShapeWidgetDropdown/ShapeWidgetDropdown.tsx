@@ -51,7 +51,7 @@ export const ShapeWidgetDropdown = memo(
           <ColorPicker
             buttonClassName={cn(`${CLASS_NAME}__fill-color`)}
             color={fillColor}
-            fieldName="color"
+            fieldName="fillColor"
             onChange={handleChange}
           />
           {withBorderRadius && (
@@ -63,12 +63,11 @@ export const ShapeWidgetDropdown = memo(
               onChange={handleChange}
             />
           )}
-          <Select
-            buttonClassName={cn(`${CLASS_NAME}__fill-opacity`)}
+          <Input
+            className={cn(`${CLASS_NAME}__fill-opacity`)}
             fieldName="fillOpacity"
-            icon={DropIcon}
-            options={opacities}
-            selected={fillOpacity}
+            leftIcon={DropIcon}
+            value={fillOpacity}
             onChange={handleChange}
           />
         </div>
@@ -81,18 +80,17 @@ export const ShapeWidgetDropdown = memo(
             value={strokeThickness}
             onChange={handleChange}
           />
-          <Select
-            buttonClassName={cn(`${CLASS_NAME}__stroke-opacity`)}
+          <Input
+            className={cn(`${CLASS_NAME}__stroke-opacity`)}
             fieldName="strokeOpacity"
-            icon={DropIcon}
-            options={opacities}
-            selected={strokeOpacity}
+            leftIcon={DropIcon}
+            value={strokeOpacity}
             onChange={handleChange}
           />
           <ColorPicker
             buttonClassName={cn(`${CLASS_NAME}__stroke-color`)}
             color={strokeColor}
-            fieldName="color"
+            fieldName="strokeColor"
             onChange={handleChange}
           />
         </div>

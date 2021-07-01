@@ -41,7 +41,7 @@ function createStoryObject(type: StoryObjectType): StoryObject {
             fontFamily: 'Arial',
             fontSize: '14px',
             align: 'left',
-            color: '#ffffff',
+            color: '#000000',
             withFill: false,
             opacity: '1'
           }

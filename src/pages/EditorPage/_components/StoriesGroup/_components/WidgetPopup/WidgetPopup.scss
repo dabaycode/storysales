@@ -1,6 +1,7 @@
 .WidgetPopup {
   position: absolute;
   display: none;
+  z-index: 100;
 
   &_view {
     display: block;
