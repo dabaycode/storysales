@@ -18,19 +18,6 @@ const opacities: Array<string> = getArrayOfNumbers({
   postfix: '%'
 });
 
-const renderWidget = (props: Props) => {
-  switch (props.content.type) {
-    case StoryObjectType.RECTANGLE:
-      return <RectangleWidget opacities={opacities} params={props.content.style} />;
-    case StoryObjectType.ELLIPSE:
-      return <EllipseWidget opacities={opacities} params={props.content.style} />;
-    case StoryObjectType.TEXT:
-      return <TextWidgetControl params={props.content.style} />;
-    default:
-      return <RectangleWidget isEditor />;
-  }
-};
-
 const StoryObjectComponent = (props: Props) => {
   const dispatch = useAppDispatch();
 
@@ -48,6 +35,34 @@ const StoryObjectComponent = (props: Props) => {
     dispatch(editorSlice.actions.selectObject(id));
   };
 
+  const handleChangeText = (text: string) => {
+    dispatch(
+      editorSlice.actions.updateObject({
+        id,
+        content: {
+          ...props.content,
+          style: {
+            ...props.content.style,
+            text
+          }
+        }
+      })
+    );
+  };
+
+  const renderWidget = () => {
+    switch (props.content.type) {
+      case StoryObjectType.RECTANGLE:
+        return <RectangleWidget opacities={opacities} params={props.content.style} />;
+      case StoryObjectType.ELLIPSE:
+        return <EllipseWidget opacities={opacities} params={props.content.style} />;
+      case StoryObjectType.TEXT:
+        return <TextWidgetControl params={props.content.style} onChange={handleChangeText} />;
+      default:
+        return <RectangleWidget isEditor />;
+    }
+  };
+
   return (
     <>
       {/* eslint-disable-next-line jsx-a11y/no-static-element-interactions,jsx-a11y/click-events-have-key-events */}
@@ -60,19 +75,19 @@ const StoryObjectComponent = (props: Props) => {
         }}
         onClick={handleSelectObject}
       >
-        <div className="storyObjectComponent__handle">{renderWidget(props)}</div>
+        <div className="storyObjectComponent__handle">{renderWidget()}</div>
       </div>
       {isSelected && (
         <Moveable
           draggable
           origin={false}
-          padding={{ left: 0, top: 0, right: 0, bottom: 0 }}
+          padding={{ left: 6, top: 6, right: 6, bottom: 6 }}
           renderDirections={['nw', 'n', 'ne', 'w', 'e', 'sw', 's', 'se']}
           resizable
           rotatable
           rotationPosition="top"
           target={targetRef}
-          zoom={1}
+          zoom={1.354}
           onDrag={(e) => {
             frame.translate = e.beforeTranslate;
             dispatch(

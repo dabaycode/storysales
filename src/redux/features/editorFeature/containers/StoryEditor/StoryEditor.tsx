@@ -25,7 +25,7 @@ const StoryEditor: FunctionComponent<Props> = (props) => {
 
   return (
     // eslint-disable-next-line jsx-a11y/click-events-have-key-events,jsx-a11y/no-static-element-interactions
-    <div className={b()} onClick={handleDiscardSelect}>
+    <div className={b()} style={{ background: state.background }} onClick={handleDiscardSelect}>
       {state.objects.map((object) => (
         <StoryObjectComponent
           content={object.content}

@@ -1,7 +1,10 @@
 .TextWidgetControl {
-  border: none;
-  width: 100%;
-  height: 100%;
-  resize: none;
-  background: none;
+  &__textarea {
+    border: none;
+    width: 100%;
+    height: 100%;
+    resize: none;
+    background: none;
+    overflow: hidden;
+  }
 }

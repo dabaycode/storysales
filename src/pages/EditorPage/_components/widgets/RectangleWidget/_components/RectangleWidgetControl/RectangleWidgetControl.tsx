@@ -1,6 +1,7 @@
 import React, { memo } from 'react';
 import cn from 'classnames';
 import './RectangleWidgetControl.scss';
+import hexToRgba from 'hex-to-rgba';
 import { ShapeWidgetParamsType } from '@pages';
 
 const CLASS_NAME = 'RectangleWidgetControl';
@@ -27,10 +28,9 @@ export const RectangleWidgetControl = memo(
       style={{
         width: '100%',
         height: '100%',
-        background: fillColor,
+        background: hexToRgba(fillColor, fillOpacity / 100),
         borderRadius: `${fillBorderRadius}px`,
-        opacity: fillOpacity || strokeOpacity,
-        border: `${strokeThickness}px solid ${strokeColor}`
+        border: `${strokeThickness}px solid ${hexToRgba(strokeColor, strokeOpacity / 100)}`
       }}
     />
   )

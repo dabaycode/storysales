@@ -13,11 +13,11 @@ const defaultRectangleTemplate: StoryObject = {
     type: StoryObjectType.RECTANGLE,
     style: {
       fillColor: '#5E50B5',
-      fillBorderRadius: '5',
-      fillOpacity: '1',
-      strokeThickness: '3',
+      fillBorderRadius: 5,
+      fillOpacity: 100,
+      strokeThickness: 3,
       strokeColor: '#FFFFFF',
-      strokeOpacity: '1'
+      strokeOpacity: 100
     }
   }
 };
@@ -43,7 +43,7 @@ function createStoryObject(type: StoryObjectType): StoryObject {
             align: 'left',
             color: '#000000',
             withFill: false,
-            opacity: '1'
+            opacity: 100
           }
         }
       };
@@ -61,10 +61,10 @@ function createStoryObject(type: StoryObjectType): StoryObject {
           type: StoryObjectType.ELLIPSE,
           style: {
             fillColor: '#5E50B5',
-            fillOpacity: '1',
-            strokeThickness: '3',
+            fillOpacity: 100,
+            strokeThickness: 3,
             strokeColor: '#FFFFFF',
-            strokeOpacity: '1'
+            strokeOpacity: 100
           }
         }
       };

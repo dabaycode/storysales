@@ -14,6 +14,16 @@ $horizontal-padding: 12px;
   width: 100%;
   margin: 0;
 
+  &::-webkit-outer-spin-button,
+  &::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+
+  &[type=number] {
+    -moz-appearance: textfield;
+  }
+
   &--withLeftIcon {
     padding-left: 30px !important;
   }

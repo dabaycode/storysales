@@ -1,4 +1,4 @@
-import { createSlice } from '@reduxjs/toolkit';
+import { createSlice, PayloadAction } from '@reduxjs/toolkit';
 import { ShapeWidgetParamsType } from '@pages';
 import { TextWidgetParamsType } from '../../../pages/EditorPage/_components/widgets/TextWidget/_types';
 
@@ -41,13 +41,15 @@ interface State {
   lastIndex: number;
   selectedObject: number | null;
   viewWidgetSettings: boolean;
+  background: string;
 }
 
 const initialState: State = {
   objects: [],
   lastIndex: 0,
   selectedObject: null,
-  viewWidgetSettings: false
+  viewWidgetSettings: false,
+  background: '#ffffff'
 };
 
 const editorSlice = createSlice({
@@ -77,14 +79,17 @@ const editorSlice = createSlice({
         return object;
       });
     },
-    selectObject: (state, action) => {
+    selectObject: (state, action: PayloadAction<State['selectedObject']>) => {
       state.selectedObject = action.payload;
     },
-    setViewWidgetSettings: (state, action) => {
+    setViewWidgetSettings: (state, action: PayloadAction<State['viewWidgetSettings']>) => {
       state.viewWidgetSettings = action.payload;
     },
     discardSelect: (state) => {
       state.selectedObject = null;
+    },
+    changeBackground: (state, action) => {
+      state.background = action.payload;
     }
   }
 });

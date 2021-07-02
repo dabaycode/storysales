@@ -40,6 +40,7 @@
     "bootstrap": "4.6.0",
     "classnames": "2.2.6",
     "emoji-mart": "3.0.1",
+    "hex-to-rgba": "^2.0.1",
     "jquery": "3.6.0",
     "mobx": "6.1.8",
     "mobx-react": "7.1.0",

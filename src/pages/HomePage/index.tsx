@@ -151,57 +151,6 @@ const SelectWrapper = () => {
   );
 };
 
-const RectangleWrapper = ({ isEditor, isReadOnly }: any) => {
-  const [params, setParams] = useState({
-    fillColor: 'red',
-    fillBorderRadius: '5',
-    fillOpacity: '1',
-    strokeThickness: '3',
-    strokeColor: 'green',
-    strokeOpacity: '1'
-  });
-
-  const handleChange = useCallback(() => {}, []);
-  const handleChangeParams = useCallback((newValue) => setParams(newValue), []);
-
-  return (
-    <RectangleWidget
-      isEditor={isEditor}
-      isReadOnly={isReadOnly}
-      opacities={opacities}
-      params={params}
-      readOnlyTitle="Rectangle"
-      onChange={handleChange}
-      onChangeParams={handleChangeParams}
-    />
-  );
-};
-
-const EllipseWrapper = ({ isEditor, isReadOnly }: any) => {
-  const [params, setParams] = useState({
-    fillColor: 'red',
-    fillOpacity: '1',
-    strokeThickness: '3',
-    strokeColor: 'green',
-    strokeOpacity: '1'
-  });
-
-  const handleChange = useCallback(() => {}, []);
-  const handleChangeParams = useCallback((newValue) => setParams(newValue), []);
-
-  return (
-    <EllipseWidget
-      isEditor={isEditor}
-      isReadOnly={isReadOnly}
-      opacities={opacities}
-      params={params}
-      readOnlyTitle="Ellipse"
-      onChange={handleChange}
-      onChangeParams={handleChangeParams}
-    />
-  );
-};
-
 const style = {
   display: 'flex',
   width: '100%',
@@ -228,28 +177,7 @@ export const HomePage = memo(() => (
     <br />
     <br />
     <br />
-    <div style={style}>
-      <div>
-        <EllipseWrapper />
-      </div>
-      <div>
-        <EllipseWrapper isEditor />
-      </div>
-      <div>
-        <EllipseWrapper isReadOnly />
-      </div>
-    </div>
-    <div style={style}>
-      <div>
-        <RectangleWrapper />
-      </div>
-      <div>
-        <RectangleWrapper isEditor />
-      </div>
-      <div>
-        <RectangleWrapper isReadOnly />
-      </div>
-    </div>
+
     <div style={style}>
       <div>
         <SwipeUpWrapper />

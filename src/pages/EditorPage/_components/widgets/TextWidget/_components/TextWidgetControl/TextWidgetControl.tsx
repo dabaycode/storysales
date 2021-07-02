@@ -6,27 +6,35 @@ const b = block('TextWidgetControl');
 
 type PropsType = {
   params: any;
+  onChange(text: string): void;
 };
 
-export const TextWidgetControl = memo(({ params: { text, ...rest } }: PropsType) => {
+export const TextWidgetControl = memo(({ params: { text, ...rest }, onChange }: PropsType) => {
   const handleClick = (e: any) => {
     // e.stopPropagation();
   };
 
+  const handleChange = (e: any) => {
+    onChange(e.target.value);
+  };
+
   return (
     // eslint-disable-next-line jsx-a11y/click-events-have-key-events,jsx-a11y/no-static-element-interactions
-    <textarea
-      className={b()}
-      style={{
-        fontFamily: rest.fontFamily.label,
-        fontSize: rest.fontSize.label,
-        textAlign: rest.align,
-        color: rest.color,
-        opacity: rest.opacity
-      }}
-      onClick={handleClick}
-    >
-      {text}
-    </textarea>
+    <div className={b()}>
+      <textarea
+        className={b('textarea')}
+        style={{
+          fontFamily: rest.fontFamily.label,
+          fontSize: rest.fontSize.label,
+          textAlign: rest.align,
+          color: rest.color,
+          opacity: rest.opacity / 100
+        }}
+        onBlur={handleChange}
+        onClick={handleClick}
+      >
+        {text}
+      </textarea>
+    </div>
   );
 });

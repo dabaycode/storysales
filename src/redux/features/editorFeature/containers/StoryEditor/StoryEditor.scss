@@ -1,6 +1,10 @@
 .StoryEditor {
-  width: 100%;
-  height: 100%;
+  width: 390px;
+  height: 694px;
   position: relative;
   background: white;
+
+  @media screen and (max-height: 701px) {
+    transform: scale(0.738) translate(-69px, -123px);
+  }
 }

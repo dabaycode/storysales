@@ -1,5 +1,6 @@
 import React, { memo } from 'react';
 import cn from 'classnames';
+import hexToRgba from 'hex-to-rgba';
 import './EllipseWidgetControl.scss';
 import { ShapeWidgetParamsType } from '@pages';
 
@@ -21,9 +22,8 @@ export const EllipseWidgetControl = memo(
         width: '100%',
         height: '100%',
         borderRadius: '50%',
-        background: fillColor,
-        opacity: fillOpacity || strokeOpacity,
-        border: `${strokeThickness}px solid ${strokeColor}`
+        background: hexToRgba(fillColor, fillOpacity / 100),
+        border: `${strokeThickness}px solid ${hexToRgba(strokeColor, strokeOpacity / 100)}`
       }}
     />
   )

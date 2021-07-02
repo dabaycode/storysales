@@ -94,8 +94,8 @@ const WidgetPopup: React.FunctionComponent = (props) => {
     <div
       className={b({ view: state.viewWidgetSettings })}
       style={{
-        left: `${selectedObject.position.left}px`,
-        top: `${selectedObject.position.top + selectedObject.position.height}px`
+        left: `${selectedObject.position.left * 0.738}px`,
+        top: `${(selectedObject.position.top + selectedObject.position.height) * 0.738}px`
       }}
     >
       {renderWidget(selectedObject.content.type, selectedObject.content.style, handleChangeParams)}
