@@ -3,8 +3,10 @@
   border-radius: 10px;
   margin-bottom: 0.25rem;
   margin-top: 0.25rem;
-  padding: 20px;
+  padding: 16px;
   width: 360px;
+  border: 1px solid #05051D;
+  box-sizing: border-box;
   
   &__content {
     display: flex;
