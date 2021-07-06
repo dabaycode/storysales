@@ -1,24 +1,31 @@
 .ColorPicker {
+  width: 100%;
+  &__button {
     width: 100%;
-    &__button {
-        width: 100%;
-        border: none;
-        background: #05051D;
-        border-radius: 8px;
-        color: #fff;
-        padding: 10px 12px;
-        display: flex;
-        align-items: center;
-        font-size: 12px;
-        line-height: 14px;
-    }
-    &__color {
-        display: block;
-        width: 14px;
-        height: 14px;
-        box-sizing: border-box;
-        border-radius: 2px;
-        margin-right: 6px;
-        border: 1px solid rgba(0,0,0,0.15);
-    }
+    border: none;
+    background: #05051D;
+    border-radius: 8px;
+    color: #fff;
+    padding: 10px 12px;
+    display: flex;
+    align-items: center;
+    font-size: 12px;
+    line-height: 14px;
+  }
+  &__color {
+    display: block;
+    width: 14px;
+    height: 14px;
+    box-sizing: border-box;
+    border-radius: 2px;
+    margin-right: 6px;
+    border: 1px solid rgba(0,0,0,0.15);
+  }
+
+  &__dropdown {
+    background: #18182E;
+    border: 1px solid #05051D;
+    border-radius: 8px;
+    padding: 12px;
+  }
 }
