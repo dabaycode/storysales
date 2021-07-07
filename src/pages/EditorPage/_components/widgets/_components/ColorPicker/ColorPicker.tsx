@@ -7,6 +7,7 @@ import block from 'bem-cn';
 import { Drop } from '@custom';
 import { colorPickerStyles } from './constants/colorPickerStyles';
 import GradientPicker from './_components/GradientPicker/GradientPicker';
+import ImageLoader from './_components/ImageLoader/ImageLoader';
 
 const b = block('ColorPicker');
 
@@ -37,6 +38,8 @@ export const ColorPicker = memo(
     );
 
     const handleChangeGradient = () => {};
+
+    const handleLoadImage = () => {};
 
     const colorButton = useMemo(
       () => (
@@ -85,7 +88,9 @@ export const ColorPicker = memo(
             <div className={b('tab', { current: currentTab === 'gradient' })}>
               <GradientPicker gradient={[color, '#000000']} onChange={handleChangeGradient} />
             </div>
-            <div className={b('tab', { current: currentTab === 'image' })}>3</div>
+            <div className={b('tab', { current: currentTab === 'image' })}>
+              <ImageLoader onLoad={handleLoadImage} />
+            </div>
           </div>
         </div>
       </Drop>
