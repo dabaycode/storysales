@@ -26,8 +26,8 @@ const ToolBar: React.FunctionComponent = () => {
         </button>
         <ColorPicker
           buttonClassName={b('btn').toString()}
-          color={state.background}
           fieldName="background"
+          value={state.background}
           onChange={handleChangeBackground}
         />
         {/* <button className={b('btn')}> */}

@@ -1,4 +1,7 @@
+import { BackgroundType } from '@pages';
 import { StoryObjectType, StoryObject } from '../editorSlice';
+
+const defaultBackground: BackgroundType = { type: 'color', value: '#5E50B5' };
 
 const defaultRectangleTemplate: StoryObject = {
   id: 0,
@@ -12,7 +15,7 @@ const defaultRectangleTemplate: StoryObject = {
   content: {
     type: StoryObjectType.RECTANGLE,
     style: {
-      fillColor: '#5E50B5',
+      fillColor: defaultBackground,
       fillBorderRadius: 5,
       fillOpacity: 100,
       strokeThickness: 3,
@@ -60,7 +63,7 @@ function createStoryObject(type: StoryObjectType): StoryObject {
         content: {
           type: StoryObjectType.ELLIPSE,
           style: {
-            fillColor: '#5E50B5',
+            fillColor: defaultBackground,
             fillOpacity: 100,
             strokeThickness: 3,
             strokeColor: '#FFFFFF',

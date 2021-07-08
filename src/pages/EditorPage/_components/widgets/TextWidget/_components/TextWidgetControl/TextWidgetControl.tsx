@@ -27,7 +27,7 @@ export const TextWidgetControl = memo(({ params: { text, ...rest }, onChange }: 
           fontFamily: rest.fontFamily.label,
           fontSize: rest.fontSize.label,
           textAlign: rest.align,
-          color: rest.color,
+          color: rest.color.value,
           opacity: rest.opacity / 100
         }}
         onBlur={handleChange}

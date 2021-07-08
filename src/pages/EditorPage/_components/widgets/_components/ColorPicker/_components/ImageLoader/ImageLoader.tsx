@@ -7,13 +7,14 @@ import './ImageLoader.scss';
 const b = block('ImageLoader');
 
 interface Props {
+  value: string | null;
   onLoad(image: string): void;
 }
 
 const ImageLoader: React.FunctionComponent<Props> = (props) => {
-  const { onLoad } = props;
+  const { onLoad, value } = props;
   const fileInputRef = React.useRef<HTMLInputElement>(null);
-  const [image, setImage] = React.useState<string | null>(null);
+  const [image, setImage] = React.useState<string | null>(value);
 
   const onFileInputChange = (event: { target: { files: any } }) => {
     const { files } = event.target;

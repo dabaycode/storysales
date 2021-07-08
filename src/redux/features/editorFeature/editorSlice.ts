@@ -1,5 +1,5 @@
 import { createSlice, PayloadAction } from '@reduxjs/toolkit';
-import { ShapeWidgetParamsType } from '@pages';
+import { BackgroundType, ShapeWidgetParamsType } from '@pages';
 import { TextWidgetParamsType } from '../../../pages/EditorPage/_components/widgets/TextWidget/_types';
 
 // eslint-disable-next-line no-shadow
@@ -41,7 +41,7 @@ interface State {
   lastIndex: number;
   selectedObject: number | null;
   viewWidgetSettings: boolean;
-  background: string;
+  background: BackgroundType;
 }
 
 const initialState: State = {
@@ -49,7 +49,7 @@ const initialState: State = {
   lastIndex: 0,
   selectedObject: null,
   viewWidgetSettings: false,
-  background: '#ffffff'
+  background: { type: 'color', value: '#ffffff' }
 };
 
 const editorSlice = createSlice({

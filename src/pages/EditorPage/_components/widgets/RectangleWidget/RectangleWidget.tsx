@@ -46,6 +46,6 @@ export const RectangleWidget = memo(
       return <ReadOnlyWidgetControl icon={RectangleIcon} text={readOnlyTitle} />;
     }
 
-    return <RectangleWidgetControl params={params} onChange={onChange} />;
+    return <RectangleWidgetControl params={params} />;
   }
 );

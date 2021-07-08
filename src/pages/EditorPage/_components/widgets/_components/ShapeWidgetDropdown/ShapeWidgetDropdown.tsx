@@ -50,8 +50,8 @@ export const ShapeWidgetDropdown = memo(
         <div className={cn(`${CLASS_NAME}__line`)}>
           <ColorPicker
             buttonClassName={cn(`${CLASS_NAME}__fill-color`)}
-            color={fillColor}
             fieldName="fillColor"
+            value={fillColor}
             onChange={handleChange}
           />
           {withBorderRadius && (
@@ -93,8 +93,9 @@ export const ShapeWidgetDropdown = memo(
           />
           <ColorPicker
             buttonClassName={cn(`${CLASS_NAME}__stroke-color`)}
-            color={strokeColor}
             fieldName="strokeColor"
+            onlyColor
+            value={{ type: 'color', value: strokeColor }}
             onChange={handleChange}
           />
         </div>
