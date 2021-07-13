@@ -3,7 +3,7 @@ import { MaterialIconValueType } from '../../_components/MaterialIconsPicker/_co
 export type SwipeUpWidgetParamsType = {
   text: string;
   fontFamily: string;
-  fontSize: string;
+  fontSize: number;
   color: string;
   url: string;
   icon: MaterialIconValueType;

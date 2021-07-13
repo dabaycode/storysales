@@ -23,7 +23,7 @@ const SwipeUpWrapper = ({ isEditor, isReadOnly }: any) => {
   const [params, setParams] = useState({
     text: 'default text',
     fontFamily: 'Roboto',
-    fontSize: '16',
+    fontSize: 16,
     color: '#000000',
     url: '',
     icon: {
@@ -77,6 +77,7 @@ const SliderWidgetWrapper = () => {
   const [params, setParams] = useState({
     color: 'white',
     emoji: '🙂',
+    value: 50,
     // : {
     //   colons: ':slightly_smiling_face:',
     //   emoticons: (3)[(':)', '(:', ':-)')],
@@ -94,13 +95,7 @@ const SliderWidgetWrapper = () => {
   const handleChangeParams = useCallback((newParams) => setParams(newParams), []);
 
   return (
-    <SliderWidget
-      isEditor
-      params={params}
-      value={value}
-      onChange={handleChange}
-      onChangeParams={handleChangeParams}
-    />
+    <SliderWidget params={params} onChange={handleChange} onChangeParams={handleChangeParams} />
   );
 };
 
@@ -117,7 +112,8 @@ const QuestionWidgetWrapper = ({ isEditor, isReadOnly }: any) => {
   const [params, setParams] = useState({
     question: 'question',
     confirm: 'Yes',
-    decline: 'No'
+    decline: 'No',
+    color: '#000000'
   });
 
   const handleChange = useCallback(({ value }) => seSelected(value), []);

@@ -11,7 +11,6 @@ const CLASS_NAME = 'SwipeUpWidgetDropdown';
 
 type PropsType = {
   fontFamilies: any;
-  fontSizes: any;
   params: SwipeUpWidgetParamsType;
   onChange: (params: SwipeUpWidgetParamsType) => void;
 };
@@ -19,13 +18,21 @@ type PropsType = {
 export const SwipeUpWidgetDropdown = memo(
   ({
     fontFamilies,
-    fontSizes,
     params,
     params: { url, text, color, icon, fontFamily, fontSize },
     onChange
   }: PropsType) => {
     const handleChange = useCallback(
-      ({ fieldName, value }) => onChange({ ...params, [fieldName]: value }),
+      ({ fieldName, value }) => {
+        onChange({ ...params, [fieldName]: fieldName === 'fontFamily' ? value.label : value });
+      },
+      [params, onChange]
+    );
+
+    const handleChangeColor = useCallback(
+      ({ fieldName, value }) => {
+        onChange({ ...params, [fieldName]: value.value });
+      },
       [params, onChange]
     );
 
@@ -37,14 +44,20 @@ export const SwipeUpWidgetDropdown = memo(
             fieldName="fontFamily"
             options={fontFamilies}
             selected={fontFamily}
+            withArrow
             onChange={handleChange}
           />
-          <Select
-            buttonClassName={cn(`${CLASS_NAME}__font-size`)}
+          <Input
+            className={cn(`${CLASS_NAME}__font-size`)}
             fieldName="fontSize"
-            options={fontSizes}
-            selected={fontSize}
+            value={fontSize}
             onChange={handleChange}
+          />
+          <ColorPicker
+            fieldName="color"
+            onlyColor
+            value={{ type: 'color', value: color }}
+            onChange={handleChangeColor}
           />
         </div>
         <div className={cn(`${CLASS_NAME}__line`)}>

@@ -5,4 +5,5 @@ export type SliderWidgetParamsType = {
   emoji: string;
   // emoji: EmojiProps;
   text?: string;
+  value: number;
 };

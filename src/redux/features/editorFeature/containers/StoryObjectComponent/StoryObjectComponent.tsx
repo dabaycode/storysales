@@ -2,11 +2,14 @@ import React from 'react';
 import cn from 'classnames';
 import Moveable from 'react-moveable';
 import './StoryObjectComponent.scss';
-import { EllipseWidget, RectangleWidget } from '@pages';
+import { EllipseWidget, QuestionWidget, RectangleWidget } from '@pages';
 import { getArrayOfNumbers } from '@utils';
 import editorSlice, { StoryObject, StoryObjectType } from '../../editorSlice';
 import { useAppDispatch } from '../../../../store';
 import { TextWidgetControl } from '../../../../../pages/EditorPage/_components/widgets/TextWidget/_components';
+import { SwipeUpWidgetControl } from '../../../../../pages/EditorPage/_components/widgets/SwipeUpWidget/_components';
+import { SliderWidgetControl } from '../../../../../pages/EditorPage/_components/widgets/SliderWidget/_components';
+import { QuestionWidgetControl } from '../../../../../pages/EditorPage/_components/widgets/QuestionWidget/_components';
 
 interface Props extends StoryObject {
   isSelected: boolean;
@@ -58,6 +61,12 @@ const StoryObjectComponent = (props: Props) => {
         return <EllipseWidget opacities={opacities} params={props.content.style} />;
       case StoryObjectType.TEXT:
         return <TextWidgetControl params={props.content.style} onChange={handleChangeText} />;
+      case StoryObjectType.SWIPE_UP:
+        return <SwipeUpWidgetControl params={props.content.style} />;
+      case StoryObjectType.SLIDER:
+        return <SliderWidgetControl params={props.content.style} onChange={() => {}} />;
+      case StoryObjectType.QUESTION:
+        return <QuestionWidgetControl params={props.content.style} />;
       default:
         return <RectangleWidget isEditor />;
     }

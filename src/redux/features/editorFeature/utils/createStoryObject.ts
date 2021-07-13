@@ -1,5 +1,6 @@
 import { BackgroundType } from '@pages';
 import { StoryObjectType, StoryObject } from '../editorSlice';
+import { ShareLineIcon } from '../../../../pages/EditorPage/_components/widgets/_components/MaterialIconsPicker/_components/MaterialIcons/icons';
 
 const defaultBackground: BackgroundType = { type: 'color', value: '#5E50B5' };
 
@@ -73,6 +74,71 @@ function createStoryObject(type: StoryObjectType): StoryObject {
       };
     case StoryObjectType.RECTANGLE:
       return defaultRectangleTemplate;
+    case StoryObjectType.SWIPE_UP:
+      return {
+        id: 0,
+        position: {
+          left: 100,
+          top: 100,
+          width: 100,
+          height: 100,
+          rotate: 0
+        },
+        content: {
+          type: StoryObjectType.SWIPE_UP,
+          style: {
+            text: 'Swipe Up',
+            fontFamily: 'Arial',
+            fontSize: 14,
+            color: '#000000',
+            url: 'https://example.com',
+            icon: {
+              name: 'share',
+              MaterialIcon: ShareLineIcon
+            }
+          }
+        }
+      };
+    case StoryObjectType.SLIDER:
+      return {
+        id: 0,
+        position: {
+          left: 100,
+          top: 100,
+          width: 196,
+          height: 92,
+          rotate: 0
+        },
+        content: {
+          type: StoryObjectType.SLIDER,
+          style: {
+            value: 50,
+            emoji: 'smile',
+            text: 'How Are You?',
+            color: 'white'
+          }
+        }
+      };
+    case StoryObjectType.QUESTION:
+      return {
+        id: 0,
+        position: {
+          left: 100,
+          top: 100,
+          width: 196,
+          height: 92,
+          rotate: 0
+        },
+        content: {
+          type: StoryObjectType.QUESTION,
+          style: {
+            question: 'How Are You?',
+            confirm: 'Yes',
+            decline: 'No',
+            color: '#000000'
+          }
+        }
+      };
     default:
       return defaultRectangleTemplate;
   }

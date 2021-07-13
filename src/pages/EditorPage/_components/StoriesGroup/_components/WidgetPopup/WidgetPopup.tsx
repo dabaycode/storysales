@@ -2,20 +2,16 @@ import React from 'react';
 import block from 'bem-cn';
 import { useSelector } from 'react-redux';
 import './WidgetPopup.scss';
-import {
-  EllipseWidget,
-  RectangleWidget,
-  ShapeWidgetDropdown,
-  ShapeWidgetParamsType,
-  TextWidget
-} from '@pages';
+import { ShapeWidgetDropdown, ShapeWidgetParamsType } from '@pages';
 import { getArrayOfNumbers } from '@utils';
-import { useAppDispatch, RootState } from '../../../../../../redux/store';
+import { RootState, useAppDispatch } from '../../../../../../redux/store';
 import editorSlice, {
   StoryObjectType
 } from '../../../../../../redux/features/editorFeature/editorSlice';
 import { TextWidgetDropdown } from '../../../widgets/TextWidget/_components';
-import { TextWidgetParamsType } from '../../../widgets/TextWidget/_types';
+import { SwipeUpWidgetDropdown } from '../../../widgets/SwipeUpWidget/_components';
+import { SliderWidgetDropdown } from '../../../widgets/SliderWidget/_components';
+import { QuestionWidgetDropdown } from '../../../widgets/QuestionWidget/_components';
 
 const b = block('WidgetPopup');
 
@@ -55,6 +51,18 @@ const renderWidget = (type: StoryObjectType, params: any, handleChangeParams: an
           onChange={handleChangeParams}
         />
       );
+    case StoryObjectType.SWIPE_UP:
+      return (
+        <SwipeUpWidgetDropdown
+          fontFamilies={fontFamilies}
+          params={params}
+          onChange={handleChangeParams}
+        />
+      );
+    case StoryObjectType.SLIDER:
+      return <SliderWidgetDropdown params={params} onChange={handleChangeParams} />;
+    case StoryObjectType.QUESTION:
+      return <QuestionWidgetDropdown params={params} onChange={handleChangeParams} />;
     default:
       return (
         <ShapeWidgetDropdown
