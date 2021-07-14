@@ -2,7 +2,7 @@ import React from 'react';
 import cn from 'classnames';
 import Moveable from 'react-moveable';
 import './StoryObjectComponent.scss';
-import { EllipseWidget, QuestionWidget, RectangleWidget } from '@pages';
+import { EllipseWidget, QuestionWidget, RectangleWidget, ClickMeWidgetControl } from '@pages';
 import { getArrayOfNumbers } from '@utils';
 import editorSlice, { StoryObject, StoryObjectType } from '../../editorSlice';
 import { useAppDispatch } from '../../../../store';
@@ -67,6 +67,8 @@ const StoryObjectComponent = (props: Props) => {
         return <SliderWidgetControl params={props.content.style} onChange={() => {}} />;
       case StoryObjectType.QUESTION:
         return <QuestionWidgetControl params={props.content.style} />;
+      case StoryObjectType.CLICK_ME:
+        return <ClickMeWidgetControl params={props.content.style} />;
       default:
         return <RectangleWidget isEditor />;
     }

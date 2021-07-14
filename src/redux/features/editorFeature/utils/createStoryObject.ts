@@ -139,6 +139,36 @@ function createStoryObject(type: StoryObjectType): StoryObject {
           }
         }
       };
+    case StoryObjectType.CLICK_ME:
+      return {
+        id: 0,
+        position: {
+          left: 100,
+          top: 100,
+          width: 196,
+          height: 92,
+          rotate: 0
+        },
+        content: {
+          type: StoryObjectType.CLICK_ME,
+          style: {
+            text: 'Click Me',
+            fontFamily: '',
+            fontSize: '16px',
+            color: '',
+            borderRadius: 50,
+            backgroundColor: '',
+            borderWidth: 2,
+            borderColor: '',
+            hasBorder: true,
+            url: 'https://example.com',
+            icon: {
+              name: 'share',
+              MaterialIcon: ShareLineIcon
+            }
+          }
+        }
+      };
     default:
       return defaultRectangleTemplate;
   }

@@ -12,6 +12,7 @@ import { TextWidgetDropdown } from '../../../widgets/TextWidget/_components';
 import { SwipeUpWidgetDropdown } from '../../../widgets/SwipeUpWidget/_components';
 import { SliderWidgetDropdown } from '../../../widgets/SliderWidget/_components';
 import { QuestionWidgetDropdown } from '../../../widgets/QuestionWidget/_components';
+import { ClickMeWidgetSettings } from '../../../widgets/ClickMeWidget/_components/ClickMeWidgetSettings';
 
 const b = block('WidgetPopup');
 
@@ -63,6 +64,8 @@ const renderWidget = (type: StoryObjectType, params: any, handleChangeParams: an
       return <SliderWidgetDropdown params={params} onChange={handleChangeParams} />;
     case StoryObjectType.QUESTION:
       return <QuestionWidgetDropdown params={params} onChange={handleChangeParams} />;
+    case StoryObjectType.CLICK_ME:
+      return <ClickMeWidgetSettings params={params} onChange={handleChangeParams} />;
     default:
       return (
         <ShapeWidgetDropdown

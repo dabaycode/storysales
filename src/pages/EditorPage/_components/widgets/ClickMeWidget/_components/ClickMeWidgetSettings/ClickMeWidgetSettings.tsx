@@ -1,48 +1,94 @@
-import React, { memo, useCallback, useMemo, useState } from 'react';
-import cn from 'classnames';
-import { ButtonGroup } from 'reactstrap';
-import { Button } from '@components';
-import { BoxContainerWidgetSettings } from '../../../_components';
-import { ClickMeWidgetTextSettings, ClickMeWidgetColorSettings } from './_components';
+import React, { useCallback } from 'react';
+import block from 'bem-cn';
+import { Button, FontDropdown, FontSizeDropdown, Input, SwitchButton } from '@components';
+import { BoxContainerWidgetSettings, ColorPicker } from '@pages';
+import { Select } from '@custom';
+import { ClickMeWidgetParamsType } from '../../_types';
+import './ClickMeWidgetSettings.scss';
+import { TEXT_OPTIONS } from '../../../../../constants';
 
-const CLASS_NAME = 'ClickMeWidgetSettings';
+const b = block('ClickMeWidgetSettings');
 
-const settingsVariants: any = {
-  text: ClickMeWidgetTextSettings,
-  color: ClickMeWidgetColorSettings
-};
+export interface ClickMeWidgetSettingsProps {
+  params: ClickMeWidgetParamsType;
+  onChange(params: ClickMeWidgetParamsType): void;
+}
 
-export const ClickMeWidgetSettings = memo(() => {
-  const [activeVariant, setActiveVariant] = useState('text');
+export const ClickMeWidgetSettings = React.memo((props: ClickMeWidgetSettingsProps) => {
+  const { params, onChange } = props;
 
-  const SettingsComponent = useMemo(() => settingsVariants[activeVariant], [activeVariant]);
+  const [tabIndex, setTabIndex] = React.useState(1);
 
-  const handleSelectColorType = useCallback(() => setActiveVariant('color'), [setActiveVariant]);
-  const handleChangeTextType = useCallback(() => setActiveVariant('text'), [setActiveVariant]);
+  const handleChange = useCallback(
+    ({ fieldName, value }) => onChange({ ...params, [fieldName]: value }),
+    [params, onChange]
+  );
 
   return (
-    <div className={cn(CLASS_NAME)}>
-      <BoxContainerWidgetSettings>
-        <div className={cn(`${CLASS_NAME}__line`)}>
-          <ButtonGroup className="py-0_125 px-0_1875 bg-black rounded w-100">
-            <Button
-              className="rounded text-white"
-              color={activeVariant === 'text' ? 'primary' : 'transparent'}
-              size="xs"
-              text="Text Settings"
-              onClick={handleChangeTextType}
-            />
-            <Button
-              className="rounded text-white"
-              color={activeVariant === 'color' ? 'primary' : 'transparent'}
-              size="xs"
-              text="Colors Button"
-              onClick={handleSelectColorType}
-            />
-          </ButtonGroup>
+    <BoxContainerWidgetSettings>
+      <div className={b()}>
+        <div className={b('tabs')}>
+          <button className={b('tab', { active: tabIndex === 1 })} onClick={() => setTabIndex(1)}>
+            Text Settings
+          </button>
+          <button className={b('tab', { active: tabIndex === 2 })} onClick={() => setTabIndex(2)}>
+            Colors Button
+          </button>
         </div>
-        <SettingsComponent />
-      </BoxContainerWidgetSettings>
-    </div>
+        <div className={b('panels')}>
+          <div className={b('panel', { active: tabIndex === 1 })}>
+            <div className={b('line')}>
+              <Select
+                buttonClassName={b('fontFamily')}
+                fieldName="fontFamily"
+                options={TEXT_OPTIONS.fontFamilies}
+                selected={params.fontFamily}
+                withArrow
+                onChange={handleChange}
+              />
+              <Select
+                buttonClassName={b('fontSize')}
+                fieldName="fontSize"
+                options={TEXT_OPTIONS.fontSizes}
+                selected={params.fontSize}
+                withArrow
+                onChange={handleChange}
+              />
+              <ColorPicker
+                buttonClassName={b('color')}
+                fieldName="color"
+                onlyColor
+                value={{ type: 'color', value: params.color }}
+                onChange={handleChange}
+              />
+            </div>
+            <div className={b('line')}>
+              <Input color="black" text="Click me" />
+              <Button color="black" iconName="swipe-up" onlyIcon text="menu" />
+            </div>
+            <div className={b('line')}>
+              <Input color="black" iconName="url" iconPosition="left" placeholder="Swipe up URL" />
+            </div>
+          </div>
+          <div className={b('panel', { active: tabIndex === 2 })}>
+            <div className={b('line')}>
+              <Button color="black" iconName="opacity" size="xs" text="0" uppercase />
+              <Button color="black" iconName="color" size="xs" text="#fff" uppercase />
+            </div>
+            <div className={b('line')}>
+              <SwitchButton
+                color="black"
+                id="exampleCustomSwitch2"
+                label="Borders"
+                name="customSwitch"
+                size="xs"
+              />
+              <Button color="black" iconName="color" size="xs" text="#fff" uppercase />
+              <Button color="black" iconName="border-width" size="xs" text="1" uppercase />
+            </div>
+          </div>
+        </div>
+      </div>
+    </BoxContainerWidgetSettings>
   );
 });

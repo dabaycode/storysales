@@ -1,2 +1,42 @@
 .ClickMeWidgetSettings {
+  &__tabs {
+    display: flex;
+    align-items: center;
+    background: #05051D;
+    border-radius: 8px;
+    padding: 2px;
+    margin-bottom: 12px;
+  }
+
+  &__tab {
+    width: 100%;
+    background: #05051D;
+    border: 0.5px solid rgba(0, 0, 0, 0.04);
+    border-radius: 8px;
+    padding: 6px 0;
+    font-weight: bold;
+    font-size: 14px;
+    line-height: 17px;
+    color: #FFFFFF;
+
+    &_active {
+      background: #FF00D0;
+    }
+  }
+
+  &__panel {
+    display: none;
+
+    &_active {
+      display: block;
+    }
+  }
+
+  &__line {
+    display: flex;
+
+    &:not(:last-child) {
+      margin-bottom: 12px;
+    }
+  }
 }

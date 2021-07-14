@@ -1,4 +1,4 @@
-import { MaterialIconValueType } from '../../_components/MaterialIconsPicker/_components/MaterialIcons/_types';
+import { MaterialIconValueType } from '../../_components/MaterialIconsPicker/_components';
 
 export type SwipeUpWidgetParamsType = {
   text: string;

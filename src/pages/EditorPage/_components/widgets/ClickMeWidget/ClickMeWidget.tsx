@@ -4,8 +4,4 @@ import { ClickMeWidgetSettings } from './_components/ClickMeWidgetSettings';
 
 const CLASS_NAME = 'ClickMeWidget';
 
-export const ClickMeWidget = memo(() => (
-  <div className={cn(CLASS_NAME)}>
-    <ClickMeWidgetSettings />
-  </div>
-));
+export const ClickMeWidget = memo(() => <div className={cn(CLASS_NAME)}>...</div>);

@@ -1,9 +1,11 @@
+import { MaterialIconValueType } from '../../_components/MaterialIconsPicker/_components';
+
 export interface ClickMeWidgetParamsType {
   fontFamily: string;
   fontSize: string;
   color: string;
   text: string;
-  icon: string;
+  icon: MaterialIconValueType;
   url: string;
   borderRadius: number;
   backgroundColor: string;
