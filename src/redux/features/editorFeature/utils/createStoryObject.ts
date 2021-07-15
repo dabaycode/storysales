@@ -153,15 +153,15 @@ function createStoryObject(type: StoryObjectType): StoryObject {
           type: StoryObjectType.CLICK_ME,
           style: {
             text: 'Click Me',
-            fontFamily: '',
+            fontFamily: 'Roboto',
             fontSize: '16px',
-            color: '',
+            color: '#ffffff',
             borderRadius: 50,
-            backgroundColor: '',
+            backgroundColor: '#9D09E3',
             borderWidth: 2,
             borderColor: '',
-            hasBorder: true,
-            url: 'https://example.com',
+            hasBorder: false,
+            url: '',
             icon: {
               name: 'share',
               MaterialIcon: ShareLineIcon

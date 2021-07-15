@@ -44,16 +44,16 @@ export const EditorWidgetsTab = () => {
       <WidgetItem onClick={createObject(StoryObjectType.CLICK_ME)}>
         <ClickMeWidgetControl
           params={{
-            text: 'Click Me',
-            fontFamily: '',
+            text: 'Click me',
+            fontFamily: 'Roboto',
             fontSize: '16px',
-            color: '',
+            color: '#ffffff',
             borderRadius: 50,
-            backgroundColor: '',
+            backgroundColor: '#9D09E3',
             borderWidth: 2,
             borderColor: '',
-            hasBorder: true,
-            url: 'https://example.com',
+            hasBorder: false,
+            url: '',
             icon: {
               name: 'share',
               MaterialIcon: ShareLineIcon

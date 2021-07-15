@@ -19,8 +19,11 @@ export const ClickMeWidgetControl: React.FunctionComponent<Props> = (props) => {
     borderRadius,
     backgroundColor,
     borderWidth,
-    borderColor
+    borderColor,
+    hasBorder
   } = props.params;
+
+  const border = hasBorder ? `${borderWidth}px solid ${borderColor}` : 'none';
 
   return (
     <div
@@ -31,11 +34,10 @@ export const ClickMeWidgetControl: React.FunctionComponent<Props> = (props) => {
         color,
         borderRadius,
         backgroundColor,
-        borderWidth,
-        borderColor
+        border
       }}
     >
-      <MaterialIcon className={b('icon')} />
+      <MaterialIcon className={b('icon').toString()} color={color} />
       {text}
     </div>
   );

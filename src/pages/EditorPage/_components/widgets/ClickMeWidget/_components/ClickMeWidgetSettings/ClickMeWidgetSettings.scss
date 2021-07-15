@@ -34,9 +34,54 @@
 
   &__line {
     display: flex;
+    width: 100%;
+    align-items: center;
 
     &:not(:last-child) {
       margin-bottom: 12px;
     }
+  }
+
+  &__fontFamily {
+    width: 126px;
+    margin-right: 12px;
+  }
+
+  &__fontSize {
+    width: 100%;
+  }
+
+  &__color {
+    margin-left: 12px;
+    width: 100px;
+  }
+
+  &__text {
+    width: calc(100% - 44px);
+    margin-right: 10px;
+  }
+
+  &__withBorder {
+    width: 100px;
+    min-width: 100px;
+  }
+
+  &__borderRadius {
+    max-width: 60px;
+  }
+
+  &__border {
+    display: flex;
+    width: 100%;
+    opacity: 0.5;
+
+    &_withBorder {
+      opacity: 1;
+    }
+  }
+
+  &__borderWidth {
+    border-radius: 8px;
+    margin-left: 12px;
   }
 }
