@@ -4,7 +4,8 @@ import {
   ReadOnlyWidgetControl,
   SliderWidget,
   SwipeUpIcon,
-  ClickMeWidgetControl
+  ClickMeWidgetControl,
+  TalkAboutWidgetControl
 } from '@pages';
 import { useAppDispatch } from '../../../../../../../redux/store';
 import editorSlice, {
@@ -58,6 +59,15 @@ export const EditorWidgetsTab = () => {
               name: 'share',
               MaterialIcon: ShareLineIcon
             }
+          }}
+        />
+      </WidgetItem>
+      <WidgetItem onClick={createObject(StoryObjectType.TALK_ABOUT)}>
+        <TalkAboutWidgetControl
+          params={{
+            text: 'I talk about...',
+            image: null,
+            color: 'white'
           }}
         />
       </WidgetItem>

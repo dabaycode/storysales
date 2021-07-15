@@ -1,0 +1,20 @@
+.TalkAboutWidgetSettings {
+  display: flex;
+
+  &__col {
+    align-items: center;
+
+    &:not(:last-child) {
+      margin-right: 12px;
+    }
+  }
+
+  &__line {
+
+  }
+
+  &__input {
+    width: 264px;
+    height: 116px;
+  }
+}

@@ -2,7 +2,7 @@ import React from 'react';
 import block from 'bem-cn';
 import { useSelector } from 'react-redux';
 import './WidgetPopup.scss';
-import { ShapeWidgetDropdown, ShapeWidgetParamsType } from '@pages';
+import { ShapeWidgetDropdown, ShapeWidgetParamsType, TalkAboutWidgetSettings } from '@pages';
 import { getArrayOfNumbers } from '@utils';
 import { RootState, useAppDispatch } from '../../../../../../redux/store';
 import editorSlice, {
@@ -66,6 +66,8 @@ const renderWidget = (type: StoryObjectType, params: any, handleChangeParams: an
       return <QuestionWidgetDropdown params={params} onChange={handleChangeParams} />;
     case StoryObjectType.CLICK_ME:
       return <ClickMeWidgetSettings params={params} onChange={handleChangeParams} />;
+    case StoryObjectType.TALK_ABOUT:
+      return <TalkAboutWidgetSettings params={params} onChange={handleChangeParams} />;
     default:
       return (
         <ShapeWidgetDropdown

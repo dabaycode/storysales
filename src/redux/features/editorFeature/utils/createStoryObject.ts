@@ -169,6 +169,25 @@ function createStoryObject(type: StoryObjectType): StoryObject {
           }
         }
       };
+    case StoryObjectType.TALK_ABOUT:
+      return {
+        id: 0,
+        position: {
+          left: 100,
+          top: 100,
+          width: 196,
+          height: 92,
+          rotate: 0
+        },
+        content: {
+          type: StoryObjectType.TALK_ABOUT,
+          style: {
+            text: 'I talk about...',
+            image: null,
+            color: 'white'
+          }
+        }
+      };
     default:
       return defaultRectangleTemplate;
   }
