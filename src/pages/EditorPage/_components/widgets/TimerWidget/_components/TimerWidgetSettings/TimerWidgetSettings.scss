@@ -1,0 +1,23 @@
+.TimerWidgetSettings {
+  display: flex;
+
+  &__line {
+    &:not(:last-child) {
+      margin-bottom: 12px;
+    }
+  }
+
+  &__col {
+    width: 100%;
+    margin-right: 12px;
+  }
+
+  &__text {
+
+  }
+
+  &__input {
+    height: 70px;
+    resize: none;
+  }
+}

@@ -5,7 +5,8 @@ import {
   SliderWidget,
   SwipeUpIcon,
   ClickMeWidgetControl,
-  TalkAboutWidgetControl
+  TalkAboutWidgetControl,
+  TimerWidgetControl
 } from '@pages';
 import { useAppDispatch } from '../../../../../../../redux/store';
 import editorSlice, {
@@ -77,6 +78,15 @@ export const EditorWidgetsTab = () => {
           params={{
             color: 'white',
             emoji: ['smile', 'thumbsup', 'fire']
+          }}
+        />
+      </WidgetItem>
+      <WidgetItem onClick={createObject(StoryObjectType.TIMER)}>
+        <TimerWidgetControl
+          params={{
+            time: new Date().getTime(),
+            text: 'Timer',
+            color: 'white'
           }}
         />
       </WidgetItem>

@@ -2,7 +2,12 @@ import React from 'react';
 import block from 'bem-cn';
 import { useSelector } from 'react-redux';
 import './WidgetPopup.scss';
-import { ShapeWidgetDropdown, ShapeWidgetParamsType, TalkAboutWidgetSettings } from '@pages';
+import {
+  ShapeWidgetDropdown,
+  ShapeWidgetParamsType,
+  TalkAboutWidgetSettings,
+  TimerWidgetSettings
+} from '@pages';
 import { getArrayOfNumbers } from '@utils';
 import { RootState, useAppDispatch } from '../../../../../../redux/store';
 import editorSlice, {
@@ -81,6 +86,8 @@ const renderWidget = (type: StoryObjectType, params: any, handleChangeParams: an
       return (
         <EmojiReactionWidgetSettings key={key} params={params} onChange={handleChangeParams} />
       );
+    case StoryObjectType.TIMER:
+      return <TimerWidgetSettings key={key} params={params} onChange={handleChangeParams} />;
     default:
       return (
         <ShapeWidgetDropdown

@@ -206,6 +206,25 @@ function createStoryObject(type: StoryObjectType): StoryObject {
           }
         }
       };
+    case StoryObjectType.TIMER:
+      return {
+        id: 0,
+        position: {
+          left: 100,
+          top: 100,
+          width: 196,
+          height: 92,
+          rotate: 0
+        },
+        content: {
+          type: StoryObjectType.TIMER,
+          style: {
+            time: new Date().getTime(),
+            text: 'Timer',
+            color: 'white'
+          }
+        }
+      };
     default:
       return defaultRectangleTemplate;
   }
