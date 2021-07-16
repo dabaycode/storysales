@@ -1,5 +1,5 @@
 import { BackgroundType } from '@pages';
-import { StoryObjectType, StoryObject } from '../editorSlice';
+import { StoryObject, StoryObjectType } from '../editorSlice';
 import { ShareLineIcon } from '../../../../pages/EditorPage/_components/widgets/_components/MaterialIconsPicker/_components/MaterialIcons/icons';
 
 const defaultBackground: BackgroundType = { type: 'color', value: '#5E50B5' };
@@ -185,6 +185,24 @@ function createStoryObject(type: StoryObjectType): StoryObject {
             text: 'I talk about...',
             image: null,
             color: 'white'
+          }
+        }
+      };
+    case StoryObjectType.EMOJI_REACTION:
+      return {
+        id: 0,
+        position: {
+          left: 100,
+          top: 100,
+          width: 196,
+          height: 92,
+          rotate: 0
+        },
+        content: {
+          type: StoryObjectType.EMOJI_REACTION,
+          style: {
+            color: 'white',
+            emoji: ['smile', 'thumbsup', 'fire']
           }
         }
       };

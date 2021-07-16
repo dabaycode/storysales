@@ -13,6 +13,7 @@ import editorSlice, {
 } from '../../../../../../../redux/features/editorFeature/editorSlice';
 import createStoryObject from '../../../../../../../redux/features/editorFeature/utils/createStoryObject';
 import { ShareLineIcon } from '../../../../widgets/_components/MaterialIconsPicker/_components/MaterialIcons/icons';
+import { EmojiReactionWidgetControl } from '../../../../widgets/EmojiReactionWidget';
 import { WidgetItem, WidgetList } from './WidgetList/WidgetList';
 
 export const EditorWidgetsTab = () => {
@@ -68,6 +69,14 @@ export const EditorWidgetsTab = () => {
             text: 'I talk about...',
             image: null,
             color: 'white'
+          }}
+        />
+      </WidgetItem>
+      <WidgetItem onClick={createObject(StoryObjectType.EMOJI_REACTION)}>
+        <EmojiReactionWidgetControl
+          params={{
+            color: 'white',
+            emoji: ['smile', 'thumbsup', 'fire']
           }}
         />
       </WidgetItem>

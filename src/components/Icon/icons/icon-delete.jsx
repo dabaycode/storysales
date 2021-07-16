@@ -1,13 +1,13 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 
-const IconDelete = ({ className }) => (
+const IconDelete = ({ className, width, height }) => (
   <svg
     className={className}
     fill="none"
-    height={18}
+    height={width || 18}
     viewBox="0 0 18 18"
-    width={18}
+    width={height || 18}
     xmlns="http://www.w3.org/2000/svg"
   >
     <path
@@ -18,13 +18,5 @@ const IconDelete = ({ className }) => (
     />
   </svg>
 );
-
-IconDelete.propTypes = {
-  className: PropTypes.string
-};
-
-IconDelete.defaultProps = {
-  className: ''
-};
 
 export default IconDelete;

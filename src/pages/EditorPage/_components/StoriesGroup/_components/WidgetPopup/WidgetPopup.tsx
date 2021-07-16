@@ -13,6 +13,7 @@ import { SwipeUpWidgetDropdown } from '../../../widgets/SwipeUpWidget/_component
 import { SliderWidgetDropdown } from '../../../widgets/SliderWidget/_components';
 import { QuestionWidgetDropdown } from '../../../widgets/QuestionWidget/_components';
 import { ClickMeWidgetSettings } from '../../../widgets/ClickMeWidget/_components/ClickMeWidgetSettings';
+import { EmojiReactionWidgetSettings } from '../../../widgets/EmojiReactionWidget';
 
 const b = block('WidgetPopup');
 
@@ -27,11 +28,12 @@ const opacities: Array<string> = getArrayOfNumbers({
 });
 const fontSizes = [8, 10, 12, 14, 16, 18, 24, 30, 36, 48, 60, 72].map((i) => ({ id: i, label: i }));
 
-const renderWidget = (type: StoryObjectType, params: any, handleChangeParams: any) => {
+const renderWidget = (type: StoryObjectType, params: any, handleChangeParams: any, key: number) => {
   switch (type) {
     case StoryObjectType.RECTANGLE:
       return (
         <ShapeWidgetDropdown
+          key={key}
           opacities={opacities}
           params={params}
           withBorderRadius
@@ -40,13 +42,19 @@ const renderWidget = (type: StoryObjectType, params: any, handleChangeParams: an
       );
     case StoryObjectType.ELLIPSE:
       return (
-        <ShapeWidgetDropdown opacities={opacities} params={params} onChange={handleChangeParams} />
+        <ShapeWidgetDropdown
+          key={key}
+          opacities={opacities}
+          params={params}
+          onChange={handleChangeParams}
+        />
       );
     case StoryObjectType.TEXT:
       return (
         <TextWidgetDropdown
           fontFamilies={fontFamilies}
           fontSizes={fontSizes}
+          key={key}
           opacities={opacities}
           params={params}
           onChange={handleChangeParams}
@@ -56,21 +64,27 @@ const renderWidget = (type: StoryObjectType, params: any, handleChangeParams: an
       return (
         <SwipeUpWidgetDropdown
           fontFamilies={fontFamilies}
+          key={key}
           params={params}
           onChange={handleChangeParams}
         />
       );
     case StoryObjectType.SLIDER:
-      return <SliderWidgetDropdown params={params} onChange={handleChangeParams} />;
+      return <SliderWidgetDropdown key={key} params={params} onChange={handleChangeParams} />;
     case StoryObjectType.QUESTION:
-      return <QuestionWidgetDropdown params={params} onChange={handleChangeParams} />;
+      return <QuestionWidgetDropdown key={key} params={params} onChange={handleChangeParams} />;
     case StoryObjectType.CLICK_ME:
-      return <ClickMeWidgetSettings params={params} onChange={handleChangeParams} />;
+      return <ClickMeWidgetSettings key={key} params={params} onChange={handleChangeParams} />;
     case StoryObjectType.TALK_ABOUT:
-      return <TalkAboutWidgetSettings params={params} onChange={handleChangeParams} />;
+      return <TalkAboutWidgetSettings key={key} params={params} onChange={handleChangeParams} />;
+    case StoryObjectType.EMOJI_REACTION:
+      return (
+        <EmojiReactionWidgetSettings key={key} params={params} onChange={handleChangeParams} />
+      );
     default:
       return (
         <ShapeWidgetDropdown
+          key={key}
           opacities={opacities}
           params={params}
           withBorderRadius
@@ -111,7 +125,12 @@ const WidgetPopup: React.FunctionComponent = (props) => {
         top: `${(selectedObject.position.top + selectedObject.position.height) * 0.738}px`
       }}
     >
-      {renderWidget(selectedObject.content.type, selectedObject.content.style, handleChangeParams)}
+      {renderWidget(
+        selectedObject.content.type,
+        selectedObject.content.style,
+        handleChangeParams,
+        selectedObject.id
+      )}
     </div>
   );
 };
