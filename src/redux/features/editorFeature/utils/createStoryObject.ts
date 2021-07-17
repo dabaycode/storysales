@@ -225,6 +225,30 @@ function createStoryObject(type: StoryObjectType): StoryObject {
           }
         }
       };
+    case StoryObjectType.CHOOSE_ANSWER:
+      return {
+        id: 0,
+        position: {
+          left: 100,
+          top: 100,
+          width: 196,
+          height: 92,
+          rotate: 0
+        },
+        content: {
+          type: StoryObjectType.CHOOSE_ANSWER,
+          style: {
+            text: 'Choose answer',
+            color: 'black',
+            markCorrectAnswer: false,
+            answers: [
+              { id: 'A', title: 'Answer 1' },
+              { id: 'B', title: 'Answer 2' }
+            ],
+            correct: 'A'
+          }
+        }
+      };
     default:
       return defaultRectangleTemplate;
   }

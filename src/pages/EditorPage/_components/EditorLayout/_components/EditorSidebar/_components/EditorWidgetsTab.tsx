@@ -6,7 +6,8 @@ import {
   SwipeUpIcon,
   ClickMeWidgetControl,
   TalkAboutWidgetControl,
-  TimerWidgetControl
+  TimerWidgetControl,
+  ChooseAnswerControl
 } from '@pages';
 import { useAppDispatch } from '../../../../../../../redux/store';
 import editorSlice, {
@@ -87,6 +88,20 @@ export const EditorWidgetsTab = () => {
             time: new Date().getTime(),
             text: 'Timer',
             color: 'white'
+          }}
+        />
+      </WidgetItem>
+      <WidgetItem onClick={createObject(StoryObjectType.CHOOSE_ANSWER)}>
+        <ChooseAnswerControl
+          params={{
+            text: 'Choose answer',
+            color: 'black',
+            markCorrectAnswer: false,
+            answers: [
+              { id: 'A', title: 'Answer 1' },
+              { id: 'B', title: 'Answer 2' }
+            ],
+            correct: 'A'
           }}
         />
       </WidgetItem>

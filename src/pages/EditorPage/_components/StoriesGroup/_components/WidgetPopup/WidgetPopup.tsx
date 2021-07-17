@@ -3,6 +3,7 @@ import block from 'bem-cn';
 import { useSelector } from 'react-redux';
 import './WidgetPopup.scss';
 import {
+  ChooseAnswerSettings,
   ShapeWidgetDropdown,
   ShapeWidgetParamsType,
   TalkAboutWidgetSettings,
@@ -88,6 +89,8 @@ const renderWidget = (type: StoryObjectType, params: any, handleChangeParams: an
       );
     case StoryObjectType.TIMER:
       return <TimerWidgetSettings key={key} params={params} onChange={handleChangeParams} />;
+    case StoryObjectType.CHOOSE_ANSWER:
+      return <ChooseAnswerSettings key={key} params={params} onChange={handleChangeParams} />;
     default:
       return (
         <ShapeWidgetDropdown

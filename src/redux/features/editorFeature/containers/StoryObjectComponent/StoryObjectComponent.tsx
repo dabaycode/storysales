@@ -8,7 +8,8 @@ import {
   RectangleWidget,
   ClickMeWidgetControl,
   TalkAboutWidgetControl,
-  TimerWidgetControl
+  TimerWidgetControl,
+  ChooseAnswerControl
 } from '@pages';
 import { getArrayOfNumbers } from '@utils';
 import editorSlice, { StoryObject, StoryObjectType } from '../../editorSlice';
@@ -83,6 +84,8 @@ const StoryObjectComponent = (props: Props) => {
         return <EmojiReactionWidgetControl params={props.content.style} />;
       case StoryObjectType.TIMER:
         return <TimerWidgetControl params={props.content.style} />;
+      case StoryObjectType.CHOOSE_ANSWER:
+        return <ChooseAnswerControl params={props.content.style} />;
       default:
         return <RectangleWidget isEditor />;
     }
