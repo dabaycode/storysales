@@ -58,7 +58,12 @@ export const ChooseAnswerSettings: React.FunctionComponent<Props> = (props) => {
   };
 
   const handleRemoveAnswer = (id: string) => () => {
-    onChange({ ...params, answers: params.answers.filter((answer) => answer.id !== id) });
+    onChange({
+      ...params,
+      answers: params.answers
+        .filter((answer) => answer.id !== id)
+        .map((answer, i) => ({ ...answer, id: ALPHABET[i] }))
+    });
   };
 
   return (
