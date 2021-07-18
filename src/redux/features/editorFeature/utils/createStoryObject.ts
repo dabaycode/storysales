@@ -219,7 +219,7 @@ function createStoryObject(type: StoryObjectType): StoryObject {
         content: {
           type: StoryObjectType.TIMER,
           style: {
-            time: new Date().getTime(),
+            time: new Date(new Date().getTime() + 1000 * 3600 * 12 * 3).getTime(),
             text: 'Timer',
             color: 'white'
           }

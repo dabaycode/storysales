@@ -9,7 +9,7 @@ const CLASS_NAME = 'Datepicker';
 type PropsType = {
   id: string;
   label: string;
-  lang: string;
+  lang?: string;
   value: Date;
   withTime: boolean;
   onChange: (params: { date: Date }) => void;

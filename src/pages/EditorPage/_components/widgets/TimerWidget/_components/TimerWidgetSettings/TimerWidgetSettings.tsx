@@ -9,7 +9,7 @@ import {
 } from '@pages';
 import './TimerWidgetSettings.scss';
 import { Drop } from '@custom';
-import { Input } from '@components';
+import { Input, Datepicker } from '@components';
 import { CalendarTime } from '../../../../../../../components/Calendar/_components/CalendarTime';
 
 const b = block('TimerWidgetSettings');
@@ -31,7 +31,7 @@ export const TimerWidgetSettings: React.FunctionComponent<Props> = (props) => {
   };
 
   const handleChangeDate = ({ value }: any) => {
-    onChange({ ...params, time: new Date(value).getTime() });
+    onChange({ ...params, time: value.getTime() });
   };
 
   return (
@@ -51,11 +51,11 @@ export const TimerWidgetSettings: React.FunctionComponent<Props> = (props) => {
             />
           </div>
           <div className={b('line')}>
-            <Input
-              className={b('datetime').toString()}
-              color="black"
-              inputClassName={b('datetimeInput').toString()}
-              value={new Date('18.07.2021 18:35').toLocaleString()}
+            <Datepicker
+              id="TimerWidgetSettings"
+              label=""
+              value={new Date(params.time)}
+              withTime
               onChange={handleChangeDate}
             />
           </div>
