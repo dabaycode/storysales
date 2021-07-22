@@ -6,6 +6,24 @@
   overflow-y: scroll;
   height: 100%;
 
+  &::-webkit-scrollbar{
+    width: 8px;
+    height: 8px;
+  }
+
+  &::-webkit-scrollbar-thumb{
+    background: #05051D;
+    border-radius: 10px;
+  }
+
+  &::-webkit-scrollbar-thumb:hover{
+  }
+
+  &::-webkit-scrollbar-track{
+    background: #18182E;
+    border-radius: 10px;
+  }
+
   &__item {
     margin-bottom: 12px;
     border: none;

@@ -9,6 +9,7 @@ import {
   ClickMeWidgetControl,
   TalkAboutWidgetControl,
   TimerWidgetControl,
+  GiphyWidgetControl,
   ChooseAnswerControl
 } from '@pages';
 import { getArrayOfNumbers } from '@utils';
@@ -86,6 +87,8 @@ const StoryObjectComponent = (props: Props) => {
         return <TimerWidgetControl params={props.content.style} />;
       case StoryObjectType.CHOOSE_ANSWER:
         return <ChooseAnswerControl params={props.content.style} />;
+      case StoryObjectType.GIPHY:
+        return <GiphyWidgetControl params={props.content.style} width={props.position.width} />;
       default:
         return <RectangleWidget isEditor />;
     }

@@ -13,8 +13,11 @@
 
   }
 
-  &__input {
+  &__textWrapper {
     width: 264px;
-    height: 116px;
+  }
+
+  &__input {
+    resize: none;
   }
 }

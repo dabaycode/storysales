@@ -91,6 +91,8 @@ const renderWidget = (type: StoryObjectType, params: any, handleChangeParams: an
       return <TimerWidgetSettings key={key} params={params} onChange={handleChangeParams} />;
     case StoryObjectType.CHOOSE_ANSWER:
       return <ChooseAnswerSettings key={key} params={params} onChange={handleChangeParams} />;
+    case StoryObjectType.GIPHY:
+      return null;
     default:
       return (
         <ShapeWidgetDropdown

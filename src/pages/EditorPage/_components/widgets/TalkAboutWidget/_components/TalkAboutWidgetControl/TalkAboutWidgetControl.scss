@@ -4,6 +4,7 @@
   width: 100%;
   display: flex;
   flex-direction: column;
+  align-items: center;
   background: #FFFFFF;
   box-shadow: 0 0 4px rgba(0, 0, 0, 0.15);
   border-radius: 10px;
@@ -43,5 +44,14 @@
       font-size: 10px;
       line-height: 16px;
     }
+  }
+
+  &__imageWrapper {
+    width: 36px;
+    height: 36px;
+    margin-top: -30px;
+    border-radius: 50px;
+    border: 2px solid #FFFFFF;
+    overflow: hidden;
   }
 }
