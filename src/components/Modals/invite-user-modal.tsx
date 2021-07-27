@@ -4,10 +4,10 @@ import {
   Icon,
   FormGroup,
   FormLabel as Label,
-  Modal,
+  ModalOld,
   ModalContainer,
   ModalHeader,
-  ModalTitle,
+  ModalTitleOld,
   Button,
   Input
 } from '@components';
@@ -39,11 +39,11 @@ export const InviteUserModal = ({ ...props }) => (
   //   setTags({ newTags })
   // }
 
-  <Modal {...props} centered size="sm">
+  <ModalOld {...props} centered size="sm">
     <ModalContainer>
       <Form>
         <ModalHeader>
-          <ModalTitle>Invite user</ModalTitle>
+          <ModalTitleOld>Invite user</ModalTitleOld>
         </ModalHeader>
         <FormGroup>
           <Label>Email</Label>
@@ -108,5 +108,5 @@ export const InviteUserModal = ({ ...props }) => (
         </div>
       </Form>
     </ModalContainer>
-  </Modal>
+  </ModalOld>
 );

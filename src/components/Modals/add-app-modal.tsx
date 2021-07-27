@@ -1,10 +1,10 @@
 import React, { useState } from 'react';
 import { Form, ButtonGroup } from 'reactstrap';
 import {
-  Modal,
+  ModalOld,
   ModalContainer,
   ModalHeader,
-  ModalTitle,
+  ModalTitleOld,
   Button,
   FormGroup,
   FormLabel as Label,
@@ -17,11 +17,11 @@ export const AddAppModal = ({ ...props }) => {
   const buttonAndroidColor = isSelected === 2 ? 'primary' : 'transparent';
 
   return (
-    <Modal {...props} centered size="sm">
+    <ModalOld {...props} centered size="sm">
       <ModalContainer>
         <Form>
           <ModalHeader>
-            <ModalTitle>Add your app</ModalTitle>
+            <ModalTitleOld>Add your app</ModalTitleOld>
             <ButtonGroup className="py-0_125 px-0_1875 bg-black rounded w-12">
               <Button
                 active={isSelected === 1}
@@ -61,6 +61,6 @@ export const AddAppModal = ({ ...props }) => {
           </div>
         </Form>
       </ModalContainer>
-    </Modal>
+    </ModalOld>
   );
 };

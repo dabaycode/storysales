@@ -1,0 +1,24 @@
+.AppHeaderNav {
+  display: flex;
+
+  &__link {
+    display: flex;
+    align-items: center;
+    height: 58px;
+    padding: 0 10px;
+    font-weight: 500;
+    font-size: 12px;
+    line-height: 16px;
+    text-transform: uppercase;
+    color: #FFFFFF;
+
+    &:not(:last-child) {
+      margin-right: 10px;
+    }
+  }
+
+  &__icon {
+    width: 16px;
+    margin-right: 6px;
+  }
+}

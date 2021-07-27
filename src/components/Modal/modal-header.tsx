@@ -1,6 +1,6 @@
 import React from 'react';
 import cn from 'classnames';
-import { ModalTitle } from './modal-title';
+import { ModalTitleOld } from './modal-title-old';
 
 type PropsType = {
   title?: string;
@@ -13,7 +13,7 @@ export const ModalHeader = ({ className, title = '', children }: PropsType) => {
 
   return (
     <header className={headerClasses}>
-      {title && <ModalTitle>{title}</ModalTitle>}
+      {title && <ModalTitleOld>{title}</ModalTitleOld>}
       {children}
     </header>
   );

@@ -1,0 +1,51 @@
+.Modal {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 0;
+  background: rgba(24, 24, 46, 0.6);
+  z-index: 10000;
+  color: white;
+
+  &_isOpen {
+    display: flex;
+  }
+
+  &__dialog {
+    display: flex;
+    flex-direction: column;
+    padding: 30px;
+    background: #18182E;
+    border: 1px solid #05051D;
+    box-sizing: border-box;
+    border-radius: 8px;
+
+    &_size {
+      &_sm {
+        width: 426px;
+      }
+
+      &_lg {
+        width: 790px;
+      }
+    }
+  }
+
+  &__title {
+    display: block;
+    margin-bottom: 30px;
+    font-weight: bold;
+    font-size: 18px;
+    line-height: 22px;
+    color: white;
+
+    &_centered {
+      text-align: center;
+    }
+  }
+}

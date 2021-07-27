@@ -1,10 +1,12 @@
 import { configureStore } from '@reduxjs/toolkit';
 import { useDispatch } from 'react-redux';
+import { appsManagerSlice } from '../pages/DashboardPage/features/appsManagerSlice';
 import editorSlice from './features/editorFeature/editorSlice';
 
 const store = configureStore({
   reducer: {
-    editor: editorSlice.reducer
+    editor: editorSlice.reducer,
+    appManager: appsManagerSlice.reducer
   }
 });
 

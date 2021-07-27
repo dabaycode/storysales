@@ -1,9 +1,16 @@
 import React from 'react';
 import { Form } from 'reactstrap';
-import { Modal, ModalContainer, FormGroup, FormLabel as Label, Button, Input } from '@components';
+import {
+  ModalOld,
+  ModalContainer,
+  FormGroup,
+  FormLabel as Label,
+  Button,
+  Input
+} from '@components';
 
 export const SendInstructionModal = ({ ...props }) => (
-  <Modal {...props} centered size="sm">
+  <ModalOld {...props} centered size="sm">
     <ModalContainer>
       <Form>
         <FormGroup>
@@ -15,5 +22,5 @@ export const SendInstructionModal = ({ ...props }) => (
         </div>
       </Form>
     </ModalContainer>
-  </Modal>
+  </ModalOld>
 );

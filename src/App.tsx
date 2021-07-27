@@ -10,7 +10,8 @@ import {
   RegistrationPage,
   ResetPasswordPage,
   SettingsPage,
-  SDKInstructionPage
+  SDKInstructionPage,
+  DashboardPage
 } from '@pages';
 import reduxStore from './redux/store';
 
@@ -27,6 +28,7 @@ export const App = () => (
         <Route component={ResetPasswordPage} path="/reset-password" />
         <Route component={SDKInstructionPage} path="/sdk-instruction" />
         <Route component={SettingsPage} path="/settings/:tab" />
+        <Route component={DashboardPage} path="/dashboard" />
       </Switch>
     </Router>
   </ReduxProvider>
