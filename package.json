@@ -67,8 +67,9 @@
     "react-scripts": "4.0.3",
     "react-slider": "1.1.4",
     "reactstrap": "8.9.0",
+    "redux-form": "^8.3.7",
     "story-webgl": "file:./webgl/",
-    "swiper": "6.4.15",
+    "swiper": "^6.8.0",
     "typescript": "4.2.2",
     "web-vitals": "1.1.0"
   },
@@ -82,6 +83,7 @@
     "@types/react-resizable": "^1.7.2",
     "@types/react-router-dom": "5.1.7",
     "@types/react-slider": "1.1.1",
+    "@types/redux-form": "^8.3.2",
     "customize-cra": "1.0.0",
     "eslint": "7.21.0",
     "eslint-config-airbnb": "18.2.1",
