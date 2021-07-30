@@ -1,25 +1,40 @@
 import React from 'react';
-import { Field, reduxForm, InjectedFormProps } from 'redux-form';
+import { Field, reduxForm } from 'redux-form';
+import { validators, renderField } from '@utils';
 
-const SignUpForm: React.FunctionComponent<InjectedFormProps> = (props) => {
-  const { handleSubmit } = props;
+export const SignUpForm = reduxForm({
+  form: 'signUp'
+})((props) => {
+  const { handleSubmit, submitting } = props;
 
   return (
     <form onSubmit={handleSubmit}>
+      <Field
+        component={renderField}
+        label="Email"
+        name="email"
+        type="email"
+        validate={[validators.required, validators.email]}
+      />
+      <Field
+        component={renderField}
+        label="Full name"
+        name="full_name"
+        type="text"
+        validate={[validators.required]}
+      />
+      <Field
+        component={renderField}
+        label="Password"
+        name="password"
+        type="password"
+        validate={[validators.required]}
+      />
       <div>
-        <Field component="input" name="email" type="email" />
+        <button disabled={submitting} type="submit">
+          Sign Up
+        </button>
       </div>
-      <div>
-        <Field component="input" name="fullName" type="text" />
-      </div>
-      <div>
-        <Field component="input" name="password" type="password" />
-      </div>
-      <button type="submit">Submit</button>
     </form>
   );
-};
-
-export default reduxForm({
-  form: 'signup'
-})(SignUpForm);
+});
