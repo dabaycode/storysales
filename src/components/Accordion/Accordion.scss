@@ -1,0 +1,39 @@
+.Accordion {
+  border: 1px solid #05051D;
+  border-radius: 8px;
+
+  &__header {
+    padding: 16px;
+    display: flex;
+    justify-content: space-between;
+    cursor: pointer;
+
+    &_noClickable {
+      cursor: default;
+    }
+  }
+
+  &__titleColumn {
+    display: flex;
+  }
+
+  &__title {
+    font-size: 16px;
+    line-height: 19px;
+    color: #FFFFFF;
+  }
+
+  &__icon {
+    width: 18px;
+    margin-right: 5px;
+  }
+
+  &__body {
+    display: none;
+    padding: 0 16px 16px 16px;
+
+    &_showed {
+      display: block;
+    }
+  }
+}

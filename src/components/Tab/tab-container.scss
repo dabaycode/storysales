@@ -8,6 +8,7 @@
       --text-opacity: 0.5;
       background-color: rgba($pink, var(--bg-opacity));
       color: rgba(#fff, var(--text-opacity));
+      padding: 10px;
 
       &.active {
         --bg-opacity: 1;

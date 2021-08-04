@@ -18,7 +18,7 @@ export const AuthLayout = ({
   withGoogle = false,
   title = '',
   googleTitle = '',
-  footer: Footer,
+  footer,
   children
 }: PropsType) => {
   const hadnleGoodle = useCallback(() => {}, []);
@@ -41,11 +41,7 @@ export const AuthLayout = ({
         )}
         <div className={cn(`${CLASS_NAME}__form-wrapper`)}>{children}</div>
       </section>
-      <footer className={`${CLASS_NAME}__links`}>
-        <a className="text-black" href="/login">
-          Back to Login
-        </a>
-      </footer>
+      <footer className={`${CLASS_NAME}__links`}>{footer}</footer>
     </div>
   );
 };

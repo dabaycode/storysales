@@ -14,7 +14,7 @@ type PropsType = {
   onChange: (params: any) => void;
 };
 
-const CLASS_NAME = 'Tabs';
+const CLASS_NAME = 'TabsCustom';
 
 export const Tabs = ({ tabs, activeTab, onChange }: PropsType) => (
   <div className={cn(CLASS_NAME)}>

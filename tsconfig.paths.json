@@ -21,7 +21,7 @@
         "./utils"
       ],
       "@features": [
-        "./redux/features"
+        "./features"
       ]
     }
   },

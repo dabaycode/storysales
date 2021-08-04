@@ -1,0 +1,35 @@
+.Tabs {
+  &__tabsLine {
+    display: flex;
+  }
+
+  &__tab {
+    display: block;
+    min-width: 160px;
+    padding: 10px;
+    background: #FF00D0;
+    border-radius: 8px 8px 0 0;
+    font-size: 16px;
+    line-height: 20px;
+    color: white;
+    text-align: left;
+    border: none;
+    opacity: 0.5;
+
+    &_current {
+      opacity: 1;
+    }
+  }
+
+  &__tabContainer {
+
+  }
+
+  &__tabPanel {
+    display: none;
+
+    &_current {
+      display: block;
+    }
+  }
+}

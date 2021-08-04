@@ -16,3 +16,4 @@ export * from './Stories';
 export * from './Tab';
 export * from './Table';
 export * from './Tables';
+export * from './Accordion';

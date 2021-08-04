@@ -13,7 +13,7 @@ import {
   SDKInstructionPage,
   DashboardPage
 } from '@pages';
-import reduxStore from './redux/store';
+import reduxStore from './store';
 import { AuthModule } from './modules/AuthModule';
 
 export const App = () => (

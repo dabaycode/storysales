@@ -7,7 +7,7 @@ import { Icon } from '@components';
 const b = block('AppHeaderNav');
 
 interface Props {
-  appId: string;
+  appId: number;
 }
 
 export const AppHeaderNav: React.FunctionComponent<Props> = (props) => {
@@ -15,7 +15,7 @@ export const AppHeaderNav: React.FunctionComponent<Props> = (props) => {
 
   return (
     <nav className={b()}>
-      <Link className={b('link')} to={`/dashboard/${appId}`}>
+      <Link className={b('link')} to={`/dashboard/${appId}/stories`}>
         <Icon className={b('icon')} name="story" />
         Stories
       </Link>

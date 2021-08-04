@@ -1,7 +1,7 @@
 import React from 'react';
 // eslint-disable-next-line import/named
 import { FormSubmitHandler } from 'redux-form';
-import { useHistory } from 'react-router-dom';
+import { Link, useHistory } from 'react-router-dom';
 import { AuthLayout } from '@layouts';
 import { SignUpForm } from '../forms/SignUpForm';
 
@@ -29,7 +29,14 @@ const SignUpPage: React.FunctionComponent = (props) => {
   };
 
   return (
-    <AuthLayout footer={null} title="Sign Up to StorySDK">
+    <AuthLayout
+      footer={
+        <>
+          <Link to="/signin">Sign In</Link> - <Link to="/help">Help</Link>
+        </>
+      }
+      title="Sign Up to StorySDK"
+    >
       <SignUpForm onSubmit={handleSubmit} />
     </AuthLayout>
   );

@@ -1,5 +1,5 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useHistory } from 'react-router-dom';
 import block from 'bem-cn';
 import { Icon, Logo } from '@components';
 import './Header.scss';
@@ -14,6 +14,12 @@ const b = block('Header');
 
 export const Header: React.FunctionComponent<Props> = (props) => {
   const { leftNav, centerNav } = props;
+  const history = useHistory();
+
+  const handleLogout = () => {
+    localStorage.removeItem('auth');
+    history.push('/signin');
+  };
 
   return (
     <header className={b()}>
@@ -33,7 +39,11 @@ export const Header: React.FunctionComponent<Props> = (props) => {
             </button>
           }
         >
-          <div className={b('authDropdown')}>auth</div>
+          <div className={b('authDropdown')}>
+            <button className={b('logout')} onClick={handleLogout}>
+              Logout
+            </button>
+          </div>
         </Drop>
       </div>
     </header>

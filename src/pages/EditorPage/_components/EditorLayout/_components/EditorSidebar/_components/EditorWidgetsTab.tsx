@@ -9,11 +9,11 @@ import {
   TimerWidgetControl,
   ChooseAnswerControl
 } from '@pages';
-import { useAppDispatch } from '../../../../../../../redux/store';
+import { useAppDispatch } from '../../../../../../../store';
 import editorSlice, {
   StoryObjectType
-} from '../../../../../../../redux/features/editorFeature/editorSlice';
-import createStoryObject from '../../../../../../../redux/features/editorFeature/utils/createStoryObject';
+} from '../../../../../../../features/editorFeature/editorSlice';
+import createStoryObject from '../../../../../../../features/editorFeature/utils/createStoryObject';
 import { ShareLineIcon } from '../../../../widgets/_components/MaterialIconsPicker/_components/MaterialIcons/icons';
 import { EmojiReactionWidgetControl } from '../../../../widgets/EmojiReactionWidget';
 import { WidgetItem, WidgetList } from './WidgetList/WidgetList';

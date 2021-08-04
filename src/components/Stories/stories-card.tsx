@@ -1,7 +1,7 @@
 import React from 'react';
 import cn from 'classnames';
 import { Icon, Button } from '@components';
-import StoryEditor from '../../redux/features/editorFeature/containers/StoryEditor/StoryEditor';
+import StoryEditor from '../../features/editorFeature/containers/StoryEditor/StoryEditor';
 import { StoriesCardActions } from './stories-card-actions';
 import { StoriesEditorActions } from './stories-editor-actions';
 import './stories-card.scss';

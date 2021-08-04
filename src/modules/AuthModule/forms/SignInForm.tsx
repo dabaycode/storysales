@@ -1,6 +1,7 @@
 import React from 'react';
 import { Field, reduxForm } from 'redux-form';
 import { validators, renderField } from '@utils';
+import { Button } from '@custom';
 
 export const SignInForm = reduxForm({
   form: 'signIn'
@@ -23,11 +24,7 @@ export const SignInForm = reduxForm({
         type="password"
         validate={[validators.required]}
       />
-      <div>
-        <button disabled={submitting} type="submit">
-          Sign in
-        </button>
-      </div>
+      <Button block disabled={submitting} text="Sign in" type="submit" />
     </form>
   );
 });

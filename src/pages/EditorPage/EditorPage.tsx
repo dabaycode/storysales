@@ -1,7 +1,7 @@
 import React from 'react';
 import { Stories, StoriesCard } from '@components';
+import StoriesGroup from '../../features/editorFeature/containers/StoriesGroup/StoriesGroup';
 import { EditorLayout } from './_components';
-import StoriesGroup from './_components/StoriesGroup/StoriesGroup';
 
 const StoriesCardText = () => <StoriesCard editor="editor" variant="text" />;
 

@@ -11,10 +11,10 @@ import {
 import { GiphyFetch } from '@giphy/js-fetch-api';
 import { IGif } from '@giphy/js-types';
 import './GiphyWidgetList.scss';
-import { useAppDispatch } from '../../../../../../../redux/store';
+import { useAppDispatch } from '../../../../../../../store';
 import editorSlice, {
   StoryObjectType
-} from '../../../../../../../redux/features/editorFeature/editorSlice';
+} from '../../../../../../../features/editorFeature/editorSlice';
 
 const giphyFetch = new GiphyFetch('Oy86PFXScJZ4XlmDyfUBFuhITBlXZdJN');
 
