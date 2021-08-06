@@ -2,7 +2,7 @@ import React from 'react';
 import block from 'bem-cn';
 import './GroupsLine.scss';
 import { useSelector } from 'react-redux';
-import { Icon, TabContainer, TabPane } from '@components';
+import { Icon, TabContainer, TabPane, GroupAvatar } from '@components';
 import { RootState, useAppDispatch } from '../../../../store';
 import { CreateGroupModal } from '../CreateGroupModal/CreateGroupModal';
 import editorSlice from '../../../editorFeature/editorSlice';
@@ -41,9 +41,7 @@ export const GroupsLine: React.FunctionComponent = (props) => {
           </button>
           {groupsList.groups.map((group) => (
             <button className={b('groupItem')} key={group.id} onClick={handleSelectGroup(group.id)}>
-              <span className={b('groupAvatar', { current: groupsList.current === group.id })}>
-                avatar
-              </span>
+              <GroupAvatar current={groupsList.current === group.id} size="lg" src={group.image} />
               {group.name}
             </button>
           ))}

@@ -14,6 +14,11 @@ $horizontal-padding: 12px;
   width: 100%;
   margin: 0;
 
+  &_light {
+    background: #FFFFFF;
+    color: #05051D;
+  }
+
   &::-webkit-outer-spin-button,
   &::-webkit-inner-spin-button {
     -webkit-appearance: none;

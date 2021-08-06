@@ -3,6 +3,7 @@ import { Story } from '../../editorFeature/editorSlice';
 export interface StoriesGroupBase {
   id: number;
   name: string;
+  image: string;
 }
 
 export interface StoriesGroup extends StoriesGroupBase {

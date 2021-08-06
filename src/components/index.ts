@@ -17,3 +17,6 @@ export * from './Tab';
 export * from './Table';
 export * from './Tables';
 export * from './Accordion';
+export * from './GroupAvatar';
+export * from './ButtonsGroup';
+export * from './Typography';

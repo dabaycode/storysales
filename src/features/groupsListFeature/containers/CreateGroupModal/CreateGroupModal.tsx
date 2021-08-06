@@ -38,8 +38,9 @@ export const CreateGroupModal: React.FunctionComponent<Props> = (props) => {
   const handleCreateGroup = () => {
     dispatch(
       fetchCreateGroup({
-        id: 123,
-        name: groupForm.name
+        id: Math.floor(Math.random() * (Math.floor(1000) - Math.ceil(50) + 1)) + Math.ceil(50),
+        name: groupForm.name,
+        image: 'https://loremflickr.com/64/64'
       })
     );
   };

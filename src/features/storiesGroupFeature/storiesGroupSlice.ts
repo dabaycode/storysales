@@ -46,6 +46,7 @@ export const fetchStoriesGroup = createAsyncThunk(
       storiesGroupSlice.actions.init({
         id: 8714,
         name: 'My group',
+        image: 'https://loremflickr.com/64/64',
         stories: [],
         startDate: new Date().getTime(),
         endDate: new Date().getTime() + 1000 * 3600 * 24
