@@ -1,0 +1,56 @@
+.ImageLoader {
+  &__icon {
+    width: 24px;
+    margin-bottom: 10px;
+  }
+
+  &__img {
+    height: 135px;
+    border-radius: 8px;
+    background-position: center;
+    background-size: cover;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+  }
+
+  &__reset {
+    width: 50px;
+    height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50px;
+    border: none;
+    background: #05051D;
+    opacity: 0.7;
+    box-shadow: 0 2px 3px rgba(0, 0, 0, 0.05);
+  }
+
+  &__fileDrop {
+    height: 135px;
+    padding: 0 32px;
+    background: #05051D;
+    border-radius: 8px;
+    font-size: 12px;
+    line-height: 15px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: #FFFFFF;
+  }
+
+  &__fileInputControl {
+    display: inline-block;
+    border: none;
+    background: none;
+    padding: 0;
+    color: #FF00D0;
+  }
+
+  &__fileInput {
+    display: none;
+  }
+}

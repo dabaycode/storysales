@@ -7,3 +7,4 @@ export * from './RegistrationPage/RegistrationPage';
 export * from './ResetPasswordPage';
 export * from './SDKInstructionPage';
 export * from './SettingsPage';
+export * from './DashboardPage';

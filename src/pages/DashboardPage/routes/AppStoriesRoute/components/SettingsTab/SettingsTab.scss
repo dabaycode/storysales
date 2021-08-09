@@ -1,0 +1,9 @@
+.SettingsTab {
+  padding-top: 20px;
+  display: flex;
+  justify-content: space-between;
+
+  &__formColumn {
+    width: 440px;
+  }
+}

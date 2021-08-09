@@ -1,20 +1,110 @@
 import React from 'react';
-import { EllipseWidget, RectangleWidget, TextWidget } from '../../../../widgets';
+import {
+  QuestionWidget,
+  ReadOnlyWidgetControl,
+  SliderWidget,
+  SwipeUpIcon,
+  ClickMeWidgetControl,
+  TalkAboutWidgetControl,
+  TimerWidgetControl,
+  ChooseAnswerControl
+} from '@pages';
+import { useAppDispatch } from '../../../../../../../store';
+import editorSlice, {
+  StoryObjectType
+} from '../../../../../../../features/editorFeature/editorSlice';
+import createStoryObject from '../../../../../../../features/editorFeature/utils/createStoryObject';
+import { ShareLineIcon } from '../../../../widgets/_components/MaterialIconsPicker/_components/MaterialIcons/icons';
+import { EmojiReactionWidgetControl } from '../../../../widgets/EmojiReactionWidget';
+import { WidgetItem, WidgetList } from './WidgetList/WidgetList';
 
-type PropsType = {
-  className?: string;
+export const EditorWidgetsTab = () => {
+  const dispatch = useAppDispatch();
+
+  const createObject = (type: StoryObjectType) => () => {
+    dispatch(editorSlice.actions.pushObject(createStoryObject(type)));
+  };
+
+  return (
+    <WidgetList>
+      <WidgetItem onClick={createObject(StoryObjectType.SWIPE_UP)}>
+        <ReadOnlyWidgetControl icon={SwipeUpIcon} isVertical text="Swipe up" />
+      </WidgetItem>
+      <WidgetItem onClick={createObject(StoryObjectType.SLIDER)}>
+        <SliderWidget
+          params={{ color: 'white', emoji: 'smile', value: 50 }}
+          onChange={() => {}}
+          onChangeParams={() => {}}
+        />
+      </WidgetItem>
+      <WidgetItem onClick={createObject(StoryObjectType.QUESTION)}>
+        <QuestionWidget
+          isReadOnly
+          params={{ question: 'How are you?', confirm: 'Yes', decline: 'No', color: '#ffffff' }}
+          onChange={() => {}}
+          onChangeParams={() => {}}
+        />
+      </WidgetItem>
+      <WidgetItem onClick={createObject(StoryObjectType.CLICK_ME)}>
+        <ClickMeWidgetControl
+          params={{
+            text: 'Click me',
+            fontFamily: 'Roboto',
+            fontSize: '16px',
+            color: '#ffffff',
+            borderRadius: 50,
+            backgroundColor: '#9D09E3',
+            borderWidth: 2,
+            borderColor: '',
+            hasBorder: false,
+            url: '',
+            icon: {
+              name: 'share',
+              MaterialIcon: ShareLineIcon
+            }
+          }}
+        />
+      </WidgetItem>
+      <WidgetItem onClick={createObject(StoryObjectType.TALK_ABOUT)}>
+        <TalkAboutWidgetControl
+          params={{
+            text: 'I talk about...',
+            image: null,
+            color: 'white'
+          }}
+        />
+      </WidgetItem>
+      <WidgetItem onClick={createObject(StoryObjectType.EMOJI_REACTION)}>
+        <EmojiReactionWidgetControl
+          params={{
+            color: 'white',
+            emoji: ['smile', 'thumbsup', 'fire']
+          }}
+        />
+      </WidgetItem>
+      <WidgetItem onClick={createObject(StoryObjectType.TIMER)}>
+        <TimerWidgetControl
+          params={{
+            time: new Date(new Date().getTime() + 1000 * 3600 * 12 * 3).getTime(),
+            text: 'Timer',
+            color: 'white'
+          }}
+        />
+      </WidgetItem>
+      <WidgetItem onClick={createObject(StoryObjectType.CHOOSE_ANSWER)}>
+        <ChooseAnswerControl
+          params={{
+            text: 'Choose answer',
+            color: 'black',
+            markCorrectAnswer: false,
+            answers: [
+              { id: 'A', title: 'Answer 1' },
+              { id: 'B', title: 'Answer 2' }
+            ],
+            correct: 'A'
+          }}
+        />
+      </WidgetItem>
+    </WidgetList>
+  );
 };
-
-export const EditorWidgetsTab = ({ className = '' }: PropsType) => (
-  <>
-    <div className={className}>
-      <TextWidget isReadOnly readOnlyTitle="Text" />
-    </div>
-    <div className={className}>
-      <RectangleWidget isReadOnly readOnlyTitle="Rectangle" />
-    </div>
-    <div className={className}>
-      <EllipseWidget isReadOnly readOnlyTitle="Ellipse" />
-    </div>
-  </>
-);

@@ -29,7 +29,6 @@ export const SwipeUpWidget = memo(
         <Drop control={<SwipeUpWidgetControl params={params} />}>
           <SwipeUpWidgetDropdown
             fontFamilies={fontFamilies}
-            fontSizes={fontSizes}
             params={params}
             onChange={onChangeParams}
           />

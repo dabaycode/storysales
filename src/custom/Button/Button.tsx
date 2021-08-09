@@ -14,7 +14,9 @@ type PropsType = {
   leftIcon?: React.ElementType;
   rightIcon?: React.ElementType;
   buttonClassName?: string;
-  onClick: any;
+  onClick?: any;
+  disabled?: boolean;
+  block?: boolean;
 };
 
 export const Button = ({
@@ -25,7 +27,9 @@ export const Button = ({
   color = 'pink',
   buttonClassName,
   type = 'button',
-  onClick
+  onClick,
+  disabled,
+  block
 }: PropsType) => {
   const handleClick = useCallback(
     (event) => {
@@ -38,7 +42,12 @@ export const Button = ({
 
   return (
     <button
-      className={cn(CLASS_NAME, { [`${CLASS_NAME}--${color}`]: color }, buttonClassName)}
+      className={cn(
+        CLASS_NAME,
+        { [`${CLASS_NAME}--${color}`]: color, [`${CLASS_NAME}_block`]: block },
+        buttonClassName
+      )}
+      disabled={disabled}
       type={type}
       onClick={handleClick}
     >

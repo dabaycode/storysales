@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { ButtonGroup, Form, Row } from 'reactstrap';
 import {
-  Modal,
+  ModalOld,
   ModalAlert,
   ModalText,
   ModalHeader,
@@ -66,7 +66,7 @@ export const SDKInstructionModal = () => {
 
   return (
     <>
-      <Modal centered fade={false} isOpen size="lg">
+      <ModalOld centered fade={false} isOpen size="lg">
         <ModalContainer>
           <Form>
             <ModalHeader title="Integrate SDK">
@@ -129,7 +129,7 @@ export const SDKInstructionModal = () => {
             </ModalFooter>
           </Form>
         </ModalContainer>
-      </Modal>
+      </ModalOld>
       <SendInstructionModal isOpen={showSendInstructionModal} toggle={toggleSendInstructionModal} />
     </>
   );

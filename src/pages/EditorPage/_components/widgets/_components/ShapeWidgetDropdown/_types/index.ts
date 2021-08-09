@@ -1,10 +1,12 @@
+import { BackgroundType } from '../../ColorPicker';
+
 export type ShapeWidgetParamsType = {
-  fillColor: string;
-  fillBorderRadius?: string;
-  fillOpacity: string;
-  strokeThickness: string;
+  fillColor: BackgroundType;
+  fillBorderRadius?: number;
+  fillOpacity: number;
+  strokeThickness: number;
   strokeColor: string;
-  strokeOpacity: string;
+  strokeOpacity: number;
 };
 
 export type ShapeWidgetChangeParamsType = (params: ShapeWidgetParamsType) => void;

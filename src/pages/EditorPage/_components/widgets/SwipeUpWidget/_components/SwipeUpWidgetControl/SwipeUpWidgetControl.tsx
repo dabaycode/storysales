@@ -14,12 +14,14 @@ export const SwipeUpWidgetControl = memo(
     params: {
       text = '',
       icon: { MaterialIcon },
-      ...styles
+      fontSize,
+      fontFamily,
+      color
     }
   }: PropsType) => (
-    <div className={cn(CLASS_NAME)} style={styles}>
+    <div className={cn(CLASS_NAME)} style={{ fontFamily, fontSize: `${fontSize}px`, color }}>
       <div className={cn(`${CLASS_NAME}__icon`)}>
-        <MaterialIcon color={styles.color} />
+        <MaterialIcon color={color} />
       </div>
       {text}
     </div>

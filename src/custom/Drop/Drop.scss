@@ -2,13 +2,18 @@
     &__toggle {
         outline: none;
         margin: 0;
-        padding: 0;
+        padding: 0!important;
         height: auto;
     }
     &__dropdown {
         height: auto;
         background-color: transparent;
         outline: none;
-        border: none;
-    }
+        padding: 0!important;
+        margin: 0!important;
+        background: 0!important;
+        border: none!important;
+        border-radius: 0!important;
+        z-index: 4000!important;
+  }
 }

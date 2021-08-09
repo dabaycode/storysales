@@ -1,5 +1,6 @@
 import React, { useCallback } from 'react';
 import cn from 'classnames';
+import { useHistory } from 'react-router-dom';
 import { Button } from '@components';
 import './AuthLayout.scss';
 
@@ -17,10 +18,12 @@ export const AuthLayout = ({
   withGoogle = false,
   title = '',
   googleTitle = '',
-  footer: Footer,
+  footer,
   children
 }: PropsType) => {
   const hadnleGoodle = useCallback(() => {}, []);
+  const history = useHistory();
+
   return (
     <div className={cn(`${CLASS_NAME}`)}>
       <h2 className={cn(`${CLASS_NAME}__title`)}>{title}</h2>
@@ -38,11 +41,7 @@ export const AuthLayout = ({
         )}
         <div className={cn(`${CLASS_NAME}__form-wrapper`)}>{children}</div>
       </section>
-      <footer className={`${CLASS_NAME}__links`}>
-        <a className="text-black" href="/login">
-          Back to Login
-        </a>
-      </footer>
+      <footer className={`${CLASS_NAME}__links`}>{footer}</footer>
     </div>
   );
 };

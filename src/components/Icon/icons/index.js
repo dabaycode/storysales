@@ -42,6 +42,8 @@ import IconBCircle from './icon-b-circle';
 import IconAlignLeft from './icon-align-left';
 import IconAlignCenter from './icon-align-center';
 import IconAlignRight from './icon-align-right';
+import IconChevronDown from './icon-chevron-down';
+import IconBack from './icon-back';
 
 export {
   IconGoogle,
@@ -87,5 +89,7 @@ export {
   IconBCircle,
   IconAlignLeft,
   IconAlignCenter,
-  IconAlignRight
+  IconAlignRight,
+  IconChevronDown,
+  IconBack
 };

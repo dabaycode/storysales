@@ -1,6 +1,6 @@
 import React, { memo, useCallback, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Modal } from '@components';
+import { ModalOld } from '@components';
 import { AppLayout } from '@layouts';
 import { SwipeUpWidget, TextWidget, SliderWidget, QuestionWidget, MATERIAL_ICONS } from '@pages';
 import { getArrayOfNumbers } from '@utils';
@@ -23,7 +23,7 @@ const SwipeUpWrapper = ({ isEditor, isReadOnly }: any) => {
   const [params, setParams] = useState({
     text: 'default text',
     fontFamily: 'Roboto',
-    fontSize: '16',
+    fontSize: 16,
     color: '#000000',
     url: '',
     icon: {
@@ -77,6 +77,7 @@ const SliderWidgetWrapper = () => {
   const [params, setParams] = useState({
     color: 'white',
     emoji: '🙂',
+    value: 50,
     // : {
     //   colons: ':slightly_smiling_face:',
     //   emoticons: (3)[(':)', '(:', ':-)')],
@@ -94,13 +95,7 @@ const SliderWidgetWrapper = () => {
   const handleChangeParams = useCallback((newParams) => setParams(newParams), []);
 
   return (
-    <SliderWidget
-      isEditor
-      params={params}
-      value={value}
-      onChange={handleChange}
-      onChangeParams={handleChangeParams}
-    />
+    <SliderWidget params={params} onChange={handleChange} onChangeParams={handleChangeParams} />
   );
 };
 
@@ -117,7 +112,8 @@ const QuestionWidgetWrapper = ({ isEditor, isReadOnly }: any) => {
   const [params, setParams] = useState({
     question: 'question',
     confirm: 'Yes',
-    decline: 'No'
+    decline: 'No',
+    color: '#000000'
   });
 
   const handleChange = useCallback(({ value }) => seSelected(value), []);
@@ -151,57 +147,6 @@ const SelectWrapper = () => {
   );
 };
 
-const RectangleWrapper = ({ isEditor, isReadOnly }: any) => {
-  const [params, setParams] = useState({
-    fillColor: 'red',
-    fillBorderRadius: '5',
-    fillOpacity: '1',
-    strokeThickness: '3',
-    strokeColor: 'green',
-    strokeOpacity: '1'
-  });
-
-  const handleChange = useCallback(() => {}, []);
-  const handleChangeParams = useCallback((newValue) => setParams(newValue), []);
-
-  return (
-    <RectangleWidget
-      isEditor={isEditor}
-      isReadOnly={isReadOnly}
-      opacities={opacities}
-      params={params}
-      readOnlyTitle="Rectangle"
-      onChange={handleChange}
-      onChangeParams={handleChangeParams}
-    />
-  );
-};
-
-const EllipseWrapper = ({ isEditor, isReadOnly }: any) => {
-  const [params, setParams] = useState({
-    fillColor: 'red',
-    fillOpacity: '1',
-    strokeThickness: '3',
-    strokeColor: 'green',
-    strokeOpacity: '1'
-  });
-
-  const handleChange = useCallback(() => {}, []);
-  const handleChangeParams = useCallback((newValue) => setParams(newValue), []);
-
-  return (
-    <EllipseWidget
-      isEditor={isEditor}
-      isReadOnly={isReadOnly}
-      opacities={opacities}
-      params={params}
-      readOnlyTitle="Ellipse"
-      onChange={handleChange}
-      onChangeParams={handleChangeParams}
-    />
-  );
-};
-
 const style = {
   display: 'flex',
   width: '100%',
@@ -222,86 +167,5 @@ export const HomePage = memo(() => (
         ))}
       </ul>
     </nav>
-    <br />
-    <br />
-
-    <br />
-    <br />
-    <br />
-    <div style={style}>
-      <div>
-        <EllipseWrapper />
-      </div>
-      <div>
-        <EllipseWrapper isEditor />
-      </div>
-      <div>
-        <EllipseWrapper isReadOnly />
-      </div>
-    </div>
-    <div style={style}>
-      <div>
-        <RectangleWrapper />
-      </div>
-      <div>
-        <RectangleWrapper isEditor />
-      </div>
-      <div>
-        <RectangleWrapper isReadOnly />
-      </div>
-    </div>
-    <div style={style}>
-      <div>
-        <SwipeUpWrapper />
-      </div>
-      <div>
-        <SwipeUpWrapper isEditor />
-      </div>
-      <div>
-        <SwipeUpWrapper isReadOnly />
-      </div>
-    </div>
-    <div style={style}>
-      <div>
-        <TextWidgetWrapper />
-      </div>
-      <div>
-        <TextWidgetWrapper isEditor />
-      </div>
-      <div>
-        <TextWidgetWrapper isReadOnly />
-      </div>
-    </div>
-    <div style={style}>
-      <div>
-        <QuestionWidgetWrapper />
-      </div>
-      <div>
-        <QuestionWidgetWrapper isEditor />
-      </div>
-      <div>
-        <QuestionWidgetWrapper isReadOnly />
-      </div>
-    </div>
-    <div style={style}>
-      <div>
-        <SliderWidgetWrapper />
-      </div>
-      <div>
-        <WidgetThemesWrapper />
-      </div>
-      <div>
-        <SelectWrapper />
-      </div>
-
-      <div style={style}>
-        <div>
-          <SelectWrapper />
-        </div>
-        <div>
-          <div />
-        </div>
-      </div>
-    </div>
   </AppLayout>
 ));

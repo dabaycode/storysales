@@ -64,6 +64,8 @@
         "callbacksLast": true
       }
     ],
+    "react/prop-types": "off",
+    "react/forbid-prop-types": 0,
     "react/jsx-filename-extension": [
       1,
       {
@@ -98,7 +100,8 @@
       1,
       "prefer-double"
     ],
-    "react/button-has-type": "off"
+    "react/button-has-type": "off",
+    "no-param-reassign": 0
   },
   "settings": {
     "import/ignore": [

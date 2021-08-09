@@ -11,12 +11,13 @@ type PropsType = {
   fieldName: string;
   className?: string;
   placeholder?: string;
-  value?: string;
+  value?: string | number;
   isReadOnly?: boolean;
   leftIcon?: any;
   rightIcon?: any;
   onChange: (params: any) => void;
   [key: string]: any;
+  type?: string;
 };
 
 export const Input = ({
@@ -25,19 +26,24 @@ export const Input = ({
   fieldName,
   className = '',
   placeholder = '',
-  value = '',
+  value,
   isReadOnly = false,
   leftIcon: LeftIcon,
   rightIcon: RightIcon,
-  onChange
+  onChange,
+  type
 }: PropsType) => {
   const handleChange = useCallback(
     (event) => {
+      console.log(type === 'number' ? parseInt(event.target.value, 10) : event.target.value);
       if (!isReadOnly && onChange) {
-        onChange({ fieldName, value: event.target.value });
+        onChange({
+          fieldName,
+          value: type === 'number' ? parseInt(event.target.value, 10) : event.target.value
+        });
       }
     },
-    [isReadOnly, fieldName, onChange]
+    [isReadOnly, onChange, fieldName, type]
   );
 
   return (
@@ -57,7 +63,7 @@ export const Input = ({
         })}
         id={id}
         placeholder={placeholder}
-        type="text"
+        type={type || 'text'}
         value={value}
         onChange={handleChange}
       />

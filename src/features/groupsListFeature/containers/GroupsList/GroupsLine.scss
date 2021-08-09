@@ -1,0 +1,44 @@
+.GroupsLine {
+  display: none;
+  padding: 0 30px;
+  background: #18182E;
+  color: white;
+
+  &_showed {
+    display: block;
+  }
+
+  &__groupsList {
+    display: flex;
+    padding: 20px 0;
+  }
+
+  &__groupItem {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: none;
+    border: none;
+    padding: 0 10px;
+    font-size: 14px;
+    line-height: 17px;
+    color: white;
+  }
+
+  &__addGroup {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 64px;
+    height: 64px;
+    margin-bottom: 8px;
+    border: none;
+    border-radius: 50px;
+    background: #FFFFFF;
+    box-shadow: 0 0 4px rgba(0, 0, 0, 0.15);
+  }
+
+  &__nav {
+
+  }
+}

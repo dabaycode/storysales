@@ -4,14 +4,14 @@ import {
   Icon,
   FormGroup,
   FormLabel as Label,
-  Modal,
+  ModalOld,
   ModalContainer,
   Button,
   CopyInput
 } from '@components';
 
 export const AddTokenModal = ({ ...props }) => (
-  <Modal {...props} centered size="sm">
+  <ModalOld {...props} centered size="sm">
     <ModalContainer>
       <Form>
         <header className="d-flex flex-nowrap align-items-center mb-1_25">
@@ -40,5 +40,5 @@ export const AddTokenModal = ({ ...props }) => (
         </div>
       </Form>
     </ModalContainer>
-  </Modal>
+  </ModalOld>
 );

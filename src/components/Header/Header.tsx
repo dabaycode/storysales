@@ -1,28 +1,51 @@
 import React from 'react';
-import cn from 'classnames';
-import { Navbar, NavbarBrand } from 'reactstrap';
-import { Logo } from '@components';
+import { Link, useHistory } from 'react-router-dom';
+import block from 'bem-cn';
+import { Icon, Logo } from '@components';
 import './Header.scss';
+import { Drop } from '@custom';
 
-type PropsType = {
-  className?: string;
-  children?: Array<React.ReactNode> | React.ReactNode;
-  [key: string]: any;
+type Props = {
+  leftNav?: React.ReactElement;
+  centerNav?: React.ReactElement;
 };
 
-export const Header = ({ className = '', children = null, ...props }: PropsType) => {
-  const headerClasses = cn('header flex-nowrap py-0 px-1_875 fixed-top', className);
+const b = block('Header');
+
+export const Header: React.FunctionComponent<Props> = (props) => {
+  const { leftNav, centerNav } = props;
+  const history = useHistory();
+
+  const handleLogout = () => {
+    localStorage.removeItem('auth');
+    history.push('/signin');
+  };
 
   return (
-    <div className="header-container">
-      <Navbar className={headerClasses} color="black" dark {...props}>
-        <NavbarBrand href="/">
+    <header className={b()}>
+      <div className={b('col')}>
+        <Link className={b('brand')} to="/">
           <Logo />
-        </NavbarBrand>
-        <div className="align-items-center flex-nowrap justify-content-between flex-fill header-wrapper">
-          {children}
-        </div>
-      </Navbar>
-    </div>
+        </Link>
+        <div className={b('nav')}>{leftNav}</div>
+      </div>
+      <div className={b('col', { centered: true })}>{centerNav}</div>
+      <div className={b('col', { right: true })}>
+        <Drop
+          control={
+            <button className={b('authControl')}>
+              User Name
+              <Icon name="chevron" />
+            </button>
+          }
+        >
+          <div className={b('authDropdown')}>
+            <button className={b('logout')} onClick={handleLogout}>
+              Logout
+            </button>
+          </div>
+        </Drop>
+      </div>
+    </header>
   );
 };

@@ -50,8 +50,8 @@ export const ShapeWidgetDropdown = memo(
         <div className={cn(`${CLASS_NAME}__line`)}>
           <ColorPicker
             buttonClassName={cn(`${CLASS_NAME}__fill-color`)}
-            color={fillColor}
-            fieldName="color"
+            fieldName="fillColor"
+            value={fillColor}
             onChange={handleChange}
           />
           {withBorderRadius && (
@@ -59,16 +59,17 @@ export const ShapeWidgetDropdown = memo(
               className={cn(`${CLASS_NAME}__fill-border-radius`)}
               fieldName="fillBorderRadius"
               leftIcon={BorderRadiusIcon}
+              type="number"
               value={fillBorderRadius}
               onChange={handleChange}
             />
           )}
-          <Select
-            buttonClassName={cn(`${CLASS_NAME}__fill-opacity`)}
+          <Input
+            className={cn(`${CLASS_NAME}__fill-opacity`)}
             fieldName="fillOpacity"
-            icon={DropIcon}
-            options={opacities}
-            selected={fillOpacity}
+            leftIcon={DropIcon}
+            type="number"
+            value={fillOpacity}
             onChange={handleChange}
           />
         </div>
@@ -78,21 +79,23 @@ export const ShapeWidgetDropdown = memo(
             className={cn(`${CLASS_NAME}__stroke-thickness`)}
             fieldName="strokeThickness"
             leftIcon={ThicknessIcon}
+            type="number"
             value={strokeThickness}
             onChange={handleChange}
           />
-          <Select
-            buttonClassName={cn(`${CLASS_NAME}__stroke-opacity`)}
+          <Input
+            className={cn(`${CLASS_NAME}__stroke-opacity`)}
             fieldName="strokeOpacity"
-            icon={DropIcon}
-            options={opacities}
-            selected={strokeOpacity}
+            leftIcon={DropIcon}
+            type="number"
+            value={strokeOpacity}
             onChange={handleChange}
           />
           <ColorPicker
             buttonClassName={cn(`${CLASS_NAME}__stroke-color`)}
-            color={strokeColor}
-            fieldName="color"
+            fieldName="strokeColor"
+            onlyColor
+            value={{ type: 'color', value: strokeColor }}
             onChange={handleChange}
           />
         </div>

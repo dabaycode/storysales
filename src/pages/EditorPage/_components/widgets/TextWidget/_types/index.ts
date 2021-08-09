@@ -5,5 +5,5 @@ export type TextWidgetParamsType = {
   align: string;
   color: string;
   withFill: boolean;
-  opacity: string;
+  opacity: number;
 };

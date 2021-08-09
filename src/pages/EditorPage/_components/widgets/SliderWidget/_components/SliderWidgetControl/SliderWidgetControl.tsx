@@ -7,14 +7,12 @@ import { SliderWidgetParamsType } from '../../_types';
 const CLASS_NAME = 'SliderWidgetControl';
 
 type PropsType = {
-  value: number;
   params: SliderWidgetParamsType;
-  onChange: (params: any) => void;
+  onChange: (params: SliderWidgetParamsType) => void;
 };
 
 export const SliderWidgetControl = ({
-  value,
-  params: { emoji, color = 'white', text = '' },
+  params: { emoji, color, text, value },
   onChange
 }: PropsType) => (
   <div

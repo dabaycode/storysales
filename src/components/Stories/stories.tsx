@@ -43,7 +43,7 @@ export const Stories = ({
 
   const taleContainerClassName = 'tale-container overflow-hidden mx-n1_875';
   const taleWrapperClassName = cn(
-    'tale-wrapper overflow-y-auto px-1_875 py-1_25 overflow-hidden px-1_875 d-grid gap-1_25 flex-nowrap justify-content-start grid-cols-auto',
+    'stories-flex tale-wrapper overflow-y-auto px-1_875 py-1_25 overflow-hidden px-1_875 d-grid gap-1_25 flex-nowrap justify-content-start grid-cols-auto',
     {
       'grid-cols-auto': !viewCount,
       'grid-cols-1': Number(viewCount) === 1,

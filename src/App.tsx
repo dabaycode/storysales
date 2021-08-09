@@ -1,4 +1,5 @@
 import React from 'react';
+import { Provider as ReduxProvider } from 'react-redux';
 import { BrowserRouter as Router, Switch, Route } from 'react-router-dom';
 import {
   AppPage,
@@ -9,21 +10,26 @@ import {
   RegistrationPage,
   ResetPasswordPage,
   SettingsPage,
-  SDKInstructionPage
+  SDKInstructionPage,
+  DashboardPage
 } from '@pages';
+import reduxStore from './store';
+import { AuthModule } from './modules/AuthModule';
 
 export const App = () => (
-  <Router>
-    <Switch>
-      <Route component={HomePage} exact path="/" />
-      <Route component={AppPage} path="/app" />
-      <Route component={EditorPage} path="/editor" />
-      <Route component={LoginPage} path="/login" />
-      <Route component={NewPasswordPage} path="/new-password" />
-      <Route component={RegistrationPage} path="/signup" />
-      <Route component={ResetPasswordPage} path="/reset-password" />
-      <Route component={SDKInstructionPage} path="/sdk-instruction" />
-      <Route component={SettingsPage} path="/settings/:tab" />
-    </Switch>
-  </Router>
+  <ReduxProvider store={reduxStore}>
+    <Router>
+      <Switch>
+        <Route component={HomePage} exact path="/" />
+        <Route component={AppPage} path="/app" />
+        <Route component={EditorPage} path="/editor" />
+        <Route component={NewPasswordPage} path="/new-password" />
+        <Route component={ResetPasswordPage} path="/reset-password" />
+        <Route component={SDKInstructionPage} path="/sdk-instruction" />
+        <Route component={SettingsPage} path="/settings/:tab" />
+        <Route component={DashboardPage} path="/dashboard" />
+      </Switch>
+      <AuthModule />
+    </Router>
+  </ReduxProvider>
 );

@@ -1,11 +1,11 @@
 import React from 'react';
-import cn from 'classnames';
-import { Link, Route, Switch } from 'react-router-dom';
+import block from 'bem-cn';
+import { NavLink, Route, Switch } from 'react-router-dom';
 import { Icon } from '@components';
 import { EditorEmojiTab, EditorSimpleTab, EditorWidgetsTab } from './_components';
 import './EditorSidebar.scss';
 
-const CLASS_NAME = 'EditorSidebar';
+const b = block('EditorSidebar');
 
 type PropsType = {
   className?: string;
@@ -19,15 +19,15 @@ const items = [
 ];
 
 export const EditorSidebar = ({ className = '' }: PropsType) => (
-  <div className={cn(CLASS_NAME)}>
-    <nav className={cn(`${CLASS_NAME}__navigation`)}>
+  <div className={b()}>
+    <nav className={b('navigation')}>
       {items.map(({ href, iconName }) => (
-        <Link to={href}>
-          <Icon name={iconName} variant="editor" />
-        </Link>
+        <NavLink activeClassName={b('link', { active: true })} className={b('link')} to={href}>
+          <Icon className={b('icon').toString()} name={iconName} variant="editor" />
+        </NavLink>
       ))}
     </nav>
-    <div className={`${CLASS_NAME}__main`}>
+    <div className={b('main')}>
       <Switch>
         <Route component={EditorSimpleTab} path="/editor/simple" />
         <Route component={EditorWidgetsTab} path="/editor/widgets" />

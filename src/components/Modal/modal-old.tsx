@@ -17,7 +17,7 @@ type PropsType = {
   [key: string]: any;
 };
 
-export const Modal = ({
+export const ModalOld = ({
   className = '',
   modalClassName = '',
   contentClassName = '',

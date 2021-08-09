@@ -3,9 +3,7 @@ import cn from 'classnames/bind';
 import { Emoji } from 'emoji-mart';
 import { Button, Input } from '@components';
 import { Drop } from '@custom';
-import { WidgetThemes } from '../../../_components';
-import { WidgetThemesColor } from '../../../_components/WidgetThemes';
-import { EmojiWidget } from '../../../_components/EmojiWidget';
+import { WidgetThemes, WidgetThemesColor, EmojiWidget } from '@pages';
 import { SliderWidgetParamsType } from '../../_types';
 
 import './SliderWidgetDropdown.scss';
@@ -20,8 +18,8 @@ type PropsType = {
 export const SliderWidgetDropdown = memo(
   ({ params, params: { text, color, emoji }, onChange }: PropsType) => {
     const handleChangeText = useCallback(
-      (event) => {
-        onChange({ ...params, text: event.target.value });
+      ({ value }) => {
+        onChange({ ...params, text: value });
       },
       [params, onChange]
     );

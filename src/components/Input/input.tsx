@@ -32,6 +32,7 @@ type PropsType = {
   text?: string;
   type?: InputType;
   value?: any;
+  inputProps?: object;
   [key: string]: any;
 };
 
@@ -53,6 +54,7 @@ export const Input = forwardRef(
       size = 'md',
       type = 'text',
       onChange = () => {},
+      inputProps,
       ...props
     }: PropsType,
     ref: any
@@ -132,6 +134,7 @@ export const Input = forwardRef(
           onChange={handleChange}
           onFocus={handleFocus}
           {...props}
+          {...inputProps}
         />
         {hasIcon && iconAction && (
           <span

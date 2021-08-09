@@ -1,0 +1,37 @@
+.ChooseAppContainer {
+  &__control {
+    position: relative;
+    display: flex;
+    align-items: center;
+    padding: 0 12px;
+    width: 180px;
+    height: 40px;
+    background: #18182E;
+    border: none;
+    border-radius: 8px;
+    color: #FFFFFF;
+    font-size: 12px;
+    line-height: 15px;
+  }
+
+  &__addIcon {
+    fill: white;
+    width: 10px;
+  }
+
+  &__addIconWrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-left: -6px;
+    margin-right: 10px;
+    width: 28px;
+    height: 28px;
+    border-radius: 50px;
+    background: #05051D;
+  }
+
+  &__chevronIcon {
+    right: 12px;
+  }
+}

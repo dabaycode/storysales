@@ -2,10 +2,10 @@ import React from 'react';
 import { Form } from 'reactstrap';
 import {
   Icon,
-  Modal,
+  ModalOld,
   ModalContainer,
   ModalHeader,
-  ModalTitle,
+  ModalTitleOld,
   Button,
   SwitchButton,
   FormGroup,
@@ -18,11 +18,11 @@ export const AddGroupModal = ({ ...props }) => {
     'w-4_25 h-4_25 object-cover rounded-circle bg-black d-flex align-items-center justify-content-center mr-1_25';
 
   return (
-    <Modal {...props} centered size="sm">
+    <ModalOld {...props} centered size="sm">
       <ModalContainer>
         <Form>
           <ModalHeader>
-            <ModalTitle>Add new story group</ModalTitle>
+            <ModalTitleOld>Add new story group</ModalTitleOld>
           </ModalHeader>
           <FormGroup className="d-flex flex-nowrap align-items-center">
             <div className={avatarClass}>
@@ -86,6 +86,6 @@ export const AddGroupModal = ({ ...props }) => {
           </div>
         </Form>
       </ModalContainer>
-    </Modal>
+    </ModalOld>
   );
 };

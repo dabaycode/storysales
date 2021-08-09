@@ -1,0 +1,30 @@
+import React from 'react';
+import { Field, reduxForm } from 'redux-form';
+import { validators, renderField } from '@utils';
+import { Button } from '@custom';
+
+export const SignInForm = reduxForm({
+  form: 'signIn'
+})((props) => {
+  const { handleSubmit, submitting } = props;
+
+  return (
+    <form onSubmit={handleSubmit}>
+      <Field
+        component={renderField}
+        label="Email"
+        name="email"
+        type="email"
+        validate={[validators.required, validators.email]}
+      />
+      <Field
+        component={renderField}
+        label="Password"
+        name="password"
+        type="password"
+        validate={[validators.required]}
+      />
+      <Button block disabled={submitting} text="Sign in" type="submit" />
+    </form>
+  );
+});

@@ -36,6 +36,6 @@ export const EllipseWidget = memo(
       return <ReadOnlyWidgetControl icon={EllipseIcon} text={readOnlyTitle} />;
     }
 
-    return <EllipseWidgetControl params={params} onChange={onChange} />;
+    return <EllipseWidgetControl params={params} />;
   }
 );

@@ -1,0 +1,23 @@
+.TalkAboutWidgetSettings {
+  display: flex;
+
+  &__col {
+    align-items: center;
+
+    &:not(:last-child) {
+      margin-right: 12px;
+    }
+  }
+
+  &__line {
+
+  }
+
+  &__textWrapper {
+    width: 264px;
+  }
+
+  &__input {
+    resize: none;
+  }
+}

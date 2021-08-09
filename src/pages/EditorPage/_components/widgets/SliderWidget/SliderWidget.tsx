@@ -5,22 +5,21 @@ import { SliderWidgetParamsType } from './_types';
 
 type PropsType = {
   isEditor?: boolean;
-  value: number;
   params: SliderWidgetParamsType;
   onChange: (params: any) => void;
   onChangeParams: (params: any) => void;
 };
 
 export const SliderWidget = memo(
-  ({ isEditor = false, value = 50, params, onChange, onChangeParams }: PropsType) => {
+  ({ isEditor = false, params, onChange, onChangeParams }: PropsType) => {
     if (isEditor) {
       return (
-        <Drop control={<SliderWidgetControl params={params} value={value} onChange={onChange} />}>
+        <Drop control={<SliderWidgetControl params={params} onChange={onChange} />}>
           <SliderWidgetDropdown params={params} onChange={onChangeParams} />
         </Drop>
       );
     }
 
-    return <SliderWidgetControl params={params} value={value} onChange={onChange} />;
+    return <SliderWidgetControl params={params} onChange={onChange} />;
   }
 );

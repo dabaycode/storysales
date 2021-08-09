@@ -6,7 +6,7 @@ type PropsType = {
   children?: Array<React.ReactNode> | React.ReactNode;
 };
 
-export const ModalTitle = ({ className, children }: PropsType) => {
+export const ModalTitleOld = ({ className, children }: PropsType) => {
   const titleClasses = cn('h4 text-truncate flex-fill', className);
 
   return <h4 className={titleClasses}>{children}</h4>;

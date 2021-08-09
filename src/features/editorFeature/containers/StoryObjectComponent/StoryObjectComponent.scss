@@ -1,0 +1,80 @@
+.storyObjectComponent {
+  position: absolute;
+  border: 1px solid transparent;
+  cursor: move;
+
+  &_dragging {
+    cursor: move;
+  }
+
+  &_isSelected {
+
+  }
+
+  &__handle {
+    height: 100%;
+  }
+
+  &_isSelected &__resizeControl {
+    position: absolute;
+    width: 7px;
+    height: 7px;
+    border: 1px solid #FF00D0;
+    border-radius: 2px;
+    background: #ffffff;
+
+    &_lt {
+      left: -4px;
+      top: -4px;
+      cursor: nw-resize;
+    }
+
+    &_rt {
+      right: -4px;
+      top: -4px;
+      cursor: ne-resize;
+    }
+
+    &_rb {
+      right: -4px;
+      bottom: -4px;
+      cursor: se-resize;
+    }
+
+    &_lb {
+      left: -4px;
+      bottom: -4px;
+      cursor: sw-resize;
+    }
+  }
+
+  &_isSelected &__rotateControl {
+    position: absolute;
+    width: 20px;
+    height: 20px;
+
+    &_lt {
+      left: -17px;
+      top: -17px;
+      cursor: url(rotate-cursor.svg) 14 14, default;
+    }
+
+    &_rt {
+      right: -17px;
+      top: -17px;
+      cursor: url(rotate-cursor.svg) 14 14, default;
+    }
+
+    &_rb {
+      right: -17px;
+      bottom: -17px;
+      cursor: url(rotate-cursor.svg) 14 14, default;
+    }
+
+    &_lb {
+      left: -17px;
+      bottom: -17px;
+      cursor: url(rotate-cursor.svg) 14 14, default;
+    }
+  }
+}

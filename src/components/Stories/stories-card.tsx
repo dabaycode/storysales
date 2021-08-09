@@ -1,6 +1,7 @@
 import React from 'react';
 import cn from 'classnames';
 import { Icon, Button } from '@components';
+import StoryEditor from '../../features/editorFeature/containers/StoryEditor/StoryEditor';
 import { StoriesCardActions } from './stories-card-actions';
 import { StoriesEditorActions } from './stories-editor-actions';
 import './stories-card.scss';
@@ -136,7 +137,9 @@ export const StoriesCard = ({
   if (editor) {
     return (
       <div className={cardContainerClasses}>
-        <div className={cardClasses} />
+        <div className={cardClasses}>
+          <StoryEditor />
+        </div>
         <StoriesEditorActions />
       </div>
     );
