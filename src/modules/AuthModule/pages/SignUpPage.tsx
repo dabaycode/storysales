@@ -12,10 +12,13 @@ const SignUpPage: React.FunctionComponent = (props) => {
     history.push('/dashboard');
   }
 
-  const handleSubmit: FormSubmitHandler = (data) => {
+  const handleSubmit: FormSubmitHandler = (data: any) => {
     fetch('https://app.diffapp.link/api/v1/auth/sign-up', {
       method: 'post',
-      body: JSON.stringify(data)
+      body: JSON.stringify({
+        ...data,
+        password_confirmation: data.password
+      })
     })
       .then((r) => r.json())
       .then((response) => {
