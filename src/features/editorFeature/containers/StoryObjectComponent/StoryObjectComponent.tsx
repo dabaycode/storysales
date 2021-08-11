@@ -118,7 +118,7 @@ const StoryObjectComponent = (props: Props) => {
           rotatable
           rotationPosition="top"
           target={targetRef}
-          zoom={1.354}
+          zoom={1}
           onDrag={(e) => {
             frame.translate = e.beforeTranslate;
             dispatch(

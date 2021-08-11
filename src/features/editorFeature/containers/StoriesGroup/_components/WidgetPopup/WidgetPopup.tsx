@@ -115,7 +115,6 @@ const WidgetPopup: React.FunctionComponent = (props) => {
   }
 
   const handleChangeParams = (params: ShapeWidgetParamsType) => {
-    console.log(params);
     dispatch(
       editorSlice.actions.updateObject({
         ...selectedObject,
@@ -127,14 +126,16 @@ const WidgetPopup: React.FunctionComponent = (props) => {
     );
   };
 
+  const style = {
+    left: `${selectedObject.position.left * (window.innerHeight < 800 ? 0.738 : 1)}px`,
+    top: `${
+      (selectedObject.position.top + selectedObject.position.height) *
+      (window.innerHeight < 800 ? 0.738 : 1)
+    }px`
+  };
+
   return (
-    <div
-      className={b({ view: state.viewWidgetSettings })}
-      style={{
-        left: `${selectedObject.position.left * 0.738}px`,
-        top: `${(selectedObject.position.top + selectedObject.position.height) * 0.738}px`
-      }}
-    >
+    <div className={b({ view: state.viewWidgetSettings })} style={style}>
       {renderWidget(
         selectedObject.content.type,
         selectedObject.content.style,

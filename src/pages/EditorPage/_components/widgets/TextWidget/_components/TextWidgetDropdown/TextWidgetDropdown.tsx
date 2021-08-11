@@ -1,7 +1,7 @@
 import React, { memo, useCallback } from 'react';
 import cn from 'classnames';
 import { Select, Button, Input } from '@custom';
-import { SwitchButton } from '@components';
+import { SwitchButton, Input as CInput, Icon } from '@components';
 import { BoxContainerWidgetSettings } from '../../../_components/BoxContainerWidgetSettings';
 import {
   CenterAlignIcon,
@@ -37,6 +37,11 @@ export const TextWidgetDropdown = memo(
       ({ fieldName, value }) => onChange({ ...params, [fieldName]: value }),
       [params, onChange]
     );
+
+    const handleChangeText = useCallback(({ value }) => onChange({ ...params, text: value }), [
+      params,
+      onChange
+    ]);
 
     const handleClickAlign = useCallback(
       ({ event, name }) => {
@@ -112,9 +117,21 @@ export const TextWidgetDropdown = memo(
             className={cn(`${CLASS_NAME}__opacity`)}
             fieldName="opacity"
             icon={DropIcon}
+            leftIcon={<Icon name="fill" variant="editor" />}
             type="number"
             value={opacity}
             onChange={handleChange}
+          />
+        </div>
+        <div className={cn(`${CLASS_NAME}__line`)}>
+          <CInput
+            className={cn(`${CLASS_NAME}__box-textarea`)}
+            color="black"
+            resize="none"
+            rows={4}
+            type="textarea"
+            value={params.text}
+            onChange={handleChangeText}
           />
         </div>
       </BoxContainerWidgetSettings>

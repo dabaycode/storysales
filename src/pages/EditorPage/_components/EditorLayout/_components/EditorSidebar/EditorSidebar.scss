@@ -16,6 +16,8 @@
     display: flex;
     align-items: center;
     justify-content: center;
+    border: none;
+    background: none;
     height: 58px;
     width: 58px;
 
@@ -39,5 +41,13 @@
   &__main {
     max-width: 220px;
     width: 220px;
+  }
+
+  &__tab {
+    display: none;
+
+    &_current {
+      display: block;
+    }
   }
 }

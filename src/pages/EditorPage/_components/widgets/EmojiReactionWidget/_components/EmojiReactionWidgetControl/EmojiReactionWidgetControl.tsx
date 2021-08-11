@@ -16,7 +16,7 @@ export const EmojiReactionWidgetControl: React.FunctionComponent<Props> = (props
   return (
     <ul className={b({ color: params.color })}>
       {params.emoji.map((emoji) => (
-        <li className={b('item')}>
+        <li className={b('item')} key={emoji}>
           <Emoji emoji={emoji} set="apple" size={34} />
         </li>
       ))}

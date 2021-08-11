@@ -16,7 +16,7 @@ export const GiphyWidgetControl: React.FunctionComponent<Props> = (props) => {
 
   return (
     <div className={b()}>
-      <Gif className={b('gif')} gif={params.gif} noLink width={width} />
+      <Gif className={b('gif')} gif={params.gif} hideAttribution noLink width={width} />
     </div>
   );
 };
