@@ -1,5 +1,6 @@
 import React, { useCallback } from 'react';
 import cn from 'classnames';
+import { Scrubber } from '@components';
 
 import './Input.scss';
 
@@ -18,6 +19,10 @@ type PropsType = {
   onChange: (params: any) => void;
   [key: string]: any;
   type?: string;
+  withScrubber?: boolean;
+  min?: number;
+  max?: number;
+  steps?: number;
 };
 
 export const Input = ({
@@ -31,7 +36,11 @@ export const Input = ({
   leftIcon: LeftIcon,
   rightIcon: RightIcon,
   onChange,
-  type
+  type,
+  withScrubber,
+  min,
+  max,
+  steps
 }: PropsType) => {
   const handleChange = useCallback(
     (event) => {
@@ -46,16 +55,36 @@ export const Input = ({
     [isReadOnly, onChange, fieldName, type]
   );
 
+  const handleChangeScrub = (val: number) => {
+    onChange({ fieldName, value: val });
+  };
+
   return (
     <div className={cn(`${CLASS_NAME}__wrapper`, className)}>
       {/* {Boolean(label) && <label htmlFor={id}>{label}</label>} */}
-      {LeftIcon && (
-        <LeftIcon
-          className={cn(`${CLASS_NAME}__icon`, {
-            [`${CLASS_NAME}__icon--withLeftIcon`]: LeftIcon
-          })}
-        />
-      )}
+      {LeftIcon &&
+        (withScrubber ? (
+          <Scrubber
+            max={max || 100}
+            min={min || 0}
+            steps={steps || 1}
+            value={Number(value)}
+            onChange={handleChangeScrub}
+            onScrubEnd={() => {}}
+          >
+            <LeftIcon
+              className={cn(`${CLASS_NAME}__icon`, {
+                [`${CLASS_NAME}__icon--withLeftIcon`]: LeftIcon
+              })}
+            />
+          </Scrubber>
+        ) : (
+          <LeftIcon
+            className={cn(`${CLASS_NAME}__icon`, {
+              [`${CLASS_NAME}__icon--withLeftIcon`]: LeftIcon
+            })}
+          />
+        ))}
       <input
         className={cn(`${CLASS_NAME}`, {
           [`${CLASS_NAME}--withLeftIcon`]: LeftIcon,

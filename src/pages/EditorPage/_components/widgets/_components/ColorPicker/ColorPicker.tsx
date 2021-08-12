@@ -1,6 +1,5 @@
 import React, { memo, useCallback, useMemo } from 'react';
 import cn from 'classnames';
-import { SketchPicker } from 'react-color';
 import './ColorPicker.scss';
 import block from 'bem-cn';
 import { Drop } from '@custom';
@@ -8,6 +7,7 @@ import { renderBackgroundStyles } from '../../../../utils';
 import { colorPickerStyles } from './constants/colorPickerStyles';
 import GradientPicker from './_components/GradientPicker/GradientPicker';
 import ImageLoader from './_components/ImageLoader/ImageLoader';
+import { Picker } from './_components/Picker/Picker';
 
 const b = block('ColorPicker');
 
@@ -92,10 +92,9 @@ export const ColorPicker = memo(
           )}
           <div className={b('tabs')}>
             <div className={b('tab', { current: currentTab === 'color' })}>
-              <SketchPicker
+              <Picker
                 color={value.type === 'color' ? value.value : '#FFFFFF'}
-                styles={colorPickerStyles}
-                onChangeComplete={handleChange}
+                onChange={handleChange}
               />
             </div>
             <div className={b('tab', { current: currentTab === 'gradient' })}>

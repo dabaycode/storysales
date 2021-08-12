@@ -59,8 +59,11 @@ export const ShapeWidgetDropdown = memo(
               className={cn(`${CLASS_NAME}__fill-border-radius`)}
               fieldName="fillBorderRadius"
               leftIcon={BorderRadiusIcon}
+              max={500}
+              min={0}
               type="number"
               value={fillBorderRadius}
+              withScrubber
               onChange={handleChange}
             />
           )}
@@ -70,6 +73,7 @@ export const ShapeWidgetDropdown = memo(
             leftIcon={DropIcon}
             type="number"
             value={fillOpacity}
+            withScrubber
             onChange={handleChange}
           />
         </div>
@@ -79,8 +83,10 @@ export const ShapeWidgetDropdown = memo(
             className={cn(`${CLASS_NAME}__stroke-thickness`)}
             fieldName="strokeThickness"
             leftIcon={ThicknessIcon}
+            max={100}
             type="number"
             value={strokeThickness}
+            withScrubber
             onChange={handleChange}
           />
           <Input
@@ -89,6 +95,7 @@ export const ShapeWidgetDropdown = memo(
             leftIcon={DropIcon}
             type="number"
             value={strokeOpacity}
+            withScrubber
             onChange={handleChange}
           />
           <ColorPicker
