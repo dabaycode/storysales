@@ -1,8 +1,7 @@
 import React from 'react';
 import block from 'bem-cn';
-import { SketchPicker } from 'react-color';
-import { colorPickerStyles } from '../../constants/colorPickerStyles';
 import './GradientPicker.scss';
+import { Picker } from '../Picker/Picker';
 
 const b = block('GradientPicker');
 
@@ -45,11 +44,7 @@ const GradientPicker: React.FunctionComponent<Props> = (props) => {
           second
         </button>
       </div>
-      <SketchPicker
-        color={gradientState[currentColor]}
-        styles={colorPickerStyles}
-        onChangeComplete={handleChangeColor}
-      />
+      <Picker color={gradientState[currentColor]} onChangeComplete={handleChangeColor} />
     </div>
   );
 };

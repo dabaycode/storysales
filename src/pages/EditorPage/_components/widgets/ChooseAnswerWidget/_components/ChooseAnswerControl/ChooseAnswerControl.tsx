@@ -21,7 +21,7 @@ export const ChooseAnswerControl: React.FunctionComponent<Props> = (props) => {
         {params.answers.map((answer) => (
           <div className={b('answer')} key={answer.id}>
             <button className={b('answerId')} onClick={handleToggleAnswer(answer.id)}>
-              {answer.id}
+              {`${answer.id}`}
             </button>
             <div className={b('answerTitle')}>{answer.title}</div>
           </div>

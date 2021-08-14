@@ -1,38 +1,42 @@
 import React from 'react';
 import block from 'bem-cn';
-import { NavLink, Route, Switch } from 'react-router-dom';
 import { Icon } from '@components';
 import { EditorEmojiTab, EditorSimpleTab, EditorWidgetsTab } from './_components';
 import './EditorSidebar.scss';
 
 const b = block('EditorSidebar');
 
-type PropsType = {
-  className?: string;
-  [key: string]: any;
-};
+export const EditorSidebar: React.FunctionComponent = () => {
+  const [tab, setTab] = React.useState(0);
 
-const items = [
-  { iconName: 'text-1', href: '/editor/simple' },
-  { iconName: 'lightning', href: '/editor/widgets' },
-  { iconName: 'sticker', href: '/editor/emoji' }
-];
+  const handleSetTab = (newIndex: number) => () => {
+    setTab(newIndex);
+  };
 
-export const EditorSidebar = ({ className = '' }: PropsType) => (
-  <div className={b()}>
-    <nav className={b('navigation')}>
-      {items.map(({ href, iconName }) => (
-        <NavLink activeClassName={b('link', { active: true })} className={b('link')} to={href}>
-          <Icon className={b('icon').toString()} name={iconName} variant="editor" />
-        </NavLink>
-      ))}
-    </nav>
-    <div className={b('main')}>
-      <Switch>
-        <Route component={EditorSimpleTab} path="/editor/simple" />
-        <Route component={EditorWidgetsTab} path="/editor/widgets" />
-        <Route component={EditorEmojiTab} path="/editor/emoji" />
-      </Switch>
+  return (
+    <div className={b()}>
+      <nav className={b('navigation')}>
+        <button className={b('link', { active: tab === 0 })} onClick={handleSetTab(0)}>
+          <Icon className={b('icon').toString()} name="text-1" variant="editor" />
+        </button>
+        <button className={b('link', { active: tab === 1 })} onClick={handleSetTab(1)}>
+          <Icon className={b('icon').toString()} name="lightning" variant="editor" />
+        </button>
+        <button className={b('link', { active: tab === 2 })} onClick={handleSetTab(2)}>
+          <Icon className={b('icon').toString()} name="sticker" variant="editor" />
+        </button>
+      </nav>
+      <div className={b('main')}>
+        <div className={b('tab', { current: tab === 0 })}>
+          <EditorSimpleTab />
+        </div>
+        <div className={b('tab', { current: tab === 1 })}>
+          <EditorWidgetsTab />
+        </div>
+        <div className={b('tab', { current: tab === 2 })}>
+          <EditorEmojiTab />
+        </div>
+      </div>
     </div>
-  </div>
-);
+  );
+};

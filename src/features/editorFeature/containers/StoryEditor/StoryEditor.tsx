@@ -40,7 +40,7 @@ const StoryEditor: FunctionComponent<Props> = (props) => {
           position={object.position}
         />
       ))}
-      <KeyboardEventHandler handleKeys={['delete']} onKeyEvent={handleRemoveObject} />
+      <KeyboardEventHandler handleKeys={['delete', 'backspace']} onKeyEvent={handleRemoveObject} />
     </div>
   );
 };

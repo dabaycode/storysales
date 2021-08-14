@@ -20,3 +20,4 @@ export * from './Accordion';
 export * from './GroupAvatar';
 export * from './ButtonsGroup';
 export * from './Typography';
+export * from './Scrubber';

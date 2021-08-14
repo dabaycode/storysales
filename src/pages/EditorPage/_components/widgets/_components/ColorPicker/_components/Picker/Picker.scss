@@ -1,0 +1,55 @@
+.Picker {
+  &__saturation {
+    position: relative;
+    margin-bottom: 12px;
+    width: 214px;
+    height: 141px;
+    border-radius: 3px;
+    overflow: hidden;
+  }
+
+  &__hue, &__alpha {
+    width: 214px;
+    position: relative;
+    height: 12px;
+    margin-bottom: 10px;
+    border-radius: 10px;
+    overflow: hidden;
+  }
+
+  &__pointer {
+    width: 10px;
+    height: 10px;
+    border: 2px solid #FFFFFF;
+    border-radius: 7px;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+
+    &_saturation {
+      transform: translate(-5px, -5px);
+    }
+
+    &_slider {
+      transform: translateY(1px);
+    }
+  }
+
+  &__input {
+    display: flex;
+    background: #05051D;
+    border-radius: 8px;
+  }
+
+  &__input input {
+    text-align: center;
+  }
+
+  &__mode {
+    padding: 10px;
+    border: none;
+    background: none;
+    font-size: 12px;
+    line-height: 15px;
+    color: white;
+    border-right: 1px solid #18182E;
+  } 
+}

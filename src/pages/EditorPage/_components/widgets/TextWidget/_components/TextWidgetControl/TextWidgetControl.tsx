@@ -19,22 +19,29 @@ export const TextWidgetControl = memo(({ params: { text, ...rest }, onChange }: 
   };
 
   return (
-    // eslint-disable-next-line jsx-a11y/click-events-have-key-events,jsx-a11y/no-static-element-interactions
-    <div className={b()}>
-      <textarea
-        className={b('textarea')}
-        style={{
-          fontFamily: rest.fontFamily.label,
-          fontSize: rest.fontSize.label,
-          textAlign: rest.align,
-          color: rest.color.value,
-          opacity: rest.opacity / 100
-        }}
-        onBlur={handleChange}
-        onClick={handleClick}
+    <div
+      className={b()}
+      style={{
+        fontFamily: rest.fontFamily.label,
+        fontSize: rest.fontSize.label,
+        textAlign: rest.align,
+        color: rest.color,
+        opacity: rest.opacity / 100
+      }}
+    >
+      <span
+        className={b('span')}
+        style={
+          rest.withFill
+            ? {
+                backgroundColor: rest.color,
+                color: 'white'
+              }
+            : {}
+        }
       >
         {text}
-      </textarea>
+      </span>
     </div>
   );
 });

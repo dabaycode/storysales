@@ -16,8 +16,6 @@ import editorSlice, {
   StoryObjectType
 } from '../../../../../../../features/editorFeature/editorSlice';
 
-const giphyFetch = new GiphyFetch('Oy86PFXScJZ4XlmDyfUBFuhITBlXZdJN');
-
 const b = block('GiphyWidgetList');
 
 interface Props {}
@@ -55,6 +53,7 @@ const GiphyWidgetListComponent: React.FunctionComponent<Props> = (props) => {
           columns={2}
           fetchGifs={fetchGifs}
           gutter={8}
+          hideAttribution
           key={searchKey}
           noLink
           width={200}
@@ -66,7 +65,7 @@ const GiphyWidgetListComponent: React.FunctionComponent<Props> = (props) => {
 };
 
 export const GiphyWidgetList = () => (
-  <SearchContextManager apiKey="Oy86PFXScJZ4XlmDyfUBFuhITBlXZdJN">
+  <SearchContextManager apiKey="Oy86PFXScJZ4XlmDyfUBFuhITBlXZdJN" initialTerm="trends">
     <GiphyWidgetListComponent />
   </SearchContextManager>
 );

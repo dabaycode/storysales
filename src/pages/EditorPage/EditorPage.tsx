@@ -1,17 +1,16 @@
 import React from 'react';
-import { Stories, StoriesCard } from '@components';
+import { useLocation } from 'react-router-dom';
 import StoriesGroup from '../../features/editorFeature/containers/StoriesGroup/StoriesGroup';
 import { EditorLayout } from './_components';
 
-const StoriesCardText = () => <StoriesCard editor="editor" variant="text" />;
+export const EditorPage = () => {
+  const location = useLocation();
 
-const storiesItems = [
-  { id: '1', component: StoriesCard },
-  { id: '3', component: StoriesCardText }
-];
+  console.log(new URLSearchParams(location.search).get('storyId'));
 
-export const EditorPage = () => (
-  <EditorLayout>
-    <StoriesGroup />
-  </EditorLayout>
-);
+  return (
+    <EditorLayout>
+      <StoriesGroup />
+    </EditorLayout>
+  );
+};
