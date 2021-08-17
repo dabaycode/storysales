@@ -1,11 +1,12 @@
 import React, { memo, useCallback } from 'react';
 import cn from 'classnames';
-import { Select, Button, Input } from '@custom';
-import { SwitchButton, Input as CInput, Icon } from '@components';
+import { Select, Button, Input as CustomInput } from '@custom';
+import { SwitchButton, Icon, Input } from '@components';
 import { BoxContainerWidgetSettings } from '../../../_components/BoxContainerWidgetSettings';
 import {
   CenterAlignIcon,
   ColorPicker,
+  ColorPickerChangeParamsType,
   DropIcon,
   LeftAlignIcon,
   RightAlignIcon
@@ -27,7 +28,7 @@ type PropsType = {
 export const TextWidgetDropdown = memo(
   ({
     params,
-    params: { fontSize, fontFamily, align, color, withFill, opacity },
+    params: { fontSize, fontFamily, align, color, withFill, opacity, text },
     fontFamilies,
     opacities,
     fontSizes,
@@ -37,6 +38,10 @@ export const TextWidgetDropdown = memo(
       ({ fieldName, value }) => onChange({ ...params, [fieldName]: value }),
       [params, onChange]
     );
+
+    const handleChangeColor = (colorParams: ColorPickerChangeParamsType) => {
+      onChange({ ...params, color: colorParams.value.value });
+    };
 
     const handleChangeText = useCallback(({ value }) => onChange({ ...params, text: value }), [
       params,
@@ -101,7 +106,7 @@ export const TextWidgetDropdown = memo(
             fieldName="color"
             onlyColor
             value={{ type: 'color', value: color }}
-            onChange={handleChange}
+            onChange={handleChangeColor}
           />
           <SwitchButton
             className={cn(`${CLASS_NAME}__fill`)}
@@ -113,24 +118,24 @@ export const TextWidgetDropdown = memo(
             value={withFill}
             onClick={handleChangeFill}
           />
-          <Input
+          <CustomInput
             className={cn(`${CLASS_NAME}__opacity`)}
             fieldName="opacity"
-            icon={DropIcon}
-            leftIcon={<Icon name="fill" variant="editor" />}
+            leftIcon={DropIcon}
             type="number"
             value={opacity}
             onChange={handleChange}
           />
         </div>
         <div className={cn(`${CLASS_NAME}__line`)}>
-          <CInput
+          <Input
             className={cn(`${CLASS_NAME}__box-textarea`)}
             color="black"
+            inputClassName={cn(`${CLASS_NAME}__box-textarea__input`)}
             resize="none"
             rows={4}
             type="textarea"
-            value={params.text}
+            value={text}
             onChange={handleChangeText}
           />
         </div>

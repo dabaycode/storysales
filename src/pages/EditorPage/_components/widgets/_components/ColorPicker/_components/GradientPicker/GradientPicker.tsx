@@ -44,7 +44,7 @@ const GradientPicker: React.FunctionComponent<Props> = (props) => {
           second
         </button>
       </div>
-      <Picker color={gradientState[currentColor]} onChangeComplete={handleChangeColor} />
+      <Picker color={gradientState[currentColor]} onChange={handleChangeColor} />
     </div>
   );
 };

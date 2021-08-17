@@ -6,41 +6,34 @@ const b = block('TextWidgetControl');
 
 type PropsType = {
   params: any;
-  onChange(text: string): void;
 };
 
-export const TextWidgetControl = memo(({ params: { text, ...rest }, onChange }: PropsType) => {
-  const handleClick = (e: any) => {
-    // e.stopPropagation();
-  };
-
-  const handleChange = (e: any) => {
-    onChange(e.target.value);
-  };
+export const TextWidgetControl = memo((props: PropsType) => {
+  const { params } = props;
 
   return (
     <div
       className={b()}
       style={{
-        fontFamily: rest.fontFamily.label,
-        fontSize: rest.fontSize.label,
-        textAlign: rest.align,
-        color: rest.color,
-        opacity: rest.opacity / 100
+        fontFamily: params.fontFamily.label,
+        fontSize: params.fontSize.label,
+        textAlign: params.align,
+        color: params.color,
+        opacity: params.opacity / 100
       }}
     >
       <span
         className={b('span')}
         style={
-          rest.withFill
+          params.withFill
             ? {
-                backgroundColor: rest.color,
+                backgroundColor: params.color,
                 color: 'white'
               }
             : {}
         }
       >
-        {text}
+        {params.text}
       </span>
     </div>
   );

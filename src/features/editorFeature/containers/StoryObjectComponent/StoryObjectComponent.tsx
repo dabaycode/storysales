@@ -70,7 +70,7 @@ const StoryObjectComponent = (props: Props) => {
       case StoryObjectType.ELLIPSE:
         return <EllipseWidget opacities={opacities} params={props.content.style} />;
       case StoryObjectType.TEXT:
-        return <TextWidgetControl params={props.content.style} onChange={handleChangeText} />;
+        return <TextWidgetControl params={props.content.style} />;
       case StoryObjectType.SWIPE_UP:
         return <SwipeUpWidgetControl params={props.content.style} />;
       case StoryObjectType.SLIDER:

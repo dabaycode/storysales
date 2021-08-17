@@ -8,7 +8,7 @@ const CLASS_NAME = 'SliderWidgetControl';
 
 type PropsType = {
   params: SliderWidgetParamsType;
-  onChange: (params: SliderWidgetParamsType) => void;
+  onChange?(params: SliderWidgetParamsType): void;
 };
 
 export const SliderWidgetControl = ({
