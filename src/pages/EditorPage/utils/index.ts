@@ -6,7 +6,10 @@ export const renderBackgroundStyles = (background: BackgroundType, opacity?: num
     case 'color':
       return opacity ? hexToRgba(background.value, opacity / 100) : background.value;
     case 'gradient':
-      return `linear-gradient(180deg, ${background.value[0]} 0%, ${background.value[1]} 100%)`;
+      return `linear-gradient(180deg, ${hexToRgba(
+        background.value[0],
+        (opacity || 100) / 100
+      )} 0%, ${hexToRgba(background.value[1], (opacity || 100) / 100)} 100%)`;
     case 'image':
       return `center / cover url("${background.value}")`;
     default:

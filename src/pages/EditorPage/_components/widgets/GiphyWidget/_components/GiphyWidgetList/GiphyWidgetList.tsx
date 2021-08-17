@@ -1,14 +1,6 @@
-import React, { ChangeEvent } from 'react';
+import React from 'react';
 import block from 'bem-cn';
-import {
-  Gif,
-  Grid,
-  SearchBar,
-  SearchContextManager,
-  SuggestionBar,
-  SearchContext
-} from '@giphy/react-components';
-import { GiphyFetch } from '@giphy/js-fetch-api';
+import { Grid, SearchBar, SearchContextManager, SearchContext } from '@giphy/react-components';
 import { IGif } from '@giphy/js-types';
 import './GiphyWidgetList.scss';
 import { useAppDispatch } from '../../../../../../../store';
@@ -65,7 +57,7 @@ const GiphyWidgetListComponent: React.FunctionComponent<Props> = (props) => {
 };
 
 export const GiphyWidgetList = () => (
-  <SearchContextManager apiKey="Oy86PFXScJZ4XlmDyfUBFuhITBlXZdJN" initialTerm="trends">
+  <SearchContextManager apiKey="Oy86PFXScJZ4XlmDyfUBFuhITBlXZdJN">
     <GiphyWidgetListComponent />
   </SearchContextManager>
 );

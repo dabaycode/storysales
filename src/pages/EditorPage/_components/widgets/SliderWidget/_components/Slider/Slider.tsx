@@ -8,7 +8,7 @@ import './Slider.scss';
 
 type PropsType = {
   value: number;
-  onChange: (params: any) => void;
+  onChange?: (params: any) => void;
   min?: number;
   max?: number;
   // emoji: SliderWidgetParamsType;
@@ -20,7 +20,7 @@ const CLASS_NAME = 'Slider';
 export const Slider = memo(({ value = 50, emoji, min = 0, max, onChange }: PropsType) => {
   const handleChange = useCallback(
     (params) => {
-      onChange(params);
+      onChange && onChange(params);
     },
     [onChange]
   );

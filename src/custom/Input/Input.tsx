@@ -74,14 +74,14 @@ export const Input = ({
           >
             <LeftIcon
               className={cn(`${CLASS_NAME}__icon`, {
-                [`${CLASS_NAME}__icon--withLeftIcon`]: LeftIcon
+                [`${CLASS_NAME}__icon--withLeftIcon`]: true
               })}
             />
           </Scrubber>
         ) : (
           <LeftIcon
             className={cn(`${CLASS_NAME}__icon`, {
-              [`${CLASS_NAME}__icon--withLeftIcon`]: LeftIcon
+              [`${CLASS_NAME}__icon--withLeftIcon`]: true
             })}
           />
         ))}

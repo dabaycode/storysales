@@ -16,9 +16,7 @@ type PropsType = {
 
 export const TextWidgetEditorMode = memo(
   ({ fontFamilies, opacities, fontSizes, params, onChange }: PropsType) => {
-    const control = useMemo(() => <TextWidgetControl params={params} onChange={() => {}} />, [
-      params
-    ]);
+    const control = useMemo(() => <TextWidgetControl params={params} />, [params]);
 
     return (
       <Drop control={control}>

@@ -30,7 +30,7 @@
   "dependencies": {
     "@giphy/js-fetch-api": "^4.0.3",
     "@giphy/js-types": "^4.0.1",
-    "@giphy/react-components": "^3.2.3",
+    "@giphy/react-components": "^4.0.1",
     "@reduxjs/toolkit": "^1.6.0",
     "@rumess/react-flip-countdown": "^1.2.3",
     "@testing-library/jest-dom": "5.11.9",
