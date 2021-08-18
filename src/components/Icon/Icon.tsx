@@ -170,13 +170,16 @@ const strokeIcons: any = [
   'view'
 ];
 
-type PropTypes = {
+interface Props {
   name: string;
   className?: string;
   variant?: string;
-};
+  color?: 'black' | 'white' | undefined;
+}
 
-export const Icon = ({ name, variant = variants.DEFAULT, className }: PropTypes) => {
+export const Icon: React.FunctionComponent<Props> = (props) => {
+  const { name, variant = variants.DEFAULT, className } = props;
+
   const nameClassName = !!name && `icon-${name}`;
   const strokeClassName = strokeIcons.includes(name) && 'stroke-current';
   const fillClassName = fillIcons.includes(name) && 'fill-current';
@@ -201,5 +204,7 @@ export const Icon = ({ name, variant = variants.DEFAULT, className }: PropTypes)
     strokeClassName
   );
 
-  return <>{IconSVG && <IconSVG className={iconClasses} />}</>;
+  const color = props.color === 'white' ? '#ffffff' : '#05051D';
+
+  return <>{IconSVG && <IconSVG className={iconClasses} color={color} />}</>;
 };

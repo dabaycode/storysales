@@ -32,8 +32,8 @@ const SignInPage: React.FunctionComponent = (props) => {
     <AuthLayout
       footer={
         <>
-          <Link to="/forget-password">Forget password</Link> - <Link to="/signup">Sign Up</Link> -{' '}
-          <Link to="/help">Help</Link>
+          <Link to="/auth/reset-password">Forget password</Link> - <Link to="/signup">Sign Up</Link>{' '}
+          - <Link to="/help">Help</Link>
         </>
       }
       title="Sign In to StorySDK"

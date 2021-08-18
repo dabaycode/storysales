@@ -1,7 +1,7 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 
-const IconChevronDown = ({ className }) => (
+const IconChevronDown = ({ className, color }) => (
   <svg
     className={className}
     fill="none"
@@ -10,7 +10,7 @@ const IconChevronDown = ({ className }) => (
     width="8"
     xmlns="http://www.w3.org/2000/svg"
   >
-    <path d="M8 1L7 0L4 1L1 0L0 1L4 4L8 1Z" />
+    <path d="M8 1L7 0L4 1L1 0L0 1L4 4L8 1Z" fill={color} />
   </svg>
 );
 
