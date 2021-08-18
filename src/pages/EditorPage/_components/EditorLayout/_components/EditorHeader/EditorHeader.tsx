@@ -31,7 +31,12 @@ export const EditorHeader = () => {
             <img alt="" className={b('group-img')} src="https://loremflickr.com/28/28" />
             <span className={b('group-text')}>Group 1</span>
           </span>
-          <Icon className={b('group-chevron').toString()} name="chevron-down" variant="editor" />
+          <Icon
+            className={b('group-chevron').toString()}
+            color="white"
+            name="chevron-down"
+            variant="editor"
+          />
         </button>
       </div>
       <div className={b('column', { right: true })}>
