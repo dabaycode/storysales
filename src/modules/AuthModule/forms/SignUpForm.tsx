@@ -31,7 +31,12 @@ export const SignUpForm = reduxForm({
         label="Password"
         name="password"
         type="password"
-        validate={[validators.required]}
+        validate={[
+          validators.required,
+          validators.password,
+          validators.minLength(8),
+          validators.maxLength(256)
+        ]}
       />
       <FormGroup>
         <CustomInput

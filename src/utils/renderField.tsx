@@ -6,6 +6,11 @@ export const renderField = ({ input, label, type, meta: { touched, error, warnin
     <FormLabel>{label}</FormLabel>
     <Input inputProps={input} placeholder={label} type={type} />
     {touched && ((error && <span>{error}</span>) || (warning && <span>{warning}</span>))}
+    {type === 'password' && (
+      <div style={{ fontSize: '12px', lineHeight: '15px', color: '#6c757d' }}>
+        Password must contain at least 8 characters
+      </div>
+    )}
   </FormGroup>
 );
 
