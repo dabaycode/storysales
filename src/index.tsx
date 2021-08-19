@@ -1,15 +1,14 @@
 import React from 'react';
 import ReactDOM from 'react-dom';
 import axios from 'axios';
+import { Auth } from '@utils';
 import { App } from './App';
 import 'emoji-mart/css/emoji-mart.css';
 import './index.scss';
 
 axios.defaults.baseURL = 'https://app.diffapp.link/api/v1';
 if (localStorage.getItem('auth')) {
-  const authData = JSON.parse(localStorage.getItem('auth') as string);
-
-  axios.defaults.headers.common.Authorization = authData.access_token;
+  axios.defaults.headers.common = { Authorization: `Bearer ${Auth.accessToken}` };
 }
 
 ReactDOM.render(

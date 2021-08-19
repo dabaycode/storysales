@@ -2,6 +2,7 @@ import React from 'react';
 // eslint-disable-next-line import/named
 import { FormSubmitHandler } from 'redux-form';
 import { useHistory, Link } from 'react-router-dom';
+import axios from 'axios';
 import { AuthLayout } from '@layouts';
 import { SignInForm } from '../forms/SignInForm';
 
@@ -22,6 +23,7 @@ const SignInPage: React.FunctionComponent = (props) => {
         if (!response.error) {
           localStorage.setItem('auth', JSON.stringify(response));
           history.push('/dashboard');
+          axios.defaults.headers.common = { Authorization: `Bearer ${response.access_token}` };
         } else {
           alert('Ошибка авторизации');
         }

@@ -5,7 +5,7 @@ import { useSelector } from 'react-redux';
 import { Drop } from '@custom';
 import { Icon } from '@components';
 import { RootState, useAppDispatch } from '../../../../store';
-import { App, appsManagerSlice } from '../../index';
+import { App, appsManagerSlice, fetchGetApps } from '../../index';
 import { CreateAppContainer } from '../CreateAppContainer/CreateAppContainer';
 
 const b = block('ChooseAppContainer');
@@ -14,6 +14,12 @@ export const ChooseAppContainer: React.FunctionComponent = (props) => {
   const state = useSelector((store: RootState) => store.appManager);
   const dispatch = useAppDispatch();
   const [modalIsOpen, toggleModal] = React.useState(state.appsList.length === 0);
+
+  React.useEffect(() => {
+    if (state.appsList.length === 0) {
+      dispatch(fetchGetApps());
+    }
+  }, [dispatch, state.appsList]);
 
   const handleOpenAppModal = () => toggleModal(true);
 
