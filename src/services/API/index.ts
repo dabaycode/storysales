@@ -25,5 +25,27 @@ export const API = {
         url: '/apps'
       });
     }
+  },
+  groups: {
+    create(params: { appId: string; name: string; image: File }) {
+      const formData = new FormData();
+
+      formData.append('app_id', params.appId);
+      formData.append('title', params.name);
+      formData.append('image', params.image);
+      formData.append('active', 'true');
+
+      return axios({
+        method: 'post',
+        url: `/apps/${params.appId}/groups`,
+        data: formData
+      });
+    },
+    getList(params: { appId: string }) {
+      return axios({
+        method: 'post',
+        url: `/apps/${params.appId}/groups`
+      });
+    }
   }
 };

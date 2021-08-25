@@ -1,0 +1,16 @@
+.SettingsTabLayout {
+  display: flex;
+  flex-direction: column;
+  padding-top: 20px;
+
+  &__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 16px;
+  }
+
+  &__body {
+    width: 440px;
+  }
+}

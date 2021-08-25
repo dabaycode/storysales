@@ -1,4 +1,15 @@
 .ChooseAppContainer {
+  display: flex;
+  align-items: center;
+
+  &__select {
+    background: #18182E!important;
+    border: none;
+    border-radius: 8px!important;
+    padding: 13px 12px!important;
+    width: 180px;
+  }
+
   &__control {
     position: relative;
     display: flex;
@@ -12,6 +23,7 @@
     color: #FFFFFF;
     font-size: 12px;
     line-height: 15px;
+    margin-left: 12px;
   }
 
   &__addIcon {

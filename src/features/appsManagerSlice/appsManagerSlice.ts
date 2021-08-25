@@ -41,17 +41,20 @@ export const fetchCreateApp = createAsyncThunk(
   }
 );
 
-export const fetchGetApps = createAsyncThunk('appsManager/fetch', async (params, { dispatch }) => {
-  const { data } = await API.apps.getList();
+export const fetchGetApps = createAsyncThunk(
+  'appsManager/fetchGetApps',
+  async (params, { dispatch }) => {
+    const { data } = await API.apps.getList();
 
-  if (data.data && !data.error) {
-    dispatch(
-      appsManagerSlice.actions.initApps(
-        data.data.map((app: any) => ({
-          id: app.id,
-          name: app.title
-        }))
-      )
-    );
+    if (data.data && !data.error) {
+      dispatch(
+        appsManagerSlice.actions.initApps(
+          data.data.map((app: any) => ({
+            id: app.id,
+            name: app.title
+          }))
+        )
+      );
+    }
   }
-});
+);

@@ -1,5 +1,6 @@
 import React from 'react';
 import block from 'bem-cn';
+import { useParams } from 'react-router-dom';
 import './GroupsLine.scss';
 import { useSelector } from 'react-redux';
 import { Icon, TabContainer, TabPane, GroupAvatar } from '@components';
@@ -17,6 +18,7 @@ export const GroupsLine: React.FunctionComponent = (props) => {
   const groupsList = useSelector((store: RootState) => store.groupsList);
   const storiesGroup = useSelector((store: RootState) => store.storiesGroup);
   const [isOpen, setOpen] = React.useState(false);
+  const { appId } = useParams<{ appId: string }>();
 
   const isShowed = appsState.current !== null;
 
@@ -24,9 +26,9 @@ export const GroupsLine: React.FunctionComponent = (props) => {
 
   const handleCloseModal = () => setOpen(false);
 
-  const handleSelectGroup = (id: number) => () => {
+  const handleSelectGroup = (id: string) => () => {
     dispatch(groupsListSlice.actions.select(id));
-    dispatch(fetchStoriesGroup(id));
+    dispatch(fetchStoriesGroup({ appId, groupId: id }));
   };
 
   return (
