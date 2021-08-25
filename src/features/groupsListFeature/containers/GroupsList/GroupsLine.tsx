@@ -7,7 +7,7 @@ import { Icon, TabContainer, TabPane, GroupAvatar } from '@components';
 import { RootState, useAppDispatch } from '../../../../store';
 import { CreateGroupModal } from '../CreateGroupModal/CreateGroupModal';
 import editorSlice from '../../../editorFeature/editorSlice';
-import { groupsListSlice } from '../../groupsListSlice';
+import { groupsListSlice, fetchGroupsList } from '../../groupsListSlice';
 import { fetchStoriesGroup } from '../../../storiesGroupFeature/storiesGroupSlice';
 
 const b = block('GroupsLine');
@@ -19,6 +19,10 @@ export const GroupsLine: React.FunctionComponent = (props) => {
   const storiesGroup = useSelector((store: RootState) => store.storiesGroup);
   const [isOpen, setOpen] = React.useState(false);
   const { appId } = useParams<{ appId: string }>();
+
+  React.useEffect(() => {
+    dispatch(fetchGroupsList({ appId }));
+  }, [appId, dispatch, groupsList.groups.length]);
 
   const isShowed = appsState.current !== null;
 
