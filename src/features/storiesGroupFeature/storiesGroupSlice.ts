@@ -40,11 +40,11 @@ export const storiesGroupSlice = createSlice({
 
 export const fetchStoriesGroup = createAsyncThunk(
   'storiesGroup/fetchStoriesGroup',
-  async (id: number, { dispatch }) => {
+  async (params: { appId: string; groupId: string }, { dispatch }) => {
     // TODO: Заменить
     dispatch(
       storiesGroupSlice.actions.init({
-        id: 8714,
+        id: 'awdawdawd',
         name: 'My group',
         image: 'https://loremflickr.com/64/64',
         stories: [],

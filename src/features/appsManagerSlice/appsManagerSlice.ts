@@ -1,4 +1,5 @@
 import { createAsyncThunk, createSlice, PayloadAction } from '@reduxjs/toolkit';
+import { API } from '@services';
 import { App, FormState, State } from './types';
 
 const initialState: State = {
@@ -27,11 +28,33 @@ export const appsManagerSlice = createSlice({
 export const fetchCreateApp = createAsyncThunk(
   'appsManager/fetchCreateApp',
   async (form: FormState, { dispatch }) => {
-    dispatch(
-      appsManagerSlice.actions.createApp({
-        id: Math.floor(Math.random() * (Math.floor(1000) - Math.ceil(50) + 1)) + Math.ceil(50),
-        name: form.name
-      })
-    );
+    const { data } = await API.apps.create(form);
+
+    if (data.data && !data.error) {
+      dispatch(
+        appsManagerSlice.actions.createApp({
+          id: data.id,
+          name: form.name
+        })
+      );
+    }
+  }
+);
+
+export const fetchGetApps = createAsyncThunk(
+  'appsManager/fetchGetApps',
+  async (params, { dispatch }) => {
+    const { data } = await API.apps.getList();
+
+    if (data.data && !data.error) {
+      dispatch(
+        appsManagerSlice.actions.initApps(
+          data.data.map((app: any) => ({
+            id: app.id,
+            name: app.title
+          }))
+        )
+      );
+    }
   }
 );

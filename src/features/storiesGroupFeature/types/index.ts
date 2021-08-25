@@ -1,7 +1,7 @@
 import { Story } from '../../editorFeature/editorSlice';
 
 export interface StoriesGroupBase {
-  id: number;
+  id: string;
   name: string;
   image: string;
 }

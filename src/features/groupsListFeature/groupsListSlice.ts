@@ -1,9 +1,10 @@
 import { createAsyncThunk, createSlice, PayloadAction } from '@reduxjs/toolkit';
+import { API } from '@services';
 import { StoriesGroupBase } from '../storiesGroupFeature/types';
 
 interface State {
   groups: StoriesGroupBase[];
-  current: number | null;
+  current: StoriesGroupBase['id'] | null;
 }
 
 const initialState: State = {
@@ -18,10 +19,10 @@ export const groupsListSlice = createSlice({
     create: (state, action: PayloadAction<StoriesGroupBase>) => {
       state.groups.push(action.payload);
     },
-    select: (state, action: PayloadAction<number>) => {
+    select: (state, action: PayloadAction<string>) => {
       state.current = action.payload;
     },
-    remove: (state, action: PayloadAction<number>) => {
+    remove: (state, action: PayloadAction<string>) => {
       const findIndex = state.groups.findIndex(({ id }) => id === action.payload);
       state.groups.splice(findIndex, 1);
     },
@@ -35,7 +36,17 @@ export const groupsListSlice = createSlice({
 
 export const fetchCreateGroup = createAsyncThunk(
   'groupsList/fetchCreateGroup',
-  async (group: StoriesGroupBase, { dispatch }) => {
-    dispatch(groupsListSlice.actions.create(group));
+  async (params: { name: string; image: File; appId: string }, { dispatch }) => {
+    const { data } = await API.groups.create(params);
+
+    if (data.data && !data.error) {
+      dispatch(
+        groupsListSlice.actions.create({
+          id: data.id,
+          name: params.name,
+          image: data.image
+        })
+      );
+    }
   }
 );

@@ -7,7 +7,7 @@ import { Icon } from '@components';
 const b = block('AppHeaderNav');
 
 interface Props {
-  appId: number;
+  appId: string;
 }
 
 export const AppHeaderNav: React.FunctionComponent<Props> = (props) => {
