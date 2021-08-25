@@ -43,7 +43,7 @@ export const API = {
     },
     getList(params: { appId: string }) {
       return axios({
-        method: 'post',
+        method: 'get',
         url: `/apps/${params.appId}/groups`
       });
     }

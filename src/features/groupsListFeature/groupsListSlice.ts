@@ -16,6 +16,9 @@ export const groupsListSlice = createSlice({
   name: 'groupsList',
   initialState,
   reducers: {
+    init: (state, action: PayloadAction<StoriesGroupBase[]>) => {
+      state.groups = action.payload;
+    },
     create: (state, action: PayloadAction<StoriesGroupBase>) => {
       state.groups.push(action.payload);
     },
@@ -43,9 +46,28 @@ export const fetchCreateGroup = createAsyncThunk(
       dispatch(
         groupsListSlice.actions.create({
           id: data.id,
-          name: params.name,
-          image: data.image
+          name: data.title,
+          image: data.image_url
         })
+      );
+    }
+  }
+);
+
+export const fetchGroupsList = createAsyncThunk(
+  'groupsList/fetchGroupsList',
+  async (params: { appId: string }, { dispatch }) => {
+    const { data } = await API.groups.getList(params);
+
+    if (data.data && !data.error) {
+      dispatch(
+        groupsListSlice.actions.init(
+          data.data.map((group: any) => ({
+            id: group.id,
+            name: group.title,
+            image: group.image_url
+          }))
+        )
       );
     }
   }
