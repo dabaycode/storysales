@@ -11,6 +11,16 @@
     line-height: 16px;
     text-transform: uppercase;
     color: #FFFFFF;
+    text-decoration: none;
+
+    &:hover {
+      text-transform: uppercase;
+      color: #FFFFFF;
+    }
+
+    &:focus {
+      outline: none;
+    }
 
     &:not(:last-child) {
       margin-right: 10px;

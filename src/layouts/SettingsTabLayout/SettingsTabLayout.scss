@@ -12,5 +12,9 @@
 
   &__body {
     width: 440px;
+
+    &_wide {
+      width: 100%;
+    }
   }
 }

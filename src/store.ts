@@ -1,6 +1,7 @@
 import { configureStore } from '@reduxjs/toolkit';
 import { useDispatch } from 'react-redux';
 import { reducer as reduxFormReducer } from 'redux-form';
+import { collaboratorsSlice } from './features';
 import { groupsListSlice } from './features/groupsListFeature';
 import { appsManagerSlice } from './features/appsManagerSlice';
 import editorSlice from './features/editorFeature/editorSlice';
@@ -12,7 +13,8 @@ const store = configureStore({
     editor: editorSlice.reducer,
     appManager: appsManagerSlice.reducer,
     groupsList: groupsListSlice.reducer,
-    storiesGroup: storiesGroupSlice.reducer
+    storiesGroup: storiesGroupSlice.reducer,
+    collaborators: collaboratorsSlice.reducer
   }
 });
 

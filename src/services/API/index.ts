@@ -41,10 +41,62 @@ export const API = {
         data: formData
       });
     },
+    update(params: any) {
+      return axios({
+        method: 'put',
+        url: `/apps/${params.appId}/groups/${params.groupId}`
+      });
+    },
+    remove(params: { appId: string; groupId: string }) {
+      return axios({
+        method: 'delete',
+        url: `/apps/${params.appId}/groups/${params.groupId}`
+      });
+    },
+    get(params: { appId: string; groupId: string }) {
+      return axios({
+        method: 'get',
+        url: `/apps/${params.appId}/groups/${params.groupId}`
+      });
+    },
     getList(params: { appId: string }) {
       return axios({
         method: 'get',
         url: `/apps/${params.appId}/groups`
+      });
+    }
+  },
+  collabolators: {
+    getList(params: { appId: string }) {
+      return axios({
+        method: 'get',
+        url: `/apps/${params.appId}/collaborations`
+      });
+    },
+    create(params: { appId: string; collaboratorEmail: string; role: string }) {
+      return axios({
+        method: 'post',
+        url: `/apps/${params.appId}/collaborations`,
+        data: {
+          collaborator_email: params.collaboratorEmail,
+          role: params.role
+        }
+      });
+    },
+    update(params: { appId: string; collabolatorId: string; role: string; status: string }) {
+      return axios({
+        method: 'put',
+        url: `/apps/${params.appId}/collaborations/${params.collabolatorId}`,
+        data: {
+          role: params.role,
+          status: params.status
+        }
+      });
+    },
+    remove(params: { appId: string; collabolatorId: string }) {
+      return axios({
+        method: 'delete',
+        url: `/apps/${params.appId}/collaborations/${params.collabolatorId}`
       });
     }
   }

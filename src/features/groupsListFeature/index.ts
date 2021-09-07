@@ -1,2 +1,2 @@
 export * from './groupsListSlice';
-export * from './containers/GroupsList/GroupsLine';
+export * from '../groups/containers/GroupsList/GroupsLine';

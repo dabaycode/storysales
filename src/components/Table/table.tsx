@@ -1,13 +1,43 @@
 import React from 'react';
-import cn from 'classnames';
+import block from 'bem-cn';
+import './Table.scss';
 
-type PropsType = {
-  className?: string;
-  children?: Array<React.ReactNode> | React.ReactNode;
+const b = block('Table');
+
+interface Props {}
+
+export const Table: React.FunctionComponent<Props> = (props) => {
+  const { children } = props;
+
+  return <table className={b()}>{children}</table>;
 };
 
-export const Table = ({ className = '', children }: PropsType) => {
-  const tableClasses = cn('grid-table bg-white rounded', className);
+export const TableRow: React.FunctionComponent<Props> = (props) => {
+  const { children } = props;
 
-  return <div className={tableClasses}>{children}</div>;
+  return <tr className={b('row')}>{children}</tr>;
+};
+
+export const TableHead: React.FunctionComponent<Props> = (props) => {
+  const { children } = props;
+
+  return <thead className={b('head')}>{children}</thead>;
+};
+
+export const TableHeadCell: React.FunctionComponent<Props> = (props) => {
+  const { children } = props;
+
+  return <td className={b('headCell')}>{children}</td>;
+};
+
+export const TableBody: React.FunctionComponent<Props> = (props) => {
+  const { children } = props;
+
+  return <tbody className={b('tableBody')}>{children}</tbody>;
+};
+
+export const TableBodyCell: React.FunctionComponent<Props> = (props) => {
+  const { children } = props;
+
+  return <td className={b('bodyCell')}>{children}</td>;
 };

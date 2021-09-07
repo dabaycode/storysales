@@ -15,7 +15,6 @@ export * from './Sidemenu';
 export * from './Stories';
 export * from './Tab';
 export * from './Table';
-export * from './Tables';
 export * from './Accordion';
 export * from './GroupAvatar';
 export * from './ButtonsGroup';

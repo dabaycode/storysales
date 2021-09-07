@@ -4,6 +4,7 @@ import { App, FormState, State } from './types';
 
 const initialState: State = {
   appsList: [],
+  status: 'idle',
   current: null
 };
 
@@ -14,6 +15,10 @@ export const appsManagerSlice = createSlice({
     initApps: (state, action: PayloadAction<State['appsList']>) => {
       state.appsList = action.payload;
       state.current = action.payload[0].id;
+      state.status = 'loaded';
+    },
+    setStatus: (state, action: PayloadAction<string>) => {
+      state.status = action.payload;
     },
     selectApp: (state, action: PayloadAction<App['id']>) => {
       state.current = action.payload;
@@ -28,6 +33,7 @@ export const appsManagerSlice = createSlice({
 export const fetchCreateApp = createAsyncThunk(
   'appsManager/fetchCreateApp',
   async (form: FormState, { dispatch }) => {
+    dispatch(appsManagerSlice.actions.setStatus('pending'));
     const { data } = await API.apps.create(form);
 
     if (data.data && !data.error) {

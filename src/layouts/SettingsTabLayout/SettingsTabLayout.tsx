@@ -9,10 +9,11 @@ const b = block('SettingsTabLayout');
 interface Props {
   title: string;
   controlsGroup?: React.ReactChild;
+  wide?: boolean;
 }
 
 export const SettingsTabLayout: React.FunctionComponent<Props> = (props) => {
-  const { title, controlsGroup, children } = props;
+  const { title, controlsGroup, children, wide } = props;
 
   return (
     <div className={b()}>
@@ -22,7 +23,7 @@ export const SettingsTabLayout: React.FunctionComponent<Props> = (props) => {
         </Typography>
         <div className={b('controlsGroup')}>{controlsGroup}</div>
       </div>
-      <div className={b('body')}>{children}</div>
+      <div className={b('body', { wide })}>{children}</div>
     </div>
   );
 };

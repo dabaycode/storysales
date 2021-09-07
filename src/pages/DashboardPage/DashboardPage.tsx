@@ -8,21 +8,32 @@ import { AppAnalyticsRoute } from './routes/AppAnalyticsRoute/AppAnalyticsRoute'
 
 export const DashboardPage: React.FunctionComponent = (props) => (
   <AuthWrapper>
-    <DashboardLayout>
-      <Switch>
-        <Route exact path="/dashboard">
+    <Switch>
+      <Route exact path="/dashboard">
+        <DashboardLayout>
           <AppStoriesRoute />
-        </Route>
-        <Route exact path="/dashboard/:appId/stories">
+        </DashboardLayout>
+      </Route>
+      <Route exact path="/dashboard/:appId/stories">
+        <DashboardLayout>
           <AppStoriesRoute />
-        </Route>
-        <Route exact path="/dashboard/:appId/analytics">
+        </DashboardLayout>
+      </Route>
+      <Route exact path="/dashboard/:appId/stories/:groupId">
+        <DashboardLayout>
+          <AppStoriesRoute />
+        </DashboardLayout>
+      </Route>
+      <Route exact path="/dashboard/:appId/analytics">
+        <DashboardLayout>
           <AppAnalyticsRoute />
-        </Route>
-        <Route exact path="/dashboard/:appId/settings">
+        </DashboardLayout>
+      </Route>
+      <Route exact path="/dashboard/:appId/settings">
+        <DashboardLayout>
           <AppSettingsRoute />
-        </Route>
-      </Switch>
-    </DashboardLayout>
+        </DashboardLayout>
+      </Route>
+    </Switch>
   </AuthWrapper>
 );

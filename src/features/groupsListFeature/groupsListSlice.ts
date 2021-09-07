@@ -5,11 +5,13 @@ import { StoriesGroupBase } from '../storiesGroupFeature/types';
 interface State {
   groups: StoriesGroupBase[];
   current: StoriesGroupBase['id'] | null;
+  status: string;
 }
 
 const initialState: State = {
   groups: [],
-  current: null
+  current: null,
+  status: 'idle'
 };
 
 export const groupsListSlice = createSlice({
@@ -18,6 +20,10 @@ export const groupsListSlice = createSlice({
   reducers: {
     init: (state, action: PayloadAction<StoriesGroupBase[]>) => {
       state.groups = action.payload;
+      state.status = 'loaded';
+    },
+    setStatus: (state, action: PayloadAction<string>) => {
+      state.status = action.payload;
     },
     create: (state, action: PayloadAction<StoriesGroupBase>) => {
       state.groups.push(action.payload);
@@ -57,6 +63,8 @@ export const fetchCreateGroup = createAsyncThunk(
 export const fetchGroupsList = createAsyncThunk(
   'groupsList/fetchGroupsList',
   async (params: { appId: string }, { dispatch }) => {
+    dispatch(groupsListSlice.actions.setStatus('pendind'));
+
     const { data } = await API.groups.getList(params);
 
     if (data.data && !data.error) {
