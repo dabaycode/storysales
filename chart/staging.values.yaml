@@ -36,8 +36,7 @@ ingress:
      nginx.ingress.kubernetes.io/enable-cors: "true"
      nginx.ingress.kubernetes.io/cors-allow-origin: "*"
   hosts:
-    - diffapp.link
-    - www.diffapp.link
+    - app.diffapp.link
 #  tls:
 #    - secretName: storysdk-react-staging-tls
 #      hosts:
