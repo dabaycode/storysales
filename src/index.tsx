@@ -6,7 +6,7 @@ import { App } from './App';
 import 'emoji-mart/css/emoji-mart.css';
 import './index.scss';
 
-axios.defaults.baseURL = 'https://app.diffapp.link/api/v1';
+axios.defaults.baseURL = 'https://api.diffapp.link/api/v1';
 if (localStorage.getItem('auth')) {
   axios.defaults.headers.common = { Authorization: `Bearer ${Auth.accessToken}` };
 }

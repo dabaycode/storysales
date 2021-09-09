@@ -6,7 +6,7 @@ import { Button } from '@custom';
 export const ResetPasswordForm = reduxForm({
   form: 'resetPassword'
 })((props) => {
-  const { handleSubmit, submitting } = props;
+  const { handleSubmit, submitting, invalid, pristine } = props;
 
   return (
     <form onSubmit={handleSubmit}>
@@ -17,7 +17,12 @@ export const ResetPasswordForm = reduxForm({
         type="email"
         validate={[validators.required, validators.email]}
       />
-      <Button block disabled={submitting} text="Reset Password" type="submit" />
+      <Button
+        block
+        disabled={invalid || submitting || pristine}
+        text="Reset Password"
+        type="submit"
+      />
     </form>
   );
 });

@@ -1,22 +1,30 @@
 import React from 'react';
 import block from 'bem-cn';
 import './StoriesTab.scss';
+import { useParams } from 'react-router-dom';
 import { useSelector } from 'react-redux';
 import { ButtonsGroup } from '@components';
-import { RootState } from '../../../../../../store';
+import { RootState, useAppDispatch } from '../../../../../../store';
 import { StoriesCarousel } from '../../../../../../features/storiesGroupFeature/containers/StoriesCarousel/StoriesCarousel';
 import { StoryStatus } from '../../../../../../features/editorFeature/editorSlice';
+import { fetchStoriesGroup } from '../../../../../../features/storiesGroupFeature/storiesGroupSlice';
 
 const b = block('StoriesTab');
 
 export const StoriesTab: React.FunctionComponent = () => {
+  const dispatch = useAppDispatch();
   const [currentStatus, setStatus] = React.useState<StoryStatus>(StoryStatus.DRAFT);
   const handleSetStatus = (status: StoryStatus) => setStatus(status);
+  const { appId, groupId } = useParams<{ appId: string; groupId: string }>();
 
   const storiesGroupState = useSelector((state: RootState) => state.storiesGroup);
 
-  if (!storiesGroupState.data) {
-    return null;
+  React.useEffect(() => {
+    dispatch(fetchStoriesGroup({ appId, groupId }));
+  }, [appId, groupId, dispatch]);
+
+  if (!storiesGroupState.data || storiesGroupState.status === 'pending') {
+    return <div>loading...</div>;
   }
   const storiesGroup = storiesGroupState.data;
 

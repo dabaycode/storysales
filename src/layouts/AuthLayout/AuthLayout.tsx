@@ -1,7 +1,7 @@
 import React, { useCallback } from 'react';
 import cn from 'classnames';
 import { useHistory } from 'react-router-dom';
-import { Button } from '@components';
+import { Button, Logo } from '@components';
 import './AuthLayout.scss';
 
 type PropsType = {
@@ -26,6 +26,11 @@ export const AuthLayout = ({
 
   return (
     <div className={cn(`${CLASS_NAME}`)}>
+      <header className={cn(`${CLASS_NAME}__header`)}>
+        <a className={cn(`${CLASS_NAME}__header-link`)} href="/">
+          <Logo color="black" />
+        </a>
+      </header>
       <h2 className={cn(`${CLASS_NAME}__title`)}>{title}</h2>
       <section className={cn(`${CLASS_NAME}__content`)}>
         {withGoogle && (

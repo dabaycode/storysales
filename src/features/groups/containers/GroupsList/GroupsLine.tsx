@@ -1,0 +1,70 @@
+import React from 'react';
+import block from 'bem-cn';
+import { Link, useParams, useHistory, useLocation } from 'react-router-dom';
+import './GroupsLine.scss';
+import { useSelector } from 'react-redux';
+import { Icon, TabContainer, TabPane, GroupAvatar } from '@components';
+import { RootState, useAppDispatch } from '../../../../store';
+import { CreateGroupModal } from '../../../groupsListFeature/containers/CreateGroupModal/CreateGroupModal';
+import editorSlice from '../../../editorFeature/editorSlice';
+import { groupsListSlice, fetchGroupsList } from '../../../groupsListFeature/groupsListSlice';
+import { fetchStoriesGroup } from '../../../storiesGroupFeature/storiesGroupSlice';
+
+const b = block('GroupsLine');
+
+export const GroupsLine: React.FunctionComponent = (props) => {
+  const dispatch = useAppDispatch();
+  const history = useHistory();
+  const location = useLocation();
+  const appsState = useSelector((store: RootState) => store.appManager);
+  const groupsList = useSelector((store: RootState) => store.groupsList);
+
+  const { appId, groupId } = useParams<{ appId: string; groupId?: string }>();
+
+  const [isOpen, setOpen] = React.useState(false);
+
+  React.useEffect(() => {
+    dispatch(fetchGroupsList({ appId }));
+  }, [appId, dispatch]);
+
+  React.useEffect(() => {
+    if (!groupId && groupsList.groups.length > 0 && appId === groupsList.appId) {
+      history.push(`/dashboard/${appId}/stories/${groupsList.groups[0].id}`);
+    }
+
+    if (!groupId && groupsList.groups.length === 0 && appId === groupsList.appId) {
+      setOpen(true);
+    }
+  }, [appId, groupId, groupsList.appId, groupsList.groups, history]);
+
+  const handleOpenModal = () => setOpen(true);
+
+  const handleCloseModal = () => setOpen(false);
+
+  return (
+    <>
+      <div className={b({ showed: !!appId })}>
+        <div className={b('groupsList')}>
+          <button className={b('groupItem')} onClick={handleOpenModal}>
+            <span className={b('addGroup')}>
+              <Icon className={b('addGroupIcon').toString()} name="add" variant="editor" />
+            </span>
+            <div className={b('groupTitle')}>Add group</div>
+          </button>
+          {groupsList.status === 'loaded' &&
+            groupsList.groups.map((group) => (
+              <Link
+                className={b('groupItem')}
+                key={group.id}
+                to={`/dashboard/${appId}/stories/${group.id}`}
+              >
+                <GroupAvatar current={group.id === groupId} size="lg" src={group.image} />
+                <div className={b('groupTitle')}>{group.name}</div>
+              </Link>
+            ))}
+        </div>
+      </div>
+      <CreateGroupModal isOpen={isOpen} onClose={handleCloseModal} />
+    </>
+  );
+};

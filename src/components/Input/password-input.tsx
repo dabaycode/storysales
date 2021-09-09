@@ -1,12 +1,12 @@
 import React, { useState } from 'react';
-import { Input } from './input';
+import { OldInput } from './old-input';
 
 export const PasswordInput = ({ ...props }) => {
   const [show, setShow] = useState(false);
   const type = show ? 'text' : 'password';
 
   return (
-    <Input
+    <OldInput
       {...props}
       iconAction={() => setShow(!show)}
       iconActive={show}

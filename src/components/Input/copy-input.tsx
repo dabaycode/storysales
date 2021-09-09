@@ -1,5 +1,5 @@
 import React, { useState, createRef } from 'react';
-import { Input } from './input';
+import { OldInput } from './old-input';
 
 type PropsType = {
   color?: string;
@@ -22,7 +22,7 @@ export const CopyInput = ({ onlyIcon = false, iconPosition = 'right', ...props }
   };
 
   return (
-    <Input
+    <OldInput
       {...props}
       iconAction={copyToClipboard}
       iconName="copy"

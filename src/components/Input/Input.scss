@@ -1,0 +1,50 @@
+.Input {
+  position: relative;
+  display: block;
+  width: 100%;
+
+  &__input {
+    display: block;
+    width: 100%;
+    padding: 9px 12px;
+    border-radius: 8px;
+    font-size: 16px;
+    line-height: 20px;
+
+    &:focus {
+      border: 1px solid #FF00D0;
+    }
+
+    &_theme {
+      &_dark {
+        color: white;
+        background: #05051D;
+        border: 1px solid rgba(0, 0, 0, 0.11);
+      }
+
+      &_light {
+        color: #05051D;
+        background: #FFFFFF;
+        border: 1px solid #FFFFFF;
+        box-shadow: 0px 0px 4px rgba(0, 0, 0, 0.05);
+      }
+    }
+  }
+
+  &__rightControls {
+    position: absolute;
+    right: 4px;
+    top: 4px;
+  }
+
+  &__control {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border: none;
+    background: none;
+    width: 32px;
+    height: 32px;
+    opacity: 0.6;
+  }
+}

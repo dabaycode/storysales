@@ -14,4 +14,5 @@ export interface StoriesGroup extends StoriesGroupBase {
 
 export interface StoriesGroupState {
   data: StoriesGroup | null;
+  status: string;
 }

@@ -6,7 +6,7 @@ import { Button } from '@custom';
 export const NewPasswordForm = reduxForm({
   form: 'newPassword'
 })((props) => {
-  const { handleSubmit, submitting } = props;
+  const { handleSubmit, submitting, invalid, pristine } = props;
 
   return (
     <form onSubmit={handleSubmit}>
@@ -30,7 +30,12 @@ export const NewPasswordForm = reduxForm({
           validators.maxLength(256)
         ]}
       />
-      <Button block disabled={submitting} text="Update Password" type="submit" />
+      <Button
+        block
+        disabled={invalid || submitting || pristine}
+        text="Update Password"
+        type="submit"
+      />
     </form>
   );
 });

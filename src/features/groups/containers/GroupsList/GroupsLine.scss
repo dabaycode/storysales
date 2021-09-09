@@ -22,7 +22,24 @@
     padding: 0 10px;
     font-size: 14px;
     line-height: 17px;
-    color: white;
+    color: #FFFFFF;
+    text-decoration: none;
+
+    &:hover {
+      color: #FFFFFF;
+      text-decoration: none;
+    }
+
+    &:focus {
+      outline: none;
+    }
+  }
+
+  &__groupTitle {
+    margin-top: 8px;
+    font-size: 14px;
+    line-height: 17px;
+
   }
 
   &__addGroup {
@@ -31,7 +48,6 @@
     justify-content: center;
     width: 64px;
     height: 64px;
-    margin-bottom: 8px;
     border: none;
     border-radius: 50px;
     background: #FFFFFF;

@@ -1,9 +1,11 @@
 import { createAsyncThunk, createSlice, PayloadAction } from '@reduxjs/toolkit';
+import { API } from '@services';
 import { StoryStatus } from '../editorFeature/editorSlice';
 import { StoriesGroup, StoriesGroupState } from './types';
 
 const initialState: StoriesGroupState = {
-  data: null
+  data: null,
+  status: 'idle'
 };
 
 export const storiesGroupSlice = createSlice({
@@ -12,6 +14,10 @@ export const storiesGroupSlice = createSlice({
   reducers: {
     init: (state, action: PayloadAction<StoriesGroup>) => {
       state.data = action.payload;
+      state.status = 'loaded';
+    },
+    setStatus: (state, action: PayloadAction<string>) => {
+      state.status = action.payload;
     },
     changeStoryPosition: (state, action: PayloadAction<{ id: number; position: number }>) => {
       if (state.data !== null) {
@@ -41,16 +47,23 @@ export const storiesGroupSlice = createSlice({
 export const fetchStoriesGroup = createAsyncThunk(
   'storiesGroup/fetchStoriesGroup',
   async (params: { appId: string; groupId: string }, { dispatch }) => {
-    // TODO: Заменить
-    dispatch(
-      storiesGroupSlice.actions.init({
-        id: 'awdawdawd',
-        name: 'My group',
-        image: 'https://loremflickr.com/64/64',
-        stories: [],
-        startDate: new Date().getTime(),
-        endDate: new Date().getTime() + 1000 * 3600 * 24
-      })
-    );
+    dispatch(storiesGroupSlice.actions.setStatus('pending'));
+
+    const {
+      data: { data, error }
+    } = await API.groups.get(params);
+
+    if (data && !error) {
+      dispatch(
+        storiesGroupSlice.actions.init({
+          id: data.id,
+          name: data.title,
+          image: data.image_url,
+          stories: [],
+          startDate: data.startTime,
+          endDate: data.endTime
+        })
+      );
+    }
   }
 );

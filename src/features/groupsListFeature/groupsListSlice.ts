@@ -5,19 +5,28 @@ import { StoriesGroupBase } from '../storiesGroupFeature/types';
 interface State {
   groups: StoriesGroupBase[];
   current: StoriesGroupBase['id'] | null;
+  status: string;
+  appId: string | null;
 }
 
 const initialState: State = {
   groups: [],
-  current: null
+  current: null,
+  status: 'idle',
+  appId: null
 };
 
 export const groupsListSlice = createSlice({
   name: 'groupsList',
   initialState,
   reducers: {
-    init: (state, action: PayloadAction<StoriesGroupBase[]>) => {
-      state.groups = action.payload;
+    init: (state, action: PayloadAction<{ groups: StoriesGroupBase[]; appId: string }>) => {
+      state.groups = action.payload.groups;
+      state.appId = action.payload.appId;
+      state.status = 'loaded';
+    },
+    setStatus: (state, action: PayloadAction<string>) => {
+      state.status = action.payload;
     },
     create: (state, action: PayloadAction<StoriesGroupBase>) => {
       state.groups.push(action.payload);
@@ -57,17 +66,20 @@ export const fetchCreateGroup = createAsyncThunk(
 export const fetchGroupsList = createAsyncThunk(
   'groupsList/fetchGroupsList',
   async (params: { appId: string }, { dispatch }) => {
+    dispatch(groupsListSlice.actions.setStatus('pendind'));
+
     const { data } = await API.groups.getList(params);
 
     if (data.data && !data.error) {
       dispatch(
-        groupsListSlice.actions.init(
-          data.data.map((group: any) => ({
+        groupsListSlice.actions.init({
+          appId: params.appId,
+          groups: data.data.map((group: any) => ({
             id: group.id,
             name: group.title,
             image: group.image_url
           }))
-        )
+        })
       );
     }
   }

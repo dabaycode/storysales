@@ -4,7 +4,7 @@ import { Scrubber } from '@components';
 
 import './Input.scss';
 
-const CLASS_NAME = 'Input';
+const CLASS_NAME = 'OldInput';
 
 type PropsType = {
   id?: string;

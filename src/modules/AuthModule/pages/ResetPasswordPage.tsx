@@ -10,7 +10,7 @@ const ResetPasswordPage: React.FunctionComponent = (props) => {
   const history = useHistory();
 
   const handleSubmit: FormSubmitHandler = (data) => {
-    fetch('https://app.diffapp.link/api/v1/auth/reset-password', {
+    fetch('https://api.diffapp.link/api/v1/auth/reset-password', {
       method: 'post',
       body: JSON.stringify(data)
     })

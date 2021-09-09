@@ -3,7 +3,7 @@ import cn from 'classnames';
 import { Input as InputComponent } from 'reactstrap';
 import { InputType } from 'reactstrap/lib/Input';
 import { Icon } from '@components';
-import './input.scss';
+import './old-input.scss';
 
 export const colors = {
   BLACK: 'black',
@@ -36,7 +36,7 @@ type PropsType = {
   [key: string]: any;
 };
 
-export const Input = forwardRef(
+export const OldInput = forwardRef(
   (
     {
       fieldName = '',

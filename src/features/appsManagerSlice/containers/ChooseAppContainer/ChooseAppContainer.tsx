@@ -2,7 +2,7 @@ import React from 'react';
 import block from 'bem-cn';
 import './ChooseAppContainer.scss';
 import { useSelector } from 'react-redux';
-import { useHistory } from 'react-router-dom';
+import { useHistory, useParams } from 'react-router-dom';
 import { Select } from '@custom';
 import { Icon } from '@components';
 import { RootState, useAppDispatch } from '../../../../store';
@@ -11,15 +11,23 @@ import { CreateAppContainer } from '../CreateAppContainer/CreateAppContainer';
 
 const b = block('ChooseAppContainer');
 
-export const ChooseAppContainer: React.FunctionComponent = (props) => {
-  const state = useSelector((store: RootState) => store.appManager);
+export const ChooseAppContainer: React.FunctionComponent = () => {
   const history = useHistory();
+  const { appId } = useParams<{ appId: string }>();
+
+  const state = useSelector((store: RootState) => store.appManager);
   const dispatch = useAppDispatch();
-  const [modalIsOpen, toggleModal] = React.useState(state.appsList.length === 0);
+
+  const [modalIsOpen, toggleModal] = React.useState(
+    state.status === 'loaded' && state.appsList.length === 0
+  );
 
   React.useEffect(() => {
-    dispatch(fetchGetApps());
-  }, [dispatch, state.appsList.length]);
+    if (state.status === 'idle') dispatch(fetchGetApps());
+    if (state.status === 'loaded' && !state.appsList.find((app) => app.id === appId)) {
+      history.push(`/dashboard/${state.appsList[0].id}/stories`);
+    }
+  }, [appId, dispatch, history, state.appsList, state.status]);
 
   const handleOpenAppModal = () => toggleModal(true);
 
@@ -36,10 +44,13 @@ export const ChooseAppContainer: React.FunctionComponent = (props) => {
         <Select
           buttonClassName={b('select').toString()}
           fieldName="app"
-          options={state.appsList.map((app) => ({ id: app.id, label: app.name }))}
+          options={state.appsList.map((app) => ({
+            id: app.id,
+            label: app.name
+          }))}
           selected={{
-            id: state.current || 'unknown',
-            label: state.appsList.find((app) => app.id === state.current)?.name || 'unknown'
+            id: appId || 'unknown',
+            label: state.appsList.find((app) => app.id === appId)?.name || 'unknown'
           }}
           withArrow
           onChange={handleSelect}
