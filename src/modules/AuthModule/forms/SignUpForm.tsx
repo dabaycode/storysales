@@ -3,12 +3,23 @@ import { Field, reduxForm } from 'redux-form';
 import { CustomInput } from 'reactstrap';
 import { validators, renderField } from '@utils';
 import { Button } from '@custom';
-import { FormGroup } from '@components';
+import { FormGroup, Checkbox } from '@components';
+
+const signUpValidate = (values: any) => {
+  const errors: any = {};
+
+  if (!values.privacyPolicy) {
+    errors.privacyPolicy = 'Required field';
+  }
+
+  return errors;
+};
 
 export const SignUpForm = reduxForm({
-  form: 'signUp'
+  form: 'signUp',
+  validate: signUpValidate
 })((props) => {
-  const { handleSubmit, submitting } = props;
+  const { handleSubmit, submitting, invalid, pristine } = props;
 
   return (
     <form onSubmit={handleSubmit}>
@@ -38,15 +49,28 @@ export const SignUpForm = reduxForm({
           validators.maxLength(256)
         ]}
       />
-      <FormGroup>
-        <CustomInput
-          htmlFor="accept"
-          id="accept"
-          label="I accept Privacy Policy*"
-          type="checkbox"
-        />
-      </FormGroup>
-      <Button block disabled={submitting} text="Next" type="submit" />
+      <Field
+        component={({ name, input }: any) => (
+          <FormGroup>
+            <Checkbox
+              label={
+                <>
+                  I accept{' '}
+                  <a href="https://legal.storysdk.com/privacy-policy" target="_blank">
+                    Privacy Policy
+                  </a>
+                </>
+              }
+              name={name}
+              value={input.value}
+              onChange={input.onChange}
+            />
+          </FormGroup>
+        )}
+        name="privacyPolicy"
+        value={false}
+      />
+      <Button block disabled={invalid || submitting || pristine} text="Next" type="submit" />
     </form>
   );
 });

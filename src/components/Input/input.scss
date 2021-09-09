@@ -1,59 +1,50 @@
-.input-container {
-  --input-height: 2.5rem;
+.Input {
+  position: relative;
+  display: block;
+  width: 100%;
 
-  .input-input {
-    height: var(--input-height);
-    padding-left: .75rem;
-    padding-right: .75rem;
-    background: #05051D;
-    border: 1px solid #05051D;
-    color: #fff;
-    border-radius: 4px;
+  &__input {
+    display: block;
+    width: 100%;
+    padding: 9px 12px;
+    border-radius: 8px;
+    font-size: 16px;
+    line-height: 20px;
 
     &:focus {
-      box-shadow: 0 0 6px 0px #FF00D0 !important;
-      border: 1px solid #FF00D0 !important;
+      border: 1px solid #FF00D0;
     }
-  }
 
-  &.has-icon {
-    .input-icon-wrapper {
-      position: absolute;
-      top: 0;
-      bottom: 0;
-      min-width: var(--input-height);
-      height: var(--input-height);
+    &_theme {
+      &_dark {
+        color: white;
+        background: #05051D;
+        border: 1px solid rgba(0, 0, 0, 0.11);
+      }
 
-      &:focus {
-        outline: none;
+      &_light {
+        color: #05051D;
+        background: #FFFFFF;
+        border: 1px solid #FFFFFF;
+        box-shadow: 0px 0px 4px rgba(0, 0, 0, 0.05);
       }
     }
   }
 
-  &.input-icon-left {
-    .input-input {
-      padding-left: var(--input-height);
-    }
-
-    .input-icon-wrapper {
-      left: 0;
-    }
+  &__rightControls {
+    position: absolute;
+    right: 4px;
+    top: 4px;
   }
 
-  &.input-icon-right {
-    .input-input {
-      padding-right: var(--input-height);
-    }
-
-    .input-icon-wrapper {
-      right: 0;
-    }
-  }
-
-  &.is-textarea {
-    .input-input {
-      height: auto;
-      min-height: var(--input-height);
-    }
+  &__control {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border: none;
+    background: none;
+    width: 32px;
+    height: 32px;
+    opacity: 0.6;
   }
 }

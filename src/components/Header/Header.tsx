@@ -2,6 +2,7 @@ import React from 'react';
 import { Link, useHistory } from 'react-router-dom';
 import block from 'bem-cn';
 import { Icon, Logo } from '@components';
+import { Auth } from '@utils';
 import './Header.scss';
 import { Drop } from '@custom';
 
@@ -33,10 +34,10 @@ export const Header: React.FunctionComponent<Props> = (props) => {
       <div className={b('col', { right: true })}>
         <Drop
           control={
-            <button className={b('authControl')}>
-              User Name
+            <div className={b('authControl')}>
+              {Auth.user.fullName}
               <Icon name="chevron" />
-            </button>
+            </div>
           }
         >
           <div className={b('authDropdown')}>

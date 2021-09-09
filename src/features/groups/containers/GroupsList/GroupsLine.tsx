@@ -21,11 +21,21 @@ export const GroupsLine: React.FunctionComponent = (props) => {
 
   const { appId, groupId } = useParams<{ appId: string; groupId?: string }>();
 
-  const [isOpen, setOpen] = React.useState(!groupId);
+  const [isOpen, setOpen] = React.useState(false);
 
   React.useEffect(() => {
     dispatch(fetchGroupsList({ appId }));
   }, [appId, dispatch]);
+
+  React.useEffect(() => {
+    if (!groupId && groupsList.groups.length > 0 && appId === groupsList.appId) {
+      history.push(`/dashboard/${appId}/stories/${groupsList.groups[0].id}`);
+    }
+
+    if (!groupId && groupsList.groups.length === 0 && appId === groupsList.appId) {
+      setOpen(true);
+    }
+  }, [appId, groupId, groupsList.appId, groupsList.groups, history]);
 
   const handleOpenModal = () => setOpen(true);
 

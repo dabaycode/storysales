@@ -14,7 +14,7 @@ const SignInPage: React.FunctionComponent = (props) => {
   }
 
   const handleSubmit: FormSubmitHandler = (data) => {
-    fetch('https://app.diffapp.link/api/v1/auth/sign-in', {
+    fetch('https://api.diffapp.link/api/v1/auth/sign-in', {
       method: 'post',
       body: JSON.stringify(data)
     })
@@ -38,7 +38,7 @@ const SignInPage: React.FunctionComponent = (props) => {
           - <Link to="/help">Help</Link>
         </>
       }
-      title="Sign In to StorySDK"
+      title="Welcome back!"
     >
       <SignInForm onSubmit={handleSubmit} />
     </AuthLayout>

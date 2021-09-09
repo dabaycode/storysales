@@ -1,160 +1,61 @@
-import React, { useState, forwardRef, useCallback } from 'react';
-import cn from 'classnames';
-import { Input as InputComponent } from 'reactstrap';
-import { InputType } from 'reactstrap/lib/Input';
-import { Icon } from '@components';
-import './input.scss';
+import React from 'react';
+import block from 'bem-cn';
+import './Input.scss';
 
-export const colors = {
-  BLACK: 'black',
-  BLUE: 'blue',
-  WHITE: 'white'
-};
+const b = block('Input');
 
-type PropsType = {
-  fieldName?: string;
-  className?: string;
-  color?: string;
-  disabled?: boolean;
-  iconAction?: any;
-  iconActive?: boolean;
-  iconClassName?: string;
-  iconName?: string;
-  iconPosition?: string;
-  iconText?: string;
-  inputClassName?: string;
-  invalid?: boolean;
-  onChange?: (params: any) => void;
-  onClick?: () => void;
-  placeholder?: string;
-  required?: boolean;
-  size?: string;
-  text?: string;
-  type?: InputType;
-  value?: any;
-  inputProps?: object;
-  [key: string]: any;
-};
+interface Props {
+  input: Partial<React.InputHTMLAttributes<HTMLInputElement>>;
+  icon?: React.ReactNode;
+  controls?: React.ReactNode;
+  theme?: 'dark' | 'light';
+}
 
-export const Input = forwardRef(
-  (
-    {
-      fieldName = '',
-      className = '',
-      color = colors.BLACK,
-      disabled = false,
-      iconAction = null,
-      iconActive = false,
-      iconClassName = '',
-      iconName = '',
-      iconPosition = 'left',
-      iconText = '',
-      inputClassName = '',
-      invalid = false,
-      size = 'md',
-      type = 'text',
-      onChange = () => {},
-      inputProps,
-      ...props
-    }: PropsType,
-    ref: any
-  ) => {
-    const [focus, setFocus] = useState(false);
-    const hasIcon = !!iconName;
-    const hasIconText = !!iconText;
-    const hasIconClassName = !!iconClassName;
-    const valid = !invalid;
-    const isTextarea = type === 'textarea';
+const ViewPasswordIcon: React.FC = () => (
+  <svg fill="none" height="18" viewBox="0 0 18 18" width="18" xmlns="http://www.w3.org/2000/svg">
+    <g opacity="0.5">
+      <path
+        d="M9 3C5 3 2 7 1 9C2 11 5 15 9 15C13 15 16 11 17 9C16 7 13 3 9 3Z"
+        stroke="white"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        strokeWidth="2"
+      />
+      <path
+        clipRule="evenodd"
+        d="M9 12C10.6569 12 12 10.6569 12 9C12 7.34315 10.6569 6 9 6C7.34315 6 6 7.34315 6 9C6 10.6569 7.34315 12 9 12ZM10 9C10.5523 9 11 8.55228 11 8C11 7.44772 10.5523 7 10 7C9.44772 7 9 7.44772 9 8C9 8.55228 9.44772 9 10 9Z"
+        fill="white"
+        fillRule="evenodd"
+      />
+    </g>
+  </svg>
+);
 
-    const containerClasses = cn('input-container position-relative', className, {
-      'has-icon': hasIcon,
-      'is-textarea': isTextarea,
-      'input-icon-left': hasIcon && iconPosition === 'left',
-      'input-icon-right': hasIcon && iconPosition === 'right',
-      'input-md': size === 'md',
-      'opacity-50': disabled
-    });
+const Input: React.FC<Props> = (props) => {
+  const { input, icon, controls, theme } = props;
+  const { type, ...rest } = input;
 
-    const inputClasses = cn('input-input placeholder-opacity-50', inputClassName, {
-      'text-sm': size === 'md',
-      'bg-black': color === colors.BLACK,
-      'bg-blue': color === colors.BLUE,
-      'bg-white': color === colors.WHITE,
-      'placeholder-white text-white': [colors.BLACK].includes(color),
-      'placeholder-black text-gray-975': [colors.BLUE, colors.WHITE].includes(color),
-      'border-black': valid && color === colors.BLACK,
-      'border-blue': valid && color === colors.BLUE,
-      'border-white': valid && color === colors.WHITE,
-      'border-danger': invalid,
-      'border-primary': focus
-    });
+  const [stateType, setType] = React.useState(type);
+  const handleToggleType = () => setType(stateType === 'password' ? 'text' : 'password');
 
-    const iconWrapperClasses =
-      'input-icon-wrapper d-flex align-items-center justify-content-center';
-
-    const iconClasses = cn('input-icon', iconClassName, {
-      'text-white text-opacity-50':
-        !hasIconClassName && !iconActive && [colors.BLACK].includes(color),
-      'text-black text-opacity-50':
-        !hasIconClassName && !iconActive && [colors.BLUE, colors.WHITE].includes(color),
-      'text-primary text-opacity-50': !hasIconClassName && iconActive
-    });
-
-    const iconTextClasses = cn(
-      'input-icon-text text-sm font-weight-bold ml-0_375 mr-0_75',
-      iconClassName,
-      {
-        'text-white text-opacity-50':
-          !hasIconClassName && !iconActive && [colors.BLACK].includes(color),
-        'text-black text-opacity-50':
-          !hasIconClassName && !iconActive && [colors.BLUE, colors.WHITE].includes(color),
-        'text-primary text-opacity-50': !hasIconClassName && iconActive
-      }
-    );
-
-    const handleChange = useCallback(
-      (event) => {
-        onChange({ fieldName, value: event.target.value, event });
-      },
-      [fieldName, onChange]
-    );
-
-    const handleBlur = useCallback(() => setFocus(false), []);
-    const handleFocus = useCallback(() => setFocus(true), []);
-
-    return (
-      <div className={containerClasses}>
-        <InputComponent
-          autoFocus={focus}
-          className={inputClasses}
-          disabled={disabled}
-          ref={ref}
-          type={type}
-          onBlur={handleBlur}
-          onChange={handleChange}
-          onFocus={handleFocus}
-          {...props}
-          {...inputProps}
-        />
-        {hasIcon && iconAction && (
-          <span
-            className={iconWrapperClasses}
-            role="button"
-            tabIndex={0}
-            onClick={iconAction}
-            onKeyDown={iconAction}
-          >
-            <Icon className={iconClasses} name={iconName} />
-            {hasIconText && <span className={iconTextClasses}>{iconText}</span>}
-          </span>
-        )}
-        {hasIcon && !iconAction && (
-          <span className={iconWrapperClasses}>
-            <Icon className={iconClasses} name={iconName} />
-            {hasIconText && <span className={iconTextClasses}>{iconText}</span>}
-          </span>
+  return (
+    <div className={b({ theme })}>
+      {icon && <div className={b('leftIcon')}>{icon}</div>}
+      <input className={b('input', { theme })} type={stateType} {...rest} />
+      <div className={b('rightControls')}>
+        {controls}
+        {type === 'password' && (
+          <button className={b('control')} type="button" onClick={handleToggleType}>
+            <ViewPasswordIcon />
+          </button>
         )}
       </div>
-    );
-  }
-);
+    </div>
+  );
+};
+
+Input.defaultProps = {
+  theme: 'dark'
+};
+
+export default Input;

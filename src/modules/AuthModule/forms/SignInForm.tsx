@@ -6,7 +6,7 @@ import { Button } from '@custom';
 export const SignInForm = reduxForm({
   form: 'signIn'
 })((props) => {
-  const { handleSubmit, submitting } = props;
+  const { handleSubmit, submitting, invalid, pristine } = props;
 
   return (
     <form onSubmit={handleSubmit}>
@@ -24,7 +24,7 @@ export const SignInForm = reduxForm({
         type="password"
         validate={[validators.required]}
       />
-      <Button block disabled={submitting} text="Sign in" type="submit" />
+      <Button block disabled={invalid || submitting || pristine} text="Sign in" type="submit" />
     </form>
   );
 });

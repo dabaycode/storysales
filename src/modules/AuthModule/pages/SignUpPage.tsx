@@ -1,4 +1,5 @@
 import React from 'react';
+import axios from 'axios';
 // eslint-disable-next-line import/named
 import { FormSubmitHandler } from 'redux-form';
 import { Link, useHistory } from 'react-router-dom';
@@ -13,7 +14,7 @@ const SignUpPage: React.FunctionComponent = (props) => {
   }
 
   const handleSubmit: FormSubmitHandler = (data: any) => {
-    fetch('https://app.diffapp.link/api/v1/auth/sign-up', {
+    fetch('https://api.diffapp.link/api/v1/auth/sign-up', {
       method: 'post',
       body: JSON.stringify({
         ...data,
@@ -24,6 +25,9 @@ const SignUpPage: React.FunctionComponent = (props) => {
       .then((response) => {
         if (!response.error) {
           localStorage.setItem('auth', JSON.stringify(response));
+          axios.defaults.headers.common = {
+            Authorization: `Bearer ${response.access_token}`
+          };
           history.push('/dashboard');
         } else {
           alert('Ошибка авторизации');
@@ -35,12 +39,15 @@ const SignUpPage: React.FunctionComponent = (props) => {
     <AuthLayout
       footer={
         <>
-          <Link to="/signin">Sign In</Link> - <Link to="/help">Help</Link>
+          <Link to="/signin">Sign In</Link> -{' '}
+          <a href="https://docs.storysdk.com/" target="_blank">
+            Help
+          </a>
         </>
       }
-      title="Sign Up to StorySDK"
+      title="Nice to meet you! Create account now."
     >
-      <SignUpForm onSubmit={handleSubmit} />
+      <SignUpForm initialValues={{ privacyPolicy: true }} onSubmit={handleSubmit} />
     </AuthLayout>
   );
 };

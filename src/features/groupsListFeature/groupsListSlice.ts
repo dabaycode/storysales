@@ -6,20 +6,23 @@ interface State {
   groups: StoriesGroupBase[];
   current: StoriesGroupBase['id'] | null;
   status: string;
+  appId: string | null;
 }
 
 const initialState: State = {
   groups: [],
   current: null,
-  status: 'idle'
+  status: 'idle',
+  appId: null
 };
 
 export const groupsListSlice = createSlice({
   name: 'groupsList',
   initialState,
   reducers: {
-    init: (state, action: PayloadAction<StoriesGroupBase[]>) => {
-      state.groups = action.payload;
+    init: (state, action: PayloadAction<{ groups: StoriesGroupBase[]; appId: string }>) => {
+      state.groups = action.payload.groups;
+      state.appId = action.payload.appId;
       state.status = 'loaded';
     },
     setStatus: (state, action: PayloadAction<string>) => {
@@ -69,13 +72,14 @@ export const fetchGroupsList = createAsyncThunk(
 
     if (data.data && !data.error) {
       dispatch(
-        groupsListSlice.actions.init(
-          data.data.map((group: any) => ({
+        groupsListSlice.actions.init({
+          appId: params.appId,
+          groups: data.data.map((group: any) => ({
             id: group.id,
             name: group.title,
             image: group.image_url
           }))
-        )
+        })
       );
     }
   }

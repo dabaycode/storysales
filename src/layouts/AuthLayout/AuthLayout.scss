@@ -1,9 +1,17 @@
 .AuthLayout{
+    position: relative;
     height: 100vh;
     display: flex;
     align-items: center;
     justify-content: center;
     flex-direction: column;
+
+    &__header {
+        position: absolute;
+        top: 24px;
+        display: flex;
+        justify-content: center;
+    }
 
     &__title{
         margin-bottom: 20px;
@@ -30,6 +38,17 @@
     &__form-wrapper {}
 
     &__links {
+        margin-top: 20px;
         color: #05051D;
+
+        & a {
+            font-size: 16px;
+            line-height: 19px;
+            color: #05051D;
+
+            &:hover {
+                color: #05051D;
+            }
+        }
     } 
 }

@@ -20,10 +20,8 @@ export const StoriesTab: React.FunctionComponent = () => {
   const storiesGroupState = useSelector((state: RootState) => state.storiesGroup);
 
   React.useEffect(() => {
-    if (storiesGroupState.status === 'idle') {
-      dispatch(fetchStoriesGroup({ appId, groupId }));
-    }
-  }, [appId, dispatch, groupId, storiesGroupState.status]);
+    dispatch(fetchStoriesGroup({ appId, groupId }));
+  }, [appId, groupId, dispatch]);
 
   if (!storiesGroupState.data || storiesGroupState.status === 'pending') {
     return <div>loading...</div>;

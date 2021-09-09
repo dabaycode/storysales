@@ -2,7 +2,7 @@ import React, { memo, useCallback } from 'react';
 import cn from 'classnames';
 import './Input.scss';
 
-const CLASS_NAME = 'Input';
+const CLASS_NAME = 'EInput';
 
 type PropsType = {
   fieldName?: string;

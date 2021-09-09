@@ -13,7 +13,7 @@ const b = block('SettingsTab');
 
 export const SettingsTab = reduxForm({
   form: 'groupSettings'
-})(() => {
+})((props) => {
   const storiesGroupState = useSelector((state: RootState) => state.storiesGroup);
 
   const handleChange = () => {};
@@ -24,7 +24,7 @@ export const SettingsTab = reduxForm({
   const storiesGroup = storiesGroupState.data;
 
   return (
-    <div className={b()}>
+    <form className={b()}>
       <div className={b('formColumn')}>
         <div className={b('filedSet')}>
           <Typography styling="h5" tag="h5">
@@ -47,6 +47,6 @@ export const SettingsTab = reduxForm({
       <div className={b('controls')}>
         <Button color="pink" leftIcon={IconSave} text="Save settings" />
       </div>
-    </div>
+    </form>
   );
 });

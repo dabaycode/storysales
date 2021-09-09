@@ -17,7 +17,7 @@ export class Auth {
     return {
       user: {
         id: data.user.id,
-        fullName: data.user.fullName
+        fullName: data.user.full_name
       },
       accessToken: data.access_token,
       refreshToken: data.refresh_token,
