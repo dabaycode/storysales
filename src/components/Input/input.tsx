@@ -58,4 +58,4 @@ Input.defaultProps = {
   theme: 'dark'
 };
 
-export default Input;
+export { Input };

@@ -1,6 +1,6 @@
 import React from 'react';
 import { FormGroup, FormLabel } from '@components';
-import Input from '../components/Input/Input';
+import { Input } from '../components/Input/Input';
 
 export const renderField = ({ input, label, type, meta: { touched, error, warning } }: any) => (
   <FormGroup>
@@ -30,7 +30,7 @@ export const renderLightField = ({
     <Input input={{ ...input, type }} theme="light" />
     {touched &&
       ((error && (
-        <span style={{ fontSize: '12px', lineHeight: '18px', color: '#FF00D0' }}>{error}</span>
+        <span style={{ fontSize: '12px', lineHeight: '15px', color: '#FF00D0' }}>{error}</span>
       )) ||
         (warning && <span>{warning}</span>))}
   </FormGroup>
