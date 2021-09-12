@@ -2,11 +2,10 @@ import React from 'react';
 // eslint-disable-next-line import/named
 import { FormSubmitHandler } from 'redux-form';
 import { useHistory, Link } from 'react-router-dom';
+import { NewPasswordForm } from '@forms';
 import { AuthLayout } from '@layouts';
-import { SignInForm } from '../forms/SignInForm';
-import { NewPasswordForm } from '../forms/NewPasswordForm';
 
-const NewPasswordPage: React.FunctionComponent = (props) => {
+export const NewPasswordPage: React.FC = () => {
   const history = useHistory();
 
   const handleSubmit: FormSubmitHandler = (data) => {
@@ -19,8 +18,6 @@ const NewPasswordPage: React.FunctionComponent = (props) => {
         if (!response.error) {
           localStorage.setItem('auth', JSON.stringify(response));
           history.push('/dashboard');
-        } else {
-          alert('Ошибка авторизации');
         }
       });
   };
@@ -31,5 +28,3 @@ const NewPasswordPage: React.FunctionComponent = (props) => {
     </AuthLayout>
   );
 };
-
-export default NewPasswordPage;

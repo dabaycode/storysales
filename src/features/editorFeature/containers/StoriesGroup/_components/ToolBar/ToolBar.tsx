@@ -2,8 +2,8 @@ import React from 'react';
 import block from 'bem-cn';
 import './ToolBar.scss';
 import { useSelector } from 'react-redux';
+import { ColorPicker, ColorPickerChangeParamsType } from '@modules';
 import { Icon } from '@components';
-import { ColorPicker, ColorPickerChangeParamsType } from '@pages';
 import { RootState, useAppDispatch } from '../../../../../../store';
 import editorSlice from '../../../../editorSlice';
 

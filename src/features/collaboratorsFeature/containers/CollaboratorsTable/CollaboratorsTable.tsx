@@ -2,14 +2,7 @@ import React from 'react';
 import { useParams } from 'react-router-dom';
 import { useSelector } from 'react-redux';
 import { fetchCollaborators } from '@features';
-import {
-  Table,
-  TableHead,
-  TableRow,
-  TableBodyCell,
-  TableHeadCell,
-  TeamActionsDropdown
-} from '@components';
+import { Table, TableHead, TableRow, TableBodyCell, TableHeadCell } from '@components';
 import { RootState, useAppDispatch } from '../../../../store';
 
 export const CollaboratorsTable: React.FunctionComponent = () => {
@@ -38,9 +31,7 @@ export const CollaboratorsTable: React.FunctionComponent = () => {
           {collaborator.role}
         </div>
       </TableBodyCell>
-      <TableBodyCell>
-        <TeamActionsDropdown />
-      </TableBodyCell>
+      <TableBodyCell>...</TableBodyCell>
     </TableRow>
   ));
 

@@ -10,7 +10,7 @@ export const AuthWrapper: React.FunctionComponent = (props) => {
   const authStorageData = localStorage.getItem('auth');
 
   if (!authStorageData) {
-    history.push('/signin');
+    history.push('/');
   }
 
   // useEffect(() => {

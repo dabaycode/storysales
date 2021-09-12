@@ -2,11 +2,10 @@ import React from 'react';
 // eslint-disable-next-line import/named
 import { FormSubmitHandler } from 'redux-form';
 import { useHistory, Link } from 'react-router-dom';
+import { ResetPasswordForm } from '@forms';
 import { AuthLayout } from '@layouts';
-import { SignInForm } from '../forms/SignInForm';
-import { ResetPasswordForm } from '../forms/ResetPasswordForm';
 
-const ResetPasswordPage: React.FunctionComponent = (props) => {
+export const ResetPasswordPage: React.FC = () => {
   const history = useHistory();
 
   const handleSubmit: FormSubmitHandler = (data) => {
@@ -28,5 +27,3 @@ const ResetPasswordPage: React.FunctionComponent = (props) => {
     </AuthLayout>
   );
 };
-
-export default ResetPasswordPage;

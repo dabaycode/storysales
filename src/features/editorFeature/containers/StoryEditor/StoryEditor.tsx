@@ -6,7 +6,7 @@ import KeyboardEventHandler from 'react-keyboard-event-handler';
 import { RootState, useAppDispatch } from '../../../../store';
 import StoryObjectComponent from '../StoryObjectComponent/StoryObjectComponent';
 import editorSlice from '../../editorSlice';
-import { renderBackgroundStyles } from '../../../../pages/EditorPage/utils';
+import { renderBackgroundStyles } from '../../../../modules/EditorModule/utils';
 
 const b = block('StoryEditor');
 

@@ -1,0 +1,12 @@
+import React from 'react';
+import { Switch, Route } from 'react-router-dom';
+import { SignInPage, SignUpPage, NewPasswordPage, ResetPasswordPage } from './pages';
+
+export const AuthModule: React.FunctionComponent = () => (
+  <Switch>
+    <Route component={SignInPage} exact path="/" />
+    <Route component={SignUpPage} path="/signup" />
+    <Route component={ResetPasswordPage} path="/auth/reset-password" />
+    <Route component={NewPasswordPage} path="/auth/new-password" />
+  </Switch>
+);

@@ -25,6 +25,15 @@
       ],
       "@services": [
         "./services"
+      ],
+      "@forms": [
+        "./forms"
+      ],
+      "@modules": [
+        "./modules"
+      ],
+      "@store": [
+        "./store"
       ]
     }
   },

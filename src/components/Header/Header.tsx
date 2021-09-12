@@ -19,7 +19,7 @@ export const Header: React.FunctionComponent<Props> = (props) => {
 
   const handleLogout = () => {
     localStorage.removeItem('auth');
-    history.push('/signin');
+    history.push('/');
   };
 
   return (
