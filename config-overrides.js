@@ -10,6 +10,9 @@ module.exports = override(
     '@pages': path.resolve(__dirname, `./src/pages`),
     '@utils': path.resolve(__dirname, `./src/utils`),
     '@services': path.resolve(__dirname, `./src/services`),
-    '@features': path.resolve(__dirname, `./src/features`)
+    '@features': path.resolve(__dirname, `./src/features`),
+    '@forms': path.resolve(__dirname, `./src/forms`),
+    '@modules': path.resolve(__dirname, `./src/modules`),
+    '@store': path.resolve(__dirname, `./src/store`)
   })
 );

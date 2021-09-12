@@ -2,24 +2,23 @@ import React from 'react';
 import cn from 'classnames';
 import Moveable from 'react-moveable';
 import './StoryObjectComponent.scss';
+import { useAppDispatch } from '@store';
 import {
   EllipseWidget,
-  QuestionWidget,
   RectangleWidget,
   ClickMeWidgetControl,
   TalkAboutWidgetControl,
   TimerWidgetControl,
   GiphyWidgetControl,
   ChooseAnswerControl
-} from '@pages';
+} from '@modules';
 import { getArrayOfNumbers } from '@utils';
 import editorSlice, { StoryObject, StoryObjectType } from '../../editorSlice';
-import { useAppDispatch } from '../../../../store';
-import { TextWidgetControl } from '../../../../pages/EditorPage/_components/widgets/TextWidget/_components';
-import { SwipeUpWidgetControl } from '../../../../pages/EditorPage/_components/widgets/SwipeUpWidget/_components';
-import { SliderWidgetControl } from '../../../../pages/EditorPage/_components/widgets/SliderWidget/_components';
-import { QuestionWidgetControl } from '../../../../pages/EditorPage/_components/widgets/QuestionWidget/_components';
-import { EmojiReactionWidgetControl } from '../../../../pages/EditorPage/_components/widgets/EmojiReactionWidget';
+import { TextWidgetControl } from '../../../../modules/EditorModule/widgets/TextWidget/_components';
+import { SwipeUpWidgetControl } from '../../../../modules/EditorModule/widgets/SwipeUpWidget/_components';
+import { SliderWidgetControl } from '../../../../modules/EditorModule/widgets/SliderWidget/_components';
+import { QuestionWidgetControl } from '../../../../modules/EditorModule/widgets/QuestionWidget/_components';
+import { EmojiReactionWidgetControl } from '../../../../modules/EditorModule/widgets/EmojiReactionWidget';
 
 interface Props extends StoryObject {
   isSelected: boolean;

@@ -1,6 +1,6 @@
-import { BackgroundType } from '@pages';
+import { BackgroundType } from '@modules';
 import { StoryObject, StoryObjectType } from '../editorSlice';
-import { ShareLineIcon } from '../../../pages/EditorPage/_components/widgets/_components/MaterialIconsPicker/_components/MaterialIcons/icons';
+import { ShareLineIcon } from '../../../modules/EditorModule/widgets/_components/MaterialIconsPicker/_components/MaterialIcons/icons';
 
 const defaultBackground: BackgroundType = { type: 'color', value: '#5E50B5' };
 

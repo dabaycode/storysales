@@ -8,16 +8,16 @@ import {
   ShapeWidgetParamsType,
   TalkAboutWidgetSettings,
   TimerWidgetSettings
-} from '@pages';
+} from '@modules';
 import { getArrayOfNumbers } from '@utils';
 import { RootState, useAppDispatch } from '../../../../../../store';
 import editorSlice, { StoryObjectType } from '../../../../editorSlice';
-import { TextWidgetDropdown } from '../../../../../../pages/EditorPage/_components/widgets/TextWidget/_components';
-import { SwipeUpWidgetDropdown } from '../../../../../../pages/EditorPage/_components/widgets/SwipeUpWidget/_components';
-import { SliderWidgetDropdown } from '../../../../../../pages/EditorPage/_components/widgets/SliderWidget/_components';
-import { QuestionWidgetDropdown } from '../../../../../../pages/EditorPage/_components/widgets/QuestionWidget/_components';
-import { ClickMeWidgetSettings } from '../../../../../../pages/EditorPage/_components/widgets/ClickMeWidget/_components/ClickMeWidgetSettings';
-import { EmojiReactionWidgetSettings } from '../../../../../../pages/EditorPage/_components/widgets/EmojiReactionWidget';
+import { TextWidgetDropdown } from '../../../../../../modules/EditorModule/widgets/TextWidget/_components';
+import { SwipeUpWidgetDropdown } from '../../../../../../modules/EditorModule/widgets/SwipeUpWidget/_components';
+import { SliderWidgetDropdown } from '../../../../../../modules/EditorModule/widgets/SliderWidget/_components';
+import { QuestionWidgetDropdown } from '../../../../../../modules/EditorModule/widgets/QuestionWidget/_components';
+import { ClickMeWidgetSettings } from '../../../../../../modules/EditorModule/widgets/ClickMeWidget/_components/ClickMeWidgetSettings';
+import { EmojiReactionWidgetSettings } from '../../../../../../modules/EditorModule/widgets/EmojiReactionWidget';
 
 const b = block('WidgetPopup');
 

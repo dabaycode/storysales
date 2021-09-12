@@ -3,10 +3,10 @@ import axios from 'axios';
 // eslint-disable-next-line import/named
 import { FormSubmitHandler } from 'redux-form';
 import { Link, useHistory } from 'react-router-dom';
+import { SignUpForm } from '@forms';
 import { AuthLayout } from '@layouts';
-import { SignUpForm } from '../forms/SignUpForm';
 
-const SignUpPage: React.FunctionComponent = (props) => {
+export const SignUpPage: React.FunctionComponent = (props) => {
   const history = useHistory();
 
   if (localStorage.getItem('auth')) {
@@ -29,8 +29,6 @@ const SignUpPage: React.FunctionComponent = (props) => {
             Authorization: `Bearer ${response.access_token}`
           };
           history.push('/dashboard');
-        } else {
-          alert('Ошибка авторизации');
         }
       });
   };
@@ -39,10 +37,7 @@ const SignUpPage: React.FunctionComponent = (props) => {
     <AuthLayout
       footer={
         <>
-          <Link to="/signin">Sign In</Link> -{' '}
-          <a href="https://docs.storysdk.com/" target="_blank">
-            Help
-          </a>
+          <Link to="/signin">Sign In</Link> - <a href="https://docs.storysdk.com/">Help</a>
         </>
       }
       title="Nice to meet you! Create account now."
@@ -51,5 +46,3 @@ const SignUpPage: React.FunctionComponent = (props) => {
     </AuthLayout>
   );
 };
-
-export default SignUpPage;
