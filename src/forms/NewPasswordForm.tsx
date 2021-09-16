@@ -13,15 +13,17 @@ export const NewPasswordForm = reduxForm({
       <Field
         autoComplete="off"
         component={renderField}
-        label="Code from email"
+        label="Code from email*"
         name="code"
+        placeholder="Enter code"
         type="number"
         validate={[validators.required]}
       />
       <Field
         component={renderField}
-        label="New password"
+        label="New password*"
         name="password"
+        placeholder="Password"
         type="password"
         validate={[
           validators.required,

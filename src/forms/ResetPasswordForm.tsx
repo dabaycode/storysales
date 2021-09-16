@@ -12,8 +12,9 @@ export const ResetPasswordForm = reduxForm({
     <form onSubmit={handleSubmit}>
       <Field
         component={renderField}
-        label="Email"
+        label="Email*"
         name="email"
+        placeholder="Email"
         type="email"
         validate={[validators.required, validators.email]}
       />

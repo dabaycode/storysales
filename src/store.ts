@@ -5,11 +5,13 @@ import { collaboratorsSlice } from './features';
 import { groupsListSlice } from './features/groupsListFeature';
 import { appsManagerSlice } from './features/appsManagerSlice';
 import editorSlice from './features/editorFeature/editorSlice';
+import { userSlice } from './features/user';
 import { storiesGroupSlice } from './features/storiesGroupFeature/storiesGroupSlice';
 
 const store = configureStore({
   reducer: {
     form: reduxFormReducer,
+    user: userSlice.reducer,
     editor: editorSlice.reducer,
     appManager: appsManagerSlice.reducer,
     groupsList: groupsListSlice.reducer,

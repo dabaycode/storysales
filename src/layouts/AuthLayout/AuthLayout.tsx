@@ -6,10 +6,11 @@ import './AuthLayout.scss';
 
 type PropsType = {
   withGoogle?: boolean;
-  title: string;
+  title?: string;
   googleTitle?: string;
   footer: any;
   children: any;
+  template?: string;
 };
 
 const CLASS_NAME = 'AuthLayout';
@@ -19,10 +20,11 @@ export const AuthLayout = ({
   title = '',
   googleTitle = '',
   footer,
-  children
+  children,
+  template
 }: PropsType) => {
   const hadnleGoodle = useCallback(() => {}, []);
-  const history = useHistory();
+  // const history = useHistory();
 
   return (
     <div className={cn(`${CLASS_NAME}`)}>
@@ -31,21 +33,30 @@ export const AuthLayout = ({
           <Logo color="black" />
         </a>
       </header>
-      <h2 className={cn(`${CLASS_NAME}__title`)}>{title}</h2>
-      <section className={cn(`${CLASS_NAME}__content`)}>
-        {withGoogle && (
-          <div className={cn(`${CLASS_NAME}__google`)}>
-            <Button
-              block
-              color="white"
-              iconName="google"
-              text={googleTitle}
-              onClick={hadnleGoodle}
-            />
-          </div>
-        )}
-        <div className={cn(`${CLASS_NAME}__form-wrapper`)}>{children}</div>
-      </section>
+
+      {template === 'form' ? (
+        <>
+          <h2 className={cn(`${CLASS_NAME}__title`)}>{title}</h2>
+          <section className={cn(`${CLASS_NAME}__content`)}>
+            {withGoogle && (
+              <div className={cn(`${CLASS_NAME}__google`)}>
+                <Button
+                  block
+                  color="white"
+                  iconName="google"
+                  text={googleTitle}
+                  onClick={hadnleGoodle}
+                />
+              </div>
+            )}
+
+            <div className={cn(`${CLASS_NAME}__form-wrapper`)}>{children}</div>
+          </section>
+        </>
+      ) : (
+        <>{children}</>
+      )}
+
       <footer className={`${CLASS_NAME}__links`}>{footer}</footer>
     </div>
   );

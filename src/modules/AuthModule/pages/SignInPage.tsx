@@ -36,6 +36,7 @@ export const SignInPage: React.FunctionComponent = () => {
           - <Link to="/help">Help</Link>
         </>
       }
+      template="form"
       title="Welcome back!"
     >
       <SignInForm onSubmit={handleSubmit} />
