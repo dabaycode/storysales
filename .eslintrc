@@ -124,6 +124,10 @@
             "./src/components"
           ],
           [
+            "@hooks",
+            "./src/hooks"
+          ],
+          [
             "@custom",
             "./src/custom"
           ],
