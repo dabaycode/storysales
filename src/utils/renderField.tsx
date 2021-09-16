@@ -2,10 +2,16 @@ import React from 'react';
 import { FormGroup, FormLabel } from '@components';
 import { Input } from '../components/Input/Input';
 
-export const renderField = ({ input, label, type, meta: { touched, error, warning } }: any) => (
+export const renderField = ({
+  input,
+  label,
+  type,
+  placeholder,
+  meta: { touched, error, warning }
+}: any) => (
   <FormGroup>
     <FormLabel>{label}</FormLabel>
-    <Input input={{ ...input, type }} />
+    <Input input={{ ...input, type, placeholder }} />
     {touched &&
       ((error && (
         <div style={{ fontSize: '12px', lineHeight: '18px', color: '#FF00D0' }}>{error}</div>

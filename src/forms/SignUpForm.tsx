@@ -25,22 +25,25 @@ export const SignUpForm = reduxForm({
     <form onSubmit={handleSubmit}>
       <Field
         component={renderField}
-        label="Email"
+        label="Email*"
         name="email"
+        placeholder="Email"
         type="email"
         validate={[validators.required, validators.email]}
       />
       <Field
         component={renderField}
-        label="Full name"
+        label="Full name*"
         name="full_name"
+        placeholder="Full name"
         type="text"
         validate={[validators.required]}
       />
       <Field
         component={renderField}
-        label="Password"
+        label="Password*"
         name="password"
+        placeholder="Password"
         type="password"
         validate={[
           validators.required,
@@ -56,9 +59,15 @@ export const SignUpForm = reduxForm({
               label={
                 <>
                   I accept{' '}
-                  <a href="https://legal.storysdk.com/privacy-policy" target="_blank">
+                  <a
+                    href="https://legal.storysdk.com/privacy-policy"
+                    rel="noreferrer"
+                    style={{ textDecoration: 'underline' }}
+                    target="_blank"
+                  >
                     Privacy Policy
                   </a>
+                  *
                 </>
               }
               name={name}

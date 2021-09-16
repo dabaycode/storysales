@@ -1,0 +1,21 @@
+.AuthPageMessage {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    &__icon {
+        margin-bottom: 24px;
+    }
+
+    &__btn {
+        max-width: 366px;
+        margin-bottom: 19px;
+    }
+    
+    &__timer-text {
+        font-size: 16px;
+        line-height: 19px;
+        color: #05051D;
+        margin-bottom: 4px;
+    }
+}

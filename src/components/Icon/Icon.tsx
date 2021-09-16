@@ -46,7 +46,8 @@ import {
   IconAlignCenter,
   IconAlignRight,
   IconChevronDown,
-  IconBack
+  IconBack,
+  IconSuccessCircle
 } from './icons/index';
 
 const icons: any = {
@@ -77,7 +78,8 @@ const icons: any = {
   caret: IconCaret,
   tool: IconTool,
   save: IconSave,
-  check: IconCheckCircle
+  check: IconCheckCircle,
+  'circle-success': IconSuccessCircle
 };
 
 const flagIcons: any = {

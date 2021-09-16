@@ -23,7 +23,7 @@ export const NewPasswordPage: React.FC = () => {
   };
 
   return (
-    <AuthLayout footer={<Link to="/signin">Back to Login</Link>} title="New Password">
+    <AuthLayout footer={<Link to="/">Back to Login</Link>} template="form" title="New Password">
       <NewPasswordForm onSubmit={handleSubmit} />
     </AuthLayout>
   );

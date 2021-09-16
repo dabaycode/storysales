@@ -12,15 +12,17 @@ export const SignInForm = reduxForm({
     <form onSubmit={handleSubmit}>
       <Field
         component={renderField}
-        label="Email"
+        label="Email*"
         name="email"
+        placeholder="Email"
         type="email"
         validate={[validators.required, validators.email]}
       />
       <Field
         component={renderField}
-        label="Password"
+        label="Password*"
         name="password"
+        placeholder="Password"
         type="password"
         validate={[validators.required]}
       />

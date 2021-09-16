@@ -5,9 +5,12 @@ import { FormSubmitHandler } from 'redux-form';
 import { Link, useHistory } from 'react-router-dom';
 import { SignUpForm } from '@forms';
 import { AuthLayout } from '@layouts';
+import { RootState, useAppDispatch } from '../../../store';
+import { userSlice } from '../../../features/user';
 
 export const SignUpPage: React.FunctionComponent = (props) => {
   const history = useHistory();
+  const dispatch = useAppDispatch();
 
   if (localStorage.getItem('auth')) {
     history.push('/dashboard');
@@ -24,11 +27,13 @@ export const SignUpPage: React.FunctionComponent = (props) => {
       .then((r) => r.json())
       .then((response) => {
         if (!response.error) {
-          localStorage.setItem('auth', JSON.stringify(response));
-          axios.defaults.headers.common = {
-            Authorization: `Bearer ${response.access_token}`
-          };
-          history.push('/dashboard');
+          dispatch(userSlice.actions.setEmail(data.email));
+
+          // localStorage.setItem('auth', JSON.stringify(response));
+          // axios.defaults.headers.common = {
+          //   Authorization: `Bearer ${response.access_token}`
+          // };
+          history.push('/confirm');
         }
       });
   };
@@ -37,9 +42,10 @@ export const SignUpPage: React.FunctionComponent = (props) => {
     <AuthLayout
       footer={
         <>
-          <Link to="/signin">Sign In</Link> - <a href="https://docs.storysdk.com/">Help</a>
+          <Link to="/">Sign In</Link> - <a href="https://docs.storysdk.com/">Help</a>
         </>
       }
+      template="form"
       title="Nice to meet you! Create account now."
     >
       <SignUpForm initialValues={{ privacyPolicy: true }} onSubmit={handleSubmit} />

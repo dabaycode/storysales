@@ -22,7 +22,7 @@ export const ResetPasswordPage: React.FC = () => {
   };
 
   return (
-    <AuthLayout footer={<Link to="/signin">Back to Login</Link>} title="Reset Password">
+    <AuthLayout footer={<Link to="/">Back to Login</Link>} template="form" title="Reset Password">
       <ResetPasswordForm onSubmit={handleSubmit} />
     </AuthLayout>
   );
