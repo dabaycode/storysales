@@ -1,0 +1,76 @@
+import React, { useState, useRef } from 'react';
+import cn from 'classnames';
+import block from 'bem-cn';
+import { Icon } from '@components';
+
+import './DropArea.scss';
+
+type PropTypes = {
+  className?: string;
+  handleFileChange: (params: any) => void;
+  currentImage: string | ArrayBuffer | null;
+};
+
+export const DropArea: React.FunctionComponent<PropTypes> = ({
+  className,
+  handleFileChange,
+  currentImage
+}) => {
+  const b = block('DropArea');
+  const [isHighligted, setHighligted] = useState<boolean>(false);
+  const imageInputRef = useRef<HTMLInputElement>(null);
+
+  const dropHandler = (e: any) => {
+    e.preventDefault();
+    e.stopPropagation();
+
+    setHighligted(false);
+
+    const dt = e.dataTransfer;
+    const files = dt.files;
+
+    handleFileChange(files);
+  };
+
+  const inputChangeHandler = () => {
+    if (imageInputRef.current) {
+      const files = imageInputRef.current.files;
+
+      if (files && files.length) {
+        handleFileChange(files);
+      }
+    }
+  };
+
+  const onClick = () => {
+    if (imageInputRef.current) {
+      imageInputRef.current.click();
+    }
+  };
+
+  return (
+    <div
+      className={cn(`${b({ highligted: isHighligted })}`, className)}
+      role="button"
+      tabIndex={0}
+      onClick={onClick}
+      onDragEnter={() => setHighligted(true)}
+      onDragLeave={() => setHighligted(false)}
+      onDragOver={() => setHighligted(true)}
+      onDrop={dropHandler}
+      onKeyDown={onClick}
+    >
+      <Icon className={`${b('icon')}`} name="img" />
+
+      <input
+        accept="image/jpeg,image/png,image/gif,image/webp"
+        hidden
+        ref={imageInputRef}
+        type="file"
+        onChange={inputChangeHandler}
+      />
+
+      {currentImage && <img className={b('image')} src={currentImage as string} />}
+    </div>
+  );
+};

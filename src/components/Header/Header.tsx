@@ -1,6 +1,7 @@
 import React from 'react';
 import { Link, useHistory } from 'react-router-dom';
 import block from 'bem-cn';
+import cn from 'classnames';
 import { Icon, Logo } from '@components';
 import { Auth } from '@utils';
 import './Header.scss';
@@ -9,12 +10,14 @@ import { Drop } from '@custom';
 type Props = {
   leftNav?: React.ReactElement;
   centerNav?: React.ReactElement;
+  className?: string;
+  withLogo?: boolean;
 };
 
 const b = block('Header');
 
 export const Header: React.FunctionComponent<Props> = (props) => {
-  const { leftNav, centerNav } = props;
+  const { leftNav, centerNav, className, withLogo = true } = props;
   const history = useHistory();
 
   const handleLogout = () => {
@@ -23,11 +26,13 @@ export const Header: React.FunctionComponent<Props> = (props) => {
   };
 
   return (
-    <header className={b()}>
+    <header className={cn(b(), className)}>
       <div className={b('col')}>
-        <Link className={b('brand')} to="/">
-          <Logo />
-        </Link>
+        {withLogo && (
+          <Link className={b('brand')} to="/">
+            <Logo />
+          </Link>
+        )}
         <div className={b('nav')}>{leftNav}</div>
       </div>
       <div className={b('col', { centered: true })}>{centerNav}</div>
@@ -36,14 +41,24 @@ export const Header: React.FunctionComponent<Props> = (props) => {
           control={
             <div className={b('authControl')}>
               {Auth.user.fullName}
-              <Icon name="chevron" />
+              <Icon className={`${b('authControlIcon')}`} name="select-arrow" />
             </div>
           }
+          isRight
         >
-          <div className={b('authDropdown')}>
-            <button className={b('logout')} onClick={handleLogout}>
+          <div className={cn('SelectDropdown', `${b('authControlDropdown')}`)}>
+            <Link className={b('authControlDropdownItem')} to="/account/settings">
+              Account Settings
+            </Link>
+            <div
+              className={b('authControlDropdownItem')}
+              role="button"
+              tabIndex={-1}
+              onClick={handleLogout}
+              onKeyDown={handleLogout}
+            >
               Logout
-            </button>
+            </div>
           </div>
         </Drop>
       </div>

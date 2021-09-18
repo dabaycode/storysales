@@ -1,0 +1,44 @@
+@import 'src/variables.scss';
+
+.AppSideNav {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  background-color: map-get($theme-colors, 'black');
+  padding-top: 12px;
+
+  &__link {
+    display: flex;
+    align-items: center;
+    color: map-get($theme-colors, 'white');
+    text-decoration: none;
+    text-transform: uppercase;
+    font-size: 12px;
+    line-height: 15px;
+    padding: 20px 16px;
+
+    &:hover {
+      text-decoration: none;
+      color: map-get($theme-colors, 'white');
+    }
+  
+    &:focus {
+      outline: none;
+    }
+
+    &_current {
+      background: $pink;
+    }
+  }
+
+  &__icon {
+    width: 18px;
+    height: auto;
+    margin-right: 6px;
+  }
+
+  &__brand {
+    padding-left: 30px;
+    margin-bottom: 52px;
+  }
+}

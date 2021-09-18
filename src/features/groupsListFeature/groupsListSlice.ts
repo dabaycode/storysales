@@ -1,5 +1,6 @@
 import { createAsyncThunk, createSlice, PayloadAction } from '@reduxjs/toolkit';
 import { API } from '@services';
+import { any } from 'prop-types';
 import { StoriesGroupBase } from '../storiesGroupFeature/types';
 
 interface State {
@@ -48,7 +49,7 @@ export const groupsListSlice = createSlice({
 
 export const fetchCreateGroup = createAsyncThunk(
   'groupsList/fetchCreateGroup',
-  async (params: { name: string; image: File; appId: string }, { dispatch }) => {
+  async (params: { name: string; image: any; appId: string }, { dispatch }) => {
     const { data } = await API.groups.create(params);
 
     if (data.data && !data.error) {

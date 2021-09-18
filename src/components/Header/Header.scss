@@ -1,3 +1,5 @@
+@import 'src/variables.scss';
+
 .Header {
   display: flex;
   justify-content: space-between;
@@ -29,24 +31,75 @@
     align-items: center;
     height: 40px;
     padding: 0 12px;
-    background: #05051D;
+    background: map-get($theme-colors, 'grey');
     border: none;
     border-radius: 8px;
-    color: white;
+    color: #FFFFFF;
     font-weight: 500;
     font-size: 12px;
     line-height: 15px;
     text-transform: uppercase;
 
     &:hover {
-      background: #18182E;
+      background: map-get($theme-colors, 'grey');
     }
+  }
+
+  &__authControlDropdown {
+    align-items: flex-start !important;
+    height: auto !important;
+  }
+
+  &__authControlIcon {
+    margin-left: 12px;
   }
 
   &__authDropdown {
     width: 200px;
     background: #18182E;
-    border: 1px solid #05051D;
+    border: 1px solid  map-get($theme-colors, 'black');
     border-radius: 8px;
+  }
+
+  &__logout {
+    background: transparent;
+    outline: none;
+    appearance: none;
+    border: 0;
+    color: #FFFFFF;
+    font-size: 12px;
+    line-height: 15px;
+  }
+
+  &__authControlDropdownItem {
+    color: #FFFFFF;
+    padding: 12px;
+    cursor: pointer;
+    width: 100%;
+    font-size: 12px;
+    line-height: 15px;
+    display: block;
+    text-decoration: none;
+
+
+    &:first-child {
+      border-top-left-radius: 8px;
+      border-top-right-radius: 8px;
+    }
+
+    &:last-child {
+      border-bottom-left-radius: 8px;
+      border-bottom-right-radius: 8px;
+    }
+
+    &:hover, &:focus {
+      background-color: $pink;
+      color: #FFFFFF;
+      text-decoration: none;
+    }
+
+    &:visited {
+      color: #FFFFFF;
+    }
   }
 }

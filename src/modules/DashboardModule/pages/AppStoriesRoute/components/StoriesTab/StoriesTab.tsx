@@ -20,11 +20,17 @@ export const StoriesTab: React.FunctionComponent = () => {
   const storiesGroupState = useSelector((state: RootState) => state.storiesGroup);
 
   React.useEffect(() => {
-    dispatch(fetchStoriesGroup({ appId, groupId }));
+    if (groupId) {
+      dispatch(fetchStoriesGroup({ appId, groupId }));
+    }
   }, [appId, groupId, dispatch]);
 
-  if (!storiesGroupState.data || storiesGroupState.status === 'pending') {
-    return <div>loading...</div>;
+  if (storiesGroupState.status === 'pending') {
+    return <div>Loading...</div>;
+  }
+
+  if (!storiesGroupState.data) {
+    return <div>No stories to display</div>;
   }
   const storiesGroup = storiesGroupState.data;
 
