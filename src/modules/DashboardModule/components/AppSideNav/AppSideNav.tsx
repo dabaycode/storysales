@@ -3,6 +3,7 @@ import { Link, useLocation } from 'react-router-dom';
 import block from 'bem-cn';
 import cn from 'classnames';
 import './AppSideNav.scss';
+import { Logo } from '@components';
 
 const b = block('AppSideNav');
 
@@ -96,6 +97,9 @@ export const AppSideNav: React.FunctionComponent<Props> = (props) => {
 
   return (
     <nav className={cn(b(), className)}>
+      <Link className={b('brand')} to="/">
+        <Logo className={b('logo')} />
+      </Link>
       <Link
         className={b('link', {
           current: tab === 'stories'

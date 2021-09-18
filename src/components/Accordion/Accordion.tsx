@@ -1,5 +1,6 @@
 import React from 'react';
 import block from 'bem-cn';
+import cn from 'classnames';
 import './Accordion.scss';
 import { CustomInput } from 'reactstrap';
 import { Icon, Input, SwitchButton } from '@components';
@@ -32,11 +33,19 @@ export const Accordion: React.FunctionComponent<Props> = (props) => {
         onClick={toggleSwitch ? () => {} : handleToggle}
       >
         <div className={b('titleColumn')}>
-          {icon && <Icon className={b('icon').toString()} name={icon} />}
+          {icon && (
+            <Icon className={cn(b('icon').toString(), `${b(`icon_${icon}`)}`)} name={icon} />
+          )}
           <div className={b('title')}>{title}</div>
         </div>
         {toggleSwitch && (
-          <CustomInput bsSize="lg" id={`accordion_${title}`} type="switch" onClick={handleToggle} />
+          <CustomInput
+            bsSize="lg"
+            className={`${b('switch')}`}
+            id={`accordion_${title.replace(/\s/g, '')}`}
+            type="switch"
+            onClick={handleToggle}
+          />
         )}
       </div>
       <div className={b('body', { showed: isShowed })}>{children}</div>

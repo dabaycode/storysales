@@ -1,11 +1,13 @@
+@import 'src/variables.scss';
+
 .SelectDropdown {
   display: flex;
   align-items: center;
   flex-direction: column;
   width: 200px;
   height: 200px;
-  background: #18182E;
-  border: 1px solid #05051D;
+  background-color: map-get($theme-colors, 'black');
+  border: 1px solid map-get($theme-colors, 'black');
   box-sizing: border-box;
   overflow-y: auto;
   border-radius: 8px;

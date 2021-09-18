@@ -1,3 +1,5 @@
+@import 'src/variables.scss';
+
 .Accordion {
   border: 1px solid #05051D;
   border-radius: 8px;
@@ -26,6 +28,14 @@
   &__icon {
     width: 18px;
     margin-right: 5px;
+
+    &_apple {
+      fill: #FFFFFF;
+    }
+
+    &_android {
+      fill: #32DE84;
+    }
   }
 
   &__body {
@@ -35,5 +45,38 @@
     &_showed {
       display: block;
     }
+  }
+
+  &__switch {
+    .custom-control-label {
+      cursor: pointer;
+      &::before {
+        background-color: map-get($theme-colors, 'black');
+        border-radius: 17px;
+        border: none;
+        width: 36px;
+        height: 24px;
+        top: 0;
+      }
+      
+      &::after {
+        width: 20px;
+        height: 20px;
+        background-color: map-get($theme-colors, 'white');
+        border-radius: 50%;
+        top: 2px;
+      }
+    }
+
+    .custom-control-input ~ .custom-control-label::before {
+      box-shadow: none;
+    }
+
+    .custom-control-input:checked ~ .custom-control-label::before {
+      color: #fff;
+      border-color: transparent;
+      background-color: $pink;
+    }
+ 
   }
 }

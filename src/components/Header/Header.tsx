@@ -11,12 +11,13 @@ type Props = {
   leftNav?: React.ReactElement;
   centerNav?: React.ReactElement;
   className?: string;
+  withLogo?: boolean;
 };
 
 const b = block('Header');
 
 export const Header: React.FunctionComponent<Props> = (props) => {
-  const { leftNav, centerNav, className } = props;
+  const { leftNav, centerNav, className, withLogo = true } = props;
   const history = useHistory();
 
   const handleLogout = () => {
@@ -27,9 +28,11 @@ export const Header: React.FunctionComponent<Props> = (props) => {
   return (
     <header className={cn(b(), className)}>
       <div className={b('col')}>
-        <Link className={b('brand')} to="/">
-          <Logo />
-        </Link>
+        {withLogo && (
+          <Link className={b('brand')} to="/">
+            <Logo />
+          </Link>
+        )}
         <div className={b('nav')}>{leftNav}</div>
       </div>
       <div className={b('col', { centered: true })}>{centerNav}</div>

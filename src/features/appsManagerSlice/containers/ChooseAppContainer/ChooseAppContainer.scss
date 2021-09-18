@@ -1,3 +1,5 @@
+@import 'src/variables.scss';
+
 .ChooseAppContainer {
   display: flex;
   align-items: center;
@@ -7,6 +9,7 @@
     border: none;
     border-radius: 8px!important;
     padding: 13px 12px!important;
+    padding-right: 18px !important;
     width: 180px;
   }
 
@@ -17,7 +20,7 @@
     padding: 0 12px;
     width: 180px;
     height: 40px;
-    background: #18182E;
+    background-color: map-get($theme-colors, 'black');
     border: none;
     border-radius: 8px;
     color: #FFFFFF;
@@ -36,11 +39,11 @@
     justify-content: center;
     align-items: center;
     margin-left: -6px;
-    margin-right: 10px;
-    width: 28px;
-    height: 28px;
+    margin-right: 6px;
+    width: 24px;
+    height: 24px;
     border-radius: 50px;
-    background: #05051D;
+    background-color: $pink;
   }
 
   &__chevronIcon {

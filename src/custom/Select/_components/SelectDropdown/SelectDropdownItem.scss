@@ -1,6 +1,8 @@
+@import 'src/variables.scss';
+
 .SelectDropdownItem {
   align-items: center;
-  background: #18182E;
+  background: map-get($theme-colors, 'black');
   border: none;
   box-sizing: border-box;
   color: #fff;
@@ -11,6 +13,6 @@
   line-height: 14px;
 
   &--active {
-    background-color: #FF00D0;
+    background-color: $pink;
   }
 }
