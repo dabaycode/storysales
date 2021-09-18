@@ -18,3 +18,4 @@ export * from './ButtonsGroup';
 export * from './Typography';
 export * from './Scrubber';
 export * from './Checkbox';
+export * from './DropArea';

@@ -1,10 +1,11 @@
-import React from 'react';
+import React, { useState } from 'react';
 import block from 'bem-cn';
 import { useParams } from 'react-router-dom';
-import { FormGroup, FormLabel, Input, Modal, ModalTitle } from '@components';
+import { FormGroup, FormLabel, Input, Modal, ModalTitle, DropArea } from '@components';
 import { Button } from '@custom';
 import { fetchCreateGroup } from '../../groupsListSlice';
 import { useAppDispatch } from '../../../../store';
+import './CreateGroupModal.scss';
 
 const b = block('CreateGroupModal');
 
@@ -25,13 +26,14 @@ const initialState: State = {
 
 export const CreateGroupModal: React.FunctionComponent<Props> = (props) => {
   const { isOpen, onClose } = props;
-  const imageInputRef = React.useRef<HTMLInputElement>(null);
+  const imageFiles = React.useRef<File[] | null>(null);
   const dispatch = useAppDispatch();
   const { appId } = useParams<{ appId: string }>();
 
   // region form
   const [buttonDisabled, setButtonDisabled] = React.useState(true);
   const [groupForm, setGroupForm] = React.useState(initialState);
+  const [image, setImage] = useState<string | ArrayBuffer | null>(null);
 
   React.useEffect(() => {
     if (groupForm.name.trim().length !== 0) {
@@ -46,17 +48,27 @@ export const CreateGroupModal: React.FunctionComponent<Props> = (props) => {
   };
 
   const handleCreateGroup = () => {
-    if (imageInputRef.current && imageInputRef.current.files) {
-      dispatch(
-        fetchCreateGroup({
-          appId,
-          name: groupForm.name,
-          image: imageInputRef.current.files[0]
-        })
-      );
-      setGroupForm(initialState);
-      onClose();
-    }
+    dispatch(
+      fetchCreateGroup({
+        appId,
+        name: groupForm.name,
+        image: imageFiles.current ? imageFiles.current[0] : null
+      })
+    );
+    setGroupForm(initialState);
+    onClose();
+  };
+
+  const handleFileChange = (files: File[]) => {
+    imageFiles.current = files;
+
+    const reader = new FileReader();
+
+    reader.readAsDataURL(files[0]);
+
+    reader.onload = function () {
+      setImage(reader.result);
+    };
   };
   // endregion
 
@@ -64,7 +76,11 @@ export const CreateGroupModal: React.FunctionComponent<Props> = (props) => {
     <Modal isOpen={isOpen} onClose={onClose}>
       <div className={b()}>
         <ModalTitle centered>Add new story group</ModalTitle>
-        <input ref={imageInputRef} type="file" />
+        <DropArea
+          className={`${b('drop-area')}`}
+          currentImage={image}
+          handleFileChange={handleFileChange}
+        />
         <FormGroup>
           <FormLabel required>Group name</FormLabel>
           <Input
@@ -74,7 +90,7 @@ export const CreateGroupModal: React.FunctionComponent<Props> = (props) => {
             onChange={handleChangeName}
           />
         </FormGroup>
-        <Button disabled={buttonDisabled} text="Add group" onClick={handleCreateGroup} />
+        <Button block disabled={buttonDisabled} text="Add group" onClick={handleCreateGroup} />
       </div>
     </Modal>
   );
