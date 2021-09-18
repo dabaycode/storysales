@@ -1,3 +1,19 @@
 .DashboardLayout {
+    display: grid;
+    grid-template-areas: "header header"
+                         "nav content";    
 
+    grid-template-columns: 220px 1fr;
+
+    &__header {
+        grid-area: header;
+    }
+
+    &__content {
+        grid-area: content;
+    }
+
+    &__side-nav {
+        grid-area: nav;
+    }
 }

@@ -5,6 +5,7 @@ import { useParams } from 'react-router-dom';
 import { useSelector } from 'react-redux';
 import { Header } from '@components';
 import { AppHeaderNav } from '../AppHeaderNav/AppHeaderNav';
+import { AppSideNav } from '../AppSideNav/AppSideNav';
 import { ChooseAppContainer } from '../../../../features/appsManagerSlice/containers/ChooseAppContainer/ChooseAppContainer';
 import { RootState } from '../../../../store';
 
@@ -19,11 +20,9 @@ export const DashboardLayout: React.FunctionComponent<Props> = (props) => {
 
   return (
     <div className={b()}>
-      <Header
-        centerNav={appId ? <AppHeaderNav appId={appId} /> : undefined}
-        leftNav={<ChooseAppContainer />}
-      />
-      {children}
+      <Header className={`${b('header')}`} leftNav={<ChooseAppContainer />} />
+      <AppSideNav appId={appId} className={`${b('side-nav')}`} />
+      <section className={b('content')}>{children}</section>
     </div>
   );
 };

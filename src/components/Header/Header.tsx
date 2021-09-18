@@ -1,6 +1,7 @@
 import React from 'react';
 import { Link, useHistory } from 'react-router-dom';
 import block from 'bem-cn';
+import cn from 'classnames';
 import { Icon, Logo } from '@components';
 import { Auth } from '@utils';
 import './Header.scss';
@@ -9,12 +10,13 @@ import { Drop } from '@custom';
 type Props = {
   leftNav?: React.ReactElement;
   centerNav?: React.ReactElement;
+  className?: string;
 };
 
 const b = block('Header');
 
 export const Header: React.FunctionComponent<Props> = (props) => {
-  const { leftNav, centerNav } = props;
+  const { leftNav, centerNav, className } = props;
   const history = useHistory();
 
   const handleLogout = () => {
@@ -23,7 +25,7 @@ export const Header: React.FunctionComponent<Props> = (props) => {
   };
 
   return (
-    <header className={b()}>
+    <header className={cn(b(), className)}>
       <div className={b('col')}>
         <Link className={b('brand')} to="/">
           <Logo />

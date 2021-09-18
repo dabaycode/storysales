@@ -16,11 +16,11 @@ export const ConfirmEmailPage: React.FunctionComponent = () => {
   const [isSending, setSending] = useState(false);
 
   useEffect(() => {
-    // if (localStorage.getItem('auth')) {
-    //   history.push('/dashboard');
-    // } else if (!userState.user.email || userState.user.isEmailConfirmed) {
-    //   history.push('/');
-    // }
+    if (localStorage.getItem('auth')) {
+      history.push('/dashboard');
+    } else if (!userState.user.email || userState.user.isEmailConfirmed) {
+      history.push('/');
+    }
   }, [history, userState]);
 
   const resendConfirmEmail = (email: string) => {
