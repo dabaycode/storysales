@@ -7,9 +7,10 @@ const CLASS_NAME = 'Drop';
 type PropsTypes = {
   control: any;
   children: any;
+  isRight?: boolean;
 };
 
-export const Drop = ({ control, children }: PropsTypes) => {
+export const Drop = ({ control, children, isRight }: PropsTypes) => {
   const [dropdownOpen, setDropdownOpen] = useState(false);
 
   const toggleDropdown = useCallback(() => setDropdownOpen(!dropdownOpen), [dropdownOpen]);
@@ -19,7 +20,9 @@ export const Drop = ({ control, children }: PropsTypes) => {
       <DropdownToggle className={`${CLASS_NAME}__toggle`} color="transperent">
         {control}
       </DropdownToggle>
-      <DropdownMenu className={`${CLASS_NAME}__dropdown`}>{children}</DropdownMenu>
+      <DropdownMenu className={`${CLASS_NAME}__dropdown`} right={isRight}>
+        {children}
+      </DropdownMenu>
     </Dropdown>
   );
 };

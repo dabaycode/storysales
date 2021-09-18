@@ -60,7 +60,7 @@ export const DropArea: React.FunctionComponent<PropTypes> = ({
       onDrop={dropHandler}
       onKeyDown={onClick}
     >
-      <Icon name="img" />
+      <Icon className={`${b('icon')}`} name="img" />
 
       <input
         accept="image/jpeg,image/png,image/gif,image/webp"

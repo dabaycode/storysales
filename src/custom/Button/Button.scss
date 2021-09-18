@@ -12,6 +12,15 @@
     cursor: default;
   }
 
+  &__text {
+    font-size: 12px;
+    line-height: 15px;
+    text-transform: uppercase;
+    &_marginLeft {
+      margin-left: 7px;
+    }
+  }
+
   &_block {
     width: 100%;
   }

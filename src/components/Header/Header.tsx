@@ -41,14 +41,24 @@ export const Header: React.FunctionComponent<Props> = (props) => {
           control={
             <div className={b('authControl')}>
               {Auth.user.fullName}
-              <Icon name="chevron" />
+              <Icon className={`${b('authControlIcon')}`} name="select-arrow" />
             </div>
           }
+          isRight
         >
-          <div className={b('authDropdown')}>
-            <button className={b('logout')} onClick={handleLogout}>
+          <div className={cn('SelectDropdown', `${b('authControlDropdown')}`)}>
+            <Link className={b('authControlDropdownItem')} to="/account/settings">
+              Account Settings
+            </Link>
+            <div
+              className={b('authControlDropdownItem')}
+              role="button"
+              tabIndex={-1}
+              onClick={handleLogout}
+              onKeyDown={handleLogout}
+            >
               Logout
-            </button>
+            </div>
           </div>
         </Drop>
       </div>

@@ -1,6 +1,8 @@
 .Drop { 
+    box-shadow: none;
     &__toggle {
         outline: none;
+        box-shadow: none !important;
         margin: 0;
         padding: 0!important;
         height: auto;

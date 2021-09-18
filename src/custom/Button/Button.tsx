@@ -52,7 +52,11 @@ export const Button = ({
       onClick={handleClick}
     >
       {LeftIcon && <LeftIcon />}
-      {text && <span className={cn(`${CLASS_NAME}__text`)}>{text}</span>}
+      {text && (
+        <span className={cn(`${CLASS_NAME}__text`, LeftIcon && `${CLASS_NAME}__text_marginLeft`)}>
+          {text}
+        </span>
+      )}
       {RightIcon && <RightIcon />}
     </button>
   );

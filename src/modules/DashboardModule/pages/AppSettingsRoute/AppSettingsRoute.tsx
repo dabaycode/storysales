@@ -24,17 +24,17 @@ const tabsItems: TabType[] = [
     id: 'IosSettingsTab',
     title: 'Ios Settings',
     component: IosSettingsTab
-  },
-  {
-    id: 'TestDeviceTab',
-    title: 'Test device',
-    component: TestDeviceTab
-  },
-  {
-    id: 'TeamTab',
-    title: 'Collabolators',
-    component: TeamTab
   }
+  // {
+  //   id: 'TestDeviceTab',
+  //   title: 'Test device',
+  //   component: TestDeviceTab
+  // },
+  // {
+  //   id: 'TeamTab',
+  //   title: 'Collabolators',
+  //   component: TeamTab
+  // }
 ];
 
 const b = block('AppSettingsRoute');
