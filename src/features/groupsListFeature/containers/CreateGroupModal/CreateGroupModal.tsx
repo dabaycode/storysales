@@ -35,7 +35,7 @@ export const CreateGroupModal: React.FunctionComponent<Props> = (props) => {
   const [groupForm, setGroupForm] = useState(initialState);
 
   useEffect(() => {
-    if (groupForm.name.trim().length !== 0) {
+    if (groupForm.name.trim().length !== 0 && groupForm.image) {
       setButtonDisabled(false);
     } else {
       setButtonDisabled(true);
@@ -53,13 +53,15 @@ export const CreateGroupModal: React.FunctionComponent<Props> = (props) => {
   };
 
   const handleCreateGroup = () => {
-    dispatch(
-      fetchCreateGroup({
-        appId,
-        name: groupForm.name,
-        image: imageFiles.current ? imageFiles.current[0] : null
-      })
-    );
+    if (imageFiles.current && imageFiles.current[0]) {
+      dispatch(
+        fetchCreateGroup({
+          appId,
+          name: groupForm.name,
+          image: imageFiles.current[0]
+        })
+      );
+    }
     setGroupForm(initialState);
     onClose();
   };
