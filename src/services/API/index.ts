@@ -28,17 +28,17 @@ export const API = {
   },
   groups: {
     create(params: { appId: string; name: string; image: File }) {
-      const formData = new FormData();
-
-      formData.append('app_id', params.appId);
-      formData.append('title', params.name);
-      formData.append('image', params.image);
-      formData.append('active', 'true');
+      const reqParams = {
+        app_id: params.appId,
+        title: params.name,
+        image_url: params.image,
+        active: true
+      };
 
       return axios({
         method: 'post',
         url: `/apps/${params.appId}/groups`,
-        data: formData
+        data: reqParams
       });
     },
     update(params: any) {
@@ -97,6 +97,19 @@ export const API = {
       return axios({
         method: 'delete',
         url: `/apps/${params.appId}/collaborations/${params.collabolatorId}`
+      });
+    }
+  },
+  storage: {
+    create(params: { file: File }) {
+      const formData = new FormData();
+
+      formData.append('file', params.file);
+
+      return axios({
+        method: 'post',
+        url: `/storages`,
+        data: formData
       });
     }
   }

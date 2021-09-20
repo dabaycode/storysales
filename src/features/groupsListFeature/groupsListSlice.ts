@@ -49,17 +49,26 @@ export const groupsListSlice = createSlice({
 
 export const fetchCreateGroup = createAsyncThunk(
   'groupsList/fetchCreateGroup',
-  async (params: { name: string; image: any; appId: string }, { dispatch }) => {
-    const { data } = await API.groups.create(params);
+  async (params: { name: string; image: File; appId: string }, { dispatch }) => {
+    const storageData = await API.storage.create({ file: params.image });
 
-    if (data.data && !data.error) {
-      dispatch(
-        groupsListSlice.actions.create({
-          id: data.id,
-          name: data.title,
-          image: data.image_url
-        })
-      );
+    if (storageData.data && !storageData.data.error) {
+      const { data } = await API.groups.create({
+        appId: params.appId,
+        image: storageData.data.data.file_url,
+        name: params.name
+      });
+
+      if (data.data && !data.error) {
+        dispatch(
+          groupsListSlice.actions.create({
+            id: data.id,
+            name: data.title,
+            image: data.data.image_url
+            // storageId: storageData.data.id
+          })
+        );
+      }
     }
   }
 );

@@ -4,6 +4,7 @@ export interface StoriesGroupBase {
   id: string;
   name: string;
   image: string;
+  // storageId: string;
 }
 
 export interface StoriesGroup extends StoriesGroupBase {
