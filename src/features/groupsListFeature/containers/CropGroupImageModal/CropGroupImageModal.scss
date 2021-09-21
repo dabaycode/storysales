@@ -1,0 +1,17 @@
+@import "../../../../variables.scss";
+
+.CropGroupImageModal {
+    &__cropContainer {
+        margin: 0 auto;
+        margin-bottom: 1rem;
+
+        .cropper-view-box {
+            outline: 1px solid $pink;
+            outline-color: rgba($color: $pink, $alpha: 0.75)
+        }
+
+        .cropper-point {
+            background-color: $pink;
+        }
+    }
+}

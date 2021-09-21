@@ -18,7 +18,7 @@ export const DropArea: React.FunctionComponent<PropTypes> = ({
 }) => {
   const b = block('DropArea');
   const [isHighligted, setHighligted] = useState<boolean>(false);
-  const imageInputRef = useRef<HTMLInputElement>(null);
+  const imageInputRef = useRef<HTMLInputElement | null>(null);
 
   const dropHandler = (e: any) => {
     e.preventDefault();
@@ -38,6 +38,8 @@ export const DropArea: React.FunctionComponent<PropTypes> = ({
 
       if (files && files.length) {
         handleFileChange(files);
+
+        imageInputRef.current.value = '';
       }
     }
   };

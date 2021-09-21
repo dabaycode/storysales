@@ -49,7 +49,7 @@ export const groupsListSlice = createSlice({
 
 export const fetchCreateGroup = createAsyncThunk(
   'groupsList/fetchCreateGroup',
-  async (params: { name: string; image: File; appId: string }, { dispatch }) => {
+  async (params: { name: string; image: Blob | null; appId: string }, { dispatch }) => {
     const storageData = await API.storage.create({ file: params.image });
 
     if (storageData.data && !storageData.data.error) {

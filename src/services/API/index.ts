@@ -1,4 +1,5 @@
 import axios from 'axios';
+import { v4 as uuidv4 } from 'uuid';
 import { Auth } from '@utils';
 
 export const API = {
@@ -101,10 +102,10 @@ export const API = {
     }
   },
   storage: {
-    create(params: { file: File }) {
+    create(params: { file: Blob | null }) {
       const formData = new FormData();
 
-      formData.append('file', params.file);
+      formData.append('file', params.file as Blob, `${uuidv4()}.png`);
 
       return axios({
         method: 'post',

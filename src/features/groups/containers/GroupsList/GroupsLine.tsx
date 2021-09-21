@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import block from 'bem-cn';
 import { Link, useParams, useHistory, useLocation } from 'react-router-dom';
 import './GroupsLine.scss';
@@ -9,6 +9,12 @@ import { CreateGroupModal } from '../../../groupsListFeature/containers/CreateGr
 import editorSlice from '../../../editorFeature/editorSlice';
 import { groupsListSlice, fetchGroupsList } from '../../../groupsListFeature/groupsListSlice';
 import { fetchStoriesGroup } from '../../../storiesGroupFeature/storiesGroupSlice';
+import { CropGroupImageModal } from '../../../groupsListFeature/containers/CropGroupImageModal/CropGroupImageModal';
+
+interface CropProps {
+  dataUrl: string | null;
+  blob: Blob | null;
+}
 
 const b = block('GroupsLine');
 
@@ -41,6 +47,27 @@ export const GroupsLine: React.FunctionComponent = (props) => {
 
   const handleCloseModal = () => setOpen(false);
 
+  const [isCropOpen, setCropOpen] = useState(false);
+  const [originalImage, setOriginalImage] = useState<string | ArrayBuffer | null>(null);
+  const [croppedImage, setCroppedImage] = useState<CropProps>({
+    dataUrl: null,
+    blob: null
+  });
+
+  const openCrop = (image: string) => {
+    setOriginalImage(image);
+    setCropOpen(true);
+  };
+
+  const onCrop = (params: CropProps) => {
+    setCroppedImage({
+      dataUrl: params.dataUrl,
+      blob: params.blob
+    });
+    setCropOpen(false);
+    handleOpenModal();
+  };
+
   return (
     <>
       <div className={b({ showed: !!appId })}>
@@ -64,7 +91,18 @@ export const GroupsLine: React.FunctionComponent = (props) => {
             ))}
         </div>
       </div>
-      <CreateGroupModal isOpen={isOpen} onClose={handleCloseModal} />
+      <CreateGroupModal
+        currentImage={croppedImage}
+        isOpen={isOpen}
+        onClose={handleCloseModal}
+        onImageLoaded={openCrop}
+      />
+      <CropGroupImageModal
+        image={originalImage}
+        isOpen={isCropOpen}
+        onClose={() => setCropOpen(false)}
+        onCrop={onCrop}
+      />
     </>
   );
 };

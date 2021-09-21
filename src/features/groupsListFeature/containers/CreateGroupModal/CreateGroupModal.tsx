@@ -9,9 +9,16 @@ import './CreateGroupModal.scss';
 
 const b = block('CreateGroupModal');
 
+interface CropProps {
+  dataUrl: string | null;
+  blob: Blob | null;
+}
+
 interface Props {
   isOpen: boolean;
   onClose(): void;
+  currentImage: CropProps;
+  onImageLoaded(image: string | ArrayBuffer | null): void;
 }
 
 interface State {
@@ -25,7 +32,7 @@ const initialState: State = {
 };
 
 export const CreateGroupModal: React.FunctionComponent<Props> = (props) => {
-  const { isOpen, onClose } = props;
+  const { isOpen, currentImage, onClose, onImageLoaded } = props;
   const imageFiles = React.useRef<File[] | null>(null);
   const dispatch = useAppDispatch();
   const { appId } = useParams<{ appId: string }>();
@@ -35,12 +42,12 @@ export const CreateGroupModal: React.FunctionComponent<Props> = (props) => {
   const [groupForm, setGroupForm] = useState(initialState);
 
   useEffect(() => {
-    if (groupForm.name.trim().length !== 0 && groupForm.image) {
+    if (groupForm.name.trim().length !== 0 && currentImage.dataUrl) {
       setButtonDisabled(false);
     } else {
       setButtonDisabled(true);
     }
-  }, [groupForm]);
+  }, [groupForm, currentImage]);
 
   useEffect(() => {
     if (!isOpen) {
@@ -53,12 +60,12 @@ export const CreateGroupModal: React.FunctionComponent<Props> = (props) => {
   };
 
   const handleCreateGroup = () => {
-    if (imageFiles.current && imageFiles.current[0]) {
+    if (currentImage) {
       dispatch(
         fetchCreateGroup({
           appId,
           name: groupForm.name,
-          image: imageFiles.current[0]
+          image: currentImage.blob
         })
       );
     }
@@ -74,32 +81,34 @@ export const CreateGroupModal: React.FunctionComponent<Props> = (props) => {
     reader.readAsDataURL(files[0]);
 
     reader.onload = () => {
-      setGroupForm((prevState) => ({ ...prevState, image: reader.result }));
+      onImageLoaded(reader.result);
     };
   };
   // endregion
 
   return (
-    <Modal isOpen={isOpen} onClose={onClose}>
-      <div className={b()}>
-        <ModalTitle centered>Add new story group</ModalTitle>
-        <DropArea
-          className={`${b('drop-area')}`}
-          currentImage={groupForm.image}
-          handleFileChange={handleFileChange}
-        />
-        <FormGroup>
-          <FormLabel required>Group name</FormLabel>
-          <Input
-            fieldName="name"
-            placeholder="Enter app name"
-            type="text"
-            value={groupForm.name}
-            onChange={handleChangeName}
+    <>
+      <Modal isOpen={isOpen} onClose={onClose}>
+        <div className={b()}>
+          <ModalTitle centered>Add new story group</ModalTitle>
+          <DropArea
+            className={`${b('drop-area')}`}
+            currentImage={currentImage.dataUrl}
+            handleFileChange={handleFileChange}
           />
-        </FormGroup>
-        <Button block disabled={buttonDisabled} text="Add group" onClick={handleCreateGroup} />
-      </div>
-    </Modal>
+          <FormGroup>
+            <FormLabel required>Group name</FormLabel>
+            <Input
+              fieldName="name"
+              placeholder="Enter app name"
+              type="text"
+              value={groupForm.name}
+              onChange={handleChangeName}
+            />
+          </FormGroup>
+          <Button block disabled={buttonDisabled} text="Add group" onClick={handleCreateGroup} />
+        </div>
+      </Modal>
+    </>
   );
 };
