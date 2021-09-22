@@ -38,7 +38,7 @@ export const StoriesTab: React.FunctionComponent = () => {
     <div className={b()}>
       <div className={b('header')}>
         <div className={b('title')}>
-          <b>{storiesGroup.name}:</b> {storiesGroup.stories.length} Stories
+          <b>{storiesGroup.title}:</b> {storiesGroup.stories.length} Stories
         </div>
         <div className={b('filters')}>
           <ButtonsGroup

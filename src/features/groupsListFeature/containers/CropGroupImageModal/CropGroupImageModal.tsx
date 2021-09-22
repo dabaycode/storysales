@@ -4,14 +4,10 @@ import cn from 'classnames';
 import Cropper from 'react-cropper';
 import { FormGroup, FormLabel, Input, Modal, ModalTitle, DropArea } from '@components';
 import { Button } from '@custom';
+import { CropProps } from '../../../storiesGroupFeature/types';
 import 'cropperjs/dist/cropper.css';
 
 import './CropGroupImageModal.scss';
-
-interface CropProps {
-  dataUrl: string | null;
-  blob: Blob | null;
-}
 
 interface Props {
   isOpen: boolean;

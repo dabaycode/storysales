@@ -4,20 +4,17 @@ import { useParams } from 'react-router-dom';
 import { FormGroup, FormLabel, Input, Modal, ModalTitle, DropArea } from '@components';
 import { Button } from '@custom';
 import { fetchCreateGroup } from '../../groupsListSlice';
+import { CropProps } from '../../../storiesGroupFeature/types';
 import { useAppDispatch } from '../../../../store';
 import './CreateGroupModal.scss';
 
 const b = block('CreateGroupModal');
 
-interface CropProps {
-  dataUrl: string | null;
-  blob: Blob | null;
-}
-
 interface Props {
   isOpen: boolean;
   onClose(): void;
   currentImage: CropProps;
+  clearCurrentImage(): void;
   onImageLoaded(image: string | ArrayBuffer | null): void;
 }
 
@@ -32,7 +29,7 @@ const initialState: State = {
 };
 
 export const CreateGroupModal: React.FunctionComponent<Props> = (props) => {
-  const { isOpen, currentImage, onClose, onImageLoaded } = props;
+  const { isOpen, currentImage, onClose, onImageLoaded, clearCurrentImage } = props;
   const imageFiles = React.useRef<File[] | null>(null);
   const dispatch = useAppDispatch();
   const { appId } = useParams<{ appId: string }>();
@@ -49,12 +46,6 @@ export const CreateGroupModal: React.FunctionComponent<Props> = (props) => {
     }
   }, [groupForm, currentImage]);
 
-  useEffect(() => {
-    if (!isOpen) {
-      setGroupForm(initialState);
-    }
-  }, [isOpen]);
-
   const handleChangeName = ({ value }: { value: string }) => {
     setGroupForm({ ...groupForm, name: value });
   };
@@ -68,9 +59,10 @@ export const CreateGroupModal: React.FunctionComponent<Props> = (props) => {
           image: currentImage.blob
         })
       );
+      setGroupForm(initialState);
+      clearCurrentImage();
+      onClose();
     }
-    setGroupForm(initialState);
-    onClose();
   };
 
   const handleFileChange = (files: File[]) => {

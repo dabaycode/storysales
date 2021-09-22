@@ -62,8 +62,8 @@ export const fetchCreateGroup = createAsyncThunk(
       if (data.data && !data.error) {
         dispatch(
           groupsListSlice.actions.create({
-            id: data.id,
-            name: data.title,
+            id: data.data.id,
+            title: data.data.title,
             image: data.data.image_url
             // storageId: storageData.data.id
           })
@@ -86,7 +86,7 @@ export const fetchGroupsList = createAsyncThunk(
           appId: params.appId,
           groups: data.data.map((group: any) => ({
             id: group.id,
-            name: group.title,
+            title: group.title,
             image: group.image_url
           }))
         })
