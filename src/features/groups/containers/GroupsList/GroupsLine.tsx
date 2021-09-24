@@ -10,11 +10,7 @@ import editorSlice from '../../../editorFeature/editorSlice';
 import { groupsListSlice, fetchGroupsList } from '../../../groupsListFeature/groupsListSlice';
 import { fetchStoriesGroup } from '../../../storiesGroupFeature/storiesGroupSlice';
 import { CropGroupImageModal } from '../../../groupsListFeature/containers/CropGroupImageModal/CropGroupImageModal';
-
-interface CropProps {
-  dataUrl: string | null;
-  blob: Blob | null;
-}
+import { CropProps } from '../../../storiesGroupFeature/types';
 
 const b = block('GroupsLine');
 
@@ -47,16 +43,19 @@ export const GroupsLine: React.FunctionComponent = (props) => {
 
   const handleCloseModal = () => setOpen(false);
 
-  const [isCropOpen, setCropOpen] = useState(false);
-  const [originalImage, setOriginalImage] = useState<string | ArrayBuffer | null>(null);
-  const [croppedImage, setCroppedImage] = useState<CropProps>({
+  const initialCroppedState = {
     dataUrl: null,
     blob: null
-  });
+  };
+
+  const [isCropOpen, setCropOpen] = useState<boolean>(false);
+  const [originalImage, setOriginalImage] = useState<string | ArrayBuffer | null>(null);
+  const [croppedImage, setCroppedImage] = useState<CropProps>(initialCroppedState);
 
   const openCrop = (image: string) => {
     setOriginalImage(image);
     setCropOpen(true);
+    handleCloseModal();
   };
 
   const onCrop = (params: CropProps) => {
@@ -86,12 +85,13 @@ export const GroupsLine: React.FunctionComponent = (props) => {
                 to={`/dashboard/${appId}/stories/${group.id}`}
               >
                 <GroupAvatar current={group.id === groupId} size="lg" src={group.image} />
-                <div className={b('groupTitle')}>{group.name}</div>
+                <div className={b('groupTitle')}>{group.title}</div>
               </Link>
             ))}
         </div>
       </div>
       <CreateGroupModal
+        clearCurrentImage={() => setCroppedImage(initialCroppedState)}
         currentImage={croppedImage}
         isOpen={isOpen}
         onClose={handleCloseModal}

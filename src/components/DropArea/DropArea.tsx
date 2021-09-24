@@ -9,12 +9,14 @@ type PropTypes = {
   className?: string;
   handleFileChange: (params: any) => void;
   currentImage: string | ArrayBuffer | null;
+  theme: 'dark' | 'light';
 };
 
 export const DropArea: React.FunctionComponent<PropTypes> = ({
   className,
   handleFileChange,
-  currentImage
+  currentImage,
+  theme = 'dark'
 }) => {
   const b = block('DropArea');
   const [isHighligted, setHighligted] = useState<boolean>(false);
@@ -52,7 +54,7 @@ export const DropArea: React.FunctionComponent<PropTypes> = ({
 
   return (
     <div
-      className={cn(`${b({ highligted: isHighligted })}`, className)}
+      className={cn(`${b({ highligted: isHighligted, theme })}`, className)}
       role="button"
       tabIndex={0}
       onClick={onClick}

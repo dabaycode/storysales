@@ -12,7 +12,9 @@
     line-height: 20px;
 
     &:focus {
-      border: 1px solid #FF00D0;
+      outline: none !important;
+      box-shadow: 0 0 6px 0px #FF00D0 !important;
+      border: 1px solid #FF00D0 !important;
     }
 
     &_theme {
@@ -20,6 +22,15 @@
         color: white;
         background: #05051D;
         border: 1px solid rgba(0, 0, 0, 0.11);
+
+        // &::placeholder {
+        //   color: white;
+        // }
+
+        &:focus {
+          background: #05051D;
+          color: #fff;
+        }
       }
 
       &_light {

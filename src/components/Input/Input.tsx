@@ -9,6 +9,7 @@ interface Props {
   icon?: React.ReactNode;
   controls?: React.ReactNode;
   theme?: 'dark' | 'light';
+  placeholder?: string;
 }
 
 const ViewPasswordIcon: React.FC = () => (
@@ -32,7 +33,7 @@ const ViewPasswordIcon: React.FC = () => (
 );
 
 const Input: React.FC<Props> = (props) => {
-  const { input, icon, controls, theme } = props;
+  const { input, icon, controls, theme, placeholder } = props;
   const { type, ...rest } = input;
 
   const [stateType, setType] = React.useState(type);
@@ -41,7 +42,12 @@ const Input: React.FC<Props> = (props) => {
   return (
     <div className={b({ theme })}>
       {icon && <div className={b('leftIcon')}>{icon}</div>}
-      <input className={b('input', { theme })} type={stateType} {...rest} />
+      <input
+        className={b('input', { theme })}
+        type={stateType}
+        {...rest}
+        placeholder={placeholder}
+      />
       <div className={b('rightControls')}>
         {controls}
         {type === 'password' && (

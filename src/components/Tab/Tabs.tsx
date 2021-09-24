@@ -1,6 +1,7 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import block from 'bem-cn';
 import './Tabs.scss';
+import { useHistory, useParams } from 'react-router-dom';
 
 const b = block('Tabs');
 
@@ -17,6 +18,12 @@ export const Tabs: React.FunctionComponent<Props> = (props) => {
   const handleToggleTab = (tab: TabType['id']) => () => {
     setCurrentTabId(tab);
   };
+
+  const params = useParams();
+
+  useEffect(() => {
+    setCurrentTabId(tabs[0].id);
+  }, [params, tabs]);
 
   return (
     <div className={b()}>

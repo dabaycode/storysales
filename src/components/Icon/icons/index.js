@@ -4,6 +4,7 @@ import IconToken from './icon-token';
 import IconUrl from './icon-url';
 import IconCopy from './icon-copy';
 import IconCopy2 from './icon-copy-2';
+import IconCopy3 from './icon-copy-3';
 import IconQuestion from './icon-question';
 import IconStorySdk from './icon-story-sdk';
 import IconUnlock from './icon-unlock';
@@ -95,5 +96,6 @@ export {
   IconChevronDown,
   IconBack,
   IconSuccessCircle,
-  IconSelectArrow
+  IconSelectArrow,
+  IconCopy3
 };

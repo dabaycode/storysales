@@ -62,8 +62,51 @@ export const fetchCreateGroup = createAsyncThunk(
       if (data.data && !data.error) {
         dispatch(
           groupsListSlice.actions.create({
-            id: data.id,
-            name: data.title,
+            id: data.data.id,
+            title: data.data.title,
+            image: data.data.image_url
+            // storageId: storageData.data.id
+          })
+        );
+      }
+    }
+  }
+);
+
+export const fetchDeleteGroup = createAsyncThunk(
+  'groupsList/fetchDeleteGroup',
+  async (params: { groupId: string; appId: string }, { dispatch }) => {
+    const { data } = await API.groups.remove(params);
+
+    if (data.data && !data.error) {
+      dispatch(groupsListSlice.actions.remove(params.groupId));
+    }
+  }
+);
+
+export const fetchUpdateGroup = createAsyncThunk(
+  'groupsList/fetchUpdateGroup',
+  async (params: any, { dispatch }) => {
+    let storageData;
+
+    if (params.image) {
+      storageData = await API.storage.create({ file: params.image });
+    }
+
+    if ((storageData && storageData.data && !storageData.data.error) || !params.image) {
+      const reqParams = params;
+
+      if (storageData && storageData.data) {
+        reqParams.image = storageData.data.data.file_url;
+      }
+
+      const { data } = await API.groups.update(reqParams);
+
+      if (data.data && !data.error) {
+        dispatch(
+          groupsListSlice.actions.update({
+            id: data.data.id,
+            title: data.data.title,
             image: data.data.image_url
             // storageId: storageData.data.id
           })
@@ -86,7 +129,7 @@ export const fetchGroupsList = createAsyncThunk(
           appId: params.appId,
           groups: data.data.map((group: any) => ({
             id: group.id,
-            name: group.title,
+            title: group.title,
             image: group.image_url
           }))
         })

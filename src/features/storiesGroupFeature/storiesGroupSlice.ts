@@ -57,11 +57,12 @@ export const fetchStoriesGroup = createAsyncThunk(
       dispatch(
         storiesGroupSlice.actions.init({
           id: data.id,
-          name: data.title,
+          title: data.title,
           image: data.image_url,
           stories: [],
-          startDate: data.startTime,
-          endDate: data.endTime
+          startDate: data.start_time,
+          endDate: data.end_time,
+          active: data.active
         })
       );
     }

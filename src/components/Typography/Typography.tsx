@@ -1,6 +1,7 @@
 import React from 'react';
 import block from 'bem-cn';
 import './Typography.scss';
+import classNames from 'classnames';
 
 const b = block('Typography');
 
@@ -9,10 +10,15 @@ interface Props {
   styling: 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6' | 'p' | 'bold';
   align?: 'left' | 'center' | 'right';
   color?: 'dark' | 'light';
+  className?: string;
 }
 
 export const Typography: React.FunctionComponent<Props> = (props) => {
-  const { tag, styling, align, color, children } = props;
+  const { tag, styling, align, color, className, children } = props;
 
-  return React.createElement(tag, { className: b({ styling, align, color }) }, children);
+  return React.createElement(
+    tag,
+    { className: `${b({ styling, align, color })} ${className}` },
+    children
+  );
 };

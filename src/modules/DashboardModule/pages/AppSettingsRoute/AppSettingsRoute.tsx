@@ -16,15 +16,16 @@ const tabsItems: TabType[] = [
     component: AppSettingsTab
   },
   {
+    id: 'IosSettingsTab',
+    title: 'iOS Settings',
+    component: IosSettingsTab
+  },
+  {
     id: 'AndroidSettingsTab',
     title: 'Android Settings',
     component: AndroidSettingsTab
-  },
-  {
-    id: 'IosSettingsTab',
-    title: 'Ios Settings',
-    component: IosSettingsTab
   }
+
   // {
   //   id: 'TestDeviceTab',
   //   title: 'Test device',

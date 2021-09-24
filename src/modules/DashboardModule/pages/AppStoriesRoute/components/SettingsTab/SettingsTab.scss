@@ -1,9 +1,88 @@
+@import 'src/variables.scss';
+
 .SettingsTab {
   padding-top: 20px;
-  display: flex;
-  justify-content: space-between;
+  // justify-content: space-between;
 
   &__formColumn {
     width: 440px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  &__filedSet {
+    margin-bottom: 20px;
+    align-self: stretch;
+
+    &_col {
+      &_2 {
+        display: grid;
+        grid-template-columns: 68px 1fr;
+        column-gap: 20px;
+      }
+    
+      &_twoEqual {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        column-gap: 20px;
+      }
+    }
+
+    &_marginBottom {
+      &_5 {
+        margin-bottom: 5px;
+      }
+    }
+
+    &_flex {
+    
+      &_start {
+        display: flex;
+        justify-content: flex-start;
+        align-items: center;
+      }
+
+    }
+
+    .form-group {
+      margin-bottom: 0;
+    }
+  }
+
+  &__filedSetDesc {
+    font-size: 14px;
+    line-height: 17px;
+    color: #000000;
+    opacity: 0.5;
+    margin-bottom: 20px;
+  }
+
+  &__datepicker {
+    .input-input {
+      font-size: 12px;
+      line-height: 15px;
+    }
+  }
+
+  &__switch {
+    margin-right: 30px;
+  }
+
+  &__link {
+    color: $pink;
+    text-decoration: none;
+    cursor: pointer;
+
+    &:hover, &:focus {
+      color: $pink;
+      text-decoration: none;
+    }
+  }
+
+  &__fieldLabel {
+    font-size: 16px;
+    line-height: 19px;
+    margin-bottom: 0.5rem;
   }
 }

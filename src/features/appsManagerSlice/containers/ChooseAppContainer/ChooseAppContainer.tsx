@@ -34,7 +34,13 @@ export const ChooseAppContainer: React.FunctionComponent = () => {
   const handleCloseAppModal = () => toggleModal(false);
 
   const handleSelect = (params: any) => {
-    dispatch(appsManagerSlice.actions.selectApp(params.value.id));
+    dispatch(
+      appsManagerSlice.actions.selectApp({
+        id: params.value.id as string,
+        name: params.value.label as string,
+        sdkToken: state.appsList.find((app) => app.id === appId)?.sdkToken as string
+      })
+    );
     history.push(`/dashboard/${params.value.id}/stories`);
   };
 

@@ -9,7 +9,7 @@ export const API = {
         method: 'post',
         url: '/apps',
         data: {
-          user_id: Auth.user.id,
+          user_id: Auth.user ? Auth.user.id : '',
           ios_app_id: params.ios,
           android_app_id: params.android,
           title: params.name,
@@ -24,6 +24,19 @@ export const API = {
       return axios({
         method: 'get',
         url: '/apps'
+      });
+    },
+    update(params: { id: string; title: string; sdkToken?: string }) {
+      return axios({
+        method: 'put',
+        url: `/apps/${params.id}`,
+        data: params
+      });
+    },
+    remove(params: { id: string }) {
+      return axios({
+        method: 'delete',
+        url: `/apps/${params.id}`
       });
     }
   },
@@ -43,21 +56,30 @@ export const API = {
       });
     },
     update(params: any) {
+      const reqParams = {
+        title: params.title,
+        image_url: params.image,
+        start_time: params.startTime ? `${params.startTime}` : '',
+        end_time: params.endTime ? `${params.endTime}` : '',
+        active: params.active
+      };
+
       return axios({
         method: 'put',
-        url: `/apps/${params.appId}/groups/${params.groupId}`
+        url: `/apps/${params.appId}/groups/${params.groupId}`,
+        data: reqParams
       });
     },
     remove(params: { appId: string; groupId: string }) {
       return axios({
         method: 'delete',
-        url: `/apps/${params.appId}/groups/${params.groupId}`
+        url: `/apps/${params.groupId}/groups/${params.appId}`
       });
     },
     get(params: { appId: string; groupId: string }) {
       return axios({
         method: 'get',
-        url: `/apps/${params.appId}/groups/${params.groupId}`
+        url: `/apps/${params.groupId}/groups/${params.appId}`
       });
     },
     getList(params: { appId: string }) {

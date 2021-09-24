@@ -4,7 +4,7 @@ import React from 'react';
 import block from 'bem-cn';
 import { useParams } from 'react-router-dom';
 import { useSelector } from 'react-redux';
-import { Header } from '@components';
+import { Header, NavButton } from '@components';
 import { RootState } from '../../../../store';
 
 const b = block('AccountModuleLayout');
@@ -18,7 +18,10 @@ export const AccountModuleLayout: React.FunctionComponent<Props> = (props) => {
 
   return (
     <div className={b()}>
-      <Header className={`${b('header')}`} leftNav={<></>} />
+      <Header
+        className={`${b('header')}`}
+        leftNav={<NavButton link="/dashboard" text="back to projects" />}
+      />
       <section className={b('content')}>{children}</section>
     </div>
   );

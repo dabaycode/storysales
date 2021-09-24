@@ -26,7 +26,7 @@ export const Header: React.FunctionComponent<Props> = (props) => {
   };
 
   return (
-    <header className={cn(b(), className)}>
+    <header className={cn(`${b({ noLogo: !withLogo })}`, className)}>
       <div className={b('col')}>
         {withLogo && (
           <Link className={b('brand')} to="/">
@@ -40,7 +40,7 @@ export const Header: React.FunctionComponent<Props> = (props) => {
         <Drop
           control={
             <div className={b('authControl')}>
-              {Auth.user.fullName}
+              {Auth.user ? Auth.user.fullName : 'unknown'}
               <Icon className={`${b('authControlIcon')}`} name="select-arrow" />
             </div>
           }
