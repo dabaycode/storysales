@@ -1,41 +1,82 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { Field, reduxForm, Form } from 'redux-form';
+import block from 'bem-cn';
 import { SettingsTabLayout } from '@layouts';
-import { renderLightField, validators } from '@utils';
+import { renderLightField, validators, Auth } from '@utils';
 import { Button } from '@custom';
-import { IconSave } from '@components';
+import { IconSave, InputGroup } from '@components';
 
-export const AccountSettingsTab = reduxForm({
-  form: 'appAndroidSettings'
-})(() => {
-  const handleSave = (e: any, data: any) => {
-    e.preventDefault();
-    console.log(data);
+import './AccountSettingsTab.scss';
+
+interface FormProps {
+  name: string | null;
+  email: string | null;
+}
+
+const b = block('AccountSettingsTab');
+
+export const AccountSettingsTab: React.FunctionComponent = () => {
+  const initialFormData = {
+    name: null,
+    email: null
   };
 
+  const handleSubmit = (event: any) => {
+    event.preventDefault();
+  };
+
+  const handleChangeName = (event: any) => {
+    setFormData((prevState) => ({ ...prevState, name: event.target.value }));
+  };
+
+  const handleChangeEmail = (event: any) => {
+    setFormData((prevState) => ({ ...prevState, email: event.target.value }));
+  };
+
+  const [formData, setFormData] = useState<FormProps>(initialFormData);
+
+  useEffect(() => {
+    if (Auth.check()) {
+      setFormData({
+        name: Auth.user?.fullName as string,
+        email: Auth.user?.id as string
+      });
+    }
+  }, []);
+
   return (
-    <Form onSubmit={handleSave}>
-      <SettingsTabLayout title="Accounts Settings">
-        <Field
-          component={renderLightField}
+    <SettingsTabLayout title="Accounts Settings">
+      <form onSubmit={handleSubmit}>
+        <InputGroup
+          input={{ name: 'name', value: formData.name as string }}
           label="Your Name"
-          name="name"
-          placeholder="Name"
+          meta={{
+            touched: false,
+            error: false,
+            warning: false
+          }}
+          placeholder="Your Name"
           type="text"
-          validate={[validators.required]}
+          onChange={handleChangeName}
         />
 
-        <Field
-          component={renderLightField}
+        <InputGroup
+          input={{ name: 'email', value: formData.email as string }}
           label="Email"
-          name="email"
+          meta={{
+            touched: false,
+            error: false,
+            warning: false
+          }}
           placeholder="Email"
           type="text"
-          validate={[validators.required]}
+          onChange={handleChangeEmail}
         />
 
+        <a className={b('link')}>Change Password</a>
+
         <Button color="pink" leftIcon={IconSave} text="Save settings" type="submit" />
-      </SettingsTabLayout>
-    </Form>
+      </form>
+    </SettingsTabLayout>
   );
-});
+};

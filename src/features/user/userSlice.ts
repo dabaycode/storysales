@@ -4,6 +4,7 @@ import { State } from './types';
 
 const initialState: State = {
   user: {
+    name: null,
     email: null,
     isEmailConfirmed: false
   }
@@ -16,6 +17,9 @@ export const userSlice = createSlice({
     init: (state, action: PayloadAction<State>) => {
       state = action.payload;
     },
+    setName: (state, action: PayloadAction<string>) => {
+      state.user.name = action.payload;
+    },
     setEmail: (state, action: PayloadAction<string>) => {
       state.user.email = action.payload;
     },
@@ -24,5 +28,16 @@ export const userSlice = createSlice({
     }
   }
 });
+
+export const fetchUpdateUser = createAsyncThunk(
+  'user/fetchUpdateUser',
+  async (
+    params: {
+      name: string;
+      email: string;
+    },
+    { dispatch }
+  ) => {}
+);
 
 export default userSlice;

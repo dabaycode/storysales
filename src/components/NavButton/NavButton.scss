@@ -1,0 +1,28 @@
+@import 'src/variables.scss';
+
+.NavButton {
+  color: #fff;
+  font-size: 12px;
+  line-height: 15px;
+  text-transform: uppercase;
+  text-decoration: none;
+  background-color: map-get($theme-colors, 'grey');;
+  padding: 10px;
+  padding-left: 30px;
+  border-radius: 8px;
+  position: relative;
+  display: flex;
+  align-items: center;
+
+  &:focus, &:active, &:hover {
+    color: #fff;
+    text-decoration: none;
+  }
+
+  &__icon {
+    position: absolute;
+    left: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+  }
+}

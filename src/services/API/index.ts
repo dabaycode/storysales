@@ -9,7 +9,7 @@ export const API = {
         method: 'post',
         url: '/apps',
         data: {
-          user_id: Auth.user.id,
+          user_id: Auth.user ? Auth.user.id : '',
           ios_app_id: params.ios,
           android_app_id: params.android,
           title: params.name,
@@ -24,6 +24,19 @@ export const API = {
       return axios({
         method: 'get',
         url: '/apps'
+      });
+    },
+    update(params: { id: string; title: string; sdkToken?: string }) {
+      return axios({
+        method: 'put',
+        url: `/apps/${params.id}`,
+        data: params
+      });
+    },
+    remove(params: { id: string }) {
+      return axios({
+        method: 'delete',
+        url: `/apps/${params.id}`
       });
     }
   },

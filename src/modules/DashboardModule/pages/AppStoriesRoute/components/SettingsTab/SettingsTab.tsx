@@ -57,7 +57,7 @@ export const SettingsTab: React.FunctionComponent = () => {
   useEffect(() => {
     if (storiesGroup) {
       setCroppedImage({
-        dataUrl: storiesGroup.image,
+        dataUrl: null,
         blob: null
       });
       setFormData({

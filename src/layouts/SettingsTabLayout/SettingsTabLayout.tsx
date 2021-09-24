@@ -18,7 +18,7 @@ export const SettingsTabLayout: React.FunctionComponent<Props> = (props) => {
   return (
     <div className={b()}>
       <div className={b('header')}>
-        <Typography styling="h5" tag="h5">
+        <Typography className={b('title')} styling="h5" tag="h5">
           {title}
         </Typography>
         <div className={b('controlsGroup')}>{controlsGroup}</div>

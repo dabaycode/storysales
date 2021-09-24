@@ -11,18 +11,26 @@ interface AuthData {
 }
 
 export class Auth {
-  static getStorage(): AuthData {
-    const data = JSON.parse(localStorage.getItem(AUTH_STORAGE_KEY) as string);
+  static check(): boolean {
+    return localStorage.getItem(AUTH_STORAGE_KEY) !== null;
+  }
 
-    return {
-      user: {
-        id: data.user.id,
-        fullName: data.user.full_name
-      },
-      accessToken: data.access_token,
-      refreshToken: data.refresh_token,
-      expirationTime: data.expiration_time
-    };
+  static getStorage(): AuthData | null {
+    if (localStorage.getItem(AUTH_STORAGE_KEY)) {
+      const data = JSON.parse(localStorage.getItem(AUTH_STORAGE_KEY) as string);
+
+      return {
+        user: {
+          id: data.user.id,
+          fullName: data.user.full_name
+        },
+        accessToken: data.access_token,
+        refreshToken: data.refresh_token,
+        expirationTime: data.expiration_time
+      };
+    }
+
+    return null;
   }
 
   static setStorage(data: object) {
@@ -30,10 +38,21 @@ export class Auth {
   }
 
   static get user() {
-    return Auth.getStorage().user;
+    const storage = Auth.getStorage();
+    if (storage) {
+      return storage.user;
+    }
+
+    return null;
   }
 
   static get accessToken() {
-    return Auth.getStorage().accessToken;
+    const storage = Auth.getStorage();
+
+    if (storage) {
+      return storage.accessToken;
+    }
+
+    return null;
   }
 }

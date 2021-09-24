@@ -1,27 +1,74 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Field, reduxForm } from 'redux-form';
+import block from 'bem-cn';
 import { SettingsTabLayout } from '@layouts';
 import { renderLightField, validators } from '@utils';
 import { Button } from '@custom';
-import { IconSave } from '@components';
+import { IconSave, InputGroup } from '@components';
 
-export const IosSettingsTab = reduxForm({
-  form: 'appIosSettings'
-})(() => {
-  const handleSave = () => {};
+interface FormProps {
+  id: string | null;
+  istance: string | null;
+}
+
+const b = block('AppSettingsTab');
+
+export const IosSettingsTab = () => {
+  const initialFormData = {
+    id: null,
+    istance: null
+  };
+
+  const handleChangeId = (event: any) => {
+    setFormData((prevState) => ({ ...prevState, id: event.target.value }));
+  };
+
+  const handleChangeIstance = (event: any) => {
+    setFormData((prevState) => ({ ...prevState, istance: event.target.value }));
+  };
+
+  const handleSubmit = (event: any) => {
+    event.preventDefault();
+  };
+
+  const [formData, setFormData] = useState<FormProps>(initialFormData);
 
   return (
-    <SettingsTabLayout
-      controlsGroup={<Button color="pink" leftIcon={IconSave} text="Save settings" />}
-      title="IOS Settings"
-    >
-      <Field
-        component={renderLightField}
-        label="Bundle ID"
-        name="name"
-        type="text"
-        validate={[validators.required]}
-      />
+    <SettingsTabLayout title="iOS Settings">
+      <form onSubmit={handleSubmit}>
+        <InputGroup
+          input={{ name: 'name', value: formData.id as string }}
+          label="Bundle ID*"
+          meta={{
+            touched: false,
+            error: false,
+            warning: false
+          }}
+          placeholder="Bundle ID"
+          type="text"
+          onChange={handleChangeId}
+        />
+
+        <InputGroup
+          className={`${b('descGroup')}`}
+          input={{ name: 'instance', value: formData.id as string }}
+          label="Add Instance"
+          meta={{
+            touched: false,
+            error: false,
+            warning: false
+          }}
+          placeholder="Add Instance"
+          type="text"
+          onChange={handleChangeIstance}
+        />
+
+        <p className={b('desc')}>
+          Instances are used to display multiple StorySDK components in different pages.
+        </p>
+
+        <Button color="pink" leftIcon={IconSave} text="Save settings" type="submit" />
+      </form>
     </SettingsTabLayout>
   );
-});
+};
