@@ -8,10 +8,13 @@ import { IconSave } from '@components';
 export const AccountSettingsTab = reduxForm({
   form: 'appAndroidSettings'
 })(() => {
-  const handleSave = () => {};
+  const handleSave = (e: any, data: any) => {
+    e.preventDefault();
+    console.log(data);
+  };
 
   return (
-    <Form>
+    <Form onSubmit={handleSave}>
       <SettingsTabLayout title="Accounts Settings">
         <Field
           component={renderLightField}
@@ -31,7 +34,7 @@ export const AccountSettingsTab = reduxForm({
           validate={[validators.required]}
         />
 
-        <Button color="pink" leftIcon={IconSave} text="Save settings" />
+        <Button color="pink" leftIcon={IconSave} text="Save settings" type="submit" />
       </SettingsTabLayout>
     </Form>
   );

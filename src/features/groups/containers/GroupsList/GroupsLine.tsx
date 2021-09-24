@@ -48,7 +48,7 @@ export const GroupsLine: React.FunctionComponent = (props) => {
     blob: null
   };
 
-  const [isCropOpen, setCropOpen] = useState(false);
+  const [isCropOpen, setCropOpen] = useState<boolean>(false);
   const [originalImage, setOriginalImage] = useState<string | ArrayBuffer | null>(null);
   const [croppedImage, setCroppedImage] = useState<CropProps>(initialCroppedState);
 

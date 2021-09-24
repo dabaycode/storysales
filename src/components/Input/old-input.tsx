@@ -80,6 +80,7 @@ export const OldInput = forwardRef(
       'bg-black': color === colors.BLACK,
       'bg-blue': color === colors.BLUE,
       'bg-white': color === colors.WHITE,
+      'text-black': color === colors.WHITE,
       'placeholder-white text-white': [colors.BLACK].includes(color),
       'placeholder-black text-gray-975': [colors.BLUE, colors.WHITE].includes(color),
       'border-black': valid && color === colors.BLACK,

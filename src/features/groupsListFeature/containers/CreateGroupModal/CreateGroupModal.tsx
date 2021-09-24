@@ -84,9 +84,10 @@ export const CreateGroupModal: React.FunctionComponent<Props> = (props) => {
         <div className={b()}>
           <ModalTitle centered>Add new story group</ModalTitle>
           <DropArea
-            className={`${b('drop-area')}`}
+            className={`${b('dropArea')}`}
             currentImage={currentImage.dataUrl}
             handleFileChange={handleFileChange}
+            theme="dark"
           />
           <FormGroup>
             <FormLabel required>Group name</FormLabel>

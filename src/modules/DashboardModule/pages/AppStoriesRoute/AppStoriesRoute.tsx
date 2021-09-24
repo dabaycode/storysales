@@ -25,17 +25,15 @@ const tabsItems: TabType[] = [
   }
 ];
 
-export const AppStoriesRoute: React.FunctionComponent<Props> = (props) => {
-  const appsState = useSelector((store: RootState) => store.appManager);
+export const AppStoriesRoute: React.FunctionComponent<Props> = (props) => (
+  // const appsState = useSelector((store: RootState) => store.appManager);
 
-  return (
-    <div className={b()}>
-      <div className={b('groups')}>
-        <GroupsLine />
-      </div>
-      <div className={b('tabs')}>
-        <Tabs tabs={tabsItems} />
-      </div>
+  <div className={b()}>
+    <div className={b('groups')}>
+      <GroupsLine />
     </div>
-  );
-};
+    <div className={b('tabs')}>
+      <Tabs tabs={tabsItems} />
+    </div>
+  </div>
+);

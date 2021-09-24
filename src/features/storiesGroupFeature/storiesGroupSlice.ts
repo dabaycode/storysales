@@ -60,8 +60,9 @@ export const fetchStoriesGroup = createAsyncThunk(
           title: data.title,
           image: data.image_url,
           stories: [],
-          startDate: data.startTime,
-          endDate: data.endTime
+          startDate: data.start_time,
+          endDate: data.end_time,
+          active: data.active
         })
       );
     }

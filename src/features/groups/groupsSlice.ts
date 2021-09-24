@@ -5,8 +5,8 @@ export interface GroupItem {
   id: string;
   appId: string;
   active: boolean;
-  createdAt: string;
-  dynamicSegmentation: object;
+  createdAt?: string;
+  dynamicSegmentation?: object;
   endTime: string;
   imageUrl: string;
   startTime: string;
@@ -47,7 +47,7 @@ const initialState: GroupsState = {
   current: null
 };
 
-export const groupsListSlice = createSlice({
+export const groupSlice = createSlice({
   name: 'groups',
   initialState,
   reducers: {
@@ -84,7 +84,7 @@ export const fetchGetGroupsList = createAsyncThunk(
     } = await API.groups.getList(params);
 
     if (data && !error) {
-      dispatch(groupsListSlice.actions.create(data.map(convertGroup)));
+      dispatch(groupSlice.actions.create(data.map(convertGroup)));
     }
   }
 );
@@ -97,20 +97,20 @@ export const fetchCreateGroup = createAsyncThunk(
     } = await API.groups.create(params);
 
     if (data && !error) {
-      dispatch(groupsListSlice.actions.create(convertGroup(data)));
+      dispatch(groupSlice.actions.create(convertGroup(data)));
     }
   }
 );
 
 export const fetchUpdateGroup = createAsyncThunk(
   'groups/fetchUpdateGroup',
-  async (params: GroupItem, { dispatch }) => {
+  async (params: any, { dispatch }) => {
     const {
       data: { data, error }
     } = await API.groups.update(params);
 
     if (data && !error) {
-      dispatch(groupsListSlice.actions.create(convertGroup(data)));
+      dispatch(groupSlice.actions.update(convertGroup(data)));
     }
   }
 );
@@ -123,7 +123,7 @@ export const fetchRemoveGroup = createAsyncThunk(
     } = await API.groups.remove(params);
 
     if (data === 'ok' && !error) {
-      dispatch(groupsListSlice.actions.remove(params.groupId));
+      dispatch(groupSlice.actions.remove(params.groupId));
     }
   }
 );

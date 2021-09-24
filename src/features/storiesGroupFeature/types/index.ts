@@ -11,6 +11,7 @@ export interface StoriesGroup extends StoriesGroupBase {
   stories: Story[];
   startDate: number;
   endDate: number;
+  active: boolean;
 }
 
 export interface StoriesGroupState {

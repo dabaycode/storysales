@@ -8,6 +8,10 @@
   background: #05051D;
   padding: 0 30px;
 
+  &_noLogo {
+    border-left: 1px solid map-get($theme-colors, 'grey');
+  }
+
   &__brand {
     margin-right: 20px;
   }

@@ -16,6 +16,23 @@
       background: #05051D;
       color: #fff;
     }
+
+    // &::placeholder {
+    //   color: #fff;
+    // }
+
+
+    &.text-black {
+      color: #05051D;
+
+      // &::placeholder {
+      //   color: #05051D;
+      // }
+
+      &:focus {
+        color: #05051D;
+      }
+    }
   }
 
   &.has-icon {

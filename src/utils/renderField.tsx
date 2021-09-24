@@ -11,7 +11,7 @@ export const renderField = ({
 }: any) => (
   <FormGroup>
     <FormLabel>{label}</FormLabel>
-    <Input input={{ ...input, type, placeholder }} />
+    <Input input={{ ...input, type, placeholder }} placeholder={placeholder} />
     {touched &&
       ((error && (
         <div style={{ fontSize: '12px', lineHeight: '18px', color: '#FF00D0' }}>{error}</div>
@@ -29,11 +29,12 @@ export const renderLightField = ({
   input,
   label,
   type,
+  placeholder,
   meta: { touched, error, warning }
 }: any) => (
   <FormGroup>
     <FormLabel color="black">{label}</FormLabel>
-    <Input input={{ ...input, type }} theme="light" />
+    <Input input={{ ...input, type }} placeholder={placeholder} theme="light" />
     {touched &&
       ((error && (
         <span style={{ fontSize: '12px', lineHeight: '15px', color: '#FF00D0' }}>{error}</span>

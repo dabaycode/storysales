@@ -26,12 +26,25 @@ export const StoriesTab: React.FunctionComponent = () => {
   }, [appId, groupId, dispatch]);
 
   if (storiesGroupState.status === 'pending') {
-    return <div>Loading...</div>;
+    return (
+      <div className={b()}>
+        <div className={b('header')}>
+          <div className={b('title')}>Loading...</div>
+        </div>
+      </div>
+    );
   }
 
   if (!storiesGroupState.data) {
-    return <div>No stories to display</div>;
+    return (
+      <div className={b()}>
+        <div className={b('header')}>
+          <div className={b('title')}>No stories to display</div>
+        </div>
+      </div>
+    );
   }
+
   const storiesGroup = storiesGroupState.data;
 
   return (

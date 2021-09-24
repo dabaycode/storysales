@@ -53,6 +53,7 @@ export const TimerWidgetSettings: React.FunctionComponent<Props> = (props) => {
             <Datepicker
               id="TimerWidgetSettings"
               label=""
+              theme="dark"
               value={new Date(params.time)}
               withTime
               onChange={handleChangeDate}
