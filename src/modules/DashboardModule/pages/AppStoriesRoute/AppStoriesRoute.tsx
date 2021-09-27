@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import block from 'bem-cn';
 import { useSelector } from 'react-redux';
 import { Tabs, TabType } from '@components';
@@ -25,15 +25,26 @@ const tabsItems: TabType[] = [
   }
 ];
 
-export const AppStoriesRoute: React.FunctionComponent<Props> = (props) => (
-  // const appsState = useSelector((store: RootState) => store.appManager);
+export const AppStoriesRoute: React.FunctionComponent<Props> = (props) => {
+  const group = useSelector((store: RootState) => store.storiesGroup);
+  const [tabs, setTabs] = useState(tabsItems);
 
-  <div className={b()}>
-    <div className={b('groups')}>
-      <GroupsLine />
+  useEffect(() => {
+    if (!group.data) {
+      setTabs(tabsItems.filter((item) => item.id !== 'settings'));
+    } else {
+      setTabs(tabsItems);
+    }
+  }, [group]);
+
+  return (
+    <div className={b()}>
+      <div className={b('groups')}>
+        <GroupsLine />
+      </div>
+      <div className={b('tabs')}>
+        <Tabs tabs={tabs} />
+      </div>
     </div>
-    <div className={b('tabs')}>
-      <Tabs tabs={tabsItems} />
-    </div>
-  </div>
-);
+  );
+};

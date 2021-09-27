@@ -22,6 +22,7 @@ interface FormProps {
   startDate: number | Date | null;
   endDate: number | Date | null;
   isActive: boolean;
+  image: string | null;
 }
 
 const b = block('SettingsTab');
@@ -36,7 +37,8 @@ export const SettingsTab: React.FunctionComponent = () => {
     name: null,
     startDate: null,
     endDate: null,
-    isActive: false
+    isActive: false,
+    image: null
   };
 
   const dispatch = useAppDispatch();
@@ -61,6 +63,7 @@ export const SettingsTab: React.FunctionComponent = () => {
         blob: null
       });
       setFormData({
+        image: storiesGroup.image,
         name: storiesGroup.title,
         startDate: +storiesGroup.startDate || new Date().getTime(),
         endDate: +storiesGroup.endDate || null,
@@ -238,7 +241,7 @@ export const SettingsTab: React.FunctionComponent = () => {
 
       <DeleteGroupModal
         handleDeleteGroup={handleDeleteGroup}
-        image={croppedImage.dataUrl as string}
+        image={(croppedImage.dataUrl as string) || (formData.image as string)}
         isOpen={isDeleteOpen}
         title={formData.name as string}
         onClose={() => setDeleteOpen(false)}

@@ -36,10 +36,10 @@ export const AccountSettingsTab: React.FunctionComponent = () => {
   const [formData, setFormData] = useState<FormProps>(initialFormData);
 
   useEffect(() => {
-    if (Auth.check()) {
+    if (Auth.check) {
       setFormData({
         name: Auth.user?.fullName as string,
-        email: Auth.user?.id as string
+        email: Auth.user?.email as string
       });
     }
   }, []);

@@ -12,7 +12,7 @@ export const storiesGroupSlice = createSlice({
   name: 'storiesGroup',
   initialState,
   reducers: {
-    init: (state, action: PayloadAction<StoriesGroup>) => {
+    init: (state, action: PayloadAction<StoriesGroup | null>) => {
       state.data = action.payload;
       state.status = 'loaded';
     },

@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import block from 'bem-cn';
 import './ChooseAppContainer.scss';
 import { useSelector } from 'react-redux';
