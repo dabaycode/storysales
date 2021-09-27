@@ -29,10 +29,6 @@ export const SignUpPage: React.FunctionComponent = (props) => {
         if (!response.error) {
           dispatch(userSlice.actions.setEmail(data.email));
 
-          // localStorage.setItem('auth', JSON.stringify(response));
-          // axios.defaults.headers.common = {
-          //   Authorization: `Bearer ${response.access_token}`
-          // };
           history.push('/confirm');
         }
       });

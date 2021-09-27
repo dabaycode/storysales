@@ -1,5 +1,6 @@
 import { createAsyncThunk, createSlice, PayloadAction } from '@reduxjs/toolkit';
 import { API } from '@services';
+import { concat } from 'lodash';
 import { App, FormState, State } from './types';
 
 const initialState: State = {
@@ -29,9 +30,9 @@ export const appsManagerSlice = createSlice({
       state.sdkToken = action.payload.sdkToken as string;
     },
     createApp: (state, action: PayloadAction<App>) => {
-      state.appsList.push(action.payload);
-      state.current = action.payload.id;
-      state.name = action.payload.name;
+      state.appsList = state.appsList.concat([action.payload]);
+
+      state.status = 'loaded';
     },
     updateApp: (state, action: PayloadAction<App>) => {
       state.appsList = state.appsList.map((app) =>
@@ -51,12 +52,12 @@ export const fetchCreateApp = createAsyncThunk(
     dispatch(appsManagerSlice.actions.setStatus('pending'));
     const { data } = await API.apps.create(form);
 
-    if (data.data && !data.error) {
+    if (data && !data.error) {
       dispatch(
         appsManagerSlice.actions.createApp({
           id: data.id,
           name: form.name,
-          sdkToken: data.sdk_token
+          sdkToken: form.sdkToken
         })
       );
     }

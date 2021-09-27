@@ -5,15 +5,19 @@ import { useHistory, Link } from 'react-router-dom';
 import axios from 'axios';
 import { SignInForm } from '@forms';
 import { AuthLayout } from '@layouts';
+import { Auth } from '@utils';
+import { RootState, useAppDispatch } from '../../../store';
+import { userSlice } from '../../../features/user';
 
 export const SignInPage: React.FunctionComponent = () => {
   const history = useHistory();
+  const dispatch = useAppDispatch();
 
   if (localStorage.getItem('auth')) {
     history.push('/dashboard');
   }
 
-  const handleSubmit: FormSubmitHandler = (data) => {
+  const handleSubmit: FormSubmitHandler = (data: any) => {
     fetch('https://api.diffapp.link/api/v1/auth/sign-in', {
       method: 'post',
       body: JSON.stringify(data)
@@ -21,7 +25,13 @@ export const SignInPage: React.FunctionComponent = () => {
       .then((r) => r.json())
       .then((response) => {
         if (!response.error) {
-          localStorage.setItem('auth', JSON.stringify(response));
+          dispatch(userSlice.actions.setEmail(data.email));
+
+          Auth.setStorage({
+            ...response,
+            user: { ...response.user, email: data.email }
+          });
+
           axios.defaults.headers.common = { Authorization: `Bearer ${response.access_token}` };
           history.push('/dashboard');
         }

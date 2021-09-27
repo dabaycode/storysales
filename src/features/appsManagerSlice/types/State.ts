@@ -12,4 +12,5 @@ export interface FormState {
   name: string;
   ios: string | null;
   android: string | null;
+  sdkToken: string;
 }

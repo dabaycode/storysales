@@ -26,7 +26,9 @@ export const GroupsLine: React.FunctionComponent = (props) => {
   const [isOpen, setOpen] = React.useState(false);
 
   React.useEffect(() => {
-    dispatch(fetchGroupsList({ appId }));
+    if (appId) {
+      dispatch(fetchGroupsList({ appId }));
+    }
   }, [appId, dispatch]);
 
   React.useEffect(() => {

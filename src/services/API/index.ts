@@ -4,7 +4,7 @@ import { Auth } from '@utils';
 
 export const API = {
   apps: {
-    create(params: { android: string | null; ios: string | null; name: string }) {
+    create(params: { android: string | null; ios: string | null; name: string; sdkToken: string }) {
       return axios({
         method: 'post',
         url: '/apps',
@@ -14,7 +14,7 @@ export const API = {
           android_app_id: params.android,
           title: params.name,
           share: false,
-          sdk_token: 'sdk_token',
+          sdk_token: params.sdkToken,
           setting_ios: {},
           setting_android: {}
         }

@@ -7,13 +7,17 @@ import { ButtonsGroup } from '@components';
 import { RootState, useAppDispatch } from '../../../../../../store';
 import { StoriesCarousel } from '../../../../../../features/storiesGroupFeature/containers/StoriesCarousel/StoriesCarousel';
 import { StoryStatus } from '../../../../../../features/editorFeature/editorSlice';
-import { fetchStoriesGroup } from '../../../../../../features/storiesGroupFeature/storiesGroupSlice';
+import {
+  fetchStoriesGroup,
+  storiesGroupSlice
+} from '../../../../../../features/storiesGroupFeature/storiesGroupSlice';
 
 const b = block('StoriesTab');
 
 export const StoriesTab: React.FunctionComponent = () => {
   const dispatch = useAppDispatch();
   const [currentStatus, setStatus] = React.useState<StoryStatus>(StoryStatus.DRAFT);
+  const [isNoGroup, setNoGroup] = React.useState<boolean>(false);
   const handleSetStatus = (status: StoryStatus) => setStatus(status);
   const { appId, groupId } = useParams<{ appId: string; groupId: string }>();
 
@@ -22,6 +26,10 @@ export const StoriesTab: React.FunctionComponent = () => {
   React.useEffect(() => {
     if (groupId) {
       dispatch(fetchStoriesGroup({ appId, groupId }));
+      setNoGroup(false);
+    } else {
+      dispatch(storiesGroupSlice.actions.init(null));
+      setNoGroup(true);
     }
   }, [appId, groupId, dispatch]);
 
@@ -30,6 +38,16 @@ export const StoriesTab: React.FunctionComponent = () => {
       <div className={b()}>
         <div className={b('header')}>
           <div className={b('title')}>Loading...</div>
+        </div>
+      </div>
+    );
+  }
+
+  if (isNoGroup) {
+    return (
+      <div className={b()}>
+        <div className={b('header')}>
+          <div className={b('title')}>Create a group to create stories</div>
         </div>
       </div>
     );
