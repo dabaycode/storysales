@@ -30,36 +30,33 @@ const opacities: Array<string> = getArrayOfNumbers({
   postfix: '%'
 });
 
+const PADDING = { left: 6, top: 6, right: 6, bottom: 6 };
+const RENDER_DIRECTIONS = ['nw', 'n', 'ne', 'w', 'e', 'sw', 's', 'se'];
+
 const StoryObjectComponent = (props: Props) => {
   const dispatch = useAppDispatch();
-
-  const [frame] = React.useState({
-    rotate: 0,
-    translate: [0, 0]
-  });
 
   const targetRef = React.useRef(null);
 
   const { position, id, isSelected } = props;
 
-  const handleSelectObject = (e: any) => {
-    e.stopPropagation();
-    dispatch(editorSlice.actions.selectObject(id));
-  };
+  const [frame] = React.useState({
+    rotate: position.rotate,
+    translate: [position.left, position.top]
+  });
 
-  const handleChangeText = (text: string) => {
+  const updateState = (newPosition: StoryObject['position']) => {
     dispatch(
       editorSlice.actions.updateObject({
         id,
-        content: {
-          ...props.content,
-          style: {
-            ...props.content.style,
-            text
-          }
-        }
+        position: newPosition
       })
     );
+  };
+
+  const handleSelectObject = (e: any) => {
+    e.stopPropagation();
+    dispatch(editorSlice.actions.selectObject(id));
   };
 
   const renderWidget = () => {
@@ -93,96 +90,116 @@ const StoryObjectComponent = (props: Props) => {
     }
   };
 
+  const handleDrag = (e: any) => {
+    updateState({
+      left: e.beforeTranslate[0],
+      top: e.beforeTranslate[1],
+      width: e.width,
+      height: e.height,
+      rotate: e.beforeRotate
+    });
+  };
+
+  const handleDragEnd = () => {
+    dispatch(editorSlice.actions.setViewWidgetSettings(true));
+  };
+
+  const handleDragOrigin = (e: any) => {
+    updateState({
+      left: e.beforeTranslate[0],
+      top: e.beforeTranslate[1],
+      width: e.width,
+      height: e.height,
+      rotate: e.beforeRotate
+    });
+  };
+
+  const handleDragOriginStart = (e: any) => {
+    e.dragStart && e.dragStart.set([position.left, position.top]);
+  };
+
+  const handleDragStart = (e: any) => {
+    e.set([position.left, position.top]);
+    dispatch(editorSlice.actions.setViewWidgetSettings(false));
+  };
+
+  const handleRender = (e: any) => {
+    e.target.style.width = `${position.width}px`;
+    e.target.style.height = `${position.height}px`;
+    e.target.style.left = `${position.left}px`;
+    e.target.style.top = `${position.top}px`;
+    e.target.style.transform = `rotate(${position.rotate}deg)`;
+  };
+
+  const handleResize = (e: any) => {
+    updateState({
+      ...position,
+      left: e.drag.beforeTranslate[0],
+      top: e.drag.beforeTranslate[1],
+      width: e.width,
+      height: e.height
+    });
+  };
+
+  const handleResizeStart = (e: any) => {
+    e.setOrigin(['%', '%']);
+    e.dragStart && e.dragStart.set([position.left, position.top]);
+  };
+
+  const handleRotate = (e: any) => {
+    updateState({
+      ...position,
+      rotate: e.rotate
+    });
+  };
+
+  const handleRotateStart = (e: any) => {
+    e.set(position.rotate);
+  };
+
   return (
     <>
       {/* eslint-disable-next-line jsx-a11y/no-static-element-interactions,jsx-a11y/click-events-have-key-events */}
       <div
-        className={cn('storyObjectComponent', { storyObjectComponent_isSelected: isSelected })}
+        className={cn('storyObjectComponent', {
+          storyObjectComponent_isSelected: isSelected
+        })}
         ref={targetRef}
         style={{
           width: `${position.width}px`,
-          height: `${position.height}px`
+          height: `${position.height}px`,
+          left: `${position.left}px`,
+          top: `${position.top}px`,
+          transform: `rotate(${position.rotate}deg)`
         }}
         onClick={handleSelectObject}
       >
-        <div className="storyObjectComponent__handle">{renderWidget()}</div>
+        {renderWidget()}
       </div>
-      {isSelected && (
-        <Moveable
-          draggable
-          origin={false}
-          padding={{ left: 6, top: 6, right: 6, bottom: 6 }}
-          renderDirections={['nw', 'n', 'ne', 'w', 'e', 'sw', 's', 'se']}
-          resizable
-          rotatable
-          rotationPosition="top"
-          target={targetRef}
-          zoom={1}
-          onDrag={(e) => {
-            frame.translate = e.beforeTranslate;
-            dispatch(
-              editorSlice.actions.updateObject({
-                id,
-                position: {
-                  ...position,
-                  width: e.width,
-                  height: e.height,
-                  left: e.beforeTranslate[0],
-                  top: e.beforeTranslate[1]
-                }
-              })
-            );
-          }}
-          onDragEnd={() => {
-            dispatch(editorSlice.actions.setViewWidgetSettings(true));
-          }}
-          onDragOrigin={(e) => {
-            frame.translate = e.drag.beforeTranslate;
-          }}
-          onDragOriginStart={(e) => {
-            e.dragStart && e.dragStart.set(frame.translate);
-          }}
-          onDragStart={(e) => {
-            e.set(frame.translate);
-            dispatch(editorSlice.actions.setViewWidgetSettings(false));
-          }}
-          onRender={(e) => {
-            const { translate, rotate } = frame;
-            e.target.style.transform = `translate(${translate[0]}px, ${translate[1]}px) rotate(${rotate}deg)`;
-          }}
-          onResize={(e) => {
-            const beforeTranslate = e.drag.beforeTranslate;
-
-            frame.translate = beforeTranslate;
-            e.target.style.width = `${e.width}px`;
-            e.target.style.height = `${e.height}px`;
-            e.target.style.transform = `translate(${beforeTranslate[0]}px, ${beforeTranslate[1]}px)`;
-            dispatch(
-              editorSlice.actions.updateObject({
-                id,
-                position: {
-                  ...position,
-                  width: e.width,
-                  height: e.height,
-                  left: beforeTranslate[0],
-                  top: beforeTranslate[1]
-                }
-              })
-            );
-          }}
-          onResizeStart={(e) => {
-            e.setOrigin(['%', '%']);
-            e.dragStart && e.dragStart.set(frame.translate);
-          }}
-          onRotate={(e) => {
-            frame.rotate = e.beforeRotate;
-            e.target.style.transform = `rotate(${e.beforeRotate}deg)`;
-          }}
-          onRotateStart={(e) => {
-            e.set(frame.rotate);
-          }}
-        />
-      )}
+      <Moveable
+        className={cn('storyObjectComponent__moveable', {
+          storyObjectComponent__moveable_isSelected: isSelected
+        })}
+        draggable
+        origin={false}
+        padding={PADDING}
+        renderDirections={RENDER_DIRECTIONS}
+        resizable
+        rotatable
+        rotationPosition="top"
+        target={targetRef}
+        zoom={1}
+        onDrag={handleDrag}
+        onDragEnd={handleDragEnd}
+        onDragOrigin={handleDragOrigin}
+        onDragOriginStart={handleDragOriginStart}
+        onDragStart={handleDragStart}
+        onRender={handleRender}
+        onResize={handleResize}
+        onResizeStart={handleResizeStart}
+        onRotate={handleRotate}
+        onRotateStart={handleRotateStart}
+      />
     </>
   );
 };

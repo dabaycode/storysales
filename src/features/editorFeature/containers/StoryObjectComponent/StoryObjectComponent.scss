@@ -11,6 +11,14 @@
 
   }
 
+  &__moveable {
+    display: none!important;
+
+    &_isSelected {
+      display: block!important;
+    }
+  }
+
   &__handle {
     height: 100%;
   }

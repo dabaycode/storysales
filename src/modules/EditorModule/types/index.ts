@@ -1,0 +1,135 @@
+import {
+  BackgroundType,
+  ChooseAnswerParamsType,
+  GiphyWidgetParamsType,
+  ShapeWidgetParamsType,
+  TalkAboutWidgetParamsType,
+  TimerWidgetParamsType
+} from '@modules';
+import { TextWidgetParamsType } from '@modules/EditorModule/widgets/TextWidget/_types';
+import { SwipeUpWidgetParamsType } from '@modules/EditorModule/widgets/SwipeUpWidget/_types';
+import { SliderWidgetParamsType } from '@modules/EditorModule/widgets/SliderWidget/_types';
+import { QuestionWidgetParamsType } from '@modules/EditorModule/widgets/QuestionWidget/_types';
+import { ClickMeWidgetParamsType } from '@modules/EditorModule/widgets/ClickMeWidget/_types';
+import { EmojiReactionWidgetParamsType } from '@modules/EditorModule/widgets/EmojiReactionWidget';
+
+// eslint-disable-next-line no-shadow
+export enum StoryObjectType {
+  RECTANGLE = 'rectangle',
+  ELLIPSE = 'ellipse',
+  TEXT = 'text',
+  SWIPE_UP = 'swipe_up',
+  SLIDER = 'slider',
+  QUESTION = 'question',
+  CLICK_ME = 'click_me',
+  TALK_ABOUT = 'talk_about',
+  EMOJI_REACTION = 'emoji_reaction',
+  TIMER = 'timer',
+  CHOOSE_ANSWER = 'choose_answer',
+  GIPHY = 'giphy'
+}
+
+// eslint-disable-next-line no-shadow
+export enum StoryStatus {
+  DRAFT = 'draft',
+  ACTIVE = 'active',
+  INACTIVE = 'inactive'
+}
+
+export interface RectangleState {
+  type: StoryObjectType.RECTANGLE;
+  style: ShapeWidgetParamsType;
+}
+
+export interface EllipseState {
+  type: StoryObjectType.ELLIPSE;
+  style: ShapeWidgetParamsType;
+}
+
+export interface TextState {
+  type: StoryObjectType.TEXT;
+  style: TextWidgetParamsType;
+}
+
+export interface SwipeUpState {
+  type: StoryObjectType.SWIPE_UP;
+  style: SwipeUpWidgetParamsType;
+}
+
+export interface SliderState {
+  type: StoryObjectType.SLIDER;
+  style: SliderWidgetParamsType;
+}
+
+export interface QuestionState {
+  type: StoryObjectType.QUESTION;
+  style: QuestionWidgetParamsType;
+}
+
+export interface ClickMeState {
+  type: StoryObjectType.CLICK_ME;
+  style: ClickMeWidgetParamsType;
+}
+
+export interface TalkAboutState {
+  type: StoryObjectType.TALK_ABOUT;
+  style: TalkAboutWidgetParamsType;
+}
+
+export interface EmojiReactionState {
+  type: StoryObjectType.EMOJI_REACTION;
+  style: EmojiReactionWidgetParamsType;
+}
+
+export interface TimerState {
+  type: StoryObjectType.TIMER;
+  style: TimerWidgetParamsType;
+}
+
+export interface ChooseAnswerState {
+  type: StoryObjectType.CHOOSE_ANSWER;
+  style: ChooseAnswerParamsType;
+}
+
+export interface GiphyState {
+  type: StoryObjectType.GIPHY;
+  style: GiphyWidgetParamsType;
+}
+
+export interface StoryObject {
+  id: number;
+  position: {
+    left: number;
+    top: number;
+    width: number;
+    height: number;
+    rotate: number;
+  };
+  content:
+    | RectangleState
+    | EllipseState
+    | TextState
+    | SwipeUpState
+    | SliderState
+    | QuestionState
+    | ClickMeState
+    | TalkAboutState
+    | EmojiReactionState
+    | TimerState
+    | ChooseAnswerState
+    | GiphyState;
+}
+
+export interface Story {
+  id: number;
+  objects: StoryObject[];
+  status: StoryStatus;
+  background: BackgroundType;
+  positionIndex: number;
+}
+
+export interface StoryState extends Story {
+  lastIndex: number;
+  selectedObject: number | null;
+  viewWidgetSettings: boolean;
+}
