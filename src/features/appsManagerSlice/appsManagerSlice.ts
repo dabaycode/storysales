@@ -60,7 +60,9 @@ export const fetchCreateApp = createAsyncThunk(
         appsManagerSlice.actions.createApp({
           id: data.id,
           name: form.name,
-          sdkToken: form.sdkToken
+          sdkToken: form.sdkToken,
+          iosAppId: form.ios as string,
+          androidAppId: form.android as string
         })
       );
     }
