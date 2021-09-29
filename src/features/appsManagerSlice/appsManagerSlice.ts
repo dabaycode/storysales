@@ -17,8 +17,6 @@ export const appsManagerSlice = createSlice({
   reducers: {
     initApps: (state, action: PayloadAction<State['appsList']>) => {
       state.appsList = action.payload;
-      // state.current = action.payload[0].id;
-      // state.name = action.payload[0].name;
       state.status = 'loaded';
     },
     setStatus: (state, action: PayloadAction<string>) => {
@@ -26,8 +24,13 @@ export const appsManagerSlice = createSlice({
     },
     selectApp: (state, action: PayloadAction<App>) => {
       state.current = action.payload.id;
-      state.name = action.payload.name;
+      state.name = action.payload.name as string;
       state.sdkToken = action.payload.sdkToken as string;
+      state.iosAppId = action.payload.iosAppId as string;
+      state.androidAppId = action.payload.androidAppId as string;
+      state.settingAndroid = action.payload.settingAndroid;
+      state.settingIos = action.payload.settingIos;
+      state.share = action.payload.share;
     },
     createApp: (state, action: PayloadAction<App>) => {
       state.appsList = state.appsList.concat([action.payload]);
@@ -66,17 +69,46 @@ export const fetchCreateApp = createAsyncThunk(
 
 export const fetchUpdateApp = createAsyncThunk(
   'appsManager/fetchUpdateApp',
-  async (params: { id: string; title: string }, { dispatch }) => {
+  async (
+    params: {
+      id: string;
+      title?: string;
+      iosAppId?: string;
+      androidAppId?: string;
+      settingAndroid?: any;
+      settingIos?: any;
+      share?: boolean;
+    },
+    { dispatch }
+  ) => {
     dispatch(appsManagerSlice.actions.setStatus('pending'));
     const { data } = await API.apps.update(params);
 
     if (data.data && !data.error) {
-      dispatch(
-        appsManagerSlice.actions.updateApp({
-          id: params.id,
-          name: params.title
-        })
-      );
+      if (params.title) {
+        dispatch(
+          appsManagerSlice.actions.updateApp({
+            id: params.id,
+            name: params.title
+          })
+        );
+      } else if (params.iosAppId) {
+        dispatch(
+          appsManagerSlice.actions.updateApp({
+            id: params.id,
+            iosAppId: params.iosAppId,
+            settingIos: params.settingIos
+          })
+        );
+      } else if (params.androidAppId) {
+        dispatch(
+          appsManagerSlice.actions.updateApp({
+            id: params.id,
+            androidAppId: params.androidAppId,
+            settingAndroid: params.settingAndroid
+          })
+        );
+      }
     }
   }
 );
@@ -92,7 +124,12 @@ export const fetchGetApps = createAsyncThunk(
           data.data.map((app: any) => ({
             id: app.id,
             name: app.title,
-            sdkToken: app.sdk_token
+            sdkToken: app.sdk_token,
+            iosAppId: app.ios_app_id,
+            androidAppId: app.android_app_id,
+            settingAndroid: app.setting_android,
+            settingIos: app.setting_ios,
+            share: app.share
           }))
         )
       );

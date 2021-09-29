@@ -3,8 +3,8 @@
   grid-template-areas: "nav header"
                        "nav content";    
 
-  grid-template-columns: 220px 1fr;
-  grid-template-rows: 58px 1fr;
+  grid-template-columns: 220px minmax(1px, 1fr);
+  grid-template-rows: 58px minmax(1px, 1fr);
 
   &__header {
       padding: 0 20px;

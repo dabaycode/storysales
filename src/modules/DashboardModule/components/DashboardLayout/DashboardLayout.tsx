@@ -25,7 +25,12 @@ export const DashboardLayout: React.FunctionComponent<Props> = (props) => {
       appsManagerSlice.actions.selectApp({
         id: appId || 'unknown',
         name: appsState.appsList.find((app) => app.id === appId)?.name || 'unknown',
-        sdkToken: appsState.appsList.find((app) => app.id === appId)?.sdkToken || 'unknown'
+        sdkToken: appsState.appsList.find((app) => app.id === appId)?.sdkToken || 'unknown',
+        iosAppId: appsState.appsList.find((app) => app.id === appId)?.iosAppId as string,
+        androidAppId: appsState.appsList.find((app) => app.id === appId)?.androidAppId as string,
+        settingAndroid: appsState.appsList.find((app) => app.id === appId)?.settingAndroid,
+        settingIos: appsState.appsList.find((app) => app.id === appId)?.settingIos,
+        share: appsState.appsList.find((app) => app.id === appId)?.share
       })
     );
   }, [appsState.appsList, dispatch, appId]);

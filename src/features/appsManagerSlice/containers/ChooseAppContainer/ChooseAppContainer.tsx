@@ -24,7 +24,11 @@ export const ChooseAppContainer: React.FunctionComponent = () => {
 
   React.useEffect(() => {
     if (state.status === 'idle') dispatch(fetchGetApps());
-    if (state.status === 'loaded' && !state.appsList.find((app) => app.id === appId)) {
+    if (
+      state.status === 'loaded' &&
+      !state.appsList.find((app) => app.id === appId) &&
+      state.appsList[0]
+    ) {
       history.push(`/dashboard/${state.appsList[0].id}/stories`);
     }
   }, [appId, dispatch, history, state.appsList, state.status]);
@@ -38,7 +42,12 @@ export const ChooseAppContainer: React.FunctionComponent = () => {
       appsManagerSlice.actions.selectApp({
         id: params.value.id as string,
         name: params.value.label as string,
-        sdkToken: state.appsList.find((app) => app.id === appId)?.sdkToken as string
+        sdkToken: state.appsList.find((app) => app.id === appId)?.sdkToken as string,
+        iosAppId: state.appsList.find((app) => app.id === appId)?.iosAppId as string,
+        androidAppId: state.appsList.find((app) => app.id === appId)?.androidAppId as string,
+        settingAndroid: state.appsList.find((app) => app.id === appId)?.settingAndroid,
+        settingIos: state.appsList.find((app) => app.id === appId)?.settingIos,
+        share: state.appsList.find((app) => app.id === appId)?.share
       })
     );
     history.push(`/dashboard/${params.value.id}/stories`);
@@ -52,7 +61,7 @@ export const ChooseAppContainer: React.FunctionComponent = () => {
           fieldName="app"
           options={state.appsList.map((app) => ({
             id: app.id,
-            label: app.name
+            label: app.name as string
           }))}
           selected={{
             id: appId || 'unknown',

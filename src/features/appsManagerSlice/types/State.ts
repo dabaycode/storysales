@@ -6,6 +6,11 @@ export interface State {
   name: string;
   status: string;
   sdkToken: string;
+  iosAppId?: string;
+  androidAppId?: string;
+  settingAndroid?: any;
+  settingIos?: any;
+  share?: boolean;
 }
 
 export interface FormState {

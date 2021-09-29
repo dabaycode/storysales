@@ -11,12 +11,12 @@ export const NewPasswordForm = reduxForm({
   return (
     <form onSubmit={handleSubmit}>
       <Field
-        autoComplete="off"
+        // autoComplete="off"
         component={renderField}
         label="Code from email*"
         name="code"
         placeholder="Enter code"
-        type="number"
+        type="text"
         validate={[validators.required]}
       />
       <Field
@@ -27,9 +27,9 @@ export const NewPasswordForm = reduxForm({
         type="password"
         validate={[
           validators.required,
-          validators.password,
-          validators.minLength(8),
-          validators.maxLength(256)
+          validators.password
+          // validators.minLength(8),
+          // validators.maxLength(256)
         ]}
       />
       <Button

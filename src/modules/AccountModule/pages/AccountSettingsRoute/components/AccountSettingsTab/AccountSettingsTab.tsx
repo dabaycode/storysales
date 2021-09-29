@@ -4,7 +4,8 @@ import block from 'bem-cn';
 import { SettingsTabLayout } from '@layouts';
 import { renderLightField, validators, Auth } from '@utils';
 import { Button } from '@custom';
-import { IconSave, InputGroup } from '@components';
+import { IconSave, InputGroup, Output } from '@components';
+import { ChangePasswordModal } from '../ChangePasswordModal/ChangePasswordModal';
 
 import './AccountSettingsTab.scss';
 
@@ -33,6 +34,21 @@ export const AccountSettingsTab: React.FunctionComponent = () => {
     setFormData((prevState) => ({ ...prevState, email: event.target.value }));
   };
 
+  const handleChangePasswordClick = () => {
+    fetch('https://api.diffapp.link/api/v1/auth/reset-password', {
+      method: 'post',
+      body: JSON.stringify({ email: Auth.user?.email })
+    })
+      .then((r) => r.json())
+      .then((response) => {
+        if (!response.error) {
+          setPasswordOpen(true);
+        }
+      });
+  };
+
+  const [isPasswordOpen, setPasswordOpen] = useState<boolean>(false);
+
   const [formData, setFormData] = useState<FormProps>(initialFormData);
 
   useEffect(() => {
@@ -44,23 +60,39 @@ export const AccountSettingsTab: React.FunctionComponent = () => {
     }
   }, []);
 
-  return (
-    <SettingsTabLayout title="Accounts Settings">
-      <form onSubmit={handleSubmit}>
-        <InputGroup
-          input={{ name: 'name', value: formData.name as string }}
-          label="Your Name"
-          meta={{
-            touched: false,
-            error: false,
-            warning: false
-          }}
-          placeholder="Your Name"
-          type="text"
-          onChange={handleChangeName}
-        />
+  const handleSubmitNewPasswordForm = (data: any) => {
+    fetch('https://api.diffapp.link/api/v1/auth/new-password', {
+      method: 'post',
+      body: JSON.stringify(data)
+    })
+      .then((r) => r.json())
+      .then((response) => {
+        if (!response.error) {
+          Auth.updateStorage(response);
+        }
+      });
+  };
 
-        <InputGroup
+  return (
+    <>
+      <SettingsTabLayout title="Account Settings">
+        <form onSubmit={handleSubmit}>
+          <Output isCopy={false} label="You Email" value={formData.email as string} />
+
+          <InputGroup
+            input={{ name: 'name', value: formData.name as string }}
+            label="Your Name"
+            meta={{
+              touched: false,
+              error: false,
+              warning: false
+            }}
+            placeholder="Your Name"
+            type="text"
+            onChange={handleChangeName}
+          />
+
+          {/* <InputGroup
           input={{ name: 'email', value: formData.email as string }}
           label="Email"
           meta={{
@@ -71,12 +103,27 @@ export const AccountSettingsTab: React.FunctionComponent = () => {
           placeholder="Email"
           type="text"
           onChange={handleChangeEmail}
-        />
+        /> */}
 
-        <a className={b('link')}>Change Password</a>
+          <a
+            className={b('link')}
+            role="button"
+            tabIndex={0}
+            onClick={handleChangePasswordClick}
+            onKeyDown={handleChangePasswordClick}
+          >
+            Change Password
+          </a>
 
-        <Button color="pink" leftIcon={IconSave} text="Save settings" type="submit" />
-      </form>
-    </SettingsTabLayout>
+          <Button color="pink" leftIcon={IconSave} text="Save settings" type="submit" />
+        </form>
+      </SettingsTabLayout>
+
+      <ChangePasswordModal
+        handleSubmitNewPasswordForm={handleSubmitNewPasswordForm}
+        isOpen={isPasswordOpen}
+        onClose={() => setPasswordOpen(false)}
+      />
+    </>
   );
 };

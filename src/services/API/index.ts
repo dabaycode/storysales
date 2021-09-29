@@ -26,11 +26,27 @@ export const API = {
         url: '/apps'
       });
     },
-    update(params: { id: string; title: string; sdkToken?: string }) {
+    update(params: {
+      id: string;
+      title?: string;
+      sdkToken?: string;
+      iosAppId?: string;
+      androidAppId?: string;
+      settingAndroid?: any;
+      settingIos?: any;
+      share?: boolean;
+    }) {
       return axios({
         method: 'put',
         url: `/apps/${params.id}`,
-        data: params
+        data: {
+          title: params.title,
+          ios_app_id: params.iosAppId,
+          setting_ios: params.settingIos,
+          android_app_id: params.androidAppId,
+          setting_android: params.settingAndroid,
+          share: params.share
+        }
       });
     },
     remove(params: { id: string }) {
