@@ -1,3 +1,4 @@
+import { Story } from '@modules/EditorModule/types';
 import { createAsyncThunk, createSlice, PayloadAction } from '@reduxjs/toolkit';
 import { API } from '@services';
 import { StoryStatus } from '../editorFeature/editorSlice';
@@ -16,10 +17,13 @@ export const storiesGroupSlice = createSlice({
       state.data = action.payload;
       state.status = 'loaded';
     },
+    addStory: (state, action: PayloadAction<Story>) => {
+      state.data?.stories.push(action.payload);
+    },
     setStatus: (state, action: PayloadAction<string>) => {
       state.status = action.payload;
     },
-    changeStoryPosition: (state, action: PayloadAction<{ id: number; position: number }>) => {
+    changeStoryPosition: (state, action: PayloadAction<{ id: string; position: number }>) => {
       if (state.data !== null) {
         state.data = {
           ...state.data,
@@ -31,7 +35,7 @@ export const storiesGroupSlice = createSlice({
         };
       }
     },
-    changeStoryStatus: (state, action: PayloadAction<{ id: number; status: StoryStatus }>) => {
+    changeStoryStatus: (state, action: PayloadAction<{ id: string; status: StoryStatus }>) => {
       if (state.data !== null) {
         state.data = {
           ...state.data,
@@ -49,22 +53,37 @@ export const fetchStoriesGroup = createAsyncThunk(
   async (params: { appId: string; groupId: string }, { dispatch }) => {
     dispatch(storiesGroupSlice.actions.setStatus('pending'));
 
-    const {
-      data: { data, error }
-    } = await API.groups.get(params);
+    const groupResponse = await API.groups.get(params);
+    const storiesResponse = await API.stories.getList(params);
 
-    if (data && !error) {
+    if (groupResponse.data.data && storiesResponse.data.data) {
+      const group = groupResponse.data.data;
+      const stories = storiesResponse.data.data;
+
       dispatch(
         storiesGroupSlice.actions.init({
-          id: data.id,
-          title: data.title,
-          image: data.image_url,
-          stories: [],
-          startDate: data.start_time,
-          endDate: data.end_time,
-          active: data.active
+          id: group.id,
+          title: group.title,
+          image: group.image_url,
+          stories: stories.map((story: any) => ({ ...story, storyData: story.story_data })),
+          startDate: group.start_time,
+          endDate: group.end_time,
+          active: group.active
         })
       );
+    }
+  }
+);
+
+export const fetchCreateStory = createAsyncThunk(
+  'storiesGroup/fetchCreateStory',
+  async (params: { appId: string; groupId: string }, { dispatch }) => {
+    const {
+      data: { data, error }
+    } = await API.stories.create(params);
+
+    if (data && !error) {
+      dispatch(storiesGroupSlice.actions.addStory({ ...data, storyData: data.story_data }));
     }
   }
 );

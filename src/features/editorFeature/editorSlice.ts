@@ -122,7 +122,7 @@ export interface StoryObject {
 }
 
 export interface Story {
-  id: number;
+  id: string;
   objects: StoryObject[];
   status: StoryStatus;
   background: BackgroundType;
@@ -136,7 +136,7 @@ interface StoryState extends Story {
 }
 
 const initialState: StoryState = {
-  id: 0,
+  id: '0',
   objects: [],
   status: StoryStatus.DRAFT,
   lastIndex: 0,

@@ -1,6 +1,7 @@
 import React from 'react';
-import { useHistory } from 'react-router-dom';
+import { useHistory, useParams } from 'react-router-dom';
 import block from 'bem-cn';
+import { GroupSelector } from '@features';
 import { Icon } from '@components';
 import HeaderButton from './_components/HeaderButton/HeaderButton';
 import './EditorHeader.scss';
@@ -9,9 +10,14 @@ const b = block('EditorHeader');
 
 export const EditorHeader = () => {
   const history = useHistory();
+  const { appId, groupId } = useParams<{ appId: string; groupId: string }>();
 
   const handleGoBack = () => {
-    history.push('/dashboard');
+    history.push(`/dashboard/${appId}/stories/${groupId}`);
+  };
+
+  const handleSelectGroup = (newGroupId: string) => {
+    history.push(`/editor/${appId}/${newGroupId}/null`);
   };
 
   return (
@@ -26,18 +32,7 @@ export const EditorHeader = () => {
         {/* </HeaderButton> */}
       </div>
       <div className={b('column')}>
-        <button className={b('group')}>
-          <span className={b('group-title')}>
-            <img alt="" className={b('group-img')} src="https://loremflickr.com/28/28" />
-            <span className={b('group-text')}>Group 1</span>
-          </span>
-          <Icon
-            className={b('group-chevron').toString()}
-            color="white"
-            name="chevron-down"
-            variant="editor"
-          />
-        </button>
+        <GroupSelector onChange={handleSelectGroup} />
       </div>
       <div className={b('column', { right: true })}>
         <HeaderButton color="primary">Cancel</HeaderButton>

@@ -105,6 +105,26 @@ export const API = {
       });
     }
   },
+  stories: {
+    create(params: { appId: string; groupId: string }) {
+      return axios({
+        method: 'post',
+        url: `/apps/${params.appId}/groups/${params.groupId}/stories`,
+        data: {
+          background: 'string',
+          position: 0,
+          status: 'draft',
+          story_data: {}
+        }
+      });
+    },
+    getList(params: { appId: string; groupId: string }) {
+      return axios({
+        method: 'get',
+        url: `/apps/${params.appId}/groups/${params.groupId}/stories`
+      });
+    }
+  },
   collabolators: {
     getList(params: { appId: string }) {
       return axios({

@@ -121,7 +121,7 @@ export interface StoryObject {
 }
 
 export interface Story {
-  id: number;
+  id: string;
   objects: StoryObject[];
   status: StoryStatus;
   background: BackgroundType;

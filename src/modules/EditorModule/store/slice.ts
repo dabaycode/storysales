@@ -2,7 +2,7 @@ import { createSlice, PayloadAction } from '@reduxjs/toolkit';
 import { StoryState, StoryStatus } from '@modules/EditorModule/types';
 
 const initialState: StoryState = {
-  id: 0,
+  id: 'string',
   objects: [],
   status: StoryStatus.DRAFT,
   lastIndex: 0,
