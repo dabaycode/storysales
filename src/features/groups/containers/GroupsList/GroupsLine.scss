@@ -1,3 +1,5 @@
+@import "./src/variables.scss";
+
 .GroupsLine {
   display: none;
   padding: 0 30px;
@@ -6,6 +8,18 @@
 
   &_showed {
     display: block;
+    width: 100%;
+    overflow-x: auto;
+
+    // body::-webkit-scrollbar {
+    //   width: 12px;              
+    // }
+    body::-webkit-scrollbar-thumb {
+      background-color: $pink;  
+      border-radius: 10px;    
+      border: 1px solid $pink; 
+    }
+
   }
 
   &__groupsList {
@@ -39,7 +53,7 @@
     margin-top: 8px;
     font-size: 14px;
     line-height: 17px;
-
+    // white-space: nowrap;
   }
 
   &__addGroup {

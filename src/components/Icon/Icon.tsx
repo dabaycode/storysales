@@ -48,7 +48,8 @@ import {
   IconChevronDown,
   IconBack,
   IconSuccessCircle,
-  IconSelectArrow
+  IconSelectArrow,
+  IconDisk
 } from './icons/index';
 
 const icons: any = {
@@ -81,7 +82,8 @@ const icons: any = {
   save: IconSave,
   check: IconCheckCircle,
   'circle-success': IconSuccessCircle,
-  'select-arrow': IconSelectArrow
+  'select-arrow': IconSelectArrow,
+  'icon-disk': IconDisk
 };
 
 const flagIcons: any = {

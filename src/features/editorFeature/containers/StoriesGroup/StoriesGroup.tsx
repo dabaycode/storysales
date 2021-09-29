@@ -25,18 +25,19 @@ const StoriesGroup: FunctionComponent = (props) => (
       <li className={b('carousel-item')}>
         <div className={b('card')}>
           <AddStory
-            buttons={[
-              {
-                icon: 'blank',
-                title: 'Blank story',
-                onClick: () => {}
-              },
-              {
-                icon: 'image',
-                title: 'Upload image',
-                onClick: () => {}
-              }
-            ]}
+            onClick={() => {}}
+            // buttons={[
+            //   {
+            //     icon: 'blank',
+            //     title: 'Blank story',
+            //     onClick: () => {}
+            //   },
+            //   {
+            //     icon: 'image',
+            //     title: 'Upload image',
+            //     onClick: () => {}
+            //   }
+            // ]}
           />
         </div>
       </li>

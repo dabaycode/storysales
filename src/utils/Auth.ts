@@ -1,4 +1,5 @@
 import axios from 'axios';
+import { DateTime } from 'luxon';
 
 const AUTH_STORAGE_KEY = 'auth';
 
@@ -37,6 +38,12 @@ export class Auth {
     return null;
   }
 
+  static updateStorage(data: object) {
+    const existData = JSON.parse(localStorage.getItem(AUTH_STORAGE_KEY) as string);
+
+    localStorage.setItem(AUTH_STORAGE_KEY, JSON.stringify({ ...existData, ...data }) as string);
+  }
+
   static setStorage(data: object) {
     localStorage.setItem(AUTH_STORAGE_KEY, JSON.stringify(data) as string);
   }
@@ -61,7 +68,10 @@ export class Auth {
   }
 
   static refreshAccessToken() {
-    if (Auth.storage && new Date(Auth.storage.expirationTime).getTime() < new Date().getTime()) {
+    if (
+      Auth.storage &&
+      DateTime.fromISO(Auth.storage.expirationTime).toMillis() < DateTime.now().toMillis()
+    ) {
       axios({
         method: 'post',
         url: '/auth/refresh',
@@ -70,24 +80,7 @@ export class Auth {
         }
       }).then((response: any) => {
         if (!response.data.error) {
-          const accessData = {
-            access_token: response.data.data.access_token,
-            expiration_time: response.data.data.expiration_time,
-            refresh_token: response.data.data.refresh_token
-          };
-
-          if (Auth.storage) {
-            const newAuthData = {
-              user: {
-                id: Auth.storage.user.id,
-                full_name: Auth.storage.user.fullName,
-                email: Auth.storage.user.email
-              },
-              ...accessData
-            };
-
-            Auth.setStorage(newAuthData);
-          }
+          Auth.updateStorage(response.data.data);
 
           axios.defaults.headers.common = {
             Authorization: `Bearer ${response.data.data.access_token}`

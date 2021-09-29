@@ -10,6 +10,8 @@ interface Props {
   onChange: any;
   theme?: 'light' | 'dark';
   className?: string;
+  iconName?: string;
+  iconClassName?: string;
   meta: {
     touched: any;
     error: any;
@@ -26,12 +28,20 @@ export const InputGroup: React.FunctionComponent<Props> = (props) => {
     placeholder,
     onChange,
     className,
+    iconName,
+    iconClassName,
     meta: { touched, error, warning }
   } = props;
 
   return (
     <FormGroup className={className}>
-      <FormLabel color={theme === 'light' ? 'black' : 'white'}>{label}</FormLabel>
+      <FormLabel
+        color={theme === 'light' ? 'black' : 'white'}
+        iconClassName={iconClassName}
+        iconName={iconName}
+      >
+        {label}
+      </FormLabel>
       <Input input={{ ...input, type, onChange }} placeholder={placeholder} theme={theme} />
       {touched &&
         ((error && (

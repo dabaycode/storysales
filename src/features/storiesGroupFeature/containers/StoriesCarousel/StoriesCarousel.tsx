@@ -26,18 +26,19 @@ export const StoriesCarousel: React.FunctionComponent<Props> = (props) => {
         ))}
       <li className={b('story')}>
         <AddStory
-          buttons={[
-            {
-              icon: 'blank',
-              title: 'Blank story',
-              onClick: () => {}
-            },
-            {
-              icon: 'image',
-              title: 'Upload image',
-              onClick: () => {}
-            }
-          ]}
+          onClick={() => {}}
+          // buttons={[
+          //   {
+          //     icon: 'blank',
+          //     title: 'Blank story',
+          //     onClick: () => {}
+          //   },
+          //   {
+          //     icon: 'image',
+          //     title: 'Upload image',
+          //     onClick: () => {}
+          //   }
+          // ]}
         />
       </li>
     </ul>

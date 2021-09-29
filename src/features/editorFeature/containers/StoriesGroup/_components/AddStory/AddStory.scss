@@ -4,17 +4,18 @@
   display: flex;
   justify-content: center;
   align-items: center;
+  cursor: pointer;
 
-  &:hover {
-    background-color: #18182E;
-  }
+  // &:hover {
+  //   background-color: #18182E;
+  // }
 
-  &:not(:hover) &__circle {
-    display: flex;
-  }
+  // &:not(:hover) &__circle {
+  //   display: flex;
+  // }
 
   &__circle {
-    display: none;
+    display: flex;
     align-items: center;
     justify-content: center;
     width: 44px;

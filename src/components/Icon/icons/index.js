@@ -47,6 +47,7 @@ import IconChevronDown from './icon-chevron-down';
 import IconBack from './icon-back';
 import IconSuccessCircle from './icon-success-circle';
 import IconSelectArrow from './icon-select-arrow';
+import IconDisk from './icon-disk';
 
 export {
   IconGoogle,
@@ -97,5 +98,6 @@ export {
   IconBack,
   IconSuccessCircle,
   IconSelectArrow,
-  IconCopy3
+  IconCopy3,
+  IconDisk
 };
