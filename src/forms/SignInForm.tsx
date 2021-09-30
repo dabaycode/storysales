@@ -24,7 +24,7 @@ export const SignInForm = reduxForm({
         name="password"
         placeholder="Password"
         type="password"
-        validate={[validators.required]}
+        validate={[validators.required, validators.password]}
       />
       <Button block disabled={invalid || submitting || pristine} text="Sign in" type="submit" />
     </form>

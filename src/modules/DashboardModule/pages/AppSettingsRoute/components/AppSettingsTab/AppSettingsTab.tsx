@@ -4,6 +4,7 @@ import block from 'bem-cn';
 import cn from 'classnames';
 import { useSelector } from 'react-redux';
 import { useHistory, useParams } from 'react-router-dom';
+import { informSlice } from '@features';
 import { SettingsTabLayout } from '@layouts';
 import { renderLightField, validators } from '@utils';
 import { Button } from '@custom';
@@ -56,7 +57,12 @@ export const AppSettingsTab = () => {
           title: formData.name as string
         })
       ).then((res) => {
-        alert('Update successful');
+        dispatch(
+          informSlice.actions.addMessage({
+            type: 'success',
+            text: 'Update successful'
+          })
+        );
       });
     }
   };

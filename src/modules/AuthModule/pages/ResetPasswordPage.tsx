@@ -3,10 +3,13 @@ import React from 'react';
 import { FormSubmitHandler } from 'redux-form';
 import { useHistory, Link } from 'react-router-dom';
 import { ResetPasswordForm } from '@forms';
+import { informSlice } from '@features';
 import { AuthLayout } from '@layouts';
+import { RootState, useAppDispatch } from '../../../store';
 
 export const ResetPasswordPage: React.FC = () => {
   const history = useHistory();
+  const dispatch = useAppDispatch();
 
   const handleSubmit: FormSubmitHandler = (data) => {
     fetch('https://api.diffapp.link/api/v1/auth/reset-password', {
@@ -17,6 +20,13 @@ export const ResetPasswordPage: React.FC = () => {
       .then((response) => {
         if (!response.error) {
           history.push('/auth/new-password');
+        } else {
+          dispatch(
+            informSlice.actions.addMessage({
+              type: 'error',
+              text: 'Something went wrong'
+            })
+          );
         }
       });
   };

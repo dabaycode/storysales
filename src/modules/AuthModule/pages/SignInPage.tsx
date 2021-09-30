@@ -4,10 +4,10 @@ import { FormSubmitHandler } from 'redux-form';
 import { useHistory, Link } from 'react-router-dom';
 import axios from 'axios';
 import { SignInForm } from '@forms';
+import { userSlice, informSlice } from '@features';
 import { AuthLayout } from '@layouts';
 import { Auth } from '@utils';
 import { RootState, useAppDispatch } from '../../../store';
-import { userSlice } from '../../../features/user';
 
 export const SignInPage: React.FunctionComponent = () => {
   const history = useHistory();
@@ -34,6 +34,23 @@ export const SignInPage: React.FunctionComponent = () => {
 
           axios.defaults.headers.common = { Authorization: `Bearer ${response.access_token}` };
           history.push('/dashboard');
+        } else if (
+          response.error === 'mongo: no documents in result' ||
+          response.error === 'invalid params'
+        ) {
+          dispatch(
+            informSlice.actions.addMessage({
+              type: 'error',
+              text: 'Invalid email or password'
+            })
+          );
+        } else {
+          dispatch(
+            informSlice.actions.addMessage({
+              type: 'error',
+              text: 'Something went wrong'
+            })
+          );
         }
       });
   };
