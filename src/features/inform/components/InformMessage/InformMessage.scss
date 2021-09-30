@@ -1,0 +1,67 @@
+@import "./src/variables.scss";
+
+.InformMessage {
+  background-color: #fff;
+  border-radius: 8px;
+  border: 1px solid #000;
+  width: 340px;
+  padding: 16px;
+  margin-bottom: 16px;
+  position: relative;
+
+  &__btn {
+    display: block;
+    width: 14px;
+    height: 14px;
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    cursor: pointer;
+
+    &::after, &::before {
+      content: "";
+      width: 14px;
+      height: 1px;
+      background-color: #05051D;
+      position: absolute;
+      top: 50%;
+      bottom: auto;
+    }
+
+    &::after {
+      transform: rotate(45deg);
+    }
+
+    &::before {
+      transform: rotate(-45deg);
+    }
+  }
+
+  &_type {
+    &_success {
+      border: 1px solid #00AB30;
+    }
+
+    &_error {
+      border: 1px solid #FF0000;
+    }
+  }
+
+  &:last-child {
+    margin-bottom: 0;
+  }
+
+  &__title {
+    color: map-get($theme-colors, 'black');
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+
+  &__text {
+    color: map-get($theme-colors, 'black');
+    margin-bottom: 0;
+    font-size: 16px;
+    line-height: 19px;
+    opacity: 0.7;
+  }
+}

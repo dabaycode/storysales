@@ -4,9 +4,9 @@ import axios from 'axios';
 import { FormSubmitHandler } from 'redux-form';
 import { Link, useHistory } from 'react-router-dom';
 import { SignUpForm } from '@forms';
+import { userSlice, informSlice } from '@features';
 import { AuthLayout } from '@layouts';
 import { RootState, useAppDispatch } from '../../../store';
-import { userSlice } from '../../../features/user';
 
 export const SignUpPage: React.FunctionComponent = (props) => {
   const history = useHistory();
@@ -30,6 +30,13 @@ export const SignUpPage: React.FunctionComponent = (props) => {
           dispatch(userSlice.actions.setEmail(data.email));
 
           history.push('/confirm');
+        } else {
+          dispatch(
+            informSlice.actions.addMessage({
+              type: 'error',
+              text: 'Something went wrong'
+            })
+          );
         }
       });
   };

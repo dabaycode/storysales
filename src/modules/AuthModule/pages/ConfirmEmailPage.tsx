@@ -6,14 +6,16 @@ import axios from 'axios';
 import { SignInForm } from '@forms';
 import cn from 'classnames';
 import { useSelector } from 'react-redux';
+import { informSlice } from '@features';
 import { AuthLayout } from '@layouts';
 import { AuthPageConfirmMessage } from '../_components/AuthPageConfirmMessage';
-import { RootState } from '../../../store';
+import { RootState, useAppDispatch } from '../../../store';
 
 export const ConfirmEmailPage: React.FunctionComponent = () => {
   const userState = useSelector((store: RootState) => store.user);
   const history = useHistory();
   const [isSending, setSending] = useState(false);
+  const dispatch = useAppDispatch();
 
   useEffect(() => {
     if (localStorage.getItem('auth')) {
@@ -30,8 +32,14 @@ export const ConfirmEmailPage: React.FunctionComponent = () => {
     })
       .then((r) => r.json())
       .then((response) => {
-        // if (!response.error) {
-        // }
+        if (response.error) {
+          dispatch(
+            informSlice.actions.addMessage({
+              type: 'error',
+              text: 'Something went wrong'
+            })
+          );
+        }
 
         setSending(false);
       });

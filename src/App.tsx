@@ -3,6 +3,7 @@ import { Provider as ReduxProvider } from 'react-redux';
 import { BrowserRouter as Router } from 'react-router-dom';
 import { AuthModule, DashboardModule, EditorModule, AccountModule } from '@modules';
 import { Auth } from '@utils';
+import { MessagesContainer } from './features/inform/index';
 import reduxStore from './store';
 
 export const App: React.FC = () => {
@@ -18,6 +19,8 @@ export const App: React.FC = () => {
         <EditorModule />
         <AccountModule />
       </Router>
+
+      <MessagesContainer />
     </ReduxProvider>
   );
 };

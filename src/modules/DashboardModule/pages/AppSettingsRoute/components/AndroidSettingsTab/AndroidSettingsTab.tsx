@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { Field, reduxForm } from 'redux-form';
 import block from 'bem-cn';
 import { useSelector } from 'react-redux';
+import { informSlice } from '@features';
 import { SettingsTabLayout } from '@layouts';
 import { renderLightField, validators } from '@utils';
 import { Button } from '@custom';
@@ -48,7 +49,12 @@ export const AndroidSettingsTab = () => {
           settingAndroid: { ...app.settingAndroid, instance: formData.instance }
         })
       ).then((res) => {
-        alert('Update successful');
+        dispatch(
+          informSlice.actions.addMessage({
+            type: 'success',
+            text: 'Update successful'
+          })
+        );
       });
     }
   };

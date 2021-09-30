@@ -4,6 +4,7 @@ import './SettingsTab.scss';
 import { useSelector } from 'react-redux';
 import { Field, reduxForm } from 'redux-form';
 import { useHistory, useParams } from 'react-router-dom';
+import { informSlice } from '@features';
 import { Button } from '@custom';
 import { Typography, DropArea, Datepicker, SwitchGroup, Input } from '@components';
 import { renderField, renderLightField, validators } from '@utils';
@@ -134,9 +135,12 @@ export const SettingsTab: React.FunctionComponent = () => {
           endTime: formData.endDate
         })
       ).then((res) => {
-        if (res) {
-          alert('Update successful');
-        }
+        dispatch(
+          informSlice.actions.addMessage({
+            type: 'success',
+            text: 'Update successful'
+          })
+        );
       });
     }
   };
