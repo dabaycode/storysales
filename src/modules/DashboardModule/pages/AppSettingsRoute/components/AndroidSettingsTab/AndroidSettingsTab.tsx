@@ -73,12 +73,8 @@ export const AndroidSettingsTab = () => {
       <form onSubmit={handleSubmit}>
         <InputGroup
           input={{ name: 'name', value: formData.id as string }}
+          invalid={!formData.id}
           label="Google Play package name*"
-          meta={{
-            touched: false,
-            error: false,
-            warning: false
-          }}
           placeholder="Google Play package name*"
           type="text"
           onChange={handleChangeId}
@@ -90,11 +86,6 @@ export const AndroidSettingsTab = () => {
           iconName="icon-disk"
           input={{ name: 'instance', value: formData.instance as string }}
           label="Add Instance"
-          meta={{
-            touched: false,
-            error: false,
-            warning: false
-          }}
           placeholder="Add Instance"
           type="text"
           onChange={handleChangeIstance}
@@ -104,7 +95,13 @@ export const AndroidSettingsTab = () => {
           Instances are used to display multiple StorySDK components in different pages.
         </p>
 
-        <Button color="pink" leftIcon={IconSave} text="Save settings" type="submit" />
+        <Button
+          color="pink"
+          disabled={!formData.id}
+          leftIcon={IconSave}
+          text="Save settings"
+          type="submit"
+        />
       </form>
     </SettingsTabLayout>
   );

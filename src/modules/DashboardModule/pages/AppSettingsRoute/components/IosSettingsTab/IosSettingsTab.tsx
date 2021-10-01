@@ -72,12 +72,8 @@ export const IosSettingsTab = () => {
       <form onSubmit={handleSubmit}>
         <InputGroup
           input={{ name: 'name', value: formData.id as string }}
+          invalid={!formData.id}
           label="Bundle ID*"
-          meta={{
-            touched: false,
-            error: false,
-            warning: false
-          }}
           placeholder="Bundle ID"
           type="text"
           onChange={handleChangeId}
@@ -89,11 +85,6 @@ export const IosSettingsTab = () => {
           iconName="icon-disk"
           input={{ name: 'instance', value: formData.instance as string }}
           label="Add Instance"
-          meta={{
-            touched: false,
-            error: false,
-            warning: false
-          }}
           placeholder="Add Instance"
           type="text"
           onChange={handleChangeIstance}
@@ -103,7 +94,13 @@ export const IosSettingsTab = () => {
           Instances are used to display multiple StorySDK components in different pages.
         </p>
 
-        <Button color="pink" leftIcon={IconSave} text="Save settings" type="submit" />
+        <Button
+          color="pink"
+          disabled={!formData.id}
+          leftIcon={IconSave}
+          text="Save settings"
+          type="submit"
+        />
       </form>
     </SettingsTabLayout>
   );

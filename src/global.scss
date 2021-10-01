@@ -1,0 +1,30 @@
+body,
+#root {
+    width: 100%;
+    // max-width: 100%;
+    // overflow-x: hidden;
+    
+    height: 100vh;
+    font-family: 'Inter', Helvetica, sans-serif;
+}
+
+body {
+    background: #EDF5FF;
+}
+
+.text-pink {
+  color: #ff00d0;
+}
+
+.text-opacity-50 {
+  opacity: 0.5;
+}
+
+.mr-0_5 {
+  margin-right: 0.3rem;
+}
+
+.border-danger-pink {
+  border: 1px solid #ff00d0 !important;
+  box-shadow: 0 0 6px 0px #FF00D0 !important;
+}

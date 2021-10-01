@@ -10,11 +10,17 @@ export const renderField = ({
   meta: { touched, error, warning }
 }: any) => (
   <FormGroup>
-    <FormLabel>{label}</FormLabel>
+    <FormLabel active={touched} invalid={touched && error}>
+      {label}
+    </FormLabel>
     <Input input={{ ...input, type, placeholder }} placeholder={placeholder} />
     {touched &&
       ((error && (
-        <div style={{ fontSize: '12px', lineHeight: '18px', color: '#FF00D0' }}>{error}</div>
+        <div
+          style={{ fontSize: '12px', lineHeight: '18px', color: '#FF00D0', marginTop: '0.2rem' }}
+        >
+          {error}
+        </div>
       )) ||
         (warning && <div>{warning}</div>))}
     {type === 'password' && (
@@ -33,7 +39,9 @@ export const renderLightField = ({
   meta: { touched, error, warning }
 }: any) => (
   <FormGroup>
-    <FormLabel color="black">{label}</FormLabel>
+    <FormLabel active={touched} color="black" invalid={touched && error}>
+      {label}
+    </FormLabel>
     <Input input={{ ...input, type }} placeholder={placeholder} theme="light" />
     {touched &&
       ((error && (

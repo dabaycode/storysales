@@ -34,7 +34,11 @@ export const Output: React.FunctionComponent<Props> = ({
 
   return (
     <FormGroup className={className}>
-      {label && <FormLabel color={theme === 'light' ? 'black' : 'white'}>{label}</FormLabel>}
+      {label && (
+        <FormLabel color={theme === 'light' ? 'black' : 'white'} isBlack>
+          {label}
+        </FormLabel>
+      )}
 
       <section className={b('container')}>
         <article className={b('wrapper')}>

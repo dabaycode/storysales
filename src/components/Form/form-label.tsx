@@ -31,6 +31,7 @@ export const FormLabel = ({
   iconName = '',
   invalid = false,
   required = false,
+  isBlack = false,
   ...props
 }: PropsType) => {
   const hasIcon = !!iconName;
@@ -42,8 +43,8 @@ export const FormLabel = ({
     {
       'text-white': valid && color === colors.WHITE,
       'text-black': valid && color === colors.BLACK,
-      'text-opacity-50': !active,
-      'text-danger': invalid
+      'text-opacity-50': !active && !isBlack,
+      'text-pink': invalid
     },
     className
   );
@@ -64,7 +65,7 @@ export const FormLabel = ({
 
   return (
     <Label className={labelClasses} {...props}>
-      {invalid && <span className="mr-0_5">↪</span>}
+      {invalid && <span className="mr-0_5">↪ </span>}
       {hasIcon && <Icon className={iconClasses} name={iconName} />}
       {children}
       {required && <sup>*</sup>}

@@ -8,6 +8,7 @@ interface Props {
   input: Partial<React.InputHTMLAttributes<HTMLInputElement>>;
   icon?: React.ReactNode;
   controls?: React.ReactNode;
+  invalid?: boolean;
   theme?: 'dark' | 'light';
   placeholder?: string;
 }
@@ -33,7 +34,7 @@ const ViewPasswordIcon: React.FC = () => (
 );
 
 const Input: React.FC<Props> = (props) => {
-  const { input, icon, controls, theme, placeholder } = props;
+  const { input, icon, controls, theme, placeholder, invalid } = props;
   const { type, ...rest } = input;
 
   const [stateType, setType] = React.useState(type);
@@ -43,7 +44,7 @@ const Input: React.FC<Props> = (props) => {
     <div className={b({ theme })}>
       {icon && <div className={b('leftIcon')}>{icon}</div>}
       <input
-        className={b('input', { theme })}
+        className={b('input', { theme, invalid })}
         type={stateType}
         {...rest}
         placeholder={placeholder}

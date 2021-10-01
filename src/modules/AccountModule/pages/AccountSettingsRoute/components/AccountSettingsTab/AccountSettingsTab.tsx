@@ -82,29 +82,12 @@ export const AccountSettingsTab: React.FunctionComponent = () => {
 
           <InputGroup
             input={{ name: 'name', value: formData.name as string }}
-            label="Your Name"
-            meta={{
-              touched: false,
-              error: false,
-              warning: false
-            }}
+            invalid={!formData.name}
+            label="Your Name*"
             placeholder="Your Name"
             type="text"
             onChange={handleChangeName}
           />
-
-          {/* <InputGroup
-          input={{ name: 'email', value: formData.email as string }}
-          label="Email"
-          meta={{
-            touched: false,
-            error: false,
-            warning: false
-          }}
-          placeholder="Email"
-          type="text"
-          onChange={handleChangeEmail}
-        /> */}
 
           <a
             className={b('link')}
@@ -116,7 +99,13 @@ export const AccountSettingsTab: React.FunctionComponent = () => {
             Change Password
           </a>
 
-          <Button color="pink" leftIcon={IconSave} text="Save settings" type="submit" />
+          <Button
+            color="pink"
+            disabled={!formData.name}
+            leftIcon={IconSave}
+            text="Save settings"
+            type="submit"
+          />
         </form>
       </SettingsTabLayout>
 

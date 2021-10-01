@@ -1,12 +1,2 @@
-body,
-#root {
-    width: 100%;
-    // max-width: 100%;
-    // overflow-x: hidden;
-    
-    height: 100vh;
-    font-family: 'Inter', Helvetica, sans-serif;
-}
-body {
-    background: #EDF5FF;
-}
+@import './global.scss';
+
