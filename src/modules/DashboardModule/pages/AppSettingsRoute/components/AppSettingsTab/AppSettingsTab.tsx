@@ -86,12 +86,8 @@ export const AppSettingsTab = () => {
         <form onSubmit={handleSubmit}>
           <InputGroup
             input={{ name: 'name', value: formData.name as string }}
+            invalid={!formData.name}
             label="App name*"
-            meta={{
-              touched: false,
-              error: false,
-              warning: false
-            }}
             placeholder="App name"
             type="text"
             onChange={handleChangeName}
@@ -110,7 +106,13 @@ export const AppSettingsTab = () => {
               Delete app
             </a>
 
-            <Button color="pink" leftIcon={IconSave} text="Save settings" type="submit" />
+            <Button
+              color="pink"
+              disabled={!formData.name}
+              leftIcon={IconSave}
+              text="Save settings"
+              type="submit"
+            />
           </div>
         </form>
       </SettingsTabLayout>

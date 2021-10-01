@@ -35,6 +35,8 @@ export const CreateGroupModal: React.FunctionComponent<Props> = (props) => {
   const { appId } = useParams<{ appId: string }>();
 
   // region form
+
+  const [isInvalid, setInvalid] = useState(false);
   const [buttonDisabled, setButtonDisabled] = useState(true);
   const [groupForm, setGroupForm] = useState(initialState);
 
@@ -47,6 +49,11 @@ export const CreateGroupModal: React.FunctionComponent<Props> = (props) => {
   }, [groupForm, currentImage]);
 
   const handleChangeName = ({ value }: { value: string }) => {
+    if (value) {
+      setInvalid(false);
+    } else {
+      setInvalid(true);
+    }
     setGroupForm({ ...groupForm, name: value });
   };
 
@@ -90,9 +97,12 @@ export const CreateGroupModal: React.FunctionComponent<Props> = (props) => {
             theme="dark"
           />
           <FormGroup>
-            <FormLabel required>Group name</FormLabel>
+            <FormLabel invalid={isInvalid} isBlack>
+              Group name*
+            </FormLabel>
             <Input
               fieldName="name"
+              invalid={isInvalid}
               placeholder="Enter app name"
               type="text"
               value={groupForm.name}

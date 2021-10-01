@@ -174,10 +174,13 @@ export const SettingsTab: React.FunctionComponent = () => {
               theme="light"
             />
             <div className={b('fieldGroup')}>
-              <p className={b('fieldLabel')}>Group Name</p>
+              <p className={b('fieldLabel', { pink: !formData.name })}>
+                {!formData.name && <span className="mr-0_5">↪ </span>}Group Name*
+              </p>
               <Input
                 color="white"
                 fieldName="name"
+                invalid={!formData.name}
                 placeholder="Group Name"
                 type="text"
                 value={formData.name as string}
@@ -232,7 +235,13 @@ export const SettingsTab: React.FunctionComponent = () => {
         </div>
 
         <div className={b('controls')}>
-          <Button color="pink" leftIcon={IconSave} text="Save settings" type="submit" />
+          <Button
+            color="pink"
+            disabled={!formData.name}
+            leftIcon={IconSave}
+            text="Save settings"
+            type="submit"
+          />
         </div>
       </form>
 

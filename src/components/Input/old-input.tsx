@@ -1,4 +1,4 @@
-import React, { useState, forwardRef, useCallback } from 'react';
+import React, { useState, forwardRef, useCallback, useEffect } from 'react';
 import cn from 'classnames';
 import { Input as InputComponent } from 'reactstrap';
 import { InputType } from 'reactstrap/lib/Input';
@@ -86,8 +86,8 @@ export const OldInput = forwardRef(
       'border-black': valid && color === colors.BLACK,
       'border-blue': valid && color === colors.BLUE,
       'border-white': valid && color === colors.WHITE,
-      'border-danger': invalid,
-      'border-primary': focus
+      'border-danger-pink': invalid
+      // 'border-primary': focus
     });
 
     const iconWrapperClasses =

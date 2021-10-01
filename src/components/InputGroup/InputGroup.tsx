@@ -12,11 +12,7 @@ interface Props {
   className?: string;
   iconName?: string;
   iconClassName?: string;
-  meta: {
-    touched: any;
-    error: any;
-    warning: any;
-  };
+  invalid?: boolean;
 }
 
 export const InputGroup: React.FunctionComponent<Props> = (props) => {
@@ -30,7 +26,7 @@ export const InputGroup: React.FunctionComponent<Props> = (props) => {
     className,
     iconName,
     iconClassName,
-    meta: { touched, error, warning }
+    invalid
   } = props;
 
   return (
@@ -39,15 +35,22 @@ export const InputGroup: React.FunctionComponent<Props> = (props) => {
         color={theme === 'light' ? 'black' : 'white'}
         iconClassName={iconClassName}
         iconName={iconName}
+        invalid={invalid}
+        isBlack
       >
         {label}
       </FormLabel>
-      <Input input={{ ...input, type, onChange }} placeholder={placeholder} theme={theme} />
-      {touched &&
+      <Input
+        input={{ ...input, type, onChange }}
+        invalid={invalid}
+        placeholder={placeholder}
+        theme={theme}
+      />
+      {/* {touched &&
         ((error && (
           <span style={{ fontSize: '12px', lineHeight: '15px', color: '#FF00D0' }}>{error}</span>
         )) ||
-          (warning && <span>{warning}</span>))}
+          (warning && <span>{warning}</span>))} */}
     </FormGroup>
   );
 };
