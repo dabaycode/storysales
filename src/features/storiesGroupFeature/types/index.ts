@@ -1,4 +1,4 @@
-import { Story } from '../../editorFeature/editorSlice';
+import { Story } from '@features';
 
 export interface StoriesGroupBase {
   id: string;

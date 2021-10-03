@@ -1,6 +1,6 @@
 import axios from 'axios';
 import { v4 as uuidv4 } from 'uuid';
-import { Story } from '@modules/EditorModule/types';
+import { Story } from '@features';
 import { Auth } from '@utils';
 
 export const API = {

@@ -30,8 +30,11 @@
     padding: 2px;
     border-radius: 50px;
     margin-right: 10px;
-    border: 1px solid #FF00D0;
-    background-color: #05051D;
+
+    &_current {
+      border: 1px solid #FF00D0;
+      background-color: #05051D;
+    }
   }
 
   &__text {
@@ -45,7 +48,28 @@
     margin-left: 10px;
   }
 
-  &__drop {
+  &__menu {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    padding: 10px 0;
+    border-radius: 8px;
+    background-color: #18182E;
+    border: 1px solid #05051d;
+  }
 
+  &__group {
+    display: block;
+    border: none;
+    background: none;
+    padding: 12px;
+    font-size: 12px;
+    line-height: 32px;
+    text-align: left;
+    color: white;
+
+    &:hover {
+      background: #05051d;
+    }
   }
 }

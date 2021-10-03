@@ -9,7 +9,7 @@ import {
   TimerWidgetSettings
 } from '@modules';
 import { RootState, useAppDispatch } from '@store';
-import { editorSlice, StoryObjectType } from '@features';
+import { storiesSlice, StoryObjectType } from '@features';
 import { TextWidgetDropdown } from '@modules/EditorModule/widgets/TextWidget/_components';
 import { SwipeUpWidgetDropdown } from '@modules/EditorModule/widgets/SwipeUpWidget/_components';
 import { SliderWidgetDropdown } from '@modules/EditorModule/widgets/SliderWidget/_components';
@@ -110,7 +110,6 @@ const WidgetSettingsFactory: React.FunctionComponent = (props) => {
     (store: RootState) => store.stories.stories[store.stories.editor.selectedStory]
   );
   const { selectedWidget, viewSettings } = useSelector((store: RootState) => store.stories.editor);
-
   const selectedObject = story.widgets.find(({ id }) => id === selectedWidget);
 
   if (!selectedObject) {
@@ -119,11 +118,14 @@ const WidgetSettingsFactory: React.FunctionComponent = (props) => {
 
   const handleChangeParams = (params: ShapeWidgetParamsType) => {
     dispatch(
-      editorSlice.actions.updateObject({
-        ...selectedObject,
-        content: {
-          ...selectedObject.content,
-          style: params
+      storiesSlice.actions.updateStoryWidget({
+        widgetId: selectedObject.id,
+        widget: {
+          ...selectedObject,
+          content: {
+            ...selectedObject.content,
+            params
+          }
         }
       })
     );

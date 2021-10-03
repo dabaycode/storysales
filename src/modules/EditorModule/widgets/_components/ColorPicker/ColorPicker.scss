@@ -4,16 +4,21 @@
   &__button {
     width: 100%;
     border: none;
-    background: #fff;
     border-radius: 8px;
-    color: #05051D;
+    background: #05051D;
+    color: #fff;
     padding: 10px;
     display: flex;
     align-items: center;
     font-weight: 500;
     font-size: 12px;
     line-height: 14px;
-    box-shadow: 0 0 4px rgba(0, 0, 0, 0.15);
+    box-shadow: 0 0 4px rgba(0, 0, 0, 0.1);
+
+    &_light {
+      background: #fff;
+      color: #05051D;
+    }
   }
 
   &__color {

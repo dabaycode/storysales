@@ -1,7 +1,7 @@
 import { nanoid } from 'nanoid';
 import { ShareLineIcon } from '@modules/EditorModule/widgets/_components/MaterialIconsPicker/_components/MaterialIcons/icons';
-import { StoryObjectType, WidgetType } from '@modules/EditorModule/types';
-import { BackgroundType } from '@modules';
+import { EllipseWidgetParamsType, RectangleWidgetParamsType } from '@modules';
+import { StoryObjectType, WidgetType } from '../types';
 
 class StoryWidgetFactory {
   protected [StoryObjectType.CHOOSE_ANSWER] = {
@@ -32,13 +32,7 @@ class StoryWidgetFactory {
     }
   };
 
-  protected [StoryObjectType.ELLIPSE]: {
-    fillColor: BackgroundType;
-    fillOpacity: number;
-    strokeThickness: number;
-    strokeColor: string;
-    strokeOpacity: number;
-  } = {
+  protected [StoryObjectType.ELLIPSE]: EllipseWidgetParamsType = {
     fillColor: { type: 'color', value: '#5E50B5' },
     fillOpacity: 100,
     strokeThickness: 3,
@@ -58,14 +52,7 @@ class StoryWidgetFactory {
     color: '#000000'
   };
 
-  protected [StoryObjectType.RECTANGLE]: {
-    fillColor: BackgroundType;
-    fillBorderRadius: number;
-    fillOpacity: number;
-    strokeThickness: number;
-    strokeColor: string;
-    strokeOpacity: number;
-  } = {
+  protected [StoryObjectType.RECTANGLE]: RectangleWidgetParamsType = {
     fillColor: { type: 'color', value: '#5E50B5' },
     fillBorderRadius: 5,
     fillOpacity: 100,

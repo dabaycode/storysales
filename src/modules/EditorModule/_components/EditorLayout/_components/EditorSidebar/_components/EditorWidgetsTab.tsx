@@ -10,10 +10,7 @@ import {
   ChooseAnswerControl
 } from '@modules';
 import { useAppDispatch } from '@store';
-import { storiesSlice } from '@features';
-import editorSlice, {
-  StoryObjectType
-} from '../../../../../../../features/editorFeature/editorSlice';
+import { storiesSlice, StoryObjectType } from '@features';
 import StoryWidgetFactory from '../../../../../../../features/stories/utils/StoryWidgetFactory';
 import { ShareLineIcon } from '../../../../../widgets/_components/MaterialIconsPicker/_components/MaterialIcons/icons';
 import { EmojiReactionWidgetControl } from '../../../../../widgets/EmojiReactionWidget';

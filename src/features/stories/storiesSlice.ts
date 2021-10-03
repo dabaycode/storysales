@@ -1,9 +1,8 @@
-import { Story } from '@modules/EditorModule/types';
 import { createAsyncThunk, createSlice, PayloadAction } from '@reduxjs/toolkit';
 import { API } from '@services';
 import { StoryStatus } from '@features';
 import { BackgroundType } from '@modules';
-import { StoriesState } from './types';
+import { Story, StoriesState } from './types';
 
 const initialState: StoriesState = {
   stories: {},

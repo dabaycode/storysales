@@ -1,7 +1,7 @@
 import React from 'react';
 import block from 'bem-cn';
 import './StoryPreview.scss';
-import { Story } from '@modules/EditorModule/types';
+import { Story } from '@features';
 import { renderBackgroundStyles } from '@modules/EditorModule/utils';
 import { renderWidgetControl } from '../../utils';
 
