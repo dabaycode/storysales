@@ -1,5 +1,10 @@
 import React, { memo } from 'react';
-import { ReadOnlyWidgetControl, ShapeWidgetDropdown, ShapeWidgetParamsType } from '@modules';
+import {
+  EllipseWidgetParamsType,
+  ReadOnlyWidgetControl,
+  ShapeWidgetDropdown,
+  ShapeWidgetParamsType
+} from '@modules';
 import { Drop } from '@custom';
 import { EllipseIcon } from '../_components';
 import { EllipseWidgetControl } from './_components';
@@ -8,9 +13,9 @@ type PropsType = {
   isEditor?: boolean;
   isReadOnly?: boolean;
   onChange?: (params: any) => void;
-  onChangeParams?: (params: ShapeWidgetParamsType) => void;
+  onChangeParams?: (params: EllipseWidgetParamsType) => void;
   opacities?: Array<string>;
-  params?: ShapeWidgetParamsType;
+  params?: EllipseWidgetParamsType;
   readOnlyTitle?: string;
 };
 

@@ -8,15 +8,14 @@ const b = block('GiphyWidgetControl');
 
 interface Props {
   params: GiphyWidgetParamsType;
-  width: number;
 }
 
 export const GiphyWidgetControl: React.FunctionComponent<Props> = (props) => {
-  const { params, width } = props;
+  const { params } = props;
 
   return (
     <div className={b()}>
-      <Gif className={b('gif')} gif={params.gif} hideAttribution noLink width={width} />
+      <img alt="" className={b('img')} src={params.gif} />
     </div>
   );
 };

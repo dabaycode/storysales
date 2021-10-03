@@ -1,7 +1,9 @@
 import {
   BackgroundType,
   ChooseAnswerParamsType,
+  EllipseWidgetParamsType,
   GiphyWidgetParamsType,
+  RectangleWidgetParamsType,
   ShapeWidgetParamsType,
   TalkAboutWidgetParamsType,
   TimerWidgetParamsType
@@ -38,69 +40,69 @@ export enum StoryStatus {
 
 export interface RectangleState {
   type: StoryObjectType.RECTANGLE;
-  style: ShapeWidgetParamsType;
+  params: RectangleWidgetParamsType;
 }
 
 export interface EllipseState {
   type: StoryObjectType.ELLIPSE;
-  style: ShapeWidgetParamsType;
+  params: EllipseWidgetParamsType;
 }
 
 export interface TextState {
   type: StoryObjectType.TEXT;
-  style: TextWidgetParamsType;
+  params: TextWidgetParamsType;
 }
 
 export interface SwipeUpState {
   type: StoryObjectType.SWIPE_UP;
-  style: SwipeUpWidgetParamsType;
+  params: SwipeUpWidgetParamsType;
 }
 
 export interface SliderState {
   type: StoryObjectType.SLIDER;
-  style: SliderWidgetParamsType;
+  params: SliderWidgetParamsType;
 }
 
 export interface QuestionState {
   type: StoryObjectType.QUESTION;
-  style: QuestionWidgetParamsType;
+  params: QuestionWidgetParamsType;
 }
 
 export interface ClickMeState {
   type: StoryObjectType.CLICK_ME;
-  style: ClickMeWidgetParamsType;
+  params: ClickMeWidgetParamsType;
 }
 
 export interface TalkAboutState {
   type: StoryObjectType.TALK_ABOUT;
-  style: TalkAboutWidgetParamsType;
+  params: TalkAboutWidgetParamsType;
 }
 
 export interface EmojiReactionState {
   type: StoryObjectType.EMOJI_REACTION;
-  style: EmojiReactionWidgetParamsType;
+  params: EmojiReactionWidgetParamsType;
 }
 
 export interface TimerState {
   type: StoryObjectType.TIMER;
-  style: TimerWidgetParamsType;
+  params: TimerWidgetParamsType;
 }
 
 export interface ChooseAnswerState {
   type: StoryObjectType.CHOOSE_ANSWER;
-  style: ChooseAnswerParamsType;
+  params: ChooseAnswerParamsType;
 }
 
 export interface GiphyState {
   type: StoryObjectType.GIPHY;
-  style: GiphyWidgetParamsType;
+  params: GiphyWidgetParamsType;
 }
 
-export interface StoryObject {
-  id: number;
+export interface WidgetType {
+  id: string;
   position: {
-    left: number;
-    top: number;
+    x: number;
+    y: number;
     width: number;
     height: number;
     rotate: number;
@@ -121,15 +123,15 @@ export interface StoryObject {
 }
 
 export interface Story {
-  id: number;
-  objects: StoryObject[];
+  id: string;
+  widgets: WidgetType[];
   status: StoryStatus;
   background: BackgroundType;
-  positionIndex: number;
+  position: number;
 }
 
 export interface StoryState extends Story {
   lastIndex: number;
-  selectedObject: number | null;
-  viewWidgetSettings: boolean;
+  selectedWidget: number | null;
+  isViewSettings: boolean;
 }

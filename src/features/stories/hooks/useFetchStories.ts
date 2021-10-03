@@ -1,0 +1,15 @@
+import { useEffect } from 'react';
+import { useParams } from 'react-router-dom';
+import { useAppDispatch } from '@store';
+import { fetchGetStories } from '../storiesSlice';
+
+type PageParams = { appId: string; groupId: string };
+
+export function useFetchStories() {
+  const dispatch = useAppDispatch();
+  const { appId, groupId } = useParams<PageParams>();
+
+  useEffect(() => {
+    dispatch(fetchGetStories({ appId, groupId }));
+  }, [appId, groupId, dispatch]);
+}

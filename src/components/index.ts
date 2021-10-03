@@ -9,7 +9,6 @@ export * from './Input';
 export * from './Logo';
 export * from './Modal';
 export * from './Sidemenu';
-export * from './Stories';
 export * from './Tab';
 export * from './Table';
 export * from './Accordion';

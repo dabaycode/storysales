@@ -8,7 +8,7 @@ import { RootState, useAppDispatch } from '../../../../store';
 export const CollaboratorsTable: React.FunctionComponent = () => {
   const { appId } = useParams<{ appId: string }>();
   const dispatch = useAppDispatch();
-  const collaborators = useSelector((store: RootState) => store.collaborators);
+  const collaborators = useSelector((store: any) => store.collaborators);
 
   React.useEffect(() => {
     if (collaborators.status === 'idle') {
@@ -18,7 +18,7 @@ export const CollaboratorsTable: React.FunctionComponent = () => {
 
   const avatarClass = 'w-1_5 h-1_5 object-cover rounded-circle mr-0_5';
 
-  const teamRows = collaborators.list.map((collaborator) => (
+  const teamRows = collaborators.list.map((collaborator: any) => (
     <TableRow key={collaborator.id}>
       <TableBodyCell>
         <span className="d-flex align-items-center text-truncate">

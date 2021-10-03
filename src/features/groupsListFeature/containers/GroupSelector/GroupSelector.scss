@@ -1,0 +1,51 @@
+.GroupSelector {
+  position: relative;
+
+  &__btn {
+    display: flex;
+    justify-content: space-between;
+    height: 40px;
+    align-items: center;
+    padding: 0 12px;
+    border-radius: 8px;
+    background-color: #18182E;
+    border: none;
+    width: 162px;
+    max-width: 300px;
+  }
+
+  &__title {
+    display: flex;
+    align-items: center;
+    font-size: 12px;
+    line-height: 15px;
+    color: #ffffff;
+    max-width: 100%;
+    overflow-x: hidden;
+  }
+
+  &__img {
+    width: 28px;
+    height: 28px;
+    padding: 2px;
+    border-radius: 50px;
+    margin-right: 10px;
+    border: 1px solid #FF00D0;
+    background-color: #05051D;
+  }
+
+  &__text {
+    word-break: keep-all;
+    text-overflow: ellipsis;
+    overflow-x: hidden;
+  }
+
+  &__chevron {
+    margin-right: 4px;
+    margin-left: 10px;
+  }
+
+  &__drop {
+
+  }
+}

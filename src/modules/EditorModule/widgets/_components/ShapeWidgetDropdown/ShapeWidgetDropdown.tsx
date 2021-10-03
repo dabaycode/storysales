@@ -16,7 +16,7 @@ import './ShapeWidgetDropdown.scss';
 const CLASS_NAME = 'ShapeWidgetDropdown';
 
 type PropsType = {
-  onChange: ShapeWidgetChangeParamsType;
+  onChange: any;
   opacities: Array<string>;
   params: ShapeWidgetParamsType;
   withBorderRadius?: boolean;

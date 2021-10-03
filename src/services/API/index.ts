@@ -1,5 +1,6 @@
 import axios from 'axios';
 import { v4 as uuidv4 } from 'uuid';
+import { Story } from '@modules/EditorModule/types';
 import { Auth } from '@utils';
 
 export const API = {
@@ -102,6 +103,50 @@ export const API = {
       return axios({
         method: 'get',
         url: `/apps/${params.appId}/groups`
+      });
+    }
+  },
+  stories: {
+    create(params: { appId: string; groupId: string }) {
+      return axios({
+        method: 'post',
+        url: `/apps/${params.appId}/groups/${params.groupId}/stories`,
+        data: {
+          background: 'string',
+          position: 0,
+          status: 'draft',
+          story_data: {}
+        }
+      });
+    },
+    getList(params: { appId: string; groupId: string }) {
+      return axios({
+        method: 'get',
+        url: `/apps/${params.appId}/groups/${params.groupId}/stories`
+      });
+    },
+    remove(params: { appId: string; groupId: string; storyId: string }) {
+      return axios({
+        method: 'delete',
+        url: `/apps/${params.appId}/groups/${params.groupId}/stories/${params.storyId}`
+      });
+    },
+    save(params: { appId: string; groupId: string; story: Story }) {
+      const { appId, groupId, story } = params;
+
+      return axios({
+        method: 'put',
+        url: `/apps/${appId}/groups/${groupId}/stories/${story.id}`,
+        data: {
+          background: 'null',
+          position: story.position,
+          statistic: {},
+          status: story.status,
+          story_data: {
+            widgets: story.widgets,
+            background: story.background
+          }
+        }
       });
     }
   },

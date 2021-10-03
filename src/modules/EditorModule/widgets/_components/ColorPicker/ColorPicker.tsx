@@ -44,7 +44,7 @@ export const ColorPicker = memo(
 
     const colorButton = useMemo(
       () => (
-        <button className={cn(b('button').toString(), buttonClassName)} type="button">
+        <div className={cn(b('button').toString(), buttonClassName)}>
           <span
             className={b('color')}
             style={{
@@ -53,7 +53,7 @@ export const ColorPicker = memo(
           />
           {/* eslint-disable-next-line no-nested-ternary */}
           {value.type === 'image' ? `Image` : value.type === 'gradient' ? `Gradient` : value.value}
-        </button>
+        </div>
       ),
       [buttonClassName, value]
     );

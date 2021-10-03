@@ -3,22 +3,14 @@ import block from 'bem-cn';
 import './StoriesTab.scss';
 import { useParams } from 'react-router-dom';
 import { useSelector } from 'react-redux';
-import { ButtonsGroup } from '@components';
-import { RootState, useAppDispatch } from '../../../../../../store';
-import { StoriesCarousel } from '../../../../../../features/storiesGroupFeature/containers/StoriesCarousel/StoriesCarousel';
-import { StoryStatus } from '../../../../../../features/editorFeature/editorSlice';
-import {
-  fetchStoriesGroup,
-  storiesGroupSlice
-} from '../../../../../../features/storiesGroupFeature/storiesGroupSlice';
+import { DashboardStories, StoriesFilter, fetchStoriesGroup, storiesGroupSlice } from '@features';
+import { RootState, useAppDispatch } from '@store';
 
 const b = block('StoriesTab');
 
 export const StoriesTab: React.FunctionComponent = () => {
   const dispatch = useAppDispatch();
-  const [currentStatus, setStatus] = React.useState<StoryStatus>(StoryStatus.DRAFT);
   const [isNoGroup, setNoGroup] = React.useState<boolean>(false);
-  const handleSetStatus = (status: StoryStatus) => setStatus(status);
   const { appId, groupId } = useParams<{ appId: string; groupId: string }>();
 
   const storiesGroupState = useSelector((state: RootState) => state.storiesGroup);
@@ -72,29 +64,12 @@ export const StoriesTab: React.FunctionComponent = () => {
           <b>{storiesGroup.title}:</b> {storiesGroup.stories.length} Stories
         </div>
         <div className={b('filters')}>
-          <ButtonsGroup
-            current={currentStatus}
-            items={[
-              {
-                id: StoryStatus.DRAFT,
-                title: 'Draft'
-              },
-              {
-                id: StoryStatus.ACTIVE,
-                title: 'Active'
-              },
-              {
-                id: StoryStatus.INACTIVE,
-                title: 'Inactive'
-              }
-            ]}
-            onChange={handleSetStatus}
-          />
+          <StoriesFilter />
         </div>
         <div className={b('lang')} />
       </div>
       <div className={b('carousel')}>
-        <StoriesCarousel status={currentStatus} />
+        <DashboardStories />
       </div>
     </div>
   );
