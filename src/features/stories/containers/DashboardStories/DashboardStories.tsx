@@ -4,6 +4,7 @@ import { useSelector } from 'react-redux';
 import { Link, useParams } from 'react-router-dom';
 import { RootState } from '@store';
 import AddStory from '../AddStory/AddStory';
+import StoryPreview from '../StoryPreview/StoryPreview';
 import { useFetchStories } from '../../hooks';
 import './DashboardStories.scss';
 
@@ -21,15 +22,18 @@ export const DashboardStories: React.FunctionComponent = () => {
         .filter((story) => story.status === filter)
         .map((story) => (
           <li className={b('story')} key={story.id}>
-            {story.id}
-            <Link
-              to={{
-                pathname: `/editor/${appId}/${groupId}`,
-                state: { story: story.id }
-              }}
-            >
-              Open in editor
-            </Link>
+            <StoryPreview story={story} />
+            <div className={b('overlay')}>
+              {story.id}
+              <Link
+                to={{
+                  pathname: `/editor/${appId}/${groupId}`,
+                  state: { story: story.id }
+                }}
+              >
+                Open in editor
+              </Link>
+            </div>
           </li>
         ))}
       <li className={b('story')}>
