@@ -9,20 +9,23 @@ import {
   TimerWidgetControl,
   ChooseAnswerControl
 } from '@modules';
-import { useAppDispatch } from '../../../../../../../store';
+import { useAppDispatch } from '@store';
+import { storiesSlice } from '@features';
 import editorSlice, {
   StoryObjectType
 } from '../../../../../../../features/editorFeature/editorSlice';
-import createStoryObject from '../../../../../../../features/editorFeature/utils/createStoryObject';
+import StoryWidgetFactory from '../../../../../../../features/stories/utils/StoryWidgetFactory';
 import { ShareLineIcon } from '../../../../../widgets/_components/MaterialIconsPicker/_components/MaterialIcons/icons';
 import { EmojiReactionWidgetControl } from '../../../../../widgets/EmojiReactionWidget';
 import { WidgetItem, WidgetList } from './WidgetList/WidgetList';
+
+const storyWidgetFactory = new StoryWidgetFactory();
 
 export const EditorWidgetsTab = () => {
   const dispatch = useAppDispatch();
 
   const createObject = (type: StoryObjectType) => () => {
-    dispatch(editorSlice.actions.pushObject(createStoryObject(type)));
+    dispatch(storiesSlice.actions.addStoryWidget(storyWidgetFactory.make(type)));
   };
 
   return (

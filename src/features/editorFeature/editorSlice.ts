@@ -2,17 +2,18 @@ import { createSlice, PayloadAction } from '@reduxjs/toolkit';
 import {
   BackgroundType,
   ChooseAnswerParamsType,
+  EllipseWidgetParamsType,
   GiphyWidgetParamsType,
-  ShapeWidgetParamsType,
+  RectangleWidgetParamsType,
   TalkAboutWidgetParamsType,
   TimerWidgetParamsType
 } from '@modules';
-import { TextWidgetParamsType } from '../../modules/EditorModule/widgets/TextWidget/_types';
-import { SwipeUpWidgetParamsType } from '../../modules/EditorModule/widgets/SwipeUpWidget/_types';
-import { SliderWidgetParamsType } from '../../modules/EditorModule/widgets/SliderWidget/_types';
-import { QuestionWidgetParamsType } from '../../modules/EditorModule/widgets/QuestionWidget/_types';
-import { ClickMeWidgetParamsType } from '../../modules/EditorModule/widgets/ClickMeWidget/_types';
-import { EmojiReactionWidgetParamsType } from '../../modules/EditorModule/widgets/EmojiReactionWidget';
+import { TextWidgetParamsType } from '@modules/EditorModule/widgets/TextWidget/_types';
+import { SwipeUpWidgetParamsType } from '@modules/EditorModule/widgets/SwipeUpWidget/_types';
+import { SliderWidgetParamsType } from '@modules/EditorModule/widgets/SliderWidget/_types';
+import { QuestionWidgetParamsType } from '@modules/EditorModule/widgets/QuestionWidget/_types';
+import { ClickMeWidgetParamsType } from '@modules/EditorModule/widgets/ClickMeWidget/_types';
+import { EmojiReactionWidgetParamsType } from '@modules/EditorModule/widgets/EmojiReactionWidget';
 
 // eslint-disable-next-line no-shadow
 export enum StoryObjectType {
@@ -37,71 +38,71 @@ export enum StoryStatus {
   INACTIVE = 'inactive'
 }
 
-export interface RectangleState {
-  type: StoryObjectType.RECTANGLE;
-  style: ShapeWidgetParamsType;
-}
-
 export interface EllipseState {
   type: StoryObjectType.ELLIPSE;
-  style: ShapeWidgetParamsType;
+  params: EllipseWidgetParamsType;
+}
+
+export interface RectangleState {
+  type: StoryObjectType.RECTANGLE;
+  params: RectangleWidgetParamsType;
 }
 
 export interface TextState {
   type: StoryObjectType.TEXT;
-  style: TextWidgetParamsType;
+  params: TextWidgetParamsType;
 }
 
 export interface SwipeUpState {
   type: StoryObjectType.SWIPE_UP;
-  style: SwipeUpWidgetParamsType;
+  params: SwipeUpWidgetParamsType;
 }
 
 export interface SliderState {
   type: StoryObjectType.SLIDER;
-  style: SliderWidgetParamsType;
+  params: SliderWidgetParamsType;
 }
 
 export interface QuestionState {
   type: StoryObjectType.QUESTION;
-  style: QuestionWidgetParamsType;
+  params: QuestionWidgetParamsType;
 }
 
 export interface ClickMeState {
   type: StoryObjectType.CLICK_ME;
-  style: ClickMeWidgetParamsType;
+  params: ClickMeWidgetParamsType;
 }
 
 export interface TalkAboutState {
   type: StoryObjectType.TALK_ABOUT;
-  style: TalkAboutWidgetParamsType;
+  params: TalkAboutWidgetParamsType;
 }
 
 export interface EmojiReactionState {
   type: StoryObjectType.EMOJI_REACTION;
-  style: EmojiReactionWidgetParamsType;
+  params: EmojiReactionWidgetParamsType;
 }
 
 export interface TimerState {
   type: StoryObjectType.TIMER;
-  style: TimerWidgetParamsType;
+  params: TimerWidgetParamsType;
 }
 
 export interface ChooseAnswerState {
   type: StoryObjectType.CHOOSE_ANSWER;
-  style: ChooseAnswerParamsType;
+  params: ChooseAnswerParamsType;
 }
 
 export interface GiphyState {
   type: StoryObjectType.GIPHY;
-  style: GiphyWidgetParamsType;
+  params: GiphyWidgetParamsType;
 }
 
 export interface StoryObject {
-  id: number;
+  id: string;
   position: {
-    left: number;
-    top: number;
+    x: number;
+    y: number;
     width: number;
     height: number;
     rotate: number;
@@ -131,7 +132,7 @@ export interface Story {
 
 interface StoryState extends Story {
   lastIndex: number;
-  selectedObject: number | null;
+  selectedObject: string | null;
   viewWidgetSettings: boolean;
 }
 

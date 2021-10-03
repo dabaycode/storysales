@@ -18,6 +18,7 @@ export const storiesGroupSlice = createSlice({
       state.status = 'loaded';
     },
     addStory: (state, action: PayloadAction<Story>) => {
+      // @ts-ignore
       state.data?.stories.push(action.payload);
     },
     setStatus: (state, action: PayloadAction<string>) => {
@@ -75,7 +76,7 @@ export const fetchStoriesGroup = createAsyncThunk(
   }
 );
 
-export const fetchCreateStory = createAsyncThunk(
+export const fetchCreateStory2 = createAsyncThunk(
   'storiesGroup/fetchCreateStory',
   async (params: { appId: string; groupId: string }, { dispatch }) => {
     const {

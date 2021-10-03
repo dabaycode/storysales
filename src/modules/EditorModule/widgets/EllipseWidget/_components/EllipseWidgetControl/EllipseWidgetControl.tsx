@@ -1,11 +1,11 @@
 import React from 'react';
 import hexToRgba from 'hex-to-rgba';
 import './EllipseWidgetControl.scss';
-import { ShapeWidgetParamsType } from '@modules';
+import { EllipseWidgetParamsType } from '@modules';
 import { renderBackgroundStyles } from '../../../../utils';
 
 type PropsType = {
-  params: ShapeWidgetParamsType;
+  params: EllipseWidgetParamsType;
 };
 
 export const EllipseWidgetControl = React.memo((props: PropsType) => {

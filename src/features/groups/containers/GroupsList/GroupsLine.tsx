@@ -17,8 +17,6 @@ const b = block('GroupsLine');
 export const GroupsLine: React.FunctionComponent = (props) => {
   const dispatch = useAppDispatch();
   const history = useHistory();
-  const location = useLocation();
-  const appsState = useSelector((store: RootState) => store.appManager);
   const groupsList = useSelector((store: RootState) => store.groupsList);
 
   const { appId, groupId } = useParams<{ appId: string; groupId?: string }>();

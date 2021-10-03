@@ -1,13 +1,13 @@
 import React from 'react';
 import { Route, Switch } from 'react-router-dom';
-import StoriesGroup from '../../features/editorFeature/containers/StoriesGroup/StoriesGroup';
+import { EditorStories } from '@features';
 import { EditorLayout } from './_components';
 
 export const EditorModule: React.FC = () => (
   <Switch>
-    <Route exact path="/editor/:appId/:groupId/:storyId">
+    <Route exact path="/editor/:appId/:groupId">
       <EditorLayout>
-        <StoriesGroup />
+        <EditorStories />
       </EditorLayout>
     </Route>
   </Switch>

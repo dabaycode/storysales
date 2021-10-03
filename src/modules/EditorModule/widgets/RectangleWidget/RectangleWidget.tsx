@@ -1,6 +1,7 @@
 import React, { memo } from 'react';
 import {
   ReadOnlyWidgetControl,
+  RectangleWidgetParamsType,
   ShapeWidgetChangeParamsType,
   ShapeWidgetDropdown,
   ShapeWidgetParamsType
@@ -13,9 +14,9 @@ type PropsType = {
   isEditor?: boolean;
   isReadOnly?: boolean;
   onChange?: (params: any) => void;
-  onChangeParams?: ShapeWidgetChangeParamsType;
+  onChangeParams?: RectangleWidgetParamsType;
   opacities?: Array<string>;
-  params?: ShapeWidgetParamsType;
+  params?: RectangleWidgetParamsType;
   readOnlyTitle?: string;
 };
 

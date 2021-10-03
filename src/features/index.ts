@@ -4,3 +4,4 @@ export * from './collaboratorsFeature';
 export * from './editorFeature';
 export * from './storiesGroupFeature';
 export * from './user';
+export * from './stories';

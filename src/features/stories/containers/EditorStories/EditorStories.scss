@@ -1,0 +1,46 @@
+.EditorStories {
+  padding: 20px 20px 0;
+  width: 100%;
+  overflow-x: scroll;
+  height: 100%;
+  overflow-y: hidden;
+
+  &__stories-carousel {
+    display: flex;
+    margin: 0;
+    width: max-content;
+  }
+
+  &__carousel-item {
+    position: relative;
+    list-style: none;
+    margin-right: 26px;
+  }
+
+  &__toolbar-wrapper {
+    margin-top: 12px;
+  }
+
+  &__widget-popup-wrapper {
+    position: absolute;
+    left: 0;
+    top: 0;
+  }
+
+  &__card {
+    width: 390px;
+    height: 694px;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 0 4px rgba(0, 0, 0, 0.15);
+    background: white;
+    border: none;
+  }
+
+  @media screen and (max-height: 800px) {
+    &__card {
+      width: 288px;
+      height: 512px;
+    }
+  }
+}

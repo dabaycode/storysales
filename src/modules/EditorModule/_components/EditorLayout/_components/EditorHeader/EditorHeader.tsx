@@ -1,8 +1,9 @@
 import React from 'react';
 import { useHistory, useParams } from 'react-router-dom';
+import { useSelector } from 'react-redux';
 import block from 'bem-cn';
-import { GroupSelector } from '@features';
-import { Icon } from '@components';
+import { RootState, useAppDispatch } from '@store';
+import { fetchSaveStories, GroupSelector } from '@features';
 import HeaderButton from './_components/HeaderButton/HeaderButton';
 import './EditorHeader.scss';
 
@@ -11,13 +12,19 @@ const b = block('EditorHeader');
 export const EditorHeader = () => {
   const history = useHistory();
   const { appId, groupId } = useParams<{ appId: string; groupId: string }>();
+  const dispatch = useAppDispatch();
+  const stories = useSelector((store: RootState) => store.stories.stories);
 
   const handleGoBack = () => {
     history.push(`/dashboard/${appId}/stories/${groupId}`);
   };
 
   const handleSelectGroup = (newGroupId: string) => {
-    history.push(`/editor/${appId}/${newGroupId}/null`);
+    history.push(`/editor/${appId}/${newGroupId}`);
+  };
+
+  const handleSave = () => {
+    dispatch(fetchSaveStories({ appId, groupId, stories: Object.values(stories) }));
   };
 
   return (
@@ -36,7 +43,7 @@ export const EditorHeader = () => {
       </div>
       <div className={b('column', { right: true })}>
         <HeaderButton color="primary">Cancel</HeaderButton>
-        <HeaderButton color="accent" icon="save" iconVariant="icons">
+        <HeaderButton color="accent" icon="save" iconVariant="icons" onClick={handleSave}>
           Save
         </HeaderButton>
       </div>

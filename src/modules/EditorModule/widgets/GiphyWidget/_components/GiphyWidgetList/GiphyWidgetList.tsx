@@ -4,7 +4,8 @@ import { Grid, SearchBar, SearchContextManager, SearchContext } from '@giphy/rea
 import { IGif } from '@giphy/js-types';
 import './GiphyWidgetList.scss';
 import { useAppDispatch } from '@store';
-import { editorSlice, StoryObjectType } from '../../../../../../features/editorFeature/editorSlice';
+import { storiesSlice, StoryObjectType } from '@features';
+import { nanoid } from 'nanoid';
 
 const b = block('GiphyWidgetList');
 
@@ -15,20 +16,21 @@ const GiphyWidgetListComponent: React.FunctionComponent<Props> = (props) => {
   const { fetchGifs, searchKey } = React.useContext(SearchContext);
 
   const handleGifClick = (gif: IGif) => {
+    console.log(gif);
     dispatch(
-      editorSlice.actions.pushObject({
-        id: 0,
+      storiesSlice.actions.addStoryWidget({
+        id: nanoid(),
         position: {
-          left: 100,
-          top: 100,
+          x: 100,
+          y: 100,
           width: 100,
           height: 100,
           rotate: 0
         },
         content: {
           type: StoryObjectType.GIPHY,
-          style: {
-            gif
+          params: {
+            gif: gif.images.original.webp
           }
         }
       })

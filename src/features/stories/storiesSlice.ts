@@ -1,0 +1,138 @@
+import { Story } from '@modules/EditorModule/types';
+import { createAsyncThunk, createSlice, PayloadAction } from '@reduxjs/toolkit';
+import { API } from '@services';
+import { StoryStatus } from '@features';
+import { BackgroundType } from '@modules';
+import { StoriesState } from './types';
+
+const initialState: StoriesState = {
+  stories: {},
+  editor: {
+    selectedWidget: null,
+    selectedStory: 'none',
+    viewSettings: false
+  },
+  filter: 'draft',
+  status: 'idle'
+};
+
+export const storiesSlice = createSlice({
+  name: 'stories',
+  initialState,
+  reducers: {
+    initStories(state, action: PayloadAction<Story[]>) {
+      state.stories = action.payload.reduce((a, story) => ({ ...a, [story.id]: story }), {});
+      state.editor = {
+        selectedWidget: null,
+        selectedStory: action.payload[0].id,
+        viewSettings: false
+      };
+      state.status = 'loaded';
+    },
+    setLoadingStatus(state, action: PayloadAction<StoriesState['status']>) {
+      state.status = action.payload;
+    },
+    setFilter(state, action: PayloadAction<StoryStatus>) {
+      state.filter = action.payload;
+    },
+    addStory(state, action: PayloadAction<Story>) {
+      state.stories[action.payload.id] = action.payload;
+    },
+    removeStory(state, action: PayloadAction<Story['id']>) {
+      delete state.stories[action.payload];
+    },
+    selectStory(state, action: PayloadAction<Story['id']>) {
+      state.editor.selectedStory = action.payload;
+    },
+    setPosition(state, action: PayloadAction<{ id: string; position: number }>) {
+      state.stories[action.payload.id].position = action.payload.position;
+    },
+    setStatus(state, action: PayloadAction<{ id: string; status: StoryStatus }>) {
+      state.stories[action.payload.id].status = action.payload.status;
+    },
+    setBackground(state, action: PayloadAction<{ id: string; background: BackgroundType }>) {
+      state.stories[action.payload.id].background = action.payload.background;
+    },
+    addStoryWidget(state, action: PayloadAction<any>) {
+      state.stories[state.editor.selectedStory].widgets.push(action.payload);
+    },
+    removeStoryWidget(state) {
+      state.stories[state.editor.selectedStory].widgets = state.stories[
+        state.editor.selectedStory
+      ].widgets.filter(({ id }) => id !== state.editor.selectedWidget);
+    },
+    updateStoryWidget(state, action: PayloadAction<{ widgetId: string; widget: any }>) {
+      state.stories[state.editor.selectedStory].widgets = state.stories[
+        state.editor.selectedStory
+      ].widgets.map((widget) => {
+        if (widget.id === action.payload.widgetId) {
+          return {
+            ...widget,
+            ...action.payload.widget
+          };
+        }
+
+        return widget;
+      });
+    },
+    selectStoryWidget(state, action: PayloadAction<string | null>) {
+      state.editor.selectedWidget = action.payload;
+    },
+    viewWidgetSettings(state, action: PayloadAction<boolean>) {
+      state.editor.viewSettings = action.payload;
+    }
+  }
+});
+
+const convertFromRaw = (raw: any): Story => ({
+  id: raw.id,
+  widgets: raw.story_data.widgets ? [...raw.story_data.widgets] : [],
+  background: raw.story_data.background || { type: 'color', value: '#ffffff' },
+  status: raw.status,
+  position: raw.position
+});
+
+export const fetchGetStories = createAsyncThunk(
+  'stories/fetchGetStories',
+  async (params: { appId: string; groupId: string }, { dispatch }) => {
+    dispatch(storiesSlice.actions.setLoadingStatus('pending'));
+
+    const { data, error } = await (await API.stories.getList(params)).data;
+
+    if (data && !error) {
+      dispatch(storiesSlice.actions.initStories(data.map(convertFromRaw)));
+    }
+  }
+);
+
+export const fetchCreateStory = createAsyncThunk(
+  'stories/fetchCreateStory',
+  async (params: { appId: string; groupId: string }, { dispatch }) => {
+    const { data, error } = await (await API.stories.create(params)).data;
+
+    if (data && !error) {
+      dispatch(storiesSlice.actions.addStory(convertFromRaw(data)));
+    }
+  }
+);
+
+export const fetchRemoveStory = createAsyncThunk(
+  'stories/fetchRemoveStory',
+  async (params: { appId: string; groupId: string; storyId: string }, { dispatch }) => {
+    const { data, error } = await (await API.stories.remove(params)).data;
+
+    if (data === 'ok' && !error) {
+      dispatch(storiesSlice.actions.removeStory(params.storyId));
+    }
+  }
+);
+
+export const fetchSaveStories = createAsyncThunk(
+  'stories/fetchSaveStories',
+  async (params: { appId: string; groupId: string; stories: Story[] }, { dispatch }) => {
+    const response = await Promise.all(
+      params.stories.map((story) => API.stories.save({ ...params, story }))
+    );
+    console.log(response);
+  }
+);
