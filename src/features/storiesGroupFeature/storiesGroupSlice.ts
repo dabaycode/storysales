@@ -1,7 +1,6 @@
-import { Story } from '@modules/EditorModule/types';
+import { Story, StoryStatus } from '@features';
 import { createAsyncThunk, createSlice, PayloadAction } from '@reduxjs/toolkit';
 import { API } from '@services';
-import { StoryStatus } from '../editorFeature/editorSlice';
 import { StoriesGroup, StoriesGroupState } from './types';
 
 const initialState: StoriesGroupState = {

@@ -6,9 +6,7 @@ import { useSelector } from 'react-redux';
 import { Icon, TabContainer, TabPane, GroupAvatar } from '@components';
 import { RootState, useAppDispatch } from '../../../../store';
 import { CreateGroupModal } from '../../../groupsListFeature/containers/CreateGroupModal/CreateGroupModal';
-import editorSlice from '../../../editorFeature/editorSlice';
-import { groupsListSlice, fetchGroupsList } from '../../../groupsListFeature/groupsListSlice';
-import { fetchStoriesGroup } from '../../../storiesGroupFeature/storiesGroupSlice';
+import { fetchGroupsList } from '../../../groupsListFeature/groupsListSlice';
 import { CropGroupImageModal } from '../../../groupsListFeature/containers/CropGroupImageModal/CropGroupImageModal';
 import { CropProps } from '../../../storiesGroupFeature/types';
 

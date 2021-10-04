@@ -27,10 +27,18 @@ type PropsType = {
   value: ColorPickerChangeParamsType['value'];
   onlyColor?: boolean;
   onChange: (params: ColorPickerChangeParamsType) => void;
+  light?: boolean;
 };
 
 export const ColorPicker = memo(
-  ({ fieldName = 'colorPickerName', onChange, value, buttonClassName, onlyColor }: PropsType) => {
+  ({
+    fieldName = 'colorPickerName',
+    onChange,
+    value,
+    buttonClassName,
+    onlyColor,
+    light
+  }: PropsType) => {
     const [currentTab, setTab] = React.useState(value.type);
 
     const handleChange = useCallback(
@@ -44,7 +52,7 @@ export const ColorPicker = memo(
 
     const colorButton = useMemo(
       () => (
-        <div className={cn(b('button').toString(), buttonClassName)}>
+        <div className={cn(b('button', { light }).toString(), buttonClassName)}>
           <span
             className={b('color')}
             style={{
@@ -55,7 +63,7 @@ export const ColorPicker = memo(
           {value.type === 'image' ? `Image` : value.type === 'gradient' ? `Gradient` : value.value}
         </div>
       ),
-      [buttonClassName, value]
+      [buttonClassName, light, value]
     );
 
     return (

@@ -5,6 +5,7 @@ import { useSelector } from 'react-redux';
 import { RootState, useAppDispatch } from '@store';
 import { useParams } from 'react-router-dom';
 import { fetchGroupsList } from '@features';
+import { Drop } from '@custom';
 import { Icon } from '@components';
 
 const b = block('GroupSelector');
@@ -27,29 +28,37 @@ export const GroupSelector: React.FC<Props> = ({ onChange }) => {
 
   const handleChange = (id: string) => () => onChange(id);
 
+  const control = (
+    <div className={b('btn')}>
+      <span className={b('title')}>
+        <img alt="" className={b('img', { current: true })} src={currentGroup?.image} />
+        <span className={b('text')}>{currentGroup?.title}</span>
+      </span>
+      <Icon
+        className={b('chevron').toString()}
+        color="white"
+        name="chevron-down"
+        variant="editor"
+      />
+    </div>
+  );
+
   return (
     <div className={b()}>
-      <button className={b('btn')}>
-        <span className={b('title')}>
-          <img alt="" className={b('img')} src={currentGroup?.image} />
-          <span className={b('text')}>{currentGroup?.title}</span>
-        </span>
-        <Icon
-          className={b('chevron').toString()}
-          color="white"
-          name="chevron-down"
-          variant="editor"
-        />
-      </button>
-      <div className={b('drop')}>
-        {groups
-          .filter((group) => group.id !== groupId)
-          .map((group) => (
-            <button className={b('group')} onClick={handleChange(group.id)}>
+      <Drop control={control}>
+        <div className={b('menu')}>
+          {groups.map((group) => (
+            <button className={b('group')} key={group.id} onClick={handleChange(group.id)}>
+              <img
+                alt=""
+                className={b('img', { current: group.id === groupId })}
+                src={group.image}
+              />
               {group.title}
             </button>
           ))}
-      </div>
+        </div>
+      </Drop>
     </div>
   );
 };

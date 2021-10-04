@@ -34,6 +34,7 @@ const StoryTools: React.FunctionComponent = () => {
         <ColorPicker
           buttonClassName={b('btn').toString()}
           fieldName="background"
+          light
           value={story.background}
           onChange={handleChangeBackground}
         />

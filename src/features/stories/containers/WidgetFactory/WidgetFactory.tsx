@@ -3,12 +3,12 @@ import cn from 'classnames';
 import Moveable from 'react-moveable';
 import './WidgetFactory.scss';
 import { useAppDispatch } from '@store';
-import { editorSlice, StoryObject } from '@features';
+import { WidgetType } from '@features';
 import { getArrayOfNumbers } from '@utils';
 import { storiesSlice } from '../../storiesSlice';
 import { renderWidgetControl } from '../../utils';
 
-interface Props extends StoryObject {
+interface Props extends WidgetType {
   isSelected: boolean;
 }
 
@@ -28,7 +28,7 @@ const WidgetFactory = (props: Props) => {
 
   const { position, id, isSelected } = props;
 
-  const updateState = (newPosition: StoryObject['position']) => {
+  const updateState = (newPosition: WidgetType['position']) => {
     dispatch(
       storiesSlice.actions.updateStoryWidget({
         widgetId: id,
@@ -53,7 +53,7 @@ const WidgetFactory = (props: Props) => {
   };
 
   const handleDragEnd = () => {
-    dispatch(editorSlice.actions.setViewWidgetSettings(true));
+    dispatch(storiesSlice.actions.viewWidgetSettings(true));
   };
 
   const handleDragOrigin = (e: any) => {
@@ -72,7 +72,7 @@ const WidgetFactory = (props: Props) => {
 
   const handleDragStart = (e: any) => {
     e.set([position.x, position.y]);
-    dispatch(editorSlice.actions.setViewWidgetSettings(false));
+    dispatch(storiesSlice.actions.viewWidgetSettings(false));
   };
 
   const handleRender = (e: any) => {

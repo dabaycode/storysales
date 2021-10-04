@@ -1,4 +1,4 @@
-import { Story, StoryStatus } from '@modules/EditorModule/types';
+import { Story } from '.';
 
 export interface StoriesState {
   stories: { [storyId: string]: Story };

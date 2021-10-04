@@ -1,5 +1,5 @@
 import React from 'react';
-import { WidgetType, StoryObjectType } from '@modules/EditorModule/types';
+import { WidgetType, StoryObjectType } from '@features';
 import { RectangleWidgetControl } from '@modules/EditorModule/widgets/RectangleWidget/_components';
 import { EllipseWidgetControl } from '@modules/EditorModule/widgets/EllipseWidget/_components';
 import { TextWidgetControl } from '@modules/EditorModule/widgets/TextWidget/_components';
