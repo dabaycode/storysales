@@ -21,8 +21,9 @@ const storyWidgetFactory = new StoryWidgetFactory();
 export const EditorWidgetsTab = () => {
   const dispatch = useAppDispatch();
 
-  const createObject = (type: StoryObjectType) => () => {
+  const createObject = (type: StoryObjectType) => (e: React.MouseEvent<HTMLButtonElement>) => {
     dispatch(storiesSlice.actions.addStoryWidget(storyWidgetFactory.make(type)));
+    e.currentTarget.blur();
   };
 
   return (

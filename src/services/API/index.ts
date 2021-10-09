@@ -107,15 +107,18 @@ export const API = {
     }
   },
   stories: {
-    create(params: { appId: string; groupId: string }) {
+    create(params: { appId: string; groupId: string; story?: Story }) {
       return axios({
         method: 'post',
         url: `/apps/${params.appId}/groups/${params.groupId}/stories`,
         data: {
           background: 'string',
-          position: 0,
+          position: params.story?.position || 1,
           status: 'draft',
-          story_data: {}
+          story_data: {
+            widgets: params.story?.widgets || [],
+            background: params.story?.background || ''
+          }
         }
       });
     },

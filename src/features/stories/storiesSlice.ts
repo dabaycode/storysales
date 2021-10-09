@@ -12,7 +12,8 @@ const initialState: StoriesState = {
     viewSettings: false
   },
   filter: 'draft',
-  status: 'idle'
+  status: 'idle',
+  savingStatus: 'saved'
 };
 
 export const storiesSlice = createSlice({
@@ -34,6 +35,9 @@ export const storiesSlice = createSlice({
     setFilter(state, action: PayloadAction<StoryStatus>) {
       state.filter = action.payload;
     },
+    setSavingStatus(state, action: PayloadAction<StoriesState['savingStatus']>) {
+      state.savingStatus = action.payload;
+    },
     addStory(state, action: PayloadAction<Story>) {
       state.stories[action.payload.id] = action.payload;
     },
@@ -43,22 +47,35 @@ export const storiesSlice = createSlice({
     selectStory(state, action: PayloadAction<Story['id']>) {
       state.editor.selectedStory = action.payload;
     },
-    setPosition(state, action: PayloadAction<{ id: string; position: number }>) {
-      state.stories[action.payload.id].position = action.payload.position;
+    setPosition(state, { payload }: PayloadAction<number>) {
+      const selectedStory = state.editor.selectedStory;
+      const duplicatedPosition = Object.values(state.stories).find(
+        ({ position }) => position === payload
+      )?.id;
+
+      if (duplicatedPosition) {
+        state.stories[duplicatedPosition].position = state.stories[selectedStory].position;
+      }
+
+      state.stories[selectedStory].position = payload;
+      state.savingStatus = 'notsaved';
     },
     setStatus(state, action: PayloadAction<{ id: string; status: StoryStatus }>) {
       state.stories[action.payload.id].status = action.payload.status;
     },
     setBackground(state, action: PayloadAction<{ id: string; background: BackgroundType }>) {
       state.stories[action.payload.id].background = action.payload.background;
+      state.savingStatus = 'notsaved';
     },
     addStoryWidget(state, action: PayloadAction<any>) {
       state.stories[state.editor.selectedStory].widgets.push(action.payload);
+      state.savingStatus = 'notsaved';
     },
     removeStoryWidget(state) {
       state.stories[state.editor.selectedStory].widgets = state.stories[
         state.editor.selectedStory
       ].widgets.filter(({ id }) => id !== state.editor.selectedWidget);
+      state.savingStatus = 'notsaved';
     },
     updateStoryWidget(state, action: PayloadAction<{ widgetId: string; widget: any }>) {
       state.stories[state.editor.selectedStory].widgets = state.stories[
@@ -73,6 +90,7 @@ export const storiesSlice = createSlice({
 
         return widget;
       });
+      state.savingStatus = 'notsaved';
     },
     selectStoryWidget(state, action: PayloadAction<string | null>) {
       state.editor.selectedWidget = action.payload;
@@ -106,7 +124,7 @@ export const fetchGetStories = createAsyncThunk(
 
 export const fetchCreateStory = createAsyncThunk(
   'stories/fetchCreateStory',
-  async (params: { appId: string; groupId: string }, { dispatch }) => {
+  async (params: { appId: string; groupId: string; story?: Story }, { dispatch }) => {
     const { data, error } = await (await API.stories.create(params)).data;
 
     if (data && !error) {
@@ -129,9 +147,11 @@ export const fetchRemoveStory = createAsyncThunk(
 export const fetchSaveStories = createAsyncThunk(
   'stories/fetchSaveStories',
   async (params: { appId: string; groupId: string; stories: Story[] }, { dispatch }) => {
+    dispatch(storiesSlice.actions.setSavingStatus('saving'));
     const response = await Promise.all(
       params.stories.map((story) => API.stories.save({ ...params, story }))
     );
     console.log(response);
+    dispatch(storiesSlice.actions.setSavingStatus('saved'));
   }
 );

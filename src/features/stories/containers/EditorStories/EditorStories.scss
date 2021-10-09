@@ -1,20 +1,36 @@
 .EditorStories {
+  display: flex;
+  align-items: center;
   padding: 20px 20px 0;
   width: 100%;
   overflow-x: scroll;
   height: 100%;
   overflow-y: hidden;
 
+  @media screen and (min-height: 650px) {
+
+  }
+
   &__stories-carousel {
     display: flex;
     margin: 0;
     width: max-content;
+
+    &_pending {
+      opacity: 0.5;
+      transition: 0.3s;
+      pointer-events: none;
+    }
   }
 
   &__carousel-item {
     position: relative;
     list-style: none;
     margin-right: 26px;
+
+    @media screen and (max-height: 800px) {
+      max-height: 560px;
+    }
   }
 
   &__toolbar-wrapper {

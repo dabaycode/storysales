@@ -39,7 +39,7 @@ const ImageLoader: React.FunctionComponent<Props> = (props) => {
       {image ? (
         <div className={b('img')} style={{ backgroundImage: `url("${image}")` }}>
           <button className={b('reset')} onClick={onTargetClick}>
-            <Icon className={b('resetIcon')} name="upload" variant="editor" />
+            <Icon className={b('icon').toString()} name="image" variant="editor" />
           </button>
         </div>
       ) : (

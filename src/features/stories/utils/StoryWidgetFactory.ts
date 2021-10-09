@@ -87,9 +87,9 @@ class StoryWidgetFactory {
   };
 
   protected [StoryObjectType.TEXT] = {
-    text: 'Test text template',
+    text: 'Your text',
     fontFamily: 'Arial',
-    fontSize: '14px',
+    fontSize: '16px',
     align: 'left',
     color: '#000000',
     withFill: false,
