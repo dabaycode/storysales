@@ -37,7 +37,7 @@ export const ClickMeWidgetControl: React.FunctionComponent<Props> = (props) => {
         border
       }}
     >
-      <MaterialIcon className={b('icon').toString()} color={color} />
+      {MaterialIcon && <MaterialIcon className={b('icon').toString()} color={color} />}
       {text}
     </div>
   );
