@@ -10,13 +10,14 @@ interface Props {
   onClick?(): void;
   icon?: string;
   iconVariant?: string;
+  disabled?: boolean;
 }
 
 const HeaderButton: FunctionComponent<Props> = (props) => {
-  const { children, color, onClick, icon, iconVariant } = props;
+  const { children, color, onClick, icon, iconVariant, disabled } = props;
 
   return (
-    <button className={b({ color })} onClick={onClick}>
+    <button className={b({ color })} disabled={disabled} onClick={onClick}>
       {icon && <Icon className={b('icon').toString()} name={icon} variant={iconVariant} />}
       {children}
     </button>

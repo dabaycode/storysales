@@ -5,7 +5,7 @@ import './WidgetList.scss';
 const b = block('WidgetList');
 
 interface WidgetItemProps {
-  onClick?(): void;
+  onClick?(event: React.MouseEvent<HTMLButtonElement>): void;
 }
 
 export const WidgetItem: React.FC<WidgetItemProps> = (props) => {

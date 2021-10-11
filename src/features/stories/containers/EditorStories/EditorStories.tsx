@@ -18,15 +18,37 @@ export const EditorStories: React.FC = () => {
   useFetchStories();
   const dispatch = useAppDispatch();
   const stories = useSelector((store: RootState) => store.stories.stories);
+  const state = useSelector((store: RootState) => store.stories);
   const selectedStory = useSelector((store: RootState) => store.stories.editor.selectedStory);
 
   const handleToggleStory = (id: string) => () => {
     dispatch(storiesSlice.actions.selectStory(id));
   };
 
+  if (!stories && state.status === 'pending') {
+    return (
+      <section className={b()}>
+        <ul className={b('stories-carousel')}>
+          <li className={b('carousel-item')}>
+            <div className={b('card', { skeleton: true })} />
+          </li>
+          <li className={b('carousel-item')}>
+            <div className={b('card', { skeleton: true })} />
+          </li>
+          <li className={b('carousel-item')}>
+            <div className={b('card', { skeleton: true })} />
+          </li>
+          <li className={b('carousel-item')}>
+            <div className={b('card', { skeleton: true })} />
+          </li>
+        </ul>
+      </section>
+    );
+  }
+
   return (
     <section className={b()}>
-      <ul className={b('stories-carousel')}>
+      <ul className={b('stories-carousel', { pending: stories && state.status === 'pending' })}>
         {Object.values(stories).map((story) => (
           <li className={b('carousel-item')} key={story.id}>
             {story.id === selectedStory ? (

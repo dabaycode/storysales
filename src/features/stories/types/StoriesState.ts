@@ -9,4 +9,5 @@ export interface StoriesState {
   };
   filter: any;
   status: 'idle' | 'pending' | 'loaded';
+  savingStatus: 'notsaved' | 'saving' | 'saved';
 }
