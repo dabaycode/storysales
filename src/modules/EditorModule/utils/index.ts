@@ -16,3 +16,5 @@ export const renderBackgroundStyles = (background: BackgroundType, opacity?: num
       return 'transparent';
   }
 };
+
+export function renderBorderStyles() {}

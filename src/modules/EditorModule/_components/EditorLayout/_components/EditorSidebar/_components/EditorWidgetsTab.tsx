@@ -54,7 +54,7 @@ export const EditorWidgetsTab = () => {
             fontSize: '16px',
             color: '#ffffff',
             borderRadius: 50,
-            backgroundColor: '#9D09E3',
+            backgroundColor: { type: 'color', value: '#9D09E3' },
             borderWidth: 2,
             borderColor: '',
             hasBorder: false,

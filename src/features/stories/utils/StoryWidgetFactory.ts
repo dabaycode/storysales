@@ -1,6 +1,7 @@
 import { nanoid } from 'nanoid';
 import { ShareLineIcon } from '@modules/EditorModule/widgets/_components/MaterialIconsPicker/_components/MaterialIcons/icons';
 import { EllipseWidgetParamsType, RectangleWidgetParamsType } from '@modules';
+import { ClickMeWidgetParamsType } from '@modules/EditorModule/widgets/ClickMeWidget/_types';
 import { StoryObjectType, WidgetType } from '../types';
 
 class StoryWidgetFactory {
@@ -15,13 +16,13 @@ class StoryWidgetFactory {
     correct: 'A'
   };
 
-  protected [StoryObjectType.CLICK_ME] = {
+  protected [StoryObjectType.CLICK_ME]: ClickMeWidgetParamsType = {
     text: 'Click Me',
     fontFamily: 'Roboto',
     fontSize: '16px',
     color: '#ffffff',
     borderRadius: 50,
-    backgroundColor: '#9D09E3',
+    backgroundColor: { type: 'color', value: '#5E50B5' },
     borderWidth: 2,
     borderColor: '',
     hasBorder: false,

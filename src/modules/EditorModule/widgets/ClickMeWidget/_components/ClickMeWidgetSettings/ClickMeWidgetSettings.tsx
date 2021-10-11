@@ -1,9 +1,11 @@
 import React, { useCallback } from 'react';
 import block from 'bem-cn';
 import {
+  BackgroundType,
   BorderRadiusIcon,
   BoxContainerWidgetSettings,
   ColorPicker,
+  ColorPickerChangeParamsType,
   LinkIcon,
   MaterialIconsPicker,
   ThicknessIcon
@@ -39,6 +41,10 @@ export const ClickMeWidgetSettings = React.memo((props: ClickMeWidgetSettingsPro
     },
     [params, onChange]
   );
+
+  const handleChangeBackground = (background: ColorPickerChangeParamsType) => {
+    onChange({ ...params, backgroundColor: background.value });
+  };
 
   const handleChangeFont = useCallback(
     ({ fieldName, value }) => {
@@ -122,9 +128,8 @@ export const ClickMeWidgetSettings = React.memo((props: ClickMeWidgetSettingsPro
               <ColorPicker
                 buttonClassName={b('color').toString()}
                 fieldName="backgroundColor"
-                onlyColor
-                value={{ type: 'color', value: params.backgroundColor }}
-                onChange={handleChangeColor}
+                value={params.backgroundColor}
+                onChange={handleChangeBackground}
               />
             </div>
             <div className={b('line')}>
