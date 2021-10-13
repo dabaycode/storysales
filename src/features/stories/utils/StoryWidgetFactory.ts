@@ -37,7 +37,7 @@ class StoryWidgetFactory {
     fillColor: { type: 'color', value: '#5E50B5' },
     fillOpacity: 100,
     strokeThickness: 3,
-    strokeColor: '#FFFFFF',
+    strokeColor: { type: 'color', value: '#FFFFFF' },
     strokeOpacity: 100
   };
 
@@ -58,7 +58,7 @@ class StoryWidgetFactory {
     fillBorderRadius: 5,
     fillOpacity: 100,
     strokeThickness: 3,
-    strokeColor: '#FFFFFF',
+    strokeColor: { type: 'color', value: '#FFFFFF' },
     strokeOpacity: 100
   };
 

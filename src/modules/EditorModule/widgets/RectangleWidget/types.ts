@@ -1,10 +1,10 @@
-import { BackgroundType } from '@modules';
+import { BorderType, BackgroundType } from '@features';
 
 export interface RectangleWidgetParamsType {
   fillColor: BackgroundType;
   fillBorderRadius: number;
   fillOpacity: number;
   strokeThickness: number;
-  strokeColor: string;
+  strokeColor: BorderType;
   strokeOpacity: number;
 }

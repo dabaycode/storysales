@@ -1,9 +1,9 @@
-import { BackgroundType } from '@modules';
+import { BorderType, BackgroundType } from '@features';
 
 export interface EllipseWidgetParamsType {
   fillColor: BackgroundType;
   fillOpacity: number;
   strokeThickness: number;
-  strokeColor: string;
+  strokeColor: BorderType;
   strokeOpacity: number;
 }
