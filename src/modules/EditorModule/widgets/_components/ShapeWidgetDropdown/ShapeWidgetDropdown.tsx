@@ -101,8 +101,7 @@ export const ShapeWidgetDropdown = memo(
           <ColorPicker
             buttonClassName={cn(`${CLASS_NAME}__stroke-color`)}
             fieldName="strokeColor"
-            onlyColor
-            value={{ type: 'color', value: strokeColor }}
+            value={strokeColor}
             onChange={handleChange}
           />
         </div>

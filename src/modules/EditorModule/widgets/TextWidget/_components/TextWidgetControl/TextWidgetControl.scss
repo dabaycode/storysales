@@ -1,4 +1,9 @@
 .TextWidgetControl {
+  &_gradient {
+    -webkit-background-clip: text!important;
+    -webkit-text-fill-color: transparent;
+  }
+
   &__textarea {
     border: none;
     width: 100%;

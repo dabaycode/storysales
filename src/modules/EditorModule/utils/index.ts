@@ -1,5 +1,17 @@
 import hexToRgba from 'hex-to-rgba';
-import { BackgroundType } from '@modules';
+import { BorderType, BackgroundType } from '@features';
+import React from 'react';
+
+function renderColor(color: string, opacity: number) {
+  return hexToRgba(color, opacity / 100);
+}
+
+function renderGradient(colors: string[], opacity: number) {
+  const first = renderColor(colors[0], opacity);
+  const second = renderColor(colors[1], opacity);
+
+  return `linear-gradient(180deg, ${first} 0%, ${second} 100%)`;
+}
 
 export const renderBackgroundStyles = (background: BackgroundType, opacity?: number): string => {
   switch (background.type) {
@@ -16,3 +28,58 @@ export const renderBackgroundStyles = (background: BackgroundType, opacity?: num
       return 'transparent';
   }
 };
+
+interface Stroke {
+  strokeThickness: number;
+  strokeColor: BorderType;
+  strokeOpacity: number;
+  fillBorderRadius?: number;
+}
+
+export function renderBorderStyles({
+  strokeThickness,
+  strokeColor,
+  strokeOpacity,
+  fillBorderRadius
+}: Stroke): any {
+  switch (strokeColor.type) {
+    case 'color':
+      return {
+        border: `${strokeThickness}px solid ${renderColor(strokeColor.value, strokeOpacity)}`
+      };
+    case 'gradient':
+      return {
+        border: `${strokeThickness}px solid`,
+        borderImageSlice: `1`,
+        borderImageSource: renderGradient(strokeColor.value, strokeOpacity),
+        borderRadius: `${fillBorderRadius}px`
+      };
+    default:
+      return {
+        background: 'transparent'
+      };
+  }
+}
+
+export function renderTextBackgroundStyles({
+  color,
+  opacity
+}: {
+  color: BorderType;
+  opacity: number;
+}): React.CSSProperties {
+  switch (color.type) {
+    case 'color':
+      return {
+        color: color.value
+      };
+    case 'gradient':
+      return {
+        background: renderGradient(color.value, opacity)
+      };
+    default:
+      return {
+        background: 'transparent'
+      };
+  }
+}

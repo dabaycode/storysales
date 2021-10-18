@@ -10,11 +10,13 @@
   }
 
   &__line {
-
+    &:not(:last-child) {
+      margin-bottom: 12px;
+    }
   }
 
   &__textWrapper {
-    width: 264px;
+    width: 252px;
   }
 
   &__input {

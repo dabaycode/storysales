@@ -29,14 +29,6 @@ export const EllipseWidget = memo(
     params,
     readOnlyTitle = ''
   }: PropsType) => {
-    if (isEditor && params && onChangeParams && opacities) {
-      return (
-        <Drop control={<EllipseWidgetControl params={params} />}>
-          <ShapeWidgetDropdown opacities={opacities} params={params} onChange={onChangeParams} />
-        </Drop>
-      );
-    }
-
     if (isReadOnly || !params) {
       return <ReadOnlyWidgetControl icon={EllipseIcon} text={readOnlyTitle} />;
     }

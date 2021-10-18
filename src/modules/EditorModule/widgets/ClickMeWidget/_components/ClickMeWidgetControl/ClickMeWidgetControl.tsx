@@ -1,6 +1,7 @@
 import React from 'react';
 import block from 'bem-cn';
 import './ClickMeWidgetControl.scss';
+import { renderBackgroundStyles } from '@modules/EditorModule/utils';
 import { ClickMeWidgetParamsType } from '../../_types';
 
 const b = block('ClickMeWidgetControl');
@@ -33,7 +34,7 @@ export const ClickMeWidgetControl: React.FunctionComponent<Props> = (props) => {
         fontSize,
         color,
         borderRadius,
-        backgroundColor,
+        backgroundColor: renderBackgroundStyles(backgroundColor),
         border
       }}
     >

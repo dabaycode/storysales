@@ -1,3 +1,4 @@
+import { BorderType } from '@features';
 import { BackgroundType } from '../../ColorPicker';
 
 export type ShapeWidgetParamsType = {
@@ -5,7 +6,7 @@ export type ShapeWidgetParamsType = {
   fillBorderRadius?: number;
   fillOpacity: number;
   strokeThickness: number;
-  strokeColor: string;
+  strokeColor: BorderType;
   strokeOpacity: number;
 };
 

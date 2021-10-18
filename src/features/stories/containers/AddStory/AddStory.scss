@@ -10,21 +10,26 @@
   justify-content: center;
   align-items: center;
   cursor: pointer;
+  //transition: .3s background-color ease-in;
 
-  &:hover  &__circle {
-    background-color: $pink;
+  //&:hover  &__circle {
+  //  background-color: $pink;
+  //
+  //  .AddStory__plus-icon {
+  //    fill: #ffffff;
+  //  }
+  //}
 
-    .AddStory__plus-icon {
-      fill: #ffffff;
-    }
+  &:hover {
+    background-color: #18182E;
   }
 
-  // &:not(:hover) &__circle {
-  //   display: flex;
-  // }
+  &:not(:hover) &__circle {
+    display: flex;
+  }
 
   &__circle {
-    display: flex;
+    display: none;
     align-items: center;
     justify-content: center;
     width: 44px;
@@ -53,13 +58,14 @@
   &__button {
     display: flex;
     align-items: center;
+    text-align: center;
     width: 100%;
-    padding: 24px 20px;
+    padding: 20px 18px;
     background-color: #05051D;
     border: none;
     border-radius: 16px;
     margin-bottom: 12px;
-    font-size: 16px;
+    font-size: 14px;
     font-weight: 500;
     line-height: 18px;
     color: #ffffff;
@@ -71,9 +77,9 @@
     }
   }
 
-  
+
   @media screen and (max-height: 701px) {
-    &__button-item { 
+    &__button-item {
       padding: 18px 12px;
       font-size: 14px;
     }
@@ -82,5 +88,9 @@
   &__btn-icon {
     stroke: #ffffff;
     margin-right: 12px;
+  }
+
+  &__abs {
+    position: absolute;
   }
 }

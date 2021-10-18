@@ -23,7 +23,15 @@
     color: #05051D;
 
     &_margin-right {
-      margin-right: 12px;
+      margin-right: 10px;
+    }
+
+    &_positionBtn {
+      margin-right: 10px;
+    }
+
+    &_positionBtn svg > path {
+      fill: #05051D!important;
     }
   }
 

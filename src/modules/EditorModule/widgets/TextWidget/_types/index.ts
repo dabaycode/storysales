@@ -1,9 +1,11 @@
+import { BorderType } from '@features';
+
 export type TextWidgetParamsType = {
   text: string;
-  fontSize: string;
+  fontSize: number;
   fontFamily: string;
-  align: string;
-  color: string;
+  align: 'left' | 'center' | 'right';
+  color: BorderType;
   withFill: boolean;
   opacity: number;
 };

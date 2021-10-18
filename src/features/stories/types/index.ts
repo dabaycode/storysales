@@ -1,10 +1,8 @@
 import {
-  BackgroundType,
   ChooseAnswerParamsType,
   EllipseWidgetParamsType,
   GiphyWidgetParamsType,
   RectangleWidgetParamsType,
-  ShapeWidgetParamsType,
   TalkAboutWidgetParamsType,
   TimerWidgetParamsType
 } from '@modules';
@@ -16,6 +14,13 @@ import { ClickMeWidgetParamsType } from '@modules/EditorModule/widgets/ClickMeWi
 import { EmojiReactionWidgetParamsType } from '@modules/EditorModule/widgets/EmojiReactionWidget';
 
 export * from './StoriesState';
+
+type ColorValue = { type: 'color'; value: string };
+type GradientValue = { type: 'gradient'; value: string[] };
+type ImageValue = { type: 'image'; value: string };
+
+export type BackgroundType = GradientValue | ColorValue | ImageValue;
+export type BorderType = GradientValue | ColorValue;
 
 // eslint-disable-next-line no-shadow
 export enum StoryObjectType {

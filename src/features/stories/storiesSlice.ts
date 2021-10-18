@@ -2,7 +2,8 @@ import { createAsyncThunk, createSlice, PayloadAction } from '@reduxjs/toolkit';
 import { API } from '@services';
 import { StoryStatus } from '@features';
 import { BackgroundType } from '@modules';
-import { Story, StoriesState } from './types';
+import { RootState } from '@store';
+import { StoriesState, Story } from './types';
 
 const initialState: StoriesState = {
   stories: {},
@@ -28,6 +29,7 @@ export const storiesSlice = createSlice({
         viewSettings: false
       };
       state.status = 'loaded';
+      state.savingStatus = 'saved';
     },
     setLoadingStatus(state, action: PayloadAction<StoriesState['status']>) {
       state.status = action.payload;
@@ -144,12 +146,32 @@ export const fetchRemoveStory = createAsyncThunk(
   }
 );
 
+export const fetchUpdateStoryStatus = createAsyncThunk<
+  void,
+  { appId: string; groupId: string; storyId: string; status: StoryStatus },
+  { state: RootState }
+>('stories/fetchUpdateStoryStatus', async (params, { dispatch, getState }) => {
+  const { stories } = getState();
+
+  const { data } = await API.stories.update({
+    ...params,
+    story: {
+      ...stories.stories[params.storyId],
+      status: params.status
+    }
+  });
+
+  if (data.data && !data.error) {
+    dispatch(storiesSlice.actions.setStatus({ id: params.storyId, status: params.status }));
+  }
+});
+
 export const fetchSaveStories = createAsyncThunk(
   'stories/fetchSaveStories',
   async (params: { appId: string; groupId: string; stories: Story[] }, { dispatch }) => {
     dispatch(storiesSlice.actions.setSavingStatus('saving'));
     const response = await Promise.all(
-      params.stories.map((story) => API.stories.save({ ...params, story }))
+      params.stories.map((story) => API.stories.update({ ...params, story }))
     );
     console.log(response);
     dispatch(storiesSlice.actions.setSavingStatus('saved'));

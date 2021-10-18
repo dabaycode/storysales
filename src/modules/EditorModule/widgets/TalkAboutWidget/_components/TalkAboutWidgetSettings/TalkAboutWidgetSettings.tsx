@@ -1,8 +1,9 @@
 import React, { useCallback } from 'react';
 import block from 'bem-cn';
 import cn from 'classnames';
+import { API } from '@services';
 import { Drop } from '@custom';
-import { Input } from '@components';
+import { DropArea, Input } from '@components';
 import { BoxContainerWidgetSettings, WidgetThemes, WidgetThemesColor } from '../../../_components';
 import './TalkAboutWidgetSettings.scss';
 import { TalkAboutWidgetParamsType } from '../../_types';
@@ -16,6 +17,7 @@ interface Props {
 
 export const TalkAboutWidgetSettings: React.FunctionComponent<Props> = (props) => {
   const { params, onChange } = props;
+  const imageFiles = React.useRef<File[] | null>(null);
 
   const handleChangeColor = useCallback(
     (newColor) => {
@@ -26,6 +28,12 @@ export const TalkAboutWidgetSettings: React.FunctionComponent<Props> = (props) =
 
   const handleChangeText = ({ value }: any) => {
     onChange({ ...params, text: value });
+  };
+
+  const handleFileChange = (files: File[]) => {
+    API.storage.create({ file: files[0] }).then(({ data }) => {
+      onChange({ ...params, image: data.data.file_url });
+    });
   };
 
   return (
@@ -44,6 +52,14 @@ export const TalkAboutWidgetSettings: React.FunctionComponent<Props> = (props) =
           />
         </div>
         <div className={b('col')}>
+          <div className={b('line')}>
+            <DropArea
+              className={`${b('dropArea')}`}
+              currentImage={params.image}
+              handleFileChange={handleFileChange}
+              theme="dark"
+            />
+          </div>
           <div className={b('line')}>
             <Drop control={<WidgetThemesColor color={params.color} hasDarkBackground />}>
               <WidgetThemes selectedColor={params.color} onChange={handleChangeColor} />

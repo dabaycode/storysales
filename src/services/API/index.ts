@@ -134,7 +134,7 @@ export const API = {
         url: `/apps/${params.appId}/groups/${params.groupId}/stories/${params.storyId}`
       });
     },
-    save(params: { appId: string; groupId: string; story: Story }) {
+    update(params: { appId: string; groupId: string; story: Story }) {
       const { appId, groupId, story } = params;
 
       return axios({

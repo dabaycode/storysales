@@ -1,5 +1,7 @@
 import React from 'react';
 import block from 'bem-cn';
+import Skeleton from 'react-loading-skeleton';
+import { ErrorBoundary } from 'react-error-boundary';
 import { useSelector } from 'react-redux';
 import { BackgroundType, StoryContent, WidgetObjectType } from '@storysdk/react-components';
 import { RootState, useAppDispatch } from '@store';
@@ -11,6 +13,7 @@ import StoryPreview from '../StoryPreview/StoryPreview';
 import WidgetSettingsFactory from '../WidgetSettingsFactory/WidgetSettingsFactory';
 import './EditorStories.scss';
 import { useFetchStories } from '../../hooks';
+import { StoryRenderingFallback } from '../../components/StoryRenderingFallback/StoryRenderingFallback';
 
 const b = block('EditorStories');
 
@@ -25,21 +28,32 @@ export const EditorStories: React.FC = () => {
     dispatch(storiesSlice.actions.selectStory(id));
   };
 
-  if (!stories && state.status === 'pending') {
+  if (Object.values(stories).length === 0 && state.status === 'pending') {
     return (
-      <section className={b()}>
+      <section className={b({ skeleton: true })}>
         <ul className={b('stories-carousel')}>
           <li className={b('carousel-item')}>
-            <div className={b('card', { skeleton: true })} />
+            <div className={b('card', { skeleton: true })}>
+              <Skeleton height="100%" width="100%" />
+            </div>
+            <div className={b('toolbar-wrapper')}>
+              <Skeleton height={30} />
+            </div>
           </li>
           <li className={b('carousel-item')}>
-            <div className={b('card', { skeleton: true })} />
+            <div className={b('card', { skeleton: true })}>
+              <Skeleton height="100%" width="100%" />
+            </div>
           </li>
           <li className={b('carousel-item')}>
-            <div className={b('card', { skeleton: true })} />
+            <div className={b('card', { skeleton: true })}>
+              <Skeleton height="100%" width="100%" />
+            </div>
           </li>
           <li className={b('carousel-item')}>
-            <div className={b('card', { skeleton: true })} />
+            <div className={b('card', { skeleton: true })}>
+              <Skeleton height="100%" width="100%" />
+            </div>
           </li>
         </ul>
       </section>
@@ -52,7 +66,7 @@ export const EditorStories: React.FC = () => {
         {Object.values(stories).map((story) => (
           <li className={b('carousel-item')} key={story.id}>
             {story.id === selectedStory ? (
-              <>
+              <ErrorBoundary FallbackComponent={StoryRenderingFallback}>
                 <div className={b('card')}>
                   <StoryEditor />
                 </div>
@@ -62,10 +76,12 @@ export const EditorStories: React.FC = () => {
                 <div className={b('widget-popup-wrapper')}>
                   <WidgetSettingsFactory />
                 </div>
-              </>
+              </ErrorBoundary>
             ) : (
               <button className={b('card')} onClick={handleToggleStory(story.id)}>
-                <StoryPreview story={story} />
+                <ErrorBoundary FallbackComponent={StoryRenderingFallback}>
+                  <StoryPreview story={story} />
+                </ErrorBoundary>
               </button>
             )}
           </li>

@@ -1,19 +1,32 @@
 .Modal {
-  position: absolute;
+  position: fixed;
   left: 0;
   top: 0;
   width: 100%;
   height: 100%;
   display: none;
-  align-items: center;
-  justify-content: center;
-  padding: 60px 0;
-  background: rgba(24, 24, 46, 0.6);
-  z-index: 10000;
-  color: white;
 
   &_isOpen {
-    display: flex;
+    display: block;
+  }
+
+  &__wrapper {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 60px 0;
+    background: rgba(24, 24, 46, 0.6);
+    z-index: 10000;
+    color: white;
+
+    &_isOpen {
+      display: flex;
+    }
   }
 
   &__dialog {
