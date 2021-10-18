@@ -50,7 +50,7 @@ export const EmojiReactionWidgetSettings: React.FunctionComponent<Props> = (prop
         <div className={b('divider')} />
         <div className={b('list')}>
           {params.emoji.map((emoji, index) => (
-            <div className={b('item')}>
+            <div className={b('item')} key={index}>
               <Drop
                 control={
                   <button className={b('btn')}>

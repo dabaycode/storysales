@@ -39,8 +39,12 @@ export const TextWidgetDropdown = memo(
       [params, onChange]
     );
 
+    const handleChangeFontSize = (value: { value: { id: string } }) => {
+      onChange({ ...params, fontSize: parseInt(value.value.id, 10) });
+    };
+
     const handleChangeColor = (colorParams: ColorPickerChangeParamsType) => {
-      onChange({ ...params, color: colorParams.value.value });
+      onChange({ ...params, color: colorParams.value });
     };
 
     const handleChangeText = useCallback(({ value }) => onChange({ ...params, text: value }), [
@@ -75,9 +79,9 @@ export const TextWidgetDropdown = memo(
             buttonClassName={cn(`${CLASS_NAME}__fontSize`)}
             fieldName="fontSize"
             options={fontSizes}
-            selected={fontSize}
+            selected={{ id: fontSize.toString(), label: `${fontSize.toString()}px` }}
             withArrow
-            onChange={handleChange}
+            onChange={handleChangeFontSize}
           />
           <div className={cn(`${CLASS_NAME}__buttons`)}>
             <Button
@@ -104,8 +108,7 @@ export const TextWidgetDropdown = memo(
           <ColorPicker
             buttonClassName={cn(`${CLASS_NAME}__color`)}
             fieldName="color"
-            onlyColor
-            value={{ type: 'color', value: color }}
+            value={color}
             onChange={handleChangeColor}
           />
           <SwitchButton

@@ -9,13 +9,17 @@ const b = block('StoryPreview');
 
 interface Props {
   story: Story;
+  dashboardVariant?: boolean;
 }
 
 const StoryPreview: React.FC<Props> = (props) => {
-  const { story } = props;
+  const { story, dashboardVariant } = props;
 
   return (
-    <div className={b()} style={{ background: renderBackgroundStyles(story.background) }}>
+    <div
+      className={b({ dashboardVariant })}
+      style={{ background: renderBackgroundStyles(story.background) }}
+    >
       {story.widgets.map((widget) => (
         <div
           className={b('widget')}

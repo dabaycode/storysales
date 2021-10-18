@@ -49,11 +49,15 @@ import {
   IconBack,
   IconSuccessCircle,
   IconSelectArrow,
-  IconDisk
+  IconDisk,
+  IconEdit,
+  IconUpload
 } from './icons/index';
 
 const icons: any = {
   google: IconGoogle,
+  edit: IconEdit,
+  upload: IconUpload,
   view: IconView,
   token: IconToken,
   url: IconUrl,

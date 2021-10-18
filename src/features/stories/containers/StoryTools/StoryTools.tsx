@@ -47,7 +47,7 @@ const StoryTools: React.FunctionComponent = () => {
     <div className={b()}>
       <div className={b('col')}>
         <Select
-          buttonClassName={b('btn').toString()}
+          buttonClassName={b('btn', { positionBtn: true }).toString()}
           fieldName="position"
           options={positionsValues}
           selected={selectedPosition}

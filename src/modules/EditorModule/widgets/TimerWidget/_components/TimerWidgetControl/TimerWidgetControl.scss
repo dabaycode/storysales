@@ -29,6 +29,10 @@
     align-items: center;
   }
 
+  &__col {
+    list-style: none;
+  }
+
   &__digitRow {
     display: flex;
   }

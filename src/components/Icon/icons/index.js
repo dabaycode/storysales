@@ -48,6 +48,8 @@ import IconBack from './icon-back';
 import IconSuccessCircle from './icon-success-circle';
 import IconSelectArrow from './icon-select-arrow';
 import IconDisk from './icon-disk';
+import IconEdit from './icon-edit';
+import IconUpload from './icon-upload';
 
 export {
   IconGoogle,
@@ -99,5 +101,7 @@ export {
   IconSuccessCircle,
   IconSelectArrow,
   IconCopy3,
-  IconDisk
+  IconDisk,
+  IconEdit,
+  IconUpload
 };

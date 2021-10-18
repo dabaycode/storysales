@@ -1,5 +1,6 @@
 import hexToRgba from 'hex-to-rgba';
 import { BorderType, BackgroundType } from '@features';
+import React from 'react';
 
 function renderColor(color: string, opacity: number) {
   return hexToRgba(color, opacity / 100);
@@ -24,7 +25,7 @@ export const renderBackgroundStyles = (background: BackgroundType, opacity?: num
     case 'image':
       return `center / cover url("${background.value}")`;
     default:
-      throw new Error('Undefined background type');
+      return 'transparent';
   }
 };
 
@@ -54,6 +55,31 @@ export function renderBorderStyles({
         borderRadius: `${fillBorderRadius}px`
       };
     default:
-      throw new Error('Undefined border type');
+      return {
+        background: 'transparent'
+      };
+  }
+}
+
+export function renderTextBackgroundStyles({
+  color,
+  opacity
+}: {
+  color: BorderType;
+  opacity: number;
+}): React.CSSProperties {
+  switch (color.type) {
+    case 'color':
+      return {
+        color: color.value
+      };
+    case 'gradient':
+      return {
+        background: renderGradient(color.value, opacity)
+      };
+    default:
+      return {
+        background: 'transparent'
+      };
   }
 }

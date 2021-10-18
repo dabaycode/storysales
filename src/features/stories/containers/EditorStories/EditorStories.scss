@@ -11,6 +11,10 @@
 
   }
 
+  &_skeleton {
+    overflow-x: hidden;
+  }
+
   &__stories-carousel {
     display: flex;
     margin: 0;
@@ -52,6 +56,11 @@
     box-shadow: 0 0 4px rgba(0, 0, 0, 0.15);
     background: white;
     border: none;
+
+    &_skeleton {
+      line-height: 0;
+      box-shadow: none;
+    }
   }
 
   @media screen and (max-height: 800px) {

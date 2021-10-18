@@ -15,9 +15,24 @@ export const EditorSimpleTab = () => {
     e.currentTarget.blur();
   };
 
+  const createText = (e: React.MouseEvent<HTMLButtonElement>) => {
+    dispatch(
+      storiesSlice.actions.addStoryWidget(
+        storyWidgetFactory.makeWithPosition(StoryObjectType.TEXT, {
+          x: 140,
+          y: 85,
+          width: 90,
+          height: 27,
+          rotate: 0
+        })
+      )
+    );
+    e.currentTarget.blur();
+  };
+
   return (
     <WidgetList>
-      <WidgetItem onClick={createObject(StoryObjectType.TEXT)}>
+      <WidgetItem onClick={createText}>
         <TextWidget isReadOnly readOnlyTitle="Text" />
       </WidgetItem>
       <WidgetItem onClick={createObject(StoryObjectType.RECTANGLE)}>

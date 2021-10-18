@@ -2,6 +2,7 @@ import { nanoid } from 'nanoid';
 import { ShareLineIcon } from '@modules/EditorModule/widgets/_components/MaterialIconsPicker/_components/MaterialIcons/icons';
 import { EllipseWidgetParamsType, RectangleWidgetParamsType } from '@modules';
 import { ClickMeWidgetParamsType } from '@modules/EditorModule/widgets/ClickMeWidget/_types';
+import { TextWidgetParamsType } from '@modules/EditorModule/widgets/TextWidget/_types';
 import { StoryObjectType, WidgetType } from '../types';
 
 class StoryWidgetFactory {
@@ -87,12 +88,12 @@ class StoryWidgetFactory {
     color: 'white'
   };
 
-  protected [StoryObjectType.TEXT] = {
+  protected [StoryObjectType.TEXT]: TextWidgetParamsType = {
     text: 'Your text',
     fontFamily: 'Arial',
-    fontSize: '16px',
+    fontSize: 16,
     align: 'left',
-    color: '#000000',
+    color: { type: 'color', value: '#000000' },
     withFill: false,
     opacity: 100
   };
@@ -142,15 +143,19 @@ class StoryWidgetFactory {
   }
 
   public make(type: StoryObjectType): WidgetType {
+    return this.makeWithPosition(type, {
+      x: 100,
+      y: 100,
+      width: 100,
+      height: 100,
+      rotate: 0
+    });
+  }
+
+  public makeWithPosition(type: StoryObjectType, position: WidgetType['position']): WidgetType {
     return {
       id: nanoid(),
-      position: {
-        x: 100,
-        y: 100,
-        width: 100,
-        height: 100,
-        rotate: 0
-      },
+      position,
       content: this.getDefaultParams(type)
     };
   }

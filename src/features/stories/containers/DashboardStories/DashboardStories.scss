@@ -1,8 +1,9 @@
 .DashboardStories {
   display: flex;
   width: 100%;
-  overflow-y: scroll;
-  padding: 0;
+  overflow-x: scroll;
+  margin: -10px 0;
+  padding: 10px 0;
 
   &__story {
     position: relative;
@@ -19,13 +20,85 @@
     position: absolute;
     left: 0;
     top: 0;
-    display: none;
+    display: flex;
+    opacity: 0;
     width: 100%;
     height: 100%;
-    background: rgba(0, 0, 0, 0.15);
+    background: rgba(0, 0, 0, 0.2);
+    align-items: center;
+    justify-content: center;
+    transition: .25s opacity ease-in;
   }
 
   &__story:hover &__overlay {
-    display: block;
+    opacity: 1;
+  }
+
+  &__mainButtons {
+    display: flex;
+    flex-direction: column;
+  }
+
+  &__btn {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 10px 18px;
+    border: none;
+    font-weight: 500;
+    font-size: 12px;
+    line-height: 15px;
+    color: #05051D;
+    background: #FFFFFF;
+    border-radius: 8px;
+    box-shadow: 0 0 4px rgba(0, 0, 0, 0.15);
+    text-transform: uppercase;
+    transition: .225s all ease-in-out;
+
+    &:hover {
+      text-decoration: none;
+      color: #FFFFFF;
+      background: #FF00D0;
+    }
+
+    &:not(:last-child) {
+      margin-bottom: 10px;
+    }
+  }
+
+  &__btn:hover &__btn-icon {
+    fill: #FFFFFF;
+  }
+
+  &__removeBtn {
+    width: 34px;
+    height: 34px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    border: none;
+    background: #FFFFFF;
+    box-shadow: 0 0 4px rgba(0, 0, 0, 0.15);
+    border-radius: 8px;
+  }
+
+  &__toolBar {
+    position: absolute;
+    bottom: 10px;
+    left: 10px;
+    width: calc(100% - 20px);
+    display: flex;
+    flex-direction: row-reverse;
+    justify-content: space-between;
+  }
+
+  &__btn-icon {
+    margin-right: 6px;
+    fill: #05051D;
+
+    &_single {
+      margin: 0;
+    }
   }
 }

@@ -26,9 +26,11 @@ export const Modal: React.FunctionComponent<Props> = (props) => {
 
   return (
     <div className={b({ isOpen })}>
-      <OutsideClickHandler onOutsideClick={handleOutsideClick}>
-        <div className={b('dialog', { size: size || 'sm' })}>{children}</div>
-      </OutsideClickHandler>
+      <div className={b('wrapper', { isOpen })}>
+        <OutsideClickHandler onOutsideClick={handleOutsideClick}>
+          <div className={b('dialog', { size: size || 'sm' })}>{children}</div>
+        </OutsideClickHandler>
+      </div>
     </div>
   );
 };

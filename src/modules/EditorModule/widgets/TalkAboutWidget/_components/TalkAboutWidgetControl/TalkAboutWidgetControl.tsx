@@ -17,7 +17,7 @@ export const TalkAboutWidgetControl: React.FunctionComponent<Props> = (props) =>
     <div className={b({ color: params.color })}>
       <picture className={b('imageWrapper')}>
         {params.image ? (
-          <img alt="" className={b('image')} src="" />
+          <img alt="" className={b('image')} src={params.image} />
         ) : (
           <Logo className={b('image')} />
         )}
