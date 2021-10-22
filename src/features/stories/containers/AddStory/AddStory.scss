@@ -6,6 +6,7 @@
   border: 0;
   padding: 0;
   background-color: #ffffff66;
+  border: none;
   display: flex;
   justify-content: center;
   align-items: center;
@@ -20,7 +21,11 @@
   //  }
   //}
 
-  &:hover {
+  &:focus {
+    outline: none;
+  }
+
+  &_editorVariant:hover {
     background-color: #18182E;
   }
 
@@ -29,7 +34,7 @@
   }
 
   &__circle {
-    display: none;
+    display: flex;
     align-items: center;
     justify-content: center;
     width: 44px;
@@ -37,6 +42,10 @@
     border-radius: 50px;
     background-color: #ffffff;
     transition: 0.2s ease all;
+  }
+
+  &_editorVariant &__circle {
+    display: none;
   }
 
   &__plus-icon {
@@ -51,7 +60,7 @@
     align-items: stretch;
   }
 
-  &:hover &__button-group {
+  &_editorVariant:hover &__button-group {
     display: flex;
   }
 

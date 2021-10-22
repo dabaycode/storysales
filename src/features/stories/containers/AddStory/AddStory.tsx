@@ -1,7 +1,8 @@
 import React from 'react';
 import block from 'bem-cn';
-import { useParams } from 'react-router-dom';
-import { useAppDispatch } from '@store';
+import { useSelector } from 'react-redux';
+import { useHistory, useParams } from 'react-router-dom';
+import { RootState, useAppDispatch } from '@store';
 import { API } from '@services';
 import { Icon, CropImageModal, DropArea, CropProps } from '@components';
 import { fetchCreateStory } from '../../storiesSlice';
@@ -10,8 +11,14 @@ import { StoryStatus } from '../../types';
 
 const b = block('AddStory');
 
-const AddStory: React.FC = (props) => {
+interface Props {
+  editorVariant?: boolean;
+}
+
+const AddStory: React.FC<Props> = (props) => {
+  const history = useHistory();
   const [isOpen, setOpen] = React.useState(false);
+  const state = useSelector((store: RootState) => store.stories);
   const { appId, groupId } = useParams<{ appId: string; groupId: string }>();
   const dispatch = useAppDispatch();
   const imageInputRef = React.useRef<HTMLInputElement | null>(null);
@@ -19,7 +26,41 @@ const AddStory: React.FC = (props) => {
   const [imageDataUrl, setImageDataUrl] = React.useState<string | ArrayBuffer | null>(null);
 
   const handleCreateStory = () => {
-    dispatch(fetchCreateStory({ appId, groupId }));
+    dispatch(
+      fetchCreateStory({
+        appId,
+        groupId,
+        story: {
+          id: 'id',
+          widgets: [],
+          status: StoryStatus.DRAFT,
+          position: Object.values(state.stories).length + 1,
+          background: { type: 'color', value: '#ffffff' }
+        }
+      })
+    );
+  };
+
+  const handleCreateStoryFromDashboard = () => {
+    if (!props.editorVariant) {
+      dispatch(
+        fetchCreateStory({
+          appId,
+          groupId,
+          story: {
+            id: 'id',
+            widgets: [],
+            status: StoryStatus.DRAFT,
+            position: Object.values(state.stories).length + 1,
+            background: { type: 'color', value: '#ffffff' }
+          }
+        })
+      ).then(() => {
+        history.push({
+          pathname: `/editor/${appId}/${groupId}`
+        });
+      });
+    }
   };
 
   const handleCreateStoryByImage = async (params: CropProps) => {
@@ -34,7 +75,7 @@ const AddStory: React.FC = (props) => {
             id: 'id',
             widgets: [],
             status: StoryStatus.DRAFT,
-            position: 2,
+            position: Object.values(state.stories).length + 1,
             background: { type: 'image', value: data.data.file_url }
           }
         })
@@ -76,7 +117,10 @@ const AddStory: React.FC = (props) => {
 
   return (
     <>
-      <div className={b()}>
+      <button
+        className={b({ editorVariant: props.editorVariant })}
+        onClick={handleCreateStoryFromDashboard}
+      >
         <div className={b('circle')}>
           <Icon className={b('plus-icon').toString()} name="add" variant="editor" />
         </div>
@@ -97,7 +141,7 @@ const AddStory: React.FC = (props) => {
             Upload image
           </button>
         </div>
-      </div>
+      </button>
       <CropImageModal
         aspectRatio={390 / 694}
         height={694}

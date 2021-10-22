@@ -42,6 +42,7 @@ export const storiesSlice = createSlice({
     },
     addStory(state, action: PayloadAction<Story>) {
       state.stories[action.payload.id] = action.payload;
+      state.editor.selectedStory = action.payload.id;
     },
     removeStory(state, action: PayloadAction<Story['id']>) {
       delete state.stories[action.payload];

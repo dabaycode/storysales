@@ -169,7 +169,7 @@ export const SettingsTab: React.FunctionComponent = () => {
           <div className={b('filedSet', { col: 2 })}>
             <DropArea
               className={`${b('dropArea')}`}
-              currentImage={croppedImage.dataUrl}
+              currentImage={croppedImage.dataUrl || formData.image}
               handleFileChange={handleFileChange}
               theme="light"
             />

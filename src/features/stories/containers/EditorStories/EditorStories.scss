@@ -19,10 +19,11 @@
     display: flex;
     margin: 0;
     width: max-content;
+    transition: 0.3s opacity ease-in-out;
 
     &_pending {
       opacity: 0.5;
-      transition: 0.3s;
+      transition: 0.3s opacity ease-in-out;
       pointer-events: none;
     }
   }
@@ -59,7 +60,6 @@
 
     &_skeleton {
       line-height: 0;
-      box-shadow: none;
     }
   }
 
