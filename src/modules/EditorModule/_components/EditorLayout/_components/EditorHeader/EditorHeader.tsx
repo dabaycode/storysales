@@ -16,7 +16,21 @@ export const EditorHeader = () => {
   const state = useSelector((store: RootState) => store.stories);
 
   const handleGoBack = () => {
-    history.push(`/dashboard/${appId}/stories/${groupId}`);
+    const dashboardURL = `/dashboard/${appId}/stories/${groupId}`;
+
+    if (state.savingStatus === 'saved') {
+      history.push(dashboardURL);
+      return;
+    }
+
+    // eslint-disable-next-line no-restricted-globals,no-alert
+    if (confirm('Save your changes?')) {
+      handleSave();
+      history.push(dashboardURL);
+      return;
+    }
+
+    history.push(dashboardURL);
   };
 
   const handleSelectGroup = (newGroupId: string) => {
@@ -46,9 +60,9 @@ export const EditorHeader = () => {
         <GroupSelector onChange={handleSelectGroup} />
       </div>
       <div className={b('column', { right: true })}>
-        <HeaderButton color="primary" onClick={handleCancel}>
-          Cancel
-        </HeaderButton>
+        {/* <HeaderButton color="primary" onClick={handleCancel}> */}
+        {/*  Cancel */}
+        {/* </HeaderButton> */}
         <HeaderButton
           color="accent"
           disabled={['saving', 'saved'].includes(state.savingStatus)}

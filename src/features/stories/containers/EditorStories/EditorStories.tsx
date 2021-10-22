@@ -5,6 +5,7 @@ import { ErrorBoundary } from 'react-error-boundary';
 import { useSelector } from 'react-redux';
 import { BackgroundType, StoryContent, WidgetObjectType } from '@storysdk/react-components';
 import { RootState, useAppDispatch } from '@store';
+import { useLocation } from 'react-router-dom';
 import { storiesSlice } from '../../storiesSlice';
 import AddStory from '../AddStory/AddStory';
 import StoryTools from '../StoryTools/StoryTools';
@@ -19,6 +20,7 @@ const b = block('EditorStories');
 
 export const EditorStories: React.FC = () => {
   useFetchStories();
+  const location = useLocation<{ state: { story: string } }>();
   const dispatch = useAppDispatch();
   const stories = useSelector((store: RootState) => store.stories.stories);
   const state = useSelector((store: RootState) => store.stories);
@@ -63,32 +65,34 @@ export const EditorStories: React.FC = () => {
   return (
     <section className={b()}>
       <ul className={b('stories-carousel', { pending: stories && state.status === 'pending' })}>
-        {Object.values(stories).map((story) => (
-          <li className={b('carousel-item')} key={story.id}>
-            {story.id === selectedStory ? (
-              <ErrorBoundary FallbackComponent={StoryRenderingFallback}>
-                <div className={b('card')}>
-                  <StoryEditor />
-                </div>
-                <div className={b('toolbar-wrapper')}>
-                  <StoryTools />
-                </div>
-                <div className={b('widget-popup-wrapper')}>
-                  <WidgetSettingsFactory />
-                </div>
-              </ErrorBoundary>
-            ) : (
-              <button className={b('card')} onClick={handleToggleStory(story.id)}>
+        {Object.values(stories)
+          .sort((storyA, storyB) => (storyA.position < storyB.position ? -1 : 1))
+          .map((story) => (
+            <li className={b('carousel-item')} key={story.id}>
+              {story.id === selectedStory ? (
                 <ErrorBoundary FallbackComponent={StoryRenderingFallback}>
-                  <StoryPreview story={story} />
+                  <div className={b('card')}>
+                    <StoryEditor />
+                  </div>
+                  <div className={b('toolbar-wrapper')}>
+                    <StoryTools />
+                  </div>
+                  <div className={b('widget-popup-wrapper')}>
+                    <WidgetSettingsFactory />
+                  </div>
                 </ErrorBoundary>
-              </button>
-            )}
-          </li>
-        ))}
+              ) : (
+                <button className={b('card')} onClick={handleToggleStory(story.id)}>
+                  <ErrorBoundary FallbackComponent={StoryRenderingFallback}>
+                    <StoryPreview story={story} />
+                  </ErrorBoundary>
+                </button>
+              )}
+            </li>
+          ))}
         <li className={b('carousel-item')}>
           <div className={b('card')}>
-            <AddStory />
+            <AddStory editorVariant />
           </div>
         </li>
       </ul>
