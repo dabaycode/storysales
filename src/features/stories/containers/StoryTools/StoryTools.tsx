@@ -3,7 +3,7 @@ import block from 'bem-cn';
 import { useParams } from 'react-router-dom';
 import { useSelector } from 'react-redux';
 import { RootState, useAppDispatch } from '@store';
-import { ColorPicker, ColorPickerChangeParamsType } from '@modules';
+import { ColorPicker, ColorPickerChangeParamsType, SettingsBox } from '@modules';
 import { Select } from '@custom';
 import { Icon } from '@components';
 import { fetchCreateStory, fetchRemoveStory, storiesSlice } from '../../storiesSlice';
@@ -44,35 +44,68 @@ const StoryTools: React.FunctionComponent = () => {
   };
 
   return (
-    <div className={b()}>
-      <div className={b('col')}>
+    <SettingsBox>
+      <SettingsBox.Group title="Story size">12</SettingsBox.Group>
+      <SettingsBox.Group title="Story position">
         <Select
-          buttonClassName={b('btn', { positionBtn: true }).toString()}
+          buttonClassName={b('fullWidth').toString()}
           fieldName="position"
           options={positionsValues}
           selected={selectedPosition}
           withArrow
           onChange={handleChangePosition}
         />
+      </SettingsBox.Group>
+      <SettingsBox.Group title="Background">
         <ColorPicker
-          buttonClassName={b('btn').toString()}
           fieldName="background"
-          light
           value={story.background}
           onChange={handleChangeBackground}
         />
-      </div>
-      <div className={b('col')}>
+      </SettingsBox.Group>
+      <SettingsBox.Group title="Story settings">
         <button className={b('btn', { 'margin-right': true })} onClick={handleCopyStory}>
           <Icon className={b('btn-icon').toString()} name="copy" />
-          <span className={b('btn-text')}>Copy</span>
+          <span className={b('btn-text')}>dublicate</span>
         </button>
         <button className={b('btn')} onClick={handleRemoveStory}>
-          <Icon className={b('btn-icon', { single: true }).toString()} name="delete" />
+          <Icon className={b('btn-icon').toString()} name="delete" />
+          <span className={b('btn-text')}>delete</span>
         </button>
-      </div>
-    </div>
+      </SettingsBox.Group>
+    </SettingsBox>
   );
+  //
+  // return (
+  //   <div className={b()}>
+  //     <div className={b('col')}>
+  //       <Select
+  //         buttonClassName={b('btn', { positionBtn: true }).toString()}
+  //         fieldName="position"
+  //         options={positionsValues}
+  //         selected={selectedPosition}
+  //         withArrow
+  //         onChange={handleChangePosition}
+  //       />
+  //       <ColorPicker
+  //         buttonClassName={b('btn').toString()}
+  //         fieldName="background"
+  //         light
+  //         value={story.background}
+  //         onChange={handleChangeBackground}
+  //       />
+  //     </div>
+  //     <div className={b('col')}>
+  //       <button className={b('btn', { 'margin-right': true })} onClick={handleCopyStory}>
+  //         <Icon className={b('btn-icon').toString()} name="copy" />
+  //         <span className={b('btn-text')}>Copy</span>
+  //       </button>
+  //       <button className={b('btn')} onClick={handleRemoveStory}>
+  //         <Icon className={b('btn-icon', { single: true }).toString()} name="delete" />
+  //       </button>
+  //     </div>
+  //   </div>
+  // );
 };
 
 export default StoryTools;

@@ -6,21 +6,30 @@
     display: flex;
   }
 
+  &__fullWidth {
+    width: 100%;
+    height: 40px;
+  }
+
   &__btn {
-    display: inline-flex;
+    display: flex;
     align-items: center;
-    width: max-content;
+    justify-content: center;
+    width: 100%;
     padding: 0 10px;
-    height: 34px;
-    background: #FFFFFF;
-    box-shadow: 0 0 4px rgba(0, 0, 0, 0.15);
+    height: 40px;
+    background: #05051D;
     border-radius: 8px;
     border: none;
     font-weight: 500;
     font-size: 12px;
     line-height: 16px;
     text-transform: uppercase;
-    color: #05051D;
+    color: #FFFFFF;
+
+    & svg > path {
+      stroke: #FFFFFF!important;
+    }
 
     &_margin-right {
       margin-right: 10px;
@@ -31,7 +40,11 @@
     }
 
     &_positionBtn svg > path {
-      fill: #05051D!important;
+      fill: #FFFFFF!important;
+    }
+
+    &:not(&:last-child) {
+      margin-bottom: 12px;
     }
   }
 
@@ -48,7 +61,7 @@
   }
 
   &__btn-chevron {
-    fill: #05051D;
+    fill: #FFFFFF;
     margin-left: 6px;
   }
 

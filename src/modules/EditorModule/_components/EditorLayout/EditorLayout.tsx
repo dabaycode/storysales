@@ -1,13 +1,10 @@
 import React from 'react';
 import block from 'bem-cn';
-import cn from 'classnames';
+import WidgetSettingsFactory from '../../../../features/stories/containers/WidgetSettingsFactory/WidgetSettingsFactory';
 import { EditorHeader, EditorSidebar } from './_components';
 import './EditorLayout.scss';
-import { EditorSettings } from './_components/EditorSettings/EditorSettings';
 
 const b = block('EditorLayout');
-
-const CLASS_NAME = 'EditorLayout';
 
 export const EditorLayout: React.FC = ({ children }) => (
   <div className={b()}>
@@ -20,7 +17,7 @@ export const EditorLayout: React.FC = ({ children }) => (
       </div>
       <div className={b('content')}>{children}</div>
       <div className={b('settings')}>
-        <EditorSettings />
+        <WidgetSettingsFactory />
       </div>
     </main>
   </div>
