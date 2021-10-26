@@ -3,6 +3,7 @@ import block from 'bem-cn';
 import { useSelector } from 'react-redux';
 import {
   ChooseAnswerSettings,
+  SettingsBox,
   ShapeWidgetDropdown,
   ShapeWidgetParamsType,
   TalkAboutWidgetSettings,
@@ -136,6 +137,9 @@ const WidgetSettingsFactory: React.FunctionComponent = () => {
 
   return (
     <div className={b()}>
+      <SettingsBox>
+        <SettingsBox.Group title="Position">12</SettingsBox.Group>
+      </SettingsBox>
       {renderWidget(
         selectedObject.content.type,
         selectedObject.content.params,

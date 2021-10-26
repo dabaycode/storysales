@@ -1,3 +1,5 @@
+@import "./src/variables";
+
 $widgets-sidebar-w: 278;
 $settings-sidebar-w: 240;
 $header-h: 58;
@@ -10,6 +12,7 @@ $header-h: 58;
   align-items: stretch;
   flex-wrap: nowrap;
   flex-direction: column;
+  overflow: hidden;
 
   &__main {
     display: grid;
@@ -30,6 +33,9 @@ $header-h: 58;
   &__content {
     //display: flex;
     overflow-x: scroll;
+    overflow-y: hidden;
+
+    @include use-light-scroll;
     //flex-direction: column;
     //width: calc(100% - #{$widgets-sidebar-w}px - #{$settings-sidebar-w}px);
   }

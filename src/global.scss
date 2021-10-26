@@ -3,7 +3,7 @@ body,
     width: 100%;
     // max-width: 100%;
     // overflow-x: hidden;
-    
+
     height: 100vh;
     font-family: 'Inter', Helvetica, sans-serif;
 }
@@ -27,4 +27,12 @@ body {
 .border-danger-pink {
   border: 1px solid #ff00d0 !important;
   box-shadow: 0 0 6px 0px #FF00D0 !important;
+}
+
+.simplebar-scrollbar:before {
+  background: #474760
+}
+
+.simplebar-scrollbar.simplebar-visible:before {
+  opacity: 1;
 }

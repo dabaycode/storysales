@@ -16,10 +16,7 @@
     display: flex;
     flex-direction: column;
     padding: 15px;
-
-    &:not(&:last-child) {
-      border-bottom: 1px solid #05051D;
-    }
+    border-bottom: 1px solid #05051D;
   }
 
   &__groupContent {
