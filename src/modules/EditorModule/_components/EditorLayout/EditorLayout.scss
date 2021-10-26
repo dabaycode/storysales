@@ -1,3 +1,7 @@
+$widgets-sidebar-w: 278;
+$settings-sidebar-w: 240;
+$header-h: 58;
+
 .EditorLayout {
   display:  flex;
   min-height: 100vh;
@@ -8,24 +12,25 @@
   flex-direction: column;
 
   &__main {
-    display:  flex;
-    height: calc(100vh - 58px);
-    width: calc(100% - 278px);
+    display: grid;
+    grid-template-columns: max-content 1fr #{$settings-sidebar-w}px;
+    height: calc(100vh - #{$header-h}px);
+    width: 100%;
+  }
+
+  &__header {
   }
 
   &__sidebar {
-    width: 278px;
+  }
+
+  &__settings {
   }
 
   &__content {
-    display:  flex;
-    flex: 1 1 auto;
-    flex-direction: column;
-    width: 100%;
-
-    &--isCenter {
-      align-items: center;
-      justify-content: center;
-    }
+    //display: flex;
+    overflow-x: scroll;
+    //flex-direction: column;
+    //width: calc(100% - #{$widgets-sidebar-w}px - #{$settings-sidebar-w}px);
   }
 }

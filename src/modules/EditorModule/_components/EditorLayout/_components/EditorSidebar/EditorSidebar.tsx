@@ -8,8 +8,17 @@ const b = block('EditorSidebar');
 
 export const EditorSidebar: React.FunctionComponent = () => {
   const [tab, setTab] = React.useState(0);
+  const [showMain, setShowMain] = React.useState(true);
 
   const handleSetTab = (newIndex: number) => () => {
+    if (newIndex === tab) {
+      setShowMain(false);
+    }
+
+    if (!showMain) {
+      setShowMain(true);
+    }
+
     setTab(newIndex);
   };
 
@@ -26,7 +35,7 @@ export const EditorSidebar: React.FunctionComponent = () => {
           <Icon className={b('icon').toString()} name="sticker" variant="editor" />
         </button>
       </nav>
-      <div className={b('main')}>
+      <div className={b('main', { show: showMain })}>
         <div className={b('tab', { current: tab === 0 })}>
           <EditorSimpleTab />
         </div>

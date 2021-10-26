@@ -1,12 +1,12 @@
 import React, { memo } from 'react';
 import cn from 'classnames';
 import { Input, Button } from '@components';
-import { BoxContainerWidgetSettings } from '../_components';
+import { SettingsBox } from '../_components';
 
 const CLASS_NAME = 'TimerWidget';
 
 export const TimerWidget = memo(() => (
-  <BoxContainerWidgetSettings className={cn('box-sale', CLASS_NAME)}>
+  <SettingsBox>
     <Input className="box-textarea" color="black" rows={3} type="textarea" value="Swipe up" />
     <Button className="box-button" color="black" iconName="xxx" onlyIcon />
     <Input
@@ -18,5 +18,5 @@ export const TimerWidget = memo(() => (
       type="text"
       value="OCT 7, 2019 15:39"
     />
-  </BoxContainerWidgetSettings>
+  </SettingsBox>
 ));

@@ -1,7 +1,7 @@
 import React from 'react';
 import block from 'bem-cn';
 import { Emoji, EmojiData } from 'emoji-mart';
-import { BoxContainerWidgetSettings, EmojiWidget, WidgetThemes, WidgetThemesColor } from '@modules';
+import { SettingsBox, EmojiWidget, WidgetThemes, WidgetThemesColor } from '@modules';
 import { Drop } from '@custom';
 import { Icon } from '@components';
 import { EmojiReactionWidgetParamsType } from '../../_types';
@@ -40,7 +40,7 @@ export const EmojiReactionWidgetSettings: React.FunctionComponent<Props> = (prop
   };
 
   return (
-    <BoxContainerWidgetSettings className={b()}>
+    <SettingsBox>
       <div className={b('body')}>
         <div className={b('color')}>
           <Drop control={<WidgetThemesColor color={params.color} hasDarkBackground />}>
@@ -78,6 +78,6 @@ export const EmojiReactionWidgetSettings: React.FunctionComponent<Props> = (prop
           </div>
         </div>
       </div>
-    </BoxContainerWidgetSettings>
+    </SettingsBox>
   );
 };

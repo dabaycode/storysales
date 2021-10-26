@@ -17,6 +17,7 @@ import { QuestionWidgetDropdown } from '@modules/EditorModule/widgets/QuestionWi
 import { ClickMeWidgetSettings } from '@modules/EditorModule/widgets/ClickMeWidget/_components/ClickMeWidgetSettings';
 import { EmojiReactionWidgetSettings } from '@modules/EditorModule/widgets/EmojiReactionWidget';
 import { getArrayOfNumbers } from '@utils';
+import StoryTools from '../StoryTools/StoryTools';
 import './WidgetSettingsFactory.scss';
 
 const b = block('WidgetSettingsFactory');
@@ -104,16 +105,18 @@ const renderWidget = (type: StoryObjectType, params: any, handleChangeParams: an
   }
 };
 
-const WidgetSettingsFactory: React.FunctionComponent = (props) => {
+const WidgetSettingsFactory: React.FunctionComponent = () => {
   const dispatch = useAppDispatch();
-  const story = useSelector(
-    (store: RootState) => store.stories.stories[store.stories.editor.selectedStory]
-  );
-  const { selectedWidget, viewSettings } = useSelector((store: RootState) => store.stories.editor);
-  const selectedObject = story.widgets.find(({ id }) => id === selectedWidget);
+  const state = useSelector((store: RootState) => store.stories);
 
+  const story = state.stories[state.editor.selectedStory];
+  if (!story) {
+    return <div>Skeleton</div>;
+  }
+
+  const selectedObject = story.widgets.find(({ id }) => id === state.editor.selectedWidget);
   if (!selectedObject) {
-    return null;
+    return <StoryTools />;
   }
 
   const handleChangeParams = (params: ShapeWidgetParamsType) => {
@@ -131,16 +134,8 @@ const WidgetSettingsFactory: React.FunctionComponent = (props) => {
     );
   };
 
-  const style = {
-    left: `${selectedObject.position.x * (window.innerHeight < 800 ? 0.738 : 1)}px`,
-    top: `${
-      (selectedObject.position.y + selectedObject.position.height) *
-      (window.innerHeight < 800 ? 0.738 : 1)
-    }px`
-  };
-
   return (
-    <div className={b({ view: viewSettings })} style={style}>
+    <div className={b()}>
       {renderWidget(
         selectedObject.content.type,
         selectedObject.content.params,

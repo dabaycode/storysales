@@ -4,7 +4,7 @@ import cn from 'classnames';
 import { API } from '@services';
 import { Drop } from '@custom';
 import { DropArea, Input } from '@components';
-import { BoxContainerWidgetSettings, WidgetThemes, WidgetThemesColor } from '../../../_components';
+import { SettingsBox, WidgetThemes, WidgetThemesColor } from '../../../_components';
 import './TalkAboutWidgetSettings.scss';
 import { TalkAboutWidgetParamsType } from '../../_types';
 
@@ -37,7 +37,7 @@ export const TalkAboutWidgetSettings: React.FunctionComponent<Props> = (props) =
   };
 
   return (
-    <BoxContainerWidgetSettings>
+    <SettingsBox>
       <div className={b()}>
         <div className={b('col')}>
           <Input
@@ -67,6 +67,6 @@ export const TalkAboutWidgetSettings: React.FunctionComponent<Props> = (props) =
           </div>
         </div>
       </div>
-    </BoxContainerWidgetSettings>
+    </SettingsBox>
   );
 };

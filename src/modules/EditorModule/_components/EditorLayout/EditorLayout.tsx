@@ -1,25 +1,27 @@
 import React from 'react';
+import block from 'bem-cn';
 import cn from 'classnames';
 import { EditorHeader, EditorSidebar } from './_components';
 import './EditorLayout.scss';
+import { EditorSettings } from './_components/EditorSettings/EditorSettings';
+
+const b = block('EditorLayout');
 
 const CLASS_NAME = 'EditorLayout';
 
-type PropsType = {
-  children?: Array<React.ReactNode> | React.ReactNode;
-  className?: string;
-};
-
-export const EditorLayout = ({ className = '', children }: PropsType) => (
-  <div className={cn(CLASS_NAME, className)}>
-    <div className={cn(`${CLASS_NAME}__header`)}>
+export const EditorLayout: React.FC = ({ children }) => (
+  <div className={b()}>
+    <div className={b('header')}>
       <EditorHeader />
     </div>
-    <main className={cn(`${CLASS_NAME}__main`)}>
-      <div className={cn(`${CLASS_NAME}__sidebar`)}>
+    <main className={b('main')}>
+      <div className={b('sidebar')}>
         <EditorSidebar />
       </div>
-      <div className={cn(`${CLASS_NAME}__content`)}>{children}</div>
+      <div className={b('content')}>{children}</div>
+      <div className={b('settings')}>
+        <EditorSettings />
+      </div>
     </main>
   </div>
 );

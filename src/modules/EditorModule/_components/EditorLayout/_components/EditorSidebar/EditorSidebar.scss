@@ -39,8 +39,13 @@
   }
 
   &__main {
+    display: none;
     max-width: 220px;
     width: 220px;
+
+    &_show {
+      display: block;
+    }
   }
 
   &__tab {

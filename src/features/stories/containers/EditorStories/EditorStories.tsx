@@ -71,14 +71,8 @@ export const EditorStories: React.FC = () => {
             <li className={b('carousel-item')} key={story.id}>
               {story.id === selectedStory ? (
                 <ErrorBoundary FallbackComponent={StoryRenderingFallback}>
-                  <div className={b('card')}>
+                  <div className={b('card', { selected: story.id === selectedStory })}>
                     <StoryEditor />
-                  </div>
-                  <div className={b('toolbar-wrapper')}>
-                    <StoryTools />
-                  </div>
-                  <div className={b('widget-popup-wrapper')}>
-                    <WidgetSettingsFactory />
                   </div>
                 </ErrorBoundary>
               ) : (
