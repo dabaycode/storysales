@@ -5,7 +5,7 @@ import './SettingsBox.scss';
 const b = block('SettingsBox');
 
 interface SettingsBoxGroupProps {
-  title: string;
+  title: string | React.ReactChild;
 }
 
 export class SettingsBox extends React.Component {

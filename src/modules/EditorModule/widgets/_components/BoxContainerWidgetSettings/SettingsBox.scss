@@ -26,6 +26,7 @@
 
   &__field {
     width: 100%;
+    line-height: 0;
 
     &:not(&:last-child) {
       margin-bottom: 12px;

@@ -1,5 +1,6 @@
 import React from 'react';
 import block from 'bem-cn';
+import Skeleton, { SkeletonTheme } from 'react-loading-skeleton';
 import { useSelector } from 'react-redux';
 import {
   ChooseAnswerSettings,
@@ -106,8 +107,37 @@ const WidgetSettingsFactory: React.FunctionComponent = () => {
   const state = useSelector((store: RootState) => store.stories);
 
   const story = state.stories[state.editor.selectedStory];
-  if (!story) {
-    return <div>Skeleton</div>;
+
+  if (!story || state.status === 'pending') {
+    return (
+      <SkeletonTheme color="#05051d" highlightColor="#0e0e2a">
+        <SettingsBox>
+          <SettingsBox.Group title={<Skeleton height={15} />}>
+            <SettingsBox.Field>
+              <Skeleton height={40} />
+            </SettingsBox.Field>
+          </SettingsBox.Group>
+          <SettingsBox.Group title={<Skeleton height={15} />}>
+            <SettingsBox.Field>
+              <Skeleton height={40} />
+            </SettingsBox.Field>
+          </SettingsBox.Group>
+          <SettingsBox.Group title={<Skeleton height={15} />}>
+            <SettingsBox.Field>
+              <Skeleton height={40} />
+            </SettingsBox.Field>
+          </SettingsBox.Group>
+          <SettingsBox.Group title={<Skeleton height={15} />}>
+            <SettingsBox.Field>
+              <Skeleton height={40} />
+            </SettingsBox.Field>
+            <SettingsBox.Field>
+              <Skeleton height={40} />
+            </SettingsBox.Field>
+          </SettingsBox.Group>
+        </SettingsBox>
+      </SkeletonTheme>
+    );
   }
 
   const selectedObject = story.widgets.find(({ id }) => id === state.editor.selectedWidget);

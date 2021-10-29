@@ -25,13 +25,13 @@ export const EditorSidebar: React.FunctionComponent = () => {
   return (
     <div className={b()}>
       <nav className={b('navigation')}>
-        <button className={b('link', { active: tab === 0 })} onClick={handleSetTab(0)}>
+        <button className={b('link', { active: showMain && tab === 0 })} onClick={handleSetTab(0)}>
           <Icon className={b('icon').toString()} name="text-1" variant="editor" />
         </button>
-        <button className={b('link', { active: tab === 1 })} onClick={handleSetTab(1)}>
+        <button className={b('link', { active: showMain && tab === 1 })} onClick={handleSetTab(1)}>
           <Icon className={b('icon').toString()} name="lightning" variant="editor" />
         </button>
-        <button className={b('link', { active: tab === 2 })} onClick={handleSetTab(2)}>
+        <button className={b('link', { active: showMain && tab === 2 })} onClick={handleSetTab(2)}>
           <Icon className={b('icon').toString()} name="sticker" variant="editor" />
         </button>
       </nav>

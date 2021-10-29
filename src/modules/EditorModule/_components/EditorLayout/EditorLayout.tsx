@@ -1,6 +1,6 @@
 import React from 'react';
 import block from 'bem-cn';
-import WidgetSettingsFactory from '../../../../features/stories/containers/WidgetSettingsFactory/WidgetSettingsFactory';
+import WidgetSettingsFactory from '../../../../features/stories/containers/SettingsPanel/WidgetSettingsFactory';
 import { EditorHeader, EditorSidebar } from './_components';
 import './EditorLayout.scss';
 
