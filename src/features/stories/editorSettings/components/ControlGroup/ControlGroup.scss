@@ -1,0 +1,30 @@
+.ControlGroup {
+  display: flex;
+  width: 100%;
+  align-items: center;
+
+  &__items {
+    display: flex;
+    width: 100%;
+  }
+
+  &__items > .SettingsInput:not(.SettingsInput:last-child),
+  &__items > .ColorPicker:not(.ColorPicker:last-child) > .ColorPicker__button {
+    border-radius: 8px 0 0 8px;
+    border-right: 1px solid #18182E;
+  }
+
+  &__items > .SettingsInput:last-child {
+    border-radius: 0 8px 8px 0;
+  }
+
+  &__items_sub > .SettingsInput:last-child {
+    width: 86px;
+  }
+
+  &__lockIcon {
+    stroke: #4e4e53;
+    margin-left: 12px;
+    width: 13px;
+  }
+}

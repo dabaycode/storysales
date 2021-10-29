@@ -12,20 +12,6 @@
   }
 
   &__btn {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 100%;
-    padding: 0 10px;
-    height: 40px;
-    background: #05051D;
-    border-radius: 8px;
-    border: none;
-    font-weight: 500;
-    font-size: 12px;
-    line-height: 16px;
-    text-transform: uppercase;
-    color: #FFFFFF;
 
     & svg > path {
       stroke: #FFFFFF!important;
