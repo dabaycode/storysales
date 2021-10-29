@@ -2,7 +2,7 @@ import React, { memo, useCallback } from 'react';
 import cn from 'classnames';
 import { Select, Button, Input as CustomInput } from '@custom';
 import { SwitchButton, Input } from '@components';
-import { BoxContainerWidgetSettings } from '../../../_components/BoxContainerWidgetSettings';
+import { SettingsBox } from '../../../_components/BoxContainerWidgetSettings';
 import {
   CenterAlignIcon,
   ColorPicker,
@@ -65,7 +65,7 @@ export const TextWidgetDropdown = memo(
     }, [params, withFill, onChange]);
 
     return (
-      <BoxContainerWidgetSettings className={cn(CLASS_NAME)}>
+      <SettingsBox>
         <div className={cn(`${CLASS_NAME}__line`)}>
           <Select
             buttonClassName={cn(`${CLASS_NAME}__fontFamily`)}
@@ -142,7 +142,7 @@ export const TextWidgetDropdown = memo(
             onChange={handleChangeText}
           />
         </div>
-      </BoxContainerWidgetSettings>
+      </SettingsBox>
     );
   }
 );

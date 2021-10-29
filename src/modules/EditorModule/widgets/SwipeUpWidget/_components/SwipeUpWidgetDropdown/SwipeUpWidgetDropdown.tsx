@@ -1,7 +1,7 @@
 import React, { memo, useCallback } from 'react';
 import cn from 'classnames';
 import { Select, Input } from '@custom';
-import { BoxContainerWidgetSettings, ColorPicker, LinkIcon } from '../../../_components';
+import { SettingsBox, ColorPicker, LinkIcon } from '../../../_components';
 import { SwipeUpWidgetParamsType } from '../../_types';
 import { MaterialIconsPicker } from '../../../_components/MaterialIconsPicker';
 
@@ -37,7 +37,7 @@ export const SwipeUpWidgetDropdown = memo(
     );
 
     return (
-      <BoxContainerWidgetSettings className={cn(CLASS_NAME)}>
+      <SettingsBox>
         <div className={cn(`${CLASS_NAME}__line`)}>
           <Select
             buttonClassName={cn(`${CLASS_NAME}__font-family`)}
@@ -79,7 +79,7 @@ export const SwipeUpWidgetDropdown = memo(
             onChange={handleChange}
           />
         </div>
-      </BoxContainerWidgetSettings>
+      </SettingsBox>
     );
   }
 );

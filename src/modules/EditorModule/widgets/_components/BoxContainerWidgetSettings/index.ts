@@ -1,1 +1,1 @@
-export * from './BoxContainerWidgetSettings';
+export * from './SettingsBox';

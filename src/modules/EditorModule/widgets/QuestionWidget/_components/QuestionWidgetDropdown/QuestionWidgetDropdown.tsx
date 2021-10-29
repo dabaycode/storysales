@@ -1,7 +1,7 @@
 import React, { memo, useCallback } from 'react';
 import cn from 'classnames';
 import { Input } from '@components';
-import { BoxContainerWidgetSettings } from '../../../_components';
+import { SettingsBox } from '../../../_components';
 import { QuestionWidgetChangeParamsType, QuestionWidgetParamsType } from '../../_types';
 import './QuestionWidgetDropdown.scss';
 
@@ -22,7 +22,7 @@ export const QuestionWidgetDropdown = memo(
     );
 
     return (
-      <BoxContainerWidgetSettings>
+      <SettingsBox>
         <div className={cn(`${CLASS_NAME}__line`)}>
           <Input
             className={cn(`${CLASS_NAME}__input`, 'box-textarea')}
@@ -50,7 +50,7 @@ export const QuestionWidgetDropdown = memo(
             onChange={handleChange}
           />
         </div>
-      </BoxContainerWidgetSettings>
+      </SettingsBox>
     );
   }
 );

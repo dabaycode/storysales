@@ -1,12 +1,7 @@
 import React from 'react';
 import block from 'bem-cn';
 import cn from 'classnames/bind';
-import {
-  BoxContainerWidgetSettings,
-  TimerWidgetParamsType,
-  WidgetThemes,
-  WidgetThemesColor
-} from '@modules';
+import { SettingsBox, TimerWidgetParamsType, WidgetThemes, WidgetThemesColor } from '@modules';
 import './TimerWidgetSettings.scss';
 import { Drop } from '@custom';
 import { Input, Datepicker } from '@components';
@@ -15,6 +10,7 @@ const b = block('TimerWidgetSettings');
 
 interface Props {
   params: TimerWidgetParamsType;
+
   onChange(params: TimerWidgetParamsType): void;
 }
 
@@ -34,7 +30,7 @@ export const TimerWidgetSettings: React.FunctionComponent<Props> = (props) => {
   };
 
   return (
-    <BoxContainerWidgetSettings>
+    <SettingsBox>
       <div className={b()}>
         <div className={b('col')}>
           <div className={b('line')}>
@@ -66,6 +62,6 @@ export const TimerWidgetSettings: React.FunctionComponent<Props> = (props) => {
           </Drop>
         </div>
       </div>
-    </BoxContainerWidgetSettings>
+    </SettingsBox>
   );
 };

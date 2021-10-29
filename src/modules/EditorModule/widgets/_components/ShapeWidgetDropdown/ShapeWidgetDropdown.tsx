@@ -1,15 +1,8 @@
 import React, { memo, useCallback } from 'react';
 import cn from 'classnames';
-// import { Input } from '@components';
-import { Input, Select } from '@custom';
-import {
-  BorderRadiusIcon,
-  BoxContainerWidgetSettings,
-  ColorPicker,
-  DropIcon,
-  ThicknessIcon
-} from '..';
-import { ShapeWidgetChangeParamsType, ShapeWidgetParamsType } from './_types';
+import { Input } from '@custom';
+import { BorderRadiusIcon, SettingsBox, ColorPicker, DropIcon, ThicknessIcon } from '..';
+import { ShapeWidgetParamsType } from './_types';
 
 import './ShapeWidgetDropdown.scss';
 
@@ -45,67 +38,63 @@ export const ShapeWidgetDropdown = memo(
     );
 
     return (
-      <BoxContainerWidgetSettings className={cn(`${CLASS_NAME}`)}>
-        <div className={cn(`${CLASS_NAME}__title`)}>FILL</div>
-        <div className={cn(`${CLASS_NAME}__line`)}>
-          <ColorPicker
-            buttonClassName={cn(`${CLASS_NAME}__fill-color`)}
-            fieldName="fillColor"
-            value={fillColor}
-            onChange={handleChange}
-          />
-          {withBorderRadius && (
+      <SettingsBox>
+        <SettingsBox.Group title="FILL">
+          <SettingsBox.Field>
+            <ColorPicker fieldName="fillColor" value={fillColor} onChange={handleChange} />
+          </SettingsBox.Field>
+          <SettingsBox.Field>
+            {withBorderRadius && (
+              <Input
+                fieldName="fillBorderRadius"
+                leftIcon={BorderRadiusIcon}
+                max={500}
+                min={0}
+                type="number"
+                value={fillBorderRadius}
+                withScrubber
+                onChange={handleChange}
+              />
+            )}
+          </SettingsBox.Field>
+          <SettingsBox.Field>
             <Input
-              className={cn(`${CLASS_NAME}__fill-border-radius`)}
-              fieldName="fillBorderRadius"
-              leftIcon={BorderRadiusIcon}
-              max={500}
-              min={0}
+              fieldName="fillOpacity"
+              leftIcon={DropIcon}
               type="number"
-              value={fillBorderRadius}
+              value={fillOpacity}
               withScrubber
               onChange={handleChange}
             />
-          )}
-          <Input
-            className={cn(`${CLASS_NAME}__fill-opacity`)}
-            fieldName="fillOpacity"
-            leftIcon={DropIcon}
-            type="number"
-            value={fillOpacity}
-            withScrubber
-            onChange={handleChange}
-          />
-        </div>
-        <div className={cn(`${CLASS_NAME}__title`)}>STROKE</div>
-        <div className={cn(`${CLASS_NAME}__line`)}>
-          <Input
-            className={cn(`${CLASS_NAME}__stroke-thickness`)}
-            fieldName="strokeThickness"
-            leftIcon={ThicknessIcon}
-            max={100}
-            type="number"
-            value={strokeThickness}
-            withScrubber
-            onChange={handleChange}
-          />
-          <Input
-            className={cn(`${CLASS_NAME}__stroke-opacity`)}
-            fieldName="strokeOpacity"
-            leftIcon={DropIcon}
-            type="number"
-            value={strokeOpacity}
-            withScrubber
-            onChange={handleChange}
-          />
-          <ColorPicker
-            buttonClassName={cn(`${CLASS_NAME}__stroke-color`)}
-            fieldName="strokeColor"
-            value={strokeColor}
-            onChange={handleChange}
-          />
-        </div>
-      </BoxContainerWidgetSettings>
+          </SettingsBox.Field>
+        </SettingsBox.Group>
+        <SettingsBox.Group title="STROKE">
+          <SettingsBox.Field>
+            <Input
+              fieldName="strokeThickness"
+              leftIcon={ThicknessIcon}
+              max={100}
+              type="number"
+              value={strokeThickness}
+              withScrubber
+              onChange={handleChange}
+            />
+          </SettingsBox.Field>
+          <SettingsBox.Field>
+            <Input
+              fieldName="strokeOpacity"
+              leftIcon={DropIcon}
+              type="number"
+              value={strokeOpacity}
+              withScrubber
+              onChange={handleChange}
+            />
+          </SettingsBox.Field>
+          <SettingsBox.Field>
+            <ColorPicker fieldName="strokeColor" value={strokeColor} onChange={handleChange} />
+          </SettingsBox.Field>
+        </SettingsBox.Group>
+      </SettingsBox>
     );
   }
 );

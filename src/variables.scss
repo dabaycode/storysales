@@ -16,3 +16,51 @@ $blue-dark: #d9e3eb;
 $pink: #ff00d0;
 $red: #c13939;
 $green: #32de84;
+
+@mixin use-dark-scroll {
+  &::-webkit-scrollbar {
+    width: 16px;
+    height: 16px;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background: #3f3f5c;
+    border-radius: 10px;
+    border: 5px solid #18182E;
+  }
+
+  &::-webkit-scrollbar-thumb:hover {
+  }
+
+  &::-webkit-scrollbar-track {
+    background: #18182E;
+  }
+
+  &::-webkit-scrollbar-track-piece:start {
+    background: transparent;
+  }
+
+  &::-webkit-scrollbar-track-piece:end {
+    background: transparent;
+  }
+}
+
+@mixin use-light-scroll {
+  &::-webkit-scrollbar {
+    width: 16px;
+    height: 16px;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background: #ababc3;
+    border-radius: 10px;
+    border: 5px solid #edf5ff;
+  }
+
+  &::-webkit-scrollbar-thumb:hover {
+  }
+
+  &::-webkit-scrollbar-track {
+    background: #edf5ff;
+  }
+}

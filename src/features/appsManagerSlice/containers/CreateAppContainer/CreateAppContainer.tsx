@@ -127,7 +127,7 @@ export const CreateAppContainer: React.FunctionComponent<Props> = (props) => {
           <ModalTitle>Integrate SDK</ModalTitle>
           <div className={b()}>
             content here
-            <Button text="Next" onClick={handleCreate} />
+            <SettingsButton text="Next" onClick={handleCreate} />
           </div>
         </>
       )} */}

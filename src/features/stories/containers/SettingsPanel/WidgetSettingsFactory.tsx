@@ -1,8 +1,10 @@
 import React from 'react';
 import block from 'bem-cn';
+import Skeleton, { SkeletonTheme } from 'react-loading-skeleton';
 import { useSelector } from 'react-redux';
 import {
   ChooseAnswerSettings,
+  SettingsBox,
   ShapeWidgetDropdown,
   ShapeWidgetParamsType,
   TalkAboutWidgetSettings,
@@ -17,7 +19,11 @@ import { QuestionWidgetDropdown } from '@modules/EditorModule/widgets/QuestionWi
 import { ClickMeWidgetSettings } from '@modules/EditorModule/widgets/ClickMeWidget/_components/ClickMeWidgetSettings';
 import { EmojiReactionWidgetSettings } from '@modules/EditorModule/widgets/EmojiReactionWidget';
 import { getArrayOfNumbers } from '@utils';
+import StoryTools from '../StoryTools/StoryTools';
 import './WidgetSettingsFactory.scss';
+import { SettingsInput } from '../../editorSettings/components/SettingsInput/SettingsInput';
+import { ControlGroup } from '../../editorSettings/components/ControlGroup/ControlGroup';
+import { ShapeSettings } from '../../editorSettings/settings/ShapeSettings';
 
 const b = block('WidgetSettingsFactory');
 
@@ -35,15 +41,7 @@ const fontSizes = [8, 10, 12, 14, 16, 18, 24, 30, 36, 48, 60, 72].map((i) => ({ 
 const renderWidget = (type: StoryObjectType, params: any, handleChangeParams: any, key: string) => {
   switch (type) {
     case StoryObjectType.RECTANGLE:
-      return (
-        <ShapeWidgetDropdown
-          key={key}
-          opacities={opacities}
-          params={params}
-          withBorderRadius
-          onChange={handleChangeParams}
-        />
-      );
+      return <ShapeSettings key={key} params={params} onChange={handleChangeParams} />;
     case StoryObjectType.ELLIPSE:
       return (
         <ShapeWidgetDropdown
@@ -104,16 +102,47 @@ const renderWidget = (type: StoryObjectType, params: any, handleChangeParams: an
   }
 };
 
-const WidgetSettingsFactory: React.FunctionComponent = (props) => {
+const WidgetSettingsFactory: React.FunctionComponent = () => {
   const dispatch = useAppDispatch();
-  const story = useSelector(
-    (store: RootState) => store.stories.stories[store.stories.editor.selectedStory]
-  );
-  const { selectedWidget, viewSettings } = useSelector((store: RootState) => store.stories.editor);
-  const selectedObject = story.widgets.find(({ id }) => id === selectedWidget);
+  const state = useSelector((store: RootState) => store.stories);
 
+  const story = state.stories[state.editor.selectedStory];
+
+  if (!story || state.status === 'pending') {
+    return (
+      <SkeletonTheme color="#05051d" highlightColor="#0e0e2a">
+        <SettingsBox>
+          <SettingsBox.Group title={<Skeleton height={15} />}>
+            <SettingsBox.Field>
+              <Skeleton height={40} />
+            </SettingsBox.Field>
+          </SettingsBox.Group>
+          <SettingsBox.Group title={<Skeleton height={15} />}>
+            <SettingsBox.Field>
+              <Skeleton height={40} />
+            </SettingsBox.Field>
+          </SettingsBox.Group>
+          <SettingsBox.Group title={<Skeleton height={15} />}>
+            <SettingsBox.Field>
+              <Skeleton height={40} />
+            </SettingsBox.Field>
+          </SettingsBox.Group>
+          <SettingsBox.Group title={<Skeleton height={15} />}>
+            <SettingsBox.Field>
+              <Skeleton height={40} />
+            </SettingsBox.Field>
+            <SettingsBox.Field>
+              <Skeleton height={40} />
+            </SettingsBox.Field>
+          </SettingsBox.Group>
+        </SettingsBox>
+      </SkeletonTheme>
+    );
+  }
+
+  const selectedObject = story.widgets.find(({ id }) => id === state.editor.selectedWidget);
   if (!selectedObject) {
-    return null;
+    return <StoryTools />;
   }
 
   const handleChangeParams = (params: ShapeWidgetParamsType) => {
@@ -131,16 +160,63 @@ const WidgetSettingsFactory: React.FunctionComponent = (props) => {
     );
   };
 
-  const style = {
-    left: `${selectedObject.position.x * (window.innerHeight < 800 ? 0.738 : 1)}px`,
-    top: `${
-      (selectedObject.position.y + selectedObject.position.height) *
-      (window.innerHeight < 800 ? 0.738 : 1)
-    }px`
+  const handleChangePosition = (field: string) => (value: string | number) => {
+    dispatch(
+      storiesSlice.actions.updateStoryWidget({
+        widgetId: selectedObject.id,
+        widget: {
+          ...selectedObject,
+          position: {
+            ...selectedObject.position,
+            [field]: value
+          }
+        }
+      })
+    );
   };
 
   return (
-    <div className={b({ view: viewSettings })} style={style}>
+    <div className={b()}>
+      <SettingsBox>
+        <SettingsBox.Group title="Position">
+          <SettingsBox.Field>
+            <ControlGroup>
+              <SettingsInput
+                postfix="px"
+                prefix="X"
+                type="number"
+                value={Math.round(selectedObject.position.x)}
+                onChange={handleChangePosition('x')}
+              />
+              <SettingsInput
+                postfix="px"
+                prefix="Y"
+                type="number"
+                value={Math.round(selectedObject.position.y)}
+                onChange={handleChangePosition('y')}
+              />
+            </ControlGroup>
+          </SettingsBox.Field>
+          <SettingsBox.Field>
+            <ControlGroup>
+              <SettingsInput
+                postfix="px"
+                prefix="W"
+                type="number"
+                value={selectedObject.position.width}
+                onChange={handleChangePosition('width')}
+              />
+              <SettingsInput
+                postfix="px"
+                prefix="H"
+                type="number"
+                value={selectedObject.position.height}
+                onChange={handleChangePosition('height')}
+              />
+            </ControlGroup>
+          </SettingsBox.Field>
+        </SettingsBox.Group>
+      </SettingsBox>
       {renderWidget(
         selectedObject.content.type,
         selectedObject.content.params,

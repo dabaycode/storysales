@@ -3,12 +3,16 @@ import block from 'bem-cn';
 import { useParams } from 'react-router-dom';
 import { useSelector } from 'react-redux';
 import { RootState, useAppDispatch } from '@store';
-import { ColorPicker, ColorPickerChangeParamsType } from '@modules';
+import { ColorPicker, ColorPickerChangeParamsType, SettingsBox } from '@modules';
 import { Select } from '@custom';
 import { Icon } from '@components';
 import { fetchCreateStory, fetchRemoveStory, storiesSlice } from '../../storiesSlice';
 import './StoryTools.scss';
 import { Story } from '../../types';
+import { SettingsButton } from '../../editorSettings/components/SettingsButton/SettingsButton';
+import { SettingsSelect } from '../../editorSettings/components/SettingsSelect/SettingsSelect';
+import { ControlGroup } from '../../editorSettings/components/ControlGroup/ControlGroup';
+import { SettingsInput } from '../../editorSettings/components/SettingsInput/SettingsInput';
 
 const b = block('StoryTools');
 
@@ -19,13 +23,9 @@ const StoryTools: React.FunctionComponent = () => {
   const selectedStoryId = useSelector((store: RootState) => store.stories.editor.selectedStory);
   const story = useSelector((store: RootState) => store.stories.stories[selectedStoryId]);
   const positionsValues = Object.values(stories).map(({ id }: Story, index) => ({
-    id: `${index + 1}`,
-    label: `${index + 1}`
+    value: index + 1,
+    title: `${index + 1}`
   }));
-  const selectedPosition = {
-    id: `${story.position}`,
-    label: `${story.position}`
-  };
 
   const handleChangeBackground = ({ value }: ColorPickerChangeParamsType): void => {
     dispatch(storiesSlice.actions.setBackground({ id: selectedStoryId, background: value }));
@@ -35,8 +35,8 @@ const StoryTools: React.FunctionComponent = () => {
     dispatch(fetchRemoveStory({ appId, groupId, storyId: selectedStoryId }));
   };
 
-  const handleChangePosition = (params: any) => {
-    dispatch(storiesSlice.actions.setPosition(parseInt(params.value.label as string, 10)));
+  const handleChangePosition = (position: number) => {
+    dispatch(storiesSlice.actions.setPosition(position));
   };
 
   const handleCopyStory = () => {
@@ -44,34 +44,40 @@ const StoryTools: React.FunctionComponent = () => {
   };
 
   return (
-    <div className={b()}>
-      <div className={b('col')}>
-        <Select
-          buttonClassName={b('btn', { positionBtn: true }).toString()}
-          fieldName="position"
+    <SettingsBox>
+      <SettingsBox.Group title="Story size">
+        <ControlGroup lock>
+          <SettingsInput disabled postfix="px" prefix="W" type="number" value={1080} />
+          <SettingsInput disabled postfix="px" prefix="H" type="number" value={1920} />
+        </ControlGroup>
+      </SettingsBox.Group>
+      <SettingsBox.Group title="Story position">
+        <SettingsSelect
           options={positionsValues}
-          selected={selectedPosition}
-          withArrow
+          value={story.position}
           onChange={handleChangePosition}
         />
+      </SettingsBox.Group>
+      <SettingsBox.Group title="Background">
         <ColorPicker
-          buttonClassName={b('btn').toString()}
           fieldName="background"
-          light
           value={story.background}
           onChange={handleChangeBackground}
         />
-      </div>
-      <div className={b('col')}>
-        <button className={b('btn', { 'margin-right': true })} onClick={handleCopyStory}>
-          <Icon className={b('btn-icon').toString()} name="copy" />
-          <span className={b('btn-text')}>Copy</span>
-        </button>
-        <button className={b('btn')} onClick={handleRemoveStory}>
-          <Icon className={b('btn-icon', { single: true }).toString()} name="delete" />
-        </button>
-      </div>
-    </div>
+      </SettingsBox.Group>
+      <SettingsBox.Group title="Story settings">
+        <SettingsBox.Field>
+          <SettingsButton icon={<Icon name="copy" />} onClick={handleCopyStory}>
+            Duplicate
+          </SettingsButton>
+        </SettingsBox.Field>
+        <SettingsBox.Field>
+          <SettingsButton icon={<Icon name="delete" />} onClick={handleRemoveStory}>
+            Delete
+          </SettingsButton>
+        </SettingsBox.Field>
+      </SettingsBox.Group>
+    </SettingsBox>
   );
 };
 

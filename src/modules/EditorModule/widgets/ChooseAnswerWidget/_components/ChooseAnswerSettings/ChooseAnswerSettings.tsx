@@ -2,7 +2,7 @@ import React from 'react';
 import block from 'bem-cn';
 import './ChooseAnswerSettings.scss';
 import cn from 'classnames';
-import { BoxContainerWidgetSettings, WidgetThemes, WidgetThemesColor } from '@modules';
+import { SettingsBox, WidgetThemes, WidgetThemesColor } from '@modules';
 import { Icon, Input, SwitchButton } from '@components';
 import { Drop } from '@custom';
 import { ChooseAnswerParamsType } from '../../_types';
@@ -67,7 +67,7 @@ export const ChooseAnswerSettings: React.FunctionComponent<Props> = (props) => {
   };
 
   return (
-    <BoxContainerWidgetSettings>
+    <SettingsBox>
       <div className={b()}>
         <div className={b('row')}>
           <SwitchButton
@@ -124,6 +124,6 @@ export const ChooseAnswerSettings: React.FunctionComponent<Props> = (props) => {
           </button>
         </div>
       </div>
-    </BoxContainerWidgetSettings>
+    </SettingsBox>
   );
 };

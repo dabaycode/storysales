@@ -3,15 +3,12 @@ import block from 'bem-cn';
 import Skeleton from 'react-loading-skeleton';
 import { ErrorBoundary } from 'react-error-boundary';
 import { useSelector } from 'react-redux';
-import { BackgroundType, StoryContent, WidgetObjectType } from '@storysdk/react-components';
 import { RootState, useAppDispatch } from '@store';
 import { useLocation } from 'react-router-dom';
 import { storiesSlice } from '../../storiesSlice';
 import AddStory from '../AddStory/AddStory';
-import StoryTools from '../StoryTools/StoryTools';
 import StoryEditor from '../StoryEditor/StoryEditor';
 import StoryPreview from '../StoryPreview/StoryPreview';
-import WidgetSettingsFactory from '../WidgetSettingsFactory/WidgetSettingsFactory';
 import './EditorStories.scss';
 import { useFetchStories } from '../../hooks';
 import { StoryRenderingFallback } from '../../components/StoryRenderingFallback/StoryRenderingFallback';
@@ -71,14 +68,8 @@ export const EditorStories: React.FC = () => {
             <li className={b('carousel-item')} key={story.id}>
               {story.id === selectedStory ? (
                 <ErrorBoundary FallbackComponent={StoryRenderingFallback}>
-                  <div className={b('card')}>
+                  <div className={b('card', { selected: story.id === selectedStory })}>
                     <StoryEditor />
-                  </div>
-                  <div className={b('toolbar-wrapper')}>
-                    <StoryTools />
-                  </div>
-                  <div className={b('widget-popup-wrapper')}>
-                    <WidgetSettingsFactory />
                   </div>
                 </ErrorBoundary>
               ) : (

@@ -3,7 +3,7 @@ import block from 'bem-cn';
 import {
   BackgroundType,
   BorderRadiusIcon,
-  BoxContainerWidgetSettings,
+  SettingsBox,
   ColorPicker,
   ColorPickerChangeParamsType,
   LinkIcon,
@@ -58,7 +58,7 @@ export const ClickMeWidgetSettings = React.memo((props: ClickMeWidgetSettingsPro
   }, [params, onChange]);
 
   return (
-    <BoxContainerWidgetSettings>
+    <SettingsBox>
       <div className={b()}>
         <div className={b('tabs')}>
           <button className={b('tab', { active: tabIndex === 1 })} onClick={() => setTabIndex(1)}>
@@ -164,6 +164,6 @@ export const ClickMeWidgetSettings = React.memo((props: ClickMeWidgetSettingsPro
           </div>
         </div>
       </div>
-    </BoxContainerWidgetSettings>
+    </SettingsBox>
   );
 });

@@ -51,6 +51,9 @@ export const ColorPicker = memo(
     light
   }: PropsType) => {
     const [currentTab, setTab] = React.useState(value.type);
+    const [open, setOpen] = React.useState(false);
+
+    const handleToggle = () => setOpen(!open);
 
     const handleChange = useCallback(
       (params) =>
@@ -61,9 +64,9 @@ export const ColorPicker = memo(
       [currentTab, fieldName, onChange]
     );
 
-    const colorButton = useMemo(
-      () => (
-        <div className={cn(b('button', { light }).toString(), buttonClassName)}>
+    return (
+      <div className={b()}>
+        <button className={b('button', { light })} onClick={handleToggle}>
           <span
             className={b('color')}
             style={{
@@ -71,15 +74,13 @@ export const ColorPicker = memo(
             }}
           />
           {/* eslint-disable-next-line no-nested-ternary */}
-          {value.type === 'image' ? `Image` : value.type === 'gradient' ? `Gradient` : value.value}
-        </div>
-      ),
-      [buttonClassName, light, value]
-    );
-
-    return (
-      <Drop control={colorButton}>
-        <div className={b('dropdown')}>
+          {value.type === 'image'
+            ? `Image`
+            : value.type === 'gradient'
+            ? `Gradient`
+            : value.value.toUpperCase()}
+        </button>
+        <div className={b('dropdown', { open })}>
           {!onlyColor && (
             <div className={b('header')}>
               <button
@@ -129,7 +130,7 @@ export const ColorPicker = memo(
             </div>
           </div>
         </div>
-      </Drop>
+      </div>
     );
   }
 );
