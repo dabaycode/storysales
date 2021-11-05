@@ -27,8 +27,8 @@ const StoryTools: React.FunctionComponent = () => {
     title: `${index + 1}`
   }));
 
-  const handleChangeBackground = ({ value }: ColorPickerChangeParamsType): void => {
-    dispatch(storiesSlice.actions.setBackground({ id: selectedStoryId, background: value }));
+  const handleChangeBackground = (background: ColorPickerChangeParamsType['value']): void => {
+    dispatch(storiesSlice.actions.setBackground({ id: selectedStoryId, background }));
   };
 
   const handleRemoveStory = () => {

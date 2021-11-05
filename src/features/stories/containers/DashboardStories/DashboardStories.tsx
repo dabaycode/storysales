@@ -6,7 +6,7 @@ import { Link, useParams } from 'react-router-dom';
 import { RootState, useAppDispatch } from '@store';
 import { Icon } from '@components';
 import AddStory from '../AddStory/AddStory';
-import StoryPreview from '../StoryPreview/StoryPreview';
+import StoryPreview from '../../components/StoryPreview/StoryPreview';
 import { useFetchStories } from '../../hooks';
 import './DashboardStories.scss';
 import { fetchRemoveStory, fetchUpdateStoryStatus } from '../../storiesSlice';

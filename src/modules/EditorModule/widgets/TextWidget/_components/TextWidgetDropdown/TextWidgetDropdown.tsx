@@ -105,12 +105,6 @@ export const TextWidgetDropdown = memo(
           </div>
         </div>
         <div className={cn(`${CLASS_NAME}__line`)}>
-          <ColorPicker
-            buttonClassName={cn(`${CLASS_NAME}__color`)}
-            fieldName="color"
-            value={color}
-            onChange={handleChangeColor}
-          />
           <SwitchButton
             className={cn(`${CLASS_NAME}__fill`)}
             color="black"

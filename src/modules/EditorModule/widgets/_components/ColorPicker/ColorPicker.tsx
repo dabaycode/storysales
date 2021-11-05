@@ -1,12 +1,11 @@
-import React, { memo, useCallback, useMemo } from 'react';
-import cn from 'classnames';
-import './ColorPicker.scss';
+import React, { memo } from 'react';
 import block from 'bem-cn';
-import { Drop } from '@custom';
+import { ColorChangeHandler } from 'react-color';
 import { renderBackgroundStyles } from '../../../utils';
 import GradientPicker from './_components/GradientPicker/GradientPicker';
 import ImageLoader from './_components/ImageLoader/ImageLoader';
 import { Picker } from './_components/Picker/Picker';
+import './ColorPicker.scss';
 
 const b = block('ColorPicker');
 
@@ -22,12 +21,13 @@ export type ColorPickerChangeParamsType = {
 };
 
 type PropsType = {
-  buttonClassName?: string;
-  fieldName?: string;
-  value: ColorPickerChangeParamsType['value'];
+  value: BackgroundType;
+  onChange(value: BackgroundType): void;
   onlyColor?: boolean;
-  onChange: (params: ColorPickerChangeParamsType) => void;
   light?: boolean;
+
+  buttonClassName?: string; // TODO: Удалить
+  fieldName?: string; // TODO: Удалить
 };
 
 const ImageIcon = ({ color }: { color: string }) => (
@@ -55,14 +55,17 @@ export const ColorPicker = memo(
 
     const handleToggle = () => setOpen(!open);
 
-    const handleChange = useCallback(
-      (params) =>
-        onChange({
-          fieldName,
-          value: { type: currentTab, value: currentTab === 'color' ? params.hex : params }
-        }),
-      [currentTab, fieldName, onChange]
-    );
+    const handleChangeColor: ColorChangeHandler = (params) => {
+      onChange({ type: 'color', value: params.hex });
+    };
+
+    const handleChangeGradient = (gradient: GradientValue['value']) => {
+      onChange({ type: 'gradient', value: gradient });
+    };
+
+    const handleChangeImage = (image: ImageValue['value']) => {
+      onChange({ type: 'image', value: image });
+    };
 
     return (
       <div className={b()}>
@@ -113,19 +116,19 @@ export const ColorPicker = memo(
             <div className={b('tab', { current: currentTab === 'color' })}>
               <Picker
                 color={value.type === 'color' ? value.value : '#FFFFFF'}
-                onChange={handleChange}
+                onChange={handleChangeColor}
               />
             </div>
             <div className={b('tab', { current: currentTab === 'gradient' })}>
               <GradientPicker
                 gradient={value.type === 'gradient' ? value.value : ['#FFFFFF', '#000000']}
-                onChange={handleChange}
+                onChange={handleChangeGradient}
               />
             </div>
             <div className={b('tab', { current: currentTab === 'image' })}>
               <ImageLoader
                 value={value.type === 'image' ? value.value : null}
-                onLoad={handleChange}
+                onLoad={handleChangeImage}
               />
             </div>
           </div>

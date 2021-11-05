@@ -3,6 +3,7 @@ import { API } from '@services';
 import { StoryStatus } from '@features';
 import { BackgroundType } from '@modules';
 import { RootState } from '@store';
+import { WidgetContentType } from '@storysdk/react-components';
 import { StoriesState, Story } from './types';
 
 const initialState: StoriesState = {

@@ -42,8 +42,8 @@ export const ClickMeWidgetSettings = React.memo((props: ClickMeWidgetSettingsPro
     [params, onChange]
   );
 
-  const handleChangeBackground = (background: ColorPickerChangeParamsType) => {
-    onChange({ ...params, backgroundColor: background.value });
+  const handleChangeBackground = (background: ColorPickerChangeParamsType['value']) => {
+    onChange({ ...params, backgroundColor: background });
   };
 
   const handleChangeFont = useCallback(

@@ -1,5 +1,5 @@
 import React from 'react';
-import { ShapeWidgetParamsType, SettingsBox, ColorPicker, DropIcon } from '@modules';
+import { ShapeWidgetParamsType, SettingsBox, ColorPicker, DropIcon, ThicknessIcon } from '@modules';
 import { ControlGroup } from '../components/ControlGroup/ControlGroup';
 import { SettingsInput } from '../components/SettingsInput/SettingsInput';
 
@@ -11,14 +11,7 @@ type Props = {
 export const ShapeSettings: React.FC<Props> = (props) => {
   const { params, onChange } = props;
 
-  const handleChangeColor = ({ fieldName, value }: any) => {
-    onChange({
-      ...params,
-      [fieldName]: value
-    });
-  };
-
-  const handleChange = (field: string) => (value: string | number) => {
+  const handleChange = (field: string) => (value: any) => {
     onChange({
       ...params,
       [field]: value
@@ -30,11 +23,7 @@ export const ShapeSettings: React.FC<Props> = (props) => {
       <SettingsBox.Group title="FILL">
         <SettingsBox.Field>
           <ControlGroup sub>
-            <ColorPicker
-              fieldName="fillColor"
-              value={params.fillColor}
-              onChange={handleChangeColor}
-            />
+            <ColorPicker value={params.fillColor} onChange={handleChange('fillColor')} />
             <SettingsInput
               icon={<DropIcon />}
               type="number"
@@ -44,6 +33,28 @@ export const ShapeSettings: React.FC<Props> = (props) => {
           </ControlGroup>
         </SettingsBox.Field>
       </SettingsBox.Group>
+      <SettingsBox.CollapsibleGroup title="border" onToggle={() => {}}>
+        <SettingsBox.Field>
+          <ControlGroup sub>
+            <ColorPicker value={params.strokeColor} onChange={handleChange('strokeColor')} />
+            <SettingsInput
+              icon={<DropIcon />}
+              type="number"
+              value={params.strokeOpacity}
+              onChange={handleChange('strokeOpacity')}
+            />
+          </ControlGroup>
+        </SettingsBox.Field>
+        <SettingsBox.Field>
+          <SettingsInput
+            icon={<ThicknessIcon />}
+            postfix="px"
+            type="number"
+            value={params.strokeThickness}
+            onChange={handleChange('strokeThickness')}
+          />
+        </SettingsBox.Field>
+      </SettingsBox.CollapsibleGroup>
     </SettingsBox>
   );
 };
