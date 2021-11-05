@@ -8,7 +8,7 @@ import { useLocation } from 'react-router-dom';
 import { storiesSlice } from '../../storiesSlice';
 import AddStory from '../AddStory/AddStory';
 import StoryEditor from '../StoryEditor/StoryEditor';
-import StoryPreview from '../StoryPreview/StoryPreview';
+import StoryPreview from '../../components/StoryPreview/StoryPreview';
 import './EditorStories.scss';
 import { useFetchStories } from '../../hooks';
 import { StoryRenderingFallback } from '../../components/StoryRenderingFallback/StoryRenderingFallback';

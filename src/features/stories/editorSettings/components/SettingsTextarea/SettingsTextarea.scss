@@ -1,0 +1,17 @@
+.SettingsTextarea {
+  width: 100%;
+  height: 80px;
+  min-height: 80px;
+  max-height: 240px;
+  background: #05051D;
+  border-radius: 8px;
+  color: #AFAFAF;
+  padding: 12px;
+  font-size: 12px;
+  line-height: 15px;
+  border: none;
+
+  &:focus {
+    outline: none;
+  }
+}

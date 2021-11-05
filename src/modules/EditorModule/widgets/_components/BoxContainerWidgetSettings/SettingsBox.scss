@@ -4,6 +4,8 @@
   flex-direction: column;
 
   &__title {
+    display: flex;
+    justify-content: space-between;
     margin-bottom: 10px;
     color: #AFAFAF;
     font-weight: 500;
