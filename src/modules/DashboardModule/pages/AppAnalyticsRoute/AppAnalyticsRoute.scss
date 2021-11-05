@@ -1,0 +1,26 @@
+.AppAnalyticsRoute {
+  &__header {
+    background: #18182E;
+    height: 132px;
+  }
+
+  &__tabs {
+    margin-top: -40px;
+    padding: 0 30px;
+  }
+
+  &__headerContent {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 20px 68px;
+  }
+
+  &__headerContentTitle {
+    color: #fff;
+    margin: 0;
+    font-size: 18px;
+    line-height: 22px;
+    font-weight: 700;
+  }
+}

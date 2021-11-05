@@ -1,0 +1,157 @@
+@import '/src/variables.scss';
+
+.InteractionsTab {
+  padding-top: 16px;
+
+  &__controls {
+    display: flex;
+  }
+  
+  &__controlItem {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #fff;
+    border-radius: 8px;
+    color: map-get($theme-colors, 'black');
+    text-decoration: none;  
+    min-width: 103px;
+    min-height: 38px;
+    padding: 5px 10px;
+    font-size: 12px;
+
+    &_border{
+      &_pink {
+        border: 1px solid $pink;
+        cursor: pointer;
+      }
+    }
+
+    &_marginRight {
+      margin-right: 12px;
+    }
+    
+    &:hover, &:focus {
+      text-decoration: none;  
+      color: map-get($theme-colors, 'black');
+    }
+  }
+
+  &__groupImg {
+    width: 28px;
+    height: 28px;
+    border: 1px solid $pink;
+    border-radius: 50%;
+    margin-right: 10px;
+    object-fit: cover;
+  }
+
+  &__groupTitle {
+    margin: 0;
+    font-size: 12px;
+  }
+
+  &__stories {
+    display: grid;
+    grid-template-columns: repeat(5, 260px);
+    gap: 12px;
+    padding-top: 16px;
+  }
+
+  &__story {
+    width: 260px;
+    height: 465px;
+    overflow: hidden;
+    border-radius: 8px;
+    position: relative;
+  }
+
+  &__storyScope {
+    transform: scale(0.668) translate(-96px, -171px);
+  }
+
+  &__storyStat {
+    width: 240px;
+    background-color: #fff;
+    border-radius: 8px;
+    position: absolute;
+    bottom: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    overflow: hidden;
+  }
+
+  &__storyStatGeneral {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  &__storyStatGeneralItem {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 10px;
+
+    &:first-child {
+      border-right: 1px solid $blue;
+    }
+  }
+
+  &__storyStatGeneralItemTitle {
+    color: $pink;
+    margin: 0;
+    font-size: 14px;
+    line-height: 16px;
+    font-weight: 700;
+    margin-bottom: 10px;
+  }
+
+  &__storyStatGeneralItemNumber {
+    font-size: 18px;
+    line-height: 22px;
+    font-weight: 700;
+    margin-bottom: 2px;
+    color: map-get($theme-colors, 'black');
+  }
+
+  &__storyStatGeneralItemDesc {
+    font-size: 12px;
+    line-height: 15px;
+    margin: 0;
+    color: map-get($theme-colors, 'black');
+  }
+
+  &__storyStatButtonContainer {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: $blue;
+    padding: 10px;
+  }
+
+  &__storyStatButton {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    outline: none;
+    border: none;
+    background: #fff;
+    border-radius: 8px;
+    min-width: 136px;
+    height: 34px;
+    padding: 10px;
+  }
+
+  &__storyStatButtonIcon {
+    width: 14px;
+    height: 14px;
+    margin-right: 6px;
+  }
+
+  &__storyStatButtonText {
+    text-transform: uppercase;
+    font-size: 12px;
+    line-height: 15px;
+    color: map-get($theme-colors, 'grey');
+  }
+}

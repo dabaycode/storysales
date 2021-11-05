@@ -24,7 +24,7 @@ export const DashboardModule: React.FunctionComponent = (props) => (
           <AppStoriesRoute />
         </DashboardLayout>
       </Route>
-      <Route exact path="/dashboard/:appId/analytics">
+      <Route exact path="/dashboard/:appId/analytics/:groupId?">
         <DashboardLayout>
           <AppAnalyticsRoute />
         </DashboardLayout>

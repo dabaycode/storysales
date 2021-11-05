@@ -1,0 +1,192 @@
+@import '/src/variables.scss';
+
+.StoryAnalitycsModal {
+  &__modal {
+    min-height: 98.6vh;
+  }
+
+  &__closeBtn {
+    display: block;
+    width: 18px;
+    height: 18px;
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    border: none;
+    background: transparent;
+    text-decoration: none;
+    cursor: pointer;
+    padding: 0;
+
+    &::after, &::before {
+      content: "";
+      display: block;
+      position: absolute;
+      top: 50%;
+      left: 0;
+
+      width: 18px;
+      height: 3px;
+      border-radius: 3px;
+      background: map-get($theme-colors, 'grey');
+    }
+
+    &::after {
+      transform: rotate(45deg);
+    }
+
+    &::before {
+      transform: rotate(-45deg);
+    }
+  }
+
+  &__title {
+    color: $pink;
+    font-size: 18px;
+    line-height: 22px;
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 24px;
+  }
+
+  &__widget {
+    margin: 0 auto;
+    margin-bottom: 15px;
+  }
+
+  &__widgetsStat {
+    margin-bottom: 24px;
+  }
+
+  &__widgetsContainer {
+    position: relative;
+    margin-bottom: 16px;
+
+    .swiper-wrapper {
+      align-items: center;
+    }
+  }
+
+  &__mainIndicatorContainer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 12px;
+  }
+
+  &__mainIndicatorValue {
+    font-size: 30px;
+    line-height: 36px;
+    color: map-get($theme-colors, 'black');
+    font-weight: 700;
+    margin: 0;
+  }
+
+
+  &__mainIndicatorDesc {
+    font-size: 16px;
+    line-height: 19px;
+    color: map-get($theme-colors, 'black');
+    margin: 0;
+  }
+
+  &__statListItem {
+    display: flex;
+    justify-content: space-between;
+  }
+
+  &__statListItem {
+    margin-bottom: 10px;
+
+    &:last-child {
+      margin-bottom: 0;
+    }
+  }
+
+  &__statListItemTitle {
+    font-size: 16px;
+    line-height: 19px;
+    color: map-get($theme-colors, 'black');
+
+    &_bold {
+      font-size: 18px;
+      line-height: 22px;
+      font-weight: 700;
+    }
+
+    &_grey {
+      opacity: 0.6;
+    }
+  }
+
+  &__statListItemValue {
+    font-size: 16px;
+    line-height: 19px;
+    color: map-get($theme-colors, 'black');
+
+    &_bold {
+      font-size: 18px;
+      line-height: 22px;
+      font-weight: 700;
+    }
+
+    &_grey {
+      opacity: 0.6;
+    }
+  }
+
+
+  &__statListItemValueAdditional {
+    color: #AFAFAF;
+  }
+
+  &__widgetsNav {
+    border: none;
+    background: transparent;
+    outline: none;
+    position: absolute;
+    width: 18px;
+    height: 18px;
+    padding: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    right: 0;
+    z-index: 2;
+
+    &::after, &::before {
+      content: "";
+      display: block;
+      position: absolute;
+      top: 0;
+      left: 0;
+
+      width: 18px;
+      height: 3px;
+      border-radius: 3px;
+      background: map-get($theme-colors, 'grey');
+    }
+
+    &::after {
+      transform: rotate(-45deg);
+      top: 11px;
+    }
+
+    &::before {
+      transform: rotate(45deg);
+    }
+
+    &_prev {
+      right: auto;
+      left: 0;
+
+      &::after {
+        transform: rotate(45deg);
+      }
+  
+      &::before {
+        transform: rotate(-45deg);
+      }
+    }
+
+  }
+}

@@ -3,6 +3,7 @@ import block from 'bem-cn';
 import './StoryPreview.scss';
 import { Story } from '@features';
 import { renderBackgroundStyles } from '@modules/EditorModule/utils';
+import classNames from 'classnames';
 import { renderWidgetControl } from '../../utils';
 
 const b = block('StoryPreview');
@@ -10,14 +11,15 @@ const b = block('StoryPreview');
 interface Props {
   story: Story;
   dashboardVariant?: boolean;
+  className?: string;
 }
 
 const StoryPreview: React.FC<Props> = (props) => {
-  const { story, dashboardVariant } = props;
+  const { story, dashboardVariant, className } = props;
 
   return (
     <div
-      className={b({ dashboardVariant })}
+      className={`${b({ dashboardVariant })} ${className || ''}`}
       style={{ background: renderBackgroundStyles(story.background) }}
     >
       {story.widgets.map((widget) => (

@@ -49,33 +49,33 @@
 
   &__switch {
     .custom-control-label {
-      cursor: pointer;
+      cursor: pointer !important;
       &::before {
-        background-color: map-get($theme-colors, 'black');
-        border-radius: 17px;
-        border: none;
-        width: 36px;
-        height: 24px;
-        top: 0;
+        background-color: map-get($theme-colors, 'black') !important;
+        border-radius: 17px !important;
+        border: none !important;
+        width: 36px !important;
+        height: 24px !important;
+        top: 0 !important;
       }
       
       &::after {
-        width: 20px;
-        height: 20px;
-        background-color: map-get($theme-colors, 'white');
-        border-radius: 50%;
-        top: 2px;
+        width: 20px !important;
+        height: 20px !important;
+        background-color: map-get($theme-colors, 'white') !important;
+        border-radius: 50% !important;
+        top: 2px !important;
       }
     }
 
     .custom-control-input ~ .custom-control-label::before {
-      box-shadow: none;
+      box-shadow: none !important;
     }
 
     .custom-control-input:checked ~ .custom-control-label::before {
-      color: #fff;
-      border-color: transparent;
-      background-color: $pink;
+      color: #fff !important;
+      border-color: transparent !important;
+      background-color: $pink !important;
     }
  
   }

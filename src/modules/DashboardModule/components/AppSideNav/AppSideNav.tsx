@@ -109,7 +109,7 @@ export const AppSideNav: React.FunctionComponent<Props> = (props) => {
         <InstaIcon />
         Stories
       </Link>
-      {/* <Link
+      <Link
         className={b('link', {
           current: tab === 'analytics'
         })}
@@ -117,7 +117,7 @@ export const AppSideNav: React.FunctionComponent<Props> = (props) => {
       >
         <AnalyticsIcon />
         Analytics
-      </Link> */}
+      </Link>
       <Link
         className={b('link', {
           current: tab === 'settings'
