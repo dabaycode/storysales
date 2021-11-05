@@ -7,8 +7,11 @@ const b = block('Modal');
 
 interface Props {
   isOpen: boolean;
+  position?: 'left' | 'center' | 'right';
   onClose(): void;
-  size?: 'sm' | 'lg';
+  size?: 'sm' | 'md' | 'lg';
+  template?: 'dark' | 'light';
+  className?: string;
 }
 
 export const ModalTitle: React.FunctionComponent<{ centered?: true }> = (props) => {
@@ -18,7 +21,15 @@ export const ModalTitle: React.FunctionComponent<{ centered?: true }> = (props) 
 };
 
 export const Modal: React.FunctionComponent<Props> = (props) => {
-  const { isOpen, onClose, size, children } = props;
+  const {
+    isOpen,
+    onClose,
+    size,
+    children,
+    position = 'center',
+    template = 'dark',
+    className
+  } = props;
 
   const handleOutsideClick = () => {
     onClose();
@@ -26,9 +37,11 @@ export const Modal: React.FunctionComponent<Props> = (props) => {
 
   return (
     <div className={b({ isOpen })}>
-      <div className={b('wrapper', { isOpen })}>
+      <div className={b('wrapper', { isOpen, position })}>
         <OutsideClickHandler onOutsideClick={handleOutsideClick}>
-          <div className={b('dialog', { size: size || 'sm' })}>{children}</div>
+          <div className={`${b('dialog', { size: size || 'sm', template })} ${className || ''}`}>
+            {children}
+          </div>
         </OutsideClickHandler>
       </div>
     </div>

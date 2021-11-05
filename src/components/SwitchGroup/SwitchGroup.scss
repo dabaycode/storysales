@@ -14,51 +14,51 @@
   }
 
   &__switch {
-    min-height: 12px;
-    height: 12px;
-    padding-left: 0;
-    padding-right: 26px;
+    min-height: 12px !important;
+    height: 12px !important;
+    padding-left: 0 !important;
+    padding-right: 26px !important;
 
     .custom-control-label {
-      cursor: pointer;
+      cursor: pointer !important;
       &::before {
-        background-color: map-get($theme-colors, 'black');
-        border-radius: 8px;
-        border: none;
-        width: 20px;
-        height: 12px;
-        top: 0;
-        left: 0;
+        background-color: map-get($theme-colors, 'black') !important;
+        border-radius: 8px !important;
+        border: none !important;
+        width: 20px !important;
+        height: 12px !important;
+        top: 0 !important;
+        left: 0 !important;
       }
       
       &::after {
-        width: 8px;
-        height: 8px;
-        background-color: map-get($theme-colors, 'white');
-        border-radius: 50%;
-        top: 2px;
-        left: 2px;
+        width: 8px !important;
+        height: 8px !important;
+        background-color: map-get($theme-colors, 'white') !important;
+        border-radius: 50% !important;
+        top: 2px !important;
+        left: 2px !important;
       }
     }
 
     .custom-control-input ~ .custom-control-label::before {
-      box-shadow: none;
+      box-shadow: none !important;
     }
 
     .custom-control-input:checked ~ .custom-control-label::before {
-      color: #fff;
-      border-color: transparent;
-      background-color: $pink;
+      color: #fff !important;
+      border-color: transparent !important;
+      background-color: $pink !important;
     }
     
 
     .custom-control-input {
-      width: 20px;
-      height: 12px;
+      width: 20px !important;
+      height: 12px !important;
     }
 
     .custom-control-input:checked ~ .custom-control-label::after {
-      transform: translateX(0.5rem);
+      transform: translateX(0.5rem) !important;
     }
   }
 }

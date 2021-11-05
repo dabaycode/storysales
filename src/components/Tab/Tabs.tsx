@@ -5,15 +5,21 @@ import { useHistory, useParams } from 'react-router-dom';
 
 const b = block('Tabs');
 
-export type TabType = { id: string; title: string; component: React.ComponentType };
+export type TabType = {
+  id: string;
+  title: string;
+  component: React.ComponentType;
+  onClick?: () => void;
+};
 
 interface Props {
+  initialTabId?: string;
   tabs: TabType[];
 }
 
 export const Tabs: React.FunctionComponent<Props> = (props) => {
-  const { tabs } = props;
-  const [currentTabId, setCurrentTabId] = React.useState(tabs[0].id);
+  const { tabs, initialTabId } = props;
+  const [currentTabId, setCurrentTabId] = React.useState(initialTabId || tabs[0].id);
 
   const handleToggleTab = (tab: TabType['id']) => () => {
     setCurrentTabId(tab);
@@ -22,8 +28,8 @@ export const Tabs: React.FunctionComponent<Props> = (props) => {
   const params = useParams();
 
   useEffect(() => {
-    setCurrentTabId(tabs[0].id);
-  }, [params, tabs]);
+    setCurrentTabId(initialTabId || tabs[0].id);
+  }, [initialTabId, params, tabs]);
 
   return (
     <div className={b()}>
@@ -32,7 +38,13 @@ export const Tabs: React.FunctionComponent<Props> = (props) => {
           <button
             className={b('tab', { current: tab.id === currentTabId })}
             key={tab.id}
-            onClick={handleToggleTab(tab.id)}
+            onClick={() => {
+              if (tab.onClick) {
+                tab.onClick();
+              }
+
+              handleToggleTab(tab.id)();
+            }}
           >
             {tab.title}
           </button>

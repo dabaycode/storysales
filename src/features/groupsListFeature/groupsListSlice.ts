@@ -119,7 +119,7 @@ export const fetchUpdateGroup = createAsyncThunk(
 export const fetchGroupsList = createAsyncThunk(
   'groupsList/fetchGroupsList',
   async (params: { appId: string }, { dispatch }) => {
-    dispatch(groupsListSlice.actions.setStatus('pendind'));
+    dispatch(groupsListSlice.actions.setStatus('pending'));
 
     const { data } = await API.groups.getList(params);
 

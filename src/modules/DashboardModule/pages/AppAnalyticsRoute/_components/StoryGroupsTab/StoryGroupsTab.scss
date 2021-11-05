@@ -1,0 +1,66 @@
+@import "/src/variables.scss";
+
+.StoryGroupsTab {
+  padding-top: 20px;
+  
+  &__table {
+    display: grid;
+    grid-template-columns: 240px repeat(4, 1fr);
+    border-radius: 8px;
+    overflow-x: hidden;
+  }
+
+  &__tableHeader {
+    display: contents;
+  }
+
+  &__tableContent {
+    display: contents;
+  }
+
+  &__tableText {
+    font-size: 14px;
+    line-height: 17px;
+    color: map-get($theme-colors, 'black');
+    margin: 0;
+
+    &_bold {
+      font-weight: 700;
+      color: $grey-blue;
+    }
+  }
+
+  &__tableCol {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #fff;
+    border-bottom: 1px solid $blue;
+    padding: 10px 15px;
+
+    &_first {
+      justify-content: flex-start;
+    }
+
+    &_link {
+      cursor: pointer;
+    }
+  }
+
+  &__tableRow {
+    display: contents;
+
+    &:last-child {
+      .StoryGroupsTab__tableCol {
+        border: none;
+      }
+    }
+  }
+
+  &__tableGroupImg {
+    border-radius: 50%;
+    width: 24px;
+    height: 24px;
+    margin-right: 8px;
+  }
+}

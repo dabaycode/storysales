@@ -87,7 +87,7 @@ export const Datepicker = ({
   return (
     <div className={`${CLASS_NAME} ${className}`} ref={datepickerRef}>
       <FormGroup style={{ marginBottom: '0.25rem' }}>
-        <Label>{label}</Label>
+        {label && <Label>{label}</Label>}
         <div className={`${CLASS_NAME}__input`} ref={inputRef}>
           <Input
             className="box-input"
