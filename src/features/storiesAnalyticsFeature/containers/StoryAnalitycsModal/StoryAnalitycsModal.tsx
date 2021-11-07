@@ -61,8 +61,6 @@ export const StoryAnalitycsModal: React.FunctionComponent<Props> = (props) => {
     }
   };
 
-  console.log(activeWidget);
-
   return (
     <>
       {storyData ? (

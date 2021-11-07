@@ -7,15 +7,22 @@ import { useVisible } from '@hooks';
 
 const CLASS_NAME = 'Datepicker';
 
+type RangeType = {
+  from: Date;
+  to: Date;
+};
+
 type PropsType = {
   id: string;
   label: string;
   lang?: string;
-  value: Date | null;
-  withTime: boolean;
+  value: Date | RangeType | null;
+  withTime?: boolean;
   onChange: (params: { date: Date }) => void;
   theme: 'dark' | 'light';
   className?: string;
+  dropdownPosition?: 'left' | 'right';
+  type?: 'single' | 'range';
 };
 
 export const Datepicker = ({
@@ -26,9 +33,10 @@ export const Datepicker = ({
   lang = 'en',
   withTime,
   theme = 'dark',
-  className = ''
+  className = '',
+  dropdownPosition = 'right',
+  type = 'single'
 }: PropsType) => {
-  // const [isVisible, setIsVisible] = useState(false);
   const datepickerRef = useRef<HTMLInputElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const selectRef = useRef<HTMLDivElement>(null);
@@ -39,21 +47,31 @@ export const Datepicker = ({
     let formatedValue;
 
     if (value) {
-      const formatter = new Intl.DateTimeFormat(lang, {
-        year: 'numeric',
-        month: 'short',
-        day: 'numeric',
-        hour: '2-digit',
-        minute: '2-digit',
-        hour12: false
-      });
-      formatedValue = formatter.format(value);
+      if (type === 'single' && value instanceof Date) {
+        const formatter = new Intl.DateTimeFormat(lang, {
+          year: 'numeric',
+          month: 'short',
+          day: 'numeric',
+          hour: '2-digit',
+          minute: '2-digit',
+          hour12: false
+        });
+        formatedValue = formatter.format(value);
+      } else if (type === 'range') {
+        const rangeVal = value as RangeType;
+        const formatter = new Intl.DateTimeFormat(lang, {
+          month: 'short',
+          day: 'numeric',
+          hour12: false
+        });
+        formatedValue = `${formatter.format(rangeVal.from)} - ${formatter.format(rangeVal.to)}`;
+      }
     } else {
       formatedValue = 'Without date';
     }
 
     return formatedValue;
-  }, [lang, value]);
+  }, [lang, value, type]);
 
   useEffect(() => {
     document.addEventListener('click', handleOutsideClick);
@@ -79,16 +97,19 @@ export const Datepicker = ({
   const handleSelect = useCallback(
     (date) => {
       onChange(date);
-      setIsVisible(false);
+
+      if (type === 'single') {
+        setIsVisible(false);
+      }
     },
-    [onChange, setIsVisible]
+    [onChange, setIsVisible, type]
   );
 
   return (
     <div className={`${CLASS_NAME} ${className}`} ref={datepickerRef}>
       <FormGroup style={{ marginBottom: '0.25rem' }}>
         {label && <Label>{label}</Label>}
-        <div className={`${CLASS_NAME}__input`} ref={inputRef}>
+        <div className={`${CLASS_NAME}__input ${CLASS_NAME}__input_${type}`} ref={inputRef}>
           <Input
             className="box-input"
             color={theme === 'dark' ? 'black' : 'white'}
@@ -102,8 +123,11 @@ export const Datepicker = ({
         </div>
       </FormGroup>
       {isVisible && (
-        <div className={`${CLASS_NAME}__dropdown`} ref={ref}>
-          <Calendar id={id} value={value} withTime={withTime} onChange={handleSelect} />
+        <div
+          className={`${CLASS_NAME}__dropdown ${CLASS_NAME}__dropdown_${dropdownPosition}`}
+          ref={ref}
+        >
+          <Calendar id={id} type={type} value={value} withTime={withTime} onChange={handleSelect} />
         </div>
       )}
     </div>
