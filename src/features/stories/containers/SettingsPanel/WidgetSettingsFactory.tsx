@@ -21,12 +21,13 @@ import { ClickMeWidgetSettings } from '@modules/EditorModule/widgets/ClickMeWidg
 import { EmojiReactionWidgetSettings } from '@modules/EditorModule/widgets/EmojiReactionWidget';
 import { getArrayOfNumbers } from '@utils';
 import StoryTools from '../StoryTools/StoryTools';
-import './WidgetSettingsFactory.scss';
 import { SettingsInput } from '../../editorSettings/components/SettingsInput/SettingsInput';
 import { ControlGroup } from '../../editorSettings/components/ControlGroup/ControlGroup';
 import { ShapeSettings } from '../../editorSettings/settings/ShapeSettings';
 import { TextSettings } from '../../editorSettings/settings/TextSettings';
 import SkeletonSettings from './SkeletonSettings';
+
+import './WidgetSettingsFactory.scss';
 
 const b = block('WidgetSettingsFactory');
 
