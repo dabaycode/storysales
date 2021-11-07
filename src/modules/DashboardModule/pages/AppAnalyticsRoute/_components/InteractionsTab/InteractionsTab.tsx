@@ -7,7 +7,7 @@ import { useSelector } from 'react-redux';
 import { storiesAnalyticsGroupSlice, fetchAnalyticsStoriesGroup } from '@features';
 import { ErrorBoundary } from 'react-error-boundary';
 import { StoryRenderingFallback } from '@features/stories/components/StoryRenderingFallback/StoryRenderingFallback';
-import StoryPreview from '@features/stories/containers/StoryPreview/StoryPreview';
+import StoryPreview from '@features/stories/components/StoryPreview/StoryPreview';
 import { StoryAnalitycsModal } from '@features/storiesAnalyticsFeature/containers/StoryAnalitycsModal/StoryAnalitycsModal';
 import { IconChart } from '@components';
 
