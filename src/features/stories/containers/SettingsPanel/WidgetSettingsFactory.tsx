@@ -1,6 +1,7 @@
 import React from 'react';
 import block from 'bem-cn';
-import Skeleton, { SkeletonTheme } from 'react-loading-skeleton';
+import { OverlayScrollbarsComponent } from 'overlayscrollbars-react';
+import 'overlayscrollbars/css/OverlayScrollbars.css';
 import { useSelector } from 'react-redux';
 import {
   ChooseAnswerSettings,
@@ -24,6 +25,8 @@ import './WidgetSettingsFactory.scss';
 import { SettingsInput } from '../../editorSettings/components/SettingsInput/SettingsInput';
 import { ControlGroup } from '../../editorSettings/components/ControlGroup/ControlGroup';
 import { ShapeSettings } from '../../editorSettings/settings/ShapeSettings';
+import { TextSettings } from '../../editorSettings/settings/TextSettings';
+import SkeletonSettings from './SkeletonSettings';
 
 const b = block('WidgetSettingsFactory');
 
@@ -43,25 +46,9 @@ const renderWidget = (type: StoryObjectType, params: any, handleChangeParams: an
     case StoryObjectType.RECTANGLE:
       return <ShapeSettings key={key} params={params} onChange={handleChangeParams} />;
     case StoryObjectType.ELLIPSE:
-      return (
-        <ShapeWidgetDropdown
-          key={key}
-          opacities={opacities}
-          params={params}
-          onChange={handleChangeParams}
-        />
-      );
+      return <ShapeSettings key={key} params={params} onChange={handleChangeParams} />;
     case StoryObjectType.TEXT:
-      return (
-        <TextWidgetDropdown
-          fontFamilies={fontFamilies}
-          fontSizes={fontSizes}
-          key={key}
-          opacities={opacities}
-          params={params}
-          onChange={handleChangeParams}
-        />
-      );
+      return <TextSettings key={key} params={params} onChange={handleChangeParams} />;
     case StoryObjectType.SWIPE_UP:
       return (
         <SwipeUpWidgetDropdown
@@ -107,37 +94,8 @@ const WidgetSettingsFactory: React.FunctionComponent = () => {
   const state = useSelector((store: RootState) => store.stories);
 
   const story = state.stories[state.editor.selectedStory];
-
   if (!story || state.status === 'pending') {
-    return (
-      <SkeletonTheme color="#05051d" highlightColor="#0e0e2a">
-        <SettingsBox>
-          <SettingsBox.Group title={<Skeleton height={15} />}>
-            <SettingsBox.Field>
-              <Skeleton height={40} />
-            </SettingsBox.Field>
-          </SettingsBox.Group>
-          <SettingsBox.Group title={<Skeleton height={15} />}>
-            <SettingsBox.Field>
-              <Skeleton height={40} />
-            </SettingsBox.Field>
-          </SettingsBox.Group>
-          <SettingsBox.Group title={<Skeleton height={15} />}>
-            <SettingsBox.Field>
-              <Skeleton height={40} />
-            </SettingsBox.Field>
-          </SettingsBox.Group>
-          <SettingsBox.Group title={<Skeleton height={15} />}>
-            <SettingsBox.Field>
-              <Skeleton height={40} />
-            </SettingsBox.Field>
-            <SettingsBox.Field>
-              <Skeleton height={40} />
-            </SettingsBox.Field>
-          </SettingsBox.Group>
-        </SettingsBox>
-      </SkeletonTheme>
-    );
+    return <SkeletonSettings />;
   }
 
   const selectedObject = story.widgets.find(({ id }) => id === state.editor.selectedWidget);

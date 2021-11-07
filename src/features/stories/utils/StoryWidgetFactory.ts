@@ -92,6 +92,7 @@ class StoryWidgetFactory {
     text: 'Your text',
     fontFamily: 'Arial',
     fontSize: 16,
+    fontStyle: 'medium-normal',
     align: 'left',
     color: { type: 'color', value: '#000000' },
     withFill: false,
