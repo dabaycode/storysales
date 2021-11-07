@@ -69,45 +69,55 @@ export const InteractionsTab = () => {
                 </a>
               </div>
 
-              <div className={b('stories')}>
-                {[...groupData.stories]
-                  .sort((storyA, storyB) => (storyA.position < storyB.position ? -1 : 1))
-                  .map((story) => (
-                    <div className={b('story')} key={story.id}>
-                      <ErrorBoundary FallbackComponent={StoryRenderingFallback}>
-                        <StoryPreview className={b('storyScope')} dashboardVariant story={story} />
-                      </ErrorBoundary>
+              {groupData.stories.length ? (
+                <>
+                  <div className={b('stories')}>
+                    {[...groupData.stories]
+                      .sort((storyA, storyB) => (storyA.position < storyB.position ? -1 : 1))
+                      .map((story) => (
+                        <div className={b('story')} key={story.id}>
+                          <ErrorBoundary FallbackComponent={StoryRenderingFallback}>
+                            <StoryPreview
+                              className={b('storyScope')}
+                              dashboardVariant
+                              story={story}
+                            />
+                          </ErrorBoundary>
 
-                      <div className={b('storyStat')}>
-                        <div className={b('storyStatGeneral')}>
-                          <div className={b('storyStatGeneralItem')}>
-                            <p className={b('storyStatGeneralItemTitle')}>Interactions</p>
-                            <p className={b('storyStatGeneralItemNumber')}>0</p>
-                            <p className={b('storyStatGeneralItemDesc')}>actions</p>
-                          </div>
+                          <div className={b('storyStat')}>
+                            <div className={b('storyStatGeneral')}>
+                              <div className={b('storyStatGeneralItem')}>
+                                <p className={b('storyStatGeneralItemTitle')}>Interactions</p>
+                                <p className={b('storyStatGeneralItemNumber')}>0</p>
+                                <p className={b('storyStatGeneralItemDesc')}>actions</p>
+                              </div>
 
-                          <div className={b('storyStatGeneralItem')}>
-                            <p className={b('storyStatGeneralItemTitle')}>Statistics</p>
-                            <p className={b('storyStatGeneralItemNumber')}>0</p>
-                            <p className={b('storyStatGeneralItemDesc')}>views</p>
+                              <div className={b('storyStatGeneralItem')}>
+                                <p className={b('storyStatGeneralItemTitle')}>Statistics</p>
+                                <p className={b('storyStatGeneralItemNumber')}>0</p>
+                                <p className={b('storyStatGeneralItemDesc')}>views</p>
+                              </div>
+                            </div>
+
+                            <div className={b('storyStatButtonContainer')}>
+                              <button
+                                className={b('storyStatButton')}
+                                onClick={() => handleMoreOpen(story.id)}
+                              >
+                                <IconChart className={b('storyStatButtonIcon')} />
+                                <span className={b('storyStatButtonText')}>More</span>
+                              </button>
+                            </div>
                           </div>
                         </div>
+                      ))}
+                  </div>
 
-                        <div className={b('storyStatButtonContainer')}>
-                          <button
-                            className={b('storyStatButton')}
-                            onClick={() => handleMoreOpen(story.id)}
-                          >
-                            <IconChart className={b('storyStatButtonIcon')} />
-                            <span className={b('storyStatButtonText')}>More</span>
-                          </button>
-                        </div>
-                      </div>
-                    </div>
-                  ))}
-              </div>
-
-              <StoryAnalitycsModal isOpen={isMoreOpen} onClose={handleMoreClose} />
+                  <StoryAnalitycsModal isOpen={isMoreOpen} onClose={handleMoreClose} />
+                </>
+              ) : (
+                <p style={{ paddingTop: '16px' }}>No stories to display</p>
+              )}
             </>
           ) : (
             <p>No stories to display</p>

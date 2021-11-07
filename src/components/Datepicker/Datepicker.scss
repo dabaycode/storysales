@@ -6,9 +6,19 @@
   &__dropdown {
     position: absolute;
     z-index: 2;
+
+    &_left {
+      right: 0;
+    }
   }
 
   &__icon {
     stroke: $pink ;
+  }
+
+  &__input {
+    &_range * {
+      text-transform: uppercase;
+    }
   }
 }

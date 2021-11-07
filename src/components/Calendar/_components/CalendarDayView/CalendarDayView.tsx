@@ -12,11 +12,12 @@ type PropsType = {
   onClick: any;
   index: number;
   length: number;
-  value: Date;
+  value: any;
+  type: 'single' | 'range';
 };
 
 export const CalendarDayView = memo(
-  ({ day, disabled, onClick, index, length, value }: PropsType) => {
+  ({ day, disabled, onClick, index, length, value, type }: PropsType) => {
     const isNow = useMemo(() => day.getTime() === new Date().getTime(), [day]);
 
     const handleSelect = useCallback(
@@ -30,7 +31,10 @@ export const CalendarDayView = memo(
       <button
         className={cn(`${CLASS_NAME}`, {
           [`${CLASS_NAME}--now`]: isNow,
-          [`${CLASS_NAME}-select`]: getLocale(value) === getLocale(day),
+          [`${CLASS_NAME}-select`]:
+            type === 'single'
+              ? getLocale(value) === getLocale(day)
+              : value.from <= day && value.to >= day,
           [`${CLASS_NAME}--firstup`]:
             index === 0 || (day.getDate() >= 2 && day.getDate() < 8 && day.getDay() === 1),
           [`${CLASS_NAME}--lastup`]: day.getDay() === 0 && index < 7,

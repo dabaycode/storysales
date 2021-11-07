@@ -61,8 +61,6 @@ export const StoryAnalitycsModal: React.FunctionComponent<Props> = (props) => {
     }
   };
 
-  console.log(activeWidget);
-
   return (
     <>
       {storyData ? (
@@ -83,71 +81,73 @@ export const StoryAnalitycsModal: React.FunctionComponent<Props> = (props) => {
               onKeyDown={onClose}
             />
 
-            <div className={b('widgetsStat')}>
-              <p className={b('title')}>Interactions</p>
-              <div className={b('widgetsContainer')}>
-                <Swiper
-                  centeredSlides
-                  navigation={{
-                    prevEl: navigationPrevRef.current,
-                    nextEl: navigationNextRef.current
-                  }}
-                  slidesPerView={1}
-                  onBeforeInit={(swiper) => {
-                    if (
-                      swiper &&
-                      swiper.params.navigation &&
-                      typeof swiper.params.navigation !== 'boolean'
-                    ) {
-                      swiper.params.navigation.prevEl = navigationPrevRef.current;
-                      swiper.params.navigation.nextEl = navigationNextRef.current;
-                    }
+            {widgets.length ? (
+              <div className={b('widgetsStat')}>
+                <p className={b('title')}>Interactions</p>
+                <div className={b('widgetsContainer')}>
+                  <Swiper
+                    centeredSlides
+                    navigation={{
+                      prevEl: navigationPrevRef.current,
+                      nextEl: navigationNextRef.current
+                    }}
+                    slidesPerView={1}
+                    onBeforeInit={(swiper) => {
+                      if (
+                        swiper &&
+                        swiper.params.navigation &&
+                        typeof swiper.params.navigation !== 'boolean'
+                      ) {
+                        swiper.params.navigation.prevEl = navigationPrevRef.current;
+                        swiper.params.navigation.nextEl = navigationNextRef.current;
+                      }
 
-                    swiper.navigation.update();
-                  }}
-                  onSlideChange={(swiper) => handleChangeWidget(swiper.activeIndex)}
-                >
-                  {widgets.map((widget) => (
-                    <SwiperSlide key={widget.id}>
-                      <div
-                        className={b('widget')}
-                        style={{
-                          width: `${widget.position.width}px`,
-                          height: `${widget.position.height}px`
-                        }}
-                      >
-                        {renderWidgetControl(widget.content)}
-                      </div>
-                    </SwiperSlide>
-                  ))}
-                  <button
-                    aria-label="Prev"
-                    className={b('widgetsNav', { prev: true })}
-                    ref={navigationPrevRef}
-                  />
-                  <button aria-label="Next" className={b('widgetsNav')} ref={navigationNextRef} />
-                </Swiper>
-              </div>
-
-              <div className={b('mainIndicatorContainer')}>
-                <p className={b('mainIndicatorValue')}>0</p>
-                <p className={b('mainIndecatorDesc')}>reactions</p>
-              </div>
-
-              <div className={b('statList')}>
-                <div className={b('statListItem')}>
-                  <span className={b('statListItemTitle')}>Liked</span>
-                  <span className={b('statListItemValue')}>
-                    0 <span className={b('statListItemValueAdditional')}>(100%)</span>
-                  </span>
+                      swiper.navigation.update();
+                    }}
+                    onSlideChange={(swiper) => handleChangeWidget(swiper.activeIndex)}
+                  >
+                    {widgets.map((widget) => (
+                      <SwiperSlide key={widget.id}>
+                        <div
+                          className={b('widget')}
+                          style={{
+                            width: `${widget.position.width}px`,
+                            height: `${widget.position.height}px`
+                          }}
+                        >
+                          {renderWidgetControl(widget.content)}
+                        </div>
+                      </SwiperSlide>
+                    ))}
+                    <button
+                      aria-label="Prev"
+                      className={b('widgetsNav', { prev: true })}
+                      ref={navigationPrevRef}
+                    />
+                    <button aria-label="Next" className={b('widgetsNav')} ref={navigationNextRef} />
+                  </Swiper>
                 </div>
 
-                <div className={b('statListItem')}>
-                  <span className={b('statListItemTitle')}>Don&apos;t like</span>
-                  <span className={b('statListItemValue')}>0</span>
+                <div className={b('mainIndicatorContainer')}>
+                  <p className={b('mainIndicatorValue')}>0</p>
+                  <p className={b('mainIndecatorDesc')}>reactions</p>
+                </div>
+
+                <div className={b('statList')}>
+                  <div className={b('statListItem')}>
+                    <span className={b('statListItemTitle')}>Liked</span>
+                    <span className={b('statListItemValue')}>
+                      0 <span className={b('statListItemValueAdditional')}>(100%)</span>
+                    </span>
+                  </div>
+
+                  <div className={b('statListItem')}>
+                    <span className={b('statListItemTitle')}>Don&apos;t like</span>
+                    <span className={b('statListItemValue')}>0</span>
+                  </div>
                 </div>
               </div>
-            </div>
+            ) : null}
 
             <div className={b('storyStat')}>
               <p className={b('title')}>Statistics</p>

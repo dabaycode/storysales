@@ -1,4 +1,4 @@
-import React, { useMemo, useCallback } from 'react';
+import React, { useMemo, useCallback, useState, useEffect } from 'react';
 import block from 'bem-cn';
 import { Link, useParams, useHistory } from 'react-router-dom';
 import { RootState, useAppDispatch } from '@store';
@@ -55,7 +55,44 @@ export const AppAnalyticsRoute: React.FunctionComponent<Props> = (props) => {
     [handleInteractionsAnalitycsTabClick, handleStoryGroupsAnalitycsTabClick]
   );
 
-  const handleChangeDate = () => {};
+  type RangeType = {
+    from: Date;
+    to: Date;
+  };
+
+  const [isFromChoosen, setIsFromChoosen] = useState<boolean>(false);
+
+  const [range, setRange] = useState<RangeType>({
+    from: new Date(),
+    to: new Date()
+  });
+
+  useEffect(() => {
+    const date = new Date();
+    const firstDay = new Date(date.getFullYear(), date.getMonth(), 1);
+    const lastDay = new Date(date.getFullYear(), date.getMonth() + 1, 0);
+
+    setRange({
+      from: firstDay,
+      to: lastDay
+    });
+  }, []);
+
+  const handleChangeDate = (date: any) => {
+    const newDate = new Date(date.value);
+
+    if (isFromChoosen) {
+      if (newDate >= range.from) {
+        setRange((prevState) => ({ ...prevState, to: newDate }));
+        setIsFromChoosen(false);
+      } else {
+        setRange((prevState) => ({ ...prevState, from: newDate }));
+      }
+    } else {
+      setRange({ from: newDate, to: newDate });
+      setIsFromChoosen(true);
+    }
+  };
 
   return (
     <div className={b()}>
@@ -65,11 +102,12 @@ export const AppAnalyticsRoute: React.FunctionComponent<Props> = (props) => {
 
           <div className={b('headerDateRange')}>
             <Datepicker
+              dropdownPosition="left"
               id="TimerWidgetSettings"
               label=""
               theme="dark"
-              value={new Date()}
-              withTime
+              type="range"
+              value={range}
               onChange={handleChangeDate}
             />
           </div>

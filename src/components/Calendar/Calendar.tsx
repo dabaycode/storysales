@@ -17,10 +17,11 @@ type PropsType = {
   onChange: any;
   value: any;
   withTime?: boolean;
+  type: 'single' | 'range';
 };
 
 export const Calendar = memo(
-  ({ disabled = false, id, lang = 'en', onChange, value, withTime = false }: PropsType) => {
+  ({ disabled = false, id, lang = 'en', onChange, value, withTime = false, type }: PropsType) => {
     const [getDate, setDate] = useState(new Date());
     const now = new Date();
     now.setHours(0, 0, 0, 0);
@@ -117,6 +118,7 @@ export const Calendar = memo(
                 index={index}
                 key={String(day)}
                 length={allDaysInMonth.length}
+                type={type}
                 value={value}
                 onClick={onChange}
               />
