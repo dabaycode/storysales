@@ -10,9 +10,7 @@
   }
 
   &_dashboardVariant {
-    @media screen and (max-height: 800px) {
-      transform: scale(0.6667, 0.67) translate(-97px, -171px);
-    }
+    transform: scale(0.6667, 0.67) translate(-97px, -171px);
   }
 
   &__widget {
