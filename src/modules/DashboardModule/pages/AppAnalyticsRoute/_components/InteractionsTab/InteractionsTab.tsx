@@ -21,6 +21,8 @@ export const InteractionsTab = () => {
   const groupData = useSelector((store: RootState) => store.storiesAnalyticsGroup.data);
   const loadStatus = useSelector((store: RootState) => store.storiesAnalyticsGroup.status);
 
+  const groups = useSelector((store: RootState) => store.groupsList.groups);
+
   const [isMoreOpen, setMoreOpen] = useState<boolean>(false);
 
   const handleMoreOpen = (storyId: string) => {
@@ -62,11 +64,18 @@ export const InteractionsTab = () => {
                   All
                 </Link>
 
-                <a className={b('controlItem')}>
-                  <img className={b('groupImg')} src={groupData.image} />
-
-                  <p className={b('groupTitle')}>{groupData.title}</p>
-                </a>
+                {groups.map((group) => (
+                  <Link
+                    className={b('controlItem', {
+                      border: group.id === groupData.id ? 'pink' : 'none',
+                      marginRight: true
+                    })}
+                    to={`/dashboard/${appId}/analytics/${group.id}`}
+                  >
+                    <img className={b('groupImg')} src={group.image} />
+                    <p className={b('groupTitle')}>{group.title}</p>
+                  </Link>
+                ))}
               </div>
 
               {groupData.stories.length ? (
