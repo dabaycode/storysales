@@ -29,7 +29,7 @@
     }
 
     &_slider {
-      transform: translateY(1px);
+      transform: translateX(-50%) translateY(1px);
     }
   }
 
@@ -37,13 +37,47 @@
     display: flex;
     background: #05051D;
     border-radius: 8px;
+    margin-bottom: 8px;
   }
 
   &__input input {
     text-align: center;
+
+  }
+
+  &__colorsTitle {
+    color: white;
+    font-weight: 500;
+    text-transform: uppercase;
+    font-size: 12px;
+    line-height: 15px;
+    margin-bottom: 10px;
+  }
+
+  &__inputItem {
+    background: transparent;
+    outline: none;
+    box-shadow: none;
+    width: 100%;
+    border: none;
+    color: white;
+    font-size: 12px;
+    line-height: 15px;
+    border-right: 1px solid #18182E;
+
+    &_wide {
+      min-width: 50px;
+    }
+
+    &:last-child {
+      border-right: none;
+    }
+    
   }
 
   &__mode {
+    display: flex;
+    align-items: center;
     padding: 10px;
     border: none;
     background: none;
@@ -52,4 +86,37 @@
     color: white;
     border-right: 1px solid #18182E;
   } 
+
+  &__colors {
+    margin-right: -7px;
+  }
+
+  &__modeVal {
+    margin-right: 6px;
+  }
+
+  &__modeValIcon {
+    fill: #AFAFAF;
+  }
+
+  &__colorsWrapper {
+    .simplebar-content {
+      display: grid;
+      gap: 7px;
+      grid-template-columns: repeat(8, 20px);
+    }
+
+    .simplebar-track.simplebar-vertical {
+      width: 8px;
+    }
+
+    .simplebar-scrollbar:before {
+      background: #474764;
+      border-radius: 10px;
+    }
+
+    .simplebar-content:after, .simplebar-content:before {
+      display: none;
+    }
+  }
 }

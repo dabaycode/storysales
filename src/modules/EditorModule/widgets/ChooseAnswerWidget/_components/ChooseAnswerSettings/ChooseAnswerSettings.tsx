@@ -67,37 +67,34 @@ export const ChooseAnswerSettings: React.FunctionComponent<Props> = (props) => {
   };
 
   return (
-    <SettingsBox>
-      <div className={b()}>
-        <div className={b('row')}>
-          <SwitchButton
-            className={b('withBorder').toString()}
-            color="black"
-            id="markCorrectAnswer"
-            label="Mark Correct Answer"
-            name="customSwitch"
-            size="sm"
-            value={params.markCorrectAnswer}
-            onClick={handleChangeMark}
-          />
-        </div>
-        <div className={b('row')}>
-          <Input
-            className={cn('box-textarea', b('textWrapper').toString())}
-            color="black"
-            inputClassName={b('text').toString()}
-            resize="none"
-            rows={2}
-            type="textarea"
-            value={params.text}
-            onChange={handleChangeText}
-          />
-          <div className={b('colorWrapper')}>
-            <Drop control={<WidgetThemesColor color={params.color} hasDarkBackground />}>
-              <WidgetThemes selectedColor={params.color} onChange={handleChangeColor} />
-            </Drop>
-          </div>
-        </div>
+    <>
+      {/* <SettingsBox.Group title="CORRECT ANSWER">
+        <SwitchButton
+          className={b('withBorder').toString()}
+          color="black"
+          id="markCorrectAnswer"
+          label="Mark Correct Answer"
+          name="customSwitch"
+          size="sm"
+          value={params.markCorrectAnswer}
+          onClick={handleChangeMark}
+        />
+      </SettingsBox.Group> */}
+
+      <SettingsBox.Group title="Title">
+        <Input
+          className={cn('box-textarea', b('textWrapper').toString())}
+          color="black"
+          inputClassName={b('text').toString()}
+          resize="none"
+          rows={2}
+          type="textarea"
+          value={params.text}
+          onChange={handleChangeText}
+        />
+      </SettingsBox.Group>
+
+      <SettingsBox.Group title="Answers">
         <div className={b('answersList')}>
           {params.answers.map((answer) => (
             <div className={b('answerItem')} key={answer.id}>
@@ -114,16 +111,24 @@ export const ChooseAnswerSettings: React.FunctionComponent<Props> = (props) => {
                 onChange={handleChangeAnswer(answer.id)}
               />
               <button className={b('removeBtn')} onClick={handleRemoveAnswer(answer.id)}>
-                <Icon className={b('removeIcon').toString()} name="delete" />
+                <Icon className={b('remove-icon').toString()} color="#AFAFAF" name="delete" />
               </button>
             </div>
           ))}
-          <button className={b('answerItem')} onClick={handleAddAnswer}>
-            <Icon className={b('addIcon').toString()} name="add" variant="editor" />
-            <div className={b('newAnswerTitle')}>Add answer</div>
+          <button className={b('answerItem', { center: true })} onClick={handleAddAnswer}>
+            <div className={b('btn')}>
+              <Icon className={b('icon').toString()} name="add" variant="editor" />
+            </div>
+            <span className={b('addText')}>Add</span>
           </button>
         </div>
-      </div>
-    </SettingsBox>
+      </SettingsBox.Group>
+
+      <SettingsBox.Group title="Themes">
+        <Drop control={<WidgetThemesColor color={params.color} hasDarkBackground />}>
+          <WidgetThemes selectedColor={params.color} onChange={handleChangeColor} />
+        </Drop>
+      </SettingsBox.Group>
+    </>
   );
 };

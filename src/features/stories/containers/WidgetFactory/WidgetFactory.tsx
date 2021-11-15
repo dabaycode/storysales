@@ -105,9 +105,9 @@ const WidgetFactory = (props: Props) => {
     });
   };
 
-  const handleRotateStart = (e: any) => {
-    e.set(position.rotate);
-  };
+  // const handleRotateStart = (e: any) => {
+  //   // e.set(position.rotate);
+  // };
 
   return (
     <>
@@ -140,6 +140,7 @@ const WidgetFactory = (props: Props) => {
         rotatable
         rotationPosition="top"
         target={targetRef}
+        warpable
         zoom={1}
         onDrag={handleDrag}
         onDragEnd={handleDragEnd}
@@ -150,7 +151,7 @@ const WidgetFactory = (props: Props) => {
         onResize={handleResize}
         onResizeStart={handleResizeStart}
         onRotate={handleRotate}
-        onRotateStart={handleRotateStart}
+        // onRotateStart={handleRotateStart}
       />
     </>
   );

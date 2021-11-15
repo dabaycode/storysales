@@ -1,12 +1,40 @@
 import React from 'react';
 import block from 'bem-cn';
 import { Alpha, Hue, Saturation, EditableInput } from 'react-color/lib/components/common';
-import { ColorChangeHandler, CustomPicker } from 'react-color';
+import { ColorChangeHandler, ColorResult, CustomPicker } from 'react-color';
+import { roundToPercent } from '@modules/EditorModule/utils';
+import SimpleBar from 'simplebar-react';
+import { Icon } from '@components';
+import { ColorExample } from '../ColorExample/ColorExample';
+import 'simplebar-react/dist/simplebar.min.css';
 import './Picker.scss';
 
 const b = block('Picker');
 
 const modes = ['hex', 'rgb', 'hsl'];
+const colorExamples = [
+  'rgba(241, 120, 205, 1)',
+  'rgba(26, 107, 232, 1)',
+  'rgba(0, 159, 232, 1)',
+  'rgba(3, 202, 107, 1)',
+  'rgba(150, 45, 119, 1)',
+  'rgba(96, 96, 96, 0.7)',
+  'rgba(97, 97, 97, 1)',
+  'rgba(255, 255, 255, 1)',
+  'rgba(215, 81, 175, 1)',
+  'rgba(208, 208, 208, 1)',
+  'rgba(67, 165, 210, 1)',
+  'rgba(138, 138, 138, 1)',
+  'rgba(112, 255, 152, 0.7)',
+  'rgba(208, 208, 208, 1)',
+  'rgba(67, 165, 210, 1)',
+  'rgba(138, 138, 138, 1)',
+  'rgba(138, 138, 138, 1)',
+  'rgba(112, 255, 152, 0.7)',
+  'rgba(208, 208, 208, 1)',
+  'rgba(67, 165, 210, 1)',
+  'rgba(138, 138, 138, 1)'
+];
 
 interface State {
   mode: string;
@@ -27,32 +55,6 @@ const alphaStyles = {
   }
 };
 
-const inputStylesSignle = {
-  input: {
-    display: 'flex',
-    padding: '10px 2px',
-    border: 'none',
-    background: 'none',
-    fontSize: '12px',
-    lineHeight: '15px',
-    color: 'white'
-  }
-};
-
-const inputStylesRgb = {
-  input: {
-    ...inputStylesSignle.input,
-    width: '45px'
-  }
-};
-
-const inputStylesHSL = {
-  input: {
-    ...inputStylesSignle.input,
-    width: '55px'
-  }
-};
-
 const CustomPointerSaturation = () => <div className={b('pointer', { saturation: true })} />;
 const CustomPointer = () => <div className={b('pointer', { slider: true })} />;
 
@@ -62,9 +64,26 @@ export const Picker = CustomPicker((props) => {
     index: 0
   });
 
-  const handleChange: ColorChangeHandler = (color) => {
-    props.onChange && props.onChange(color);
+  const handleChange = (color: any) => {
+    if (props.onChange) {
+      props.onChange(color);
+    }
   };
+
+  // const handleChangeEdit = (e: any, type: string) => {
+  //   const value = e.target.value as string;
+
+  //   if (props.onChange) {
+  //     switch (type) {
+  //       case 'hex':
+  //         break;
+  //       case 'rgb':
+  //         break;
+  //       case 'hsl':
+  //         break;
+  //     }
+  //   }
+  // };
 
   const handleToggleMode = () => {
     const newIndex = modes.length === state.index + 1 ? 0 : state.index + 1;
@@ -85,26 +104,80 @@ export const Picker = CustomPicker((props) => {
       </div>
       <div className={b('input')}>
         <button className={b('mode')} onClick={handleToggleMode}>
-          {state.mode.toUpperCase()}
+          <span className={b('modeVal')}>{state.mode.toUpperCase()}</span>
+          <Icon className={b('modeValIcon').toString()} name="chevron-down" variant="editor" />
         </button>
         {state.mode === 'hex' && (
-          <EditableInput style={inputStylesSignle} value={props.hex} onChange={handleChange} />
+          <input
+            className={b('inputItem')}
+            readOnly
+            type="text"
+            value={props.hex?.toUpperCase()}
+            // onChange={(e) => handleChangeEdit(e, 'hex')}
+          />
         )}
         {state.mode === 'rgb' && (
           <>
-            <EditableInput style={inputStylesRgb} value={props.rgb?.r} onChange={handleChange} />
-            <EditableInput style={inputStylesRgb} value={props.rgb?.g} onChange={handleChange} />
-            <EditableInput style={inputStylesRgb} value={props.rgb?.b} onChange={handleChange} />
-            <EditableInput style={inputStylesRgb} value={props.rgb?.a} onChange={handleChange} />
+            <input className={b('inputItem')} readOnly type="text" value={props.rgb?.r} />
+            <input className={b('inputItem')} readOnly type="text" value={props.rgb?.g} />
+            <input className={b('inputItem')} readOnly type="text" value={props.rgb?.b} />
+            <input
+              className={b('inputItem', { wide: true })}
+              readOnly
+              type="text"
+              value={`${roundToPercent(props.rgb?.a)}%`}
+            />
           </>
         )}
         {state.mode === 'hsl' && (
           <>
-            <EditableInput style={inputStylesHSL} value={props.hsl?.h} onChange={handleChange} />
-            <EditableInput style={inputStylesHSL} value={props.hsl?.s} onChange={handleChange} />
-            <EditableInput style={inputStylesHSL} value={props.hsl?.l} onChange={handleChange} />
+            <input
+              className={b('inputItem')}
+              readOnly
+              type="text"
+              value={props.hsl?.h ? Math.round(props.hsl?.h) : 0}
+            />
+            <input
+              className={b('inputItem')}
+              readOnly
+              type="text"
+              value={roundToPercent(props.hsl?.s)}
+            />
+            <input
+              className={b('inputItem')}
+              readOnly
+              type="text"
+              value={roundToPercent(props.hsl?.l)}
+            />
+            <input
+              className={b('inputItem', { wide: true })}
+              readOnly
+              type="text"
+              value={`${roundToPercent(props.hsl?.a)}%`}
+            />
           </>
         )}
+      </div>
+
+      <div className={b('colors')}>
+        <p className={b('colorsTitle')}>Colors</p>
+        <div className={b('colorsWrapper')}>
+          <SimpleBar
+            classNames={{
+              scrollContent: b('colorsContainer')
+            }}
+            style={{ maxHeight: 47 }}
+          >
+            {colorExamples.map((color, index) => (
+              <ColorExample
+                color={color}
+                index={index}
+                key={`color-exp-${index}`}
+                onClick={(value) => handleChange(value)}
+              />
+            ))}
+          </SimpleBar>
+        </div>
       </div>
     </div>
   );

@@ -2,7 +2,13 @@ import React from 'react';
 import PropTypes from 'prop-types';
 
 const IconDelete = ({ className, width, height, color }) => (
-  <svg fill="none" height="18" viewBox="0 0 16 18" width="16" xmlns="http://www.w3.org/2000/svg">
+  <svg
+    className={className}
+    height="18"
+    viewBox="0 0 16 18"
+    width="16"
+    xmlns="http://www.w3.org/2000/svg"
+  >
     <path
       d="M1 4.20001H2.6H15.4"
       stroke={color}

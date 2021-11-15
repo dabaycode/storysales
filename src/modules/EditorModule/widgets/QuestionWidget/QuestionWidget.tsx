@@ -1,10 +1,6 @@
 import React from 'react';
 import { Drop } from '@custom';
-import {
-  QuestionWidgetControl,
-  QuestionWidgetControlReadOnly,
-  QuestionWidgetDropdown
-} from './_components';
+import { QuestionWidgetControl, QuestionWidgetControlReadOnly } from './_components';
 import { QuestionWidgetChangeParamsType, QuestionWidgetParamsType } from './_types';
 
 type PropsType = {
@@ -25,14 +21,6 @@ export const QuestionWidget = React.memo(
     onChange,
     onChangeParams
   }: PropsType) => {
-    if (isEditor) {
-      return (
-        <Drop control={<QuestionWidgetControl params={params} value={value} />}>
-          <QuestionWidgetDropdown params={params} onChange={onChangeParams} />
-        </Drop>
-      );
-    }
-
     if (isReadOnly) {
       return <QuestionWidgetControlReadOnly params={params} />;
     }

@@ -6,10 +6,6 @@
     align-items: center;
   }
 
-  &__color {
-
-  }
-
   &__divider {
     margin: -20px 20px;
     height: 76px;
@@ -19,55 +15,115 @@
 
   &__list {
     display: flex;
+    flex-direction: column;
   }
 
   &__item {
-    &:not(:last-child) {
-      margin-right: 12px;
-    }
-  }
-
-  &__btn {
-    position: relative;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 40px;
-    height: 40px;
+    width: 100%;
     background: #05051D;
     border-radius: 8px;
     border: none;
+    padding: 8px;
+    position: relative;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 38px;
+
+    .Drop, .Drop__toggle {
+      width: 100%;
+    }
+
+    .Drop__toggle {
+      padding: 8px !important;
+    }
+
+    &_add {
+      justify-content: center;
+      padding: 0;
+    }
+
+    &:hover {
+      .EmojiReactionWidgetSettings__remove-btn {
+        opacity: 1;
+      }
+    }
+
+    &:not(:last-child) {
+      margin-bottom: 12px;
+    }
+  }
+
+  &__itemEmoji {
+    display: flex;
+    align-items: center;
+  }
+
+  &__itemEmojiIconWrapper {
+    display: flex;
+    align-items: center;
+    margin-right: 6px;
+  }
+
+  &__itemEmojiTitle {
+    margin: 0;
+    text-transform: capitalize;
+    font-size: 12px;
+    line-height: 15px;
+    color: #AFAFAF;
   }
 
   &__icon {
     fill: white;
     opacity: 0.6;
+    width: 14px;
+    height: 14px;
+    display: block;
   }
 
   &__item:hover &__remove-btn {
     opacity: 1;
   }
 
-  &__remove-btn {
-    position: absolute;
-    right: -7px;
-    top: -7px;
+  &__btn {
+    background: transparent;
+    border: none;
+    outline: none;
+    padding: 0;
+    margin-right: 8px;
     width: 14px;
     height: 14px;
-    padding: 0;
-    margin: 0;
+    border-radius: none;
+  }
+
+  &__addText {
+    color: #AFAFAF;
+    font-size: 12px;
+    line-height: 15px;
+    text-transform: uppercase;
+  }
+
+  &__btnContainer {
+    width: 100%;
     display: flex;
-    align-items: center;
     justify-content: center;
-    background: #FF00D0;
-    border-radius: 30px;
+    align-items: center;
+  }
+
+  &__remove-btn {
+    display: flex;
+    justify-content: center;
+    background: transparent;
+    padding: 0;
+    width: 18px;
+    height: 18px;
     border: none;
     opacity: 0;
+    cursor: pointer;
   }
 
   &__remove-icon {
-    width: 8px;
-    height: 8px;
-    fill: #FFFFFF;
+    width: 14.5px;
+    height: 16px;
   }
 }

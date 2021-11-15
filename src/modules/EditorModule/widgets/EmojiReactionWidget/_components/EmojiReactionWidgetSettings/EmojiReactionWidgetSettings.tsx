@@ -40,44 +40,47 @@ export const EmojiReactionWidgetSettings: React.FunctionComponent<Props> = (prop
   };
 
   return (
-    <SettingsBox>
-      <div className={b('body')}>
-        <div className={b('color')}>
-          <Drop control={<WidgetThemesColor color={params.color} hasDarkBackground />}>
-            <WidgetThemes selectedColor={params.color} onChange={handleChangeColor} />
-          </Drop>
-        </div>
-        <div className={b('divider')} />
+    <>
+      <SettingsBox.Group title="Emoji">
         <div className={b('list')}>
           {params.emoji.map((emoji, index) => (
-            <div className={b('item')} key={index}>
-              <Drop
-                control={
-                  <button className={b('btn')}>
-                    <button className={b('remove-btn')} onClick={handleRemoveEmoji(index)}>
-                      <Icon className={b('remove-icon').toString()} name="delete" />
-                    </button>
-                    <Emoji emoji={emoji} set="apple" size={24} />
-                  </button>
-                }
-              >
-                <EmojiWidget onChange={handleChangeEmoji(index)} />
-              </Drop>
+            <div className={b('item')} key={`emoji-react-${index}`}>
+              <div className={b('itemEmoji')}>
+                <span className={b('itemEmojiIconWrapper')}>
+                  <Emoji emoji={emoji} set="apple" size={24} />
+                </span>
+                <p className={b('itemEmojiTitle')}>{emoji}</p>
+              </div>
+
+              <button className={b('remove-btn')} onClick={handleRemoveEmoji(index)}>
+                <Icon className={b('remove-icon').toString()} color="#AFAFAF" name="delete" />
+              </button>
             </div>
           ))}
-          <div className={b('item')}>
+          <div className={b('item', { add: true })}>
             <Drop
               control={
-                <button className={b('btn')}>
-                  <Icon className={b('icon').toString()} name="add" variant="editor" />
-                </button>
+                <div className={b('btnContainer')}>
+                  <button className={b('btn')}>
+                    <Icon className={b('icon').toString()} name="add" variant="editor" />
+                  </button>
+                  <span className={b('addText')}>Add</span>
+                </div>
               }
             >
               <EmojiWidget onChange={handleAddEmoji} />
             </Drop>
           </div>
         </div>
-      </div>
-    </SettingsBox>
+      </SettingsBox.Group>
+
+      <SettingsBox.Group title="THEMES">
+        <div className={b('color')}>
+          <Drop control={<WidgetThemesColor color={params.color} hasDarkBackground />}>
+            <WidgetThemes selectedColor={params.color} onChange={handleChangeColor} />
+          </Drop>
+        </div>
+      </SettingsBox.Group>
+    </>
   );
 };

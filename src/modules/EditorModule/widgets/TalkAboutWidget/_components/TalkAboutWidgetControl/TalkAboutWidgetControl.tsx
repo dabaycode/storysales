@@ -1,7 +1,7 @@
 import React from 'react';
 import block from 'bem-cn';
 import './TalkAboutWidgetControl.scss';
-import { Logo } from '@components';
+import { IconLogoCircle } from '@components/Icon';
 import { TalkAboutWidgetParamsType } from '../../_types';
 
 const b = block('TalkAboutWidgetControl');
@@ -19,7 +19,7 @@ export const TalkAboutWidgetControl: React.FunctionComponent<Props> = (props) =>
         {params.image ? (
           <img alt="" className={b('image')} src={params.image} />
         ) : (
-          <Logo className={b('image')} />
+          <IconLogoCircle className={b('image').toString()} />
         )}
       </picture>
       <div className={b('text')}>{params.text}</div>

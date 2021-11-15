@@ -1,0 +1,21 @@
+.QuestionWidgetSettings {
+    &__line {
+        display: flex;
+        flex-direction: column;
+
+    }
+
+    &__input {
+        width: 100% !important;
+        font-size: 12px !important;
+        line-height: 15px !important;
+        padding: 10px !important;
+    }
+
+    &__inputContainer {
+        margin-bottom: 12px;
+        &:last-child {
+            margin-bottom: 0;
+        }
+    }
+}

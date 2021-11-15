@@ -50,6 +50,9 @@ import IconSelectArrow from './icon-select-arrow';
 import IconDisk from './icon-disk';
 import IconEdit from './icon-edit';
 import IconUpload from './icon-upload';
+import IconLock from './icon-lock';
+import IconUploadEditor from './icon-upload-editor';
+import IconLogoCircle from './icon-logo-circle';
 
 export {
   IconGoogle,
@@ -103,5 +106,8 @@ export {
   IconCopy3,
   IconDisk,
   IconEdit,
-  IconUpload
+  IconUpload,
+  IconLock,
+  IconUploadEditor,
+  IconLogoCircle
 };

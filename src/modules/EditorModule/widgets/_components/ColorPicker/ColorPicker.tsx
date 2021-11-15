@@ -1,7 +1,8 @@
 import React, { memo } from 'react';
 import block from 'bem-cn';
 import { ColorChangeHandler } from 'react-color';
-import { renderBackgroundStyles } from '../../../utils';
+import { useVisible } from '@hooks';
+import { renderBackgroundStyles, renderColorFromRgba } from '../../../utils';
 import GradientPicker from './_components/GradientPicker/GradientPicker';
 import ImageLoader from './_components/ImageLoader/ImageLoader';
 import { Picker } from './_components/Picker/Picker';
@@ -51,12 +52,16 @@ export const ColorPicker = memo(
     light
   }: PropsType) => {
     const [currentTab, setTab] = React.useState(value.type);
-    const [open, setOpen] = React.useState(false);
 
-    const handleToggle = () => setOpen(!open);
+    const { ref, isVisible, setIsVisible } = useVisible(false);
+
+    const handleToggle = () => setIsVisible(!isVisible);
 
     const handleChangeColor: ColorChangeHandler = (params) => {
-      onChange({ type: 'color', value: params.hex });
+      onChange({
+        type: 'color',
+        value: `rgba(${params.rgb.r}, ${params.rgb.g}, ${params.rgb.b}, ${params.rgb.a})`
+      });
     };
 
     const handleChangeGradient = (gradient: GradientValue['value']) => {
@@ -81,9 +86,9 @@ export const ColorPicker = memo(
             ? `Image`
             : value.type === 'gradient'
             ? `Gradient`
-            : value.value.toUpperCase()}
+            : renderColorFromRgba(value.value).toUpperCase()}
         </button>
-        <div className={b('dropdown', { open })}>
+        <div className={b('dropdown', { open: isVisible })} ref={ref}>
           {!onlyColor && (
             <div className={b('header')}>
               <button
