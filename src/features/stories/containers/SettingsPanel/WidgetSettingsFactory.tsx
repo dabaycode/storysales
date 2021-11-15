@@ -15,8 +15,8 @@ import { RootState, useAppDispatch } from '@store';
 import { storiesSlice, StoryObjectType } from '@features';
 import { TextWidgetDropdown } from '@modules/EditorModule/widgets/TextWidget/_components';
 import { SwipeUpWidgetDropdown } from '@modules/EditorModule/widgets/SwipeUpWidget/_components';
-import { SliderWidgetDropdown } from '@modules/EditorModule/widgets/SliderWidget/_components';
-import { QuestionWidgetDropdown } from '@modules/EditorModule/widgets/QuestionWidget/_components';
+import { SliderWidgetSettings } from '@modules/EditorModule/widgets/SliderWidget/_components';
+import { QuestionWidgetSettings } from '@modules/EditorModule/widgets/QuestionWidget/_components';
 import { ClickMeWidgetSettings } from '@modules/EditorModule/widgets/ClickMeWidget/_components/ClickMeWidgetSettings';
 import { EmojiReactionWidgetSettings } from '@modules/EditorModule/widgets/EmojiReactionWidget';
 import { getArrayOfNumbers } from '@utils';
@@ -60,9 +60,9 @@ const renderWidget = (type: StoryObjectType, params: any, handleChangeParams: an
         />
       );
     case StoryObjectType.SLIDER:
-      return <SliderWidgetDropdown key={key} params={params} onChange={handleChangeParams} />;
+      return <SliderWidgetSettings key={key} params={params} onChange={handleChangeParams} />;
     case StoryObjectType.QUESTION:
-      return <QuestionWidgetDropdown key={key} params={params} onChange={handleChangeParams} />;
+      return <QuestionWidgetSettings key={key} params={params} onChange={handleChangeParams} />;
     case StoryObjectType.CLICK_ME:
       return <ClickMeWidgetSettings key={key} params={params} onChange={handleChangeParams} />;
     case StoryObjectType.TALK_ABOUT:
@@ -175,13 +175,13 @@ const WidgetSettingsFactory: React.FunctionComponent = () => {
             </ControlGroup>
           </SettingsBox.Field>
         </SettingsBox.Group>
+        {renderWidget(
+          selectedObject.content.type,
+          selectedObject.content.params,
+          handleChangeParams,
+          selectedObject.id
+        )}
       </SettingsBox>
-      {renderWidget(
-        selectedObject.content.type,
-        selectedObject.content.params,
-        handleChangeParams,
-        selectedObject.id
-      )}
     </div>
   );
 };

@@ -57,8 +57,16 @@
   }
 
   &__text {
-    width: calc(100% - 44px);
-    margin-right: 10px;
+    width: 100%;
+
+  }
+
+  &__textInput {
+    width: 100% !important;
+    font-size: 12px !important;
+    line-height: 15px !important;
+    padding: 10px !important;
+    height: 38px !important;
   }
 
   &__withBorder {

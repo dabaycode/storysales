@@ -1,3 +1,5 @@
+@import '/src/variables.scss';
+
 .storyObjectComponent {
   position: absolute;
   cursor: move;
@@ -13,8 +15,20 @@
   &__moveable {
     display: none!important;
 
+    --moveable-color: #ff00d0 !important;
+
     &_isSelected {
       display: block!important;
+    }
+
+    .moveable-control {
+      width: 7px !important;
+      height: 7px !important;
+      margin-top: -3.5px !important;
+      margin-left: -3.5px !important;
+      border-radius: 2px !important;
+      background: #fff !important;
+      border: 1px solid #ff00d0 !important;  
     }
   }
 

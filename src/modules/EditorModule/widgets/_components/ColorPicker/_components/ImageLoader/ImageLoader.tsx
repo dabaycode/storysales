@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import block from 'bem-cn';
 import { FileDrop } from 'react-file-drop';
 import { Icon } from '@components';
@@ -16,10 +16,26 @@ const ImageLoader: React.FunctionComponent<Props> = (props) => {
   const fileInputRef = React.useRef<HTMLInputElement>(null);
   const [image, setImage] = React.useState<string | null>(value);
 
-  const onFileInputChange = (event: { target: { files: any } }) => {
-    const { files } = event.target;
+  useEffect(() => {
+    setImage(value);
+  }, [value]);
+
+  const inputChangeHandler = () => {
+    if (fileInputRef.current) {
+      const files = fileInputRef.current.files;
+
+      if (files && files.length) {
+        handleFileChange(files);
+
+        fileInputRef.current.value = '';
+      }
+    }
+  };
+
+  const handleFileChange = (files: FileList) => {
     const reader = new FileReader();
     reader.readAsDataURL(files[0]);
+
     reader.onload = () => {
       if (typeof reader.result === 'string') {
         setImage(reader.result);
@@ -39,23 +55,26 @@ const ImageLoader: React.FunctionComponent<Props> = (props) => {
       {image ? (
         <div className={b('img')} style={{ backgroundImage: `url("${image}")` }}>
           <button className={b('reset')} onClick={onTargetClick}>
-            <Icon className={b('icon').toString()} name="image" variant="editor" />
+            <Icon className={b('iconEdit').toString()} name="upload" variant="editor" />
           </button>
         </div>
       ) : (
-        <FileDrop className={b('fileDrop')} onTargetClick={onTargetClick}>
-          <Icon className={b('icon').toString()} name="image" variant="editor" />
-          <div className={b('title')}>
-            Drag and Drop here or <button className={b('fileInputControl')}>Chose File</button>
+        <FileDrop className={b('fileDrop').toString()} onTargetClick={onTargetClick}>
+          <div className={b('fileDropTarget')}>
+            <Icon className={b('icon').toString()} name="image" variant="editor" />
+            <div className={b('title')}>
+              Drag and Drop here or <span className={b('fileInputControl')}>Choose File</span>
+            </div>
           </div>
         </FileDrop>
       )}
       <input
-        accept=".png, .jpg, .jpeg"
+        accept="image/jpeg,image/png,image/gif,image/webp"
         className={b('fileInput')}
+        hidden
         ref={fileInputRef}
         type="file"
-        onChange={onFileInputChange}
+        onChange={inputChangeHandler}
       />
     </div>
   );

@@ -16,7 +16,7 @@ export const ControlGroup: React.FC<Props> = (props) => {
   return (
     <div className={b()}>
       <div className={b('items', { sub })}>{children}</div>
-      {lock && <Icon className={b('lockIcon').toString()} name="unlock" />}
+      {lock && <Icon className={b('lockIcon').toString()} name="lock" />}
     </div>
   );
 };

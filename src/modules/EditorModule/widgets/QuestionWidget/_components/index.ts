@@ -1,2 +1,2 @@
-export * from './QuestionWidgetDropdown';
+export * from './QuestionWidgetSettings';
 export * from './QuestionWidgetControl';

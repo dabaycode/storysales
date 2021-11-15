@@ -30,38 +30,44 @@ export const TimerWidgetSettings: React.FunctionComponent<Props> = (props) => {
   };
 
   return (
-    <SettingsBox>
-      <div className={b()}>
-        <div className={b('col')}>
-          <div className={b('line')}>
-            <Input
-              className={cn('box-textarea', b('text').toString())}
-              color="black"
-              inputClassName={b('input').toString()}
-              resize="none"
-              rows={3}
-              type="textarea"
-              value={params.text}
-              onChange={handleChangeText}
-            />
-          </div>
-          <div className={b('line')}>
-            <Datepicker
-              id="TimerWidgetSettings"
-              label=""
-              theme="dark"
-              value={new Date(params.time)}
-              withTime
-              onChange={handleChangeDate}
-            />
-          </div>
+    <>
+      <SettingsBox.Group title="title">
+        <div className={b('line')}>
+          <Input
+            className={cn('box-textarea', b('text').toString())}
+            color="black"
+            inputClassName={b('input').toString()}
+            resize="none"
+            rows={3}
+            type="textarea"
+            value={params.text}
+            onChange={handleChangeText}
+          />
         </div>
+      </SettingsBox.Group>
+
+      <SettingsBox.Group title="Finish date">
+        <div className={b('line')}>
+          <Datepicker
+            className={b('timer')}
+            dropdownPosition="left"
+            id="TimerWidgetSettings"
+            label=""
+            theme="dark"
+            value={new Date(params.time)}
+            withTime
+            onChange={handleChangeDate}
+          />
+        </div>
+      </SettingsBox.Group>
+
+      <SettingsBox.Group title="THEMES">
         <div className={b('color')}>
           <Drop control={<WidgetThemesColor color={params.color} hasDarkBackground />}>
             <WidgetThemes selectedColor={params.color} onChange={handleChangeColor} />
           </Drop>
         </div>
-      </div>
-    </SettingsBox>
+      </SettingsBox.Group>
+    </>
   );
 };

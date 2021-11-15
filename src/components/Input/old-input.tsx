@@ -22,6 +22,7 @@ type PropsType = {
   iconName?: string;
   iconPosition?: string;
   iconText?: string;
+  inputClassNameInner?: string;
   inputClassName?: string;
   invalid?: boolean;
   onChange?: (params: any) => void;
@@ -50,6 +51,7 @@ export const OldInput = forwardRef(
       iconPosition = 'left',
       iconText = '',
       inputClassName = '',
+      inputClassNameInner = '',
       invalid = false,
       size = 'md',
       type = 'text',
@@ -127,7 +129,7 @@ export const OldInput = forwardRef(
       <div className={containerClasses}>
         <InputComponent
           autoFocus={focus}
-          className={inputClasses}
+          className={`${inputClasses} ${inputClassNameInner}`}
           disabled={disabled}
           ref={ref}
           type={type}

@@ -1,4 +1,5 @@
 import hexToRgba from 'hex-to-rgba';
+import rgb2hex from 'rgb2hex';
 import { BorderType, BackgroundType } from '@features';
 import React from 'react';
 
@@ -18,16 +19,22 @@ export const renderBackgroundStyles = (background: BackgroundType, opacity?: num
     case 'color':
       return opacity ? hexToRgba(background.value, opacity / 100) : background.value;
     case 'gradient':
-      return `linear-gradient(180deg, ${hexToRgba(
-        background.value[0],
-        (opacity || 100) / 100
-      )} 0%, ${hexToRgba(background.value[1], (opacity || 100) / 100)} 100%)`;
+      return `linear-gradient(180deg, ${background.value[0]} 0%, ${background.value[1]} 100%)`;
     case 'image':
       return `center / cover url("${background.value}")`;
     default:
       return 'transparent';
   }
 };
+
+export const renderColorFromRgba = (color: string) => {
+  if (color.includes('rgba')) {
+    return rgb2hex(color).hex;
+  }
+  return color;
+};
+
+export const roundToPercent = (value?: number) => (value ? Math.round(value * 100) : 0);
 
 interface Stroke {
   strokeThickness: number;

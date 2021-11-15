@@ -37,36 +37,37 @@ export const TalkAboutWidgetSettings: React.FunctionComponent<Props> = (props) =
   };
 
   return (
-    <SettingsBox>
-      <div className={b()}>
-        <div className={b('col')}>
-          <Input
-            className={cn('box-textarea', b('textWrapper').toString())}
-            color="black"
-            inputClassName={b('input').toString()}
-            resize="none"
-            rows={4}
-            type="textarea"
-            value={params.text}
-            onChange={handleChangeText}
+    <>
+      <SettingsBox.Group title="Title">
+        <Input
+          className={cn('box-textarea', b('textWrapper').toString())}
+          color="black"
+          inputClassName={b('input').toString()}
+          resize="none"
+          rows={4}
+          type="textarea"
+          value={params.text}
+          onChange={handleChangeText}
+        />
+      </SettingsBox.Group>
+
+      <SettingsBox.Group title="Image">
+        <div className={b('line')}>
+          <DropArea
+            className={`${b('dropArea')}`}
+            currentImage={params.image}
+            handleFileChange={handleFileChange}
+            theme="dark"
           />
         </div>
-        <div className={b('col')}>
-          <div className={b('line')}>
-            <DropArea
-              className={`${b('dropArea')}`}
-              currentImage={params.image}
-              handleFileChange={handleFileChange}
-              theme="dark"
-            />
-          </div>
-          <div className={b('line')}>
-            <Drop control={<WidgetThemesColor color={params.color} hasDarkBackground />}>
-              <WidgetThemes selectedColor={params.color} onChange={handleChangeColor} />
-            </Drop>
-          </div>
+      </SettingsBox.Group>
+      <SettingsBox.Group title="THEMES">
+        <div className={b('line')}>
+          <Drop control={<WidgetThemesColor color={params.color} hasDarkBackground />}>
+            <WidgetThemes selectedColor={params.color} onChange={handleChangeColor} />
+          </Drop>
         </div>
-      </div>
-    </SettingsBox>
+      </SettingsBox.Group>
+    </>
   );
 };

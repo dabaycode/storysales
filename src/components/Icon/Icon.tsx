@@ -51,7 +51,9 @@ import {
   IconSelectArrow,
   IconDisk,
   IconEdit,
-  IconUpload
+  IconUpload,
+  IconLock,
+  IconUploadEditor
 } from './icons/index';
 
 const icons: any = {
@@ -66,6 +68,7 @@ const icons: any = {
   question: IconQuestion,
   'story-sdk': IconStorySdk,
   unlock: IconUnlock,
+  lock: IconLock,
   plus: IconPlus,
   'plus-bold': IconPlusBold,
   more: IconMore,
@@ -116,7 +119,8 @@ const editorIcons: any = {
   'chevron-down': IconChevronDown,
   'align-left': IconAlignLeft,
   'align-center': IconAlignCenter,
-  'align-right': IconAlignRight
+  'align-right': IconAlignRight,
+  upload: IconUploadEditor
   // sentiment-dissatisfied
   // sentiment-neutral
   // sentiment-satisfied
@@ -175,6 +179,7 @@ const strokeIcons: any = [
   'template',
   'token',
   'tool',
+  'lock',
   'unlock',
   'video',
   'view'
@@ -184,7 +189,7 @@ interface Props {
   name: string;
   className?: string;
   variant?: string;
-  color?: 'black' | 'white' | undefined;
+  color?: string;
 }
 
 export const Icon: React.FunctionComponent<Props> = (props) => {
@@ -214,7 +219,13 @@ export const Icon: React.FunctionComponent<Props> = (props) => {
     strokeClassName
   );
 
-  const color = props.color === 'white' ? '#ffffff' : '#05051D';
+  let color = props.color;
+
+  if (color === 'white') {
+    color = '#ffffff';
+  } else if (color === 'black') {
+    color = '#05051D';
+  }
 
   return <>{IconSVG && <IconSVG className={iconClasses} color={color} />}</>;
 };

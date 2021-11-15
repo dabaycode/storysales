@@ -17,7 +17,10 @@ const GradientPicker: React.FunctionComponent<Props> = (props) => {
 
   const handleChangeColor = React.useCallback(
     (colorParams) => {
-      setGradient({ ...gradientState, [currentColor]: colorParams.hex });
+      setGradient({
+        ...gradientState,
+        [currentColor]: `rgba(${colorParams.rgb.r}, ${colorParams.rgb.g}, ${colorParams.rgb.b}, ${colorParams.rgb.a})`
+      });
       onChange([gradientState.first, gradientState.second]);
     },
     [gradientState, currentColor, onChange]

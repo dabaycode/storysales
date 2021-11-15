@@ -16,9 +16,9 @@ const calculateTime = (time: number) => {
   const minutes = Math.floor((time / 1000 / 60) % 60);
 
   return {
-    days: days < 10 ? `0${days}` : `${days}`,
-    hours: hours < 10 ? `0${hours}` : `${hours}`,
-    minutes: minutes < 10 ? `0${minutes}` : `${minutes}`
+    days: days < 10 ? `0${days > 0 ? days : 0}` : `${days}`,
+    hours: hours < 10 ? `0${hours > 0 ? hours : 0}` : `${hours}`,
+    minutes: minutes < 10 ? `0${minutes > 0 ? minutes : 0}` : `${minutes}`
   };
 };
 

@@ -24,7 +24,6 @@ const WIDGET_THEMES_COLORS = [
 
 export const WidgetThemes = memo(({ selectedColor, onChange }: PropsType) => (
   <div className={cn(CLASS_NAME)}>
-    <div className={cn(`${CLASS_NAME}__title`)}>THEMES</div>
     <div className={cn(`${CLASS_NAME}__colors`)}>
       {WIDGET_THEMES_COLORS.map((colorName) => (
         <WidgetThemesColor
