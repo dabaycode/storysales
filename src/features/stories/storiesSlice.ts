@@ -175,7 +175,7 @@ export const fetchSaveStories = createAsyncThunk(
     const response = await Promise.all(
       params.stories.map((story) => API.stories.update({ ...params, story }))
     );
-    console.log(response);
+    // console.log(response);
     dispatch(storiesSlice.actions.setSavingStatus('saved'));
   }
 );

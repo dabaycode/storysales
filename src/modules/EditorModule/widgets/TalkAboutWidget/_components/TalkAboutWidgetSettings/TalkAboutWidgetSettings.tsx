@@ -1,9 +1,8 @@
 import React, { useCallback } from 'react';
 import block from 'bem-cn';
-import cn from 'classnames';
 import { API } from '@services';
+import { SettingsUploadImage, SettingsTextarea } from '@features/stories/editorSettings/components';
 import { Drop } from '@custom';
-import { DropArea, Input } from '@components';
 import { SettingsBox, WidgetThemes, WidgetThemesColor } from '../../../_components';
 import './TalkAboutWidgetSettings.scss';
 import { TalkAboutWidgetParamsType } from '../../_types';
@@ -17,7 +16,6 @@ interface Props {
 
 export const TalkAboutWidgetSettings: React.FunctionComponent<Props> = (props) => {
   const { params, onChange } = props;
-  const imageFiles = React.useRef<File[] | null>(null);
 
   const handleChangeColor = useCallback(
     (newColor) => {
@@ -26,11 +24,11 @@ export const TalkAboutWidgetSettings: React.FunctionComponent<Props> = (props) =
     [params, onChange]
   );
 
-  const handleChangeText = ({ value }: any) => {
+  const handleChangeText = (value: string) => {
     onChange({ ...params, text: value });
   };
 
-  const handleFileChange = (files: File[]) => {
+  const handleFileChange = (files: FileList) => {
     API.storage.create({ file: files[0] }).then(({ data }) => {
       onChange({ ...params, image: data.data.file_url });
     });
@@ -39,34 +37,16 @@ export const TalkAboutWidgetSettings: React.FunctionComponent<Props> = (props) =
   return (
     <>
       <SettingsBox.Group title="Title">
-        <Input
-          className={cn('box-textarea', b('textWrapper').toString())}
-          color="black"
-          inputClassName={b('input').toString()}
-          resize="none"
-          rows={4}
-          type="textarea"
-          value={params.text}
-          onChange={handleChangeText}
-        />
+        <SettingsTextarea value={params.text} onChange={handleChangeText} />
       </SettingsBox.Group>
 
       <SettingsBox.Group title="Image">
-        <div className={b('line')}>
-          <DropArea
-            className={`${b('dropArea')}`}
-            currentImage={params.image}
-            handleFileChange={handleFileChange}
-            theme="dark"
-          />
-        </div>
+        <SettingsUploadImage image={params.image} onChange={handleFileChange} />
       </SettingsBox.Group>
       <SettingsBox.Group title="THEMES">
-        <div className={b('line')}>
-          <Drop control={<WidgetThemesColor color={params.color} hasDarkBackground />}>
-            <WidgetThemes selectedColor={params.color} onChange={handleChangeColor} />
-          </Drop>
-        </div>
+        <Drop control={<WidgetThemesColor color={params.color} hasDarkBackground />}>
+          <WidgetThemes selectedColor={params.color} onChange={handleChangeColor} />
+        </Drop>
       </SettingsBox.Group>
     </>
   );

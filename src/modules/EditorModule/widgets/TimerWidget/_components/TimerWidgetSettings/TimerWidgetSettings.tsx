@@ -1,6 +1,7 @@
 import React from 'react';
 import block from 'bem-cn';
 import cn from 'classnames/bind';
+import { SettingsTextarea } from '@features/stories/editorSettings/components';
 import { SettingsBox, TimerWidgetParamsType, WidgetThemes, WidgetThemesColor } from '@modules';
 import './TimerWidgetSettings.scss';
 import { Drop } from '@custom';
@@ -21,7 +22,7 @@ export const TimerWidgetSettings: React.FunctionComponent<Props> = (props) => {
     onChange({ ...params, color });
   };
 
-  const handleChangeText = ({ value }: any) => {
+  const handleChangeText = (value: string) => {
     onChange({ ...params, text: value });
   };
 
@@ -32,41 +33,26 @@ export const TimerWidgetSettings: React.FunctionComponent<Props> = (props) => {
   return (
     <>
       <SettingsBox.Group title="title">
-        <div className={b('line')}>
-          <Input
-            className={cn('box-textarea', b('text').toString())}
-            color="black"
-            inputClassName={b('input').toString()}
-            resize="none"
-            rows={3}
-            type="textarea"
-            value={params.text}
-            onChange={handleChangeText}
-          />
-        </div>
+        <SettingsTextarea value={params.text} onChange={handleChangeText} />
       </SettingsBox.Group>
 
       <SettingsBox.Group title="Finish date">
-        <div className={b('line')}>
-          <Datepicker
-            className={b('timer')}
-            dropdownPosition="left"
-            id="TimerWidgetSettings"
-            label=""
-            theme="dark"
-            value={new Date(params.time)}
-            withTime
-            onChange={handleChangeDate}
-          />
-        </div>
+        <Datepicker
+          className={b('timer')}
+          dropdownPosition="left"
+          id="TimerWidgetSettings"
+          label=""
+          theme="dark"
+          value={new Date(params.time)}
+          withTime
+          onChange={handleChangeDate}
+        />
       </SettingsBox.Group>
 
       <SettingsBox.Group title="THEMES">
-        <div className={b('color')}>
-          <Drop control={<WidgetThemesColor color={params.color} hasDarkBackground />}>
-            <WidgetThemes selectedColor={params.color} onChange={handleChangeColor} />
-          </Drop>
-        </div>
+        <Drop control={<WidgetThemesColor color={params.color} hasDarkBackground />}>
+          <WidgetThemes selectedColor={params.color} onChange={handleChangeColor} />
+        </Drop>
       </SettingsBox.Group>
     </>
   );

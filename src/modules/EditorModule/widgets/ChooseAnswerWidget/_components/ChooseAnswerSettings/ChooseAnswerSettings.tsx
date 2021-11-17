@@ -3,6 +3,7 @@ import block from 'bem-cn';
 import './ChooseAnswerSettings.scss';
 import cn from 'classnames';
 import { SettingsBox, WidgetThemes, WidgetThemesColor } from '@modules';
+import { SettingsTextarea } from '@features/stories/editorSettings/components';
 import { Icon, Input, SwitchButton } from '@components';
 import { Drop } from '@custom';
 import { ChooseAnswerParamsType } from '../../_types';
@@ -32,7 +33,7 @@ export const ChooseAnswerSettings: React.FunctionComponent<Props> = (props) => {
     onChange({ ...params, markCorrectAnswer: !params.markCorrectAnswer });
   };
 
-  const handleChangeText = ({ value }: any) => {
+  const handleChangeText = (value: string) => {
     onChange({
       ...params,
       text: value
@@ -82,16 +83,7 @@ export const ChooseAnswerSettings: React.FunctionComponent<Props> = (props) => {
       </SettingsBox.Group> */}
 
       <SettingsBox.Group title="Title">
-        <Input
-          className={cn('box-textarea', b('textWrapper').toString())}
-          color="black"
-          inputClassName={b('text').toString()}
-          resize="none"
-          rows={2}
-          type="textarea"
-          value={params.text}
-          onChange={handleChangeText}
-        />
+        <SettingsTextarea value={params.text} onChange={handleChangeText} />
       </SettingsBox.Group>
 
       <SettingsBox.Group title="Answers">

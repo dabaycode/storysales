@@ -13,15 +13,19 @@ interface Props {
 export const ClickMeWidgetControl: React.FunctionComponent<Props> = (props) => {
   const {
     fontFamily,
+    fontStyle,
+    opacity,
     fontSize,
     color,
     text,
     icon: { MaterialIcon },
     borderRadius,
+    borderOpacity,
     backgroundColor,
     borderWidth,
     borderColor,
-    hasBorder
+    hasBorder,
+    hasIcon
   } = props.params;
 
   const border = hasBorder ? `${borderWidth}px solid ${borderColor}` : 'none';
@@ -30,6 +34,7 @@ export const ClickMeWidgetControl: React.FunctionComponent<Props> = (props) => {
     <div
       className={b()}
       style={{
+        fontStyle,
         fontFamily,
         fontSize,
         color,
@@ -38,8 +43,11 @@ export const ClickMeWidgetControl: React.FunctionComponent<Props> = (props) => {
         border
       }}
     >
-      {MaterialIcon && <MaterialIcon className={b('icon').toString()} color={color} />}
-      {text}
+      {hasIcon ? (
+        <>{MaterialIcon && <MaterialIcon className={b('icon').toString()} color={color} />}</>
+      ) : null}
+
+      <span style={{ opacity: opacity / 100 }}>{text}</span>
     </div>
   );
 };

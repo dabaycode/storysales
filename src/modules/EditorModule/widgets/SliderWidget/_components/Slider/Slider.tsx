@@ -46,6 +46,7 @@ export const Slider = memo(({ value = 50, emoji, min = 0, max, onChange }: Props
   return (
     <div className={cn(CLASS_NAME)}>
       <ReactSlider
+        disabled
         max={max}
         min={min}
         renderThumb={Thumb}

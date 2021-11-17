@@ -33,6 +33,8 @@ $header-h: 58;
     max-height: calc(100vh - 58px);
     background: #18182E;
     border-left: 1px solid #05051D;
+    overflow-y: auto;
+    // @include use-dark-scroll;
   }
 
   &__content {

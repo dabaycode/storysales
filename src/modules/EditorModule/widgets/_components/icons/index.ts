@@ -9,3 +9,4 @@ export * from './RightAlignIcon';
 export * from './SwipeUpIcon';
 export * from './TextIcon';
 export * from './ThicknessIcon';
+export * from './FontSizeIcon';

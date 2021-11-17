@@ -20,12 +20,16 @@ class StoryWidgetFactory {
   protected [StoryObjectType.CLICK_ME]: ClickMeWidgetParamsType = {
     text: 'Click Me',
     fontFamily: 'Roboto',
-    fontSize: '16px',
+    fontSize: 16,
     color: '#ffffff',
+    fontStyle: 'medium-normal',
+    opacity: 100,
+    borderOpacity: 100,
+    hasIcon: true,
     borderRadius: 50,
     backgroundColor: { type: 'color', value: '#5E50B5' },
     borderWidth: 2,
-    borderColor: '',
+    borderColor: '#ffffff',
     hasBorder: false,
     url: '',
     icon: {

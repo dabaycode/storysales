@@ -23,3 +23,4 @@ export * from './InputGroup';
 export * from './Output';
 export * from './NavButton';
 export * from './CropImageModal';
+export * from './SwitchControl';

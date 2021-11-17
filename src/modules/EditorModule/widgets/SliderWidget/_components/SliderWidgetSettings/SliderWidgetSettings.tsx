@@ -1,14 +1,10 @@
 import React, { memo, useCallback } from 'react';
-import cn from 'classnames/bind';
 import { Emoji } from 'emoji-mart';
 import { SettingsBox, WidgetThemes, WidgetThemesColor, EmojiWidget } from '@modules';
+import { SettingsTextarea } from '@features/stories/editorSettings/components';
 import { Button, Input } from '@components';
 import { Drop } from '@custom';
 import { SliderWidgetParamsType } from '../../_types';
-
-import './SliderWidgetSettings.scss';
-
-const CLASS_NAME = 'SliderWidgetSettings';
 
 type PropsType = {
   params: SliderWidgetParamsType;
@@ -18,7 +14,7 @@ type PropsType = {
 export const SliderWidgetSettings = memo(
   ({ params, params: { text, color, emoji }, onChange }: PropsType) => {
     const handleChangeText = useCallback(
-      ({ value }) => {
+      (value) => {
         onChange({ ...params, text: value });
       },
       [params, onChange]
@@ -41,16 +37,7 @@ export const SliderWidgetSettings = memo(
     return (
       <>
         <SettingsBox.Group title="Title">
-          <Input
-            className={cn('box-textarea', `${CLASS_NAME}__text`)}
-            color="black"
-            inputClassName={cn(`${CLASS_NAME}__input`)}
-            resize="none"
-            rows={4}
-            type="textarea"
-            value={text}
-            onChange={handleChangeText}
-          />
+          <SettingsTextarea value={text || ''} onChange={handleChangeText} />
         </SettingsBox.Group>
 
         <SettingsBox.Group title="Emoji">

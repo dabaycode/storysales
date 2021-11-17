@@ -12,6 +12,10 @@
     font-size: 12px;
     line-height: 15px;
     text-transform: uppercase;
+
+    &_noMargin {
+      margin: 0;
+    }
   }
 
   &__group {
@@ -28,6 +32,14 @@
   &__groupContent {
     display: flex;
     flex-direction: column;
+    height: auto;
+    opacity: 1;
+
+    &_hidden {
+      height: 0;
+      opacity: 0;
+      visibility: collapse;
+    }
   }
 
   &__field {
@@ -36,6 +48,17 @@
 
     &:not(&:last-child) {
       margin-bottom: 11px;
+    }
+  }
+
+  &__switchContainer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 11px;
+
+    &_noMargin {
+      margin-bottom: 0;
     }
   }
 }

@@ -8,15 +8,20 @@ import {
   ColorPickerChangeParamsType,
   LinkIcon,
   MaterialIconsPicker,
-  ThicknessIcon
+  ThicknessIcon,
+  DropIcon,
+  FontSizeIcon
 } from '@modules';
-import { ControlGroup, SettingsInput } from '@features/stories/editorSettings/components';
-import { TextSettings } from '@features/stories/editorSettings/settings/TextSettings';
-import { SwitchButton, Input } from '@components';
-import { Select, Input as OldInput } from '@custom';
+import {
+  ControlGroup,
+  SettingsInputText,
+  SettingsSelect,
+  SettingsInput
+} from '@features/stories/editorSettings/components';
+import { FONT_FAMILIES, FONT_STYLES } from '@features/stories/editorSettings/constants';
+import { SwitchControl, Input } from '@components';
 import { ClickMeWidgetParamsType } from '../../_types';
 import './ClickMeWidgetSettings.scss';
-import { TEXT_OPTIONS } from '../../../../constants';
 
 const b = block('ClickMeWidgetSettings');
 
@@ -30,12 +35,12 @@ export const ClickMeWidgetSettings = React.memo((props: ClickMeWidgetSettingsPro
 
   const [tabIndex, setTabIndex] = React.useState(1);
 
-  const handleChange = useCallback(
-    ({ fieldName, value }) => {
-      onChange({ ...params, [fieldName]: value });
-    },
-    [params, onChange]
-  );
+  // const handleChange = useCallback(
+  //   ({ fieldName, value }) => {
+  //     onChange({ ...params, [fieldName]: value });
+  //   },
+  //   [params, onChange]
+  // );
 
   const handleChangeColor = useCallback(
     ({ fieldName, value }) => {
@@ -55,63 +60,68 @@ export const ClickMeWidgetSettings = React.memo((props: ClickMeWidgetSettingsPro
     [params, onChange]
   );
 
+  const handleChangeIcon = useCallback(() => {
+    onChange({ ...params, hasIcon: !params.hasIcon });
+  }, [params, onChange]);
+
   const handleChangeBorder = useCallback(() => {
     onChange({ ...params, hasBorder: !params.hasBorder });
   }, [params, onChange]);
 
+  const handleChange = (field: string) => (value: any) => {
+    onChange({
+      ...params,
+      [field]: value
+    });
+  };
+
   return (
     <>
       <SettingsBox.Group title="Button text">
-        <Input
-          className={b('text').toString()}
-          fieldName="text"
-          inputClassName={b('textInput').toString()}
+        <SettingsInputText
+          name="text"
           value={params.text}
-          onChange={handleChange}
+          onChange={(fieldName, value) => handleChange(fieldName)(value)}
         />
       </SettingsBox.Group>
 
       <SettingsBox.Group title="Text">
-        {/* <TextSettings
-          params={{
-            text: params.text,
-            fontSize: +params.fontSize,
-            fontFamily: params.fontFamily,
-            fontStyle: '',
-            align: 'left',
-            color: { type: 'color', value: params.color },
-            withFill: false,
-            opacity: 1
-          }}
-          onChange={handleChangeFont}
-        /> */}
+        <SettingsBox.Field>
+          <SettingsSelect
+            options={FONT_FAMILIES}
+            value={params.fontFamily}
+            onChange={handleChange('fontFamily')}
+          />
+        </SettingsBox.Field>
         <SettingsBox.Field>
           <ControlGroup sub>
-            <Select
-              buttonClassName={b('fontFamily').toString()}
-              fieldName="fontFamily"
-              options={TEXT_OPTIONS.fontFamilies}
-              selected={params.fontFamily}
-              withArrow
-              onChange={handleChangeFont}
+            <SettingsSelect
+              options={FONT_STYLES}
+              value={params.fontStyle}
+              onChange={handleChange('fontStyle')}
             />
-            <Select
-              buttonClassName={b('fontSize').toString()}
-              fieldName="fontSize"
-              options={TEXT_OPTIONS.fontSizes}
-              selected={params.fontSize}
-              withArrow
-              onChange={handleChangeFont}
+            <SettingsInput
+              icon={<FontSizeIcon />}
+              type="number"
+              value={params.fontSize}
+              onChange={handleChange('fontSize')}
             />
           </ControlGroup>
         </SettingsBox.Field>
-        <ColorPicker
-          buttonClassName={b('color').toString()}
-          fieldName="color"
-          onlyColor
-          value={{ type: 'color', value: params.color }}
-          onChange={handleChangeColor}
-        />
+        <SettingsBox.Field>
+          <ControlGroup sub>
+            <ColorPicker
+              value={{ type: 'color', value: params.color }}
+              onChange={handleChange('color')}
+            />
+            <SettingsInput
+              icon={<DropIcon />}
+              type="number"
+              value={params.opacity}
+              onChange={handleChange('opacity')}
+            />
+          </ControlGroup>
+        </SettingsBox.Field>
       </SettingsBox.Group>
 
       <SettingsBox.Group title="Button color">
@@ -123,58 +133,51 @@ export const ClickMeWidgetSettings = React.memo((props: ClickMeWidgetSettingsPro
         />
       </SettingsBox.Group>
 
-      <SettingsBox.Group title="Border">
-        <SwitchButton
-          className={b('withBorder').toString()}
-          color="black"
-          id="withBorderSwitch"
-          label="Borders"
-          name="customSwitch"
-          size="sm"
-          value={params.hasBorder}
-          onClick={handleChangeBorder}
-        />
-
-        <div className={b('border', { withBorder: params.hasBorder })}>
-          <ColorPicker
-            buttonClassName={b('color').toString()}
-            fieldName="borderColor"
-            onlyColor
-            value={{ type: 'color', value: params.borderColor }}
-            onChange={handleChangeColor}
-          />
-          <Input
-            className={b('borderWidth').toString()}
-            fieldName="borderWidth"
-            leftIcon={ThicknessIcon}
+      <SettingsBox.SwitchableGroup
+        isChecked={params.hasBorder}
+        title="Border"
+        onToggle={handleChangeBorder}
+      >
+        <SettingsBox.Field>
+          <ControlGroup sub>
+            <ColorPicker
+              value={{ type: 'color', value: params.borderColor }}
+              onChange={handleChange('borderColor')}
+            />
+            <SettingsInput
+              icon={<DropIcon />}
+              type="number"
+              value={params.borderOpacity}
+              onChange={handleChange('borderOpacity')}
+            />
+          </ControlGroup>
+        </SettingsBox.Field>
+        <SettingsBox.Field>
+          <SettingsInput
+            icon={<ThicknessIcon />}
+            postfix="px"
             type="number"
             value={params.borderWidth}
-            onChange={handleChange}
+            onChange={handleChange('borderThickness')}
           />
-          <Input
-            className={b('borderRadius').toString()}
-            fieldName="borderRadius"
-            leftIcon={BorderRadiusIcon}
-            type="number"
-            value={params.borderRadius}
-            onChange={handleChange}
-          />
-        </div>
-      </SettingsBox.Group>
+        </SettingsBox.Field>
+      </SettingsBox.SwitchableGroup>
 
-      <SettingsBox.Group title="Icon">
-        <MaterialIconsPicker fieldName="icon" value={params.icon} onChange={handleChange} />
-      </SettingsBox.Group>
+      <SettingsBox.SwitchableGroup
+        isChecked={params.hasIcon}
+        title="Icon"
+        onToggle={handleChangeIcon}
+      >
+        <MaterialIconsPicker fieldName="icon" value={params.icon} onChange={handleChange('icon')} />
+      </SettingsBox.SwitchableGroup>
 
       <SettingsBox.Group title="Link">
-        <Input
-          className={b('__textInput').toString()}
-          fieldName="url"
-          inputClassName={b('textInput').toString()}
-          leftIcon={LinkIcon}
+        <SettingsInputText
+          icon="url"
+          name="url"
           placeholder="Swipe up URL"
           value={params.url}
-          onChange={handleChange}
+          onChange={(fieldName, value) => handleChange(fieldName)(value)}
         />
       </SettingsBox.Group>
     </>
