@@ -9,11 +9,15 @@
   }
 
   &__items > .SettingsInput:not(.SettingsInput:last-child),
-  &__items > .SettingsSelect:not(.SettingsSelect:last-child) > .SettingsSelect__btn,
-  &__items > .ColorPicker:not(.ColorPicker:last-child) > .ColorPicker__button {
+  &__items > .SettingsSelect:not(.SettingsSelect:last-child) > .SettingsSelect__btn {
     border-radius: 8px 0 0 8px;
     border-right: 1px solid #18182E;
   }
+
+  &__items > .ColorPicker:not(.ColorPicker:last-child) > .ColorPicker__button {
+    border-radius: 8px 0 0 8px;
+  }
+
 
   &__items > .SettingsInput:last-child {
     border-radius: 0 8px 8px 0;

@@ -2,6 +2,7 @@ import React from 'react';
 import block from 'bem-cn';
 import './ClickMeWidgetControl.scss';
 import { renderBackgroundStyles } from '@modules/EditorModule/utils';
+import { MaterialIcon } from '@components';
 import { ClickMeWidgetParamsType } from '../../_types';
 
 const b = block('ClickMeWidgetControl');
@@ -18,7 +19,7 @@ export const ClickMeWidgetControl: React.FunctionComponent<Props> = (props) => {
     fontSize,
     color,
     text,
-    icon: { MaterialIcon },
+    icon,
     borderRadius,
     borderOpacity,
     backgroundColor,
@@ -44,10 +45,10 @@ export const ClickMeWidgetControl: React.FunctionComponent<Props> = (props) => {
       }}
     >
       {hasIcon ? (
-        <>{MaterialIcon && <MaterialIcon className={b('icon').toString()} color={color} />}</>
+        <MaterialIcon className={b('icon').toString()} color={color} name={icon.name} />
       ) : null}
 
-      <span style={{ opacity: opacity / 100 }}>{text}</span>
+      <span style={{ opacity: opacity ? +opacity / 100 : 1 }}>{text}</span>
     </div>
   );
 };

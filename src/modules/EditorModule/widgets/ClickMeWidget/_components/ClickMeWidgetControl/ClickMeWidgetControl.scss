@@ -6,8 +6,11 @@
   padding: 14px;
   box-shadow: 0 0 4px rgba(0, 0, 0, 0.15);
 
-  & > svg {
-    margin-right: 6px;
-    width: 1rem;
+  &__icon {
+    padding: 0;
+    margin-right: 9px;
+    display: flex;
+    align-self: center;
   }
+
 }

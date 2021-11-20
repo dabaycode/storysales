@@ -1,6 +1,9 @@
-import React, { memo } from 'react';
+import React, { memo, useEffect } from 'react';
 import block from 'bem-cn';
 import { ColorChangeHandler } from 'react-color';
+import { useSelector } from 'react-redux';
+import { RootState, useAppDispatch } from '@store';
+import { storiesSlice } from '@features/stories/storiesSlice';
 import { useVisible } from '@hooks';
 import { renderBackgroundStyles, renderColorFromRgba } from '../../../utils';
 import GradientPicker from './_components/GradientPicker/GradientPicker';
@@ -51,11 +54,19 @@ export const ColorPicker = memo(
     onlyColor,
     light
   }: PropsType) => {
+    const dispatch = useAppDispatch();
+    // const isOpen = useSelector((store: RootState) => store.stories.editor.isPickerOpen);
     const [currentTab, setTab] = React.useState(value.type);
 
     const { ref, isVisible, setIsVisible } = useVisible(false);
 
-    const handleToggle = () => setIsVisible(!isVisible);
+    const handleToggle = () => {
+      setIsVisible(!isVisible);
+    };
+
+    useEffect(() => {
+      dispatch(storiesSlice.actions.setIsPickerOpen(isVisible));
+    }, [isVisible, dispatch]);
 
     const handleChangeColor: ColorChangeHandler = (params) => {
       onChange({

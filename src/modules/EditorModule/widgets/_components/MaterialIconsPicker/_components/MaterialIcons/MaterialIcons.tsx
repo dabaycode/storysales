@@ -1,8 +1,8 @@
 import React, { memo, useMemo } from 'react';
 import cn from 'classnames';
-import { MATERIAL_ICONS } from '../../_constants';
-import { MaterialIcon } from './MaterialIcon';
-import { MaterialIconChangeType, MaterialIconValueType } from './_types';
+import { MaterialIcon } from '@components';
+import { MATERIAL_ICONS } from '@components/MaterialIcon/_constants';
+import { MaterialIconChangeType, MaterialIconValueType } from '@components/MaterialIcon/_types';
 import './MaterialIcons.scss';
 
 const CLASS_NAME = 'MaterialIcons';
@@ -19,7 +19,7 @@ export const MaterialIcons = memo(({ value, onChange }: PropsType) => {
     <div className={cn(CLASS_NAME)}>
       {icons.map((key) => (
         <div className={cn(`${CLASS_NAME}__icon`)}>
-          <MaterialIcon isSelected={key === value.name} key={key} name={key} onClick={onChange} />
+          <MaterialIcon key={key} name={key} onClick={onChange} />
         </div>
       ))}
     </div>

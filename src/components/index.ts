@@ -24,3 +24,4 @@ export * from './Output';
 export * from './NavButton';
 export * from './CropImageModal';
 export * from './SwitchControl';
+export * from './MaterialIcon';

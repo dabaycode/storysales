@@ -16,7 +16,6 @@ const GiphyWidgetListComponent: React.FunctionComponent<Props> = (props) => {
   const { fetchGifs, searchKey } = React.useContext(SearchContext);
 
   const handleGifClick = (gif: IGif) => {
-    console.log(gif);
     dispatch(
       storiesSlice.actions.addStoryWidget({
         id: nanoid(),

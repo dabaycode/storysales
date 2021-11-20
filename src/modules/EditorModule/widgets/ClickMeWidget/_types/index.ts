@@ -1,5 +1,5 @@
 import { BackgroundType } from '@modules';
-import { MaterialIconValueType } from '../../_components/MaterialIconsPicker/_components';
+import { MaterialIconValueType } from '@components/MaterialIcon/_types';
 
 export interface ClickMeWidgetParamsType {
   fontFamily: string;

@@ -23,7 +23,7 @@ export const TextSettings: React.FC<Props> = (props) => {
   };
 
   return (
-    <SettingsBox>
+    <>
       <SettingsBox.Group title="Title">
         <SettingsBox.Field>
           <SettingsTextarea value={params.text} onChange={handleChange('text')} />
@@ -64,6 +64,6 @@ export const TextSettings: React.FC<Props> = (props) => {
           </ControlGroup>
         </SettingsBox.Field>
       </SettingsBox.Group>
-    </SettingsBox>
+    </>
   );
 };

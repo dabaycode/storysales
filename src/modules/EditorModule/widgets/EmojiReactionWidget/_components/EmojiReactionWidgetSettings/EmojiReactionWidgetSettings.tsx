@@ -1,7 +1,9 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import block from 'bem-cn';
 import { Emoji, EmojiData } from 'emoji-mart';
 import { SettingsBox, EmojiWidget, WidgetThemes, WidgetThemesColor } from '@modules';
+import { storiesSlice } from '@features/stories/storiesSlice';
+import { RootState, useAppDispatch } from '@store';
 import { Drop } from '@custom';
 import { Icon } from '@components';
 import { EmojiReactionWidgetParamsType } from '../../_types';
@@ -39,6 +41,17 @@ export const EmojiReactionWidgetSettings: React.FunctionComponent<Props> = (prop
     onChange({ ...params, emoji: [...params.emoji, emoji.id || emoji.name] });
   };
 
+  const dispatch = useAppDispatch();
+  const [isEmojiOpen, setEmojiOpen] = useState<boolean>(false);
+
+  const handleDropOpen = (isOpen: boolean) => {
+    setEmojiOpen(isOpen);
+  };
+
+  useEffect(() => {
+    dispatch(storiesSlice.actions.setIsPickerOpen(isEmojiOpen));
+  }, [isEmojiOpen, dispatch]);
+
   return (
     <>
       <SettingsBox.Group title="Emoji">
@@ -67,6 +80,7 @@ export const EmojiReactionWidgetSettings: React.FunctionComponent<Props> = (prop
                   <span className={b('addText')}>Add</span>
                 </div>
               }
+              handleOpen={handleDropOpen}
             >
               <EmojiWidget onChange={handleAddEmoji} />
             </Drop>

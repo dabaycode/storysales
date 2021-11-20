@@ -18,8 +18,15 @@ export const ShapeSettings: React.FC<Props> = (props) => {
     });
   };
 
+  const handleChangeBorder = () => {
+    onChange({
+      ...params,
+      hasBorder: !params.hasBorder
+    });
+  };
+
   return (
-    <SettingsBox>
+    <>
       <SettingsBox.Group title="FILL">
         <SettingsBox.Field>
           <ControlGroup sub>
@@ -33,7 +40,11 @@ export const ShapeSettings: React.FC<Props> = (props) => {
           </ControlGroup>
         </SettingsBox.Field>
       </SettingsBox.Group>
-      <SettingsBox.CollapsibleGroup title="border" onToggle={() => {}}>
+      <SettingsBox.SwitchableGroup
+        isChecked={params.hasBorder}
+        title="border"
+        onToggle={handleChangeBorder}
+      >
         <SettingsBox.Field>
           <ControlGroup sub>
             <ColorPicker value={params.strokeColor} onChange={handleChange('strokeColor')} />
@@ -54,7 +65,7 @@ export const ShapeSettings: React.FC<Props> = (props) => {
             onChange={handleChange('strokeThickness')}
           />
         </SettingsBox.Field>
-      </SettingsBox.CollapsibleGroup>
-    </SettingsBox>
+      </SettingsBox.SwitchableGroup>
+    </>
   );
 };

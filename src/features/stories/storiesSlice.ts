@@ -11,7 +11,8 @@ const initialState: StoriesState = {
   editor: {
     selectedWidget: null,
     selectedStory: 'none',
-    viewSettings: false
+    viewSettings: false,
+    isPickerOpen: false
   },
   filter: 'draft',
   status: 'idle',
@@ -27,7 +28,8 @@ export const storiesSlice = createSlice({
       state.editor = {
         selectedWidget: null,
         selectedStory: action.payload[0].id,
-        viewSettings: false
+        viewSettings: false,
+        isPickerOpen: false
       };
       state.status = 'loaded';
       state.savingStatus = 'saved';
@@ -101,6 +103,9 @@ export const storiesSlice = createSlice({
     },
     viewWidgetSettings(state, action: PayloadAction<boolean>) {
       state.editor.viewSettings = action.payload;
+    },
+    setIsPickerOpen(state, action: PayloadAction<boolean>) {
+      state.editor.isPickerOpen = action.payload;
     }
   }
 });

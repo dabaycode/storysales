@@ -16,9 +16,11 @@ $header-h: 58;
 
   &__main {
     display: grid;
-    grid-template-columns: max-content 1fr #{$settings-sidebar-w}px;
+    grid-template-columns: max-content 1fr;
     height: calc(100vh - #{$header-h}px);
     width: 100%;
+    padding-right: 240px;
+    position: relative;
   }
 
   &__header {
@@ -28,13 +30,30 @@ $header-h: 58;
   }
 
   &__settings {
-    width: 100%;
-    height: calc(100vh - 58px);
-    max-height: calc(100vh - 58px);
-    background: #18182E;
-    border-left: 1px solid #05051D;
-    overflow-y: auto;
+    width: 240px;
+    // height: 140%;
+    // height: calc(100vh - 58px);
+    // max-height: calc(100vh - 58px);
+    // background: #18182E;
+    // border-left: 1px solid #05051D;
+    // overflow-y: auto;
     // @include use-dark-scroll;
+  }
+
+  &__settingsContainer {
+    width: 240px;
+    height: calc(100vh - 58px);
+    position: absolute;
+    top: 0;
+    right: 0;
+    display: flex;
+    justify-content: flex-end;
+    overflow-y: auto;
+    //@include use-dark-scroll;
+
+    &_pickerOpen {
+      width: 500px;
+    }
   }
 
   &__content {

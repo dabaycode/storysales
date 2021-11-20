@@ -1,6 +1,8 @@
-import React, { memo, useCallback } from 'react';
+import React, { memo, useCallback, useState, useEffect } from 'react';
 import { Emoji } from 'emoji-mart';
 import { SettingsBox, WidgetThemes, WidgetThemesColor, EmojiWidget } from '@modules';
+import { storiesSlice } from '@features/stories/storiesSlice';
+import { RootState, useAppDispatch } from '@store';
 import { SettingsTextarea } from '@features/stories/editorSettings/components';
 import { Button, Input } from '@components';
 import { Drop } from '@custom';
@@ -34,6 +36,17 @@ export const SliderWidgetSettings = memo(
       [params, onChange]
     );
 
+    const dispatch = useAppDispatch();
+    const [isEmojiOpen, setEmojiOpen] = useState<boolean>(false);
+
+    const handleDropOpen = (isOpen: boolean) => {
+      setEmojiOpen(isOpen);
+    };
+
+    useEffect(() => {
+      dispatch(storiesSlice.actions.setIsPickerOpen(isEmojiOpen));
+    }, [isEmojiOpen, dispatch]);
+
     return (
       <>
         <SettingsBox.Group title="Title">
@@ -47,6 +60,7 @@ export const SliderWidgetSettings = memo(
                 <Emoji emoji={emoji} set="apple" size={24} />
               </Button>
             }
+            handleOpen={handleDropOpen}
           >
             <EmojiWidget selectedEmoji={emoji} onChange={handleChangeEmoji} />
           </Drop>

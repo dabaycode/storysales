@@ -15,11 +15,12 @@ export const RectangleWidgetControl = memo((props: PropsType) => {
     fillOpacity,
     strokeThickness,
     strokeColor,
-    strokeOpacity
+    strokeOpacity,
+    hasBorder
   } = props.params;
 
   const styles = {
-    padding: `${strokeThickness}px`,
+    padding: `${hasBorder ? strokeThickness : 0}px`,
     background: renderBackgroundStyles(strokeColor, strokeOpacity),
     borderRadius: `${fillBorderRadius}px`
   };

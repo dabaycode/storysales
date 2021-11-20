@@ -12,7 +12,6 @@ import {
 import { useAppDispatch } from '@store';
 import { storiesSlice, StoryObjectType, WidgetType } from '@features';
 import StoryWidgetFactory from '../../../../../../../features/stories/utils/StoryWidgetFactory';
-import { ShareLineIcon } from '../../../../../widgets/_components/MaterialIconsPicker/_components/MaterialIcons/icons';
 import { EmojiReactionWidgetControl } from '../../../../../widgets/EmojiReactionWidget';
 import { WidgetItem, WidgetList } from './WidgetList/WidgetList';
 
@@ -97,8 +96,7 @@ export const EditorWidgetsTab = () => {
             hasIcon: true,
             url: '',
             icon: {
-              name: 'share',
-              MaterialIcon: ShareLineIcon
+              name: 'ShareLineIcon'
             }
           }}
         />

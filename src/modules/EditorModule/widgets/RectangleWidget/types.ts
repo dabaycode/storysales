@@ -7,4 +7,5 @@ export interface RectangleWidgetParamsType {
   strokeThickness: number;
   strokeColor: BorderType;
   strokeOpacity: number;
+  hasBorder: boolean;
 }

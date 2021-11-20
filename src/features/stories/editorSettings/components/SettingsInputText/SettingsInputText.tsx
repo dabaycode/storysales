@@ -27,11 +27,11 @@ export const SettingsInputText: React.FC<Props> = ({
   };
 
   return (
-    <div className={b()}>
+    <div className={`${b()} ${className || ''}`}>
       {icon ? <Icon className={b('icon').toString()} name={icon} /> : null}
 
       <input
-        className={`${b('input', { icon: !!icon })} ${className || ''}`}
+        className={`${b('input', { icon: !!icon })}`}
         name={name}
         placeholder={placeholder || ''}
         type="text"

@@ -1,7 +1,7 @@
 import React, { memo } from 'react';
 import { Drop } from '@custom';
 import { ReadOnlyWidgetControl, SwipeUpIcon } from '../_components';
-import { SwipeUpWidgetControl, SwipeUpWidgetDropdown } from './_components';
+import { SwipeUpWidgetControl, SwipeUpWidgetSettings } from './_components';
 import { SwipeUpWidgetParamsType } from './_types';
 
 // const CLASS_NAME = 'SwipeUpWidget';
@@ -27,11 +27,7 @@ export const SwipeUpWidget = memo(
     if (isEditor) {
       return (
         <Drop control={<SwipeUpWidgetControl params={params} />}>
-          <SwipeUpWidgetDropdown
-            fontFamilies={fontFamilies}
-            params={params}
-            onChange={onChangeParams}
-          />
+          <SwipeUpWidgetSettings params={params} onChange={onChangeParams} />
         </Drop>
       );
     }

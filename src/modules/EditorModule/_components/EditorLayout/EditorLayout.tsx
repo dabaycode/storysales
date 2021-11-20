@@ -1,24 +1,32 @@
 import React from 'react';
 import block from 'bem-cn';
+import { useSelector } from 'react-redux';
+import { RootState } from '@store';
 import WidgetSettingsFactory from '../../../../features/stories/containers/SettingsPanel/WidgetSettingsFactory';
 import { EditorHeader, EditorSidebar } from './_components';
 import './EditorLayout.scss';
 
 const b = block('EditorLayout');
 
-export const EditorLayout: React.FC = ({ children }) => (
-  <div className={b()}>
-    <div className={b('header')}>
-      <EditorHeader />
+export const EditorLayout: React.FC = ({ children }) => {
+  const isPickerOpen = useSelector((store: RootState) => store.stories.editor.isPickerOpen);
+
+  return (
+    <div className={b()}>
+      <div className={b('header')}>
+        <EditorHeader />
+      </div>
+      <main className={b('main')}>
+        <div className={b('sidebar')}>
+          <EditorSidebar />
+        </div>
+        <div className={b('content')}>{children}</div>
+        <div className={b('settingsContainer', { pickerOpen: isPickerOpen })}>
+          <div className={b('settings')}>
+            <WidgetSettingsFactory />
+          </div>
+        </div>
+      </main>
     </div>
-    <main className={b('main')}>
-      <div className={b('sidebar')}>
-        <EditorSidebar />
-      </div>
-      <div className={b('content')}>{children}</div>
-      <div className={b('settings')}>
-        <WidgetSettingsFactory />
-      </div>
-    </main>
-  </div>
-);
+  );
+};

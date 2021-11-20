@@ -14,7 +14,7 @@ import {
 import { RootState, useAppDispatch } from '@store';
 import { storiesSlice, StoryObjectType } from '@features';
 import { TextWidgetDropdown } from '@modules/EditorModule/widgets/TextWidget/_components';
-import { SwipeUpWidgetDropdown } from '@modules/EditorModule/widgets/SwipeUpWidget/_components';
+import { SwipeUpWidgetSettings } from '@modules/EditorModule/widgets/SwipeUpWidget/_components';
 import { SliderWidgetSettings } from '@modules/EditorModule/widgets/SliderWidget/_components';
 import { QuestionWidgetSettings } from '@modules/EditorModule/widgets/QuestionWidget/_components';
 import { ClickMeWidgetSettings } from '@modules/EditorModule/widgets/ClickMeWidget/_components/ClickMeWidgetSettings';
@@ -40,7 +40,6 @@ const opacities: Array<string> = getArrayOfNumbers({
   isStrings: true,
   postfix: '%'
 });
-const fontSizes = [8, 10, 12, 14, 16, 18, 24, 30, 36, 48, 60, 72].map((i) => ({ id: i, label: i }));
 
 const renderWidget = (type: StoryObjectType, params: any, handleChangeParams: any, key: string) => {
   switch (type) {
@@ -51,14 +50,7 @@ const renderWidget = (type: StoryObjectType, params: any, handleChangeParams: an
     case StoryObjectType.TEXT:
       return <TextSettings key={key} params={params} onChange={handleChangeParams} />;
     case StoryObjectType.SWIPE_UP:
-      return (
-        <SwipeUpWidgetDropdown
-          fontFamilies={fontFamilies}
-          key={key}
-          params={params}
-          onChange={handleChangeParams}
-        />
-      );
+      return <SwipeUpWidgetSettings key={key} params={params} onChange={handleChangeParams} />;
     case StoryObjectType.SLIDER:
       return <SliderWidgetSettings key={key} params={params} onChange={handleChangeParams} />;
     case StoryObjectType.QUESTION:

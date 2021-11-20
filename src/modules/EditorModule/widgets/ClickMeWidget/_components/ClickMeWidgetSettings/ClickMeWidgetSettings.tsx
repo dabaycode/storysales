@@ -19,7 +19,6 @@ import {
   SettingsInput
 } from '@features/stories/editorSettings/components';
 import { FONT_FAMILIES, FONT_STYLES } from '@features/stories/editorSettings/constants';
-import { SwitchControl, Input } from '@components';
 import { ClickMeWidgetParamsType } from '../../_types';
 import './ClickMeWidgetSettings.scss';
 
@@ -32,15 +31,6 @@ export interface ClickMeWidgetSettingsProps {
 
 export const ClickMeWidgetSettings = React.memo((props: ClickMeWidgetSettingsProps) => {
   const { params, onChange } = props;
-
-  const [tabIndex, setTabIndex] = React.useState(1);
-
-  // const handleChange = useCallback(
-  //   ({ fieldName, value }) => {
-  //     onChange({ ...params, [fieldName]: value });
-  //   },
-  //   [params, onChange]
-  // );
 
   const handleChangeColor = useCallback(
     ({ fieldName, value }) => {
@@ -168,7 +158,7 @@ export const ClickMeWidgetSettings = React.memo((props: ClickMeWidgetSettingsPro
         title="Icon"
         onToggle={handleChangeIcon}
       >
-        <MaterialIconsPicker fieldName="icon" value={params.icon} onChange={handleChange('icon')} />
+        <MaterialIconsPicker value={params.icon} onChange={handleChange('icon')} />
       </SettingsBox.SwitchableGroup>
 
       <SettingsBox.Group title="Link">

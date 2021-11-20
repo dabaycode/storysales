@@ -2,6 +2,10 @@
   display: flex;
   width: 100%;
   flex-direction: column;
+  background: #18182E;
+  border-left: 1px solid #05051D;
+  padding-bottom: 150px;
+  min-height: calc(100vh - 58px);
 
   &__title {
     display: flex;

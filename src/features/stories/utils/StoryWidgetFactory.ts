@@ -1,5 +1,4 @@
 import { nanoid } from 'nanoid';
-import { ShareLineIcon } from '@modules/EditorModule/widgets/_components/MaterialIconsPicker/_components/MaterialIcons/icons';
 import { EllipseWidgetParamsType, RectangleWidgetParamsType } from '@modules';
 import { ClickMeWidgetParamsType } from '@modules/EditorModule/widgets/ClickMeWidget/_types';
 import { TextWidgetParamsType } from '@modules/EditorModule/widgets/TextWidget/_types';
@@ -33,8 +32,7 @@ class StoryWidgetFactory {
     hasBorder: false,
     url: '',
     icon: {
-      name: 'share',
-      MaterialIcon: ShareLineIcon
+      name: 'ShareLineIcon'
     }
   };
 
@@ -43,7 +41,8 @@ class StoryWidgetFactory {
     fillOpacity: 100,
     strokeThickness: 3,
     strokeColor: { type: 'color', value: '#FFFFFF' },
-    strokeOpacity: 100
+    strokeOpacity: 100,
+    hasBorder: false
   };
 
   protected [StoryObjectType.EMOJI_REACTION] = {
@@ -64,7 +63,8 @@ class StoryWidgetFactory {
     fillOpacity: 100,
     strokeThickness: 3,
     strokeColor: { type: 'color', value: '#FFFFFF' },
-    strokeOpacity: 100
+    strokeOpacity: 100,
+    hasBorder: false
   };
 
   protected [StoryObjectType.SLIDER] = {
@@ -79,10 +79,11 @@ class StoryWidgetFactory {
     fontFamily: 'Arial',
     fontSize: 14,
     color: '#000000',
-    url: 'https://example.com',
+    opacity: 100,
+    fontStyle: 'medium-normal',
+    url: '',
     icon: {
-      name: 'share',
-      MaterialIcon: ShareLineIcon
+      name: 'ShareLineIcon'
     }
   };
 
