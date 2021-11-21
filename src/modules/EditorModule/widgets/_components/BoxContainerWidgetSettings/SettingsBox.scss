@@ -50,6 +50,12 @@
     width: 100%;
     line-height: 0;
 
+    &_separate {
+      display: grid;
+      grid-template-columns: repeat(2, 88px);
+      gap: 8px;
+    }
+
     &:not(&:last-child) {
       margin-bottom: 11px;
     }

@@ -45,7 +45,9 @@ export class SettingsBox extends React.Component {
     </div>
   );
 
-  static Field: React.FC = ({ children }) => <div className={b('field')}>{children}</div>;
+  static Field: React.FC<{ separate?: boolean }> = (props) => (
+    <div className={b('field', { separate: props.separate })}>{props.children}</div>
+  );
 
   render() {
     return <div className={b()}>{this.props.children}</div>;

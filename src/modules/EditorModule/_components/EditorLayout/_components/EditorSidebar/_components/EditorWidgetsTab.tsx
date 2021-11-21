@@ -11,7 +11,7 @@ import {
 } from '@modules';
 import { useAppDispatch } from '@store';
 import { storiesSlice, StoryObjectType, WidgetType } from '@features';
-import StoryWidgetFactory from '../../../../../../../features/stories/utils/StoryWidgetFactory';
+import StoryWidgetFactory from '@features/stories/utils/StoryWidgetFactory';
 import { EmojiReactionWidgetControl } from '../../../../../widgets/EmojiReactionWidget';
 import { WidgetItem, WidgetList } from './WidgetList/WidgetList';
 

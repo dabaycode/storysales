@@ -6,6 +6,7 @@ export type ShapeWidgetParamsType = {
   fillBorderRadius?: number;
   fillOpacity: number;
   strokeThickness: number;
+  widgetOpacity: number;
   strokeColor: BorderType;
   strokeOpacity: number;
   hasBorder: boolean;

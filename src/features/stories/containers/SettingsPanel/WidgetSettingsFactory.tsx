@@ -6,24 +6,20 @@ import { useSelector } from 'react-redux';
 import {
   ChooseAnswerSettings,
   SettingsBox,
-  ShapeWidgetDropdown,
   ShapeWidgetParamsType,
   TalkAboutWidgetSettings,
   TimerWidgetSettings
 } from '@modules';
 import { RootState, useAppDispatch } from '@store';
-import { storiesSlice, StoryObjectType } from '@features';
-import { TextWidgetDropdown } from '@modules/EditorModule/widgets/TextWidget/_components';
+import { storiesSlice, StoryObjectType, WidgetPositionType } from '@features';
 import { SwipeUpWidgetSettings } from '@modules/EditorModule/widgets/SwipeUpWidget/_components';
+import { ReactangleWidgetSettings } from '@modules/EditorModule/widgets/RectangleWidget/_components';
+import { EllipseWidgetSettings } from '@modules/EditorModule/widgets/EllipseWidget/_components';
 import { SliderWidgetSettings } from '@modules/EditorModule/widgets/SliderWidget/_components';
 import { QuestionWidgetSettings } from '@modules/EditorModule/widgets/QuestionWidget/_components';
 import { ClickMeWidgetSettings } from '@modules/EditorModule/widgets/ClickMeWidget/_components/ClickMeWidgetSettings';
 import { EmojiReactionWidgetSettings } from '@modules/EditorModule/widgets/EmojiReactionWidget';
-import { getArrayOfNumbers } from '@utils';
 import StoryTools from '../StoryTools/StoryTools';
-import { SettingsInput } from '../../editorSettings/components/SettingsInput/SettingsInput';
-import { ControlGroup } from '../../editorSettings/components/ControlGroup/ControlGroup';
-import { ShapeSettings } from '../../editorSettings/settings/ShapeSettings';
 import { TextSettings } from '../../editorSettings/settings/TextSettings';
 import SkeletonSettings from './SkeletonSettings';
 
@@ -31,22 +27,35 @@ import './WidgetSettingsFactory.scss';
 
 const b = block('WidgetSettingsFactory');
 
-const fontFamilies = ['Roboto', 'Arial', 'Calibry', 'Imact', 'Lobster'].map((i) => ({
-  id: i,
-  label: i
-}));
-const opacities: Array<string> = getArrayOfNumbers({
-  length: 101,
-  isStrings: true,
-  postfix: '%'
-});
-
-const renderWidget = (type: StoryObjectType, params: any, handleChangeParams: any, key: string) => {
+const renderWidget = (
+  type: StoryObjectType,
+  params: any,
+  position: WidgetPositionType,
+  handleChangeParams: any,
+  handleChangePosition: any,
+  key: string
+) => {
   switch (type) {
     case StoryObjectType.RECTANGLE:
-      return <ShapeSettings key={key} params={params} onChange={handleChangeParams} />;
+      return (
+        <ReactangleWidgetSettings
+          key={key}
+          params={params}
+          position={position}
+          onChange={handleChangeParams}
+          onChangePosition={handleChangePosition}
+        />
+      );
     case StoryObjectType.ELLIPSE:
-      return <ShapeSettings key={key} params={params} onChange={handleChangeParams} />;
+      return (
+        <EllipseWidgetSettings
+          key={key}
+          params={params}
+          position={position}
+          onChange={handleChangeParams}
+          onChangePosition={handleChangePosition}
+        />
+      );
     case StoryObjectType.TEXT:
       return <TextSettings key={key} params={params} onChange={handleChangeParams} />;
     case StoryObjectType.SWIPE_UP:
@@ -70,15 +79,7 @@ const renderWidget = (type: StoryObjectType, params: any, handleChangeParams: an
     case StoryObjectType.GIPHY:
       return null;
     default:
-      return (
-        <ShapeWidgetDropdown
-          key={key}
-          opacities={opacities}
-          params={params}
-          withBorderRadius
-          onChange={handleChangeParams}
-        />
-      );
+      return null;
   }
 };
 
@@ -111,16 +112,13 @@ const WidgetSettingsFactory: React.FunctionComponent = () => {
     );
   };
 
-  const handleChangePosition = (field: string) => (value: string | number) => {
+  const handleChangePosition = (params: WidgetPositionType) => {
     dispatch(
       storiesSlice.actions.updateStoryWidget({
         widgetId: selectedObject.id,
         widget: {
           ...selectedObject,
-          position: {
-            ...selectedObject.position,
-            [field]: value
-          }
+          position: params
         }
       })
     );
@@ -129,48 +127,12 @@ const WidgetSettingsFactory: React.FunctionComponent = () => {
   return (
     <div className={b()}>
       <SettingsBox>
-        <SettingsBox.Group title="Position">
-          <SettingsBox.Field>
-            <ControlGroup>
-              <SettingsInput
-                postfix="px"
-                prefix="X"
-                type="number"
-                value={Math.round(selectedObject.position.x)}
-                onChange={handleChangePosition('x')}
-              />
-              <SettingsInput
-                postfix="px"
-                prefix="Y"
-                type="number"
-                value={Math.round(selectedObject.position.y)}
-                onChange={handleChangePosition('y')}
-              />
-            </ControlGroup>
-          </SettingsBox.Field>
-          <SettingsBox.Field>
-            <ControlGroup>
-              <SettingsInput
-                postfix="px"
-                prefix="W"
-                type="number"
-                value={selectedObject.position.width}
-                onChange={handleChangePosition('width')}
-              />
-              <SettingsInput
-                postfix="px"
-                prefix="H"
-                type="number"
-                value={selectedObject.position.height}
-                onChange={handleChangePosition('height')}
-              />
-            </ControlGroup>
-          </SettingsBox.Field>
-        </SettingsBox.Group>
         {renderWidget(
           selectedObject.content.type,
           selectedObject.content.params,
+          selectedObject.position,
           handleChangeParams,
+          handleChangePosition,
           selectedObject.id
         )}
       </SettingsBox>

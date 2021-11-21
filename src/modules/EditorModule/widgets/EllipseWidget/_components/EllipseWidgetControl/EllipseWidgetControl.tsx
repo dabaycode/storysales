@@ -14,10 +14,12 @@ export const EllipseWidgetControl = React.memo((props: PropsType) => {
     strokeThickness,
     strokeColor,
     strokeOpacity,
+    widgetOpacity,
     hasBorder
   } = props.params;
 
   const styles = {
+    opacity: widgetOpacity / 100,
     padding: `${hasBorder ? strokeThickness : 0}px`,
     background: renderBackgroundStyles(strokeColor, strokeOpacity)
   };

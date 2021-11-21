@@ -39,6 +39,7 @@ class StoryWidgetFactory {
   protected [StoryObjectType.ELLIPSE]: EllipseWidgetParamsType = {
     fillColor: { type: 'color', value: '#5E50B5' },
     fillOpacity: 100,
+    widgetOpacity: 100,
     strokeThickness: 3,
     strokeColor: { type: 'color', value: '#FFFFFF' },
     strokeOpacity: 100,
@@ -60,6 +61,7 @@ class StoryWidgetFactory {
   protected [StoryObjectType.RECTANGLE]: RectangleWidgetParamsType = {
     fillColor: { type: 'color', value: '#5E50B5' },
     fillBorderRadius: 5,
+    widgetOpacity: 100,
     fillOpacity: 100,
     strokeThickness: 3,
     strokeColor: { type: 'color', value: '#FFFFFF' },
