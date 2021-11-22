@@ -19,8 +19,9 @@ import { SliderWidgetSettings } from '@modules/EditorModule/widgets/SliderWidget
 import { QuestionWidgetSettings } from '@modules/EditorModule/widgets/QuestionWidget/_components';
 import { ClickMeWidgetSettings } from '@modules/EditorModule/widgets/ClickMeWidget/_components/ClickMeWidgetSettings';
 import { EmojiReactionWidgetSettings } from '@modules/EditorModule/widgets/EmojiReactionWidget';
+import { TextWidgetSettings } from '@modules/EditorModule/widgets/TextWidget/_components';
+import { GiphyWidgetSettings } from '@modules/EditorModule/widgets/GiphyWidget/_components/GiphyWidgetSettings';
 import StoryTools from '../StoryTools/StoryTools';
-import { TextSettings } from '../../editorSettings/settings/TextSettings';
 import SkeletonSettings from './SkeletonSettings';
 
 import './WidgetSettingsFactory.scss';
@@ -57,27 +58,105 @@ const renderWidget = (
         />
       );
     case StoryObjectType.TEXT:
-      return <TextSettings key={key} params={params} onChange={handleChangeParams} />;
+      return (
+        <TextWidgetSettings
+          key={key}
+          params={params}
+          position={position}
+          onChange={handleChangeParams}
+          onChangePosition={handleChangePosition}
+        />
+      );
     case StoryObjectType.SWIPE_UP:
-      return <SwipeUpWidgetSettings key={key} params={params} onChange={handleChangeParams} />;
+      return (
+        <SwipeUpWidgetSettings
+          key={key}
+          params={params}
+          position={position}
+          onChange={handleChangeParams}
+          onChangePosition={handleChangePosition}
+        />
+      );
     case StoryObjectType.SLIDER:
-      return <SliderWidgetSettings key={key} params={params} onChange={handleChangeParams} />;
+      return (
+        <SliderWidgetSettings
+          key={key}
+          params={params}
+          position={position}
+          onChange={handleChangeParams}
+          onChangePosition={handleChangePosition}
+        />
+      );
     case StoryObjectType.QUESTION:
-      return <QuestionWidgetSettings key={key} params={params} onChange={handleChangeParams} />;
+      return (
+        <QuestionWidgetSettings
+          key={key}
+          params={params}
+          position={position}
+          onChange={handleChangeParams}
+          onChangePosition={handleChangePosition}
+        />
+      );
     case StoryObjectType.CLICK_ME:
-      return <ClickMeWidgetSettings key={key} params={params} onChange={handleChangeParams} />;
+      return (
+        <ClickMeWidgetSettings
+          key={key}
+          params={params}
+          position={position}
+          onChange={handleChangeParams}
+          onChangePosition={handleChangePosition}
+        />
+      );
     case StoryObjectType.TALK_ABOUT:
-      return <TalkAboutWidgetSettings key={key} params={params} onChange={handleChangeParams} />;
+      return (
+        <TalkAboutWidgetSettings
+          key={key}
+          params={params}
+          position={position}
+          onChange={handleChangeParams}
+          onChangePosition={handleChangePosition}
+        />
+      );
     case StoryObjectType.EMOJI_REACTION:
       return (
-        <EmojiReactionWidgetSettings key={key} params={params} onChange={handleChangeParams} />
+        <EmojiReactionWidgetSettings
+          key={key}
+          params={params}
+          position={position}
+          onChange={handleChangeParams}
+          onChangePosition={handleChangePosition}
+        />
       );
     case StoryObjectType.TIMER:
-      return <TimerWidgetSettings key={key} params={params} onChange={handleChangeParams} />;
+      return (
+        <TimerWidgetSettings
+          key={key}
+          params={params}
+          position={position}
+          onChange={handleChangeParams}
+          onChangePosition={handleChangePosition}
+        />
+      );
     case StoryObjectType.CHOOSE_ANSWER:
-      return <ChooseAnswerSettings key={key} params={params} onChange={handleChangeParams} />;
+      return (
+        <ChooseAnswerSettings
+          key={key}
+          params={params}
+          position={position}
+          onChange={handleChangeParams}
+          onChangePosition={handleChangePosition}
+        />
+      );
     case StoryObjectType.GIPHY:
-      return null;
+      return (
+        <GiphyWidgetSettings
+          key={key}
+          params={params}
+          position={position}
+          onChange={handleChangeParams}
+          onChangePosition={handleChangePosition}
+        />
+      );
     default:
       return null;
   }

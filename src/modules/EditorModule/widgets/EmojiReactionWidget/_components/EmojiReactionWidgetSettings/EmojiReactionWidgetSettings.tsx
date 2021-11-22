@@ -4,6 +4,14 @@ import { Emoji, EmojiData } from 'emoji-mart';
 import { SettingsBox, EmojiWidget, WidgetThemes, WidgetThemesColor } from '@modules';
 import { storiesSlice } from '@features/stories/storiesSlice';
 import { RootState, useAppDispatch } from '@store';
+import {
+  SettingsTextarea,
+  ControlGroup,
+  SettingsInputText,
+  SettingsSelect,
+  SettingsInput
+} from '@features/stories/editorSettings/components';
+import { WidgetPositionType } from '@features';
 import { Drop } from '@custom';
 import { Icon } from '@components';
 import { EmojiReactionWidgetParamsType } from '../../_types';
@@ -13,23 +21,16 @@ const b = block('EmojiReactionWidgetSettings');
 
 interface Props {
   params: EmojiReactionWidgetParamsType;
+  position: WidgetPositionType;
   onChange(params: EmojiReactionWidgetParamsType): void;
+  onChangePosition(params: WidgetPositionType): void;
 }
 
 export const EmojiReactionWidgetSettings: React.FunctionComponent<Props> = (props) => {
-  const { params, onChange } = props;
+  const { params, position, onChangePosition, onChange } = props;
 
   const handleChangeColor = (color: string) => {
     onChange({ ...params, color });
-  };
-
-  const handleChangeEmoji = (i: number) => (newEmoji: EmojiData) => {
-    onChange({
-      ...params,
-      emoji: params.emoji.map((emoji, index) =>
-        index === i ? newEmoji.id || newEmoji.name : emoji
-      )
-    });
   };
 
   const handleRemoveEmoji = (i: number) => (event: any) => {
@@ -48,12 +49,69 @@ export const EmojiReactionWidgetSettings: React.FunctionComponent<Props> = (prop
     setEmojiOpen(isOpen);
   };
 
+  const handleChangePosition = (field: string) => (value: any) => {
+    onChangePosition({
+      ...position,
+      [field]: value
+    });
+  };
+
   useEffect(() => {
     dispatch(storiesSlice.actions.setIsPickerOpen(isEmojiOpen));
   }, [isEmojiOpen, dispatch]);
 
   return (
     <>
+      <SettingsBox.Group title="Position">
+        <SettingsBox.Field>
+          <ControlGroup>
+            <SettingsInput
+              postfix="px"
+              prefix="X"
+              type="number"
+              value={Math.round(position.x)}
+              onChange={handleChangePosition('x')}
+            />
+            <SettingsInput
+              postfix="px"
+              prefix="Y"
+              type="number"
+              value={Math.round(position.y)}
+              onChange={handleChangePosition('y')}
+            />
+          </ControlGroup>
+        </SettingsBox.Field>
+        <SettingsBox.Field>
+          <ControlGroup lock>
+            <SettingsInput
+              disabled
+              postfix="px"
+              prefix="W"
+              type="number"
+              value={position.width}
+              onChange={handleChangePosition('width')}
+            />
+            <SettingsInput
+              disabled
+              postfix="px"
+              prefix="H"
+              type="number"
+              value={position.height}
+              onChange={handleChangePosition('height')}
+            />
+          </ControlGroup>
+        </SettingsBox.Field>
+        <SettingsBox.Field separate>
+          <SettingsInput
+            icon={<Icon name="angle" />}
+            type="text"
+            value={position.rotate ? Math.round(position.rotate) : 0}
+            valuePostfix="°"
+            onChange={handleChangePosition('rotate')}
+          />
+        </SettingsBox.Field>
+      </SettingsBox.Group>
+
       <SettingsBox.Group title="Emoji">
         <div className={b('list')}>
           {params.emoji.map((emoji, index) => (

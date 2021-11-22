@@ -103,7 +103,10 @@ class StoryWidgetFactory {
     align: 'left',
     color: { type: 'color', value: '#000000' },
     withFill: false,
-    opacity: 100
+    opacity: 100,
+    widgetOpacity: 100,
+    backgroundColor: { type: 'color', value: '#ffffff' },
+    backgroundOpacity: 100
   };
 
   protected [StoryObjectType.TIMER] = {
@@ -113,7 +116,9 @@ class StoryWidgetFactory {
   };
 
   protected [StoryObjectType.GIPHY] = {
-    gif: 'null'
+    gif: 'null',
+    widgetOpacity: 100,
+    borderRadius: 0
   };
 
   public getDefaultParams(type: StoryObjectType): WidgetType['content'] {

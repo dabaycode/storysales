@@ -29,7 +29,9 @@ const GiphyWidgetListComponent: React.FunctionComponent<Props> = (props) => {
         content: {
           type: StoryObjectType.GIPHY,
           params: {
-            gif: gif.images.original.webp
+            gif: gif.images.original.webp,
+            widgetOpacity: 100,
+            borderRadius: 0
           }
         }
       })

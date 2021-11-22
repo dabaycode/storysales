@@ -25,11 +25,7 @@ export const SwipeUpWidget = memo(
     onChangeParams
   }: PropsType) => {
     if (isEditor) {
-      return (
-        <Drop control={<SwipeUpWidgetControl params={params} />}>
-          <SwipeUpWidgetSettings params={params} onChange={onChangeParams} />
-        </Drop>
-      );
+      return <Drop control={<SwipeUpWidgetControl params={params} />}>{null}</Drop>;
     }
 
     if (isReadOnly) {

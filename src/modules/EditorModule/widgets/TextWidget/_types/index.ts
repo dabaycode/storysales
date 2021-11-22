@@ -1,4 +1,5 @@
 import { BorderType } from '@features';
+import { BackgroundType } from '@modules';
 
 export type TextWidgetParamsType = {
   text: string;
@@ -7,6 +8,9 @@ export type TextWidgetParamsType = {
   fontStyle: string;
   align: 'left' | 'center' | 'right';
   color: BorderType;
+  backgroundColor: BackgroundType;
   withFill: boolean;
   opacity: number;
+  widgetOpacity: number;
+  backgroundOpacity: number;
 };

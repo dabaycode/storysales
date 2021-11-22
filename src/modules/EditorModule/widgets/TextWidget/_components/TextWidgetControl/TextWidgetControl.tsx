@@ -1,8 +1,8 @@
 import React, { memo } from 'react';
 import block from 'bem-cn';
+import { renderBackgroundStyles, renderTextBackgroundStyles } from '@modules/EditorModule/utils';
 import './TextWidgetControl.scss';
 import { TextWidgetParamsType } from '@modules/EditorModule/widgets/TextWidget/_types';
-import { renderBackgroundStyles, renderTextBackgroundStyles } from '@modules/EditorModule/utils';
 
 const b = block('TextWidgetControl');
 
@@ -17,6 +17,7 @@ export const TextWidgetControl = memo((props: PropsType) => {
     <div
       className={b({ gradient: params.color.type !== 'color' })}
       style={{
+        opacity: params.widgetOpacity / 100,
         fontFamily: params.fontFamily,
         fontSize: `${params.fontSize}px`,
         textAlign: params.align,
@@ -28,8 +29,7 @@ export const TextWidgetControl = memo((props: PropsType) => {
         style={
           params.withFill
             ? {
-                backgroundColor: renderBackgroundStyles(params.color, params.opacity),
-                color: 'white'
+                backgroundColor: renderBackgroundStyles(params.backgroundColor, params.opacity)
               }
             : {}
         }

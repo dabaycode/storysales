@@ -59,11 +59,7 @@ const StoryTools: React.FunctionComponent = () => {
         />
       </SettingsBox.Group>
       <SettingsBox.Group title="Background">
-        <ColorPicker
-          fieldName="background"
-          value={story.background}
-          onChange={handleChangeBackground}
-        />
+        <ColorPicker value={story.background} onChange={handleChangeBackground} />
       </SettingsBox.Group>
       <SettingsBox.Group title="Story settings">
         <SettingsBox.Field>

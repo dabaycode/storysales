@@ -3,18 +3,26 @@ import { Emoji } from 'emoji-mart';
 import { SettingsBox, WidgetThemes, WidgetThemesColor, EmojiWidget } from '@modules';
 import { storiesSlice } from '@features/stories/storiesSlice';
 import { RootState, useAppDispatch } from '@store';
-import { SettingsTextarea } from '@features/stories/editorSettings/components';
-import { Button, Input } from '@components';
+import {
+  SettingsTextarea,
+  ControlGroup,
+  SettingsInput,
+  SettingsSlider
+} from '@features/stories/editorSettings/components';
+import { WidgetPositionType } from '@features';
+import { Button, Input, Icon } from '@components';
 import { Drop } from '@custom';
 import { SliderWidgetParamsType } from '../../_types';
 
 type PropsType = {
   params: SliderWidgetParamsType;
+  position: WidgetPositionType;
+  onChangePosition(params: WidgetPositionType): void;
   onChange: (params: any) => void;
 };
 
 export const SliderWidgetSettings = memo(
-  ({ params, params: { text, color, emoji }, onChange }: PropsType) => {
+  ({ params, params: { text, color, emoji }, position, onChangePosition, onChange }: PropsType) => {
     const handleChangeText = useCallback(
       (value) => {
         onChange({ ...params, text: value });
@@ -36,6 +44,13 @@ export const SliderWidgetSettings = memo(
       [params, onChange]
     );
 
+    const handleChangePosition = (field: string) => (value: any) => {
+      onChangePosition({
+        ...position,
+        [field]: value
+      });
+    };
+
     const dispatch = useAppDispatch();
     const [isEmojiOpen, setEmojiOpen] = useState<boolean>(false);
 
@@ -49,6 +64,54 @@ export const SliderWidgetSettings = memo(
 
     return (
       <>
+        <SettingsBox.Group title="Position">
+          <SettingsBox.Field>
+            <ControlGroup>
+              <SettingsInput
+                postfix="px"
+                prefix="X"
+                type="number"
+                value={Math.round(position.x)}
+                onChange={handleChangePosition('x')}
+              />
+              <SettingsInput
+                postfix="px"
+                prefix="Y"
+                type="number"
+                value={Math.round(position.y)}
+                onChange={handleChangePosition('y')}
+              />
+            </ControlGroup>
+          </SettingsBox.Field>
+          <SettingsBox.Field>
+            <ControlGroup lock>
+              <SettingsInput
+                postfix="px"
+                prefix="W"
+                type="number"
+                value={position.width}
+                onChange={handleChangePosition('width')}
+              />
+              <SettingsInput
+                disabled
+                postfix="px"
+                prefix="H"
+                type="number"
+                value={position.height}
+                onChange={handleChangePosition('height')}
+              />
+            </ControlGroup>
+          </SettingsBox.Field>
+          <SettingsBox.Field separate>
+            <SettingsInput
+              icon={<Icon name="angle" />}
+              type="text"
+              value={position.rotate ? Math.round(position.rotate) : 0}
+              valuePostfix="°"
+              onChange={handleChangePosition('rotate')}
+            />
+          </SettingsBox.Field>
+        </SettingsBox.Group>
         <SettingsBox.Group title="Title">
           <SettingsTextarea value={text || ''} onChange={handleChangeText} />
         </SettingsBox.Group>

@@ -5,16 +5,38 @@ const IconAlignRight = ({ className }) => (
   <svg
     className={className}
     fill="none"
-    height={34}
-    viewBox="0 0 34 34"
-    width={34}
+    height="14"
+    viewBox="0 0 18 14"
+    width="18"
     xmlns="http://www.w3.org/2000/svg"
   >
     <path
-      d="M25 15H12.556M25 11H9M25 19H9M25 23H12.556"
+      d="M17 5H4.55554"
+      stroke="white"
       strokeLinecap="round"
       strokeLinejoin="round"
-      strokeWidth={1.6}
+      strokeWidth="1.6"
+    />
+    <path
+      d="M17 1H1"
+      stroke="white"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      strokeWidth="1.6"
+    />
+    <path
+      d="M17 9H1"
+      stroke="white"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      strokeWidth="1.6"
+    />
+    <path
+      d="M17 13H4.55554"
+      stroke="white"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      strokeWidth="1.6"
     />
   </svg>
 );

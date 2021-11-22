@@ -1,17 +1,21 @@
 import React from 'react';
-import { ShapeWidgetParamsType, SettingsBox, ColorPicker, DropIcon, ThicknessIcon } from '@modules';
+import { GiphyWidgetParamsType, SettingsBox } from '@modules';
 import { WidgetPositionType } from '@features';
+import {
+  ControlGroup,
+  SettingsInput,
+  SettingsSlider
+} from '@features/stories/editorSettings/components';
 import { Icon } from '@components';
-import { ControlGroup, SettingsInput, SettingsSlider } from '../components';
 
 type Props = {
-  onChange(params: ShapeWidgetParamsType): void;
+  onChange(params: GiphyWidgetParamsType): void;
   onChangePosition(params: WidgetPositionType): void;
   position: WidgetPositionType;
-  params: ShapeWidgetParamsType;
+  params: GiphyWidgetParamsType;
 };
 
-export const ShapeSettings: React.FC<Props> = (props) => {
+export const GiphyWidgetSettings: React.FC<Props> = (props) => {
   const { params, position, onChange, onChangePosition } = props;
 
   const handleChange = (field: string) => (value: any) => {
@@ -27,14 +31,6 @@ export const ShapeSettings: React.FC<Props> = (props) => {
       [field]: value
     });
   };
-
-  const handleChangeBorder = () => {
-    onChange({
-      ...params,
-      hasBorder: !params.hasBorder
-    });
-  };
-
   return (
     <>
       <SettingsBox.Group title="Position">
@@ -93,51 +89,11 @@ export const ShapeSettings: React.FC<Props> = (props) => {
             icon={<Icon name="border-radius" />}
             postfix="px"
             type="number"
-            value={params.fillBorderRadius}
-            onChange={handleChange('fillBorderRadius')}
+            value={params.borderRadius}
+            onChange={handleChange('borderRadius')}
           />
         </SettingsBox.Field>
       </SettingsBox.Group>
-
-      <SettingsBox.Group title="FILL">
-        <SettingsBox.Field>
-          <ControlGroup sub>
-            <ColorPicker value={params.fillColor} onChange={handleChange('fillColor')} />
-            <SettingsInput
-              icon={<DropIcon />}
-              type="number"
-              value={params.fillOpacity}
-              onChange={handleChange('fillOpacity')}
-            />
-          </ControlGroup>
-        </SettingsBox.Field>
-      </SettingsBox.Group>
-      <SettingsBox.SwitchableGroup
-        isChecked={params.hasBorder}
-        title="border"
-        onToggle={handleChangeBorder}
-      >
-        <SettingsBox.Field>
-          <ControlGroup sub>
-            <ColorPicker value={params.strokeColor} onChange={handleChange('strokeColor')} />
-            <SettingsInput
-              icon={<DropIcon />}
-              type="number"
-              value={params.strokeOpacity}
-              onChange={handleChange('strokeOpacity')}
-            />
-          </ControlGroup>
-        </SettingsBox.Field>
-        <SettingsBox.Field>
-          <SettingsInput
-            icon={<ThicknessIcon />}
-            postfix="px"
-            type="number"
-            value={params.strokeThickness}
-            onChange={handleChange('strokeThickness')}
-          />
-        </SettingsBox.Field>
-      </SettingsBox.SwitchableGroup>
     </>
   );
 };

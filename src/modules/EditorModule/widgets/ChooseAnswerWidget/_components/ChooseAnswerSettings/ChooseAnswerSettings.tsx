@@ -3,7 +3,14 @@ import block from 'bem-cn';
 import './ChooseAnswerSettings.scss';
 import cn from 'classnames';
 import { SettingsBox, WidgetThemes, WidgetThemesColor } from '@modules';
-import { SettingsTextarea } from '@features/stories/editorSettings/components';
+import {
+  SettingsTextarea,
+  ControlGroup,
+  SettingsInputText,
+  SettingsSelect,
+  SettingsInput
+} from '@features/stories/editorSettings/components';
+import { WidgetPositionType } from '@features';
 import { Icon, Input, SwitchButton } from '@components';
 import { Drop } from '@custom';
 import { ChooseAnswerParamsType } from '../../_types';
@@ -12,13 +19,15 @@ const b = block('ChooseAnswerSettings');
 
 interface Props {
   params: ChooseAnswerParamsType;
+  position: WidgetPositionType;
+  onChangePosition(params: WidgetPositionType): void;
   onChange(params: ChooseAnswerParamsType): void;
 }
 
 const ALPHABET = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
 
 export const ChooseAnswerSettings: React.FunctionComponent<Props> = (props) => {
-  const { params, onChange } = props;
+  const { params, position, onChange, onChangePosition } = props;
 
   const handleChangeAnswer = (id: string) => (event: any) => {
     onChange({
@@ -67,21 +76,63 @@ export const ChooseAnswerSettings: React.FunctionComponent<Props> = (props) => {
     });
   };
 
+  const handleChangePosition = (field: string) => (value: any) => {
+    onChangePosition({
+      ...position,
+      [field]: value
+    });
+  };
+
   return (
     <>
-      {/* <SettingsBox.Group title="CORRECT ANSWER">
-        <SwitchButton
-          className={b('withBorder').toString()}
-          color="black"
-          id="markCorrectAnswer"
-          label="Mark Correct Answer"
-          name="customSwitch"
-          size="sm"
-          value={params.markCorrectAnswer}
-          onClick={handleChangeMark}
-        />
-      </SettingsBox.Group> */}
-
+      <SettingsBox.Group title="Position">
+        <SettingsBox.Field>
+          <ControlGroup>
+            <SettingsInput
+              postfix="px"
+              prefix="X"
+              type="number"
+              value={Math.round(position.x)}
+              onChange={handleChangePosition('x')}
+            />
+            <SettingsInput
+              postfix="px"
+              prefix="Y"
+              type="number"
+              value={Math.round(position.y)}
+              onChange={handleChangePosition('y')}
+            />
+          </ControlGroup>
+        </SettingsBox.Field>
+        <SettingsBox.Field>
+          <ControlGroup lock>
+            <SettingsInput
+              postfix="px"
+              prefix="W"
+              type="number"
+              value={position.width}
+              onChange={handleChangePosition('width')}
+            />
+            <SettingsInput
+              disabled
+              postfix="px"
+              prefix="H"
+              type="number"
+              value={position.height}
+              onChange={handleChangePosition('height')}
+            />
+          </ControlGroup>
+        </SettingsBox.Field>
+        <SettingsBox.Field separate>
+          <SettingsInput
+            icon={<Icon name="angle" />}
+            type="text"
+            value={position.rotate ? Math.round(position.rotate) : 0}
+            valuePostfix="°"
+            onChange={handleChangePosition('rotate')}
+          />
+        </SettingsBox.Field>
+      </SettingsBox.Group>
       <SettingsBox.Group title="Title">
         <SettingsTextarea value={params.text} onChange={handleChangeText} />
       </SettingsBox.Group>

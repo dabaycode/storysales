@@ -1,3 +1,4 @@
 export * from './TextWidgetControl';
-export * from './TextWidgetDropdown';
+export * from './TextWidgetSettings';
 export * from './TextWidgetIcon';
+export * from './TextWidgetDropdown';

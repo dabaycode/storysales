@@ -18,7 +18,9 @@ import {
   SettingsSelect,
   SettingsInput
 } from '@features/stories/editorSettings/components';
+import { WidgetPositionType } from '@features';
 import { FONT_FAMILIES, FONT_STYLES } from '@features/stories/editorSettings/constants';
+import { Icon } from '@components';
 import { ClickMeWidgetParamsType } from '../../_types';
 import './ClickMeWidgetSettings.scss';
 
@@ -26,29 +28,17 @@ const b = block('ClickMeWidgetSettings');
 
 export interface ClickMeWidgetSettingsProps {
   params: ClickMeWidgetParamsType;
+  position: WidgetPositionType;
+  onChangePosition(params: WidgetPositionType): void;
   onChange(params: ClickMeWidgetParamsType): void;
 }
 
 export const ClickMeWidgetSettings = React.memo((props: ClickMeWidgetSettingsProps) => {
-  const { params, onChange } = props;
-
-  const handleChangeColor = useCallback(
-    ({ fieldName, value }) => {
-      onChange({ ...params, [fieldName]: value.value });
-    },
-    [params, onChange]
-  );
+  const { params, position, onChange, onChangePosition } = props;
 
   const handleChangeBackground = (background: ColorPickerChangeParamsType['value']) => {
     onChange({ ...params, backgroundColor: background });
   };
-
-  const handleChangeFont = useCallback(
-    ({ fieldName, value }) => {
-      onChange({ ...params, [fieldName]: value.label });
-    },
-    [params, onChange]
-  );
 
   const handleChangeIcon = useCallback(() => {
     onChange({ ...params, hasIcon: !params.hasIcon });
@@ -65,8 +55,71 @@ export const ClickMeWidgetSettings = React.memo((props: ClickMeWidgetSettingsPro
     });
   };
 
+  const handleChangePosition = (field: string) => (value: any) => {
+    onChangePosition({
+      ...position,
+      [field]: value
+    });
+  };
+
   return (
     <>
+      <SettingsBox.Group title="Position">
+        <SettingsBox.Field>
+          <ControlGroup>
+            <SettingsInput
+              postfix="px"
+              prefix="X"
+              type="number"
+              value={Math.round(position.x)}
+              onChange={handleChangePosition('x')}
+            />
+            <SettingsInput
+              postfix="px"
+              prefix="Y"
+              type="number"
+              value={Math.round(position.y)}
+              onChange={handleChangePosition('y')}
+            />
+          </ControlGroup>
+        </SettingsBox.Field>
+        <SettingsBox.Field>
+          <ControlGroup lock>
+            <SettingsInput
+              postfix="px"
+              prefix="W"
+              type="number"
+              value={position.width}
+              onChange={handleChangePosition('width')}
+            />
+            <SettingsInput
+              disabled
+              postfix="px"
+              prefix="H"
+              type="number"
+              value={position.height}
+              onChange={handleChangePosition('height')}
+            />
+          </ControlGroup>
+        </SettingsBox.Field>
+        <SettingsBox.Field separate>
+          <SettingsInput
+            icon={<Icon name="angle" />}
+            type="text"
+            value={position.rotate ? Math.round(position.rotate) : 0}
+            valuePostfix="°"
+            onChange={handleChangePosition('rotate')}
+          />
+          <SettingsInput
+            icon={<Icon name="border-radius" />}
+            postfix="px"
+            type="number"
+            value={params.borderRadius}
+            onChange={handleChange('borderRadius')}
+          />
+        </SettingsBox.Field>
+      </SettingsBox.Group>
+
       <SettingsBox.Group title="Button text">
         <SettingsInputText
           name="text"
@@ -115,12 +168,7 @@ export const ClickMeWidgetSettings = React.memo((props: ClickMeWidgetSettingsPro
       </SettingsBox.Group>
 
       <SettingsBox.Group title="Button color">
-        <ColorPicker
-          buttonClassName={b('color').toString()}
-          fieldName="backgroundColor"
-          value={params.backgroundColor}
-          onChange={handleChangeBackground}
-        />
+        <ColorPicker value={params.backgroundColor} onChange={handleChangeBackground} />
       </SettingsBox.Group>
 
       <SettingsBox.SwitchableGroup

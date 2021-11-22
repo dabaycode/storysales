@@ -1,22 +1,31 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import block from 'bem-cn';
-import cn from 'classnames/bind';
-import { SettingsTextarea } from '@features/stories/editorSettings/components';
+import {
+  SettingsTextarea,
+  ControlGroup,
+  SettingsInputText,
+  SettingsSelect,
+  SettingsInput
+} from '@features/stories/editorSettings/components';
 import { SettingsBox, TimerWidgetParamsType, WidgetThemes, WidgetThemesColor } from '@modules';
+import { WidgetPositionType } from '@features';
 import './TimerWidgetSettings.scss';
+import { RootState, useAppDispatch } from '@store';
+import { storiesSlice } from '@features/stories/storiesSlice';
 import { Drop } from '@custom';
-import { Input, Datepicker } from '@components';
+import { Icon, Datepicker } from '@components';
 
 const b = block('TimerWidgetSettings');
 
 interface Props {
   params: TimerWidgetParamsType;
-
+  position: WidgetPositionType;
+  onChangePosition(params: WidgetPositionType): void;
   onChange(params: TimerWidgetParamsType): void;
 }
 
 export const TimerWidgetSettings: React.FunctionComponent<Props> = (props) => {
-  const { params, onChange } = props;
+  const { params, position, onChange, onChangePosition } = props;
 
   const handleChangeColor = (color: string) => {
     onChange({ ...params, color });
@@ -30,8 +39,75 @@ export const TimerWidgetSettings: React.FunctionComponent<Props> = (props) => {
     onChange({ ...params, time: value.getTime() });
   };
 
+  const handleChangePosition = (field: string) => (value: any) => {
+    onChangePosition({
+      ...position,
+      [field]: value
+    });
+  };
+
+  const dispatch = useAppDispatch();
+  const [isDatepickerOpen, setDatepickerOpen] = useState<boolean>(false);
+
+  const handleDatepickerOpen = (isOpen: boolean) => {
+    setDatepickerOpen(isOpen);
+  };
+
+  useEffect(() => {
+    dispatch(storiesSlice.actions.setIsPickerOpen(isDatepickerOpen));
+  }, [isDatepickerOpen, dispatch]);
+
   return (
     <>
+      <SettingsBox.Group title="Position">
+        <SettingsBox.Field>
+          <ControlGroup>
+            <SettingsInput
+              postfix="px"
+              prefix="X"
+              type="number"
+              value={Math.round(position.x)}
+              onChange={handleChangePosition('x')}
+            />
+            <SettingsInput
+              postfix="px"
+              prefix="Y"
+              type="number"
+              value={Math.round(position.y)}
+              onChange={handleChangePosition('y')}
+            />
+          </ControlGroup>
+        </SettingsBox.Field>
+        <SettingsBox.Field>
+          <ControlGroup lock>
+            <SettingsInput
+              postfix="px"
+              prefix="W"
+              type="number"
+              value={position.width}
+              onChange={handleChangePosition('width')}
+            />
+            <SettingsInput
+              disabled
+              postfix="px"
+              prefix="H"
+              type="number"
+              value={position.height}
+              onChange={handleChangePosition('height')}
+            />
+          </ControlGroup>
+        </SettingsBox.Field>
+        <SettingsBox.Field separate>
+          <SettingsInput
+            icon={<Icon name="angle" />}
+            type="text"
+            value={position.rotate ? Math.round(position.rotate) : 0}
+            valuePostfix="°"
+            onChange={handleChangePosition('rotate')}
+          />
+        </SettingsBox.Field>
+      </SettingsBox.Group>
+
       <SettingsBox.Group title="title">
         <SettingsTextarea value={params.text} onChange={handleChangeText} />
       </SettingsBox.Group>
@@ -40,6 +116,7 @@ export const TimerWidgetSettings: React.FunctionComponent<Props> = (props) => {
         <Datepicker
           className={b('timer')}
           dropdownPosition="left"
+          handleOpen={handleDatepickerOpen}
           id="TimerWidgetSettings"
           label=""
           theme="dark"
