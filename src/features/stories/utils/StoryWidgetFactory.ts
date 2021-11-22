@@ -1,5 +1,4 @@
 import { nanoid } from 'nanoid';
-import { ShareLineIcon } from '@modules/EditorModule/widgets/_components/MaterialIconsPicker/_components/MaterialIcons/icons';
 import { EllipseWidgetParamsType, RectangleWidgetParamsType } from '@modules';
 import { ClickMeWidgetParamsType } from '@modules/EditorModule/widgets/ClickMeWidget/_types';
 import { TextWidgetParamsType } from '@modules/EditorModule/widgets/TextWidget/_types';
@@ -20,26 +19,31 @@ class StoryWidgetFactory {
   protected [StoryObjectType.CLICK_ME]: ClickMeWidgetParamsType = {
     text: 'Click Me',
     fontFamily: 'Roboto',
-    fontSize: '16px',
+    fontSize: 16,
     color: '#ffffff',
+    fontStyle: 'medium-normal',
+    opacity: 100,
+    borderOpacity: 100,
+    hasIcon: true,
     borderRadius: 50,
     backgroundColor: { type: 'color', value: '#5E50B5' },
     borderWidth: 2,
-    borderColor: '',
+    borderColor: '#ffffff',
     hasBorder: false,
     url: '',
     icon: {
-      name: 'share',
-      MaterialIcon: ShareLineIcon
+      name: 'ShareLineIcon'
     }
   };
 
   protected [StoryObjectType.ELLIPSE]: EllipseWidgetParamsType = {
     fillColor: { type: 'color', value: '#5E50B5' },
     fillOpacity: 100,
+    widgetOpacity: 100,
     strokeThickness: 3,
     strokeColor: { type: 'color', value: '#FFFFFF' },
-    strokeOpacity: 100
+    strokeOpacity: 100,
+    hasBorder: false
   };
 
   protected [StoryObjectType.EMOJI_REACTION] = {
@@ -57,10 +61,12 @@ class StoryWidgetFactory {
   protected [StoryObjectType.RECTANGLE]: RectangleWidgetParamsType = {
     fillColor: { type: 'color', value: '#5E50B5' },
     fillBorderRadius: 5,
+    widgetOpacity: 100,
     fillOpacity: 100,
     strokeThickness: 3,
     strokeColor: { type: 'color', value: '#FFFFFF' },
-    strokeOpacity: 100
+    strokeOpacity: 100,
+    hasBorder: false
   };
 
   protected [StoryObjectType.SLIDER] = {
@@ -75,10 +81,11 @@ class StoryWidgetFactory {
     fontFamily: 'Arial',
     fontSize: 14,
     color: '#000000',
-    url: 'https://example.com',
+    opacity: 100,
+    fontStyle: 'medium-normal',
+    url: '',
     icon: {
-      name: 'share',
-      MaterialIcon: ShareLineIcon
+      name: 'ShareLineIcon'
     }
   };
 
@@ -96,7 +103,10 @@ class StoryWidgetFactory {
     align: 'left',
     color: { type: 'color', value: '#000000' },
     withFill: false,
-    opacity: 100
+    opacity: 100,
+    widgetOpacity: 100,
+    backgroundColor: { type: 'color', value: '#ffffff' },
+    backgroundOpacity: 100
   };
 
   protected [StoryObjectType.TIMER] = {
@@ -106,7 +116,9 @@ class StoryWidgetFactory {
   };
 
   protected [StoryObjectType.GIPHY] = {
-    gif: 'null'
+    gif: 'null',
+    widgetOpacity: 100,
+    borderRadius: 0
   };
 
   public getDefaultParams(type: StoryObjectType): WidgetType['content'] {

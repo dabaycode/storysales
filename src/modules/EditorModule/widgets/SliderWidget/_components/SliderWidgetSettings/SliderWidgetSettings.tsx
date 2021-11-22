@@ -1,24 +1,30 @@
-import React, { memo, useCallback } from 'react';
-import cn from 'classnames/bind';
+import React, { memo, useCallback, useState, useEffect } from 'react';
 import { Emoji } from 'emoji-mart';
 import { SettingsBox, WidgetThemes, WidgetThemesColor, EmojiWidget } from '@modules';
-import { Button, Input } from '@components';
+import { storiesSlice } from '@features/stories/storiesSlice';
+import { RootState, useAppDispatch } from '@store';
+import {
+  SettingsTextarea,
+  ControlGroup,
+  SettingsInput,
+  SettingsSlider
+} from '@features/stories/editorSettings/components';
+import { WidgetPositionType } from '@features';
+import { Button, Input, Icon } from '@components';
 import { Drop } from '@custom';
 import { SliderWidgetParamsType } from '../../_types';
 
-import './SliderWidgetSettings.scss';
-
-const CLASS_NAME = 'SliderWidgetSettings';
-
 type PropsType = {
   params: SliderWidgetParamsType;
+  position: WidgetPositionType;
+  onChangePosition(params: WidgetPositionType): void;
   onChange: (params: any) => void;
 };
 
 export const SliderWidgetSettings = memo(
-  ({ params, params: { text, color, emoji }, onChange }: PropsType) => {
+  ({ params, params: { text, color, emoji }, position, onChangePosition, onChange }: PropsType) => {
     const handleChangeText = useCallback(
-      ({ value }) => {
+      (value) => {
         onChange({ ...params, text: value });
       },
       [params, onChange]
@@ -38,19 +44,76 @@ export const SliderWidgetSettings = memo(
       [params, onChange]
     );
 
+    const handleChangePosition = (field: string) => (value: any) => {
+      onChangePosition({
+        ...position,
+        [field]: value
+      });
+    };
+
+    const dispatch = useAppDispatch();
+    const [isEmojiOpen, setEmojiOpen] = useState<boolean>(false);
+
+    const handleDropOpen = (isOpen: boolean) => {
+      setEmojiOpen(isOpen);
+    };
+
+    useEffect(() => {
+      dispatch(storiesSlice.actions.setIsPickerOpen(isEmojiOpen));
+    }, [isEmojiOpen, dispatch]);
+
     return (
       <>
+        <SettingsBox.Group title="Position">
+          <SettingsBox.Field>
+            <ControlGroup>
+              <SettingsInput
+                postfix="px"
+                prefix="X"
+                type="number"
+                value={Math.round(position.x)}
+                onChange={handleChangePosition('x')}
+              />
+              <SettingsInput
+                postfix="px"
+                prefix="Y"
+                type="number"
+                value={Math.round(position.y)}
+                onChange={handleChangePosition('y')}
+              />
+            </ControlGroup>
+          </SettingsBox.Field>
+          <SettingsBox.Field>
+            <ControlGroup lock>
+              <SettingsInput
+                postfix="px"
+                prefix="W"
+                type="number"
+                value={position.width}
+                onChange={handleChangePosition('width')}
+              />
+              <SettingsInput
+                disabled
+                postfix="px"
+                prefix="H"
+                type="number"
+                value={position.height}
+                onChange={handleChangePosition('height')}
+              />
+            </ControlGroup>
+          </SettingsBox.Field>
+          <SettingsBox.Field separate>
+            <SettingsInput
+              icon={<Icon name="angle" />}
+              type="text"
+              value={position.rotate ? Math.round(position.rotate) : 0}
+              valuePostfix="°"
+              onChange={handleChangePosition('rotate')}
+            />
+          </SettingsBox.Field>
+        </SettingsBox.Group>
         <SettingsBox.Group title="Title">
-          <Input
-            className={cn('box-textarea', `${CLASS_NAME}__text`)}
-            color="black"
-            inputClassName={cn(`${CLASS_NAME}__input`)}
-            resize="none"
-            rows={4}
-            type="textarea"
-            value={text}
-            onChange={handleChangeText}
-          />
+          <SettingsTextarea value={text || ''} onChange={handleChangeText} />
         </SettingsBox.Group>
 
         <SettingsBox.Group title="Emoji">
@@ -60,6 +123,7 @@ export const SliderWidgetSettings = memo(
                 <Emoji emoji={emoji} set="apple" size={24} />
               </Button>
             }
+            handleOpen={handleDropOpen}
           >
             <EmojiWidget selectedEmoji={emoji} onChange={handleChangeEmoji} />
           </Drop>

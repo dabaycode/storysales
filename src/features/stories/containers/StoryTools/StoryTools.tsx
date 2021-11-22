@@ -24,7 +24,7 @@ const StoryTools: React.FunctionComponent = () => {
   const story = useSelector((store: RootState) => store.stories.stories[selectedStoryId]);
   const positionsValues = Object.values(stories).map(({ id }: Story, index) => ({
     value: index + 1,
-    title: `${index + 1}`
+    title: `#${index + 1}`
   }));
 
   const handleChangeBackground = (background: ColorPickerChangeParamsType['value']): void => {
@@ -59,11 +59,7 @@ const StoryTools: React.FunctionComponent = () => {
         />
       </SettingsBox.Group>
       <SettingsBox.Group title="Background">
-        <ColorPicker
-          fieldName="background"
-          value={story.background}
-          onChange={handleChangeBackground}
-        />
+        <ColorPicker value={story.background} onChange={handleChangeBackground} />
       </SettingsBox.Group>
       <SettingsBox.Group title="Story settings">
         <SettingsBox.Field>

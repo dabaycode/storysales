@@ -53,13 +53,16 @@ import {
   IconEdit,
   IconUpload,
   IconLock,
-  IconUploadEditor
+  IconUploadEditor,
+  IconAngle,
+  IconBorderRadius
 } from './icons/index';
 
 const icons: any = {
   google: IconGoogle,
   edit: IconEdit,
   upload: IconUpload,
+  angle: IconAngle,
   view: IconView,
   token: IconToken,
   url: IconUrl,
@@ -90,7 +93,8 @@ const icons: any = {
   check: IconCheckCircle,
   'circle-success': IconSuccessCircle,
   'select-arrow': IconSelectArrow,
-  'icon-disk': IconDisk
+  'icon-disk': IconDisk,
+  'border-radius': IconBorderRadius
 };
 
 const flagIcons: any = {

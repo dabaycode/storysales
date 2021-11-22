@@ -105,15 +105,17 @@ export interface GiphyState {
   params: GiphyWidgetParamsType;
 }
 
+export interface WidgetPositionType {
+  x: number;
+  y: number;
+  width: number;
+  height: number;
+  rotate: number;
+}
+
 export interface WidgetType {
   id: string;
-  position: {
-    x: number;
-    y: number;
-    width: number;
-    height: number;
-    rotate: number;
-  };
+  position: WidgetPositionType;
   content:
     | RectangleState
     | EllipseState

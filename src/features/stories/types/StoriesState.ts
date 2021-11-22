@@ -6,6 +6,7 @@ export interface StoriesState {
     selectedWidget: Story['id'] | null;
     selectedStory: string;
     viewSettings: boolean;
+    isPickerOpen: boolean;
   };
   filter: any;
   status: 'idle' | 'pending' | 'loaded';

@@ -1,6 +1,9 @@
-import React, { memo } from 'react';
+import React, { memo, useEffect } from 'react';
 import block from 'bem-cn';
 import { ColorChangeHandler } from 'react-color';
+import { useSelector } from 'react-redux';
+import { RootState, useAppDispatch } from '@store';
+import { storiesSlice } from '@features/stories/storiesSlice';
 import { useVisible } from '@hooks';
 import { renderBackgroundStyles, renderColorFromRgba } from '../../../utils';
 import GradientPicker from './_components/GradientPicker/GradientPicker';
@@ -17,7 +20,6 @@ type ImageValue = { type: 'image'; value: string };
 export type BackgroundType = GradientValue | ColorValue | ImageValue;
 
 export type ColorPickerChangeParamsType = {
-  fieldName: string;
   value: BackgroundType;
 };
 
@@ -26,9 +28,6 @@ type PropsType = {
   onChange(value: BackgroundType): void;
   onlyColor?: boolean;
   light?: boolean;
-
-  buttonClassName?: string; // TODO: Удалить
-  fieldName?: string; // TODO: Удалить
 };
 
 const ImageIcon = ({ color }: { color: string }) => (
@@ -42,103 +41,102 @@ const ImageIcon = ({ color }: { color: string }) => (
   </svg>
 );
 
-export const ColorPicker = memo(
-  ({
-    fieldName = 'colorPickerName',
-    onChange,
-    value,
-    buttonClassName,
-    onlyColor,
-    light
-  }: PropsType) => {
-    const [currentTab, setTab] = React.useState(value.type);
+export const ColorPicker = memo(({ onChange, value, onlyColor, light }: PropsType) => {
+  const dispatch = useAppDispatch();
+  // const isOpen = useSelector((store: RootState) => store.stories.editor.isPickerOpen);
+  const [currentTab, setTab] = React.useState(value.type);
 
-    const { ref, isVisible, setIsVisible } = useVisible(false);
+  const { ref, isVisible, setIsVisible } = useVisible(false);
 
-    const handleToggle = () => setIsVisible(!isVisible);
+  const handleToggle = () => {
+    setIsVisible(!isVisible);
+  };
 
-    const handleChangeColor: ColorChangeHandler = (params) => {
-      onChange({
-        type: 'color',
-        value: `rgba(${params.rgb.r}, ${params.rgb.g}, ${params.rgb.b}, ${params.rgb.a})`
-      });
-    };
+  useEffect(() => {
+    dispatch(storiesSlice.actions.setIsPickerOpen(isVisible));
+  }, [isVisible, dispatch]);
 
-    const handleChangeGradient = (gradient: GradientValue['value']) => {
-      onChange({ type: 'gradient', value: gradient });
-    };
+  const handleChangeColor: ColorChangeHandler = (params) => {
+    onChange({
+      type: 'color',
+      value: `rgba(${params.rgb.r}, ${params.rgb.g}, ${params.rgb.b}, ${params.rgb.a})`
+    });
+  };
 
-    const handleChangeImage = (image: ImageValue['value']) => {
-      onChange({ type: 'image', value: image });
-    };
+  const handleChangeGradient = (gradient: GradientValue['value']) => {
+    onChange({ type: 'gradient', value: gradient });
+  };
 
-    return (
-      <div className={b()}>
-        <button className={b('button', { light })} onClick={handleToggle}>
-          <span
-            className={b('color')}
-            style={{
-              background: renderBackgroundStyles(value)
-            }}
-          />
-          {/* eslint-disable-next-line no-nested-ternary */}
-          {value.type === 'image'
-            ? `Image`
-            : value.type === 'gradient'
-            ? `Gradient`
-            : renderColorFromRgba(value.value).toUpperCase()}
-        </button>
-        <div className={b('dropdown', { open: isVisible })} ref={ref}>
-          {!onlyColor && (
-            <div className={b('header')}>
-              <button
-                className={b('tabControl', {
-                  current: currentTab === 'color',
-                  type: 'color'
-                })}
-                onClick={() => setTab('color')}
-              >
-                .
-              </button>
-              <button
-                className={b('tabControl', {
-                  current: currentTab === 'gradient',
-                  type: 'gradient'
-                })}
-                onClick={() => setTab('gradient')}
-              >
-                .
-              </button>
-              <button
-                className={b('tabControl', { current: currentTab === 'image', type: 'image' })}
-                onClick={() => setTab('image')}
-              >
-                <ImageIcon color={currentTab === 'image' ? '#FF00D0' : '#474764'} />
-              </button>
-            </div>
-          )}
-          <div className={b('tabs')}>
-            <div className={b('tab', { current: currentTab === 'color' })}>
-              <Picker
-                color={value.type === 'color' ? value.value : '#FFFFFF'}
-                onChange={handleChangeColor}
-              />
-            </div>
-            <div className={b('tab', { current: currentTab === 'gradient' })}>
-              <GradientPicker
-                gradient={value.type === 'gradient' ? value.value : ['#FFFFFF', '#000000']}
-                onChange={handleChangeGradient}
-              />
-            </div>
-            <div className={b('tab', { current: currentTab === 'image' })}>
-              <ImageLoader
-                value={value.type === 'image' ? value.value : null}
-                onLoad={handleChangeImage}
-              />
-            </div>
+  const handleChangeImage = (image: ImageValue['value']) => {
+    onChange({ type: 'image', value: image });
+  };
+
+  return (
+    <div className={b()}>
+      <button className={b('button', { light })} onClick={handleToggle}>
+        <span
+          className={b('color')}
+          style={{
+            background: renderBackgroundStyles(value)
+          }}
+        />
+        {/* eslint-disable-next-line no-nested-ternary */}
+        {value.type === 'image'
+          ? `Image`
+          : value.type === 'gradient'
+          ? `Gradient`
+          : renderColorFromRgba(value.value).toUpperCase()}
+      </button>
+      <div className={b('dropdown', { open: isVisible })} ref={ref}>
+        {!onlyColor && (
+          <div className={b('header')}>
+            <button
+              className={b('tabControl', {
+                current: currentTab === 'color',
+                type: 'color'
+              })}
+              onClick={() => setTab('color')}
+            >
+              .
+            </button>
+            <button
+              className={b('tabControl', {
+                current: currentTab === 'gradient',
+                type: 'gradient'
+              })}
+              onClick={() => setTab('gradient')}
+            >
+              .
+            </button>
+            <button
+              className={b('tabControl', { current: currentTab === 'image', type: 'image' })}
+              onClick={() => setTab('image')}
+            >
+              <ImageIcon color={currentTab === 'image' ? '#FF00D0' : '#474764'} />
+            </button>
+          </div>
+        )}
+        <div className={b('tabs')}>
+          <div className={b('tab', { current: currentTab === 'color' })}>
+            <Picker
+              color={value.type === 'color' ? value.value : '#FFFFFF'}
+              onChange={handleChangeColor}
+            />
+          </div>
+          <div className={b('tab', { current: currentTab === 'gradient' })}>
+            <GradientPicker
+              gradient={value.type === 'gradient' ? value.value : ['#FFFFFF', '#000000']}
+              onChange={handleChangeGradient}
+            />
+          </div>
+          <div className={b('tab', { current: currentTab === 'image' })}>
+            <ImageLoader
+              value={value.type === 'image' ? value.value : null}
+              onLoad={handleChangeImage}
+            />
           </div>
         </div>
       </div>
-    );
-  }
-);
+    </div>
+  );
+});

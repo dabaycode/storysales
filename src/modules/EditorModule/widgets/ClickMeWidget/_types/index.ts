@@ -1,9 +1,11 @@
 import { BackgroundType } from '@modules';
-import { MaterialIconValueType } from '../../_components/MaterialIconsPicker/_components';
+import { MaterialIconValueType } from '@components/MaterialIcon/_types';
 
 export interface ClickMeWidgetParamsType {
   fontFamily: string;
-  fontSize: string;
+  fontSize: number;
+  fontStyle: string;
+  opacity: number;
   color: string;
   text: string;
   icon: MaterialIconValueType;
@@ -11,6 +13,8 @@ export interface ClickMeWidgetParamsType {
   borderRadius: number;
   backgroundColor: BackgroundType;
   hasBorder: boolean;
+  hasIcon: boolean;
   borderWidth: number;
   borderColor: string;
+  borderOpacity: number;
 }

@@ -16,7 +16,6 @@ const GiphyWidgetListComponent: React.FunctionComponent<Props> = (props) => {
   const { fetchGifs, searchKey } = React.useContext(SearchContext);
 
   const handleGifClick = (gif: IGif) => {
-    console.log(gif);
     dispatch(
       storiesSlice.actions.addStoryWidget({
         id: nanoid(),
@@ -30,7 +29,9 @@ const GiphyWidgetListComponent: React.FunctionComponent<Props> = (props) => {
         content: {
           type: StoryObjectType.GIPHY,
           params: {
-            gif: gif.images.original.webp
+            gif: gif.images.original.webp,
+            widgetOpacity: 100,
+            borderRadius: 0
           }
         }
       })

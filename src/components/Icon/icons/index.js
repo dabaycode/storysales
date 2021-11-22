@@ -53,8 +53,11 @@ import IconUpload from './icon-upload';
 import IconLock from './icon-lock';
 import IconUploadEditor from './icon-upload-editor';
 import IconLogoCircle from './icon-logo-circle';
+import IconAngle from './icon-angle';
+import IconBorderRadius from './icon-border-radius';
 
 export {
+  IconAngle,
   IconGoogle,
   IconView,
   IconToken,
@@ -109,5 +112,6 @@ export {
   IconUpload,
   IconLock,
   IconUploadEditor,
-  IconLogoCircle
+  IconLogoCircle,
+  IconBorderRadius
 };

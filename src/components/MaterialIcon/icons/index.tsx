@@ -15,3 +15,4 @@ export * from './LinkIcon';
 export * from './LinksLineIcon';
 export * from './ShareLineIcon';
 export * from './UploadOutlineIcon';
+export * from './IconChevronCircleUp';

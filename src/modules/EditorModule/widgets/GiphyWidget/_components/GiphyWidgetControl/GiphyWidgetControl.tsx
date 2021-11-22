@@ -14,7 +14,10 @@ export const GiphyWidgetControl: React.FunctionComponent<Props> = (props) => {
   const { params } = props;
 
   return (
-    <div className={b()}>
+    <div
+      className={b()}
+      style={{ opacity: params.widgetOpacity / 100, borderRadius: params.borderRadius }}
+    >
       <img alt="" className={b('img')} src={params.gif} />
     </div>
   );

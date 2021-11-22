@@ -1,5 +1,5 @@
-import { IconChevronCircleUp } from '@components';
 import {
+  IconChevronCircleUp,
   ArrowCircleUpOutlineIcon,
   ArrowheadUpOutlineIcon,
   ArrowUpIcon,
@@ -17,7 +17,7 @@ import {
   LinksLineIcon,
   ShareLineIcon,
   UploadOutlineIcon
-} from '../_components/MaterialIcons/icons';
+} from '@components/MaterialIcon/icons';
 
 export const MATERIAL_ICONS: any = {
   IconChevronCircleUp,

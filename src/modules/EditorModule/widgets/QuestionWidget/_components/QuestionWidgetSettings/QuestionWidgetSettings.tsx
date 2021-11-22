@@ -1,62 +1,122 @@
 import React, { memo, useCallback } from 'react';
+import block from 'bem-cn';
 import cn from 'classnames';
-import { Input } from '@components';
+import {
+  SettingsTextarea,
+  SettingsInputText,
+  ControlGroup,
+  SettingsSelect,
+  SettingsInput
+} from '@features/stories/editorSettings/components';
+import { WidgetPositionType } from '@features';
+import { Icon } from '@components';
 import { SettingsBox } from '../../../_components';
 import { QuestionWidgetChangeParamsType, QuestionWidgetParamsType } from '../../_types';
 import './QuestionWidgetSettings.scss';
 
-const CLASS_NAME = 'QuestionWidgetSettings';
+const b = block('QuestionWidgetSettings');
 
 type PropsType = {
   onChange: QuestionWidgetChangeParamsType;
+  position: WidgetPositionType;
+  onChangePosition(params: WidgetPositionType): void;
   params: QuestionWidgetParamsType;
 };
 
 export const QuestionWidgetSettings = memo(
-  ({ params, params: { question, confirm, decline }, onChange }: PropsType) => {
+  ({
+    params,
+    params: { question, confirm, decline },
+    position,
+    onChange,
+    onChangePosition
+  }: PropsType) => {
     const handleChange = useCallback(
-      ({ fieldName, value }) => {
+      (fieldName, value) => {
         onChange({ ...params, [fieldName]: value });
       },
       [params, onChange]
     );
 
+    const handleChangeText = (value: string) => {
+      onChange({ ...params, question: value });
+    };
+
+    const handleChangePosition = (field: string) => (value: any) => {
+      onChangePosition({
+        ...position,
+        [field]: value
+      });
+    };
+
     return (
       <>
-        <SettingsBox.Group title="Question">
-          <div className={cn(`${CLASS_NAME}__line`)}>
-            <Input
-              className={cn(`${CLASS_NAME}__inputContainer`, 'box-textarea')}
-              color="black"
-              fieldName="question"
-              inputClassNameInner={cn(`${CLASS_NAME}__input`)}
-              rows={2}
-              type="textarea"
-              value={question}
-              onChange={handleChange}
+        <SettingsBox.Group title="Position">
+          <SettingsBox.Field>
+            <ControlGroup>
+              <SettingsInput
+                postfix="px"
+                prefix="X"
+                type="number"
+                value={Math.round(position.x)}
+                onChange={handleChangePosition('x')}
+              />
+              <SettingsInput
+                postfix="px"
+                prefix="Y"
+                type="number"
+                value={Math.round(position.y)}
+                onChange={handleChangePosition('y')}
+              />
+            </ControlGroup>
+          </SettingsBox.Field>
+          <SettingsBox.Field>
+            <ControlGroup lock>
+              <SettingsInput
+                postfix="px"
+                prefix="W"
+                type="number"
+                value={position.width}
+                onChange={handleChangePosition('width')}
+              />
+              <SettingsInput
+                disabled
+                postfix="px"
+                prefix="H"
+                type="number"
+                value={position.height}
+                onChange={handleChangePosition('height')}
+              />
+            </ControlGroup>
+          </SettingsBox.Field>
+          <SettingsBox.Field separate>
+            <SettingsInput
+              icon={<Icon name="angle" />}
+              type="text"
+              value={position.rotate ? Math.round(position.rotate) : 0}
+              valuePostfix="°"
+              onChange={handleChangePosition('rotate')}
             />
-          </div>
+          </SettingsBox.Field>
+        </SettingsBox.Group>
+
+        <SettingsBox.Group title="Question">
+          <SettingsTextarea value={question} onChange={handleChangeText} />
         </SettingsBox.Group>
 
         <SettingsBox.Group title="Answer">
-          <div className={cn(`${CLASS_NAME}__line`)}>
-            <Input
-              className={cn(`${CLASS_NAME}__inputContainer`)}
-              fieldName="confirm"
-              inputClassNameInner={cn(`${CLASS_NAME}__input`)}
-              type="text"
-              value={confirm}
-              onChange={handleChange}
-            />
-            <Input
-              className={cn(`${CLASS_NAME}__inputContainer`)}
-              fieldName="decline"
-              inputClassNameInner={cn(`${CLASS_NAME}__input`)}
-              type="text"
-              value={decline}
-              onChange={handleChange}
-            />
-          </div>
+          <SettingsInputText
+            className={b('input')}
+            name="confirm"
+            value={confirm}
+            onChange={handleChange}
+          />
+          <SettingsInputText
+            className={b('input')}
+            name="decline"
+            value={decline}
+            onChange={handleChange}
+          />
         </SettingsBox.Group>
       </>
     );

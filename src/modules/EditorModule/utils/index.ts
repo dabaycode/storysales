@@ -15,9 +15,14 @@ function renderGradient(colors: string[], opacity: number) {
 }
 
 export const renderBackgroundStyles = (background: BackgroundType, opacity?: number): string => {
+  let color = background.value;
+
   switch (background.type) {
     case 'color':
-      return opacity ? hexToRgba(background.value, opacity / 100) : background.value;
+      if (color.includes('#') && opacity) {
+        color = hexToRgba(background.value, opacity / 100);
+      }
+      return color as string;
     case 'gradient':
       return `linear-gradient(180deg, ${background.value[0]} 0%, ${background.value[1]} 100%)`;
     case 'image':

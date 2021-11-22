@@ -15,10 +15,26 @@ interface Props {
   disabled?: boolean;
   min?: number;
   max?: number;
+  className?: string;
+  inputClassName?: string;
+  valuePostfix?: string;
 }
 
 export const SettingsInput: React.FC<Props> = (props) => {
-  const { onChange, icon, prefix, postfix, type, value, disabled, min, max } = props;
+  const {
+    onChange,
+    icon,
+    prefix,
+    postfix,
+    type,
+    value,
+    disabled,
+    min,
+    max,
+    inputClassName,
+    className,
+    valuePostfix
+  } = props;
 
   const handleChange = (event: React.ChangeEvent<HTMLInputElement>) => {
     if (type === 'number') {
@@ -54,15 +70,20 @@ export const SettingsInput: React.FC<Props> = (props) => {
 
   return (
     <div
-      className={b({ withIcon: !!icon, withPrefix: !!prefix, withPostfix: !!postfix, disabled })}
+      className={`${b({
+        withIcon: !!icon,
+        withPrefix: !!prefix,
+        withPostfix: !!postfix,
+        disabled
+      })} ${className || ''}`}
     >
       {prefix && wrapScrub(<div className={b('prefix')}>{prefix}</div>)}
       {icon && wrapScrub(<div className={b('icon')}>{icon}</div>)}
       <input
-        className={b('input')}
+        className={`${b('input')} ${inputClassName || ''}`}
         disabled={disabled}
         type={type}
-        value={value}
+        value={valuePostfix && type === 'text' ? `${value}${valuePostfix}` : value}
         onChange={handleChange}
       />
       {postfix && <div className={b('postfix')}>{postfix}</div>}

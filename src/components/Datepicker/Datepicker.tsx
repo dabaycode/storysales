@@ -23,6 +23,7 @@ type PropsType = {
   className?: string;
   dropdownPosition?: 'left' | 'right';
   type?: 'single' | 'range';
+  handleOpen?: (isOpen: boolean) => void;
 };
 
 export const Datepicker = ({
@@ -35,13 +36,20 @@ export const Datepicker = ({
   theme = 'dark',
   className = '',
   dropdownPosition = 'right',
-  type = 'single'
+  type = 'single',
+  handleOpen
 }: PropsType) => {
   const datepickerRef = useRef<HTMLInputElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const selectRef = useRef<HTMLDivElement>(null);
 
   const { ref, isVisible, setIsVisible } = useVisible(false);
+
+  useEffect(() => {
+    if (handleOpen) {
+      handleOpen(isVisible);
+    }
+  }, [isVisible, handleOpen]);
 
   const inputValue = useMemo(() => {
     let formatedValue;

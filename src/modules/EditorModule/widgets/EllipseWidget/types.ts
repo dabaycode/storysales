@@ -6,4 +6,6 @@ export interface EllipseWidgetParamsType {
   strokeThickness: number;
   strokeColor: BorderType;
   strokeOpacity: number;
+  widgetOpacity: number;
+  hasBorder: false;
 }

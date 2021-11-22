@@ -1,2 +1,2 @@
-export * from './SwipeUpWidgetDropdown';
+export * from './SwipeUpWidgetSettings';
 export * from './SwipeUpWidgetControl';

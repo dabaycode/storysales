@@ -2,6 +2,10 @@
   display: flex;
   width: 100%;
   flex-direction: column;
+  background: #18182E;
+  border-left: 1px solid #05051D;
+  padding-bottom: 150px;
+  min-height: calc(100vh - 58px);
 
   &__title {
     display: flex;
@@ -12,6 +16,10 @@
     font-size: 12px;
     line-height: 15px;
     text-transform: uppercase;
+
+    &_noMargin {
+      margin: 0;
+    }
   }
 
   &__group {
@@ -28,14 +36,39 @@
   &__groupContent {
     display: flex;
     flex-direction: column;
+    height: auto;
+    opacity: 1;
+
+    &_hidden {
+      height: 0;
+      opacity: 0;
+      visibility: collapse;
+    }
   }
 
   &__field {
     width: 100%;
     line-height: 0;
 
+    &_separate {
+      display: grid;
+      grid-template-columns: repeat(2, 88px);
+      gap: 8px;
+    }
+
     &:not(&:last-child) {
       margin-bottom: 11px;
+    }
+  }
+
+  &__switchContainer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 11px;
+
+    &_noMargin {
+      margin-bottom: 0;
     }
   }
 }

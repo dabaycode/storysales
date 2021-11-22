@@ -6,8 +6,10 @@ export type ShapeWidgetParamsType = {
   fillBorderRadius?: number;
   fillOpacity: number;
   strokeThickness: number;
+  widgetOpacity: number;
   strokeColor: BorderType;
   strokeOpacity: number;
+  hasBorder: boolean;
 };
 
 export type ShapeWidgetChangeParamsType = (params: ShapeWidgetParamsType) => void;

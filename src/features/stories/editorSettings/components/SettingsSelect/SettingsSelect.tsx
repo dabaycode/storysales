@@ -29,7 +29,7 @@ export const SettingsSelect: React.FC<Props> = (props) => {
   return (
     <div className={b()}>
       <button className={b('btn')} onClick={handleToggle}>
-        <span className={b('title')}>{`#${selectedTitle}`}</span>
+        <span className={b('title')}>{`${selectedTitle}`}</span>
         <Icon
           className={b('chevron').toString()}
           color="white"
@@ -44,7 +44,7 @@ export const SettingsSelect: React.FC<Props> = (props) => {
             key={option.value}
             onClick={handleSelect(option.value)}
           >
-            {`#${option.title}`}
+            {`${option.title}`}
           </button>
         ))}
       </div>

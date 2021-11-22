@@ -11,8 +11,7 @@ import {
 } from '@modules';
 import { useAppDispatch } from '@store';
 import { storiesSlice, StoryObjectType, WidgetType } from '@features';
-import StoryWidgetFactory from '../../../../../../../features/stories/utils/StoryWidgetFactory';
-import { ShareLineIcon } from '../../../../../widgets/_components/MaterialIconsPicker/_components/MaterialIcons/icons';
+import StoryWidgetFactory from '@features/stories/utils/StoryWidgetFactory';
 import { EmojiReactionWidgetControl } from '../../../../../widgets/EmojiReactionWidget';
 import { WidgetItem, WidgetList } from './WidgetList/WidgetList';
 
@@ -84,17 +83,20 @@ export const EditorWidgetsTab = () => {
           params={{
             text: 'Click me',
             fontFamily: 'Roboto',
-            fontSize: '16px',
+            fontSize: 16,
             color: '#ffffff',
+            fontStyle: 'medium-normal',
+            opacity: 100,
+            borderOpacity: 100,
             borderRadius: 50,
             backgroundColor: { type: 'color', value: '#9D09E3' },
             borderWidth: 2,
-            borderColor: '',
+            borderColor: '#ffffff',
             hasBorder: false,
+            hasIcon: true,
             url: '',
             icon: {
-              name: 'share',
-              MaterialIcon: ShareLineIcon
+              name: 'ShareLineIcon'
             }
           }}
         />

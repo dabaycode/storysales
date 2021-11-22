@@ -1,6 +1,6 @@
 import React from 'react';
 import block from 'bem-cn';
-import { SwitchButton } from '@components';
+import { SwitchControl } from '@components';
 import './SettingsBox.scss';
 
 const b = block('SettingsBox');
@@ -14,11 +14,27 @@ interface CollapsibleGroupProps extends SettingsBoxGroupProps {
   onToggle(): void;
 }
 
+interface SwitchableGroupProps extends SettingsBoxGroupProps {
+  isChecked: boolean;
+  onToggle(): void;
+}
+
 export class SettingsBox extends React.Component {
   static Group: React.FC<SettingsBoxGroupProps> = (props) => (
     <div className={b('group')}>
       <div className={b('title')}>{props.title}</div>
       <div className={b('groupContent')}>{props.children}</div>
+    </div>
+  );
+
+  static SwitchableGroup: React.FC<SwitchableGroupProps> = (props) => (
+    <div className={b('group')}>
+      <div className={b('switchContainer', { noMargin: !props.isChecked })}>
+        <div className={b('title', { noMargin: true })}>{props.title}</div>
+        <SwitchControl isChecked={props.isChecked} onToggle={props.onToggle} />
+      </div>
+
+      <div className={b('groupContent', { hidden: !props.isChecked })}>{props.children}</div>
     </div>
   );
 
@@ -29,7 +45,9 @@ export class SettingsBox extends React.Component {
     </div>
   );
 
-  static Field: React.FC = ({ children }) => <div className={b('field')}>{children}</div>;
+  static Field: React.FC<{ separate?: boolean }> = (props) => (
+    <div className={b('field', { separate: props.separate })}>{props.children}</div>
+  );
 
   render() {
     return <div className={b()}>{this.props.children}</div>;

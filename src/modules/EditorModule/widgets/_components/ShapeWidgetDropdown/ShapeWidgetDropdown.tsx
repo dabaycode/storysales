@@ -41,7 +41,7 @@ export const ShapeWidgetDropdown = memo(
       <SettingsBox>
         <SettingsBox.Group title="FILL">
           <SettingsBox.Field>
-            <ColorPicker fieldName="fillColor" value={fillColor} onChange={handleChange} />
+            <ColorPicker value={fillColor} onChange={handleChange} />
           </SettingsBox.Field>
           <SettingsBox.Field>
             {withBorderRadius && (
@@ -91,7 +91,7 @@ export const ShapeWidgetDropdown = memo(
             />
           </SettingsBox.Field>
           <SettingsBox.Field>
-            <ColorPicker fieldName="strokeColor" value={strokeColor} onChange={handleChange} />
+            <ColorPicker value={strokeColor} onChange={handleChange} />
           </SettingsBox.Field>
         </SettingsBox.Group>
       </SettingsBox>

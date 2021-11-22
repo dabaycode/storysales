@@ -4,7 +4,7 @@ type PropsType = {
   className?: string;
 };
 
-export const LinkIcon = ({ className = '' }: PropsType) => (
+export const LinkIcon: React.FC<PropsType> = ({ className = '' }) => (
   <svg
     className={className}
     fill="none"
