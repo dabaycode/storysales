@@ -1,6 +1,6 @@
 import React from 'react';
 import cn from 'classnames';
-import { Slider } from '../Slider';
+import { SliderStatic } from '../SliderStatic';
 import './SliderWidgetControl.scss';
 import { SliderWidgetParamsType } from '../../_types';
 
@@ -28,7 +28,7 @@ export const SliderWidgetControl = ({
       {text}
     </div>
     <div className={cn(`${CLASS_NAME}__slider`)}>
-      <Slider emoji={emoji} value={value} onChange={onChange} />
+      <SliderStatic emoji={emoji} />
     </div>
   </div>
 );

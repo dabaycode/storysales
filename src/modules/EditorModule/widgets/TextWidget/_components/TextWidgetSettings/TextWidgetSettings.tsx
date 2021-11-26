@@ -1,4 +1,4 @@
-import React, { useCallback } from 'react';
+import React, { useCallback, useMemo } from 'react';
 import { SettingsBox, ColorPicker, DropIcon, FontSizeIcon } from '@modules';
 import { TextWidgetParamsType } from '@modules/EditorModule/widgets/TextWidget/_types';
 import { WidgetPositionType } from '@features';
@@ -10,7 +10,9 @@ import {
   SettingsSlider,
   SettingsTextAlign
 } from '@features/stories/editorSettings/components';
+import parseColor from 'parse-color';
 import { FONT_FAMILIES, FONT_STYLES } from '@features/stories/editorSettings/constants';
+import { getChangedOpacityColor, getOpacityFromColor } from '@modules/EditorModule/utils';
 import { Icon } from '@components';
 
 type Props = {
@@ -41,6 +43,31 @@ export const TextWidgetSettings: React.FC<Props> = (props) => {
     });
   };
 
+  const handleChangeOpacity = (fieldName: 'backgroundColor' | 'color') => (value: number) => {
+    if (params[fieldName].type === 'color') {
+      handleChange(fieldName)({
+        type: 'color',
+        value: getChangedOpacityColor(params[fieldName].value as string, value)
+      });
+    }
+  };
+
+  const backgroundOpacity = useMemo(() => {
+    if (params.backgroundColor.type === 'color') {
+      return getOpacityFromColor(params.backgroundColor.value);
+    }
+
+    return 100;
+  }, [params.backgroundColor]);
+
+  const fontOpacity = useMemo(() => {
+    if (params.color.type === 'color') {
+      return getOpacityFromColor(params.color.value);
+    }
+
+    return 100;
+  }, [params.color]);
+
   return (
     <>
       <SettingsBox.Group title="Position">
@@ -63,7 +90,7 @@ export const TextWidgetSettings: React.FC<Props> = (props) => {
           </ControlGroup>
         </SettingsBox.Field>
         <SettingsBox.Field>
-          <ControlGroup unlock>
+          <ControlGroup lock>
             <SettingsInput
               postfix="px"
               prefix="W"
@@ -72,6 +99,7 @@ export const TextWidgetSettings: React.FC<Props> = (props) => {
               onChange={handleChangePosition('width')}
             />
             <SettingsInput
+              disabled
               postfix="px"
               prefix="H"
               type="number"
@@ -129,12 +157,12 @@ export const TextWidgetSettings: React.FC<Props> = (props) => {
         </SettingsBox.Field>
         <SettingsBox.Field>
           <ControlGroup sub>
-            <ColorPicker value={params.color} onChange={handleChange('color')} />
+            <ColorPicker value={params.color} withoutImage onChange={handleChange('color')} />
             <SettingsInput
               icon={<DropIcon />}
               type="number"
-              value={params.opacity}
-              onChange={handleChange('opacity')}
+              value={fontOpacity}
+              onChange={handleChangeOpacity('color')}
             />
           </ControlGroup>
         </SettingsBox.Field>
@@ -149,12 +177,16 @@ export const TextWidgetSettings: React.FC<Props> = (props) => {
         onToggle={handleChangeFill}
       >
         <ControlGroup sub>
-          <ColorPicker value={params.backgroundColor} onChange={handleChange('backgroundColor')} />
+          <ColorPicker
+            value={params.backgroundColor}
+            withoutImage
+            onChange={handleChange('backgroundColor')}
+          />
           <SettingsInput
             icon={<DropIcon />}
             type="number"
-            value={params.backgroundOpacity}
-            onChange={handleChange('backgroundOpacity')}
+            value={backgroundOpacity}
+            onChange={handleChangeOpacity('backgroundColor')}
           />
         </ControlGroup>
       </SettingsBox.SwitchableGroup>

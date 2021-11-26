@@ -70,21 +70,6 @@ export const Picker = CustomPicker((props) => {
     }
   };
 
-  // const handleChangeEdit = (e: any, type: string) => {
-  //   const value = e.target.value as string;
-
-  //   if (props.onChange) {
-  //     switch (type) {
-  //       case 'hex':
-  //         break;
-  //       case 'rgb':
-  //         break;
-  //       case 'hsl':
-  //         break;
-  //     }
-  //   }
-  // };
-
   const handleToggleMode = () => {
     const newIndex = modes.length === state.index + 1 ? 0 : state.index + 1;
 

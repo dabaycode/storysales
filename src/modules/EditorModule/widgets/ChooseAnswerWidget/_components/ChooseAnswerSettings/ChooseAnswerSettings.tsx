@@ -1,7 +1,6 @@
-import React from 'react';
+import React, { useCallback } from 'react';
 import block from 'bem-cn';
 import './ChooseAnswerSettings.scss';
-import cn from 'classnames';
 import { SettingsBox, WidgetThemes, WidgetThemesColor } from '@modules';
 import {
   SettingsTextarea,
@@ -11,6 +10,8 @@ import {
   SettingsInput
 } from '@features/stories/editorSettings/components';
 import { WidgetPositionType } from '@features';
+import { RootState, useAppDispatch } from '@store';
+import { storiesSlice } from '@features/stories/storiesSlice';
 import { Icon, Input, SwitchButton } from '@components';
 import { Drop } from '@custom';
 import { ChooseAnswerParamsType } from '../../_types';
@@ -68,12 +69,14 @@ export const ChooseAnswerSettings: React.FunctionComponent<Props> = (props) => {
   };
 
   const handleRemoveAnswer = (id: string) => () => {
-    onChange({
-      ...params,
-      answers: params.answers
-        .filter((answer) => answer.id !== id)
-        .map((answer, i) => ({ ...answer, id: ALPHABET[i] }))
-    });
+    if (params.answers.length > 1) {
+      onChange({
+        ...params,
+        answers: params.answers
+          .filter((answer) => answer.id !== id)
+          .map((answer, i) => ({ ...answer, id: ALPHABET[i] }))
+      });
+    }
   };
 
   const handleChangePosition = (field: string) => (value: any) => {
@@ -82,6 +85,15 @@ export const ChooseAnswerSettings: React.FunctionComponent<Props> = (props) => {
       [field]: value
     });
   };
+
+  const dispatch = useAppDispatch();
+
+  const handleDropOpen = useCallback(
+    (isOpen: boolean) => {
+      dispatch(storiesSlice.actions.setIsPickerOpen(isOpen));
+    },
+    [dispatch]
+  );
 
   return (
     <>
@@ -153,9 +165,11 @@ export const ChooseAnswerSettings: React.FunctionComponent<Props> = (props) => {
                 value={answer.title}
                 onChange={handleChangeAnswer(answer.id)}
               />
-              <button className={b('removeBtn')} onClick={handleRemoveAnswer(answer.id)}>
-                <Icon className={b('remove-icon').toString()} color="#AFAFAF" name="delete" />
-              </button>
+              {params.answers.length > 1 && (
+                <button className={b('removeBtn')} onClick={handleRemoveAnswer(answer.id)}>
+                  <Icon className={b('remove-icon').toString()} color="#AFAFAF" name="delete" />
+                </button>
+              )}
             </div>
           ))}
           <button className={b('answerItem', { center: true })} onClick={handleAddAnswer}>
@@ -168,7 +182,10 @@ export const ChooseAnswerSettings: React.FunctionComponent<Props> = (props) => {
       </SettingsBox.Group>
 
       <SettingsBox.Group title="Themes">
-        <Drop control={<WidgetThemesColor color={params.color} hasDarkBackground />}>
+        <Drop
+          control={<WidgetThemesColor color={params.color} hasDarkBackground />}
+          handleOpen={handleDropOpen}
+        >
           <WidgetThemes selectedColor={params.color} onChange={handleChangeColor} />
         </Drop>
       </SettingsBox.Group>

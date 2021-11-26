@@ -123,7 +123,11 @@ export const ReactangleWidgetSettings: React.FC<Props> = (props) => {
       >
         <SettingsBox.Field>
           <ControlGroup sub>
-            <ColorPicker value={params.strokeColor} onChange={handleChange('strokeColor')} />
+            <ColorPicker
+              onlyColor
+              value={params.strokeColor}
+              onChange={handleChange('strokeColor')}
+            />
             <SettingsInput
               icon={<DropIcon />}
               type="number"

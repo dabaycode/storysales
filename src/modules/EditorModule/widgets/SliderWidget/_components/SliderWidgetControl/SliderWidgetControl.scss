@@ -7,7 +7,8 @@
   box-shadow: 0px 0px 4px rgba(0, 0, 0, 0.15);
   color: #05051d;
   padding: 20px 20px 30px;
-  width: 196px;
+  // width: 196px;
+  width: 100%;
 
   @each $name, $color in $theme-colors {
     &.SliderWidgetControl--#{$name} {
@@ -16,7 +17,7 @@
   }
 
   &__text {
-    margin-bottom: 12px;
+    margin-bottom: 15px;
     color: #05051D;
     font-weight: 500;
     font-size: 16px;

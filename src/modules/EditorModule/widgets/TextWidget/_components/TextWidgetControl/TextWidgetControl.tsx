@@ -10,32 +10,32 @@ type PropsType = {
   params: TextWidgetParamsType;
 };
 
-export const TextWidgetControl = memo((props: PropsType) => {
+export const TextWidgetControl = (props: PropsType) => {
   const { params } = props;
 
   return (
-    <div
-      className={b({ gradient: params.color.type !== 'color' })}
-      style={{
-        opacity: params.widgetOpacity / 100,
-        fontFamily: params.fontFamily,
-        fontSize: `${params.fontSize}px`,
-        textAlign: params.align,
-        ...renderTextBackgroundStyles({ color: params.color, opacity: params.opacity })
-      }}
-    >
-      <span
-        className={b('span')}
-        style={
-          params.withFill
-            ? {
-                backgroundColor: renderBackgroundStyles(params.backgroundColor, params.opacity)
-              }
-            : {}
-        }
+    <div className={b()}>
+      <div
+        className={b('container', { gradient: params.color.type !== 'color' })}
+        style={{
+          opacity: params.widgetOpacity / 100,
+          fontFamily: params.fontFamily,
+          fontSize: `${params.fontSize}px`,
+          textAlign: params.align,
+          ...renderTextBackgroundStyles({ color: params.color })
+        }}
       >
-        {params.text}
-      </span>
+        <span className={b('span')}>{params.text}</span>
+      </div>
+
+      {params.withFill ? (
+        <div
+          className={b('background')}
+          style={{
+            background: renderBackgroundStyles(params.backgroundColor)
+          }}
+        />
+      ) : null}
     </div>
   );
-});
+};

@@ -10,6 +10,8 @@ import {
   SettingsInput
 } from '@features/stories/editorSettings/components';
 import { WidgetPositionType } from '@features';
+import { RootState, useAppDispatch } from '@store';
+import { storiesSlice } from '@features/stories/storiesSlice';
 import { Drop } from '@custom';
 import { Icon } from '@components';
 import { SettingsBox, WidgetThemes, WidgetThemesColor } from '../../../_components';
@@ -51,6 +53,15 @@ export const TalkAboutWidgetSettings: React.FunctionComponent<Props> = (props) =
       [field]: value
     });
   };
+
+  const dispatch = useAppDispatch();
+
+  const handleDropOpen = useCallback(
+    (isOpen: boolean) => {
+      dispatch(storiesSlice.actions.setIsPickerOpen(isOpen));
+    },
+    [dispatch]
+  );
 
   return (
     <>
@@ -111,7 +122,10 @@ export const TalkAboutWidgetSettings: React.FunctionComponent<Props> = (props) =
         <SettingsUploadImage image={params.image} onChange={handleFileChange} />
       </SettingsBox.Group>
       <SettingsBox.Group title="THEMES">
-        <Drop control={<WidgetThemesColor color={params.color} hasDarkBackground />}>
+        <Drop
+          control={<WidgetThemesColor color={params.color} hasDarkBackground />}
+          handleOpen={handleDropOpen}
+        >
           <WidgetThemes selectedColor={params.color} onChange={handleChangeColor} />
         </Drop>
       </SettingsBox.Group>

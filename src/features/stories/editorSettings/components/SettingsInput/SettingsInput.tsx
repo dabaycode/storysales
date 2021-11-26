@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import block from 'bem-cn';
 import { Scrubber } from '@components';
 import './SettingsInput.scss';
@@ -36,7 +36,27 @@ export const SettingsInput: React.FC<Props> = (props) => {
     valuePostfix
   } = props;
 
+  const [valueWithPostFix, setValueWithPostfix] = useState<string>('');
+
+  useEffect(() => {
+    if (valuePostfix && value !== undefined) {
+      setValueWithPostfix(`${value}${valuePostfix}`);
+    }
+  }, [value, valuePostfix]);
+
   const handleChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+    if (valuePostfix && type === 'text') {
+      const newValue = event.target.value.replace(valuePostfix, '');
+
+      if (onChange) {
+        if (newValue) {
+          onChange(+newValue || 0);
+        }
+      }
+
+      return;
+    }
+
     if (type === 'number') {
       onChange && onChange(parseInt(event.target.value, 10));
       return;
@@ -82,8 +102,9 @@ export const SettingsInput: React.FC<Props> = (props) => {
       <input
         className={`${b('input')} ${inputClassName || ''}`}
         disabled={disabled}
+        min={min || 0}
         type={type}
-        value={valuePostfix && type === 'text' ? `${value}${valuePostfix}` : value}
+        value={valuePostfix ? valueWithPostFix : value}
         onChange={handleChange}
       />
       {postfix && <div className={b('postfix')}>{postfix}</div>}

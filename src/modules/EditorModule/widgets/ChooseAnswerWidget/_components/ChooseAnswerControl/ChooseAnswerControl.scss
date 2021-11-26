@@ -5,6 +5,7 @@
   box-shadow: 0 0 4px rgba(0, 0, 0, 0.15);
   border-radius: 10px;
   overflow: hidden;
+  height: 100%;
 
   @each $name, $color in $theme-colors {
     &_color_#{$name} &__header {

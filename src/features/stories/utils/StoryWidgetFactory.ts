@@ -1,11 +1,23 @@
 import { nanoid } from 'nanoid';
-import { EllipseWidgetParamsType, RectangleWidgetParamsType } from '@modules';
+import {
+  EllipseWidgetParamsType,
+  RectangleWidgetParamsType,
+  ChooseAnswerParamsType
+} from '@modules';
 import { ClickMeWidgetParamsType } from '@modules/EditorModule/widgets/ClickMeWidget/_types';
 import { TextWidgetParamsType } from '@modules/EditorModule/widgets/TextWidget/_types';
+import { EmojiReactionWidgetParamsType } from '@modules/EditorModule/widgets/EmojiReactionWidget/_types';
+import { QuestionWidgetParamsType } from '@modules/EditorModule/widgets/QuestionWidget/_types';
+import { SliderWidgetParamsType } from '@modules/EditorModule/widgets/SliderWidget/_types';
+import { SwipeUpWidgetParamsType } from '@modules/EditorModule/widgets/SwipeUpWidget/_types';
+import { TalkAboutWidgetParamsType } from '@modules/EditorModule/widgets/TalkAboutWidget/_types';
+import { TimerWidgetParamsType } from '@modules/EditorModule/widgets/TimerWidget/_types';
+import { GiphyWidgetParamsType } from '@modules/EditorModule/widgets/GiphyWidget/_types';
+import { WidgetPositionLimits } from '@features/stories/consts';
 import { StoryObjectType, WidgetType } from '../types';
 
 class StoryWidgetFactory {
-  protected [StoryObjectType.CHOOSE_ANSWER] = {
+  protected [StoryObjectType.CHOOSE_ANSWER]: ChooseAnswerParamsType = {
     text: 'Choose answer',
     color: 'black',
     markCorrectAnswer: false,
@@ -46,12 +58,12 @@ class StoryWidgetFactory {
     hasBorder: false
   };
 
-  protected [StoryObjectType.EMOJI_REACTION] = {
+  protected [StoryObjectType.EMOJI_REACTION]: EmojiReactionWidgetParamsType = {
     color: 'white',
     emoji: ['smile', 'thumbsup', 'fire']
   };
 
-  protected [StoryObjectType.QUESTION] = {
+  protected [StoryObjectType.QUESTION]: QuestionWidgetParamsType = {
     question: 'How Are You?',
     confirm: 'Yes',
     decline: 'No',
@@ -69,14 +81,14 @@ class StoryWidgetFactory {
     hasBorder: false
   };
 
-  protected [StoryObjectType.SLIDER] = {
+  protected [StoryObjectType.SLIDER]: SliderWidgetParamsType = {
     value: 50,
     emoji: 'smile',
     text: 'How Are You?',
     color: 'white'
   };
 
-  protected [StoryObjectType.SWIPE_UP] = {
+  protected [StoryObjectType.SWIPE_UP]: SwipeUpWidgetParamsType = {
     text: 'Swipe Up',
     fontFamily: 'Arial',
     fontSize: 14,
@@ -89,7 +101,7 @@ class StoryWidgetFactory {
     }
   };
 
-  protected [StoryObjectType.TALK_ABOUT] = {
+  protected [StoryObjectType.TALK_ABOUT]: TalkAboutWidgetParamsType = {
     text: 'I talk about...',
     image: null,
     color: 'white'
@@ -109,13 +121,13 @@ class StoryWidgetFactory {
     backgroundOpacity: 100
   };
 
-  protected [StoryObjectType.TIMER] = {
+  protected [StoryObjectType.TIMER]: TimerWidgetParamsType = {
     time: new Date(new Date().getTime() + 1000 * 3600 * 12 * 3).getTime(),
     text: 'Timer',
     color: 'white'
   };
 
-  protected [StoryObjectType.GIPHY] = {
+  protected [StoryObjectType.GIPHY]: GiphyWidgetParamsType = {
     gif: 'null',
     widgetOpacity: 100,
     borderRadius: 0
@@ -128,7 +140,10 @@ class StoryWidgetFactory {
       case StoryObjectType.TEXT:
         return { type: StoryObjectType.TEXT, params: this[StoryObjectType.TEXT] };
       case StoryObjectType.TALK_ABOUT:
-        return { type: StoryObjectType.TALK_ABOUT, params: this[StoryObjectType.TALK_ABOUT] };
+        return {
+          type: StoryObjectType.TALK_ABOUT,
+          params: this[StoryObjectType.TALK_ABOUT]
+        };
       case StoryObjectType.SWIPE_UP:
         return { type: StoryObjectType.SWIPE_UP, params: this[StoryObjectType.SWIPE_UP] };
       case StoryObjectType.SLIDER:
@@ -149,7 +164,10 @@ class StoryWidgetFactory {
       case StoryObjectType.CLICK_ME:
         return { type: StoryObjectType.CLICK_ME, params: this[StoryObjectType.CLICK_ME] };
       case StoryObjectType.CHOOSE_ANSWER:
-        return { type: StoryObjectType.CHOOSE_ANSWER, params: this[StoryObjectType.CHOOSE_ANSWER] };
+        return {
+          type: StoryObjectType.CHOOSE_ANSWER,
+          params: this[StoryObjectType.CHOOSE_ANSWER]
+        };
       default:
         throw new Error('');
     }
@@ -169,6 +187,7 @@ class StoryWidgetFactory {
     return {
       id: nanoid(),
       position,
+      positionLimits: WidgetPositionLimits[type],
       content: this.getDefaultParams(type)
     };
   }

@@ -52,15 +52,13 @@ export const SliderWidgetSettings = memo(
     };
 
     const dispatch = useAppDispatch();
-    const [isEmojiOpen, setEmojiOpen] = useState<boolean>(false);
 
-    const handleDropOpen = (isOpen: boolean) => {
-      setEmojiOpen(isOpen);
-    };
-
-    useEffect(() => {
-      dispatch(storiesSlice.actions.setIsPickerOpen(isEmojiOpen));
-    }, [isEmojiOpen, dispatch]);
+    const handleDropOpen = useCallback(
+      (isOpen: boolean) => {
+        dispatch(storiesSlice.actions.setIsPickerOpen(isOpen));
+      },
+      [dispatch]
+    );
 
     return (
       <>
@@ -130,7 +128,10 @@ export const SliderWidgetSettings = memo(
         </SettingsBox.Group>
 
         <SettingsBox.Group title="Themes">
-          <Drop control={<WidgetThemesColor color={color} hasDarkBackground />}>
+          <Drop
+            control={<WidgetThemesColor color={color} hasDarkBackground />}
+            handleOpen={handleDropOpen}
+          >
             <WidgetThemes selectedColor={color} onChange={handleChangeColor} />
           </Drop>
         </SettingsBox.Group>
