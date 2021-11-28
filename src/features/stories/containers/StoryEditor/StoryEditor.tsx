@@ -5,6 +5,7 @@ import { useSelector } from 'react-redux';
 import KeyboardEventHandler from 'react-keyboard-event-handler';
 import { RootState, useAppDispatch } from '@store';
 import { renderBackgroundStyles } from '@modules/EditorModule/utils';
+import { WidgetPositionLimits } from '@features/stories/consts';
 import StoryObjectComponent from '../WidgetFactory/WidgetFactory';
 import { storiesSlice } from '../../storiesSlice';
 
@@ -34,13 +35,15 @@ const StoryEditor: FunctionComponent<Props> = () => {
       style={{ background: renderBackgroundStyles(story.background) }}
       onClick={handleDiscardSelect}
     >
-      {story.widgets.map((widget) => (
+      {story.widgets.map((widget, index) => (
         <StoryObjectComponent
           content={widget.content}
           id={widget.id}
           isSelected={widget.id === selectedWidget}
           key={widget.id}
           position={widget.position}
+          positionLimits={WidgetPositionLimits[widget.content.type]}
+          zIndex={index}
         />
       ))}
       <KeyboardEventHandler handleKeys={['delete', 'backspace']} onKeyEvent={handleRemoveObject} />

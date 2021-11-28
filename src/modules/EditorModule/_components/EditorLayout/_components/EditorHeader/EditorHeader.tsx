@@ -1,10 +1,11 @@
-import React from 'react';
+import React, { useState, useMemo, useEffect } from 'react';
 import { useHistory, useParams } from 'react-router-dom';
 import { useSelector } from 'react-redux';
 import block from 'bem-cn';
 import { RootState, useAppDispatch } from '@store';
 import { fetchGetStories, fetchSaveStories, GroupSelector } from '@features';
 import HeaderButton from './_components/HeaderButton/HeaderButton';
+import SaveChangesModal from './_components/SaveChangesModal/SaveChangesModal';
 import './EditorHeader.scss';
 
 const b = block('EditorHeader');
@@ -14,23 +15,31 @@ export const EditorHeader = () => {
   const { appId, groupId } = useParams<{ appId: string; groupId: string }>();
   const dispatch = useAppDispatch();
   const state = useSelector((store: RootState) => store.stories);
+  const [isSaveOpen, setIsSaveOpen] = useState<boolean>(false);
+
+  const dashboardURL = useMemo(() => `/dashboard/${appId}/stories/${groupId}`, [appId, groupId]);
 
   const handleGoBack = () => {
-    const dashboardURL = `/dashboard/${appId}/stories/${groupId}`;
-
     if (state.savingStatus === 'saved') {
       history.push(dashboardURL);
-      return;
+    } else {
+      setIsSaveOpen(true);
     }
+  };
 
-    // eslint-disable-next-line no-restricted-globals,no-alert
-    if (confirm('Save your changes?')) {
-      handleSave();
-      history.push(dashboardURL);
-      return;
-    }
-
+  const handleSaveChanges = () => {
+    setIsSaveOpen(false);
+    handleSave();
     history.push(dashboardURL);
+  };
+
+  const handlRejectChanges = () => {
+    setIsSaveOpen(false);
+    history.push(dashboardURL);
+  };
+
+  const handleCloseSaveModal = () => {
+    setIsSaveOpen(false);
   };
 
   const handleSelectGroup = (newGroupId: string) => {
@@ -45,34 +54,54 @@ export const EditorHeader = () => {
     dispatch(fetchSaveStories({ appId, groupId, stories: Object.values(state.stories) }));
   };
 
+  // useEffect(
+  //   () => () => {
+  //     if (history.action === 'POP') {
+  //       if (state.savingStatus !== 'saved') {
+  //         history.go(1);
+  //         setIsSaveOpen(true);
+  //       }
+  //     }
+  //   },
+  //   [history, state]
+  // );
+
   return (
-    <div className={b()}>
-      <div className={b('column', { left: true })}>
-        <HeaderButton color="primary" icon="back" iconVariant="editor" onClick={handleGoBack}>
-          Back
-        </HeaderButton>
-        {/* TODO: Включить, когда потребуется локализация */}
-        {/* <HeaderButton color="primary" icon="ru" iconVariant="flag"> */}
-        {/*  Russian */}
-        {/* </HeaderButton> */}
+    <>
+      <div className={b()}>
+        <div className={b('column', { left: true })}>
+          <HeaderButton color="primary" icon="back" iconVariant="editor" onClick={handleGoBack}>
+            Back
+          </HeaderButton>
+          {/* TODO: Включить, когда потребуется локализация */}
+          {/* <HeaderButton color="primary" icon="ru" iconVariant="flag"> */}
+          {/*  Russian */}
+          {/* </HeaderButton> */}
+        </div>
+        <div className={b('column')}>
+          <GroupSelector onChange={handleSelectGroup} />
+        </div>
+        <div className={b('column', { right: true })}>
+          {/* <HeaderButton color="primary" onClick={handleCancel}> */}
+          {/*  Cancel */}
+          {/* </HeaderButton> */}
+          <HeaderButton
+            color="accent"
+            disabled={['saving', 'saved'].includes(state.savingStatus)}
+            icon="save"
+            iconVariant="icons"
+            onClick={handleSave}
+          >
+            Save
+          </HeaderButton>
+        </div>
       </div>
-      <div className={b('column')}>
-        <GroupSelector onChange={handleSelectGroup} />
-      </div>
-      <div className={b('column', { right: true })}>
-        {/* <HeaderButton color="primary" onClick={handleCancel}> */}
-        {/*  Cancel */}
-        {/* </HeaderButton> */}
-        <HeaderButton
-          color="accent"
-          disabled={['saving', 'saved'].includes(state.savingStatus)}
-          icon="save"
-          iconVariant="icons"
-          onClick={handleSave}
-        >
-          Save
-        </HeaderButton>
-      </div>
-    </div>
+      <SaveChangesModal
+        handlRejectChanges={handlRejectChanges}
+        handleSaveChanges={handleSaveChanges}
+        isOpen={isSaveOpen}
+        onClose={handleCloseSaveModal}
+      />
+    </>
   );
 };

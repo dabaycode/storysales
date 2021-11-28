@@ -1,4 +1,4 @@
-import React, { memo, useCallback } from 'react';
+import React, { memo, useCallback, useMemo } from 'react';
 import cn from 'classnames';
 import {
   BackgroundType,
@@ -17,6 +17,7 @@ import {
 } from '@features/stories/editorSettings/components';
 import { WidgetPositionType } from '@features';
 import { FONT_FAMILIES, FONT_STYLES } from '@features/stories/editorSettings/constants';
+import { getChangedOpacityColor, getOpacityFromColor } from '@modules/EditorModule/utils';
 import { Icon } from '@components';
 import { SwipeUpWidgetParamsType } from '../../_types';
 import { MaterialIconsPicker } from '../../../_components/MaterialIconsPicker';
@@ -31,17 +32,10 @@ type PropsType = {
 export const SwipeUpWidgetSettings = memo(
   ({ params, position, onChangePosition, onChange }: PropsType) => {
     const handleChange = (field: string) => (value: any) => {
-      if (field === 'color') {
-        onChange({
-          ...params,
-          [field]: value.value
-        });
-      } else {
-        onChange({
-          ...params,
-          [field]: value
-        });
-      }
+      onChange({
+        ...params,
+        [field]: value
+      });
     };
 
     const handleChangePosition = (field: string) => (value: any) => {
@@ -50,6 +44,23 @@ export const SwipeUpWidgetSettings = memo(
         [field]: value
       });
     };
+
+    const handleChangeOpacity = (fieldName: 'color') => (value: number) => {
+      if (params[fieldName].type === 'color') {
+        handleChange(fieldName)({
+          type: 'color',
+          value: getChangedOpacityColor(params[fieldName].value as string, value)
+        });
+      }
+    };
+
+    const colorOpacity = useMemo(() => {
+      if (params.color.type === 'color') {
+        return getOpacityFromColor(params.color.value);
+      }
+
+      return 100;
+    }, [params.color]);
 
     return (
       <>
@@ -127,15 +138,12 @@ export const SwipeUpWidgetSettings = memo(
           </SettingsBox.Field>
           <SettingsBox.Field>
             <ControlGroup sub>
-              <ColorPicker
-                value={{ type: 'color', value: params.color }}
-                onChange={handleChange('color')}
-              />
+              <ColorPicker onlyColor value={params.color} onChange={handleChange('color')} />
               <SettingsInput
                 icon={<DropIcon />}
                 type="number"
-                value={params.opacity}
-                onChange={handleChange('opacity')}
+                value={colorOpacity}
+                onChange={handleChangeOpacity('color')}
               />
             </ControlGroup>
           </SettingsBox.Field>

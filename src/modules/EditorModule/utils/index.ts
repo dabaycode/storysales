@@ -1,13 +1,18 @@
 import hexToRgba from 'hex-to-rgba';
 import rgb2hex from 'rgb2hex';
 import { BorderType, BackgroundType } from '@features';
-import React from 'react';
+import React, { memo } from 'react';
+import parseColor from 'parse-color';
 
-function renderColor(color: string, opacity: number) {
-  return hexToRgba(color, opacity / 100);
+function renderColor(color: string, opacity?: number) {
+  if (color.includes('#') && opacity) {
+    color = hexToRgba(color, opacity / 100);
+  }
+
+  return color;
 }
 
-function renderGradient(colors: string[], opacity: number) {
+function renderGradient(colors: string[], opacity?: number) {
   const first = renderColor(colors[0], opacity);
   const second = renderColor(colors[1], opacity);
 
@@ -19,8 +24,11 @@ export const renderBackgroundStyles = (background: BackgroundType, opacity?: num
 
   switch (background.type) {
     case 'color':
-      if (color.includes('#') && opacity) {
+      if (color.includes('#') && opacity !== undefined) {
         color = hexToRgba(background.value, opacity / 100);
+      } else if (opacity !== undefined) {
+        const parsed = parseColor(background.value);
+        return `rgba(${parsed.rgb[0]}, ${parsed.rgb[1]}, ${parsed.rgb[2]}, ${opacity / 100})`;
       }
       return color as string;
     case 'gradient':
@@ -36,10 +44,26 @@ export const renderColorFromRgba = (color: string) => {
   if (color.includes('rgba')) {
     return rgb2hex(color).hex;
   }
+
   return color;
 };
 
 export const roundToPercent = (value?: number) => (value ? Math.round(value * 100) : 0);
+
+export const getChangedOpacityColor = (color: string, opacity: number) => {
+  const parsedColor = parseColor(color);
+  const newColor = `rgba(${parsedColor.rgba[0]}, ${parsedColor.rgba[1]}, ${parsedColor.rgba[2]}, ${
+    opacity / 100 > 1 ? 1 : opacity / 100
+  })`;
+
+  return newColor;
+};
+
+export const getOpacityFromColor = (color: string) => {
+  const parsed = parseColor(color);
+
+  return Math.round(parsed.rgba[parsed.rgba.length - 1] * 100);
+};
 
 interface Stroke {
   strokeThickness: number;
@@ -78,7 +102,7 @@ export function renderTextBackgroundStyles({
   opacity
 }: {
   color: BorderType;
-  opacity: number;
+  opacity?: number;
 }): React.CSSProperties {
   switch (color.type) {
     case 'color':

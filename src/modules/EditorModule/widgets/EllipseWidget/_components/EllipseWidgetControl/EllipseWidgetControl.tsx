@@ -8,24 +8,18 @@ type PropsType = {
 };
 
 export const EllipseWidgetControl = React.memo((props: PropsType) => {
-  const {
-    fillColor,
-    fillOpacity,
-    strokeThickness,
-    strokeColor,
-    strokeOpacity,
-    widgetOpacity,
-    hasBorder
-  } = props.params;
+  const { fillColor, strokeThickness, strokeColor, widgetOpacity, hasBorder } = props.params;
 
   const styles = {
     opacity: widgetOpacity / 100,
-    padding: `${hasBorder ? strokeThickness : 0}px`,
-    background: renderBackgroundStyles(strokeColor, strokeOpacity)
+    // padding: `${hasBorder ? strokeThickness : 0}px`,
+    borderStyle: 'solid',
+    borderWidth: `${hasBorder ? strokeThickness : 0}px`,
+    borderColor: renderBackgroundStyles(strokeColor)
   };
 
   const backgroundStyles = {
-    background: renderBackgroundStyles(fillColor, fillOpacity)
+    background: renderBackgroundStyles(fillColor)
   };
 
   return (

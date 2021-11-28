@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useState, useCallback } from 'react';
 import block from 'bem-cn';
 import { Emoji, EmojiData } from 'emoji-mart';
 import { SettingsBox, EmojiWidget, WidgetThemes, WidgetThemesColor } from '@modules';
@@ -35,7 +35,9 @@ export const EmojiReactionWidgetSettings: React.FunctionComponent<Props> = (prop
 
   const handleRemoveEmoji = (i: number) => (event: any) => {
     event.stopPropagation();
-    onChange({ ...params, emoji: params.emoji.filter((emoji, index) => index !== i) });
+    if (params.emoji.length > 1) {
+      onChange({ ...params, emoji: params.emoji.filter((emoji, index) => index !== i) });
+    }
   };
 
   const handleAddEmoji = (emoji: EmojiData) => {
@@ -43,11 +45,24 @@ export const EmojiReactionWidgetSettings: React.FunctionComponent<Props> = (prop
   };
 
   const dispatch = useAppDispatch();
+
+  const [isEmojiChangeOpen, setEmojiChangeOpen] = useState<boolean>(false);
   const [isEmojiOpen, setEmojiOpen] = useState<boolean>(false);
 
-  const handleDropOpen = (isOpen: boolean) => {
+  const handleDropOpen = useCallback((isOpen: boolean) => {
     setEmojiOpen(isOpen);
-  };
+  }, []);
+
+  const handleDropChangeOpen = useCallback((isOpen: boolean) => {
+    setEmojiChangeOpen(isOpen);
+  }, []);
+
+  const handleDropThemesOpen = useCallback(
+    (isOpen: boolean) => {
+      dispatch(storiesSlice.actions.setIsPickerOpen(isOpen));
+    },
+    [dispatch]
+  );
 
   const handleChangePosition = (field: string) => (value: any) => {
     onChangePosition({
@@ -59,6 +74,19 @@ export const EmojiReactionWidgetSettings: React.FunctionComponent<Props> = (prop
   useEffect(() => {
     dispatch(storiesSlice.actions.setIsPickerOpen(isEmojiOpen));
   }, [isEmojiOpen, dispatch]);
+
+  useEffect(() => {
+    dispatch(storiesSlice.actions.setIsPickerOpen(isEmojiChangeOpen));
+  }, [isEmojiChangeOpen, dispatch]);
+
+  const handleChangeEmoji = (i: number) => (newEmoji: EmojiData) => {
+    onChange({
+      ...params,
+      emoji: params.emoji.map((emoji, index) =>
+        index === i ? newEmoji.id || newEmoji.name : emoji
+      )
+    });
+  };
 
   return (
     <>
@@ -118,14 +146,21 @@ export const EmojiReactionWidgetSettings: React.FunctionComponent<Props> = (prop
             <div className={b('item')} key={`emoji-react-${index}`}>
               <div className={b('itemEmoji')}>
                 <span className={b('itemEmojiIconWrapper')}>
-                  <Emoji emoji={emoji} set="apple" size={24} />
+                  <Drop
+                    control={<Emoji emoji={emoji} set="apple" size={24} />}
+                    handleOpen={handleDropChangeOpen}
+                  >
+                    <EmojiWidget onChange={handleChangeEmoji(index)} />
+                  </Drop>
                 </span>
                 <p className={b('itemEmojiTitle')}>{emoji}</p>
               </div>
 
-              <button className={b('remove-btn')} onClick={handleRemoveEmoji(index)}>
-                <Icon className={b('remove-icon').toString()} color="#AFAFAF" name="delete" />
-              </button>
+              {params.emoji.length > 1 && (
+                <button className={b('remove-btn')} onClick={handleRemoveEmoji(index)}>
+                  <Icon className={b('remove-icon').toString()} color="#AFAFAF" name="delete" />
+                </button>
+              )}
             </div>
           ))}
           <div className={b('item', { add: true })}>
@@ -148,7 +183,10 @@ export const EmojiReactionWidgetSettings: React.FunctionComponent<Props> = (prop
 
       <SettingsBox.Group title="THEMES">
         <div className={b('color')}>
-          <Drop control={<WidgetThemesColor color={params.color} hasDarkBackground />}>
+          <Drop
+            control={<WidgetThemesColor color={params.color} hasDarkBackground />}
+            handleOpen={handleDropThemesOpen}
+          >
             <WidgetThemes selectedColor={params.color} onChange={handleChangeColor} />
           </Drop>
         </div>

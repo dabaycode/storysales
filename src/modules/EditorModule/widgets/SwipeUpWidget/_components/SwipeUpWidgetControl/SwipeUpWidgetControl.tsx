@@ -1,10 +1,12 @@
 import React, { memo } from 'react';
-import cn from 'classnames';
+import block from 'bem-cn';
+import { renderBackgroundStyles, renderTextBackgroundStyles } from '@modules/EditorModule/utils';
 import { MaterialIcon } from '@components/MaterialIcon';
 import { SwipeUpWidgetParamsType } from '../../_types';
+
 import './SwipeUpWidgetControl.scss';
 
-const CLASS_NAME = 'SwipeUpWidgetControl';
+const b = block('SwipeUpWidgetControl');
 
 type PropsType = {
   params: SwipeUpWidgetParamsType;
@@ -12,15 +14,15 @@ type PropsType = {
 
 export const SwipeUpWidgetControl = ({ params }: PropsType) => (
   <div
-    className={cn(CLASS_NAME)}
+    className={b({ gradient: params.color.type === 'gradient' })}
     style={{
       fontFamily: params.fontFamily,
       fontSize: `${params.fontSize}px`,
-      color: params.color
+      ...renderTextBackgroundStyles({ color: params.color })
     }}
   >
-    <div className={cn(`${CLASS_NAME}__icon`)}>
-      <MaterialIcon color={params.color} name={params.icon.name} />
+    <div className={b('icon')}>
+      <MaterialIcon color={renderBackgroundStyles(params.color)} name={params.icon.name} />
     </div>
     {params.text}
   </div>

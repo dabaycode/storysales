@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import cn from 'classnames';
 import Moveable from 'react-moveable';
 import './WidgetFactory.scss';
@@ -7,8 +7,10 @@ import { WidgetType } from '@features';
 import { getArrayOfNumbers } from '@utils';
 import { storiesSlice } from '../../storiesSlice';
 import { renderWidgetControl } from '../../utils';
+import { StoryObjectType } from '../../types';
 
 interface Props extends WidgetType {
+  zIndex: number;
   isSelected: boolean;
 }
 
@@ -25,8 +27,9 @@ const WidgetFactory = (props: Props) => {
   const dispatch = useAppDispatch();
 
   const targetRef = React.useRef(null);
+  const moveableRef = React.useRef<Moveable>(null);
 
-  const { position, id, isSelected } = props;
+  const { position, id, positionLimits, isSelected, zIndex, content } = props;
 
   const updateState = (newPosition: WidgetType['position']) => {
     dispatch(
@@ -44,11 +47,9 @@ const WidgetFactory = (props: Props) => {
 
   const handleDrag = (e: any) => {
     updateState({
+      ...position,
       x: e.beforeTranslate[0],
-      y: e.beforeTranslate[1],
-      width: e.width,
-      height: e.height,
-      rotate: e.beforeRotate
+      y: e.beforeTranslate[1]
     });
   };
 
@@ -56,40 +57,48 @@ const WidgetFactory = (props: Props) => {
     dispatch(storiesSlice.actions.viewWidgetSettings(true));
   };
 
-  const handleDragOrigin = (e: any) => {
-    updateState({
-      x: e.beforeTranslate[0],
-      y: e.beforeTranslate[1],
-      width: e.width,
-      height: e.height,
-      rotate: e.beforeRotate
-    });
-  };
+  // const handleDragOrigin = (e: any) => {
+  //   updateState({
+  //     ...position,
+  //     x: e.beforeTranslate[0],
+  //     y: e.beforeTranslate[1]
+  //   });
+  // };
 
-  const handleDragOriginStart = (e: any) => {
-    e.dragStart && e.dragStart.set([position.x, position.y]);
-  };
+  // const handleDragOriginStart = (e: any) => {
+  //   e.dragStart && e.dragStart.set([position.x, position.y]);
+  // };
 
   const handleDragStart = (e: any) => {
     e.set([position.x, position.y]);
     dispatch(storiesSlice.actions.viewWidgetSettings(false));
   };
 
-  const handleRender = (e: any) => {
-    e.target.style.width = `${position.width}px`;
-    e.target.style.height = `${position.height}px`;
-    e.target.style.left = `${position.x}px`;
-    e.target.style.top = `${position.y}px`;
-    e.target.style.transform = `rotate(${position.rotate}deg)`;
-  };
+  // const handleRender = (e: any) => {
+  //   e.target.style.width = `${position.width}px`;
+  //   e.target.style.height = `${position.height}px`;
+  //   e.target.style.left = `${position.x}px`;
+  //   e.target.style.top = `${position.y}px`;
+  //   e.target.style.transform = `rotate(${position.rotate}deg)`;
+  // };
 
   const handleResize = (e: any) => {
+    let width = e.width;
+
+    if (positionLimits.isResizableX && positionLimits.minWidth && width < positionLimits.minWidth) {
+      width = positionLimits.minWidth;
+    }
+
+    if (positionLimits.isResizableX && positionLimits.maxWidth && width > positionLimits.maxWidth) {
+      width = positionLimits.maxWidth;
+    }
+
     updateState({
       ...position,
       x: e.drag.beforeTranslate[0],
       y: e.drag.beforeTranslate[1],
-      width: e.width,
-      height: e.height
+      width: positionLimits.isResizableX ? width : position.width,
+      height: positionLimits.isResizableY ? e.height : position.height
     });
   };
 
@@ -109,6 +118,12 @@ const WidgetFactory = (props: Props) => {
   //   // e.set(position.rotate);
   // };
 
+  useEffect(() => {
+    if (moveableRef.current) {
+      moveableRef.current.moveable.updateTarget();
+    }
+  }, [position, content.params]);
+
   return (
     <>
       {/* eslint-disable-next-line jsx-a11y/no-static-element-interactions,jsx-a11y/click-events-have-key-events */}
@@ -118,8 +133,10 @@ const WidgetFactory = (props: Props) => {
         })}
         ref={targetRef}
         style={{
-          width: `${position.width}px`,
-          height: `${position.height}px`,
+          zIndex,
+          width: positionLimits.isAutoWidth ? 'auto' : `${position.width}px`,
+          minWidth: positionLimits.minWidth ? `${positionLimits.minWidth}px` : 0,
+          height: positionLimits.isAutoHeight ? 'auto' : `${position.height}px`,
           left: `${position.x}px`,
           top: `${position.y}px`,
           transform: `rotate(${position.rotate}deg)`
@@ -135,19 +152,21 @@ const WidgetFactory = (props: Props) => {
         draggable
         origin={false}
         padding={PADDING}
+        ref={moveableRef}
         renderDirections={RENDER_DIRECTIONS}
         resizable
-        rotatable
+        rotatable={positionLimits.isRotatable}
         rotationPosition="top"
         target={targetRef}
+        throttleResize={5}
         warpable
         zoom={1}
         onDrag={handleDrag}
         onDragEnd={handleDragEnd}
-        onDragOrigin={handleDragOrigin}
-        onDragOriginStart={handleDragOriginStart}
+        // onDragOrigin={handleDragOrigin}
+        // onDragOriginStart={handleDragOriginStart}
         onDragStart={handleDragStart}
-        onRender={handleRender}
+        // onRender={handleRender}
         onResize={handleResize}
         onResizeStart={handleResizeStart}
         onRotate={handleRotate}

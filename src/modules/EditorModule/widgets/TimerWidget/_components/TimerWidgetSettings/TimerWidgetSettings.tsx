@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import block from 'bem-cn';
 import {
   SettingsTextarea,
@@ -47,15 +47,13 @@ export const TimerWidgetSettings: React.FunctionComponent<Props> = (props) => {
   };
 
   const dispatch = useAppDispatch();
-  const [isDatepickerOpen, setDatepickerOpen] = useState<boolean>(false);
 
-  const handleDatepickerOpen = (isOpen: boolean) => {
-    setDatepickerOpen(isOpen);
-  };
-
-  useEffect(() => {
-    dispatch(storiesSlice.actions.setIsPickerOpen(isDatepickerOpen));
-  }, [isDatepickerOpen, dispatch]);
+  const handleDropOpen = useCallback(
+    (isOpen: boolean) => {
+      dispatch(storiesSlice.actions.setIsPickerOpen(isOpen));
+    },
+    [dispatch]
+  );
 
   return (
     <>
@@ -116,7 +114,7 @@ export const TimerWidgetSettings: React.FunctionComponent<Props> = (props) => {
         <Datepicker
           className={b('timer')}
           dropdownPosition="left"
-          handleOpen={handleDatepickerOpen}
+          handleOpen={handleDropOpen}
           id="TimerWidgetSettings"
           label=""
           theme="dark"
@@ -127,7 +125,10 @@ export const TimerWidgetSettings: React.FunctionComponent<Props> = (props) => {
       </SettingsBox.Group>
 
       <SettingsBox.Group title="THEMES">
-        <Drop control={<WidgetThemesColor color={params.color} hasDarkBackground />}>
+        <Drop
+          control={<WidgetThemesColor color={params.color} hasDarkBackground />}
+          handleOpen={handleDropOpen}
+        >
           <WidgetThemes selectedColor={params.color} onChange={handleChangeColor} />
         </Drop>
       </SettingsBox.Group>

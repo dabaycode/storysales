@@ -26,6 +26,17 @@ const GradientPicker: React.FunctionComponent<Props> = (props) => {
     [gradientState, currentColor, onChange]
   );
 
+  const handleChangeTwoColors = React.useCallback(
+    (colorParams) => {
+      setGradient({
+        first: colorParams[0],
+        second: colorParams[1]
+      });
+      onChange([gradientState.first, gradientState.second]);
+    },
+    [setGradient, onChange, gradientState]
+  );
+
   return (
     <div className={b()}>
       <div
@@ -47,7 +58,12 @@ const GradientPicker: React.FunctionComponent<Props> = (props) => {
           second
         </button>
       </div>
-      <Picker color={gradientState[currentColor]} onChange={handleChangeColor} />
+      <Picker
+        color={gradientState[currentColor]}
+        type="gradient"
+        onChange={handleChangeColor}
+        onChangeGradient={handleChangeTwoColors}
+      />
     </div>
   );
 };

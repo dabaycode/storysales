@@ -5,6 +5,10 @@
     box-sizing: border-box;
     border-radius: 8px;
     padding: 16px;
+    position: absolute;
+    left: -260px;
+    top: -70px;
+    z-index: 1;
 
     &__title {
         color: #ffffff;

@@ -1,4 +1,4 @@
-import React, { useCallback } from 'react';
+import React, { useCallback, useMemo } from 'react';
 import block from 'bem-cn';
 import {
   BackgroundType,
@@ -20,11 +20,10 @@ import {
 } from '@features/stories/editorSettings/components';
 import { WidgetPositionType } from '@features';
 import { FONT_FAMILIES, FONT_STYLES } from '@features/stories/editorSettings/constants';
+import { getChangedOpacityColor, getOpacityFromColor } from '@modules/EditorModule/utils';
 import { Icon } from '@components';
 import { ClickMeWidgetParamsType } from '../../_types';
 import './ClickMeWidgetSettings.scss';
-
-const b = block('ClickMeWidgetSettings');
 
 export interface ClickMeWidgetSettingsProps {
   params: ClickMeWidgetParamsType;
@@ -35,10 +34,6 @@ export interface ClickMeWidgetSettingsProps {
 
 export const ClickMeWidgetSettings = React.memo((props: ClickMeWidgetSettingsProps) => {
   const { params, position, onChange, onChangePosition } = props;
-
-  const handleChangeBackground = (background: ColorPickerChangeParamsType['value']) => {
-    onChange({ ...params, backgroundColor: background });
-  };
 
   const handleChangeIcon = useCallback(() => {
     onChange({ ...params, hasIcon: !params.hasIcon });
@@ -61,6 +56,41 @@ export const ClickMeWidgetSettings = React.memo((props: ClickMeWidgetSettingsPro
       [field]: value
     });
   };
+
+  const handleChangeOpacity = (fieldName: 'backgroundColor' | 'color' | 'borderColor') => (
+    value: number
+  ) => {
+    if (params[fieldName].type === 'color') {
+      handleChange(fieldName)({
+        type: 'color',
+        value: getChangedOpacityColor(params[fieldName].value as string, value)
+      });
+    }
+  };
+
+  const backgroundOpacity = useMemo(() => {
+    if (params.backgroundColor.type === 'color') {
+      return getOpacityFromColor(params.backgroundColor.value);
+    }
+
+    return 100;
+  }, [params.backgroundColor]);
+
+  const colorOpacity = useMemo(() => {
+    if (params.color.type === 'color') {
+      return getOpacityFromColor(params.color.value);
+    }
+
+    return 100;
+  }, [params.color]);
+
+  const borderOpacity = useMemo(() => {
+    if (params.borderColor.type === 'color') {
+      return getOpacityFromColor(params.borderColor.value);
+    }
+
+    return 100;
+  }, [params.borderColor]);
 
   return (
     <>
@@ -153,22 +183,27 @@ export const ClickMeWidgetSettings = React.memo((props: ClickMeWidgetSettingsPro
         </SettingsBox.Field>
         <SettingsBox.Field>
           <ControlGroup sub>
-            <ColorPicker
-              value={{ type: 'color', value: params.color }}
-              onChange={handleChange('color')}
-            />
+            <ColorPicker onlyColor value={params.color} onChange={handleChange('color')} />
             <SettingsInput
               icon={<DropIcon />}
               type="number"
-              value={params.opacity}
-              onChange={handleChange('opacity')}
+              value={colorOpacity}
+              onChange={handleChangeOpacity('color')}
             />
           </ControlGroup>
         </SettingsBox.Field>
       </SettingsBox.Group>
 
       <SettingsBox.Group title="Button color">
-        <ColorPicker value={params.backgroundColor} onChange={handleChangeBackground} />
+        <ControlGroup sub>
+          <ColorPicker value={params.backgroundColor} onChange={handleChange('backgroundColor')} />
+          <SettingsInput
+            icon={<DropIcon />}
+            type="number"
+            value={backgroundOpacity}
+            onChange={handleChangeOpacity('backgroundColor')}
+          />
+        </ControlGroup>
       </SettingsBox.Group>
 
       <SettingsBox.SwitchableGroup
@@ -178,15 +213,12 @@ export const ClickMeWidgetSettings = React.memo((props: ClickMeWidgetSettingsPro
       >
         <SettingsBox.Field>
           <ControlGroup sub>
-            <ColorPicker
-              value={{ type: 'color', value: params.borderColor }}
-              onChange={handleChange('borderColor')}
-            />
+            <ColorPicker value={params.borderColor} onChange={handleChange('borderColor')} />
             <SettingsInput
               icon={<DropIcon />}
               type="number"
-              value={params.borderOpacity}
-              onChange={handleChange('borderOpacity')}
+              value={borderOpacity}
+              onChange={handleChangeOpacity('borderColor')}
             />
           </ControlGroup>
         </SettingsBox.Field>
@@ -196,7 +228,7 @@ export const ClickMeWidgetSettings = React.memo((props: ClickMeWidgetSettingsPro
             postfix="px"
             type="number"
             value={params.borderWidth}
-            onChange={handleChange('borderThickness')}
+            onChange={handleChange('borderWidth')}
           />
         </SettingsBox.Field>
       </SettingsBox.SwitchableGroup>

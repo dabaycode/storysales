@@ -2,6 +2,7 @@ import React from 'react';
 import block from 'bem-cn';
 import './SettingsSelect.scss';
 import { Icon } from '@components';
+import { useVisible } from '@hooks';
 
 const b = block('SettingsSelect');
 
@@ -13,15 +14,16 @@ interface Props {
 
 export const SettingsSelect: React.FC<Props> = (props) => {
   const { onChange, options, value } = props;
-  const [open, setOpen] = React.useState(false);
+
+  const { ref, isVisible, setIsVisible } = useVisible(false);
 
   const handleToggle = () => {
-    setOpen(!open);
+    setIsVisible(!isVisible);
   };
 
   const handleSelect = (newValue: string | number) => () => {
     onChange(newValue);
-    setOpen(false);
+    setIsVisible(false);
   };
 
   const selectedTitle = options.find((option) => option.value === value)?.title;
@@ -37,7 +39,7 @@ export const SettingsSelect: React.FC<Props> = (props) => {
           variant="editor"
         />
       </button>
-      <div className={b('menu', { open })}>
+      <div className={b('menu', { open: isVisible })} ref={ref}>
         {options.map((option) => (
           <button
             className={b('option', { current: option.value === value })}

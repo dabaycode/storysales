@@ -113,9 +113,26 @@ export interface WidgetPositionType {
   rotate: number;
 }
 
+export interface WidgetPositionLimitsType {
+  minX?: number;
+  minY?: number;
+  maxX?: number;
+  maxY?: number;
+  minWidth?: number;
+  maxWidth?: number;
+  minHeight?: number;
+  maxHeight?: number;
+  isAutoHeight?: boolean;
+  isAutoWidth?: boolean;
+  isResizableX: boolean;
+  isResizableY: boolean;
+  isRotatable: boolean;
+}
+
 export interface WidgetType {
   id: string;
   position: WidgetPositionType;
+  positionLimits: WidgetPositionLimitsType;
   content:
     | RectangleState
     | EllipseState

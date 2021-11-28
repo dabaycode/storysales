@@ -1,7 +1,7 @@
 import React from 'react';
 import block from 'bem-cn';
 import './ClickMeWidgetControl.scss';
-import { renderBackgroundStyles } from '@modules/EditorModule/utils';
+import { renderBackgroundStyles, renderTextBackgroundStyles } from '@modules/EditorModule/utils';
 import { MaterialIcon } from '@components';
 import { ClickMeWidgetParamsType } from '../../_types';
 
@@ -21,7 +21,6 @@ export const ClickMeWidgetControl: React.FunctionComponent<Props> = (props) => {
     text,
     icon,
     borderRadius,
-    borderOpacity,
     backgroundColor,
     borderWidth,
     borderColor,
@@ -29,26 +28,44 @@ export const ClickMeWidgetControl: React.FunctionComponent<Props> = (props) => {
     hasIcon
   } = props.params;
 
-  const border = hasBorder ? `${borderWidth}px solid ${borderColor}` : 'none';
-
   return (
     <div
       className={b()}
       style={{
-        fontStyle,
-        fontFamily,
-        fontSize,
-        color,
         borderRadius,
-        backgroundColor: renderBackgroundStyles(backgroundColor),
-        border
+        borderStyle: 'solid',
+        borderWidth: `${hasBorder ? borderWidth : 0}px`,
+        borderColor: renderBackgroundStyles(borderColor)
       }}
     >
-      {hasIcon ? (
-        <MaterialIcon className={b('icon').toString()} color={color} name={icon.name} />
-      ) : null}
+      <div
+        className={b('container', { gradient: color.type === 'gradient' })}
+        style={{
+          fontStyle,
+          fontFamily,
+          fontSize,
+          ...renderTextBackgroundStyles({ color })
+        }}
+      >
+        {hasIcon ? (
+          <MaterialIcon
+            className={b('icon').toString()}
+            color={renderBackgroundStyles(color)}
+            name={icon.name}
+          />
+        ) : null}
 
-      <span style={{ opacity: opacity ? +opacity / 100 : 1 }}>{text}</span>
+        <span className={b('text')} style={{ opacity: opacity ? +opacity / 100 : 1 }}>
+          {text}
+        </span>
+      </div>
+
+      <div
+        className={b('background')}
+        style={{
+          background: renderBackgroundStyles(backgroundColor)
+        }}
+      />
     </div>
   );
 };

@@ -1,5 +1,7 @@
 import React, { memo, useCallback, useMemo } from 'react';
 import cn from 'classnames';
+import { RootState, useAppDispatch } from '@store';
+import { storiesSlice } from '@features/stories/storiesSlice';
 import { Icon, MaterialIcon, MaterialIconValueType } from '@components';
 import { Drop } from '@custom';
 import { MaterialIcons } from './_components/MaterialIcons';
@@ -35,8 +37,17 @@ export const MaterialIconsPicker = memo(({ value = DEFAUL_MATERIAL_ICON, onChang
     [value.name]
   );
 
+  const dispatch = useAppDispatch();
+
+  const handleDropOpen = useCallback(
+    (isOpen: boolean) => {
+      dispatch(storiesSlice.actions.setIsPickerOpen(isOpen));
+    },
+    [dispatch]
+  );
+
   return (
-    <Drop control={IconButton}>
+    <Drop control={IconButton} handleOpen={handleDropOpen}>
       <MaterialIcons value={value} onChange={handleChange} />
     </Drop>
   );

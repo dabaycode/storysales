@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useMemo } from 'react';
 import { ShapeWidgetParamsType, SettingsBox, ColorPicker, DropIcon, ThicknessIcon } from '@modules';
 import { WidgetPositionType } from '@features';
 import {
@@ -6,6 +6,7 @@ import {
   SettingsInput,
   SettingsSlider
 } from '@features/stories/editorSettings/components';
+import { getChangedOpacityColor, getOpacityFromColor } from '@modules/EditorModule/utils';
 import { Icon } from '@components';
 
 type Props = {
@@ -38,6 +39,31 @@ export const EllipseWidgetSettings: React.FC<Props> = (props) => {
       hasBorder: !params.hasBorder
     });
   };
+
+  const handleChangeOpacity = (fieldName: 'fillColor' | 'strokeColor') => (value: number) => {
+    if (params[fieldName].type === 'color') {
+      handleChange(fieldName)({
+        type: 'color',
+        value: getChangedOpacityColor(params[fieldName].value as string, value)
+      });
+    }
+  };
+
+  const fillOpacity = useMemo(() => {
+    if (params.fillColor.type === 'color') {
+      return getOpacityFromColor(params.fillColor.value);
+    }
+
+    return 100;
+  }, [params.fillColor]);
+
+  const strokeOpacity = useMemo(() => {
+    if (params.strokeColor.type === 'color') {
+      return getOpacityFromColor(params.strokeColor.value);
+    }
+
+    return 100;
+  }, [params.strokeColor]);
 
   return (
     <>
@@ -103,8 +129,8 @@ export const EllipseWidgetSettings: React.FC<Props> = (props) => {
             <SettingsInput
               icon={<DropIcon />}
               type="number"
-              value={params.fillOpacity}
-              onChange={handleChange('fillOpacity')}
+              value={fillOpacity}
+              onChange={handleChangeOpacity('fillColor')}
             />
           </ControlGroup>
         </SettingsBox.Field>
@@ -116,12 +142,16 @@ export const EllipseWidgetSettings: React.FC<Props> = (props) => {
       >
         <SettingsBox.Field>
           <ControlGroup sub>
-            <ColorPicker value={params.strokeColor} onChange={handleChange('strokeColor')} />
+            <ColorPicker
+              onlyColor
+              value={params.strokeColor}
+              onChange={handleChange('strokeColor')}
+            />
             <SettingsInput
               icon={<DropIcon />}
               type="number"
-              value={params.strokeOpacity}
-              onChange={handleChange('strokeOpacity')}
+              value={strokeOpacity}
+              onChange={handleChangeOpacity('strokeColor')}
             />
           </ControlGroup>
         </SettingsBox.Field>
