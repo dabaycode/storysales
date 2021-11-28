@@ -44,6 +44,7 @@ export const renderColorFromRgba = (color: string) => {
   if (color.includes('rgba')) {
     return rgb2hex(color).hex;
   }
+
   return color;
 };
 

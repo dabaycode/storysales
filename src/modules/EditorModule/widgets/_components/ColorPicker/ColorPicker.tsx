@@ -123,6 +123,7 @@ export const ColorPicker = memo(
             <div className={b('tab', { current: currentTab === 'color' })}>
               <Picker
                 color={value.type === 'color' ? value.value : '#FFFFFF'}
+                type="color"
                 onChange={handleChangeColor}
               />
             </div>

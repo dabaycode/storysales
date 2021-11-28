@@ -97,7 +97,7 @@ const WidgetFactory = (props: Props) => {
       ...position,
       x: e.drag.beforeTranslate[0],
       y: e.drag.beforeTranslate[1],
-      width: positionLimits.isResizableX ? e.width : position.width,
+      width: positionLimits.isResizableX ? width : position.width,
       height: positionLimits.isResizableY ? e.height : position.height
     });
   };

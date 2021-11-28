@@ -14,6 +14,7 @@ export const WidgetPositionLimits = {
     maxWidth: 370,
     isResizableX: true,
     isResizableY: false,
+    isAutoHeight: true,
     isRotatable: true
   },
   [StoryObjectType.ELLIPSE]: {

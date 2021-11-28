@@ -1,5 +1,6 @@
 import React, { useMemo } from 'react';
 import block from 'bem-cn';
+import { BorderType } from '@features/stories/types';
 import parse from 'parse-color';
 
 import './ColorExample.scss';

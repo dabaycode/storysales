@@ -16,7 +16,7 @@ export const TextWidgetControl = (props: PropsType) => {
   return (
     <div className={b()}>
       <div
-        className={b('container', { gradient: params.color.type !== 'color' })}
+        className={b('container', { gradient: params.color.type === 'gradient' })}
         style={{
           opacity: params.widgetOpacity / 100,
           fontFamily: params.fontFamily,

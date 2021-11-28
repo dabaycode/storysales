@@ -4,6 +4,11 @@
   align-items: center;
   color: #fff;
 
+  &_gradient {
+    -webkit-background-clip: text !important;
+    -webkit-text-fill-color: transparent;
+  }
+
   &--isReadOnly {
     align-items: center;
     background: #05051D;
