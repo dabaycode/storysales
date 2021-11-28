@@ -60,7 +60,17 @@ const gradientExamples = [
   { type: 'gradient', value: ['rgb(168, 255, 120)', 'rgb(120, 255, 214)'] },
   { type: 'gradient', value: ['rgb(255, 0, 204)', 'rgb(51, 51, 153)'] },
   { type: 'gradient', value: ['rgb(131, 77, 155)', 'rgb(208, 78, 214)'] },
-  { type: 'gradient', value: ['rgb(243, 186, 227)', 'rgb(156, 186, 237)'] }
+  { type: 'gradient', value: ['rgb(243, 186, 227)', 'rgb(156, 186, 237)'] },
+  { type: 'gradient', value: ['rgb(31, 165, 255)', 'rgb(16, 83, 255)'] },
+  { type: 'gradient', value: ['rgb(27, 103, 232)', 'rgb(98, 9, 195)'] },
+  { type: 'gradient', value: ['rgb(32, 108, 235)', 'rgb(47, 1, 102)'] },
+  { type: 'gradient', value: ['rgb(236, 0, 140)', 'rgb(252, 103, 103)'] },
+  { type: 'gradient', value: ['rgb(100, 200, 189)', 'rgb(9, 74, 111)'] },
+  { type: 'gradient', value: ['rgb(53, 200, 203)', 'rgb(123, 45, 214)'] },
+  { type: 'gradient', value: ['rgb(111, 134, 214)', 'rgb(72, 198, 239)'] },
+  { type: 'gradient', value: ['rgb(9, 32, 63)', 'rgb(83, 120, 149)'] },
+  { type: 'gradient', value: ['rgb(96, 108, 136)', 'rgb(63, 76, 107)'] },
+  { type: 'gradient', value: ['rgb(11, 163, 96)', 'rgb(60, 186, 146)'] }
 ];
 
 interface Props {
