@@ -85,7 +85,7 @@ export const EditorWidgetsTab = () => {
             fontFamily: 'Roboto',
             fontSize: 16,
             color: { type: 'color', value: '#ffffff' },
-            fontStyle: 'medium-normal',
+            fontParams: { style: 'normal', weight: 400 },
             opacity: 100,
             borderOpacity: 100,
             borderRadius: 50,

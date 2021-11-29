@@ -18,6 +18,8 @@ export const SwipeUpWidgetControl = ({ params }: PropsType) => (
     style={{
       fontFamily: params.fontFamily,
       fontSize: `${params.fontSize}px`,
+      fontStyle: params.fontParams.style,
+      fontWeight: params.fontParams.weight,
       ...renderTextBackgroundStyles({ color: params.color })
     }}
   >

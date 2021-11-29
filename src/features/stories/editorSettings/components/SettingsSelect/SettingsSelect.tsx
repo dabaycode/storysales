@@ -7,8 +7,8 @@ import { useVisible } from '@hooks';
 const b = block('SettingsSelect');
 
 interface Props {
-  value: string | number;
-  options: Array<{ value: string | number; title: string }>;
+  value: any;
+  options: Array<{ value: any; title: string }>;
   onChange(value: string | number): void;
 }
 
@@ -21,12 +21,14 @@ export const SettingsSelect: React.FC<Props> = (props) => {
     setIsVisible(!isVisible);
   };
 
-  const handleSelect = (newValue: string | number) => () => {
+  const handleSelect = (newValue: any) => () => {
     onChange(newValue);
     setIsVisible(false);
   };
 
-  const selectedTitle = options.find((option) => option.value === value)?.title;
+  const selectedTitle = options.find(
+    (option) => JSON.stringify(option.value) === JSON.stringify(value)
+  )?.title;
 
   return (
     <div className={b()}>
@@ -40,10 +42,12 @@ export const SettingsSelect: React.FC<Props> = (props) => {
         />
       </button>
       <div className={b('menu', { open: isVisible })} ref={ref}>
-        {options.map((option) => (
+        {options.map((option, index) => (
           <button
-            className={b('option', { current: option.value === value })}
-            key={option.value}
+            className={b('option', {
+              current: JSON.stringify(option.value) === JSON.stringify(value)
+            })}
+            key={`${JSON.stringify(option.value)}-${index}`}
             onClick={handleSelect(option.value)}
           >
             {`${option.title}`}

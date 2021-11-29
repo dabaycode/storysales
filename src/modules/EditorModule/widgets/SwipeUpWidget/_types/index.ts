@@ -1,11 +1,11 @@
-import { BorderType } from '@features';
+import { BorderType, FontParamsType } from '@features';
 import { MaterialIconValueType } from '@components/MaterialIcon/_types';
 
 export type SwipeUpWidgetParamsType = {
   text: string;
   opacity: number;
+  fontParams: FontParamsType;
   fontFamily: string;
-  fontStyle: string;
   fontSize: number;
   color: BorderType;
   url: string;

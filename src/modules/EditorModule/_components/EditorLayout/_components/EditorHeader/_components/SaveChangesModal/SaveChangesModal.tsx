@@ -23,8 +23,8 @@ const SaveChangesModal: React.FunctionComponent<Props> = (props) => {
         <ModalTitle centered>Do you want to save your changes?</ModalTitle>
 
         <div className={b('btnContainer')}>
-          <Button block color="black" text="No" onClick={handlRejectChanges} />
           <Button block text="Yes" onClick={handleSaveChanges} />
+          <Button block color="black" text="No" onClick={handlRejectChanges} />
         </div>
       </div>
     </Modal>

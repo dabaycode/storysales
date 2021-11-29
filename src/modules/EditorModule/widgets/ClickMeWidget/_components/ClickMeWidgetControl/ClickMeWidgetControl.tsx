@@ -14,7 +14,7 @@ interface Props {
 export const ClickMeWidgetControl: React.FunctionComponent<Props> = (props) => {
   const {
     fontFamily,
-    fontStyle,
+    fontParams,
     opacity,
     fontSize,
     color,
@@ -41,7 +41,8 @@ export const ClickMeWidgetControl: React.FunctionComponent<Props> = (props) => {
       <div
         className={b('container', { gradient: color.type === 'gradient' })}
         style={{
-          fontStyle,
+          fontStyle: fontParams.style,
+          fontWeight: fontParams.weight,
           fontFamily,
           fontSize,
           ...renderTextBackgroundStyles({ color })

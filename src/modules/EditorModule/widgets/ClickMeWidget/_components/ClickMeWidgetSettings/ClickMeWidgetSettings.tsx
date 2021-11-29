@@ -170,8 +170,8 @@ export const ClickMeWidgetSettings = React.memo((props: ClickMeWidgetSettingsPro
           <ControlGroup sub>
             <SettingsSelect
               options={FONT_STYLES}
-              value={params.fontStyle}
-              onChange={handleChange('fontStyle')}
+              value={params.fontParams}
+              onChange={handleChange('fontParams')}
             />
             <SettingsInput
               icon={<FontSizeIcon />}

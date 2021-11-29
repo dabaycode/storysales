@@ -8,12 +8,12 @@ export const FONT_FAMILIES = [
     title: 'Arial'
   },
   {
-    value: 'Calibry',
-    title: 'Calibry'
+    value: 'Calibri',
+    title: 'Calibri'
   },
   {
-    value: 'Imact',
-    title: 'Imact'
+    value: 'Impact',
+    title: 'Impact'
   },
   {
     value: 'Lobster',

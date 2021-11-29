@@ -161,3 +161,8 @@ export interface StoryState extends Story {
   selectedWidget: number | null;
   isViewSettings: boolean;
 }
+
+export interface FontParamsType {
+  style: string;
+  weight: number;
+}

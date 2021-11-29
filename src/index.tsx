@@ -3,6 +3,9 @@ import ReactDOM from 'react-dom';
 import axios from 'axios';
 import { Auth, createAxiosResponseInterceptor } from '@utils';
 import { App } from './App';
+import 'typeface-roboto';
+import 'typeface-inter';
+import 'typeface-open-sans';
 import 'emoji-mart/css/emoji-mart.css';
 import './index.scss';
 

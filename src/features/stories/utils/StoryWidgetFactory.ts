@@ -33,7 +33,7 @@ class StoryWidgetFactory {
     fontFamily: 'Roboto',
     fontSize: 16,
     color: { type: 'color', value: '#ffffff' },
-    fontStyle: 'medium-normal',
+    fontParams: { style: 'normal', weight: 400 },
     opacity: 100,
     borderOpacity: 100,
     hasIcon: true,
@@ -90,11 +90,11 @@ class StoryWidgetFactory {
 
   protected [StoryObjectType.SWIPE_UP]: SwipeUpWidgetParamsType = {
     text: 'Swipe Up',
-    fontFamily: 'Arial',
+    fontFamily: 'Roboto',
     fontSize: 14,
     color: { type: 'color', value: '#000000' },
     opacity: 100,
-    fontStyle: 'medium-normal',
+    fontParams: { style: 'normal', weight: 400 },
     url: '',
     icon: {
       name: 'ShareLineIcon'
@@ -109,9 +109,9 @@ class StoryWidgetFactory {
 
   protected [StoryObjectType.TEXT]: TextWidgetParamsType = {
     text: 'Your text',
-    fontFamily: 'Arial',
+    fontFamily: 'Roboto',
     fontSize: 16,
-    fontStyle: 'medium-normal',
+    fontParams: { style: 'normal', weight: 400 },
     align: 'left',
     color: { type: 'color', value: '#000000' },
     withFill: false,
