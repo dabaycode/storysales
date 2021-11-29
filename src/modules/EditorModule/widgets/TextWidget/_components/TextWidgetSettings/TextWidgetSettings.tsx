@@ -144,8 +144,8 @@ export const TextWidgetSettings: React.FC<Props> = (props) => {
           <ControlGroup sub>
             <SettingsSelect
               options={FONT_STYLES}
-              value={params.fontStyle}
-              onChange={handleChange('fontStyle')}
+              value={params.fontParams}
+              onChange={handleChange('fontParams')}
             />
             <SettingsInput
               icon={<FontSizeIcon />}

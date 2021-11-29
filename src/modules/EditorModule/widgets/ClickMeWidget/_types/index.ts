@@ -1,11 +1,11 @@
 import { BackgroundType } from '@modules';
-import { BorderType } from '@features';
+import { BorderType, FontParamsType } from '@features';
 import { MaterialIconValueType } from '@components/MaterialIcon/_types';
 
 export interface ClickMeWidgetParamsType {
   fontFamily: string;
   fontSize: number;
-  fontStyle: string;
+  fontParams: FontParamsType;
   opacity: number;
   color: BorderType;
   text: string;
