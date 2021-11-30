@@ -55,7 +55,7 @@ export const EditorWidgetsTab = () => {
         })}
       >
         <SliderWidget
-          params={{ color: 'white', emoji: 'smile', value: 50 }}
+          params={{ color: 'white', emoji: 'smile', value: 50, text: 'How are you?' }}
           onChange={() => {}}
           onChangeParams={() => {}}
         />

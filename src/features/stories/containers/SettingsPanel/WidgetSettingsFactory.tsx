@@ -34,13 +34,13 @@ const renderWidget = (
   position: WidgetPositionType,
   handleChangeParams: any,
   handleChangePosition: any,
-  key: string
+  id: string
 ) => {
   switch (type) {
     case StoryObjectType.RECTANGLE:
       return (
         <ReactangleWidgetSettings
-          key={key}
+          key={id}
           params={params}
           position={position}
           onChange={handleChangeParams}
@@ -50,7 +50,7 @@ const renderWidget = (
     case StoryObjectType.ELLIPSE:
       return (
         <EllipseWidgetSettings
-          key={key}
+          key={id}
           params={params}
           position={position}
           onChange={handleChangeParams}
@@ -60,7 +60,7 @@ const renderWidget = (
     case StoryObjectType.TEXT:
       return (
         <TextWidgetSettings
-          key={key}
+          id={id}
           params={params}
           position={position}
           onChange={handleChangeParams}
@@ -70,7 +70,7 @@ const renderWidget = (
     case StoryObjectType.SWIPE_UP:
       return (
         <SwipeUpWidgetSettings
-          key={key}
+          key={id}
           params={params}
           position={position}
           onChange={handleChangeParams}
@@ -80,7 +80,8 @@ const renderWidget = (
     case StoryObjectType.SLIDER:
       return (
         <SliderWidgetSettings
-          key={key}
+          id={id}
+          key={id}
           params={params}
           position={position}
           onChange={handleChangeParams}
@@ -90,7 +91,8 @@ const renderWidget = (
     case StoryObjectType.QUESTION:
       return (
         <QuestionWidgetSettings
-          key={key}
+          id={id}
+          key={id}
           params={params}
           position={position}
           onChange={handleChangeParams}
@@ -100,7 +102,8 @@ const renderWidget = (
     case StoryObjectType.CLICK_ME:
       return (
         <ClickMeWidgetSettings
-          key={key}
+          id={id}
+          key={id}
           params={params}
           position={position}
           onChange={handleChangeParams}
@@ -110,7 +113,8 @@ const renderWidget = (
     case StoryObjectType.TALK_ABOUT:
       return (
         <TalkAboutWidgetSettings
-          key={key}
+          id={id}
+          key={id}
           params={params}
           position={position}
           onChange={handleChangeParams}
@@ -120,7 +124,8 @@ const renderWidget = (
     case StoryObjectType.EMOJI_REACTION:
       return (
         <EmojiReactionWidgetSettings
-          key={key}
+          id={id}
+          key={id}
           params={params}
           position={position}
           onChange={handleChangeParams}
@@ -130,7 +135,8 @@ const renderWidget = (
     case StoryObjectType.TIMER:
       return (
         <TimerWidgetSettings
-          key={key}
+          id={id}
+          key={id}
           params={params}
           position={position}
           onChange={handleChangeParams}
@@ -140,7 +146,8 @@ const renderWidget = (
     case StoryObjectType.CHOOSE_ANSWER:
       return (
         <ChooseAnswerSettings
-          key={key}
+          id={id}
+          key={id}
           params={params}
           position={position}
           onChange={handleChangeParams}
@@ -150,7 +157,7 @@ const renderWidget = (
     case StoryObjectType.GIPHY:
       return (
         <GiphyWidgetSettings
-          key={key}
+          key={id}
           params={params}
           position={position}
           onChange={handleChangeParams}

@@ -14,11 +14,13 @@ import { RootState, useAppDispatch } from '@store';
 import { storiesSlice } from '@features/stories/storiesSlice';
 import { Icon, Input, SwitchButton } from '@components';
 import { Drop } from '@custom';
+import { useElementSize } from '@hooks';
 import { ChooseAnswerParamsType } from '../../_types';
 
 const b = block('ChooseAnswerSettings');
 
 interface Props {
+  id: string;
   params: ChooseAnswerParamsType;
   position: WidgetPositionType;
   onChangePosition(params: WidgetPositionType): void;
@@ -39,9 +41,11 @@ export const ChooseAnswerSettings: React.FunctionComponent<Props> = (props) => {
     });
   };
 
-  const handleChangeMark = () => {
-    onChange({ ...params, markCorrectAnswer: !params.markCorrectAnswer });
-  };
+  const elementSize = useElementSize(props.id, position);
+
+  // const handleChangeMark = () => {
+  //   onChange({ ...params, markCorrectAnswer: !params.markCorrectAnswer });
+  // };
 
   const handleChangeText = (value: string) => {
     onChange({
@@ -130,7 +134,7 @@ export const ChooseAnswerSettings: React.FunctionComponent<Props> = (props) => {
               postfix="px"
               prefix="H"
               type="number"
-              value={position.height}
+              value={elementSize.height}
               onChange={handleChangePosition('height')}
             />
           </ControlGroup>

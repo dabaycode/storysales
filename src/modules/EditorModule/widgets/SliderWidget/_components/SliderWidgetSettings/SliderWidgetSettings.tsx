@@ -12,9 +12,11 @@ import {
 import { WidgetPositionType } from '@features';
 import { Button, Input, Icon } from '@components';
 import { Drop } from '@custom';
+import { useElementSize } from '@hooks';
 import { SliderWidgetParamsType } from '../../_types';
 
 type PropsType = {
+  id: string;
   params: SliderWidgetParamsType;
   position: WidgetPositionType;
   onChangePosition(params: WidgetPositionType): void;
@@ -22,7 +24,16 @@ type PropsType = {
 };
 
 export const SliderWidgetSettings = memo(
-  ({ params, params: { text, color, emoji }, position, onChangePosition, onChange }: PropsType) => {
+  ({
+    id,
+    params,
+    params: { text, color, emoji },
+    position,
+    onChangePosition,
+    onChange
+  }: PropsType) => {
+    const elementSize = useElementSize(id, position);
+
     const handleChangeText = useCallback(
       (value) => {
         onChange({ ...params, text: value });
@@ -95,7 +106,7 @@ export const SliderWidgetSettings = memo(
                 postfix="px"
                 prefix="H"
                 type="number"
-                value={position.height}
+                value={elementSize.height}
                 onChange={handleChangePosition('height')}
               />
             </ControlGroup>

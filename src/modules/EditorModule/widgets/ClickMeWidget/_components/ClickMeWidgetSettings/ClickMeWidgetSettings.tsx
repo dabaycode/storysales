@@ -22,10 +22,12 @@ import { WidgetPositionType } from '@features';
 import { FONT_FAMILIES, FONT_STYLES } from '@features/stories/editorSettings/constants';
 import { getChangedOpacityColor, getOpacityFromColor } from '@modules/EditorModule/utils';
 import { Icon } from '@components';
+import { useElementSize } from '@hooks';
 import { ClickMeWidgetParamsType } from '../../_types';
 import './ClickMeWidgetSettings.scss';
 
 export interface ClickMeWidgetSettingsProps {
+  id: string;
   params: ClickMeWidgetParamsType;
   position: WidgetPositionType;
   onChangePosition(params: WidgetPositionType): void;
@@ -33,7 +35,9 @@ export interface ClickMeWidgetSettingsProps {
 }
 
 export const ClickMeWidgetSettings = React.memo((props: ClickMeWidgetSettingsProps) => {
-  const { params, position, onChange, onChangePosition } = props;
+  const { id, params, position, onChange, onChangePosition } = props;
+
+  const elementSize = useElementSize(id, position);
 
   const handleChangeIcon = useCallback(() => {
     onChange({ ...params, hasIcon: !params.hasIcon });
@@ -127,7 +131,7 @@ export const ClickMeWidgetSettings = React.memo((props: ClickMeWidgetSettingsPro
               postfix="px"
               prefix="H"
               type="number"
-              value={position.height}
+              value={elementSize.height}
               onChange={handleChangePosition('height')}
             />
           </ControlGroup>

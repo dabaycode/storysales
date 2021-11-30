@@ -114,10 +114,6 @@ const WidgetFactory = (props: Props) => {
     });
   };
 
-  // const handleRotateStart = (e: any) => {
-  //   // e.set(position.rotate);
-  // };
-
   useEffect(() => {
     if (moveableRef.current) {
       moveableRef.current.moveable.updateTarget();
@@ -131,6 +127,7 @@ const WidgetFactory = (props: Props) => {
         className={cn('storyObjectComponent', {
           storyObjectComponent_isSelected: isSelected
         })}
+        id={id}
         ref={targetRef}
         style={{
           zIndex,

@@ -14,12 +14,14 @@ import {
 import { WidgetPositionType } from '@features';
 import { Drop } from '@custom';
 import { Icon } from '@components';
+import { useElementSize } from '@hooks';
 import { EmojiReactionWidgetParamsType } from '../../_types';
 import './EmojiReactionWidgetSettings.scss';
 
 const b = block('EmojiReactionWidgetSettings');
 
 interface Props {
+  id: string;
   params: EmojiReactionWidgetParamsType;
   position: WidgetPositionType;
   onChange(params: EmojiReactionWidgetParamsType): void;
@@ -27,7 +29,9 @@ interface Props {
 }
 
 export const EmojiReactionWidgetSettings: React.FunctionComponent<Props> = (props) => {
-  const { params, position, onChangePosition, onChange } = props;
+  const { id, params, position, onChangePosition, onChange } = props;
+
+  const elementSize = useElementSize(id, position);
 
   const handleChangeColor = (color: string) => {
     onChange({ ...params, color });
@@ -116,7 +120,7 @@ export const EmojiReactionWidgetSettings: React.FunctionComponent<Props> = (prop
               postfix="px"
               prefix="W"
               type="number"
-              value={position.width}
+              value={elementSize.width}
               onChange={handleChangePosition('width')}
             />
             <SettingsInput
@@ -124,7 +128,7 @@ export const EmojiReactionWidgetSettings: React.FunctionComponent<Props> = (prop
               postfix="px"
               prefix="H"
               type="number"
-              value={position.height}
+              value={elementSize.height}
               onChange={handleChangePosition('height')}
             />
           </ControlGroup>

@@ -185,7 +185,7 @@ class StoryWidgetFactory {
 
   public makeWithPosition(type: StoryObjectType, position: WidgetType['position']): WidgetType {
     return {
-      id: nanoid(),
+      id: `W${nanoid()}`,
       position,
       positionLimits: WidgetPositionLimits[type],
       content: this.getDefaultParams(type)
