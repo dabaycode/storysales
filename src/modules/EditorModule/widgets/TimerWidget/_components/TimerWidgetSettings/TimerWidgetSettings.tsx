@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useCallback } from 'react';
+import React, { useState, useEffect, useCallback, useRef } from 'react';
 import block from 'bem-cn';
 import {
   SettingsTextarea,
@@ -14,10 +14,12 @@ import { RootState, useAppDispatch } from '@store';
 import { storiesSlice } from '@features/stories/storiesSlice';
 import { Drop } from '@custom';
 import { Icon, Datepicker } from '@components';
+import { useElementSize } from '@hooks';
 
 const b = block('TimerWidgetSettings');
 
 interface Props {
+  id: string;
   params: TimerWidgetParamsType;
   position: WidgetPositionType;
   onChangePosition(params: WidgetPositionType): void;
@@ -25,7 +27,9 @@ interface Props {
 }
 
 export const TimerWidgetSettings: React.FunctionComponent<Props> = (props) => {
-  const { params, position, onChange, onChangePosition } = props;
+  const { id, params, position, onChange, onChangePosition } = props;
+
+  const elementSize = useElementSize(id, position);
 
   const handleChangeColor = (color: string) => {
     onChange({ ...params, color });
@@ -90,7 +94,7 @@ export const TimerWidgetSettings: React.FunctionComponent<Props> = (props) => {
               postfix="px"
               prefix="H"
               type="number"
-              value={position.height}
+              value={elementSize.height}
               onChange={handleChangePosition('height')}
             />
           </ControlGroup>

@@ -1,4 +1,4 @@
-import React, { useCallback, useMemo } from 'react';
+import React, { useCallback, useMemo, useState, useEffect, useRef } from 'react';
 import { SettingsBox, ColorPicker, DropIcon, FontSizeIcon } from '@modules';
 import { TextWidgetParamsType } from '@modules/EditorModule/widgets/TextWidget/_types';
 import { WidgetPositionType } from '@features';
@@ -10,12 +10,13 @@ import {
   SettingsSlider,
   SettingsTextAlign
 } from '@features/stories/editorSettings/components';
-import parseColor from 'parse-color';
 import { FONT_FAMILIES, FONT_STYLES } from '@features/stories/editorSettings/constants';
 import { getChangedOpacityColor, getOpacityFromColor } from '@modules/EditorModule/utils';
 import { Icon } from '@components';
+import { useElementSize } from '@hooks';
 
 type Props = {
+  id: string;
   onChange(params: TextWidgetParamsType): void;
   onChangePosition(params: WidgetPositionType): void;
   position: WidgetPositionType;
@@ -23,7 +24,9 @@ type Props = {
 };
 
 export const TextWidgetSettings: React.FC<Props> = (props) => {
-  const { params, position, onChangePosition, onChange } = props;
+  const { id, params, position, onChangePosition, onChange } = props;
+
+  const elementSize = useElementSize(id, position);
 
   const handleChange = (field: string) => (value: any) => {
     onChange({
@@ -103,7 +106,7 @@ export const TextWidgetSettings: React.FC<Props> = (props) => {
               postfix="px"
               prefix="H"
               type="number"
-              value={position.height}
+              value={elementSize.height}
               onChange={handleChangePosition('height')}
             />
           </ControlGroup>

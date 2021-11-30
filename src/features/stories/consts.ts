@@ -32,6 +32,7 @@ export const WidgetPositionLimits = {
   [StoryObjectType.QUESTION]: {
     minWidth: 196,
     maxWidth: 370,
+    isAutoHeight: true,
     isResizableX: true,
     isResizableY: false,
     isRotatable: true
@@ -44,6 +45,7 @@ export const WidgetPositionLimits = {
   [StoryObjectType.SLIDER]: {
     minWidth: 196,
     maxWidth: 370,
+    isAutoHeight: true,
     isResizableX: true,
     isResizableY: false,
     isRotatable: true
@@ -56,6 +58,7 @@ export const WidgetPositionLimits = {
   [StoryObjectType.TALK_ABOUT]: {
     minWidth: 196,
     maxWidth: 370,
+    isAutoHeight: true,
     isResizableX: true,
     isResizableY: false,
     isRotatable: true
@@ -69,6 +72,7 @@ export const WidgetPositionLimits = {
   [StoryObjectType.TIMER]: {
     minWidth: 196,
     maxWidth: 370,
+    isAutoHeight: true,
     isResizableX: true,
     isResizableY: false,
     isRotatable: true

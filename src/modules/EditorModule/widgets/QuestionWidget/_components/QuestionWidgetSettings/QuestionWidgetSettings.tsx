@@ -10,6 +10,7 @@ import {
 } from '@features/stories/editorSettings/components';
 import { WidgetPositionType } from '@features';
 import { Icon } from '@components';
+import { useElementSize } from '@hooks';
 import { SettingsBox } from '../../../_components';
 import { QuestionWidgetChangeParamsType, QuestionWidgetParamsType } from '../../_types';
 import './QuestionWidgetSettings.scss';
@@ -17,6 +18,7 @@ import './QuestionWidgetSettings.scss';
 const b = block('QuestionWidgetSettings');
 
 type PropsType = {
+  id: string;
   onChange: QuestionWidgetChangeParamsType;
   position: WidgetPositionType;
   onChangePosition(params: WidgetPositionType): void;
@@ -25,6 +27,7 @@ type PropsType = {
 
 export const QuestionWidgetSettings = memo(
   ({
+    id,
     params,
     params: { question, confirm, decline },
     position,
@@ -48,6 +51,8 @@ export const QuestionWidgetSettings = memo(
         [field]: value
       });
     };
+
+    const elementSize = useElementSize(id, position);
 
     return (
       <>
@@ -84,7 +89,7 @@ export const QuestionWidgetSettings = memo(
                 postfix="px"
                 prefix="H"
                 type="number"
-                value={position.height}
+                value={elementSize.height}
                 onChange={handleChangePosition('height')}
               />
             </ControlGroup>

@@ -14,6 +14,7 @@ import { RootState, useAppDispatch } from '@store';
 import { storiesSlice } from '@features/stories/storiesSlice';
 import { Drop } from '@custom';
 import { Icon } from '@components';
+import { useElementSize } from '@hooks';
 import { SettingsBox, WidgetThemes, WidgetThemesColor } from '../../../_components';
 import './TalkAboutWidgetSettings.scss';
 import { TalkAboutWidgetParamsType } from '../../_types';
@@ -21,6 +22,7 @@ import { TalkAboutWidgetParamsType } from '../../_types';
 const b = block('TalkAboutWidgetSettings');
 
 interface Props {
+  id: string;
   params: TalkAboutWidgetParamsType;
   position: WidgetPositionType;
   onChangePosition(params: WidgetPositionType): void;
@@ -28,7 +30,7 @@ interface Props {
 }
 
 export const TalkAboutWidgetSettings: React.FunctionComponent<Props> = (props) => {
-  const { params, position, onChangePosition, onChange } = props;
+  const { id, params, position, onChangePosition, onChange } = props;
 
   const handleChangeColor = useCallback(
     (newColor) => {
@@ -62,6 +64,8 @@ export const TalkAboutWidgetSettings: React.FunctionComponent<Props> = (props) =
     },
     [dispatch]
   );
+
+  const elementSize = useElementSize(id, position);
 
   return (
     <>
@@ -98,7 +102,7 @@ export const TalkAboutWidgetSettings: React.FunctionComponent<Props> = (props) =
               postfix="px"
               prefix="H"
               type="number"
-              value={position.height}
+              value={elementSize.height}
               onChange={handleChangePosition('height')}
             />
           </ControlGroup>

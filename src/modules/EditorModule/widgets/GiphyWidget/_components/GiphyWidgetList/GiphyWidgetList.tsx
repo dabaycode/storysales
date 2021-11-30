@@ -18,7 +18,7 @@ const GiphyWidgetListComponent: React.FunctionComponent<Props> = (props) => {
   const handleGifClick = (gif: IGif) => {
     dispatch(
       storiesSlice.actions.addStoryWidget({
-        id: nanoid(),
+        id: `WG${nanoid()}`,
         position: {
           x: 100,
           y: 100,
