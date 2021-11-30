@@ -101,7 +101,8 @@
 
   &__colorsWrapper {
     .simplebar-content {
-      display: grid;
+      display: grid !important;
+      justify-content: flex-start !important;
       gap: 7px;
       grid-template-columns: repeat(8, 20px);
     }
