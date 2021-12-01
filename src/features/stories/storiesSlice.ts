@@ -34,6 +34,10 @@ export const storiesSlice = createSlice({
       state.status = 'loaded';
       state.savingStatus = 'saved';
     },
+    updateStories(state, action: PayloadAction<Story[]>) {
+      state.stories = action.payload.reduce((a, story) => ({ ...a, [story.id]: story }), {});
+      state.savingStatus = 'notsaved';
+    },
     setLoadingStatus(state, action: PayloadAction<StoriesState['status']>) {
       state.status = action.payload;
     },
@@ -177,6 +181,7 @@ export const fetchSaveStories = createAsyncThunk(
   'stories/fetchSaveStories',
   async (params: { appId: string; groupId: string; stories: Story[] }, { dispatch }) => {
     dispatch(storiesSlice.actions.setSavingStatus('saving'));
+
     const response = await Promise.all(
       params.stories.map((story) => API.stories.update({ ...params, story }))
     );

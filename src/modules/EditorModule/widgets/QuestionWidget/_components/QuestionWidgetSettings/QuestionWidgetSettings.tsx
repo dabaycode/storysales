@@ -8,7 +8,7 @@ import {
   SettingsSelect,
   SettingsInput
 } from '@features/stories/editorSettings/components';
-import { WidgetPositionType } from '@features';
+import { WidgetPositionType, WidgetPositionLimitsType } from '@features';
 import { Icon } from '@components';
 import { useElementSize } from '@hooks';
 import { SettingsBox } from '../../../_components';
@@ -23,6 +23,7 @@ type PropsType = {
   position: WidgetPositionType;
   onChangePosition(params: WidgetPositionType): void;
   params: QuestionWidgetParamsType;
+  positionLimits: WidgetPositionLimitsType;
 };
 
 export const QuestionWidgetSettings = memo(
@@ -31,6 +32,7 @@ export const QuestionWidgetSettings = memo(
     params,
     params: { question, confirm, decline },
     position,
+    positionLimits,
     onChange,
     onChangePosition
   }: PropsType) => {
@@ -78,6 +80,8 @@ export const QuestionWidgetSettings = memo(
           <SettingsBox.Field>
             <ControlGroup lock>
               <SettingsInput
+                max={positionLimits.maxWidth}
+                min={positionLimits.minWidth}
                 postfix="px"
                 prefix="W"
                 type="number"

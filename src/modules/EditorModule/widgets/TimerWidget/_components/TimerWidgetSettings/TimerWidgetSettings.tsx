@@ -8,7 +8,7 @@ import {
   SettingsInput
 } from '@features/stories/editorSettings/components';
 import { SettingsBox, TimerWidgetParamsType, WidgetThemes, WidgetThemesColor } from '@modules';
-import { WidgetPositionType } from '@features';
+import { WidgetPositionType, WidgetPositionLimitsType } from '@features';
 import './TimerWidgetSettings.scss';
 import { RootState, useAppDispatch } from '@store';
 import { storiesSlice } from '@features/stories/storiesSlice';
@@ -22,12 +22,13 @@ interface Props {
   id: string;
   params: TimerWidgetParamsType;
   position: WidgetPositionType;
+  positionLimits: WidgetPositionLimitsType;
   onChangePosition(params: WidgetPositionType): void;
   onChange(params: TimerWidgetParamsType): void;
 }
 
 export const TimerWidgetSettings: React.FunctionComponent<Props> = (props) => {
-  const { id, params, position, onChange, onChangePosition } = props;
+  const { id, params, position, positionLimits, onChange, onChangePosition } = props;
 
   const elementSize = useElementSize(id, position);
 
@@ -83,6 +84,8 @@ export const TimerWidgetSettings: React.FunctionComponent<Props> = (props) => {
         <SettingsBox.Field>
           <ControlGroup lock>
             <SettingsInput
+              max={positionLimits.maxWidth}
+              min={positionLimits.minWidth}
               postfix="px"
               prefix="W"
               type="number"

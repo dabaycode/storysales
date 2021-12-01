@@ -141,6 +141,7 @@ export const SwipeUpWidgetSettings = memo(
               <ColorPicker onlyColor value={params.color} onChange={handleChange('color')} />
               <SettingsInput
                 icon={<DropIcon />}
+                max={100}
                 type="number"
                 value={colorOpacity}
                 onChange={handleChangeOpacity('color')}

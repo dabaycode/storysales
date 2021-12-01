@@ -11,7 +11,12 @@ import {
   TimerWidgetSettings
 } from '@modules';
 import { RootState, useAppDispatch } from '@store';
-import { storiesSlice, StoryObjectType, WidgetPositionType } from '@features';
+import {
+  storiesSlice,
+  StoryObjectType,
+  WidgetPositionType,
+  WidgetPositionLimitsType
+} from '@features';
 import { SwipeUpWidgetSettings } from '@modules/EditorModule/widgets/SwipeUpWidget/_components';
 import { ReactangleWidgetSettings } from '@modules/EditorModule/widgets/RectangleWidget/_components';
 import { EllipseWidgetSettings } from '@modules/EditorModule/widgets/EllipseWidget/_components';
@@ -34,7 +39,8 @@ const renderWidget = (
   position: WidgetPositionType,
   handleChangeParams: any,
   handleChangePosition: any,
-  id: string
+  id: string,
+  positionLimits: WidgetPositionLimitsType
 ) => {
   switch (type) {
     case StoryObjectType.RECTANGLE:
@@ -84,6 +90,7 @@ const renderWidget = (
           key={id}
           params={params}
           position={position}
+          positionLimits={positionLimits}
           onChange={handleChangeParams}
           onChangePosition={handleChangePosition}
         />
@@ -95,6 +102,7 @@ const renderWidget = (
           key={id}
           params={params}
           position={position}
+          positionLimits={positionLimits}
           onChange={handleChangeParams}
           onChangePosition={handleChangePosition}
         />
@@ -106,6 +114,7 @@ const renderWidget = (
           key={id}
           params={params}
           position={position}
+          positionLimits={positionLimits}
           onChange={handleChangeParams}
           onChangePosition={handleChangePosition}
         />
@@ -117,6 +126,7 @@ const renderWidget = (
           key={id}
           params={params}
           position={position}
+          positionLimits={positionLimits}
           onChange={handleChangeParams}
           onChangePosition={handleChangePosition}
         />
@@ -139,6 +149,7 @@ const renderWidget = (
           key={id}
           params={params}
           position={position}
+          positionLimits={positionLimits}
           onChange={handleChangeParams}
           onChangePosition={handleChangePosition}
         />
@@ -150,6 +161,7 @@ const renderWidget = (
           key={id}
           params={params}
           position={position}
+          positionLimits={positionLimits}
           onChange={handleChangeParams}
           onChangePosition={handleChangePosition}
         />
@@ -219,7 +231,8 @@ const WidgetSettingsFactory: React.FunctionComponent = () => {
           selectedObject.position,
           handleChangeParams,
           handleChangePosition,
-          selectedObject.id
+          selectedObject.id,
+          selectedObject.positionLimits
         )}
       </SettingsBox>
     </div>

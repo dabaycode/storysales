@@ -9,7 +9,7 @@ import {
   SettingsSelect,
   SettingsInput
 } from '@features/stories/editorSettings/components';
-import { WidgetPositionType } from '@features';
+import { WidgetPositionType, WidgetPositionLimitsType } from '@features';
 import { RootState, useAppDispatch } from '@store';
 import { storiesSlice } from '@features/stories/storiesSlice';
 import { Icon, Input, SwitchButton } from '@components';
@@ -25,12 +25,13 @@ interface Props {
   position: WidgetPositionType;
   onChangePosition(params: WidgetPositionType): void;
   onChange(params: ChooseAnswerParamsType): void;
+  positionLimits: WidgetPositionLimitsType;
 }
 
 const ALPHABET = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
 
 export const ChooseAnswerSettings: React.FunctionComponent<Props> = (props) => {
-  const { params, position, onChange, onChangePosition } = props;
+  const { params, position, positionLimits, onChange, onChangePosition } = props;
 
   const handleChangeAnswer = (id: string) => (event: any) => {
     onChange({
@@ -123,6 +124,8 @@ export const ChooseAnswerSettings: React.FunctionComponent<Props> = (props) => {
         <SettingsBox.Field>
           <ControlGroup lock>
             <SettingsInput
+              max={positionLimits.maxWidth}
+              min={positionLimits.minWidth}
               postfix="px"
               prefix="W"
               type="number"
