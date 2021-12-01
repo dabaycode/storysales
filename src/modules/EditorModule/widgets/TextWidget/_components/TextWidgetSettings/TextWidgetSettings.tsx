@@ -163,6 +163,7 @@ export const TextWidgetSettings: React.FC<Props> = (props) => {
             <ColorPicker value={params.color} withoutImage onChange={handleChange('color')} />
             <SettingsInput
               icon={<DropIcon />}
+              max={100}
               type="number"
               value={fontOpacity}
               onChange={handleChangeOpacity('color')}
@@ -187,6 +188,7 @@ export const TextWidgetSettings: React.FC<Props> = (props) => {
           />
           <SettingsInput
             icon={<DropIcon />}
+            max={100}
             type="number"
             value={backgroundOpacity}
             onChange={handleChangeOpacity('backgroundColor')}

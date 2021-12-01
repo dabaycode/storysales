@@ -18,7 +18,7 @@ import {
   SettingsSelect,
   SettingsInput
 } from '@features/stories/editorSettings/components';
-import { WidgetPositionType } from '@features';
+import { WidgetPositionType, WidgetPositionLimitsType } from '@features';
 import { FONT_FAMILIES, FONT_STYLES } from '@features/stories/editorSettings/constants';
 import { getChangedOpacityColor, getOpacityFromColor } from '@modules/EditorModule/utils';
 import { Icon } from '@components';
@@ -28,6 +28,7 @@ import './ClickMeWidgetSettings.scss';
 
 export interface ClickMeWidgetSettingsProps {
   id: string;
+  positionLimits: WidgetPositionLimitsType;
   params: ClickMeWidgetParamsType;
   position: WidgetPositionType;
   onChangePosition(params: WidgetPositionType): void;
@@ -35,7 +36,7 @@ export interface ClickMeWidgetSettingsProps {
 }
 
 export const ClickMeWidgetSettings = React.memo((props: ClickMeWidgetSettingsProps) => {
-  const { id, params, position, onChange, onChangePosition } = props;
+  const { id, params, position, positionLimits, onChange, onChangePosition } = props;
 
   const elementSize = useElementSize(id, position);
 
@@ -120,6 +121,8 @@ export const ClickMeWidgetSettings = React.memo((props: ClickMeWidgetSettingsPro
         <SettingsBox.Field>
           <ControlGroup lock>
             <SettingsInput
+              max={positionLimits.maxWidth}
+              min={positionLimits.minWidth}
               postfix="px"
               prefix="W"
               type="number"
@@ -190,6 +193,7 @@ export const ClickMeWidgetSettings = React.memo((props: ClickMeWidgetSettingsPro
             <ColorPicker onlyColor value={params.color} onChange={handleChange('color')} />
             <SettingsInput
               icon={<DropIcon />}
+              max={100}
               type="number"
               value={colorOpacity}
               onChange={handleChangeOpacity('color')}
@@ -203,6 +207,7 @@ export const ClickMeWidgetSettings = React.memo((props: ClickMeWidgetSettingsPro
           <ColorPicker value={params.backgroundColor} onChange={handleChange('backgroundColor')} />
           <SettingsInput
             icon={<DropIcon />}
+            max={100}
             type="number"
             value={backgroundOpacity}
             onChange={handleChangeOpacity('backgroundColor')}

@@ -9,7 +9,7 @@ import {
   SettingsInput,
   SettingsSlider
 } from '@features/stories/editorSettings/components';
-import { WidgetPositionType } from '@features';
+import { WidgetPositionType, WidgetPositionLimitsType } from '@features';
 import { Button, Input, Icon } from '@components';
 import { Drop } from '@custom';
 import { useElementSize } from '@hooks';
@@ -19,6 +19,7 @@ type PropsType = {
   id: string;
   params: SliderWidgetParamsType;
   position: WidgetPositionType;
+  positionLimits: WidgetPositionLimitsType;
   onChangePosition(params: WidgetPositionType): void;
   onChange: (params: any) => void;
 };
@@ -29,6 +30,7 @@ export const SliderWidgetSettings = memo(
     params,
     params: { text, color, emoji },
     position,
+    positionLimits,
     onChangePosition,
     onChange
   }: PropsType) => {
@@ -95,6 +97,8 @@ export const SliderWidgetSettings = memo(
           <SettingsBox.Field>
             <ControlGroup lock>
               <SettingsInput
+                max={positionLimits.maxWidth}
+                min={positionLimits.minWidth}
                 postfix="px"
                 prefix="W"
                 type="number"

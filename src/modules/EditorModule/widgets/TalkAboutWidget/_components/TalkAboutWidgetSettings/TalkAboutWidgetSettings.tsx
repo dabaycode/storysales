@@ -9,7 +9,7 @@ import {
   SettingsSelect,
   SettingsInput
 } from '@features/stories/editorSettings/components';
-import { WidgetPositionType } from '@features';
+import { WidgetPositionType, WidgetPositionLimitsType } from '@features';
 import { RootState, useAppDispatch } from '@store';
 import { storiesSlice } from '@features/stories/storiesSlice';
 import { Drop } from '@custom';
@@ -25,12 +25,13 @@ interface Props {
   id: string;
   params: TalkAboutWidgetParamsType;
   position: WidgetPositionType;
+  positionLimits: WidgetPositionLimitsType;
   onChangePosition(params: WidgetPositionType): void;
   onChange(params: TalkAboutWidgetParamsType): void;
 }
 
 export const TalkAboutWidgetSettings: React.FunctionComponent<Props> = (props) => {
-  const { id, params, position, onChangePosition, onChange } = props;
+  const { id, params, positionLimits, position, onChangePosition, onChange } = props;
 
   const handleChangeColor = useCallback(
     (newColor) => {
@@ -91,6 +92,8 @@ export const TalkAboutWidgetSettings: React.FunctionComponent<Props> = (props) =
         <SettingsBox.Field>
           <ControlGroup lock>
             <SettingsInput
+              max={positionLimits.maxWidth}
+              min={positionLimits.minWidth}
               postfix="px"
               prefix="W"
               type="number"

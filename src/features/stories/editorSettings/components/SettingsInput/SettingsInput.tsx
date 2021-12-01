@@ -73,7 +73,7 @@ export const SettingsInput: React.FC<Props> = (props) => {
     if (type === 'number') {
       return (
         <Scrubber
-          max={max || 100}
+          max={max || 9999}
           min={min || 0}
           steps={1}
           value={Number(value)}
@@ -102,6 +102,7 @@ export const SettingsInput: React.FC<Props> = (props) => {
       <input
         className={`${b('input')} ${inputClassName || ''}`}
         disabled={disabled}
+        max={max || 9999}
         min={min || 0}
         type={type}
         value={valuePostfix ? valueWithPostFix : value}

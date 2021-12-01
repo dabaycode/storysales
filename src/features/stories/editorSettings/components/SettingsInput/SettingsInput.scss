@@ -41,6 +41,7 @@
 
   &__input {
     width: 100%;
+    min-width: 30px;
     height: 40px;
     border: none;
     background: none;
@@ -51,4 +52,5 @@
     outline: none;
     box-shadow: none;
   }
+
 }

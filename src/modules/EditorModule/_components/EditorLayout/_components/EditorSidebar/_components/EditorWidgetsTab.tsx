@@ -50,7 +50,7 @@ export const EditorWidgetsTab = () => {
       </WidgetItem>
       <WidgetItem
         onClick={createObject(StoryObjectType.SLIDER, {
-          width: 200,
+          width: 196,
           height: 100
         })}
       >
@@ -62,7 +62,7 @@ export const EditorWidgetsTab = () => {
       </WidgetItem>
       <WidgetItem
         onClick={createObject(StoryObjectType.QUESTION, {
-          width: 200,
+          width: 196,
           height: 90
         })}
       >
@@ -75,7 +75,7 @@ export const EditorWidgetsTab = () => {
       </WidgetItem>
       <WidgetItem
         onClick={createObject(StoryObjectType.CLICK_ME, {
-          width: 200,
+          width: 196,
           height: 50
         })}
       >
@@ -103,7 +103,7 @@ export const EditorWidgetsTab = () => {
       </WidgetItem>
       <WidgetItem
         onClick={createObject(StoryObjectType.TALK_ABOUT, {
-          width: 200,
+          width: 196,
           height: 130
         })}
       >
@@ -117,7 +117,7 @@ export const EditorWidgetsTab = () => {
       </WidgetItem>
       <WidgetItem
         onClick={createObject(StoryObjectType.EMOJI_REACTION, {
-          width: 200,
+          width: 196,
           height: 70
         })}
       >
@@ -130,7 +130,7 @@ export const EditorWidgetsTab = () => {
       </WidgetItem>
       <WidgetItem
         onClick={createObject(StoryObjectType.TIMER, {
-          width: 200,
+          width: 196,
           height: 110
         })}
       >
@@ -144,7 +144,7 @@ export const EditorWidgetsTab = () => {
       </WidgetItem>
       <WidgetItem
         onClick={createObject(StoryObjectType.CHOOSE_ANSWER, {
-          width: 200,
+          width: 196,
           height: 150
         })}
       >
