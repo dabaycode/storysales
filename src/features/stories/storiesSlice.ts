@@ -16,7 +16,8 @@ const initialState: StoriesState = {
   },
   filter: 'draft',
   status: 'idle',
-  savingStatus: 'saved'
+  savingStatus: 'saved',
+  creatingStatus: 'created'
 };
 
 export const storiesSlice = createSlice({
@@ -33,6 +34,7 @@ export const storiesSlice = createSlice({
       };
       state.status = 'loaded';
       state.savingStatus = 'saved';
+      state.creatingStatus = 'created';
     },
     updateStories(state, action: PayloadAction<Story[]>) {
       state.stories = action.payload.reduce((a, story) => ({ ...a, [story.id]: story }), {});
@@ -47,9 +49,13 @@ export const storiesSlice = createSlice({
     setSavingStatus(state, action: PayloadAction<StoriesState['savingStatus']>) {
       state.savingStatus = action.payload;
     },
+    setCreatingStatus(state, action: PayloadAction<StoriesState['creatingStatus']>) {
+      state.creatingStatus = action.payload;
+    },
     addStory(state, action: PayloadAction<Story>) {
       state.stories[action.payload.id] = action.payload;
       state.editor.selectedStory = action.payload.id;
+      state.creatingStatus = 'created';
     },
     removeStory(state, action: PayloadAction<Story['id']>) {
       delete state.stories[action.payload];
@@ -138,6 +144,8 @@ export const fetchGetStories = createAsyncThunk(
 export const fetchCreateStory = createAsyncThunk(
   'stories/fetchCreateStory',
   async (params: { appId: string; groupId: string; story?: Story }, { dispatch }) => {
+    dispatch(storiesSlice.actions.setCreatingStatus('creating'));
+
     const { data, error } = await (await API.stories.create(params)).data;
 
     if (data && !error) {
