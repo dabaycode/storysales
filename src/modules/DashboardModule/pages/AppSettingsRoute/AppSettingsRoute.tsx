@@ -40,8 +40,6 @@ const b = block('AppSettingsRoute');
 
 export const AppSettingsRoute: React.FunctionComponent = () => (
   <div className={b()}>
-    <div className={b('header')} />
-
     <div className={b('tabs')}>
       <Tabs tabs={tabsItems} />
     </div>

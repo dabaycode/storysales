@@ -8,6 +8,7 @@ import { userSlice, informSlice } from '@features';
 import { AuthLayout } from '@layouts';
 import { Auth } from '@utils';
 import { RootState, useAppDispatch } from '../../../store';
+import { FooterLinks } from '../_components';
 
 export const SignInPage: React.FunctionComponent = () => {
   const history = useHistory();
@@ -59,12 +60,26 @@ export const SignInPage: React.FunctionComponent = () => {
     <AuthLayout
       footer={
         <>
-          <Link to="/auth/reset-password">Forget password</Link> - <Link to="/signup">Sign Up</Link>{' '}
-          - <Link to="/help">Help</Link>
+          <FooterLinks
+            links={[
+              {
+                title: 'Forget password',
+                href: '/auth/reset-password'
+              },
+              {
+                title: 'Sign Up',
+                href: '/signup'
+              },
+              {
+                title: 'Help',
+                href: 'https://docs.storysdk.com/'
+              }
+            ]}
+          />
         </>
       }
       template="form"
-      title="Welcome back!"
+      title="Welcome back"
     >
       <SignInForm onSubmit={handleSubmit} />
     </AuthLayout>

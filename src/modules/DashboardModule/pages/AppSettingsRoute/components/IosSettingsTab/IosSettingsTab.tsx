@@ -6,7 +6,8 @@ import { informSlice } from '@features';
 import { SettingsTabLayout } from '@layouts';
 import { renderLightField, validators } from '@utils';
 import { Button } from '@custom';
-import { IconSave, InputGroup } from '@components';
+import { IconSave, InputGroup, IconSaveFresh, IconIos } from '@components';
+import { FreshButton, FreshInput, FreshOutput } from '@components/fresh';
 import { RootState, useAppDispatch } from '../../../../../../store';
 import {
   fetchUpdateApp,
@@ -19,6 +20,7 @@ interface FormProps {
 }
 
 const b = block('AppSettingsTab');
+const s = block('SettingsTab');
 
 export const IosSettingsTab = () => {
   const initialFormData = {
@@ -29,12 +31,8 @@ export const IosSettingsTab = () => {
   const app = useSelector((store: RootState) => store.appManager);
   const dispatch = useAppDispatch();
 
-  const handleChangeId = (event: any) => {
-    setFormData((prevState) => ({ ...prevState, id: event.target.value }));
-  };
-
-  const handleChangeIstance = (event: any) => {
-    setFormData((prevState) => ({ ...prevState, instance: event.target.value }));
+  const handleChange = ({ fieldName, value }: any) => {
+    setFormData((prevState) => ({ ...prevState, [fieldName]: value }));
   };
 
   const handleSubmit = (event: any) => {
@@ -68,40 +66,57 @@ export const IosSettingsTab = () => {
   }, [app]);
 
   return (
-    <SettingsTabLayout title="iOS Settings">
-      <form onSubmit={handleSubmit}>
-        <InputGroup
-          input={{ name: 'name', value: formData.id as string }}
-          invalid={!formData.id}
-          label="Bundle ID*"
-          placeholder="Bundle ID"
-          type="text"
-          onChange={handleChangeId}
-        />
+    <form onSubmit={handleSubmit}>
+      <div className={s('formHeader')}>
+        <div className={s('formHeaderContent')}>
+          <h1 className={s('formHeaderTitle')}>{app.name}</h1>
+          <IconIos className={s('formHeaderTitleIcon')} />
+        </div>
 
-        <InputGroup
-          className={`${b('descGroup')}`}
-          iconClassName={`${b('labelIcon')}`}
-          iconName="icon-disk"
-          input={{ name: 'instance', value: formData.instance as string }}
-          label="Add Instance"
-          placeholder="Add Instance"
-          type="text"
-          onChange={handleChangeIstance}
-        />
-
-        <p className={b('desc')}>
-          Instances are used to display multiple StorySDK components in different pages.
-        </p>
-
-        <Button
-          color="pink"
+        <FreshButton
           disabled={!formData.id}
-          leftIcon={IconSave}
+          leftIcon={IconSaveFresh}
+          size="md"
           text="Save settings"
           type="submit"
         />
-      </form>
-    </SettingsTabLayout>
+      </div>
+
+      <div className={s('formColumn')}>
+        <div className={s('filedSet', { noBorder: true })}>
+          <div className={s('fieldGroup')}>
+            <p className={s('fieldLabel')}>Bundle ID</p>
+
+            <FreshInput
+              fieldName="id"
+              invalid={!formData.id}
+              placeholder="Bundle ID"
+              type="text"
+              value={formData.id as string}
+              onChange={handleChange}
+            />
+          </div>
+        </div>
+
+        <div className={s('filedSet', { noBorder: true })}>
+          <div className={s('fieldGroup')}>
+            <p className={s('fieldLabel')}>Add instance</p>
+
+            <FreshInput
+              fieldName="instance"
+              invalid={!formData.instance}
+              placeholder="Add Instance"
+              type="text"
+              value={formData.instance as string}
+              onChange={handleChange}
+            />
+
+            <p className={b('desc')}>
+              Instances are used to display multiple StorySDK components in different pages.
+            </p>
+          </div>
+        </div>
+      </div>
+    </form>
   );
 };

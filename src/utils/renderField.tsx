@@ -7,13 +7,18 @@ export const renderField = ({
   label,
   type,
   placeholder,
+  autocomplete,
   meta: { touched, error, warning }
 }: any) => (
   <FormGroup>
     <FormLabel active={touched} invalid={touched && error}>
       {label}
     </FormLabel>
-    <Input input={{ ...input, type, placeholder }} placeholder={placeholder} />
+    <Input
+      autocomplete={autocomplete}
+      input={{ ...input, type, placeholder }}
+      placeholder={placeholder}
+    />
     {touched &&
       ((error && (
         <div
@@ -36,16 +41,33 @@ export const renderLightField = ({
   label,
   type,
   placeholder,
+  autocomplete,
   meta: { touched, error, warning }
 }: any) => (
   <FormGroup>
     <FormLabel active={touched} color="black" invalid={touched && error}>
       {label}
     </FormLabel>
-    <Input input={{ ...input, type }} placeholder={placeholder} theme="light" />
+    <Input
+      autocomplete={autocomplete}
+      input={{ ...input, type }}
+      invalid={touched && !!error}
+      placeholder={placeholder}
+      theme="light"
+    />
     {touched &&
       ((error && (
-        <span style={{ fontSize: '12px', lineHeight: '15px', color: '#FF00D0' }}>{error}</span>
+        <span
+          style={{
+            fontSize: '12px',
+            lineHeight: '18px',
+            color: '#EE2E2E',
+            display: 'block',
+            marginTop: '12px'
+          }}
+        >
+          {error}
+        </span>
       )) ||
         (warning && <span>{warning}</span>))}
   </FormGroup>

@@ -8,7 +8,8 @@ import { informSlice } from '@features';
 import { SettingsTabLayout } from '@layouts';
 import { renderLightField, validators } from '@utils';
 import { Button } from '@custom';
-import { IconSave, InputGroup, Output } from '@components';
+import { IconSave, InputGroup, Output, IconSaveFresh } from '@components';
+import { FreshButton, FreshInput, FreshOutput } from '@components/fresh';
 import { RootState, useAppDispatch } from '../../../../../../store';
 import {
   fetchUpdateApp,
@@ -43,8 +44,8 @@ export const AppSettingsTab = () => {
     setFormData({ name: app.name });
   }, [app]);
 
-  const handleChangeName = (event: any) => {
-    setFormData((prevState) => ({ ...prevState, name: event.target.value }));
+  const handleChange = ({ fieldName, value }: any) => {
+    setFormData((prevState) => ({ ...prevState, [fieldName]: value }));
   };
 
   const handleSubmit = (e: any) => {
@@ -82,40 +83,56 @@ export const AppSettingsTab = () => {
 
   return (
     <>
-      <SettingsTabLayout title="App Settings">
-        <form onSubmit={handleSubmit}>
-          <InputGroup
-            input={{ name: 'name', value: formData.name as string }}
-            invalid={!formData.name}
-            label="App name*"
-            placeholder="App name"
-            type="text"
-            onChange={handleChangeName}
+      <form onSubmit={handleSubmit}>
+        <div className={s('formHeader')}>
+          <h1 className={s('formHeaderTitle')}>{app.name}</h1>
+
+          <FreshButton
+            disabled={!formData.name}
+            leftIcon={IconSaveFresh}
+            size="md"
+            text="Save settings"
+            type="submit"
           />
-          <Output className={`${b('descGroup')}`} isCopy label="SDK token" value={app.sdkToken} />
-          <p className={b('desc')}>Use this token to setup SDKs.</p>
+        </div>
 
-          <div className={b('controls')}>
-            <a
-              className={cn(`${s('link')}`, `${b('link')}`)}
-              role="button"
-              tabIndex={0}
-              onClick={() => setDeleteOpen(true)}
-              onKeyDown={() => setDeleteOpen(true)}
-            >
-              Delete app
-            </a>
+        <div className={s('formColumn')}>
+          <div className={s('filedSet')}>
+            <div className={s('fieldGroup')}>
+              <p className={s('fieldLabel')}>App name</p>
 
-            <Button
-              color="pink"
-              disabled={!formData.name}
-              leftIcon={IconSave}
-              text="Save settings"
-              type="submit"
-            />
+              <FreshInput
+                fieldName="name"
+                invalid={!formData.name}
+                placeholder="Application Name"
+                type="text"
+                value={formData.name as string}
+                onChange={handleChange}
+              />
+            </div>
           </div>
-        </form>
-      </SettingsTabLayout>
+
+          <div className={s('filedSet')}>
+            <div className={s('fieldGroup')}>
+              <p className={s('fieldLabel')}>SDK token</p>
+
+              <FreshOutput className={`${b('descGroup')}`} isCopy value={app.sdkToken} />
+
+              <p className={b('desc')}>Use this token to setup SDKs.</p>
+            </div>
+          </div>
+
+          <a
+            className={cn(`${s('link')}`)}
+            role="button"
+            tabIndex={0}
+            onClick={() => setDeleteOpen(true)}
+            onKeyDown={() => setDeleteOpen(true)}
+          >
+            Delete app
+          </a>
+        </div>
+      </form>
 
       <DeleteAppModal
         handleDeleteApp={handleDeleteApp}

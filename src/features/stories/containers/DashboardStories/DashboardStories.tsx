@@ -4,6 +4,7 @@ import { ErrorBoundary } from 'react-error-boundary';
 import { useSelector } from 'react-redux';
 import { Link, useParams } from 'react-router-dom';
 import { RootState, useAppDispatch } from '@store';
+import { DateTime } from 'luxon';
 import { Icon } from '@components';
 import AddStory from '../AddStory/AddStory';
 import StoryPreview from '../../components/StoryPreview/StoryPreview';
@@ -14,10 +15,6 @@ import { StoryStatus } from '../../types';
 import { StoryRenderingFallback } from '../../components/StoryRenderingFallback/StoryRenderingFallback';
 
 const b = block('DashboardStories');
-
-function ErrorFallback() {
-  return <div role="alert">Story error rendering</div>;
-}
 
 export const DashboardStories: React.FunctionComponent = () => {
   useFetchStories();
@@ -39,57 +36,63 @@ export const DashboardStories: React.FunctionComponent = () => {
   };
 
   return (
-    <ul className={b()}>
+    <div className={b()}>
+      <div className={b('storyItem')}>
+        <div className={b('story', { add: true })}>
+          <AddStory />
+        </div>
+      </div>
+
       {Object.values(stories)
         .filter((story) => story.status === filter)
         .sort((storyA, storyB) => (storyA.position < storyB.position ? -1 : 1))
         .map((story) => (
-          <li className={b('story')} key={story.id}>
-            <ErrorBoundary FallbackComponent={StoryRenderingFallback}>
-              <StoryPreview dashboardVariant story={story} />
-            </ErrorBoundary>
-            <div className={b('overlay')}>
-              <div className={b('mainButtons')}>
-                <Link
-                  className={b('btn')}
-                  to={{
-                    pathname: `/editor/${appId}/${groupId}`,
-                    state: { story: story.id }
-                  }}
-                >
-                  <Icon className={b('btn-icon').toString()} name="edit" />
-                  Open in editor
-                </Link>
-                {filter === StoryStatus.DRAFT && (
-                  <button className={b('btn')} onClick={handlePublish(story.id)}>
-                    <Icon className={b('btn-icon').toString()} name="upload" />
-                    Publish
+          <div className={b('storyItem')} key={story.id}>
+            <div className={b('story')}>
+              <ErrorBoundary FallbackComponent={StoryRenderingFallback}>
+                <StoryPreview dashboardVariant story={story} />
+              </ErrorBoundary>
+              <div className={b('overlay')}>
+                <div className={b('mainButtons')}>
+                  {(filter === StoryStatus.DRAFT || filter === StoryStatus.INACTIVE) && (
+                    <button className={b('btn')} onClick={handlePublish(story.id)}>
+                      <Icon className={b('btn-icon').toString()} name="publish" />
+                      Publish
+                    </button>
+                  )}
+
+                  {(filter === StoryStatus.ACTIVE || filter === StoryStatus.INACTIVE) && (
+                    <button className={b('btn')} onClick={handleDePublish(story.id)}>
+                      <Icon className={b('btn-icon').toString()} name="archive" />
+                      Remove to draft
+                    </button>
+                  )}
+                </div>
+
+                <div className={b('toolBar')}>
+                  <button className={b('removeBtn')} onClick={handleRemove(story.id)}>
+                    <Icon
+                      className={b('removeBtnIcon', { single: true }).toString()}
+                      name="delete-fresh"
+                    />
                   </button>
-                )}
-                {/* {filter === StoryStatus.ACTIVE && ( */}
-                {/*  <button className={b('btn')}> */}
-                {/*    <Icon className={b('btn-icon').toString()} name="upload" /> */}
-                {/*    Analytics */}
-                {/*  </button> */}
-                {/* )} */}
-              </div>
-              <div className={b('toolBar')}>
-                <button className={b('removeBtn')} onClick={handleRemove(story.id)}>
-                  <Icon className={b('btn-icon', { single: true }).toString()} name="delete" />
-                </button>
-                {filter === StoryStatus.ACTIVE && (
-                  <button className={b('btn')} onClick={handleDePublish(story.id)}>
-                    <Icon className={b('btn-icon').toString()} name="upload" />
-                    Remove from publish
-                  </button>
-                )}
+                </div>
               </div>
             </div>
-          </li>
+
+            <div className={b('storyParams')}>
+              <div className={b('storyParamsItem')}>
+                {DateTime.fromISO(story.createdAt)
+                  .toLocaleString({
+                    day: 'numeric',
+                    month: 'numeric',
+                    year: '2-digit'
+                  })
+                  .replaceAll('/', '.')}
+              </div>
+            </div>
+          </div>
         ))}
-      <li className={b('story')}>
-        <AddStory />
-      </li>
-    </ul>
+    </div>
   );
 };

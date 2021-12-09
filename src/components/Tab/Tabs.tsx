@@ -14,11 +14,12 @@ export type TabType = {
 
 interface Props {
   initialTabId?: string;
+  tabHeaderControl?: React.ReactChild;
   tabs: TabType[];
 }
 
 export const Tabs: React.FunctionComponent<Props> = (props) => {
-  const { tabs, initialTabId } = props;
+  const { tabs, initialTabId, tabHeaderControl } = props;
   const [currentTabId, setCurrentTabId] = React.useState(initialTabId || tabs[0].id);
 
   const handleToggleTab = (tab: TabType['id']) => () => {
@@ -32,35 +33,49 @@ export const Tabs: React.FunctionComponent<Props> = (props) => {
   }, [initialTabId, params, tabs]);
 
   return (
-    <div className={b()}>
-      <nav className={b('tabsLine')}>
-        {tabs.map((tab) => (
-          <button
-            className={b('tab', { current: tab.id === currentTabId })}
-            key={tab.id}
-            onClick={() => {
-              if (tab.onClick) {
-                tab.onClick();
-              }
+    <>
+      <div className={b()}>
+        {tabs.length > 1 && (
+          <nav className={b('tabsLine')}>
+            {tabs.map((tab) => (
+              <button
+                className={b('tab', { current: tab.id === currentTabId })}
+                key={tab.id}
+                onClick={() => {
+                  if (tab.onClick) {
+                    tab.onClick();
+                  }
 
-              handleToggleTab(tab.id)();
-            }}
-          >
-            {tab.title}
-          </button>
-        ))}
-      </nav>
-      <div className={b('tabContainer')}>
-        {tabs.map((tab) => {
-          const Component = tab.component;
+                  handleToggleTab(tab.id)();
+                }}
+              >
+                {tab.title}
+              </button>
+            ))}
+          </nav>
+        )}
 
-          return (
-            <div className={b('tabPanel', { current: tab.id === currentTabId })} key={tab.id}>
-              <Component />
-            </div>
-          );
-        })}
+        <div className={b('tabContainer')}>
+          {tabs.map((tab, index) => {
+            const Component = tab.component;
+
+            return (
+              <div
+                className={b('tabPanel', {
+                  current: tab.id === currentTabId,
+                  index: `${index}`,
+                  onlyOne: tabs.length === 1
+                })}
+                key={tab.id}
+              >
+                {tabHeaderControl}
+
+                <Component />
+              </div>
+            );
+          })}
+        </div>
       </div>
-    </div>
+    </>
   );
 };

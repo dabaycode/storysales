@@ -4,6 +4,7 @@ import { useSelector } from 'react-redux';
 import { useHistory, useParams } from 'react-router-dom';
 import { RootState, useAppDispatch } from '@store';
 import { API } from '@services';
+import { DateTime } from 'luxon';
 import { Icon, CropImageModal, DropArea, CropProps } from '@components';
 import { fetchCreateStory } from '../../storiesSlice';
 import './AddStory.scss';
@@ -33,6 +34,7 @@ const AddStory: React.FC<Props> = (props) => {
         story: {
           id: 'id',
           widgets: [],
+          createdAt: DateTime.now().toSQL(),
           status: StoryStatus.DRAFT,
           position: Object.values(state.stories).length + 1,
           background: { type: 'color', value: '#ffffff' }
@@ -50,6 +52,7 @@ const AddStory: React.FC<Props> = (props) => {
           story: {
             id: 'id',
             widgets: [],
+            createdAt: DateTime.now().toSQL(),
             status: StoryStatus.DRAFT,
             position: Object.values(state.stories).length + 1,
             background: { type: 'color', value: '#ffffff' }
@@ -74,6 +77,7 @@ const AddStory: React.FC<Props> = (props) => {
           story: {
             id: 'id',
             widgets: [],
+            createdAt: DateTime.now().toSQL(),
             status: StoryStatus.DRAFT,
             position: Object.values(state.stories).length + 1,
             background: { type: 'image', value: data.data.file_url }
@@ -122,8 +126,15 @@ const AddStory: React.FC<Props> = (props) => {
         onClick={handleCreateStoryFromDashboard}
       >
         <div className={b('circle')}>
-          <Icon className={b('plus-icon').toString()} name="add" variant="editor" />
+          {props.editorVariant ? (
+            <Icon className={b('plus-icon').toString()} name="add" variant="editor" />
+          ) : (
+            <Icon className={b('plus-icon').toString()} name="add-large" variant="editor" />
+          )}
         </div>
+
+        {!props.editorVariant && <p className={b('text')}>Add new story</p>}
+
         <div className={b('button-group')}>
           <button className={b('button')} onClick={handleCreateStory}>
             <Icon className={b('btn-icon').toString()} name="blank" variant="editor" />

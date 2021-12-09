@@ -4,11 +4,13 @@
   display: flex;
   align-items: center;
   flex-direction: column;
-  width: 200px;
-  height: 200px;
-  background-color: map-get($theme-colors, 'black');
-  border: 1px solid map-get($theme-colors, 'black');
+  width: 184px;
+  height: 152px;
+  border: 1px solid #E9E6E9;
+  background: #ffffff;
   box-sizing: border-box;
   overflow-y: auto;
-  border-radius: 8px;
+  border-radius: 12px;
+  margin-top: 14px;
+  margin-left: -12px;
 }

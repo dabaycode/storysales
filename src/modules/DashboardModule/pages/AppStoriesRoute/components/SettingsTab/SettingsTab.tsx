@@ -6,10 +6,15 @@ import { Field, reduxForm } from 'redux-form';
 import { useHistory, useParams } from 'react-router-dom';
 import { informSlice } from '@features';
 import { Button } from '@custom';
-import { Typography, DropArea, Datepicker, SwitchGroup, Input } from '@components';
-import { renderField, renderLightField, validators } from '@utils';
+import {
+  FreshButton,
+  FreshDropArea,
+  FreshInput,
+  FreshDatepicker,
+  FreshSwitchControl
+} from '@components/fresh';
 import { RootState, useAppDispatch } from '../../../../../../store';
-import { IconSave } from '../../../../../../components/Icon/icons';
+import { IconSaveFresh } from '../../../../../../components/Icon/icons';
 import { CropGroupImageModal } from '../../../../../../features/groupsListFeature/containers/CropGroupImageModal/CropGroupImageModal';
 import { DeleteGroupModal } from '../../../../../../features/groupsListFeature/containers/DeleteGroupModal/DeleteGroupModal';
 import { CropProps } from '../../../../../../features/storiesGroupFeature/types';
@@ -162,23 +167,29 @@ export const SettingsTab: React.FunctionComponent = () => {
   return (
     <>
       <form className={b()} onSubmit={handleSubmit}>
+        <div className={b('formHeader')}>
+          <h1 className={b('formHeaderTitle')}>{formData.name}</h1>
+
+          <FreshButton
+            disabled={!formData.name}
+            leftIcon={IconSaveFresh}
+            size="md"
+            text="Save settings"
+            type="submit"
+          />
+        </div>
+
         <div className={b('formColumn')}>
-          <Typography styling="h5" tag="h5">
-            Name and date
-          </Typography>
           <div className={b('filedSet', { col: 2 })}>
-            <DropArea
+            <FreshDropArea
               className={`${b('dropArea')}`}
               currentImage={croppedImage.dataUrl || formData.image}
               handleFileChange={handleFileChange}
-              theme="light"
             />
             <div className={b('fieldGroup')}>
-              <p className={b('fieldLabel', { pink: !formData.name })}>
-                {!formData.name && <span className="mr-0_5">↪ </span>}Group Name*
-              </p>
-              <Input
-                color="white"
+              <p className={b('fieldLabel')}>Group Name</p>
+
+              <FreshInput
                 fieldName="name"
                 invalid={!formData.name}
                 placeholder="Group Name"
@@ -188,8 +199,11 @@ export const SettingsTab: React.FunctionComponent = () => {
               />
             </div>
           </div>
-          <div className={b('filedSet', { col: 'twoEqual', marginBottom: 5 })}>
-            <Datepicker
+
+          <h2 className={b('subTitle')}>Display period</h2>
+
+          <div className={b('filedSet', { col: 'twoEqualDesc' })}>
+            <FreshDatepicker
               className={b('datepicker')}
               id="StartDatePicker"
               label="Start date"
@@ -199,7 +213,7 @@ export const SettingsTab: React.FunctionComponent = () => {
               onChange={(date) => handleChangeDate(date, 'startDate')}
             />
 
-            <Datepicker
+            <FreshDatepicker
               className={b('datepicker')}
               id="EndDatePicker"
               label="End date"
@@ -208,40 +222,32 @@ export const SettingsTab: React.FunctionComponent = () => {
               withTime
               onChange={(date) => handleChangeDate(date, 'endDate')}
             />
+
+            <p className={b('filedSetDesc')}>
+              Your story group will be live starting from the Start Date. If you wish to give a due
+              date for your group, you can give an End Date.
+            </p>
           </div>
 
-          <p className={b('filedSetDesc')}>
-            Your story group will be live starting from the Start Date. If you wish to give a due
-            date for your group, you can give an End Date.
-          </p>
+          <div className={b('filedSet', { flex: 'between' })}>
+            <p className={b('fieldLabel', { noMargin: true })}>Active group</p>
 
-          <div className={b('filedSet', { flex: 'start' })}>
-            <SwitchGroup
+            <FreshSwitchControl
               className={b('switch')}
               isChecked={formData.isActive}
-              label="Active group"
               onToggle={handleActiveToggle}
             />
-            <a
-              className={b('link')}
-              role="button"
-              tabIndex={0}
-              onClick={() => setDeleteOpen(true)}
-              onKeyDown={() => setDeleteOpen(true)}
-            >
-              Delete group
-            </a>
           </div>
-        </div>
 
-        <div className={b('controls')}>
-          <Button
-            color="pink"
-            disabled={!formData.name}
-            leftIcon={IconSave}
-            text="Save settings"
-            type="submit"
-          />
+          <a
+            className={b('link')}
+            role="button"
+            tabIndex={0}
+            onClick={() => setDeleteOpen(true)}
+            onKeyDown={() => setDeleteOpen(true)}
+          >
+            Delete group
+          </a>
         </div>
       </form>
 

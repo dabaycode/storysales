@@ -10,7 +10,7 @@ import {
   SettingsSlider
 } from '@features/stories/editorSettings/components';
 import { WidgetPositionType, WidgetPositionLimitsType } from '@features';
-import { Button, Input, Icon } from '@components';
+import { Button, Icon } from '@components';
 import { Drop } from '@custom';
 import { useElementSize } from '@hooks';
 import { SliderWidgetParamsType } from '../../_types';

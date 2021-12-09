@@ -5,6 +5,7 @@ import { DateTime } from 'luxon';
 import { useInterval } from '@hooks';
 import { Icon } from '@components';
 import { Button } from '@custom';
+import { FreshButton } from '@components/fresh';
 
 import './AuthPageConfirmMessage.scss';
 
@@ -46,14 +47,14 @@ export const AuthPageConfirmMessage: React.FunctionComponent<Props> = (props) =>
 
   return (
     <section className={b()}>
-      <Icon className={cn(`${AUTH_PAGE_MESSAGE_CLASSNAME}__icon`)} name="circle-success" />
-      <h2 className={cn(`${AUTH_LAYOUT_CLASSNAME}__title`)}>Congratulations!</h2>
-      <p className={cn(`${AUTH_LAYOUT_CLASSNAME}__title`)}>
-        Confirm your email ({email}) and start using StorySDK
+      <Icon className={cn(`${AUTH_PAGE_MESSAGE_CLASSNAME}__icon`)} name="circle-success-fresh" />
+      <p className={cn(`${AUTH_PAGE_MESSAGE_CLASSNAME}__title`)}>
+        Confirm your email{' '}
+        <span className={`${AUTH_PAGE_MESSAGE_CLASSNAME}__title_bold`}>{email}</span> and start
+        using StorySDK
       </p>
-      <Button
-        block
-        buttonClassName={cn(`${AUTH_PAGE_MESSAGE_CLASSNAME}__btn`)}
+      <FreshButton
+        className={`${AUTH_PAGE_MESSAGE_CLASSNAME}__btn`}
         disabled={leftMillis > 0 || isSending}
         text="Resent confirmation"
         type="submit"

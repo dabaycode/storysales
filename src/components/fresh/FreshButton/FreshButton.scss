@@ -1,0 +1,40 @@
+@import './src/variables.scss';
+
+.FreshButton {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  border-radius: 12px;
+  padding: 14px 16px;
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 20px;
+  background: map-get($fresh-theme-colors, 'pink');
+  border: none;
+  outline: none;
+  cursor: pointer;
+  transition: .225s all ease-in-out;
+
+  &_size {
+    &_md {
+      width: auto;
+    }
+  }
+
+  &__text {
+    &_marginLeft {
+      margin-left: 12px;
+    }
+  }
+
+  &:hover {
+    background: map-get($fresh-theme-colors, 'pink-dark');
+  }
+
+  &:disabled, &_disabled {
+    opacity: 0.5;
+    cursor: auto;
+  }
+}

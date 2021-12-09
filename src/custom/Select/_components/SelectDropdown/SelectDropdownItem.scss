@@ -2,17 +2,21 @@
 
 .SelectDropdownItem {
   align-items: center;
-  background: map-get($theme-colors, 'black');
+  color: map-get($fresh-theme-colors, 'black');
   border: none;
   box-sizing: border-box;
-  color: #fff;
+  background: #fff;
   display: flex;
   width: 100%;
-  padding: 12px;
-  font-size: 12px;
-  line-height: 14px;
+  padding: 15px 16px;
+  font-size: 14px;
+  line-height: 20px;
+
+  &:hover {
+    background-color: #F8F7F8;
+  }
 
   &--active {
-    background-color: $pink;
+    background-color: #F8F7F8;
   }
 }

@@ -5,7 +5,8 @@ import cn from 'classnames';
 import { SettingsTabLayout } from '@layouts';
 import { renderLightField, validators, Auth } from '@utils';
 import { Button } from '@custom';
-import { IconSave, InputGroup, Output } from '@components';
+import { Output, IconSave, InputGroup, IconSaveFresh, IconIos } from '@components';
+import { FreshButton, FreshInput, FreshOutput } from '@components/fresh';
 import { ChangePasswordModal } from '../ChangePasswordModal/ChangePasswordModal';
 
 import './AccountSettingsTab.scss';
@@ -16,6 +17,7 @@ interface FormProps {
 }
 
 const b = block('AccountSettingsTab');
+const s = block('SettingsTab');
 
 export const AccountSettingsTab: React.FunctionComponent = () => {
   const initialFormData = {
@@ -27,12 +29,8 @@ export const AccountSettingsTab: React.FunctionComponent = () => {
     event.preventDefault();
   };
 
-  const handleChangeName = (event: any) => {
-    setFormData((prevState) => ({ ...prevState, name: event.target.value }));
-  };
-
-  const handleChangeEmail = (event: any) => {
-    setFormData((prevState) => ({ ...prevState, email: event.target.value }));
+  const handleChange = ({ fieldName, value }: any) => {
+    setFormData((prevState) => ({ ...prevState, [fieldName]: value }));
   };
 
   const handleChangePasswordClick = () => {
@@ -76,38 +74,54 @@ export const AccountSettingsTab: React.FunctionComponent = () => {
 
   return (
     <>
-      <SettingsTabLayout title="Account Settings">
-        <form onSubmit={handleSubmit}>
-          <Output isCopy={false} label="You Email" value={formData.email as string} />
+      <form onSubmit={handleSubmit}>
+        <div className={s('formHeader')}>
+          <h1 className={s('formHeaderTitle')}>Account settings</h1>
 
-          <InputGroup
-            input={{ name: 'name', value: formData.name as string }}
-            invalid={!formData.name}
-            label="Your Name*"
-            placeholder="Your Name"
-            type="text"
-            onChange={handleChangeName}
-          />
-
-          <a
-            className={b('link')}
-            role="button"
-            tabIndex={0}
-            onClick={handleChangePasswordClick}
-            onKeyDown={handleChangePasswordClick}
-          >
-            Change Password
-          </a>
-
-          <Button
-            color="pink"
+          <FreshButton
             disabled={!formData.name}
-            leftIcon={IconSave}
+            leftIcon={IconSaveFresh}
+            size="md"
             text="Save settings"
             type="submit"
           />
-        </form>
-      </SettingsTabLayout>
+        </div>
+
+        <div className={s('formColumn')}>
+          <div className={s('filedSet', { noBorder: true })}>
+            <div className={s('fieldGroup')}>
+              <p className={s('fieldLabel')}>Email</p>
+
+              <FreshOutput className={`${b('descGroup')}`} value={formData.email as string} />
+            </div>
+          </div>
+
+          <div className={s('filedSet')}>
+            <div className={s('fieldGroup')}>
+              <p className={s('fieldLabel')}>Name</p>
+
+              <FreshInput
+                fieldName="name"
+                invalid={!formData.name}
+                placeholder="Name"
+                type="text"
+                value={formData.name as string}
+                onChange={handleChange}
+              />
+            </div>
+          </div>
+        </div>
+
+        <a
+          className={s('link')}
+          role="button"
+          tabIndex={0}
+          onClick={handleChangePasswordClick}
+          onKeyDown={handleChangePasswordClick}
+        >
+          Change Password
+        </a>
+      </form>
 
       <ChangePasswordModal
         handleSubmitNewPasswordForm={handleSubmitNewPasswordForm}

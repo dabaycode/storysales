@@ -2,9 +2,13 @@ import React from 'react';
 import { storiesSlice, StoryStatus } from '@features';
 import { useSelector } from 'react-redux';
 import { RootState, useAppDispatch } from '@store';
-import { ButtonsGroup } from '@components';
+import { FilterControlGroup } from '@components';
 
-export const StoriesFilter: React.FC = () => {
+type PropsType = {
+  className?: string;
+};
+
+export const StoriesFilter: React.FC<PropsType> = ({ className }) => {
   const dispatch = useAppDispatch();
   const filter = useSelector((state: RootState) => state.stories.filter);
 
@@ -13,7 +17,8 @@ export const StoriesFilter: React.FC = () => {
   };
 
   return (
-    <ButtonsGroup
+    <FilterControlGroup
+      className={className}
       current={filter}
       items={[
         {
@@ -26,7 +31,7 @@ export const StoriesFilter: React.FC = () => {
         },
         {
           id: StoryStatus.INACTIVE,
-          title: 'Inactive'
+          title: 'Archive'
         }
       ]}
       onChange={handleSetStatus}

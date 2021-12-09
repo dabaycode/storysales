@@ -4,7 +4,7 @@ import './ChooseAppContainer.scss';
 import { useSelector } from 'react-redux';
 import { useHistory, useParams } from 'react-router-dom';
 import { Select } from '@custom';
-import { Icon } from '@components';
+import { Icon, IconAddPlus } from '@components';
 import { RootState, useAppDispatch } from '../../../../store';
 import { appsManagerSlice, fetchGetApps } from '../../index';
 import { CreateAppContainer } from '../CreateAppContainer/CreateAppContainer';
@@ -54,30 +54,38 @@ export const ChooseAppContainer: React.FunctionComponent = () => {
   };
 
   return (
-    <div className={b()}>
-      {state.appsList.length !== 0 && (
-        <Select
-          buttonClassName={b('select').toString()}
-          fieldName="app"
-          options={state.appsList.map((app) => ({
-            id: app.id,
-            label: app.name as string
-          }))}
-          selected={{
-            id: appId || 'unknown',
-            label: state.appsList.find((app) => app.id === appId)?.name || 'unknown'
-          }}
-          withArrow
-          onChange={handleSelect}
-        />
-      )}
-      <button className={b('control')} onClick={handleOpenAppModal}>
-        <span className={b('addIconWrapper')}>
-          <Icon className={b('addIcon').toString()} name="add" variant="editor" />
-        </span>
-        Add new app
-      </button>
+    <>
+      <div className={b()}>
+        <div className={b('item')}>
+          {state.appsList.length !== 0 && (
+            <Select
+              buttonClassName={b('select').toString()}
+              fieldName="app"
+              options={state.appsList.map((app) => ({
+                id: app.id,
+                label: app.name as string
+              }))}
+              selected={{
+                id: appId || 'unknown',
+                label: state.appsList.find((app) => app.id === appId)?.name || 'unknown'
+              }}
+              withArrow
+              onChange={handleSelect}
+            />
+          )}
+        </div>
+
+        <div className={b('item')}>
+          <button className={b('control')} onClick={handleOpenAppModal}>
+            <span className={b('addIconWrapper')}>
+              <IconAddPlus className={b('addIcon').toString()} />
+            </span>
+            Add new app
+          </button>
+        </div>
+      </div>
+
       <CreateAppContainer isOpen={modalIsOpen} onClose={handleCloseAppModal} />
-    </div>
+    </>
   );
 };

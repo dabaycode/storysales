@@ -1,11 +1,13 @@
+@import "./src/variables.scss";
+
 .AppStoriesRoute {
   &__groups {
-    background: #18182E;
+    background: map-get($fresh-theme-colors, 'grey-background');
     padding-bottom: 40px;
   }
 
   &__tabs {
     margin-top: -40px;
-    padding: 0 30px;
+    padding-right: 24px;
   }
 }

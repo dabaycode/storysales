@@ -1,0 +1,35 @@
+import React, { useCallback, useState, useEffect } from 'react';
+import { DropdownToggle, Dropdown, DropdownMenu } from 'reactstrap';
+import './FreshDrop.scss';
+
+const CLASS_NAME = 'FreshDrop';
+
+type PropsTypes = {
+  control: any;
+  handleOpen?: (isOpen: boolean) => void;
+  children: any;
+  isRight?: boolean;
+};
+
+export const FreshDrop = ({ control, children, isRight, handleOpen }: PropsTypes) => {
+  const [dropdownOpen, setDropdownOpen] = useState(false);
+
+  const toggleDropdown = useCallback(() => setDropdownOpen(!dropdownOpen), [dropdownOpen]);
+
+  useEffect(() => {
+    if (handleOpen) {
+      handleOpen(dropdownOpen);
+    }
+  }, [dropdownOpen, handleOpen]);
+
+  return (
+    <Dropdown className={CLASS_NAME} isOpen={dropdownOpen} toggle={toggleDropdown}>
+      <DropdownToggle className={`${CLASS_NAME}__toggle`} color="transperent">
+        {control}
+      </DropdownToggle>
+      <DropdownMenu className={`${CLASS_NAME}__dropdown`} right={isRight}>
+        {children}
+      </DropdownMenu>
+    </Dropdown>
+  );
+};

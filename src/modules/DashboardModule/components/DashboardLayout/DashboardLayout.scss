@@ -1,13 +1,16 @@
+@import "./src/variables.scss";
+
 .DashboardLayout {
   display: grid;
   grid-template-areas: "nav header"
                        "nav content";    
 
-  grid-template-columns: 220px minmax(1px, 1fr);
-  grid-template-rows: 58px minmax(1px, 1fr);
+  grid-template-columns: 240px minmax(1px, 1fr);
+  grid-template-rows: 56px minmax(1px, 1fr);
+  background: map-get($fresh-theme-colors, 'grey-background');
 
   &__header {
-      padding: 0 20px;
+      padding: 18px 24px;
       grid-area: header;
   }
 

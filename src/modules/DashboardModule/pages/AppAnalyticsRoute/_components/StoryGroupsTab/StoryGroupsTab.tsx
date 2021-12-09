@@ -22,19 +22,19 @@ export const StoryGroupsTab = () => {
           {groups.length ? (
             <div className={b('table')}>
               <div className={b('tableHeader')}>
-                <div className={b('tableCol', { first: true })}>
+                <div className={b('tableCol', { first: true, head: true })}>
                   <p className={b('tableText', { bold: true })}>Story groups</p>
                 </div>
-                <div className={b('tableCol')}>
+                <div className={b('tableCol', { head: true })}>
                   <p className={b('tableText', { bold: true })}>Open</p>
                 </div>
-                <div className={b('tableCol')}>
+                <div className={b('tableCol', { head: true })}>
                   <p className={b('tableText', { bold: true })}>Impression</p>
                 </div>
-                <div className={b('tableCol')}>
+                <div className={b('tableCol', { head: true })}>
                   <p className={b('tableText', { bold: true })}>Duration</p>
                 </div>
-                <div className={b('tableCol')}>
+                <div className={b('tableCol', { head: true })}>
                   <p className={b('tableText', { bold: true })}>Clicks</p>
                 </div>
               </div>

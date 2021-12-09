@@ -1,0 +1,66 @@
+import React, { useState } from 'react';
+import './FreshOutput.scss';
+import block from 'bem-cn';
+import cn from 'classnames';
+import { CopyToClipboard } from 'react-copy-to-clipboard';
+import { FormGroup, FormLabel, IconCopyFresh } from '@components';
+
+const b = block('FreshOutput');
+
+interface Props {
+  value: string;
+  label?: string;
+  isCopy?: boolean;
+  theme?: 'light' | 'dark';
+  className?: string;
+}
+
+export const FreshOutput: React.FunctionComponent<Props> = ({
+  value,
+  label,
+  isCopy,
+  theme = 'light',
+  className
+}) => {
+  const [isCopied, setIsCopied] = useState(false);
+
+  const copyValue = () => {
+    setIsCopied(true);
+
+    setTimeout(() => {
+      setIsCopied(false);
+    }, 2000);
+  };
+
+  return (
+    <FormGroup className={className}>
+      {label && (
+        <FormLabel color={theme === 'light' ? 'black' : 'white'} isBlack>
+          {label}
+        </FormLabel>
+      )}
+
+      <section className={b('container')}>
+        <article className={b('wrapper')}>
+          <output className={cn(`${b({ copy: isCopy })}`)}>{value}</output>
+
+          {isCopy && (
+            <CopyToClipboard text={value} onCopy={copyValue}>
+              <div
+                className={b('copyBtn')}
+                role="button"
+                tabIndex={0}
+                onClick={copyValue}
+                onKeyDown={copyValue}
+              >
+                <IconCopyFresh />
+              </div>
+            </CopyToClipboard>
+          )}
+        </article>
+
+        {isCopied && <p className={b('copyText')}>Copied</p>}
+      </section>
+    </FormGroup>
+  );
+};

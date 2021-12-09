@@ -1,3 +1,5 @@
+@import './src/variables.scss';
+
 .Tabs {
   &__tabsLine {
     display: flex;
@@ -5,31 +7,47 @@
 
   &__tab {
     display: block;
-    min-width: 160px;
-    padding: 10px;
-    background: #FF00D0;
-    border-radius: 8px 8px 0 0;
-    font-size: 16px;
+    padding: 18px 24px;
+
+    border-radius: 16px 16px 0px 0px;
+    font-weight: 600;
+    font-size: 14px;
     line-height: 20px;
-    color: white;
+    color: map-get($fresh-theme-colors, 'grey');
     text-align: left;
     border: none;
-    opacity: 0.5;
+    background: transparent;
+
+    transition: .225s all ease-in-out;
 
     &_current {
-      opacity: 1;
+      background: #FFFFFF;
+      color: map-get($fresh-theme-colors, 'black');
     }
   }
 
-  &__tabContainer {
-
-  }
 
   &__tabPanel {
     display: none;
+    background: #FFFFFF;
+    border-radius: 16px;
+    padding: 24px;
+    padding-bottom: 40px;
+
+    &_index_0 {
+      border-radius: 0px 16px 16px 16px;
+    }
+
+    &_onlyOne {
+      border-radius: 16px;
+    }
 
     &_current {
       display: block;
     }
+  }
+
+  &__tabContainer {
+    margin-bottom: 40px;
   }
 }

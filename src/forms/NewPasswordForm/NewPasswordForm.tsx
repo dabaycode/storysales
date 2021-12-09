@@ -1,7 +1,11 @@
 import React from 'react';
 import { Field, reduxForm } from 'redux-form';
-import { validators, renderField } from '@utils';
-import { Button } from '@custom';
+import block from 'bem-cn';
+import { validators, renderLightField } from '@utils';
+import { FreshButton } from '@components/fresh';
+import './NewPasswordForm.scss';
+
+const b = block('NewPasswordForm');
 
 export const NewPasswordForm = reduxForm({
   form: 'newPassword'
@@ -12,18 +16,18 @@ export const NewPasswordForm = reduxForm({
     <form onSubmit={handleSubmit}>
       <Field
         // autoComplete="off"
-        component={renderField}
-        label="Code from email*"
+        component={renderLightField}
+        label="Code from email"
         name="code"
-        placeholder="Enter code"
+        placeholder="Enter code from email"
         type="text"
         validate={[validators.required]}
       />
       <Field
-        component={renderField}
-        label="New password*"
+        component={renderLightField}
+        label="New password"
         name="password"
-        placeholder="Password"
+        placeholder="Enter new password"
         type="password"
         validate={[
           validators.required,
@@ -32,8 +36,8 @@ export const NewPasswordForm = reduxForm({
           // validators.maxLength(256)
         ]}
       />
-      <Button
-        block
+      <FreshButton
+        className={b('btn').toString()}
         disabled={invalid || submitting || pristine}
         text="Update Password"
         type="submit"

@@ -1,4 +1,4 @@
-export { FormAlert } from './form-alert';
-export { FormGroup } from './form-group';
-export { FormText } from './form-text';
-export { FormLabel } from './form-label';
+export { FormAlert } from './FormAlert/FormAlert';
+export { FormGroup } from './FormGroup/FormGroup';
+export { FormText } from './FormText/FormText';
+export { FormLabel } from './FormLabel/FormLabel';

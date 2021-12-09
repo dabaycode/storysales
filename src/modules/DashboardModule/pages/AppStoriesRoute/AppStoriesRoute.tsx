@@ -1,9 +1,9 @@
 import React, { useEffect, useRef, useState } from 'react';
 import block from 'bem-cn';
 import { useSelector } from 'react-redux';
+import { GroupsLine } from '@features/groups/containers/GroupsList/GroupsLine';
+import { RootState } from '@store';
 import { Tabs, TabType } from '@components';
-import { RootState } from '../../../../store';
-import { GroupsLine } from '../../../../features/groups/containers/GroupsList/GroupsLine';
 import { SettingsTab } from './components/SettingsTab/SettingsTab';
 import { StoriesTab } from './components/StoriesTab/StoriesTab';
 import './AppStoriesRoute.scss';
@@ -20,7 +20,7 @@ const tabsItems: TabType[] = [
   },
   {
     id: 'settings',
-    title: 'Settings',
+    title: 'Group Settings',
     component: SettingsTab
   }
 ];

@@ -1,10 +1,11 @@
 import React from 'react';
 import block from 'bem-cn';
 import './StoriesTab.scss';
-import { useParams } from 'react-router-dom';
+import { useParams, Link } from 'react-router-dom';
 import { useSelector } from 'react-redux';
 import { DashboardStories, StoriesFilter, fetchStoriesGroup, storiesGroupSlice } from '@features';
 import { RootState, useAppDispatch } from '@store';
+import { IconEditFresh } from '@components';
 
 const b = block('StoriesTab');
 
@@ -60,13 +61,19 @@ export const StoriesTab: React.FunctionComponent = () => {
   return (
     <div className={b()}>
       <div className={b('header')}>
-        <div className={b('title')}>
-          <b>{storiesGroup.title}:</b> {storiesGroup.stories.length} Stories
+        <div className={b('headerContainer')}>
+          <p className={b('headerTitle')}>{storiesGroup.title}</p>
+
+          <span className={b('headerCount')}>{storiesGroup.stories.length} stories</span>
         </div>
         <div className={b('filters')}>
-          <StoriesFilter />
+          <StoriesFilter className={b('filtersStories')} />
+          <Link className={b('btn')} to={`/editor/${appId}/${groupId}`}>
+            <IconEditFresh className={b('btnIcon')} />
+            <span>Open in editor</span>
+          </Link>
         </div>
-        <div className={b('lang')} />
+        {/* <div className={b('lang')} /> */}
       </div>
       <div className={b('carousel')}>
         <DashboardStories />
