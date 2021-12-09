@@ -5,27 +5,30 @@
   align-items: center;
 
   &__select {
-    background: #18182E!important;
+    background: #FFFFFF!important;
     border: none;
-    border-radius: 8px!important;
-    padding: 13px 12px!important;
-    width: 180px;
+    color: map-get($fresh-theme-colors, 'black');
+    font-weight: 600;
+    font-size: 14px;
+    line-height: 20px;
   }
 
   &__control {
     position: relative;
     display: flex;
     align-items: center;
-    padding: 0 12px;
-    width: 180px;
-    height: 40px;
-    background-color: map-get($theme-colors, 'black');
     border: none;
-    border-radius: 8px;
-    color: #FFFFFF;
+    color: map-get($fresh-theme-colors, 'black');
+    background: #FFFFFF;
+    font-weight: 600;
     font-size: 12px;
-    line-height: 15px;
-    margin-left: 12px;
+    line-height: 18px;
+    padding: 0;
+    transition: 0.2s color ease;
+
+    &:hover {
+      color: map-get($fresh-theme-colors, 'pink');
+    }
   }
 
   &__addIcon {
@@ -37,15 +40,28 @@
     display: flex;
     justify-content: center;
     align-items: center;
-    margin-left: -6px;
-    margin-right: 6px;
-    width: 24px;
-    height: 24px;
+    margin-right: 8px;
+    width: 18px;
+    height: 18px;
     border-radius: 50px;
     background-color: $pink;
   }
 
   &__chevronIcon {
     right: 12px;
+  }
+
+  &__item {
+    padding: 0 24px;
+    border-right: 1px solid #E9E6E9;
+
+    &:first-child {
+      padding-left: 0;
+    }
+
+    &:last-child {
+      padding-right: 0;
+      border-right: none;
+    }
   }
 }

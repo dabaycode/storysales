@@ -25,3 +25,4 @@ export * from './NavButton';
 export * from './CropImageModal';
 export * from './SwitchControl';
 export * from './MaterialIcon';
+export * from './FilterControlGroup';

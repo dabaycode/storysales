@@ -1,7 +1,8 @@
 import React from 'react';
 import cn from 'classnames';
+import block from 'bem-cn';
 import './SelectButton.scss';
-import { SelectArrowIcon } from '../SelectArrowIcon';
+import { IconSelectArrowFresh } from '@components';
 
 type PropsType = {
   text?: string;
@@ -9,24 +10,22 @@ type PropsType = {
   className?: string;
   withArrow: boolean;
   icon?: any;
+  opened?: boolean;
 };
 
-const CLASS_NAME = 'SelectButton';
+const b = block('SelectButton');
 
 export const SelectButton = ({
   text = '',
   placeholder = '',
   className = '',
   withArrow,
+  opened,
   icon: Icon
 }: PropsType) => (
-  <button className={cn(CLASS_NAME, className)} type="button">
+  <button className={cn(b().toString(), className)} type="button">
     {Icon && <Icon />}
-    <span className={cn(`${CLASS_NAME}__text`)}>{text || placeholder}</span>
-    {withArrow && (
-      <span className={cn(`${CLASS_NAME}__arrow`)}>
-        <SelectArrowIcon />
-      </span>
-    )}
+    <span className={b('text')}>{text || placeholder}</span>
+    {withArrow && <IconSelectArrowFresh className={b('arrow', { opened })} />}
   </button>
 );

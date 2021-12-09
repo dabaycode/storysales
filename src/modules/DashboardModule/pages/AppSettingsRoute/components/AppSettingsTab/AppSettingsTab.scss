@@ -1,12 +1,12 @@
-.AppSettingsTab {
-  &__descGroup {
-    margin-bottom: 5px !important;
-  }
+@import './src/variables.scss';
 
+.AppSettingsTab {
   &__desc {
-    font-size: 14px;
-    line-height: 17px;
-    margin-bottom: 20px;
+    font-size: 12px;
+    line-height: 18px;
+    margin-top: 12px;
+    color: map-get($fresh-theme-colors, 'grey');
+    margin-bottom: 0;
   }
 
   &__link {

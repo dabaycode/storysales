@@ -5,22 +5,30 @@
   flex-direction: column;
   min-height: 100%;
   height: 100vh;
-  background-color: map-get($theme-colors, 'black');
-  padding-top: 12px;
+  background-color: map-get($fresh-theme-colors, 'grey-background');
+  padding-top: 40px;
 
   &__link {
     display: flex;
     align-items: center;
-    color: map-get($theme-colors, 'white');
+    color: map-get($fresh-theme-colors, 'grey');
     text-decoration: none;
-    text-transform: uppercase;
-    font-size: 12px;
-    line-height: 15px;
-    padding: 20px 16px;
+    font-weight: 600;
+    font-size: 14px;
+    line-height: 20px;
+    padding: 16px;
+    border-radius: 16px;
+    margin-bottom: 12px;
+    transition: 0.2s ease-in-out all;
+    
+    &:last-child {
+      margin-bottom: 0;
+    }
 
     &:hover {
       text-decoration: none;
-      color: map-get($theme-colors, 'white');
+      background: #ffffff;
+      color: map-get($fresh-theme-colors, 'black');
     }
   
     &:focus {
@@ -28,18 +36,28 @@
     }
 
     &_current {
-      background: $pink;
+      background: #ffffff;
+   
+      color: map-get($fresh-theme-colors, 'black');
+
+      .AppSideNav__icon {
+        stroke: map-get($fresh-theme-colors, 'pink');
+      }
     }
   }
 
   &__icon {
-    width: 18px;
+    width: 24px;
     height: auto;
-    margin-right: 6px;
+    margin-right: 16px;
+  }
+
+  &__linkContainer {
+    padding: 0 24px;
   }
 
   &__brand {
-    padding-left: 30px;
-    margin-bottom: 52px;
+    padding-left: 40px;
+    margin-bottom: 40px;
   }
 }

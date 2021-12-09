@@ -1,9 +1,10 @@
 import React from 'react';
 import { Field, reduxForm } from 'redux-form';
-import { CustomInput } from 'reactstrap';
-import { validators, renderField } from '@utils';
-import { Button } from '@custom';
+import block from 'bem-cn';
+import { validators, renderField, renderLightField } from '@utils';
 import { FormGroup, Checkbox } from '@components';
+import { FreshButton, FreshCheckbox } from '@components/fresh';
+import './SignUpForm.scss';
 
 const signUpValidate = (values: any) => {
   const errors: any = {};
@@ -15,6 +16,8 @@ const signUpValidate = (values: any) => {
   return errors;
 };
 
+const b = block('SignUpForm');
+
 export const SignUpForm = reduxForm({
   form: 'signUp',
   validate: signUpValidate
@@ -22,28 +25,29 @@ export const SignUpForm = reduxForm({
   const { handleSubmit, submitting, invalid, pristine } = props;
 
   return (
-    <form onSubmit={handleSubmit}>
+    <form className={b()} onSubmit={handleSubmit}>
       <Field
-        component={renderField}
-        label="Email*"
+        component={renderLightField}
+        label="Email"
         name="email"
-        placeholder="Email"
+        placeholder="Enter your email"
         type="email"
         validate={[validators.required, validators.email]}
       />
       <Field
-        component={renderField}
-        label="Full name*"
+        component={renderLightField}
+        label="Full name"
         name="full_name"
-        placeholder="Full name"
+        placeholder="Enter your full name"
         type="text"
         validate={[validators.required]}
       />
       <Field
-        component={renderField}
-        label="Password*"
+        autocomplete="off"
+        component={renderLightField}
+        label="Password"
         name="password"
-        placeholder="Password"
+        placeholder="Enter your password"
         type="password"
         validate={[
           validators.required,
@@ -53,33 +57,55 @@ export const SignUpForm = reduxForm({
         ]}
       />
       <Field
-        component={({ name, input }: any) => (
+        className={b('privacy')}
+        component={({ name, input, meta: { touched, error, warning } }: any) => (
           <FormGroup>
-            <Checkbox
+            <FreshCheckbox
+              invalid={!!error}
               label={
                 <>
                   I accept{' '}
                   <a
                     href="https://legal.storysdk.com/privacy-policy"
                     rel="noreferrer"
-                    style={{ textDecoration: 'underline' }}
                     target="_blank"
                   >
                     Privacy Policy
                   </a>
-                  *
                 </>
               }
               name={name}
               value={input.value}
               onChange={input.onChange}
             />
+            {error &&
+              ((
+                <span
+                  style={{
+                    fontSize: '12px',
+                    lineHeight: '18px',
+                    color: '#EE2E2E',
+                    display: 'block',
+                    marginTop: '12px'
+                  }}
+                >
+                  You must accept the privacy policy
+                </span>
+              ) ||
+                (warning && <span>{warning}</span>))}
           </FormGroup>
         )}
         name="privacyPolicy"
+        validate={[validators.required]}
         value={false}
       />
-      <Button block disabled={invalid || submitting || pristine} text="Next" type="submit" />
+
+      <FreshButton
+        className={b('btn').toString()}
+        disabled={invalid || submitting || pristine}
+        text="Next"
+        type="submit"
+      />
     </form>
   );
 });

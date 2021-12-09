@@ -6,6 +6,7 @@ import { ResetPasswordForm } from '@forms';
 import { informSlice } from '@features';
 import { AuthLayout } from '@layouts';
 import { RootState, useAppDispatch } from '../../../store';
+import { FooterLinks } from '../_components';
 
 export const ResetPasswordPage: React.FC = () => {
   const history = useHistory();
@@ -32,7 +33,30 @@ export const ResetPasswordPage: React.FC = () => {
   };
 
   return (
-    <AuthLayout footer={<Link to="/">Back to Login</Link>} template="form" title="Reset Password">
+    <AuthLayout
+      footer={
+        <>
+          <FooterLinks
+            links={[
+              {
+                title: 'Sign In',
+                href: '/'
+              },
+              {
+                title: 'Sign Up',
+                href: '/signup'
+              },
+              {
+                title: 'Help',
+                href: 'https://docs.storysdk.com/'
+              }
+            ]}
+          />
+        </>
+      }
+      template="form"
+      title="Reset Password"
+    >
       <ResetPasswordForm onSubmit={handleSubmit} />
     </AuthLayout>
   );

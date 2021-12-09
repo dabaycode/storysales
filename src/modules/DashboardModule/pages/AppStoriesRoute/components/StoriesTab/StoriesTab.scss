@@ -1,10 +1,79 @@
-.StoriesTab {
-  padding: 24px 0;
+@import './src/variables.scss';
 
+.StoriesTab {
   &__header {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 24px;
+    margin-bottom: 40px;
+  }
+
+  &__headerContainer {
+    display: flex;
+    align-items: center;
+  }
+
+  &__headerCount {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+    font-size: 14px;
+    line-height: 20px;
+    color: map-get($fresh-theme-colors, 'grey');
+    padding: 8px 12px;
+    background: #F8F7F8;
+    border-radius: 12px;
+  }
+
+
+  &__headerTitle {
+    font-weight: 600;
+    font-size: 30px;
+    line-height: 40px;
+    color: map-get($fresh-theme-colors, 'black');
+    margin: 0;
+    margin-right: 20px;
+  }
+
+  &__btn {
+    display: flex;
+    align-items: center;
+    font-weight: 600;
+    font-size: 14px;
+    line-height: 20px;
+    padding: 14px 16px;
+    color: map-get($fresh-theme-colors, 'black');
+    background: map-get($fresh-theme-colors, 'grey-background');
+    border-radius: 12px;
+    text-decoration: none;
+    transition: .225s all ease-in-out;
+
+    &:hover {
+      background: map-get($fresh-theme-colors, 'pink');
+      color: #FFFFFF;
+      text-decoration: none;  
+      
+      .StoriesTab__btnIcon {
+        stroke: #FFFFFF;
+      }
+    }
+
+  }
+
+  &__filtersStories {
+    margin-right: 24px;
+  }
+
+
+  &__btnIcon {
+    width: 20px;
+    margin-right: 12px;
+    transition: .225s all ease-in-out;
+  }
+
+  &__filters {
+    display: flex;
+    align-items: center;
   }
 }

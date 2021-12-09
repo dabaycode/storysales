@@ -36,8 +36,9 @@ export const AuthLayout = ({
 
       {template === 'form' ? (
         <>
-          <h2 className={cn(`${CLASS_NAME}__title`)}>{title}</h2>
           <section className={cn(`${CLASS_NAME}__content`)}>
+            <h2 className={cn(`${CLASS_NAME}__title`)}>{title}</h2>
+
             {withGoogle && (
               <div className={cn(`${CLASS_NAME}__google`)}>
                 <Button
@@ -57,7 +58,7 @@ export const AuthLayout = ({
         <>{children}</>
       )}
 
-      <footer className={`${CLASS_NAME}__links`}>{footer}</footer>
+      <footer className={`${CLASS_NAME}__footer`}>{footer}</footer>
     </div>
   );
 };

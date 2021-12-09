@@ -7,6 +7,7 @@ import { SignUpForm } from '@forms';
 import { userSlice, informSlice } from '@features';
 import { AuthLayout } from '@layouts';
 import { RootState, useAppDispatch } from '../../../store';
+import { FooterLinks } from '../_components';
 
 export const SignUpPage: React.FunctionComponent = (props) => {
   const history = useHistory();
@@ -45,11 +46,22 @@ export const SignUpPage: React.FunctionComponent = (props) => {
     <AuthLayout
       footer={
         <>
-          <Link to="/">Sign In</Link> - <a href="https://docs.storysdk.com/">Help</a>
+          <FooterLinks
+            links={[
+              {
+                title: 'Sign In',
+                href: '/'
+              },
+              {
+                title: 'Help',
+                href: 'https://docs.storysdk.com/'
+              }
+            ]}
+          />
         </>
       }
       template="form"
-      title="Nice to meet you! Create account now."
+      title="Create account now"
     >
       <SignUpForm initialValues={{ privacyPolicy: true }} onSubmit={handleSubmit} />
     </AuthLayout>

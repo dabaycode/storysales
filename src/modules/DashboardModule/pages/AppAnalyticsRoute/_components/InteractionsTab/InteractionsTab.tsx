@@ -9,9 +9,12 @@ import { ErrorBoundary } from 'react-error-boundary';
 import { StoryRenderingFallback } from '@features/stories/components/StoryRenderingFallback/StoryRenderingFallback';
 import StoryPreview from '@features/stories/components/StoryPreview/StoryPreview';
 import { StoryAnalitycsModal } from '@features/storiesAnalyticsFeature/containers/StoryAnalitycsModal/StoryAnalitycsModal';
-import { IconChart } from '@components';
+import { DateTime } from 'luxon';
+import cn from 'classnames';
+import { IconChartFresh } from '@components';
 
 const b = block('InteractionsTab');
+const d = block('DashboardStories');
 
 export const InteractionsTab = () => {
   const dispatch = useAppDispatch();
@@ -68,16 +71,9 @@ export const InteractionsTab = () => {
       {groupData ? (
         <>
           <div className={b('controls')}>
-            <NavLink
-              className={b('controlItem', { marginRight: true })}
-              to={`/dashboard/${appId}/analytics`}
-            >
-              All
-            </NavLink>
-
             {groups.map((group) => (
               <NavLink
-                activeClassName={b('controlItem_border_pink')}
+                activeClassName={b('controlItem', { background: 'pink' })}
                 className={b('controlItem', {
                   marginRight: true
                 })}
@@ -101,34 +97,50 @@ export const InteractionsTab = () => {
                 {[...groupData.stories]
                   .sort((storyA, storyB) => (storyA.position < storyB.position ? -1 : 1))
                   .map((story) => (
-                    <div className={b('story')} key={story.id}>
-                      <ErrorBoundary FallbackComponent={StoryRenderingFallback}>
-                        <StoryPreview className={b('storyScope')} dashboardVariant story={story} />
-                      </ErrorBoundary>
+                    <div
+                      className={cn(d('storyItem').toString(), b('storyItem').toString())}
+                      key={story.id}
+                    >
+                      <div className={d('story')}>
+                        <ErrorBoundary FallbackComponent={StoryRenderingFallback}>
+                          <StoryPreview dashboardVariant story={story} />
+                        </ErrorBoundary>
 
-                      <div className={b('storyStat')}>
-                        <div className={b('storyStatGeneral')}>
-                          <div className={b('storyStatGeneralItem')}>
-                            <p className={b('storyStatGeneralItemTitle')}>Interactions</p>
-                            <p className={b('storyStatGeneralItemNumber')}>0</p>
-                            <p className={b('storyStatGeneralItemDesc')}>actions</p>
+                        <div className={b('storyStat')}>
+                          <div className={b('storyStatGeneral')}>
+                            <div className={b('storyStatGeneralItem')}>
+                              <p className={b('storyStatGeneralItemTitle')}>Interactions</p>
+                              <p className={b('storyStatGeneralItemNumber')}>0</p>
+                              <p className={b('storyStatGeneralItemDesc')}>actions</p>
+                            </div>
+
+                            <div className={b('storyStatGeneralItem')}>
+                              <p className={b('storyStatGeneralItemTitle')}>Statistics</p>
+                              <p className={b('storyStatGeneralItemNumber')}>0</p>
+                              <p className={b('storyStatGeneralItemDesc')}>views</p>
+                            </div>
                           </div>
 
-                          <div className={b('storyStatGeneralItem')}>
-                            <p className={b('storyStatGeneralItemTitle')}>Statistics</p>
-                            <p className={b('storyStatGeneralItemNumber')}>0</p>
-                            <p className={b('storyStatGeneralItemDesc')}>views</p>
+                          <div className={b('storyStatButtonContainer')}>
+                            <button
+                              className={b('storyStatButton')}
+                              onClick={() => handleMoreOpen(story.id)}
+                            >
+                              <IconChartFresh className={b('storyStatButtonIcon')} />
+                              <span className={b('storyStatButtonText')}>More</span>
+                            </button>
                           </div>
                         </div>
-
-                        <div className={b('storyStatButtonContainer')}>
-                          <button
-                            className={b('storyStatButton')}
-                            onClick={() => handleMoreOpen(story.id)}
-                          >
-                            <IconChart className={b('storyStatButtonIcon')} />
-                            <span className={b('storyStatButtonText')}>More</span>
-                          </button>
+                      </div>
+                      <div className={d('storyParams')}>
+                        <div className={d('storyParamsItem')}>
+                          {DateTime.fromISO(story.createdAt)
+                            .toLocaleString({
+                              day: 'numeric',
+                              month: 'numeric',
+                              year: '2-digit'
+                            })
+                            .replaceAll('/', '.')}
                         </div>
                       </div>
                     </div>

@@ -4,7 +4,6 @@ import { useParams } from 'react-router-dom';
 import { useSelector } from 'react-redux';
 import { RootState, useAppDispatch } from '@store';
 import { ColorPicker, ColorPickerChangeParamsType, SettingsBox } from '@modules';
-import { Select } from '@custom';
 import { Icon } from '@components';
 import {
   fetchCreateStory,

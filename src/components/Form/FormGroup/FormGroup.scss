@@ -1,0 +1,8 @@
+.FormGroup {
+  margin-bottom: 16px !important;
+  position: relative;
+
+  &:last-of-type {
+    margin-bottom: 0 !important;
+  }
+}

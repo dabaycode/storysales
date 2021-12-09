@@ -55,6 +55,29 @@ import IconUploadEditor from './icon-upload-editor';
 import IconLogoCircle from './icon-logo-circle';
 import IconAngle from './icon-angle';
 import IconBorderRadius from './icon-border-radius';
+import IconPasswordShown from './icon-password-shown';
+import IconPasswordHidden from './icon-password-hidden';
+import IconSuccessCircleFresh from './icon-success-circle-fresh';
+import IconDashboardAnalytics from './icon-dashboard-analytics';
+import IconDashboardStories from './icon-dashboard-stories';
+import IconDashboardSettings from './icon-dashboard-settings';
+import IconSelectArrowFresh from './icon-select-arrow-fresh';
+import IconAddPlus from './icon-add-plus';
+import IconProfile from './icon-profile';
+import IconLogout from './icon-logout';
+import IconAddPlusLarge from './icon-add-plus-large';
+import IconEditFresh from './icon-edit-fresh';
+import IconPublish from './icon-publish';
+import IconArchive from './icon-archive';
+import IconDeleteFresh from './icon-delete-fresh';
+import IconSaveFresh from './icon-save-fresh';
+import IconImgFresh from './icon-img-fresh';
+import IconCalendarFresh from './icon-calendar-fresh';
+import IconChartFresh from './icon-chart-fresh';
+import IconCopyFresh from './icon-copy-fresh';
+import IconIos from './icon-ios';
+import IconAndroinFresh from './icon-android-fresh';
+import IconBackFresh from './icon-back-fresh';
 
 export {
   IconAngle,
@@ -113,5 +136,28 @@ export {
   IconLock,
   IconUploadEditor,
   IconLogoCircle,
-  IconBorderRadius
+  IconBorderRadius,
+  IconPasswordShown,
+  IconPasswordHidden,
+  IconSuccessCircleFresh,
+  IconDashboardAnalytics,
+  IconDashboardStories,
+  IconDashboardSettings,
+  IconSelectArrowFresh,
+  IconAddPlus,
+  IconProfile,
+  IconLogout,
+  IconAddPlusLarge,
+  IconEditFresh,
+  IconPublish,
+  IconArchive,
+  IconDeleteFresh,
+  IconSaveFresh,
+  IconImgFresh,
+  IconCalendarFresh,
+  IconChartFresh,
+  IconCopyFresh,
+  IconIos,
+  IconAndroinFresh,
+  IconBackFresh
 };

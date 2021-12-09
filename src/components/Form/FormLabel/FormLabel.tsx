@@ -1,7 +1,11 @@
 import React from 'react';
+import block from 'bem-cn';
 import cn from 'classnames';
 import { Label } from 'reactstrap';
 import { Icon } from '@components';
+import './FormLabel.scss';
+
+const b = block('FormLabel');
 
 export const colors = {
   BLACK: 'black',
@@ -39,13 +43,14 @@ export const FormLabel = ({
   const valid = !invalid;
 
   const labelClasses = cn(
-    'form-label mb-0_5 d-flex align-items-center flex-nowrap',
-    {
-      'text-white': valid && color === colors.WHITE,
-      'text-black': valid && color === colors.BLACK,
-      'text-opacity-50': !active && !isBlack,
-      'text-pink': invalid
-    },
+    b().toString(),
+    // 'form-label mb-0_5 d-flex align-items-center flex-nowrap',
+    // {
+    //   'text-white': valid && color === colors.WHITE,
+    //   'text-black': valid && color === colors.BLACK,
+    //   'text-opacity-50': !active && !isBlack,
+    //   'text-pink': invalid
+    // },
     className
   );
 
@@ -65,7 +70,7 @@ export const FormLabel = ({
 
   return (
     <Label className={labelClasses} {...props}>
-      {invalid && <span className="mr-0_5">↪ </span>}
+      {/* {invalid && <span className="mr-0_5">↪ </span>} */}
       {hasIcon && <Icon className={iconClasses} name={iconName} />}
       {children}
       {required && <sup>*</sup>}

@@ -10,6 +10,7 @@ import { informSlice } from '@features';
 import { AuthLayout } from '@layouts';
 import { AuthPageConfirmMessage } from '../_components/AuthPageConfirmMessage';
 import { RootState, useAppDispatch } from '../../../store';
+import { FooterLinks } from '../_components';
 
 export const ConfirmEmailPage: React.FunctionComponent = () => {
   const userState = useSelector((store: RootState) => store.user);
@@ -46,7 +47,26 @@ export const ConfirmEmailPage: React.FunctionComponent = () => {
   };
 
   return (
-    <AuthLayout footer={<Link to="/">Back to Login</Link>}>
+    <AuthLayout
+      footer={
+        <>
+          <FooterLinks
+            links={[
+              {
+                title: 'Sign In',
+                href: '/'
+              },
+              {
+                title: 'Help',
+                href: 'https://docs.storysdk.com/'
+              }
+            ]}
+          />
+        </>
+      }
+      template="form"
+      title="Congratulations"
+    >
       <AuthPageConfirmMessage
         email={userState.user.email as string}
         isSending={isSending}

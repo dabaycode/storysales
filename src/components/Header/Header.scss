@@ -1,16 +1,18 @@
 @import 'src/variables.scss';
 
 .Header {
-  display: flex;
-  justify-content: space-between;
-  width: 100%;
-  height: 58px;
-  background: #05051D;
-  padding: 0 30px;
+  padding-right: 24px;
 
-  &_noLogo {
-    border-left: 1px solid map-get($theme-colors, 'grey');
+  &__container{
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    height: 58px;
+    background: #ffffff;
+    padding: 0 30px;
+    border-radius: 0px 0px 16px 16px;
   }
+
 
   &__brand {
     margin-right: 20px;
@@ -19,7 +21,6 @@
   &__col {
     display: flex;
     align-items: center;
-    height: 58px;
 
     &__centered {
       justify-content: center;
@@ -30,39 +31,60 @@
     }
   }
 
+  &__authControlDropdownItemIcon {
+    width: 20px;
+    margin-right: 12px;
+    transition: .225s all ease-in-out;
+  }
+
   &__authControl {
     display: flex;
     align-items: center;
-    height: 40px;
-    padding: 0 12px;
-    background: map-get($theme-colors, 'grey');
+    background: #FFFFFF;
     border: none;
-    border-radius: 8px;
-    color: #FFFFFF;
-    font-weight: 500;
-    font-size: 12px;
-    line-height: 15px;
-    text-transform: uppercase;
+    color: map-get($fresh-theme-colors, 'grey');
+    font-weight: 600;
+    font-size: 14px;
+    line-height: 20px;
+    transition: .225s all ease-in-out;
 
     &:hover {
-      background: map-get($theme-colors, 'grey');
+      color: map-get($fresh-theme-colors, 'black');
+
+      .Header__authControlIcon {
+        stroke: map-get($fresh-theme-colors, 'pink');
+      }
+
+      .Header__authControlArrow {
+        stroke: map-get($fresh-theme-colors, 'black');
+      }
     }
   }
 
   &__authControlDropdown {
+    width: 155px !important;
     align-items: flex-start !important;
     height: auto !important;
+    margin-left: auto !important;
+    margin-right: -15px !important;
   }
 
   &__authControlIcon {
+    width: 20px;
+    margin-right: 12px;
+    transition: .225s all ease-in-out;
+  }
+
+  &__authControlArrow {
     margin-left: 12px;
+    transition: .225s all ease-in-out;
   }
 
   &__authDropdown {
-    width: 200px;
+   
     background: #18182E;
     border: 1px solid  map-get($theme-colors, 'black');
-    border-radius: 8px;
+    border-radius: 12px;
   }
 
   &__logout {
@@ -76,34 +98,54 @@
   }
 
   &__authControlDropdownItem {
-    color: #FFFFFF;
+    color:  map-get($fresh-theme-colors, 'black');
     padding: 12px;
     cursor: pointer;
     width: 100%;
-    font-size: 12px;
-    line-height: 15px;
-    display: block;
+    font-size: 14px;
+    line-height: 20px;
+    display: flex;
+    align-items: center;
     text-decoration: none;
+    transition: .225s all ease-in-out;
 
 
     &:first-child {
-      border-top-left-radius: 8px;
-      border-top-right-radius: 8px;
+      border-top-left-radius: 12px;
+      border-top-right-radius: 12px;
     }
 
     &:last-child {
-      border-bottom-left-radius: 8px;
-      border-bottom-right-radius: 8px;
+      border-bottom-left-radius: 12px;
+      border-bottom-right-radius: 12px;
     }
 
     &:hover, &:focus {
-      background-color: $pink;
-      color: #FFFFFF;
+      background-color: #F8F7F8;
+      color: map-get($fresh-theme-colors, 'black');
       text-decoration: none;
+
+      .Header__authControlDropdownItemIcon {
+        stroke: map-get($fresh-theme-colors, 'black');
+      }
     }
 
     &:visited {
-      color: #FFFFFF;
+      color: map-get($fresh-theme-colors, 'black');
     }
+  }
+}
+
+.show {
+  .Header__authControl {
+    color: map-get($fresh-theme-colors, 'black');
+  }
+
+  .Header__authControlIcon {
+    stroke: map-get($fresh-theme-colors, 'pink');
+  }
+
+  .Header__authControlArrow {
+    stroke: map-get($fresh-theme-colors, 'pink');
   }
 }

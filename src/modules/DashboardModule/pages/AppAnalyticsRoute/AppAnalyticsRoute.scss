@@ -1,12 +1,24 @@
+@import './src/variables.scss';
+
 .AppAnalyticsRoute {
   &__header {
-    background: #18182E;
-    height: 132px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 40px;
+  }
+
+  &__headetTitle {
+    font-weight: 600;
+    font-size: 30px;
+    line-height: 40px;
+    color: map-get($fresh-theme-colors, 'black');
+    margin: 0;
   }
 
   &__tabs {
-    margin-top: -40px;
-    padding: 0 30px;
+    margin-top: 24px;
+    padding-right: 24px;
   }
 
   &__headerContent {

@@ -150,6 +150,7 @@ export interface WidgetType {
 
 export interface Story {
   id: string;
+  createdAt: string;
   widgets: WidgetType[];
   status: StoryStatus;
   background: BackgroundType;

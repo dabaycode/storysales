@@ -7,6 +7,7 @@ import { informSlice } from '@features';
 import { Auth } from '@utils';
 import { AuthLayout } from '@layouts';
 import { RootState, useAppDispatch } from '../../../store';
+import { FooterLinks } from '../_components';
 
 export const NewPasswordPage: React.FC = () => {
   const history = useHistory();
@@ -34,7 +35,30 @@ export const NewPasswordPage: React.FC = () => {
   };
 
   return (
-    <AuthLayout footer={<Link to="/">Back to Login</Link>} template="form" title="New Password">
+    <AuthLayout
+      footer={
+        <>
+          <FooterLinks
+            links={[
+              {
+                title: 'Sign In',
+                href: '/'
+              },
+              {
+                title: 'Sign Up',
+                href: '/signup'
+              },
+              {
+                title: 'Help',
+                href: 'https://docs.storysdk.com/'
+              }
+            ]}
+          />
+        </>
+      }
+      template="form"
+      title="New Password"
+    >
       <NewPasswordForm onSubmit={handleSubmit} />
     </AuthLayout>
   );

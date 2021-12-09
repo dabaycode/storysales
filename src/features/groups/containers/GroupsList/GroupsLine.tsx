@@ -69,16 +69,16 @@ export const GroupsLine: React.FunctionComponent = (props) => {
     <>
       <div className={b({ showed: !!appId })}>
         <div className={b('groupsList')}>
-          <button className={b('groupItem')} onClick={handleOpenModal}>
+          <button className={b('groupItem', { grey: true })} onClick={handleOpenModal}>
             <span className={b('addGroup')}>
-              <Icon className={b('addGroupIcon').toString()} name="add" variant="editor" />
+              <Icon className={b('addGroupIcon').toString()} name="add-large" variant="editor" />
             </span>
             <div className={b('groupTitle')}>Add group</div>
           </button>
           {groupsList.status === 'loaded' &&
             groupsList.groups.map((group) => (
               <Link
-                className={b('groupItem')}
+                className={b('groupItem', { active: group.id === groupId })}
                 key={group.id}
                 to={`/dashboard/${appId}/stories/${group.id}`}
               >

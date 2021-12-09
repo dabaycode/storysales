@@ -1,7 +1,6 @@
 @import '/src/variables.scss';
 
 .InteractionsTab {
-  padding-top: 16px;
 
   &__controls {
     display: flex;
@@ -11,41 +10,55 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    background: #fff;
-    border-radius: 8px;
-    color: map-get($theme-colors, 'black');
+    background: transparent;
+    border-radius: 12px;
+    color: map-get($fresh-theme-colors, 'black');
     text-decoration: none;  
-    min-width: 103px;
-    min-height: 38px;
-    padding: 5px 10px;
-    font-size: 12px;
-    border: 1px solid transparent;
+    min-height: 48px;
+    padding: 14px 16px;
+    font-weight: 600;
+    font-size: 14px;
+    line-height: 20px;
+    border: 1px solid #E9E6E9;
     transition: .2s border ease-in;
-
-    &_border{
-      &_pink {
-        border: 1px solid $pink;
-        cursor: pointer;
-
-      }
-    }
+    text-decoration: none;  
 
     &_marginRight {
       margin-right: 12px;
     }
     
-    &:hover, &:focus {
-      text-decoration: none;  
-      color: map-get($theme-colors, 'black');
+
+    &:focus {
+      color: #fff;
     }
+    
+    &:hover { 
+      color: map-get($fresh-theme-colors, 'black');
+      text-decoration: none;
+    }
+
+    &_background {
+      &_pink {
+        background: map-get($fresh-theme-colors, 'pink');
+        cursor: pointer;
+        border: 1px solid transparent;
+
+        color: #fff;
+
+        &:hover { 
+          color: #fff;
+        }
+      }
+    }
+
+
   }
 
   &__groupImg {
-    width: 28px;
-    height: 28px;
-    border: 1px solid $pink;
+    width: 24px;
+    height: 24px;
     border-radius: 50%;
-    margin-right: 10px;
+    margin-right: 12px;
     object-fit: cover;
   }
 
@@ -58,7 +71,7 @@
     display: grid;
     grid-template-columns: repeat(5, 260px);
     gap: 12px;
-    padding-top: 16px;
+    padding-top: 40px;
   }
 
   &__story {
@@ -74,14 +87,16 @@
   }
 
   &__storyStat {
-    width: 240px;
-    background-color: #fff;
+    width: 218px;
+    background: rgba(255, 255, 255, 0.95);
     border-radius: 8px;
     position: absolute;
-    bottom: 10px;
+    bottom: 8px;
     left: 50%;
     transform: translateX(-50%);
     overflow: hidden;
+    padding: 16px;
+
   }
 
   &__storyStatGeneral {
@@ -93,43 +108,47 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-    padding: 10px;
+   
 
     &:first-child {
-      border-right: 1px solid $blue;
+      border-right: 1px solid #E9E6E9;
     }
   }
 
   &__storyStatGeneralItemTitle {
-    color: $pink;
+    color: map-get($fresh-theme-colors, 'grey');
     margin: 0;
-    font-size: 14px;
-    line-height: 16px;
-    font-weight: 700;
-    margin-bottom: 10px;
+    font-weight: 600;
+    font-size: 12px;
+    line-height: 18px;
+
   }
 
   &__storyStatGeneralItemNumber {
-    font-size: 18px;
-    line-height: 22px;
-    font-weight: 700;
-    margin-bottom: 2px;
-    color: map-get($theme-colors, 'black');
+    font-weight: 600;
+    font-size: 20px;
+    line-height: 30px;
+    margin: 0;
+
+    color: map-get($fresh-theme-colors, 'black');
   }
 
   &__storyStatGeneralItemDesc {
     font-size: 12px;
-    line-height: 15px;
+    line-height: 18px;
     margin: 0;
-    color: map-get($theme-colors, 'black');
+    color: map-get($fresh-theme-colors, 'black');
   }
 
   &__storyStatButtonContainer {
+
     display: flex;
     justify-content: center;
     align-items: center;
-    background-color: $blue;
-    padding: 10px;
+    background-color: transparent;
+
+    display: none;
+    margin-top: 16px;
   }
 
   &__storyStatButton {
@@ -139,22 +158,53 @@
     outline: none;
     border: none;
     background: #fff;
-    border-radius: 8px;
-    min-width: 136px;
-    height: 34px;
-    padding: 10px;
+    box-shadow: 0px 12px 24px rgba(42, 30, 42, 0.1);
+    border-radius: 12px;
+    min-width: 186px;
+    padding: 14px;
+    transition: .225s all ease-in-out;
+   
+
+    &:hover {
+      background: map-get($fresh-theme-colors, 'pink');
+      color: #fff;
+
+      .InteractionsTab__storyStatButtonText {
+        color: #fff;
+      }
+
+      .InteractionsTab__storyStatButtonIcon {
+        stroke: #fff;
+      }
+
+    }
   }
 
   &__storyStatButtonIcon {
-    width: 14px;
-    height: 14px;
-    margin-right: 6px;
+    width: 20px;
+    height: 20px;
+    margin-right: 12px;
+
+    transition: .225s all ease-in-out;
   }
 
   &__storyStatButtonText {
-    text-transform: uppercase;
-    font-size: 12px;
-    line-height: 15px;
-    color: map-get($theme-colors, 'grey');
+    font-weight: 600;
+    font-size: 14px;
+    line-height: 20px;
+    color: map-get($fresh-theme-colors, 'black');
+
+    transition: .225s all ease-in-out;
+  }
+
+  &__storyItem {
+    &:hover {
+      .InteractionsTab__storyStatButtonContainer {
+        display: block;
+
+      }
+
+   
+    }
   }
 }

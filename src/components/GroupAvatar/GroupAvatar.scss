@@ -1,9 +1,15 @@
+@import './src/variables.scss';
+
 .GroupAvatar {
   padding: 2px;
-  border-radius: 50px;
-  border: 2px solid transparent;
+  border-radius: 50%;
+  border: 2px solid #E9E6E9;
   background: transparent;
   transition: .2s border ease-in;
+
+  &:hover {
+    border: 2px solid map-get($fresh-theme-colors, 'pink');
+  }
 
   &_size {
     &_sm {
@@ -18,7 +24,7 @@
   }
 
   &_current {
-    border: 2px solid #FF00D0;
-    background-color: #05051D;
+    border: 2px solid map-get($fresh-theme-colors, 'pink');
+    
   }
 }

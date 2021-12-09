@@ -5,6 +5,7 @@ import { RootState, useAppDispatch } from '@store';
 import { fetchGroupsList } from '@features';
 import { useSelector } from 'react-redux';
 import { Header, Tabs, TabType, Datepicker } from '@components';
+import { FreshDatepicker } from '@components/fresh';
 import './AppAnalyticsRoute.scss';
 import { StoryGroupsTab } from './_components/StoryGroupsTab/StoryGroupsTab';
 import { InteractionsTab } from './_components/InteractionsTab/InteractionsTab';
@@ -20,6 +21,7 @@ export const AppAnalyticsRoute: React.FunctionComponent<Props> = (props) => {
   const dispatch = useAppDispatch();
 
   const groups = useSelector((store: RootState) => store.groupsList.groups);
+  const app = useSelector((store: RootState) => store.appManager);
 
   React.useEffect(() => {
     if (!groups.length) {
@@ -96,26 +98,23 @@ export const AppAnalyticsRoute: React.FunctionComponent<Props> = (props) => {
 
   return (
     <div className={b()}>
-      <div className={b('header')}>
-        <div className={b('headerContent')}>
-          <p className={b('headerContentTitle')}>Analytics</p>
-
-          <div className={b('headerDateRange')}>
-            <Datepicker
-              dropdownPosition="left"
-              id="TimerWidgetSettings"
-              label=""
-              theme="dark"
-              type="range"
-              value={range}
-              onChange={handleChangeDate}
-            />
-          </div>
-        </div>
-      </div>
       <div className={b('tabs')}>
         <Tabs
           initialTabId={groupId ? 'InteractionsAnalitycsTab' : 'StoryGroupsAnalitycsTab'}
+          tabHeaderControl={
+            <div className={b('header')}>
+              <h1 className={b('headetTitle')}>{app.name}</h1>
+              <FreshDatepicker
+                dropdownPosition="left"
+                id="TimerWidgetSettings"
+                label=""
+                theme="dark"
+                type="range"
+                value={range}
+                onChange={handleChangeDate}
+              />
+            </div>
+          }
           tabs={tabsItems}
         />
       </div>

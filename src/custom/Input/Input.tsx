@@ -44,7 +44,6 @@ export const Input = ({
 }: PropsType) => {
   const handleChange = useCallback(
     (event) => {
-      console.log(type === 'number' ? parseInt(event.target.value, 10) : event.target.value);
       if (!isReadOnly && onChange) {
         onChange({
           fieldName,

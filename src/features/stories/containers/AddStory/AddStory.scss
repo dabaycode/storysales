@@ -5,12 +5,13 @@
   width: 100%;
   border: 0;
   padding: 0;
-  background-color: #ffffff66;
+  background-color: #ffffff;
   border: none;
   display: flex;
   justify-content: center;
   align-items: center;
   cursor: pointer;
+  flex-direction: column;
   //transition: .3s background-color ease-in;
 
   //&:hover  &__circle {
@@ -20,6 +21,16 @@
   //    fill: #ffffff;
   //  }
   //}
+
+  &:hover {
+    .AddStory__circle {
+      background-color: map-get($fresh-theme-colors, 'pink');
+    }
+
+    .AddStory__plus-icon {
+      stroke: #ffffff;
+    }
+  }
 
   &:focus {
     outline: none;
@@ -37,11 +48,11 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 44px;
-    height: 44px;
+    width: 64px;
+    height: 64px;
     border-radius: 50px;
-    background-color: #ffffff;
-    transition: 0.2s ease all;
+    background-color: map-get($fresh-theme-colors, 'grey-background');
+    transition: .225s all ease-in-out;
   }
 
   &_editorVariant &__circle {
@@ -50,6 +61,7 @@
 
   &__plus-icon {
     display: block;
+    transition: .225s all ease-in-out;
   }
 
   &__button-group {
@@ -84,6 +96,15 @@
     &:hover {
       background: #FF00D0;
     }
+  }
+
+  &__text {
+    font-weight: 600;
+    font-size: 14px;
+    line-height: 20px;
+    color: map-get($fresh-theme-colors, 'grey');
+    margin: 0;
+    margin-top: 14px;
   }
 
 

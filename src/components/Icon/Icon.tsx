@@ -55,8 +55,20 @@ import {
   IconLock,
   IconUploadEditor,
   IconAngle,
-  IconBorderRadius
-} from './icons/index';
+  IconBorderRadius,
+  IconSuccessCircleFresh,
+  IconProfile,
+  IconLogout,
+  IconAddPlusLarge,
+  IconEditFresh,
+  IconPublish,
+  IconArchive,
+  IconDeleteFresh,
+  IconSaveFresh,
+  IconImgFresh,
+  IconCalendarFresh,
+  IconIos
+} from './icons';
 
 const icons: any = {
   google: IconGoogle,
@@ -83,6 +95,7 @@ const icons: any = {
   img: IconImg,
   image: IconImg,
   calendar: IconCalendar,
+  'calendar-fresg': IconCalendarFresh,
   'chevron-left': IconChevronLeft,
   'chevron-right': IconChevronRight,
   chart: IconChart,
@@ -92,9 +105,17 @@ const icons: any = {
   save: IconSave,
   check: IconCheckCircle,
   'circle-success': IconSuccessCircle,
+  'circle-success-fresh': IconSuccessCircleFresh,
   'select-arrow': IconSelectArrow,
   'icon-disk': IconDisk,
-  'border-radius': IconBorderRadius
+  'border-radius': IconBorderRadius,
+  profile: IconProfile,
+  logout: IconLogout,
+  publish: IconPublish,
+  archive: IconArchive,
+  'delete-fresh': IconDeleteFresh,
+  'save-fresh': IconSaveFresh,
+  'image-fresh': IconImgFresh
 };
 
 const flagIcons: any = {
@@ -119,12 +140,14 @@ const editorIcons: any = {
   template: IconGrid,
   check: IconCheckCircle,
   add: IconPlusBold,
+  'add-large': IconAddPlusLarge,
   back: IconBack,
   'chevron-down': IconChevronDown,
   'align-left': IconAlignLeft,
   'align-center': IconAlignCenter,
   'align-right': IconAlignRight,
-  upload: IconUploadEditor
+  upload: IconUploadEditor,
+  edit: IconEditFresh
   // sentiment-dissatisfied
   // sentiment-neutral
   // sentiment-satisfied
