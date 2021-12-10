@@ -54,7 +54,10 @@ export const FreshDropArea: React.FunctionComponent<PropTypes> = ({
 
   return (
     <div
-      className={cn(`${b({ highligted: isHighligted, theme, border: !currentImage })}`, className)}
+      className={cn(
+        className?.toString(),
+        `${b({ highligted: isHighligted, theme, border: !currentImage })}`
+      )}
       role="button"
       tabIndex={0}
       onClick={onClick}

@@ -2,7 +2,7 @@ import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { FormGroup } from 'reactstrap';
 import Label from 'reactstrap/lib/Label';
 import { Calendar, Input, IconCalendarFresh } from '@components';
-import { FreshInput } from '@components/fresh';
+import { FreshInput, FreshCalendar } from '@components/fresh';
 import './FreshDatepicker.scss';
 import { useVisible } from '@hooks';
 
@@ -107,11 +107,11 @@ export const FreshDatepicker = ({
     (date) => {
       onChange(date);
 
-      if (type === 'single') {
-        setIsVisible(false);
-      }
+      // if (type === 'single') {
+      //   setIsVisible(false);
+      // }
     },
-    [onChange, setIsVisible, type]
+    [onChange]
   );
 
   return (
@@ -136,7 +136,13 @@ export const FreshDatepicker = ({
           className={`${CLASS_NAME}__dropdown ${CLASS_NAME}__dropdown_${dropdownPosition}`}
           ref={ref}
         >
-          <Calendar id={id} type={type} value={value} withTime={withTime} onChange={handleSelect} />
+          <FreshCalendar
+            id={id}
+            type={type}
+            value={value}
+            withTime={withTime}
+            onChange={handleSelect}
+          />
         </div>
       )}
     </div>

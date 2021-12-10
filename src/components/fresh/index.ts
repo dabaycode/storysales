@@ -6,3 +6,6 @@ export * from './FreshInput';
 export * from './FreshDatepicker';
 export * from './FreshSwitchControl';
 export * from './FreshOutput';
+export * from './FreshModal';
+export * from './FreshAccordion';
+export * from './FreshCalendar';

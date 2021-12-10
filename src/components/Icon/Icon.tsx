@@ -67,7 +67,10 @@ import {
   IconSaveFresh,
   IconImgFresh,
   IconCalendarFresh,
-  IconIos
+  IconAndroinFresh,
+  IconIos,
+  IconClose,
+  IconSliderArrow
 } from './icons';
 
 const icons: any = {
@@ -115,7 +118,10 @@ const icons: any = {
   archive: IconArchive,
   'delete-fresh': IconDeleteFresh,
   'save-fresh': IconSaveFresh,
-  'image-fresh': IconImgFresh
+  'image-fresh': IconImgFresh,
+  close: IconClose,
+  ios: IconIos,
+  'android-fresh': IconAndroinFresh
 };
 
 const flagIcons: any = {

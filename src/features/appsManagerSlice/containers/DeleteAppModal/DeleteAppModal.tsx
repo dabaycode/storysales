@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import block from 'bem-cn';
 import { Button } from '@custom';
 import { Modal, ModalTitle } from '@components';
+import { FreshModal, FreshModalTitle, FreshButton } from '@components/fresh';
 
 import './DeleteAppModal.scss';
 
@@ -15,19 +16,18 @@ interface Props {
 export const DeleteAppModal: React.FunctionComponent<Props> = (props) => {
   const { isOpen, onClose, handleDeleteApp, title } = props;
 
-  const b = block('DeleteGroupModal');
+  const b = block('DeleteAppModal');
 
   return (
-    <Modal isOpen={isOpen} onClose={onClose}>
+    <FreshModal isOpen={isOpen} onClose={onClose}>
       <div className={b()}>
-        <ModalTitle centered>Are you sure to delete this app?</ModalTitle>
+        <FreshModalTitle>Delete {title}?</FreshModalTitle>
 
-        <section className={b('content')}>
-          <p className={b('title')}>{title}</p>
+        <section className={b('btnContaier')}>
+          <FreshButton color="grey" text="Cancel" onClick={onClose} />
+          <FreshButton color="black" text="Delete app" onClick={handleDeleteApp} />
         </section>
-
-        <Button block text="Delete" onClick={handleDeleteApp} />
       </div>
-    </Modal>
+    </FreshModal>
   );
 };

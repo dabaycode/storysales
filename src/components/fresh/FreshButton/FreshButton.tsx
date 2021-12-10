@@ -7,7 +7,7 @@ import './FreshButton.scss';
 type PropTypes = {
   className?: string;
   disabled?: boolean;
-
+  color?: 'pink' | 'grey' | 'black';
   type?: ButtonType;
   leftIcon?: React.ElementType;
   size?: 'lg' | 'md' | 'sm';
@@ -23,11 +23,12 @@ export const FreshButton = ({
   text,
   disabled,
   type = 'button',
+  color = 'pink',
   leftIcon: LeftIcon,
   onClick
 }: PropTypes) => (
   <button
-    className={cn(b({ size }).toString(), className)}
+    className={cn(b({ size, color }).toString(), className?.toString())}
     disabled={disabled}
     type={type}
     onClick={onClick}

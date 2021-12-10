@@ -78,6 +78,8 @@ import IconCopyFresh from './icon-copy-fresh';
 import IconIos from './icon-ios';
 import IconAndroinFresh from './icon-android-fresh';
 import IconBackFresh from './icon-back-fresh';
+import IconClose from './icon-close';
+import IconSliderArrow from './icon-slider-arrow';
 
 export {
   IconAngle,
@@ -159,5 +161,7 @@ export {
   IconCopyFresh,
   IconIos,
   IconAndroinFresh,
-  IconBackFresh
+  IconBackFresh,
+  IconClose,
+  IconSliderArrow
 };

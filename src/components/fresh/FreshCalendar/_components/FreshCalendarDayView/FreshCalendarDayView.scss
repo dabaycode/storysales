@@ -1,0 +1,74 @@
+@import '/src/variables.scss';
+
+.FreshCalendarDayView {
+  // position: relative;
+
+  align-items: center;
+  background-color: transparent;
+  font-size: 16px;
+  width: 32px;
+  height: 32px;
+  justify-content: center;
+  outline: none;
+  padding: 0;
+  position: relative;
+
+  border: 1px solid #E9E6E9;
+  border-radius: 8px;
+  color: map-get($fresh-theme-colors, 'black');
+
+  margin: 2px;
+
+  &:hover {
+    
+    background: map-get($fresh-theme-colors, 'grey-background');
+    cursor: pointer;
+  }
+
+  // &-empty {
+  //   background: transparent;
+  //   border: none;
+  //   color: #d1cfd7;
+  //   font-size: 16px;
+  //   width: 38px;
+  // }
+
+  // &--lastup {
+  //   border-top-right-radius: 4px;
+  // }
+
+  // &--firstup {
+  //   border-top-left-radius: 4px;
+  // }
+
+  // &--lastdown {
+  //   border-bottom-right-radius: 4px;
+  // }
+
+  // &--firstdown {
+  //   border-bottom-left-radius: 4px;
+  // }
+
+  // &-now::after {
+  //   border: 5px solid transparent;
+  //   border-left: 5px solid $pink;
+  //   border-top: 5px solid $pink;
+  //   content: '';
+  //   left: 0;
+  //   position: absolute;
+  //   top: 0;
+  // }
+
+  &_select {
+    font-weight: 600;
+    font-size: 14px;
+    line-height: 20px;
+    color: #FFFFFF;
+    border-color: map-get($fresh-theme-colors, 'pink');
+    background: map-get($fresh-theme-colors, 'pink');
+
+    &:hover {
+      background: map-get($fresh-theme-colors, 'pink');
+    }
+  }
+}

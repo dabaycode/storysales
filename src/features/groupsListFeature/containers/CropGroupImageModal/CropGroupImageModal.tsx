@@ -3,6 +3,7 @@ import block from 'bem-cn';
 import cn from 'classnames';
 import Cropper from 'react-cropper';
 import { FormGroup, FormLabel, Input, Modal, ModalTitle, DropArea } from '@components';
+import { FreshModal, FreshModalTitle, FreshButton } from '@components/fresh';
 import { Button } from '@custom';
 import { CropProps } from '../../../storiesGroupFeature/types';
 import 'cropperjs/dist/cropper.css';
@@ -43,9 +44,9 @@ export const CropGroupImageModal: React.FunctionComponent<Props> = (props) => {
   };
 
   return (
-    <Modal isOpen={isOpen} onClose={onClose}>
+    <FreshModal isOpen={isOpen} onClose={onClose}>
       <div className={b()}>
-        <ModalTitle centered>Crop group image</ModalTitle>
+        <FreshModalTitle centered>Crop group image</FreshModalTitle>
 
         <Cropper
           aspectRatio={1 / 1}
@@ -60,8 +61,8 @@ export const CropGroupImageModal: React.FunctionComponent<Props> = (props) => {
           viewMode={1}
         />
 
-        <Button block disabled={buttonDisabled} text="Crop image" onClick={handleCropImage} />
+        <FreshButton disabled={buttonDisabled} text="Crop image" onClick={handleCropImage} />
       </div>
-    </Modal>
+    </FreshModal>
   );
 };

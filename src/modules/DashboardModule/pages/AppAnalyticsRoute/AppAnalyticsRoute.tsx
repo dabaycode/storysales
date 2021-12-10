@@ -108,7 +108,7 @@ export const AppAnalyticsRoute: React.FunctionComponent<Props> = (props) => {
                 dropdownPosition="left"
                 id="TimerWidgetSettings"
                 label=""
-                theme="dark"
+                theme="light"
                 type="range"
                 value={range}
                 onChange={handleChangeDate}

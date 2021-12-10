@@ -3,6 +3,7 @@ import block from 'bem-cn';
 import { useParams } from 'react-router-dom';
 import { Button } from '@custom';
 import { Modal, ModalTitle } from '@components';
+import { FreshModal, FreshModalTitle, FreshButton } from '@components/fresh';
 
 import './DeleteGroupModal.scss';
 
@@ -20,17 +21,19 @@ export const DeleteGroupModal: React.FunctionComponent<Props> = (props) => {
   const b = block('DeleteGroupModal');
 
   return (
-    <Modal isOpen={isOpen} onClose={onClose}>
+    <FreshModal isOpen={isOpen} onClose={onClose}>
       <div className={b()}>
-        <ModalTitle centered>Are you sure to delete this group?</ModalTitle>
+        <FreshModalTitle centered>Delete {title}?</FreshModalTitle>
 
         <section className={b('content')}>
           <img className={b('img')} src={image} />
-          <p className={b('title')}>{title}</p>
         </section>
 
-        <Button block text="Delete" onClick={handleDeleteGroup} />
+        <section className={b('btnContaier')}>
+          <FreshButton color="grey" text="Cancel" onClick={onClose} />
+          <FreshButton color="black" text="Delete group" onClick={handleDeleteGroup} />
+        </section>
       </div>
-    </Modal>
+    </FreshModal>
   );
 };

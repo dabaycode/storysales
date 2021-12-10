@@ -3,7 +3,14 @@ import block from 'bem-cn';
 import './CreateAppContainer.scss';
 import { useSelector } from 'react-redux';
 import { v4 as uuidv4 } from 'uuid';
-import { FormGroup, Input, Modal, ModalTitle, FormLabel, Accordion } from '@components';
+import { FormGroup, Input, FormLabel, Accordion } from '@components';
+import {
+  FreshModal,
+  FreshModalTitle,
+  FreshInput,
+  FreshAccordion,
+  FreshButton
+} from '@components/fresh';
 import { Button } from '@custom';
 import { RootState, useAppDispatch } from '../../../../store';
 import { fetchCreateApp } from '../../appsManagerSlice';
@@ -73,64 +80,62 @@ export const CreateAppContainer: React.FunctionComponent<Props> = (props) => {
   };
 
   return (
-    <Modal isOpen={isOpenModal} size={step === 0 ? 'sm' : 'lg'} onClose={onClose}>
-      {/* {step === 0 ? ( */}
+    <FreshModal isOpen={isOpenModal} size={step === 0 ? 'sm' : 'lg'} onClose={onClose}>
       <>
-        <ModalTitle>Add your app</ModalTitle>
+        <FreshModalTitle>Add your app</FreshModalTitle>
         <div className={b()}>
           <FormGroup>
-            <FormLabel required>App Name</FormLabel>
-            <Input
+            <FormLabel>App Name</FormLabel>
+            <FreshInput
               fieldName="name"
               placeholder="Enter app name"
               type="text"
+              value={formState.name}
               onChange={handleChange}
             />
           </FormGroup>
           <FormGroup>
-            <Accordion
-              icon="apple"
+            <FreshAccordion
+              icon="ios"
               title="The app is available on iOS"
               toggleSwitch
               onChange={handleTogglePlatform('ios')}
             >
-              <FormLabel required>Bundle ID</FormLabel>
-              <Input
+              <FormLabel>Bundle ID</FormLabel>
+              <FreshInput
                 fieldName="ios"
                 placeholder="com.company.app"
                 type="text"
+                value={formState.ios}
                 onChange={handleChange}
               />
-            </Accordion>
+            </FreshAccordion>
           </FormGroup>
           <FormGroup>
-            <Accordion
-              icon="android"
+            <FreshAccordion
+              icon="android-fresh"
               title="The app is available on Android"
               toggleSwitch
               onChange={handleTogglePlatform('android')}
             >
-              <FormLabel required>Google Play package name</FormLabel>
-              <Input
+              <FormLabel>Google Play package name</FormLabel>
+              <FreshInput
                 fieldName="android"
                 placeholder="com.company.app"
                 type="text"
+                value={formState.android}
                 onChange={handleChange}
               />
-            </Accordion>
+            </FreshAccordion>
           </FormGroup>
         </div>
-        <Button disabled={buttonDisabled} text="Add app" onClick={handleCreate} />
+        <FreshButton
+          className={b('btn')}
+          disabled={buttonDisabled}
+          text="Add app"
+          onClick={handleCreate}
+        />
       </>
-      {/* ) : (
-        <>
-          <ModalTitle>Integrate SDK</ModalTitle>
-          <div className={b()}>
-            content here
-            <SettingsButton text="Next" onClick={handleCreate} />
-          </div>
-        </>
-      )} */}
-    </Modal>
+    </FreshModal>
   );
 };
