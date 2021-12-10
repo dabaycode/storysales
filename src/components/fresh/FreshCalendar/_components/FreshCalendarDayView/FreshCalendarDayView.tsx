@@ -30,19 +30,12 @@ export const FreshCalendarDayView = memo(
     return (
       <button
         className={cn(`${CLASS_NAME}`, {
-          [`${CLASS_NAME}--now`]: isNow,
-          [`${CLASS_NAME}_select`]:
-            type === 'single'
-              ? getLocale(value) === getLocale(day)
-              : value.from <= day && value.to >= day,
-          [`${CLASS_NAME}--firstup`]:
-            index === 0 || (day.getDate() >= 2 && day.getDate() < 8 && day.getDay() === 1),
-          [`${CLASS_NAME}--lastup`]: day.getDay() === 0 && index < 7,
-          [`${CLASS_NAME}--lastdown`]:
-            day.getDate() === length || (day.getDate() > 24 && day.getDay() === 0),
-          [`${CLASS_NAME}--firstdown`]:
-            (day.getDate() === length && day.getDay() === 1) ||
-            (day.getDate() > 24 && day.getDay() === 1)
+          [`${CLASS_NAME}_now`]: isNow,
+          [`${CLASS_NAME}_first`]:
+            (type === 'single' && getLocale(value) === getLocale(day)) ||
+            (type === 'range' && `${value.from}` === `${day}`),
+          [`${CLASS_NAME}_last`]: type === 'range' && `${value.to}` === `${day}`,
+          [`${CLASS_NAME}_select`]: type === 'range' && value.from <= day && value.to >= day
         })}
         disabled={disabled}
         type="button"

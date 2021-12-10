@@ -153,33 +153,25 @@ export const FreshCalendar = memo(
           </div>
         </div>
 
-        <div className={cn(`${CLASS_NAME}__timeContainer`)}>
-          <FreshInput
-            className={`${CLASS_NAME}__timeInput`}
-            fieldName="hours"
-            type="text"
-            value={getDate.getHours()}
-            onChange={handleChangeTime}
-          />
-          <span className={cn(`${CLASS_NAME}__timeContainerDots`)}>:</span>
-          <FreshInput
-            className={`${CLASS_NAME}__timeInput`}
-            fieldName="minutes"
-            type="text"
-            value={getDate.getMinutes()}
-            onChange={handleChangeTime}
-          />
-        </div>
-
-        {/* {withTime && (
-          <div className={cn(`${CLASS_NAME}__time`)}>
-            <FreshCalendarTime
-              hours={getDate.getHours()}
-              minutes={getDate.getMinutes()}
+        {withTime && (
+          <div className={cn(`${CLASS_NAME}__timeContainer`)}>
+            <FreshInput
+              className={`${CLASS_NAME}__timeInput`}
+              fieldName="hours"
+              type="text"
+              value={getDate.getHours()}
+              onChange={handleChangeTime}
+            />
+            <span className={cn(`${CLASS_NAME}__timeContainerDots`)}>:</span>
+            <FreshInput
+              className={`${CLASS_NAME}__timeInput`}
+              fieldName="minutes"
+              type="text"
+              value={getDate.getMinutes()}
               onChange={handleChangeTime}
             />
           </div>
-        )} */}
+        )}
       </div>
     );
   }
