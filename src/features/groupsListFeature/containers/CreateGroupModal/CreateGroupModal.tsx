@@ -117,7 +117,12 @@ export const CreateGroupModal: React.FunctionComponent<Props> = (props) => {
               onChange={handleChangeName}
             />
           </FormGroup>
-          <FreshButton disabled={buttonDisabled} text="Add group" onClick={handleCreateGroup} />
+          <FreshButton
+            className={b('btn')}
+            disabled={buttonDisabled}
+            text="Add group"
+            onClick={handleCreateGroup}
+          />
         </div>
       </FreshModal>
     </>
