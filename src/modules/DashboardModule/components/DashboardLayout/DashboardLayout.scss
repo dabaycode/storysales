@@ -4,7 +4,7 @@
   display: grid;
   grid-template-areas: "nav header"
                        "nav content";    
-
+  row-gap: 24px;
   grid-template-columns: 240px minmax(1px, 1fr);
   grid-template-rows: 56px minmax(1px, 1fr);
   background: map-get($fresh-theme-colors, 'grey-background');
