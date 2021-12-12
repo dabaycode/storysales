@@ -15,7 +15,7 @@ export const NewPasswordForm = reduxForm({
   return (
     <form onSubmit={handleSubmit}>
       <Field
-        // autoComplete="off"
+        autoComplete="off"
         component={renderLightField}
         label="Code from email"
         name="code"
@@ -24,6 +24,7 @@ export const NewPasswordForm = reduxForm({
         validate={[validators.required]}
       />
       <Field
+        autoComplete="off"
         component={renderLightField}
         label="New password"
         name="password"

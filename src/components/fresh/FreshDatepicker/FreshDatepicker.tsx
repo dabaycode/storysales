@@ -1,8 +1,9 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { FormGroup } from 'reactstrap';
 import Label from 'reactstrap/lib/Label';
+import { DateTime } from 'luxon';
 import { Calendar, Input, IconCalendarFresh } from '@components';
-import { FreshInput } from '@components/fresh';
+import { FreshInput, FreshCalendar } from '@components/fresh';
 import './FreshDatepicker.scss';
 import { useVisible } from '@hooks';
 
@@ -57,7 +58,7 @@ export const FreshDatepicker = ({
 
     if (value) {
       if (type === 'single' && value instanceof Date) {
-        const formatter = new Intl.DateTimeFormat(lang, {
+        formatedValue = DateTime.fromJSDate(value).toLocaleString({
           year: 'numeric',
           month: 'short',
           day: 'numeric',
@@ -65,15 +66,32 @@ export const FreshDatepicker = ({
           minute: '2-digit',
           hour12: false
         });
-        formatedValue = formatter.format(value);
+        // const formatter = new Intl.DateTimeFormat(lang, {
+        //   year: 'numeric',
+        //   month: 'short',
+        //   day: 'numeric',
+        //   hour: '2-digit',
+        //   minute: '2-digit',
+        //   hour12: false
+        // });
+        // formatedValue = formatter.format(value);
       } else if (type === 'range') {
         const rangeVal = value as RangeType;
+
         const formatter = new Intl.DateTimeFormat(lang, {
           month: 'short',
           day: 'numeric',
           hour12: false
         });
-        formatedValue = `${formatter.format(rangeVal.from)} - ${formatter.format(rangeVal.to)}`;
+
+        const formatterYear = new Intl.DateTimeFormat(lang, {
+          month: 'short',
+          year: 'numeric',
+          day: 'numeric',
+          hour12: false
+        });
+
+        formatedValue = `${formatter.format(rangeVal.from)} - ${formatterYear.format(rangeVal.to)}`;
       }
     } else {
       formatedValue = 'Without date';
@@ -107,11 +125,11 @@ export const FreshDatepicker = ({
     (date) => {
       onChange(date);
 
-      if (type === 'single') {
-        setIsVisible(false);
-      }
+      // if (type === 'single') {
+      //   setIsVisible(false);
+      // }
     },
-    [onChange, setIsVisible, type]
+    [onChange]
   );
 
   return (
@@ -136,7 +154,13 @@ export const FreshDatepicker = ({
           className={`${CLASS_NAME}__dropdown ${CLASS_NAME}__dropdown_${dropdownPosition}`}
           ref={ref}
         >
-          <Calendar id={id} type={type} value={value} withTime={withTime} onChange={handleSelect} />
+          <FreshCalendar
+            id={id}
+            type={type}
+            value={value}
+            withTime={withTime}
+            onChange={handleSelect}
+          />
         </div>
       )}
     </div>

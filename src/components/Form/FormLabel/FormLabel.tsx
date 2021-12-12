@@ -70,7 +70,6 @@ export const FormLabel = ({
 
   return (
     <Label className={labelClasses} {...props}>
-      {/* {invalid && <span className="mr-0_5">↪ </span>} */}
       {hasIcon && <Icon className={iconClasses} name={iconName} />}
       {children}
       {required && <sup>*</sup>}

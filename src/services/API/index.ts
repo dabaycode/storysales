@@ -58,11 +58,19 @@ export const API = {
     }
   },
   groups: {
-    create(params: { appId: string; name: string; image: File }) {
+    create(params: {
+      appId: string;
+      name: string;
+      image: File;
+      startTime?: string;
+      endTime?: string;
+    }) {
       const reqParams = {
         app_id: params.appId,
         title: params.name,
         image_url: params.image,
+        start_time: params.startTime ? `${params.startTime}` : '',
+        end_time: params.endTime ? `${params.endTime}` : '',
         active: true
       };
 

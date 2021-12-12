@@ -67,6 +67,17 @@ export const DashboardStories: React.FunctionComponent = () => {
                       Remove to draft
                     </button>
                   )}
+
+                  <Link
+                    className={b('btn')}
+                    to={{
+                      pathname: `/editor/${appId}/${groupId}`,
+                      state: { story: story.id }
+                    }}
+                  >
+                    <Icon className={b('btn-icon').toString()} name="edit-fresh" />
+                    Open in editor
+                  </Link>
                 </div>
 
                 <div className={b('toolBar')}>

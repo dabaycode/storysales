@@ -10,6 +10,12 @@
   justify-content: center;
   cursor: pointer;
   position: relative;
+
+  &:hover {
+    .FreshDropArea__icon {
+      stroke: map-get($fresh-theme-colors, 'pink');
+    }
+  }
  
 
   &_border {
@@ -29,6 +35,7 @@
   &__icon {
     width: 40px;
     height: auto;
+    transition: .225s ease all;
   }
 
   // &_theme {

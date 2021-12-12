@@ -1,0 +1,108 @@
+@import '/src/variables.scss';
+
+.FreshModal {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  display: none;
+  z-index: 10000;
+
+  &_isOpen {
+    display: block;
+  }
+
+  &__wrapper {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 60px 0;
+    background: rgba(164, 155, 164, 0.8);
+    color: white;
+    overflow: auto;
+
+    &_isOpen {
+      display: flex;
+    }
+
+    &_position {
+      &_right {
+        align-items: flex-start;
+        justify-content: flex-end;
+        padding: 16px;
+      }
+    }
+  }
+
+  &__dialog {
+    display: flex;
+    flex-direction: column;
+    padding: 40px;
+    background: #ffffff;
+    position: relative;
+    // border: 1px solid #05051D;
+    box-sizing: border-box;
+    border-radius: 16px;
+    width: 440px;
+
+    // &_size {
+    //   &_sm {
+    //     width: 440px;
+    //   }
+
+    //   &_md {
+    //     width: 442px;
+    //     padding: 16px 20px;
+    //   }
+
+    //   &_lg {
+    //     width: 790px;
+    //   }
+    // }
+
+    &_template {
+      &_light {
+        background: #ffffff;
+        color: map-get($fresh-theme-colors, 'black');
+      }
+    }
+  }
+
+  &__title {
+    display: block;
+    margin-bottom: 40px;
+    font-weight: 600;
+    font-size: 22px;
+    line-height: 32px;
+    padding: 0 40px;
+    text-align: center;
+    color: map-get($fresh-theme-colors, 'black');
+
+    &_centered {
+      text-align: center;
+    }
+  }
+
+  &__closeBtn {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 24px;
+    height: 24px;
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    border: none;
+    background: #F8F7F8;
+    text-decoration: none;
+    cursor: pointer;
+    padding: 0;
+    border-radius: 50%;
+  }
+}

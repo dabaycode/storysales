@@ -6,7 +6,9 @@ import { renderWidgetControl } from '@features/stories/utils';
 import { Swiper, SwiperSlide } from 'swiper/react';
 import SwiperCore, { Navigation } from 'swiper';
 import { WidgetType } from '@features';
-import { Modal } from '@components';
+import { IconSliderArrow } from '@components';
+import { FreshModal } from '@components/fresh';
+
 import './StoryAnalitycsModal.scss';
 import 'swiper/swiper.scss';
 
@@ -64,7 +66,7 @@ export const StoryAnalitycsModal: React.FunctionComponent<Props> = (props) => {
   return (
     <>
       {storyData ? (
-        <Modal
+        <FreshModal
           className={b('modal')}
           isOpen={isOpen}
           position="right"
@@ -73,14 +75,6 @@ export const StoryAnalitycsModal: React.FunctionComponent<Props> = (props) => {
           onClose={onClose}
         >
           <div className={b()}>
-            <button
-              aria-label="Close"
-              className={b('closeBtn')}
-              tabIndex={0}
-              onClick={onClose}
-              onKeyDown={onClose}
-            />
-
             {widgets.length ? (
               <div className={b('widgetsStat')}>
                 <p className={b('title')}>Interactions</p>
@@ -123,14 +117,18 @@ export const StoryAnalitycsModal: React.FunctionComponent<Props> = (props) => {
                       aria-label="Prev"
                       className={b('widgetsNav', { prev: true })}
                       ref={navigationPrevRef}
-                    />
-                    <button aria-label="Next" className={b('widgetsNav')} ref={navigationNextRef} />
+                    >
+                      <IconSliderArrow className={b('widgetsNavIcon', { prev: true })} />
+                    </button>
+                    <button aria-label="Next" className={b('widgetsNav')} ref={navigationNextRef}>
+                      <IconSliderArrow className={b('widgetsNavIcon', { next: true })} />
+                    </button>
                   </Swiper>
                 </div>
 
                 <div className={b('mainIndicatorContainer')}>
                   <p className={b('mainIndicatorValue')}>0</p>
-                  <p className={b('mainIndecatorDesc')}>reactions</p>
+                  <p className={b('mainIndicatorDesc')}>reactions</p>
                 </div>
 
                 <div className={b('statList')}>
@@ -154,7 +152,7 @@ export const StoryAnalitycsModal: React.FunctionComponent<Props> = (props) => {
 
               <div className={b('mainIndicatorContainer')}>
                 <p className={b('mainIndicatorValue')}>0</p>
-                <p className={b('mainIndecatorDesc')}>show</p>
+                <p className={b('mainIndicatorDesc')}>show</p>
               </div>
 
               <div className={b('statList')}>
@@ -164,18 +162,20 @@ export const StoryAnalitycsModal: React.FunctionComponent<Props> = (props) => {
                 </div>
 
                 <div className={b('statListItem')}>
-                  <span className={b('statListItemTitle', { grey: true })}>Next story</span>
-                  <span className={b('statListItemValue', { grey: true })}>0</span>
+                  <span className={b('statListItemTitle', { thin: true, grey: true })}>
+                    Next story
+                  </span>
+                  <span className={b('statListItemValue', { thin: true, grey: true })}>0</span>
                 </div>
 
                 <div className={b('statListItem')}>
-                  <span className={b('statListItemTitle', { grey: true })}>Back</span>
-                  <span className={b('statListItemValue', { grey: true })}>0</span>
+                  <span className={b('statListItemTitle', { thin: true, grey: true })}>Back</span>
+                  <span className={b('statListItemValue', { thin: true, grey: true })}>0</span>
                 </div>
 
                 <div className={b('statListItem')}>
-                  <span className={b('statListItemTitle', { grey: true })}>Close</span>
-                  <span className={b('statListItemValue', { grey: true })}>0</span>
+                  <span className={b('statListItemTitle', { thin: true, grey: true })}>Close</span>
+                  <span className={b('statListItemValue', { thin: true, grey: true })}>0</span>
                 </div>
 
                 <div className={b('statListItem')}>
@@ -185,7 +185,7 @@ export const StoryAnalitycsModal: React.FunctionComponent<Props> = (props) => {
               </div>
             </div>
           </div>
-        </Modal>
+        </FreshModal>
       ) : null}
     </>
   );

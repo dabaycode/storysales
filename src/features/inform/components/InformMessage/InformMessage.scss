@@ -3,65 +3,68 @@
 .InformMessage {
   background-color: #fff;
   border-radius: 8px;
-  border: 1px solid #000;
-  width: 340px;
-  padding: 16px;
-  margin-bottom: 16px;
+  width: 320px;
+  padding: 19px;
+  margin-bottom: 4px;
   position: relative;
 
-  &__btn {
-    display: block;
-    width: 14px;
-    height: 14px;
+  border: 1px solid #E9E6E9;
+  box-shadow: 0px 12px 24px rgba(42, 30, 42, 0.1);
+  border-radius: 12px;
+
+  &__closeBtn {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 18px;
+    height: 18px;
     position: absolute;
-    top: 16px;
-    right: 16px;
+    top: 19px;
+    right: 19px;
+    border: none;
+    background: #F8F7F8;
+    text-decoration: none;
     cursor: pointer;
-
-    &::after, &::before {
-      content: "";
-      width: 14px;
-      height: 1px;
-      background-color: #05051D;
-      position: absolute;
-      top: 50%;
-      bottom: auto;
-    }
-
-    &::after {
-      transform: rotate(45deg);
-    }
-
-    &::before {
-      transform: rotate(-45deg);
-    }
+    padding: 0;
+    border-radius: 50%;
   }
 
-  &_type {
-    &_success {
-      border: 1px solid #00AB30;
-    }
+  // &_type {
+  //   &_success {
+  //     border: 1px solid #00AB30;
+  //   }
 
-    &_error {
-      border: 1px solid #FF0000;
-    }
-  }
+  //   &_error {
+  //     border: 1px solid #FF0000;
+  //   }
+  // }
 
   &:last-child {
     margin-bottom: 0;
   }
 
   &__title {
-    color: map-get($theme-colors, 'black');
-    font-weight: 700;
-    margin-bottom: 8px;
+    color: map-get($fresh-theme-colors, 'black');
+    font-weight: 600;
+    font-size: 14px;
+    line-height: 20px;
+    margin: 0;
   }
 
   &__text {
-    color: map-get($theme-colors, 'black');
-    margin-bottom: 0;
-    font-size: 16px;
-    line-height: 19px;
-    opacity: 0.7;
+    font-size: 14px;
+    line-height: 20px;
+    color: map-get($fresh-theme-colors, 'grey');
+    margin: 0;
+  }
+  
+  &__titleContainer {
+    display: flex;
+    align-items: center;
+    margin-bottom: 15px;
+  }
+
+  &__icon {
+    margin-right: 15px;
   }
 }

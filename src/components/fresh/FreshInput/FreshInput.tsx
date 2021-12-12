@@ -33,7 +33,7 @@ export const FreshInput = ({
   onChange
 }: PropsType) => {
   const handleChange = useCallback(
-    (event) => {
+    (event: any) => {
       if (onChange) {
         onChange({
           fieldName,

@@ -1,7 +1,15 @@
 import React, { useState, useEffect } from 'react';
 import block from 'bem-cn';
 import { useParams } from 'react-router-dom';
+import { DateTime } from 'luxon';
 import { FormGroup, FormLabel, Input, Modal, ModalTitle, DropArea } from '@components';
+import {
+  FreshModal,
+  FreshModalTitle,
+  FreshButton,
+  FreshInput,
+  FreshDropArea
+} from '@components/fresh';
 import { Button } from '@custom';
 import { fetchCreateGroup } from '../../groupsListSlice';
 import { CropProps } from '../../../storiesGroupFeature/types';
@@ -63,7 +71,8 @@ export const CreateGroupModal: React.FunctionComponent<Props> = (props) => {
         fetchCreateGroup({
           appId,
           name: groupForm.name,
-          image: currentImage.blob
+          image: currentImage.blob,
+          startTime: DateTime.now().set({ hour: 0, minute: 0 }).toMillis().toString()
         })
       );
       setGroupForm(initialState);
@@ -87,20 +96,19 @@ export const CreateGroupModal: React.FunctionComponent<Props> = (props) => {
 
   return (
     <>
-      <Modal isOpen={isOpen} onClose={onClose}>
+      <FreshModal isOpen={isOpen} onClose={onClose}>
         <div className={b()}>
-          <ModalTitle centered>Add new story group</ModalTitle>
-          <DropArea
+          <FreshModalTitle>Add new story group</FreshModalTitle>
+          <FreshDropArea
             className={`${b('dropArea')}`}
             currentImage={currentImage.dataUrl}
             handleFileChange={handleFileChange}
-            theme="dark"
           />
           <FormGroup>
             <FormLabel invalid={isInvalid} isBlack>
-              Group name*
+              Group name
             </FormLabel>
-            <Input
+            <FreshInput
               fieldName="name"
               invalid={isInvalid}
               placeholder="Enter app name"
@@ -109,9 +117,9 @@ export const CreateGroupModal: React.FunctionComponent<Props> = (props) => {
               onChange={handleChangeName}
             />
           </FormGroup>
-          <Button block disabled={buttonDisabled} text="Add group" onClick={handleCreateGroup} />
+          <FreshButton disabled={buttonDisabled} text="Add group" onClick={handleCreateGroup} />
         </div>
-      </Modal>
+      </FreshModal>
     </>
   );
 };
