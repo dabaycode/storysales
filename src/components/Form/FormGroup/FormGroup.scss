@@ -2,7 +2,11 @@
   margin-bottom: 16px !important;
   position: relative;
 
-  &:last-of-type {
-    margin-bottom: 40px !important;
+  &:last-child {
+    margin-bottom: 0 !important;
   }
+
+  // &:last-of-type {
+  //   margin-bottom: 40px !important;
+  // }
 }
