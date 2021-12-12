@@ -3,11 +3,10 @@
 .AppStoriesRoute {
   &__groups {
     background: map-get($fresh-theme-colors, 'grey-background');
-    padding-bottom: 40px;
+    margin-bottom: 24px;
   }
 
   &__tabs {
-    margin-top: -40px;
     padding-right: 24px;
   }
 }
