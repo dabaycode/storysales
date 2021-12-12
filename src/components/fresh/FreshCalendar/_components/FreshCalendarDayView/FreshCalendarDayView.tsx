@@ -1,5 +1,6 @@
 import React, { memo, SyntheticEvent, useCallback, useMemo } from 'react';
 import classNames from 'classnames/bind';
+import { DateTime } from 'luxon';
 import { getLocale } from '../../_utils/getLocale';
 import './FreshCalendarDayView.scss';
 
@@ -32,7 +33,8 @@ export const FreshCalendarDayView = memo(
         className={cn(`${CLASS_NAME}`, {
           [`${CLASS_NAME}_now`]: isNow,
           [`${CLASS_NAME}_first`]:
-            (type === 'single' && getLocale(value) === getLocale(day)) ||
+            (type === 'single' &&
+              DateTime.fromJSDate(value).toISODate() === DateTime.fromJSDate(day).toISODate()) ||
             (type === 'range' && `${value.from}` === `${day}`),
           [`${CLASS_NAME}_last`]: type === 'range' && `${value.to}` === `${day}`,
           [`${CLASS_NAME}_select`]: type === 'range' && value.from <= day && value.to >= day

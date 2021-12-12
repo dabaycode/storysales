@@ -28,7 +28,7 @@ export const storiesSlice = createSlice({
       state.stories = action.payload.reduce((a, story) => ({ ...a, [story.id]: story }), {});
       state.editor = {
         selectedWidget: null,
-        selectedStory: action.payload[0].id,
+        selectedStory: action.payload[0] ? action.payload[0].id : '',
         viewSettings: false,
         isPickerOpen: false
       };

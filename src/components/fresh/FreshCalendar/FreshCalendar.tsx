@@ -1,5 +1,6 @@
-import React, { memo, useCallback, useMemo, useState } from 'react';
+import React, { memo, useCallback, useEffect, useMemo, useState } from 'react';
 import classNames from 'classnames/bind';
+import { DateTime } from 'luxon';
 import { FreshInput } from '@components/fresh';
 import { getWeekDays, getMonthName, getAllDaysInMonth, getDaysOfNextMonth } from './_utils';
 import { FreshCalendarHeader } from './_components/FreshCalendarHeader';
@@ -23,9 +24,23 @@ type PropsType = {
 
 export const FreshCalendar = memo(
   ({ disabled = false, id, lang = 'en', onChange, value, withTime = false, type }: PropsType) => {
-    const [getDate, setDate] = useState(new Date());
-    const now = new Date();
-    now.setHours(0, 0, 0, 0);
+    const nowDateTime = useMemo(() => new Date(), []);
+    nowDateTime.setHours(0, 0, 0, 0);
+
+    const now = useMemo(() => {
+      if (type === 'single') {
+        return value || nowDateTime;
+      }
+
+      return value.from || nowDateTime;
+    }, [value, nowDateTime, type]);
+
+    const [getDate, setDate] = useState(now);
+
+    const [time, setTime] = useState({
+      hours: value ? DateTime.fromJSDate(value).toFormat('HH') : '00',
+      minutes: value ? DateTime.fromJSDate(value).toFormat('mm') : '00'
+    });
 
     const month: string = useMemo(
       () => `${getMonthName(lang, getDate.getMonth())} ${getDate.getFullYear()}`,
@@ -66,31 +81,37 @@ export const FreshCalendar = memo(
       setDate(new Date(nextMont));
     }, [getDate]);
 
-    // const handleChangeTime = useCallback(
-    //   ({ minutes, hours }: FreshCalendarTimeType) => {
-    //     const newDate = new Date(value);
-    //     newDate.setMinutes(minutes);
-    //     newDate.setHours(hours);
-    //     setDate(newDate);
-    //     onChange({ value: newDate });
-    //   },
-    //   [value, onChange]
-    // );
+    const handleChangeTime = (params: any) => {
+      let isValid = false;
 
-    const handleChangeTime = ({ fieldName, dateValue }: any) => {
-      const newDate = new Date(dateValue);
-
-      switch (fieldName) {
+      switch (params.fieldName) {
         case 'hours':
-          newDate.setHours(dateValue);
+          if ((params.value && params.value.match(/^([0-1]?[0-9]|2[0-3])$/)) || !params.value) {
+            isValid = true;
+          }
           break;
         case 'minutes':
-          newDate.setMinutes(dateValue);
+          if ((params.value && params.value.match(/^([0-5]?[0-9])$/)) || !params.value) {
+            isValid = true;
+          }
           break;
       }
 
-      onChange({ value: newDate });
+      if (isValid) {
+        setTime((prevState) => ({ ...prevState, [params.fieldName]: params.value }));
+      }
     };
+
+    useEffect(() => {
+      if (value && type === 'single') {
+        const newDate = new Date(value);
+        newDate.setMinutes(+time.minutes);
+        newDate.setHours(+time.hours);
+        onChange({ value: newDate });
+      }
+
+      // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [time]);
 
     return (
       <div
@@ -111,7 +132,7 @@ export const FreshCalendar = memo(
           />
           <div
             className={cn(`${CLASS_NAME}__content`, {
-              [`${CLASS_NAME}__content_withTime`]: withTime
+              [`${CLASS_NAME}__content_withTime`]: withTime && value
             })}
           >
             <div className={cn(`${CLASS_NAME}__week`)}>
@@ -153,13 +174,13 @@ export const FreshCalendar = memo(
           </div>
         </div>
 
-        {withTime && (
+        {withTime && value && (
           <div className={cn(`${CLASS_NAME}__timeContainer`)}>
             <FreshInput
               className={`${CLASS_NAME}__timeInput`}
               fieldName="hours"
               type="text"
-              value={getDate.getHours()}
+              value={time.hours}
               onChange={handleChangeTime}
             />
             <span className={cn(`${CLASS_NAME}__timeContainerDots`)}>:</span>
@@ -167,7 +188,7 @@ export const FreshCalendar = memo(
               className={`${CLASS_NAME}__timeInput`}
               fieldName="minutes"
               type="text"
-              value={getDate.getMinutes()}
+              value={time.minutes}
               onChange={handleChangeTime}
             />
           </div>

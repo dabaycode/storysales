@@ -1,5 +1,5 @@
 export interface Message {
-  type: 'success' | 'error';
+  type: 'success' | 'error' | 'info' | 'warn';
   text: string;
 }
 

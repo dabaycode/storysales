@@ -4,13 +4,15 @@ export interface StoriesGroupBase {
   id: string;
   title: string;
   image: string;
+  startDate?: string;
+  endDate?: string;
   // storageId: string;
 }
 
 export interface StoriesGroup extends StoriesGroupBase {
   stories: Story[];
-  startDate: number;
-  endDate: number;
+  startDate: string;
+  endDate: string;
   active: boolean;
 }
 

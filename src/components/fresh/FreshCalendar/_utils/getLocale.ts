@@ -8,5 +8,6 @@ export const getLocale = (inDate: string | Date) => {
     day: 'numeric',
     timeZone: 'UTC'
   };
+
   return dt.toLocaleDateString('en', options);
 };

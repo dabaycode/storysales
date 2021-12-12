@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import block from 'bem-cn';
 import { useParams } from 'react-router-dom';
+import { DateTime } from 'luxon';
 import { FormGroup, FormLabel, Input, Modal, ModalTitle, DropArea } from '@components';
 import {
   FreshModal,
@@ -70,7 +71,8 @@ export const CreateGroupModal: React.FunctionComponent<Props> = (props) => {
         fetchCreateGroup({
           appId,
           name: groupForm.name,
-          image: currentImage.blob
+          image: currentImage.blob,
+          startTime: DateTime.now().set({ hour: 0, minute: 0 }).toMillis().toString()
         })
       );
       setGroupForm(initialState);

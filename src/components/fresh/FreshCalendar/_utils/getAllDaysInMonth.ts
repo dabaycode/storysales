@@ -4,7 +4,10 @@ export const getAllDaysInMonth = (getDate: Date) => {
   const date = new Date(year, getMonth, 1);
   const allDaysInMonth = [];
   while (date.getMonth() === getMonth) {
-    allDaysInMonth.push(new Date(date));
+    const newDate = new Date(date);
+    // newDate.setHours(0);
+    // newDate.setMinutes(0);
+    allDaysInMonth.push(newDate);
     date.setDate(date.getDate() + 1);
   }
   return allDaysInMonth;

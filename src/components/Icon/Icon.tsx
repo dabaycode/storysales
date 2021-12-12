@@ -121,7 +121,8 @@ const icons: any = {
   'image-fresh': IconImgFresh,
   close: IconClose,
   ios: IconIos,
-  'android-fresh': IconAndroinFresh
+  'android-fresh': IconAndroinFresh,
+  'edit-fresh': IconEditFresh
 };
 
 const flagIcons: any = {

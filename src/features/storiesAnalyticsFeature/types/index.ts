@@ -8,8 +8,8 @@ export interface StoriesGroupBase {
 
 export interface StoriesGroup extends StoriesGroupBase {
   stories: Story[];
-  startDate: number;
-  endDate: number;
+  startDate: string;
+  endDate: string;
   active: boolean;
 }
 

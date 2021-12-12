@@ -25,6 +25,7 @@
     padding: 60px 0;
     background: rgba(164, 155, 164, 0.8);
     color: white;
+    overflow: auto;
 
     &_isOpen {
       display: flex;
