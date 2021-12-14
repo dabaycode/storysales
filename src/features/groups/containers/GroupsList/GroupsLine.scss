@@ -45,6 +45,7 @@
     text-decoration: none;
     transition: .225s all ease-in-out;
 
+
     &_active {
       color: map-get($fresh-theme-colors, 'pink');
     }
@@ -89,6 +90,10 @@
     border-radius: 50%;
     background: #FFFFFF;
     transition: .225s all ease-in-out;
+    
+    &_noBackground {
+      background: transparent;
+    }
   }
 
   &__nav {

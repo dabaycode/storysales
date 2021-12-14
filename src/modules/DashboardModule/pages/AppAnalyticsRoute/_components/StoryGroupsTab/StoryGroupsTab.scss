@@ -17,6 +17,11 @@
     display: contents;
   }
 
+  &__tableSkelet {
+    display: grid;
+    row-gap: 12px;
+  }
+
   &__tableText {
     
     font-size: 14px;
@@ -40,9 +45,6 @@
     padding: 22px;
     transition: 0.225s ease all;
 
-
-
-
     &_head {
       background-color: #F8F7F8;
       border: none;
@@ -56,8 +58,6 @@
         border-top-right-radius: 12px;
         border-bottom-right-radius: 12px;
       }
-
-
     }
 
     &_first {
@@ -92,25 +92,6 @@
 
   &__tableRow {
     display: contents;
-
-    // &:hover {
-
-
-      
-    //   .StoryGroupsTab__tableCol_first {
-
-    //     &::after {
-    //       opacity: 1;
-    //     }
-    //     // background: #E9E6E9;
-    //   }
-    // }
-
-    // &:last-child {
-    //   .StoryGroupsTab__tableCol {
-    //     border: none;
-    //   }
-    // }
   }
 
   &__tableGroupImg {

@@ -9,6 +9,7 @@ import { ErrorBoundary } from 'react-error-boundary';
 import { StoryRenderingFallback } from '@features/stories/components/StoryRenderingFallback/StoryRenderingFallback';
 import StoryPreview from '@features/stories/components/StoryPreview/StoryPreview';
 import { StoryAnalitycsModal } from '@features/storiesAnalyticsFeature/containers/StoryAnalitycsModal/StoryAnalitycsModal';
+import Skeleton from 'react-loading-skeleton';
 import { DateTime } from 'luxon';
 import cn from 'classnames';
 import { IconChartFresh } from '@components';
@@ -23,11 +24,13 @@ export const InteractionsTab = () => {
 
   const groupData = useSelector((store: RootState) => store.storiesAnalyticsGroup.data);
   const loadStatus = useSelector((store: RootState) => store.storiesAnalyticsGroup.status);
+  const appLoadStatus = useSelector((store: RootState) => store.appManager.status);
 
   const groups = useSelector((store: RootState) => store.groupsList.groups);
 
+  const groupStatus = useSelector((store: RootState) => store.groupsList.status);
+
   const [isMoreOpen, setMoreOpen] = useState<boolean>(false);
-  const [stories, setStories] = useState<Story[]>([]);
 
   const handleMoreOpen = (storyId: string) => {
     setMoreOpen(true);
@@ -52,43 +55,59 @@ export const InteractionsTab = () => {
     }
   }, [appId, dispatch, groupId]);
 
-  // useEffect(() => {
-  //   if (groupData && groupData.stories && groupId !== 'all') {
-  //     setStories(groupData.stories);
-  //   }
-
-  //   // else if (groupId === 'all' && groups) {
-  //   //   const storiesAll: Story[] = [];
-
-  //   //   groups.forEach((group) => {
-  //   //     storiesAll.concat(group.stories);
-  //   //   });
-  //   // }
-  // }, [groupData, groupId]);
-
   return (
     <div className={b()}>
-      {groupData ? (
+      {appLoadStatus === 'pending' || groupStatus === 'pending' ? (
+        <div className={b('controls')}>
+          <Skeleton height={48} style={{ borderRadius: 12, marginRight: 12 }} width={133} />
+
+          <Skeleton height={48} style={{ borderRadius: 12, marginRight: 12 }} width={133} />
+
+          <Skeleton height={48} style={{ borderRadius: 12, marginRight: 12 }} width={133} />
+
+          <Skeleton height={48} style={{ borderRadius: 12, marginRight: 12 }} width={133} />
+        </div>
+      ) : (
         <>
-          <div className={b('controls')}>
-            {groups.map((group) => (
-              <NavLink
-                activeClassName={b('controlItem', { background: 'pink' })}
-                className={b('controlItem', {
-                  marginRight: true
-                })}
-                to={`/dashboard/${appId}/analytics/${group.id}`}
-              >
-                <img className={b('groupImg')} src={group.image} />
-                <p className={b('groupTitle')}>{group.title}</p>
-              </NavLink>
-            ))}
-          </div>
+          {groupData ? (
+            <>
+              <div className={b('controls')}>
+                {groups.map((group) => (
+                  <NavLink
+                    activeClassName={b('controlItem', { background: 'pink' })}
+                    className={b('controlItem', {
+                      marginRight: true
+                    })}
+                    to={`/dashboard/${appId}/analytics/${group.id}`}
+                  >
+                    <img className={b('groupImg')} src={group.image} />
+                    <p className={b('groupTitle')}>{group.title}</p>
+                  </NavLink>
+                ))}
+              </div>
+            </>
+          ) : null}
         </>
-      ) : null}
+      )}
 
       {loadStatus === 'pending' ? (
-        <p style={{ paddingTop: '16px' }}>Loading...</p>
+        <div className={b('stories')}>
+          <div className={cn(d('storyItem').toString(), b('storyItem').toString())}>
+            <Skeleton height={416} style={{ borderRadius: 12 }} width={234} />
+          </div>
+
+          <div className={cn(d('storyItem').toString(), b('storyItem').toString())}>
+            <Skeleton height={416} style={{ borderRadius: 12 }} width={234} />
+          </div>
+
+          <div className={cn(d('storyItem').toString(), b('storyItem').toString())}>
+            <Skeleton height={416} style={{ borderRadius: 12 }} width={234} />
+          </div>
+
+          <div className={cn(d('storyItem').toString(), b('storyItem').toString())}>
+            <Skeleton height={416} style={{ borderRadius: 12 }} width={234} />
+          </div>
+        </div>
       ) : (
         <>
           {groupData && groupData.stories.length ? (
@@ -150,7 +169,13 @@ export const InteractionsTab = () => {
               <StoryAnalitycsModal isOpen={isMoreOpen} onClose={handleMoreClose} />
             </>
           ) : (
-            <p style={{ paddingTop: '16px' }}>No stories to display</p>
+            <div className={b('stories')}>
+              <div className={cn(d('storyItem').toString(), b('storyItem').toString())}>
+                <div className={b('emptyStory')}>
+                  <p className={b('emptyStoryTitle')}>No stories. No data.</p>
+                </div>
+              </div>
+            </div>
           )}
         </>
       )}

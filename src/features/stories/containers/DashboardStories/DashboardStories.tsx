@@ -5,6 +5,7 @@ import { useSelector } from 'react-redux';
 import { Link, useParams } from 'react-router-dom';
 import { RootState, useAppDispatch } from '@store';
 import { DateTime } from 'luxon';
+import Skeleton from 'react-loading-skeleton';
 import { Icon } from '@components';
 import AddStory from '../AddStory/AddStory';
 import StoryPreview from '../../components/StoryPreview/StoryPreview';
@@ -16,7 +17,11 @@ import { StoryRenderingFallback } from '../../components/StoryRenderingFallback/
 
 const b = block('DashboardStories');
 
-export const DashboardStories: React.FunctionComponent = () => {
+type PropsType = {
+  isLoading?: boolean;
+};
+
+export const DashboardStories: React.FunctionComponent<PropsType> = ({ isLoading }) => {
   useFetchStories();
   const dispatch = useAppDispatch();
   const stories = useSelector((store: RootState) => store.stories.stories);
@@ -34,6 +39,28 @@ export const DashboardStories: React.FunctionComponent = () => {
   const handleDePublish = (storyId: string) => () => {
     dispatch(fetchUpdateStoryStatus({ appId, groupId, storyId, status: StoryStatus.DRAFT }));
   };
+
+  if (isLoading) {
+    return (
+      <div className={b()}>
+        <div className={b('storyItem')}>
+          <Skeleton height={416} style={{ borderRadius: 12 }} width={234} />
+        </div>
+
+        <div className={b('storyItem')}>
+          <Skeleton height={416} style={{ borderRadius: 12 }} width={234} />
+        </div>
+
+        <div className={b('storyItem')}>
+          <Skeleton height={416} style={{ borderRadius: 12 }} width={234} />
+        </div>
+
+        <div className={b('storyItem')}>
+          <Skeleton height={416} style={{ borderRadius: 12 }} width={234} />
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className={b()}>

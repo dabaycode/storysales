@@ -5,6 +5,7 @@ import { useParams, Link } from 'react-router-dom';
 import { useSelector } from 'react-redux';
 import { DashboardStories, StoriesFilter, fetchStoriesGroup, storiesGroupSlice } from '@features';
 import { RootState, useAppDispatch } from '@store';
+import Skeleton from 'react-loading-skeleton';
 import { IconEditFresh } from '@components';
 
 const b = block('StoriesTab');
@@ -30,7 +31,14 @@ export const StoriesTab: React.FunctionComponent = () => {
     return (
       <div className={b()}>
         <div className={b('header')}>
-          <div className={b('title')}>Loading...</div>
+          <div className={b('headerContainer')}>
+            <Skeleton height={40} style={{ marginRight: 20, borderRadius: 12 }} width={138} />
+
+            <Skeleton height={36} style={{ borderRadius: 12 }} width={84} />
+          </div>
+        </div>
+        <div className={b('carousel')}>
+          <DashboardStories isLoading />
         </div>
       </div>
     );
@@ -39,8 +47,10 @@ export const StoriesTab: React.FunctionComponent = () => {
   if (isNoGroup) {
     return (
       <div className={b()}>
-        <div className={b('header')}>
-          <div className={b('title')}>Create a group to create stories</div>
+        <div className={b('carousel')}>
+          <div className={b('emptyStory')}>
+            <p className={b('emptyStoryTitle')}>Create a group to create stories.</p>
+          </div>
         </div>
       </div>
     );
@@ -49,8 +59,10 @@ export const StoriesTab: React.FunctionComponent = () => {
   if (!storiesGroupState.data) {
     return (
       <div className={b()}>
-        <div className={b('header')}>
-          <div className={b('title')}>No stories to display</div>
+        <div className={b('carousel')}>
+          <div className={b('emptyStory')}>
+            <p className={b('emptyStoryTitle')}>No stories. No data.</p>
+          </div>
         </div>
       </div>
     );

@@ -118,6 +118,7 @@ export const fetchUpdateApp = createAsyncThunk(
 export const fetchGetApps = createAsyncThunk(
   'appsManager/fetchGetApps',
   async (params, { dispatch }) => {
+    dispatch(appsManagerSlice.actions.setStatus('pending'));
     const { data } = await API.apps.getList();
 
     if (data.data && !data.error) {
