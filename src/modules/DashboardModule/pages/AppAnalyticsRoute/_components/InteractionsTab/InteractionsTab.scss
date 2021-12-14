@@ -226,5 +226,6 @@
 
   &__emptyStoryTitle {
     color: map-get($fresh-theme-colors, 'grey');
+    text-align: center;
   }
 }

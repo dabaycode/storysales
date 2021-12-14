@@ -3,8 +3,8 @@ import block from 'bem-cn';
 import './MessagesContainer.scss';
 import { useSelector } from 'react-redux';
 import { informSlice } from '@features';
+import { InformMessage } from '@features/inform/components/InformMessage/InformMessage';
 import { RootState, useAppDispatch } from '../../../../store';
-import { InformMessage } from '../../components/InformMessage/InformMessage';
 
 const contaner = block('MessagesContainer');
 

@@ -1,6 +1,6 @@
 import { createAsyncThunk, createSlice, PayloadAction } from '@reduxjs/toolkit';
 import { API } from '@services';
-import { concat } from 'lodash';
+import { informSlice } from '@features';
 import { App, FormState, State } from './types';
 
 const initialState: State = {
@@ -83,7 +83,6 @@ export const fetchUpdateApp = createAsyncThunk(
     },
     { dispatch }
   ) => {
-    dispatch(appsManagerSlice.actions.setStatus('pending'));
     const { data } = await API.apps.update(params);
 
     if (data.data && !data.error) {
@@ -111,6 +110,20 @@ export const fetchUpdateApp = createAsyncThunk(
           })
         );
       }
+
+      dispatch(
+        informSlice.actions.addMessage({
+          type: 'success',
+          text: 'The app has been updated.'
+        })
+      );
+    } else {
+      dispatch(
+        informSlice.actions.addMessage({
+          type: 'error',
+          text: 'An error has occurred. The app has not been updated.'
+        })
+      );
     }
   }
 );
@@ -147,6 +160,20 @@ export const fetchRemoveApp = createAsyncThunk(
 
     if (data.data && !data.error) {
       dispatch(appsManagerSlice.actions.removeApp(params.id));
+
+      dispatch(
+        informSlice.actions.addMessage({
+          type: 'success',
+          text: 'The app has been deleted.'
+        })
+      );
+    } else {
+      dispatch(
+        informSlice.actions.addMessage({
+          type: 'error',
+          text: 'An error has occurred. The app has not been deleted.'
+        })
+      );
     }
   }
 );

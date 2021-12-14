@@ -139,14 +139,7 @@ export const SettingsTab: React.FunctionComponent = () => {
           startTime: formData.startDate,
           endTime: formData.endDate
         })
-      ).then((res) => {
-        dispatch(
-          informSlice.actions.addMessage({
-            type: 'success',
-            text: 'Update successful'
-          })
-        );
-      });
+      );
     }
   };
 

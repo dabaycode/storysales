@@ -6,13 +6,13 @@ import { Link, useParams } from 'react-router-dom';
 import { RootState, useAppDispatch } from '@store';
 import { DateTime } from 'luxon';
 import Skeleton from 'react-loading-skeleton';
+import { StoryStatus } from '@features/stories/types';
 import { Icon } from '@components';
 import AddStory from '../AddStory/AddStory';
 import StoryPreview from '../../components/StoryPreview/StoryPreview';
 import { useFetchStories } from '../../hooks';
 import './DashboardStories.scss';
 import { fetchRemoveStory, fetchUpdateStoryStatus } from '../../storiesSlice';
-import { StoryStatus } from '../../types';
 import { StoryRenderingFallback } from '../../components/StoryRenderingFallback/StoryRenderingFallback';
 
 const b = block('DashboardStories');
