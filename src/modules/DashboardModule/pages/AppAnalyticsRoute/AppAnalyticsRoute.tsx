@@ -4,6 +4,7 @@ import { Link, useParams, useHistory } from 'react-router-dom';
 import { RootState, useAppDispatch } from '@store';
 import { fetchGroupsList } from '@features';
 import { useSelector } from 'react-redux';
+import Skeleton from 'react-loading-skeleton';
 import { Header, Tabs, TabType, Datepicker } from '@components';
 import { FreshDatepicker } from '@components/fresh';
 import './AppAnalyticsRoute.scss';
@@ -103,16 +104,25 @@ export const AppAnalyticsRoute: React.FunctionComponent<Props> = (props) => {
           initialTabId={groupId ? 'InteractionsAnalitycsTab' : 'StoryGroupsAnalitycsTab'}
           tabHeaderControl={
             <div className={b('header')}>
-              <h1 className={b('headetTitle')}>{app.name}</h1>
-              <FreshDatepicker
-                dropdownPosition="left"
-                id="TimerWidgetSettings"
-                label=""
-                theme="light"
-                type="range"
-                value={range}
-                onChange={handleChangeDate}
-              />
+              {app.status === 'pending' ? (
+                <>
+                  <Skeleton height={40} width={138} />
+                  <Skeleton height={40} width={240} />
+                </>
+              ) : (
+                <>
+                  <h1 className={b('headetTitle')}>{app.name}</h1>
+                  <FreshDatepicker
+                    dropdownPosition="left"
+                    id="TimerWidgetSettings"
+                    label=""
+                    theme="light"
+                    type="range"
+                    value={range}
+                    onChange={handleChangeDate}
+                  />
+                </>
+              )}
             </div>
           }
           tabs={tabsItems}

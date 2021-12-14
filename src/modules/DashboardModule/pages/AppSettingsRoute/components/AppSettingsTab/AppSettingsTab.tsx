@@ -57,14 +57,7 @@ export const AppSettingsTab = () => {
           id: app.current as string,
           title: formData.name as string
         })
-      ).then((res) => {
-        dispatch(
-          informSlice.actions.addMessage({
-            type: 'success',
-            text: 'Update successful'
-          })
-        );
-      });
+      );
     }
   };
 

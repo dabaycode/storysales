@@ -3,6 +3,7 @@ import block from 'bem-cn';
 import { Link, useParams, useHistory, useLocation } from 'react-router-dom';
 import './GroupsLine.scss';
 import { useSelector } from 'react-redux';
+import Skeleton from 'react-loading-skeleton';
 import { Icon, TabContainer, TabPane, GroupAvatar } from '@components';
 import { RootState, useAppDispatch } from '../../../../store';
 import { CreateGroupModal } from '../../../groupsListFeature/containers/CreateGroupModal/CreateGroupModal';
@@ -64,6 +65,59 @@ export const GroupsLine: React.FunctionComponent = (props) => {
     setCropOpen(false);
     handleOpenModal();
   };
+
+  if (groupsList.status === 'pending') {
+    return (
+      <div className={b({ showed: !!appId })}>
+        <div className={b('groupsList')}>
+          <div className={b('groupItem')}>
+            <span className={b('addGroup', { noBackground: true })}>
+              <Skeleton height={64} style={{ borderRadius: '50%' }} width={64} />
+            </span>
+            <div className={b('groupTitle')}>
+              <Skeleton height={18} width={82} />
+            </div>
+          </div>
+
+          <div className={b('groupItem')}>
+            <span className={b('addGroup', { noBackground: true })}>
+              <Skeleton height={64} style={{ borderRadius: '50%' }} width={64} />
+            </span>
+            <div className={b('groupTitle')}>
+              <Skeleton height={18} width={82} />
+            </div>
+          </div>
+
+          <div className={b('groupItem')}>
+            <span className={b('addGroup', { noBackground: true })}>
+              <Skeleton height={64} style={{ borderRadius: '50%' }} width={64} />
+            </span>
+            <div className={b('groupTitle')}>
+              <Skeleton height={18} width={82} />
+            </div>
+          </div>
+
+          <div className={b('groupItem')}>
+            <span className={b('addGroup', { noBackground: true })}>
+              <Skeleton height={64} style={{ borderRadius: '50%' }} width={64} />
+            </span>
+            <div className={b('groupTitle')}>
+              <Skeleton height={18} width={82} />
+            </div>
+          </div>
+
+          <div className={b('groupItem')}>
+            <span className={b('addGroup', { noBackground: true })}>
+              <Skeleton height={64} style={{ borderRadius: '50%' }} width={64} />
+            </span>
+            <div className={b('groupTitle')}>
+              <Skeleton height={18} width={82} />
+            </div>
+          </div>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <>

@@ -3,6 +3,7 @@ import './StoryGroupsTab.scss';
 import block from 'bem-cn';
 import { useSelector } from 'react-redux';
 import { RootState, useAppDispatch } from '@store';
+import Skeleton from 'react-loading-skeleton';
 import { Link, useParams } from 'react-router-dom';
 
 const b = block('StoryGroupsTab');
@@ -16,7 +17,47 @@ export const StoryGroupsTab = () => {
   return (
     <div className={b()}>
       {status === 'pending' ? (
-        <p>Loading...</p>
+        <div className={b('tableSkelet')}>
+          <Skeleton
+            height={64}
+            style={{
+              borderRadius: 12
+            }}
+            width="100%"
+          />
+
+          <Skeleton
+            height={64}
+            style={{
+              borderRadius: 12
+            }}
+            width="100%"
+          />
+
+          <Skeleton
+            height={64}
+            style={{
+              borderRadius: 12
+            }}
+            width="100%"
+          />
+
+          <Skeleton
+            height={64}
+            style={{
+              borderRadius: 12
+            }}
+            width="100%"
+          />
+
+          <Skeleton
+            height={64}
+            style={{
+              borderRadius: 12
+            }}
+            width="100%"
+          />
+        </div>
       ) : (
         <>
           {groups.length ? (
@@ -70,7 +111,7 @@ export const StoryGroupsTab = () => {
               </div>
             </div>
           ) : (
-            <p>No groups to display</p>
+            <p>No groups. No data.</p>
           )}
         </>
       )}

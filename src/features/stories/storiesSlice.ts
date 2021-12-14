@@ -1,6 +1,6 @@
 import { createAsyncThunk, createSlice, PayloadAction } from '@reduxjs/toolkit';
 import { API } from '@services';
-import { StoryStatus } from '@features';
+import { StoryStatus, informSlice } from '@features';
 import { BackgroundType } from '@modules';
 import { RootState } from '@store';
 import { WidgetContentType } from '@storysdk/react-components';
@@ -162,6 +162,20 @@ export const fetchRemoveStory = createAsyncThunk(
 
     if (data === 'ok' && !error) {
       dispatch(storiesSlice.actions.removeStory(params.storyId));
+
+      dispatch(
+        informSlice.actions.addMessage({
+          type: 'success',
+          text: 'The story has been removed.'
+        })
+      );
+    } else {
+      dispatch(
+        informSlice.actions.addMessage({
+          type: 'error',
+          text: 'An error has occurred. The story has not been deleted.'
+        })
+      );
     }
   }
 );
@@ -183,6 +197,41 @@ export const fetchUpdateStoryStatus = createAsyncThunk<
 
   if (data.data && !data.error) {
     dispatch(storiesSlice.actions.setStatus({ id: params.storyId, status: params.status }));
+
+    switch (params.status) {
+      case StoryStatus.ACTIVE:
+        dispatch(
+          informSlice.actions.addMessage({
+            type: 'success',
+            text: 'The story has been published.'
+          })
+        );
+        break;
+      case StoryStatus.DRAFT:
+        dispatch(
+          informSlice.actions.addMessage({
+            type: 'success',
+            text: 'The story has been removed to drafts.'
+          })
+        );
+        break;
+
+      case StoryStatus.INACTIVE:
+        dispatch(
+          informSlice.actions.addMessage({
+            type: 'success',
+            text: 'The story has been archived.'
+          })
+        );
+        break;
+    }
+  } else {
+    dispatch(
+      informSlice.actions.addMessage({
+        type: 'error',
+        text: 'An error has occurred. The story has not been updated.'
+      })
+    );
   }
 });
 
