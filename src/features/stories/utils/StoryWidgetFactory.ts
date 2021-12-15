@@ -87,7 +87,7 @@ class StoryWidgetFactory {
 
   protected [StoryObjectType.SLIDER]: SliderWidgetParamsType = {
     value: 50,
-    emoji: 'smile',
+    emoji: { name: 'smile', unicode: '1f604' },
     text: 'How Are You?',
     color: 'white'
   };
