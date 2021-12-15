@@ -1,7 +1,7 @@
 import React from 'react';
 import block from 'bem-cn';
 import { CustomInput } from 'reactstrap';
-import { v4 as uuidv4 } from 'uuid';
+import { nanoid } from 'nanoid';
 import './FreshSwitchControl.scss';
 
 interface Props {
@@ -22,7 +22,7 @@ export const FreshSwitchControl: React.FunctionComponent<Props> = ({
       bsSize="lg"
       checked={isChecked}
       className={`${b('switch')}`}
-      id={`accordion_${uuidv4()}`}
+      id={`accordion_${nanoid()}`}
       type="switch"
       onChange={onToggle}
     />

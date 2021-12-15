@@ -124,7 +124,11 @@ export const EditorWidgetsTab = () => {
         <EmojiReactionWidgetControl
           params={{
             color: 'white',
-            emoji: ['smile', 'thumbsup', 'fire']
+            emoji: [
+              { name: 'smile', unicode: '1f604' },
+              { name: 'thumbsup', unicode: '1f44d' },
+              { name: 'fire', unicode: '1f525' }
+            ]
           }}
         />
       </WidgetItem>

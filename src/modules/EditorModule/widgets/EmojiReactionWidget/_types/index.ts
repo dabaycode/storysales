@@ -1,4 +1,9 @@
+type EmojiItemType = {
+  name: string;
+  unicode: string;
+};
+
 export interface EmojiReactionWidgetParamsType {
-  emoji: string[];
+  emoji: EmojiItemType[];
   color: string;
 }

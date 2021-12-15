@@ -45,7 +45,8 @@ export const EmojiReactionWidgetSettings: React.FunctionComponent<Props> = (prop
   };
 
   const handleAddEmoji = (emoji: EmojiData) => {
-    onChange({ ...params, emoji: [...params.emoji, emoji.id || emoji.name] });
+    // @ts-ignore
+    onChange({ ...params, emoji: [...params.emoji, { name: emoji.id, unicode: emoji.unified }] });
   };
 
   const dispatch = useAppDispatch();
@@ -87,7 +88,8 @@ export const EmojiReactionWidgetSettings: React.FunctionComponent<Props> = (prop
     onChange({
       ...params,
       emoji: params.emoji.map((emoji, index) =>
-        index === i ? newEmoji.id || newEmoji.name : emoji
+        // @ts-ignore
+        index === i ? { name: newEmoji.name, unicode: newEmoji.unified } : emoji
       )
     });
   };
@@ -151,13 +153,13 @@ export const EmojiReactionWidgetSettings: React.FunctionComponent<Props> = (prop
               <div className={b('itemEmoji')}>
                 <span className={b('itemEmojiIconWrapper')}>
                   <Drop
-                    control={<Emoji emoji={emoji} set="apple" size={24} />}
+                    control={<Emoji emoji={emoji.name} native set="apple" size={24} />}
                     handleOpen={handleDropChangeOpen}
                   >
                     <EmojiWidget onChange={handleChangeEmoji(index)} />
                   </Drop>
                 </span>
-                <p className={b('itemEmojiTitle')}>{emoji}</p>
+                <p className={b('itemEmojiTitle')}>{emoji.name}</p>
               </div>
 
               {params.emoji.length > 1 && (
