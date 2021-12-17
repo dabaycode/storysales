@@ -4,7 +4,7 @@ import { StoryStatus, informSlice } from '@features';
 import { BackgroundType } from '@modules';
 import { RootState } from '@store';
 import { WidgetContentType } from '@storysdk/react-components';
-import { StoriesState, Story } from './types';
+import { StoriesState, Story, BackgroundBlob } from './types';
 
 const initialState: StoriesState = {
   stories: {},
@@ -138,6 +138,50 @@ export const fetchGetStories = createAsyncThunk(
 
     if (data && !error) {
       dispatch(storiesSlice.actions.initStories(data.map(convertFromRaw)));
+    }
+  }
+);
+
+export const fetchUpdateStoryBackground = createAsyncThunk(
+  'stories/fetchUpdateStoryBackground',
+  async (
+    params: {
+      storyId: string;
+      background: BackgroundBlob;
+      modalProgressId?: string;
+      onUploadProgress: (value: number, modalProgressId?: string) => void;
+    },
+    { dispatch }
+  ) => {
+    let storageData;
+
+    if (params.background) {
+      storageData = await API.storage.create({
+        file: params.background.value,
+        onUploadProgress: params.onUploadProgress,
+        modalProgressId: params.modalProgressId
+      });
+    }
+
+    if (storageData && storageData.data && !storageData.data.error) {
+      if (storageData && storageData.data) {
+        dispatch(
+          storiesSlice.actions.setBackground({
+            id: params.storyId,
+            background: {
+              type: params.background.type,
+              value: storageData.data.data.file_url
+            }
+          })
+        );
+      }
+    } else {
+      dispatch(
+        informSlice.actions.addMessage({
+          type: 'error',
+          text: 'An error has occurred. The file has not been uploaded.'
+        })
+      );
     }
   }
 );

@@ -1,9 +1,10 @@
-import React, { memo, useEffect } from 'react';
+import React, { memo, useEffect, useCallback } from 'react';
 import block from 'bem-cn';
 import { ColorChangeHandler } from 'react-color';
 import { useSelector } from 'react-redux';
 import { RootState, useAppDispatch } from '@store';
 import { storiesSlice } from '@features/stories/storiesSlice';
+import { BackgroundBlob } from '@features/stories/types';
 import { useVisible } from '@hooks';
 import { renderBackgroundStyles, renderColorFromRgba } from '../../../utils';
 import GradientPicker from './_components/GradientPicker/GradientPicker';
@@ -16,8 +17,9 @@ const b = block('ColorPicker');
 type ColorValue = { type: 'color'; value: string };
 type GradientValue = { type: 'gradient'; value: string[] };
 type ImageValue = { type: 'image'; value: string };
+type VideoValue = { type: 'video'; value: string };
 
-export type BackgroundType = GradientValue | ColorValue | ImageValue;
+export type BackgroundType = GradientValue | ColorValue | ImageValue | VideoValue;
 
 export type ColorPickerChangeParamsType = {
   value: BackgroundType;
@@ -25,10 +27,11 @@ export type ColorPickerChangeParamsType = {
 
 type PropsType = {
   value: BackgroundType;
-  onChange(value: BackgroundType): void;
+  onChange(value: BackgroundType | BackgroundBlob): void;
   onlyColor?: boolean;
   light?: boolean;
   withoutImage?: boolean;
+  withVideo?: boolean;
 };
 
 const ImageIcon = ({ color }: { color: string }) => (
@@ -43,7 +46,7 @@ const ImageIcon = ({ color }: { color: string }) => (
 );
 
 export const ColorPicker = memo(
-  ({ onChange, value, onlyColor, light, withoutImage }: PropsType) => {
+  ({ onChange, value, onlyColor, light, withoutImage, withVideo }: PropsType) => {
     const dispatch = useAppDispatch();
     const [currentTab, setTab] = React.useState(value.type);
 
@@ -68,9 +71,37 @@ export const ColorPicker = memo(
       onChange({ type: 'gradient', value: gradient });
     };
 
-    const handleChangeImage = (image: ImageValue['value']) => {
+    const handleChangeImage = (image: BackgroundBlob['value']) => {
       onChange({ type: 'image', value: image });
     };
+
+    const handleChangeVideo = (video: BackgroundBlob['value']) => {
+      onChange({ type: 'video', value: video });
+    };
+
+    const handleChangeFile = (type: 'image' | 'video', file: any) => {
+      switch (type) {
+        case 'image':
+          handleChangeImage(file);
+          break;
+        case 'video':
+          handleChangeVideo(file);
+          break;
+      }
+    };
+
+    const renderBackgroundMiniature = useCallback(() => {
+      switch (value.type) {
+        case 'image':
+          return 'Image';
+        case 'gradient':
+          return 'Gradient';
+        case 'video':
+          return 'Video';
+        default:
+          return renderColorFromRgba(value.value).toUpperCase();
+      }
+    }, [value]);
 
     return (
       <div className={b()}>
@@ -81,12 +112,7 @@ export const ColorPicker = memo(
               background: renderBackgroundStyles(value)
             }}
           />
-          {/* eslint-disable-next-line no-nested-ternary */}
-          {value.type === 'image'
-            ? `Image`
-            : value.type === 'gradient'
-            ? `Gradient`
-            : renderColorFromRgba(value.value).toUpperCase()}
+          {renderBackgroundMiniature()}
         </button>
         <div className={b('dropdown', { open: isVisible })} ref={ref}>
           {!onlyColor && (
@@ -136,7 +162,8 @@ export const ColorPicker = memo(
             <div className={b('tab', { current: currentTab === 'image' })}>
               <ImageLoader
                 value={value.type === 'image' ? value.value : null}
-                onLoad={handleChangeImage}
+                withVideo={withVideo}
+                onLoad={handleChangeFile}
               />
             </div>
           </div>

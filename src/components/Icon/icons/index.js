@@ -80,6 +80,10 @@ import IconAndroinFresh from './icon-android-fresh';
 import IconBackFresh from './icon-back-fresh';
 import IconClose from './icon-close';
 import IconSliderArrow from './icon-slider-arrow';
+import IconInfoInformation from './icon-info-information';
+import IconInfoWarning from './icon-info-warning';
+import IconInfoSuccess from './icon-info-succeess';
+import IconInfoError from './icon-info-error';
 
 export {
   IconAngle,
@@ -163,5 +167,9 @@ export {
   IconAndroinFresh,
   IconBackFresh,
   IconClose,
-  IconSliderArrow
+  IconSliderArrow,
+  IconInfoInformation,
+  IconInfoError,
+  IconInfoWarning,
+  IconInfoSuccess
 };

@@ -13,32 +13,30 @@ const b = block('EditorLayout');
 
 export const EditorLayout: React.FC = ({ children }) => {
   const isPickerOpen = useSelector((store: RootState) => store.stories.editor.isPickerOpen);
+  const stories = useSelector((store: RootState) => store.stories.stories);
 
   return (
     <div className={b()}>
       <div className={b('header')}>
         <EditorHeader />
       </div>
-      <main className={b('main')}>
+      <main className={b('main', { noStories: !Object.keys(stories).length })}>
         <div className={b('sidebar')}>
           <EditorSidebar />
         </div>
         <div className={b('content')}>{children}</div>
 
         <SimpleBar
-          className={b('settingsContainer', { pickerOpen: isPickerOpen })}
+          className={b('settingsContainer', {
+            pickerOpen: isPickerOpen,
+            noStories: !Object.keys(stories).length
+          })}
           scrollableNodeProps={{ className: b('settingsContentWrapper') }}
         >
           <div className={b('settings')}>
             <WidgetSettingsFactory />
           </div>
         </SimpleBar>
-        {/* 
-        <div className={b('settingsContainer', { pickerOpen: isPickerOpen })}>
-          <div className={b('settings')}>
-            <WidgetSettingsFactory />
-          </div>
-        </div> */}
       </main>
     </div>
   );

@@ -55,7 +55,7 @@ export const fetchCreateGroup = createAsyncThunk(
   ) => {
     const storageData = await API.storage.create({ file: params.image });
 
-    if (storageData.data && !storageData.data.error) {
+    if (storageData && storageData.data && !storageData.data.error) {
       const { data } = await API.groups.create({
         appId: params.appId,
         image: storageData.data.data.file_url,

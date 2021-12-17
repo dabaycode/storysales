@@ -1,6 +1,8 @@
 export interface Message {
-  type: 'success' | 'error' | 'info' | 'warn';
+  id?: string;
+  type: 'success' | 'error' | 'info' | 'warn' | 'progress';
   text: string;
+  progress?: any;
 }
 
 export interface State {

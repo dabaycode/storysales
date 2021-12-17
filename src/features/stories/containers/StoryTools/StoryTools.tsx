@@ -4,15 +4,18 @@ import { useParams } from 'react-router-dom';
 import { useSelector } from 'react-redux';
 import { RootState, useAppDispatch } from '@store';
 import { ColorPicker, ColorPickerChangeParamsType, SettingsBox } from '@modules';
-import { Icon } from '@components';
 import {
   fetchCreateStory,
   fetchRemoveStory,
   storiesSlice,
-  fetchSaveStories
-} from '../../storiesSlice';
+  fetchSaveStories,
+  fetchUpdateStoryBackground
+} from '@features/stories/storiesSlice';
+import { nanoid } from 'nanoid';
+import { Story, BackgroundBlob } from '@features/stories/types';
+import { informSlice } from '@features/inform';
+import { Icon } from '@components';
 import './StoryTools.scss';
-import { Story } from '../../types';
 import { SettingsButton } from '../../editorSettings/components/SettingsButton/SettingsButton';
 import { SettingsSelect } from '../../editorSettings/components/SettingsSelect/SettingsSelect';
 import { ControlGroup } from '../../editorSettings/components/ControlGroup/ControlGroup';
@@ -30,8 +33,49 @@ const StoryTools: React.FunctionComponent = () => {
     title: `#${index + 1}`
   }));
 
-  const handleChangeBackground = (background: ColorPickerChangeParamsType['value']): void => {
-    dispatch(storiesSlice.actions.setBackground({ id: selectedStoryId, background }));
+  const onUploadProgress = (value: number, modalProgressId?: string) => {
+    if (modalProgressId) {
+      dispatch(
+        informSlice.actions.updateMessage({
+          id: modalProgressId,
+          progress: value
+        })
+      );
+
+      if (value === 100) {
+        dispatch(informSlice.actions.removeMessage(modalProgressId));
+
+        dispatch(
+          informSlice.actions.addMessage({
+            type: 'success',
+            // @ts-ignore
+            text: `The file has been uploaded.`
+          })
+        );
+      }
+    }
+  };
+
+  const handleChangeBackground = (background: BackgroundBlob): void => {
+    const newModalId = nanoid(6);
+
+    dispatch(
+      informSlice.actions.addMessage({
+        id: newModalId,
+        type: 'progress',
+        // @ts-ignore
+        text: background.value.name
+      })
+    );
+
+    dispatch(
+      fetchUpdateStoryBackground({
+        storyId: selectedStoryId,
+        background,
+        onUploadProgress,
+        modalProgressId: newModalId
+      })
+    );
   };
 
   const handleRemoveStory = () => {
@@ -51,7 +95,11 @@ const StoryTools: React.FunctionComponent = () => {
         });
 
       dispatch(storiesSlice.actions.updateStories(newStories));
-      dispatch(storiesSlice.actions.selectStory(newStories[newStories.length - 1].id));
+      if (newStories[newStories.length - 1]) {
+        dispatch(storiesSlice.actions.selectStory(newStories[newStories.length - 1].id));
+      } else {
+        dispatch(storiesSlice.actions.selectStory(''));
+      }
       dispatch(fetchSaveStories({ appId, groupId, stories: newStories }));
     });
   };
@@ -90,7 +138,7 @@ const StoryTools: React.FunctionComponent = () => {
         />
       </SettingsBox.Group>
       <SettingsBox.Group title="Background">
-        <ColorPicker value={story.background} onChange={handleChangeBackground} />
+        <ColorPicker value={story.background} withVideo onChange={handleChangeBackground} />
       </SettingsBox.Group>
       <SettingsBox.Group title="Story settings">
         <SettingsBox.Field>

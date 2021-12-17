@@ -5,6 +5,11 @@ import { useSelector } from 'react-redux';
 import { Field, reduxForm } from 'redux-form';
 import { useHistory, useParams } from 'react-router-dom';
 import { informSlice } from '@features';
+import { CropGroupImageModal } from '@features/groupsListFeature/containers/CropGroupImageModal/CropGroupImageModal';
+import { DeleteGroupModal } from '@features/groupsListFeature/containers/DeleteGroupModal/DeleteGroupModal';
+import { CropProps } from '@features/storiesGroupFeature/types';
+import { fetchUpdateGroup, fetchDeleteGroup } from '@features/groupsListFeature/groupsListSlice';
+import { RootState, useAppDispatch } from '@store';
 import { Button } from '@custom';
 import {
   FreshButton,
@@ -13,15 +18,7 @@ import {
   FreshDatepicker,
   FreshSwitchControl
 } from '@components/fresh';
-import { RootState, useAppDispatch } from '../../../../../../store';
-import { IconSaveFresh } from '../../../../../../components/Icon/icons';
-import { CropGroupImageModal } from '../../../../../../features/groupsListFeature/containers/CropGroupImageModal/CropGroupImageModal';
-import { DeleteGroupModal } from '../../../../../../features/groupsListFeature/containers/DeleteGroupModal/DeleteGroupModal';
-import { CropProps } from '../../../../../../features/storiesGroupFeature/types';
-import {
-  fetchUpdateGroup,
-  fetchDeleteGroup
-} from '../../../../../../features/groupsListFeature/groupsListSlice';
+import { IconSaveFresh } from '@components/Icon/icons';
 
 interface FormProps {
   name: string | null;

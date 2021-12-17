@@ -69,7 +69,7 @@ const AddStory: React.FC<Props> = (props) => {
   const handleCreateStoryByImage = async (params: CropProps) => {
     const { data } = await API.storage.create({ file: params.blob });
 
-    if (data.data && !data.error) {
+    if (data && data.data && !data.error) {
       dispatch(
         fetchCreateStory({
           appId,
