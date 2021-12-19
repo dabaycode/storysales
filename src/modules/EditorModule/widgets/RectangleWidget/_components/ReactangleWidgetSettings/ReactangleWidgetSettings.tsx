@@ -35,6 +35,7 @@ export const ReactangleWidgetSettings: React.FC<Props> = (props) => {
 
   const dispatch = useAppDispatch();
 
+  // TODO: Unify this function
   const handleChangeBackground = (background: BackgroundBlob | BackgroundType) => {
     if (background.type === 'video' || background.type === 'image') {
       const newModalId = nanoid(6);
