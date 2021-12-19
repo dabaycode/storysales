@@ -28,10 +28,10 @@ $header-h: 58;
     }
   }
 
-  &__header {
-  }
-
   &__sidebar {
+    &_noStories {
+      width: 0;
+    }
   }
 
   &__settings {

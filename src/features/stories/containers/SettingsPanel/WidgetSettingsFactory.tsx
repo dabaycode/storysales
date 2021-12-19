@@ -46,7 +46,7 @@ const renderWidget = (
     case StoryObjectType.RECTANGLE:
       return (
         <ReactangleWidgetSettings
-          key={id}
+          id={id}
           params={params}
           position={position}
           onChange={handleChangeParams}
@@ -56,7 +56,7 @@ const renderWidget = (
     case StoryObjectType.ELLIPSE:
       return (
         <EllipseWidgetSettings
-          key={id}
+          id={id}
           params={params}
           position={position}
           onChange={handleChangeParams}

@@ -1,0 +1,24 @@
+import { informSlice } from '@features/inform';
+
+export const onUploadProgress = (dispatch: any) => (value: number, modalProgressId?: string) => {
+  if (modalProgressId) {
+    dispatch(
+      informSlice.actions.updateMessage({
+        id: modalProgressId,
+        progress: value
+      })
+    );
+
+    if (value === 100) {
+      dispatch(informSlice.actions.removeMessage(modalProgressId));
+
+      dispatch(
+        informSlice.actions.addMessage({
+          type: 'success',
+          // @ts-ignore
+          text: `The file has been uploaded.`
+        })
+      );
+    }
+  }
+};

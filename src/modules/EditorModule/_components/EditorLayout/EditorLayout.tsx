@@ -21,7 +21,7 @@ export const EditorLayout: React.FC = ({ children }) => {
         <EditorHeader />
       </div>
       <main className={b('main', { noStories: !Object.keys(stories).length })}>
-        <div className={b('sidebar')}>
+        <div className={b('sidebar', { noStories: !Object.keys(stories).length })}>
           <EditorSidebar />
         </div>
         <div className={b('content')}>{children}</div>

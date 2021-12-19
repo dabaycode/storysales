@@ -12,8 +12,9 @@ import {
   fetchUpdateStoryBackground
 } from '@features/stories/storiesSlice';
 import { nanoid } from 'nanoid';
-import { Story, BackgroundBlob } from '@features/stories/types';
+import { Story, BackgroundBlob, BackgroundType } from '@features/stories/types';
 import { informSlice } from '@features/inform';
+import { onUploadProgress } from '@features/inform/utils';
 import { Icon } from '@components';
 import './StoryTools.scss';
 import { SettingsButton } from '../../editorSettings/components/SettingsButton/SettingsButton';
@@ -33,49 +34,35 @@ const StoryTools: React.FunctionComponent = () => {
     title: `#${index + 1}`
   }));
 
-  const onUploadProgress = (value: number, modalProgressId?: string) => {
-    if (modalProgressId) {
+  const handleChangeBackground = (background: BackgroundBlob | BackgroundType): void => {
+    if (background.type === 'video' || background.type === 'image') {
+      const newModalId = nanoid(6);
+
       dispatch(
-        informSlice.actions.updateMessage({
-          id: modalProgressId,
-          progress: value
+        informSlice.actions.addMessage({
+          id: newModalId,
+          type: 'progress',
+          // @ts-ignore
+          text: background.value.name
         })
       );
 
-      if (value === 100) {
-        dispatch(informSlice.actions.removeMessage(modalProgressId));
-
-        dispatch(
-          informSlice.actions.addMessage({
-            type: 'success',
-            // @ts-ignore
-            text: `The file has been uploaded.`
-          })
-        );
-      }
+      dispatch(
+        fetchUpdateStoryBackground({
+          storyId: selectedStoryId,
+          background: background as BackgroundBlob,
+          onUploadProgress: onUploadProgress(dispatch),
+          modalProgressId: newModalId
+        })
+      );
+    } else {
+      dispatch(
+        storiesSlice.actions.setBackground({
+          id: selectedStoryId,
+          background: background as BackgroundType
+        })
+      );
     }
-  };
-
-  const handleChangeBackground = (background: BackgroundBlob): void => {
-    const newModalId = nanoid(6);
-
-    dispatch(
-      informSlice.actions.addMessage({
-        id: newModalId,
-        type: 'progress',
-        // @ts-ignore
-        text: background.value.name
-      })
-    );
-
-    dispatch(
-      fetchUpdateStoryBackground({
-        storyId: selectedStoryId,
-        background,
-        onUploadProgress,
-        modalProgressId: newModalId
-      })
-    );
   };
 
   const handleRemoveStory = () => {

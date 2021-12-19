@@ -1,15 +1,22 @@
 import React, { useMemo } from 'react';
 import { ShapeWidgetParamsType, SettingsBox, ColorPicker, DropIcon, ThicknessIcon } from '@modules';
+import { RootState, useAppDispatch } from '@store';
 import { WidgetPositionType } from '@features';
 import {
   ControlGroup,
   SettingsInput,
   SettingsSlider
 } from '@features/stories/editorSettings/components';
+import { informSlice } from '@features/inform';
+import { fetchUpdateStoryWidgetBackground } from '@features/stories/storiesSlice';
 import { getChangedOpacityColor, getOpacityFromColor } from '@modules/EditorModule/utils';
+import { BackgroundBlob, BackgroundType } from '@features/stories/types';
+import { onUploadProgress } from '@features/inform/utils';
+import { nanoid } from 'nanoid';
 import { Icon } from '@components';
 
 type Props = {
+  id: string;
   onChange(params: ShapeWidgetParamsType): void;
   onChangePosition(params: WidgetPositionType): void;
   position: WidgetPositionType;
@@ -17,13 +24,44 @@ type Props = {
 };
 
 export const ReactangleWidgetSettings: React.FC<Props> = (props) => {
-  const { params, position, onChange, onChangePosition } = props;
+  const { id, params, position, onChange, onChangePosition } = props;
 
   const handleChange = (field: string) => (value: any) => {
     onChange({
       ...params,
       [field]: value
     });
+  };
+
+  const dispatch = useAppDispatch();
+
+  const handleChangeBackground = (background: BackgroundBlob | BackgroundType) => {
+    if (background.type === 'video' || background.type === 'image') {
+      const newModalId = nanoid(6);
+
+      dispatch(
+        informSlice.actions.addMessage({
+          id: newModalId,
+          type: 'progress',
+          // @ts-ignoresss
+          text: background.value.name
+        })
+      );
+
+      dispatch(
+        fetchUpdateStoryWidgetBackground({
+          widgetId: id,
+          background: background as BackgroundBlob,
+          onUploadProgress: onUploadProgress(dispatch),
+          modalProgressId: newModalId
+        })
+      );
+    } else {
+      onChange({
+        ...params,
+        fillColor: background as BackgroundType
+      });
+    }
   };
 
   const handleChangePosition = (field: string) => (value: any) => {
@@ -132,7 +170,7 @@ export const ReactangleWidgetSettings: React.FC<Props> = (props) => {
       <SettingsBox.Group title="FILL">
         <SettingsBox.Field>
           <ControlGroup sub>
-            <ColorPicker value={params.fillColor} onChange={handleChange('fillColor')} />
+            <ColorPicker value={params.fillColor} onChange={handleChangeBackground} />
             <SettingsInput
               icon={<DropIcon />}
               type="number"

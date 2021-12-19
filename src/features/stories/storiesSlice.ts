@@ -108,6 +108,30 @@ export const storiesSlice = createSlice({
       });
       state.savingStatus = 'notsaved';
     },
+    updateStoryWidgetContentParams(
+      state,
+      action: PayloadAction<{ widgetId: string; params: any }>
+    ) {
+      state.stories[state.editor.selectedStory].widgets = state.stories[
+        state.editor.selectedStory
+      ].widgets.map((widget) => {
+        if (widget.id === action.payload.widgetId) {
+          return {
+            ...widget,
+            content: {
+              ...widget.content,
+              params: {
+                ...widget.content.params,
+                ...action.payload.params
+              }
+            }
+          };
+        }
+
+        return widget;
+      });
+      state.savingStatus = 'notsaved';
+    },
     selectStoryWidget(state, action: PayloadAction<string | null>) {
       state.editor.selectedWidget = action.payload;
     },
@@ -171,6 +195,52 @@ export const fetchUpdateStoryBackground = createAsyncThunk(
             background: {
               type: params.background.type,
               value: storageData.data.data.file_url
+            }
+          })
+        );
+      }
+    } else {
+      dispatch(
+        informSlice.actions.addMessage({
+          type: 'error',
+          text: 'An error has occurred. The file has not been uploaded.'
+        })
+      );
+    }
+  }
+);
+
+export const fetchUpdateStoryWidgetBackground = createAsyncThunk(
+  'stories/fetchUpdateStoryWidgetBackground',
+  async (
+    params: {
+      widgetId: string;
+      background: BackgroundBlob;
+      modalProgressId?: string;
+      onUploadProgress?: (value: number, modalProgressId?: string) => void;
+    },
+    { dispatch }
+  ) => {
+    let storageData;
+
+    if (params.background) {
+      storageData = await API.storage.create({
+        file: params.background.value,
+        onUploadProgress: params.onUploadProgress,
+        modalProgressId: params.modalProgressId
+      });
+    }
+
+    if (storageData && storageData.data && !storageData.data.error) {
+      if (storageData && storageData.data) {
+        dispatch(
+          storiesSlice.actions.updateStoryWidgetContentParams({
+            widgetId: params.widgetId,
+            params: {
+              fillColor: {
+                type: params.background.type,
+                value: storageData.data.data.file_url
+              }
             }
           })
         );
