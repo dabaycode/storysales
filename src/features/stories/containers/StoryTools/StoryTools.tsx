@@ -4,15 +4,19 @@ import { useParams } from 'react-router-dom';
 import { useSelector } from 'react-redux';
 import { RootState, useAppDispatch } from '@store';
 import { ColorPicker, ColorPickerChangeParamsType, SettingsBox } from '@modules';
-import { Icon } from '@components';
 import {
   fetchCreateStory,
   fetchRemoveStory,
   storiesSlice,
-  fetchSaveStories
-} from '../../storiesSlice';
+  fetchSaveStories,
+  fetchUpdateStoryBackground
+} from '@features/stories/storiesSlice';
+import { nanoid } from 'nanoid';
+import { Story, BackgroundBlob, BackgroundType } from '@features/stories/types';
+import { informSlice } from '@features/inform';
+import { onUploadProgress } from '@features/inform/utils';
+import { Icon } from '@components';
 import './StoryTools.scss';
-import { Story } from '../../types';
 import { SettingsButton } from '../../editorSettings/components/SettingsButton/SettingsButton';
 import { SettingsSelect } from '../../editorSettings/components/SettingsSelect/SettingsSelect';
 import { ControlGroup } from '../../editorSettings/components/ControlGroup/ControlGroup';
@@ -30,8 +34,35 @@ const StoryTools: React.FunctionComponent = () => {
     title: `#${index + 1}`
   }));
 
-  const handleChangeBackground = (background: ColorPickerChangeParamsType['value']): void => {
-    dispatch(storiesSlice.actions.setBackground({ id: selectedStoryId, background }));
+  const handleChangeBackground = (background: BackgroundBlob | BackgroundType): void => {
+    if (background.type === 'video' || background.type === 'image') {
+      const newModalId = nanoid(6);
+
+      dispatch(
+        informSlice.actions.addMessage({
+          id: newModalId,
+          type: 'progress',
+          // @ts-ignore
+          text: background.value.name
+        })
+      );
+
+      dispatch(
+        fetchUpdateStoryBackground({
+          storyId: selectedStoryId,
+          background: background as BackgroundBlob,
+          onUploadProgress: onUploadProgress(dispatch),
+          modalProgressId: newModalId
+        })
+      );
+    } else {
+      dispatch(
+        storiesSlice.actions.setBackground({
+          id: selectedStoryId,
+          background: background as BackgroundType
+        })
+      );
+    }
   };
 
   const handleRemoveStory = () => {
@@ -51,7 +82,11 @@ const StoryTools: React.FunctionComponent = () => {
         });
 
       dispatch(storiesSlice.actions.updateStories(newStories));
-      dispatch(storiesSlice.actions.selectStory(newStories[newStories.length - 1].id));
+      if (newStories[newStories.length - 1]) {
+        dispatch(storiesSlice.actions.selectStory(newStories[newStories.length - 1].id));
+      } else {
+        dispatch(storiesSlice.actions.selectStory(''));
+      }
       dispatch(fetchSaveStories({ appId, groupId, stories: newStories }));
     });
   };
@@ -90,7 +125,7 @@ const StoryTools: React.FunctionComponent = () => {
         />
       </SettingsBox.Group>
       <SettingsBox.Group title="Background">
-        <ColorPicker value={story.background} onChange={handleChangeBackground} />
+        <ColorPicker value={story.background} withVideo onChange={handleChangeBackground} />
       </SettingsBox.Group>
       <SettingsBox.Group title="Story settings">
         <SettingsBox.Field>

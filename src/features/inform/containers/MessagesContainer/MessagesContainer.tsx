@@ -3,6 +3,7 @@ import block from 'bem-cn';
 import './MessagesContainer.scss';
 import { useSelector } from 'react-redux';
 import { informSlice } from '@features';
+import { nanoid } from 'nanoid';
 import { InformMessage } from '@features/inform/components/InformMessage/InformMessage';
 import { RootState, useAppDispatch } from '../../../../store';
 
@@ -14,7 +15,7 @@ export const MessagesContainer: React.FunctionComponent = () => {
   const [messages, setMessages] = useState(storeMessages);
   const dispatch = useAppDispatch();
 
-  const closeMessage = (id: number) => {
+  const closeMessage = (id: string) => {
     dispatch(informSlice.actions.removeMessage(id));
   };
 
@@ -29,7 +30,14 @@ export const MessagesContainer: React.FunctionComponent = () => {
   return (
     <section className={contaner()}>
       {messages.map((item, index) => (
-        <InformMessage closeMessage={closeMessage} id={index} text={item.text} type={item.type} />
+        <InformMessage
+          closeMessage={closeMessage}
+          id={item.id || nanoid(6)}
+          key={item.id}
+          progress={item.progress}
+          text={item.text}
+          type={item.type}
+        />
       ))}
     </section>
   );

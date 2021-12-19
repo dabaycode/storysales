@@ -52,7 +52,7 @@ export const SliderWidgetSettings = memo(
 
     const handleChangeEmoji = useCallback(
       (newEmoji) => {
-        onChange({ ...params, emoji: newEmoji });
+        onChange({ ...params, emoji: { name: newEmoji.id, unicode: newEmoji.unified } });
       },
       [params, onChange]
     );
@@ -133,12 +133,12 @@ export const SliderWidgetSettings = memo(
           <Drop
             control={
               <Button className="box-button1" color="black" iconName="xxx" onlyIcon>
-                <Emoji emoji={emoji} set="apple" size={24} />
+                <Emoji emoji={emoji.name} set="apple" size={24} />
               </Button>
             }
             handleOpen={handleDropOpen}
           >
-            <EmojiWidget selectedEmoji={emoji} onChange={handleChangeEmoji} />
+            <EmojiWidget selectedEmoji={emoji.name} onChange={handleChangeEmoji} />
           </Drop>
         </SettingsBox.Group>
 

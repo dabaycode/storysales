@@ -1,5 +1,6 @@
 import { createAsyncThunk, createSlice, PayloadAction } from '@reduxjs/toolkit';
 import { API } from '@services';
+import { nanoid } from 'nanoid';
 import { State, Message } from './types';
 
 const initialState: State = {
@@ -13,12 +14,18 @@ export const informSlice = createSlice({
     init: (state, action: PayloadAction<State>) => {
       state = action.payload;
     },
-    addMessage: (state, action: PayloadAction<Message>) => {
-      state.messages.push(action.payload);
+    updateMessage: (state, action: PayloadAction<any>) => {
+      state.messages = state.messages.map((item) =>
+        item.id === action.payload.id ? { ...item, ...action.payload } : item
+      );
     },
-    removeMessage: (state, action: PayloadAction<number>) => {
-      const index = action.payload;
-      state.messages.splice(index, 1);
+    addMessage: (state, action: PayloadAction<Message>) => {
+      const newMessage = { ...action.payload, id: action.payload.id || nanoid(6) };
+      state.messages.push(newMessage);
+    },
+    removeMessage: (state, action: PayloadAction<string>) => {
+      const findIndex = state.messages.findIndex(({ id }) => id === action.payload);
+      state.messages.splice(findIndex, 1);
     }
   }
 });

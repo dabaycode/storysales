@@ -21,12 +21,17 @@ $header-h: 58;
     width: 100%;
     padding-right: 240px;
     position: relative;
-  }
 
-  &__header {
+
+    &_noStories {
+      padding-right: 0;
+    }
   }
 
   &__sidebar {
+    &_noStories {
+      width: 0;
+    }
   }
 
   &__settings {
@@ -54,6 +59,10 @@ $header-h: 58;
 
     &_pickerOpen {
       width: 500px;
+    }
+
+    &_noStories {
+      width: 0;
     }
   }
 

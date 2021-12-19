@@ -6,10 +6,17 @@ import {
   SettingsInput,
   SettingsSlider
 } from '@features/stories/editorSettings/components';
+import { RootState, useAppDispatch } from '@store';
+import { informSlice } from '@features/inform';
 import { getChangedOpacityColor, getOpacityFromColor } from '@modules/EditorModule/utils';
+import { onUploadProgress } from '@features/inform/utils';
+import { fetchUpdateStoryWidgetBackground } from '@features/stories/storiesSlice';
+import { BackgroundBlob, BackgroundType } from '@features/stories/types';
+import { nanoid } from 'nanoid';
 import { Icon } from '@components';
 
 type Props = {
+  id: string;
   onChange(params: ShapeWidgetParamsType): void;
   onChangePosition(params: WidgetPositionType): void;
   position: WidgetPositionType;
@@ -17,7 +24,38 @@ type Props = {
 };
 
 export const EllipseWidgetSettings: React.FC<Props> = (props) => {
-  const { params, position, onChange, onChangePosition } = props;
+  const { id, params, position, onChange, onChangePosition } = props;
+
+  const dispatch = useAppDispatch();
+
+  const handleChangeBackground = (background: BackgroundBlob | BackgroundType) => {
+    if (background.type === 'video' || background.type === 'image') {
+      const newModalId = nanoid(6);
+
+      dispatch(
+        informSlice.actions.addMessage({
+          id: newModalId,
+          type: 'progress',
+          // @ts-ignoresss
+          text: background.value.name
+        })
+      );
+
+      dispatch(
+        fetchUpdateStoryWidgetBackground({
+          widgetId: id,
+          background: background as BackgroundBlob,
+          onUploadProgress: onUploadProgress(dispatch),
+          modalProgressId: newModalId
+        })
+      );
+    } else {
+      onChange({
+        ...params,
+        fillColor: background as BackgroundType
+      });
+    }
+  };
 
   const handleChange = (field: string) => (value: any) => {
     onChange({
@@ -125,7 +163,7 @@ export const EllipseWidgetSettings: React.FC<Props> = (props) => {
       <SettingsBox.Group title="FILL">
         <SettingsBox.Field>
           <ControlGroup sub>
-            <ColorPicker value={params.fillColor} onChange={handleChange('fillColor')} />
+            <ColorPicker value={params.fillColor} onChange={handleChangeBackground} />
             <SettingsInput
               icon={<DropIcon />}
               type="number"

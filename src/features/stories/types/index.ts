@@ -17,9 +17,10 @@ export * from './StoriesState';
 
 type ColorValue = { type: 'color'; value: string };
 type GradientValue = { type: 'gradient'; value: string[] };
-type ImageValue = { type: 'image'; value: string };
+type BackgrounValue = { type: 'image' | 'video'; value: string };
 
-export type BackgroundType = GradientValue | ColorValue | ImageValue;
+export type BackgroundBlob = { type: 'image' | 'video'; value: Blob };
+export type BackgroundType = GradientValue | ColorValue | BackgrounValue;
 export type BorderType = GradientValue | ColorValue;
 
 // eslint-disable-next-line no-shadow

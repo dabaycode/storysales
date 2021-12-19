@@ -55,7 +55,12 @@ export const EditorWidgetsTab = () => {
         })}
       >
         <SliderWidget
-          params={{ color: 'white', emoji: 'smile', value: 50, text: 'How are you?' }}
+          params={{
+            color: 'white',
+            emoji: { name: 'smile', unicode: '1f604' },
+            value: 50,
+            text: 'How are you?'
+          }}
           onChange={() => {}}
           onChangeParams={() => {}}
         />
@@ -124,7 +129,11 @@ export const EditorWidgetsTab = () => {
         <EmojiReactionWidgetControl
           params={{
             color: 'white',
-            emoji: ['smile', 'thumbsup', 'fire']
+            emoji: [
+              { name: 'smile', unicode: '1f604' },
+              { name: 'thumbsup', unicode: '1f44d' },
+              { name: 'fire', unicode: '1f525' }
+            ]
           }}
         />
       </WidgetItem>

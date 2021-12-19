@@ -28,7 +28,7 @@ export const SliderWidgetControl = ({
       {text}
     </div>
     <div className={cn(`${CLASS_NAME}__slider`)}>
-      <SliderStatic emoji={emoji} />
+      <SliderStatic emoji={emoji.name} />
     </div>
   </div>
 );

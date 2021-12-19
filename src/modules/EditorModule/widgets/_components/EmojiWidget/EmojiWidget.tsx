@@ -24,6 +24,7 @@ export const EmojiWidget = memo(({ selectedEmoji, onChange }: PropsType) => {
       <div className={cn(`${CLASS_NAME}__emoji`)}>
         <Picker
           emoji={selectedEmoji}
+          native
           set="apple"
           theme="dark"
           title="Pick your emoji…"

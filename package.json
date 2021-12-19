@@ -92,7 +92,6 @@
     "typeface-open-sans": "^1.1.13",
     "typeface-roboto": "^1.1.13",
     "typescript": "4.2.2",
-    "uuid": "^8.3.2",
     "web-vitals": "1.1.0"
   },
   "devDependencies": {
@@ -112,7 +111,6 @@
     "@types/react-slider": "1.1.1",
     "@types/redux-form": "^8.3.2",
     "@types/rgb-hex": "^3.0.0",
-    "@types/uuid": "^8.3.1",
     "customize-cra": "1.0.0",
     "eslint": "7.21.0",
     "eslint-config-airbnb": "18.2.1",

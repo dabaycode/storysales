@@ -1,8 +1,9 @@
-import React, { useMemo } from 'react';
+import React, { useState, useEffect } from 'react';
 import block from 'bem-cn';
 import './StoryPreview.scss';
 import { Story } from '@features';
 import { renderBackgroundStyles } from '@modules/EditorModule/utils';
+import { StoryVideoBackground } from '@features/stories/components';
 import { renderWidgetControl } from '../../utils';
 import { StoryObjectType, WidgetPositionLimitsType } from '../../types';
 import { WidgetPositionLimits } from '../../consts';
@@ -17,6 +18,13 @@ interface Props {
 
 const StoryPreview: React.FC<Props> = (props) => {
   const { story, dashboardVariant, className } = props;
+  const [isVideoLoading, setVideoLoading] = useState(false);
+
+  useEffect(() => {
+    if (story.background.type === 'video') {
+      setVideoLoading(true);
+    }
+  }, [story.background.type]);
 
   return (
     <div
@@ -43,6 +51,16 @@ const StoryPreview: React.FC<Props> = (props) => {
           </div>
         );
       })}
+
+      {story.background.type === 'video' && (
+        <StoryVideoBackground
+          isLoading={isVideoLoading}
+          src={story.background.value}
+          onLoadEnd={() => {
+            setVideoLoading(false);
+          }}
+        />
+      )}
     </div>
   );
 };

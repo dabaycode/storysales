@@ -1,5 +1,5 @@
 import axios from 'axios';
-import { v4 as uuidv4 } from 'uuid';
+import { nanoid } from 'nanoid';
 import { Story } from '@features';
 import { Auth } from '@utils';
 
@@ -196,15 +196,31 @@ export const API = {
     }
   },
   storage: {
-    create(params: { file: Blob | null }) {
+    create(params: {
+      file: Blob | null;
+      onUploadProgress?: (value: number, modalProgressId?: string) => void;
+      modalProgressId?: string;
+    }) {
       const formData = new FormData();
 
-      formData.append('file', params.file as Blob, `${uuidv4()}.png`);
+      if (params.file) {
+        // @ts-ignore
+        const ext = params.file.name.split('.').pop();
+        formData.append('file', params.file as Blob, `${nanoid()}.${ext}`);
+      }
 
       return axios({
         method: 'post',
         url: `/storages`,
-        data: formData
+        data: formData,
+        onUploadProgress(progressEvent) {
+          if (params.onUploadProgress) {
+            params.onUploadProgress(
+              Math.round((progressEvent.loaded / progressEvent.total) * 100),
+              params.modalProgressId
+            );
+          }
+        }
       });
     }
   }

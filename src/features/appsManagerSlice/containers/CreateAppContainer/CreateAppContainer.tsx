@@ -2,7 +2,7 @@ import React from 'react';
 import block from 'bem-cn';
 import './CreateAppContainer.scss';
 import { useSelector } from 'react-redux';
-import { v4 as uuidv4 } from 'uuid';
+import { nanoid } from 'nanoid';
 import { FormGroup, Input, FormLabel, Accordion } from '@components';
 import {
   FreshModal,
@@ -30,7 +30,7 @@ const initFormState: FormState = {
   name: '',
   android: null,
   ios: null,
-  sdkToken: uuidv4()
+  sdkToken: nanoid()
 };
 
 export const CreateAppContainer: React.FunctionComponent<Props> = (props) => {
@@ -42,7 +42,7 @@ export const CreateAppContainer: React.FunctionComponent<Props> = (props) => {
 
   React.useEffect(() => {
     setOpenModal(isOpen);
-    setFormState((prevState) => ({ ...prevState, sdkToken: uuidv4() }));
+    setFormState((prevState) => ({ ...prevState, sdkToken: nanoid() }));
   }, [isOpen]);
 
   React.useEffect(() => {

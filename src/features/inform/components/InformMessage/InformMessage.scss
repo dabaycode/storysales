@@ -51,6 +51,14 @@
     line-height: 20px;
     color: map-get($fresh-theme-colors, 'grey');
     margin: 0;
+
+    &_marginBottom {
+      margin-bottom: 8px;
+    }
+
+    &_small {
+      font-size: 12px;
+    }
   }
   
   &__titleContainer {
@@ -61,6 +69,25 @@
 
   &__icon {
     margin-right: 15px;
+  }
+
+  &__progressBar {
+    width: 100%;
+    height: 8px;
+    border-radius: 12px;
+    background: map-get($fresh-theme-colors, 'grey-background');
+    display: flex;
+    align-items: center;
+    padding: 0 2px;
+  }
+
+  &__progressBarLine {
+    width: 0;
+    height: 8px;
+    display: block;
+    border-radius: 12px;
+    background-color: map-get($fresh-theme-colors, 'pink');
+    transition: 0.225s ease all;
   }
 }
 @keyframes toTop {
