@@ -31,7 +31,7 @@ const StoryPreview: React.FC<Props> = (props) => {
       className={`${b({ dashboardVariant })} ${className || ''}`}
       style={{ background: renderBackgroundStyles(story.background) }}
     >
-      {story.widgets.map((widget) => {
+      {story.widgets.map((widget, index) => {
         const positionLimits = WidgetPositionLimits[
           widget.content.type
         ] as WidgetPositionLimitsType;
@@ -44,7 +44,8 @@ const StoryPreview: React.FC<Props> = (props) => {
               height: positionLimits.isAutoHeight ? 'auto' : `${widget.position.height}px`,
               left: `${widget.position.x}px`,
               top: `${widget.position.y}px`,
-              transform: `rotate(${widget.position.rotate}deg)`
+              transform: `rotate(${widget.position.rotate}deg)`,
+              zIndex: index + 3
             }}
           >
             {renderWidgetControl(widget.content)}
