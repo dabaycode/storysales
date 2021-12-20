@@ -5,6 +5,10 @@ import { useHistory, useParams } from 'react-router-dom';
 import { RootState, useAppDispatch } from '@store';
 import { API } from '@services';
 import { DateTime } from 'luxon';
+import { informSlice } from '@features';
+import { BackgroundBlob } from '@features/stories/types';
+import { nanoid } from 'nanoid';
+import { onUploadProgress } from '@features/inform/utils';
 import { Icon, CropImageModal, DropArea, CropProps } from '@components';
 import { fetchCreateStory } from '../../storiesSlice';
 import './AddStory.scss';
@@ -22,9 +26,11 @@ const AddStory: React.FC<Props> = (props) => {
   const state = useSelector((store: RootState) => store.stories);
   const { appId, groupId } = useParams<{ appId: string; groupId: string }>();
   const dispatch = useAppDispatch();
-  const imageInputRef = React.useRef<HTMLInputElement | null>(null);
-  const imageFiles = React.useRef<File[] | FileList | null>(null);
-  const [imageDataUrl, setImageDataUrl] = React.useState<string | ArrayBuffer | null>(null);
+
+  const fileInputRef = React.useRef<HTMLInputElement | null>(null);
+
+  const MAX_FILE_SIZE_KB = 50000;
+  const KB_IN_MB = 1024;
 
   const handleCreateStory = () => {
     dispatch(
@@ -66,56 +72,70 @@ const AddStory: React.FC<Props> = (props) => {
     }
   };
 
-  const handleCreateStoryByImage = async (params: CropProps) => {
-    const { data } = await API.storage.create({ file: params.blob });
+  const handleCreateStoryByImage = async (background: BackgroundBlob) => {
+    if (background.type === 'video' || background.type === 'image') {
+      const newModalId = nanoid(6);
 
-    if (data && data.data && !data.error) {
       dispatch(
-        fetchCreateStory({
-          appId,
-          groupId,
-          story: {
-            id: 'id',
-            widgets: [],
-            createdAt: DateTime.now().toSQL(),
-            status: StoryStatus.DRAFT,
-            position: Object.values(state.stories).length + 1,
-            background: { type: 'image', value: data.data.file_url }
-          }
+        informSlice.actions.addMessage({
+          id: newModalId,
+          type: 'progress',
+          // @ts-ignore
+          text: background.value.name
         })
       );
-      setOpen(false);
-    }
-  };
 
-  const handleCloseCropImageModal = () => {
-    setOpen(false);
-  };
+      const { data } = await API.storage.create({
+        file: background.value,
+        onUploadProgress: onUploadProgress(dispatch),
+        modalProgressId: newModalId
+      });
 
-  const handleImageInputChange = () => {
-    if (imageInputRef.current) {
-      const files = imageInputRef.current.files;
-
-      if (files && files.length) {
-        imageFiles.current = files;
-
-        const reader = new FileReader();
-
-        reader.readAsDataURL(files[0]);
-
-        reader.onload = () => {
-          setImageDataUrl(reader.result);
-          setOpen(true);
-        };
-
-        imageInputRef.current.value = '';
+      if (data && data.data && !data.error) {
+        dispatch(
+          fetchCreateStory({
+            appId,
+            groupId,
+            story: {
+              id: 'id',
+              widgets: [],
+              createdAt: DateTime.now().toSQL(),
+              status: StoryStatus.DRAFT,
+              position: Object.values(state.stories).length + 1,
+              background: { type: background.type, value: data.data.file_url }
+            }
+          })
+        );
       }
     }
   };
 
   const handleClickImageInput = () => {
-    if (imageInputRef.current) {
-      imageInputRef.current.click();
+    if (fileInputRef.current) {
+      fileInputRef.current.click();
+    }
+  };
+
+  const inputChangeHandler = () => {
+    if (fileInputRef.current) {
+      const files = fileInputRef.current.files;
+
+      if (files && files.length) {
+        if (files[0] && files[0].size / KB_IN_MB > MAX_FILE_SIZE_KB) {
+          dispatch(
+            informSlice.actions.addMessage({
+              type: 'warn',
+              text: 'File size must not exceed 50MB.'
+            })
+          );
+        } else if (files[0].type.includes('image')) {
+          handleCreateStoryByImage({ type: 'image', value: files[0] });
+        } else if (files[0].type.includes('video')) {
+          handleCreateStoryByImage({ type: 'video', value: files[0] });
+        }
+
+        fileInputRef.current.value = '';
+      }
     }
   };
 
@@ -143,25 +163,16 @@ const AddStory: React.FC<Props> = (props) => {
           <button className={b('button')} onClick={handleClickImageInput}>
             <Icon className={b('btn-icon').toString()} name="image" variant="editor" />
             <input
-              accept="image/jpeg,image/png,image/gif,image/webp"
+              accept="image/jpeg,image/png,image/gif,image/webp,video/mp4,video/x-m4v,video/webm,video/ogg,video/ogv,video/avi"
               hidden
-              ref={imageInputRef}
+              ref={fileInputRef}
               type="file"
-              onChange={handleImageInputChange}
+              onChange={inputChangeHandler}
             />
             Upload image
           </button>
         </div>
       </button>
-      <CropImageModal
-        aspectRatio={390 / 694}
-        height={694}
-        image={imageDataUrl}
-        isOpen={isOpen}
-        width={390}
-        onClose={handleCloseCropImageModal}
-        onCrop={handleCreateStoryByImage}
-      />
     </>
   );
 };
