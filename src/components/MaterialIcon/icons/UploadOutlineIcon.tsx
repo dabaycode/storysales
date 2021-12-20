@@ -2,15 +2,24 @@ import React from 'react';
 
 type PropsType = {
   color?: string;
+  gradient?: any;
+  gradientId?: string;
 };
 
-export const UploadOutlineIcon = ({ color = '#fff' }: PropsType) => (
+export const UploadOutlineIcon = ({ color = '#fff', gradient, gradientId }: PropsType) => (
   <svg height="24" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+    {gradient && <defs>{gradient}</defs>}
     <g data-name="Layer 2">
       <g data-name="upload">
-        <rect fill={color} height="24" opacity="0" transform="rotate(180 12 12)" width="24" />
         <rect
-          fill={color}
+          fill={gradient ? `url(#${gradientId})` : color}
+          height="24"
+          opacity="0"
+          transform="rotate(180 12 12)"
+          width="24"
+        />
+        <rect
+          fill={gradient ? `url(#${gradientId})` : color}
           height="2"
           rx="1"
           ry="1"
@@ -20,7 +29,7 @@ export const UploadOutlineIcon = ({ color = '#fff' }: PropsType) => (
           y="4"
         />
         <rect
-          fill={color}
+          fill={gradient ? `url(#${gradientId})` : color}
           height="2"
           rx="1"
           ry="1"
@@ -30,7 +39,7 @@ export const UploadOutlineIcon = ({ color = '#fff' }: PropsType) => (
           y="5"
         />
         <rect
-          fill={color}
+          fill={gradient ? `url(#${gradientId})` : color}
           height="2"
           rx="1"
           ry="1"
@@ -41,9 +50,12 @@ export const UploadOutlineIcon = ({ color = '#fff' }: PropsType) => (
         />
         <path
           d="M8 14a1 1 0 0 1-.8-.4 1 1 0 0 1 .2-1.4l4-3a1 1 0 0 1 1.18 0l4 2.82a1 1 0 0 1 .24 1.39 1 1 0 0 1-1.4.24L12 11.24 8.6 13.8a1 1 0 0 1-.6.2z"
-          fill={color}
+          fill={gradient ? `url(#${gradientId})` : color}
         />
-        <path d="M12 21a1 1 0 0 1-1-1v-8a1 1 0 0 1 2 0v8a1 1 0 0 1-1 1z" fill={color} />
+        <path
+          d="M12 21a1 1 0 0 1-1-1v-8a1 1 0 0 1 2 0v8a1 1 0 0 1-1 1z"
+          fill={gradient ? `url(#${gradientId})` : color}
+        />
       </g>
     </g>
   </svg>

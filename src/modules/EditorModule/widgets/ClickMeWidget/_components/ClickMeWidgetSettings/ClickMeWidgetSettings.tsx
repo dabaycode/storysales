@@ -190,7 +190,7 @@ export const ClickMeWidgetSettings = React.memo((props: ClickMeWidgetSettingsPro
         </SettingsBox.Field>
         <SettingsBox.Field>
           <ControlGroup sub>
-            <ColorPicker onlyColor value={params.color} onChange={handleChange('color')} />
+            <ColorPicker value={params.color} withoutImage onChange={handleChange('color')} />
             <SettingsInput
               icon={<DropIcon />}
               max={100}
