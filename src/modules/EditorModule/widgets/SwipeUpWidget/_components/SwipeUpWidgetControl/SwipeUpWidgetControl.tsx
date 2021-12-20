@@ -24,7 +24,11 @@ export const SwipeUpWidgetControl = ({ params }: PropsType) => (
     }}
   >
     <div className={b('icon')}>
-      <MaterialIcon color={renderBackgroundStyles(params.color)} name={params.icon.name} />
+      <MaterialIcon
+        background={params.color}
+        color={renderBackgroundStyles(params.color)}
+        name={params.icon.name}
+      />
     </div>
     {params.text}
   </div>

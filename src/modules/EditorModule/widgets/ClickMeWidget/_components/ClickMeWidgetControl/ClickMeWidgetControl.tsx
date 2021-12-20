@@ -50,6 +50,7 @@ export const ClickMeWidgetControl: React.FunctionComponent<Props> = (props) => {
       >
         {hasIcon ? (
           <MaterialIcon
+            background={color}
             className={b('icon').toString()}
             color={renderBackgroundStyles(color)}
             name={icon.name}
