@@ -1,20 +1,21 @@
-import { StoryObjectType, WidgetPositionType } from './types';
+import { StoryObjectType } from './types';
 
 export const WidgetPositionLimits = {
   [StoryObjectType.CHOOSE_ANSWER]: {
     minWidth: 196,
     maxWidth: 370,
+    minHeight: 100,
     isAutoHeight: true,
     isResizableX: true,
-    isResizableY: false,
+    isResizableY: true,
     isRotatable: true
   },
   [StoryObjectType.CLICK_ME]: {
     minWidth: 196,
     maxWidth: 370,
+    minHeight: 50,
     isResizableX: true,
-    isResizableY: false,
-    isAutoHeight: true,
+    isResizableY: true,
     isRotatable: true
   },
   [StoryObjectType.ELLIPSE]: {
@@ -23,18 +24,22 @@ export const WidgetPositionLimits = {
     isRotatable: true
   },
   [StoryObjectType.EMOJI_REACTION]: {
-    minWidth: 50,
-    isAutoWidth: true,
+    minHeight: 70,
+    minWidth: 70,
+    maxHeight: 130,
     isResizableX: false,
-    isResizableY: false,
+    isResizableY: true,
     isRotatable: true
   },
   [StoryObjectType.QUESTION]: {
     minWidth: 196,
     maxWidth: 370,
-    isAutoHeight: true,
+    minHeight: 90,
+    maxHeight: 169,
+    ratioIndex: 2.18,
+    keepRatio: true,
     isResizableX: true,
-    isResizableY: false,
+    isResizableY: true,
     isRotatable: true
   },
   [StoryObjectType.RECTANGLE]: {
@@ -45,22 +50,31 @@ export const WidgetPositionLimits = {
   [StoryObjectType.SLIDER]: {
     minWidth: 196,
     maxWidth: 370,
-    isAutoHeight: true,
+    minHeight: 100,
+    maxHeight: 189,
+    keepRatio: true,
+    ratioIndex: 1.96,
     isResizableX: true,
-    isResizableY: false,
+    isResizableY: true,
     isRotatable: true
   },
   [StoryObjectType.SWIPE_UP]: {
-    isResizableX: false,
-    isResizableY: false,
+    minWidth: 100,
+    maxWidth: 370,
+    isResizableX: true,
+    isResizableY: true,
+    isAutoHeight: true,
     isRotatable: true
   },
   [StoryObjectType.TALK_ABOUT]: {
     minWidth: 196,
     maxWidth: 370,
-    isAutoHeight: true,
+    minHeight: 127,
+    maxHeight: 240,
+    keepRatio: true,
+    ratioIndex: 1.54,
     isResizableX: true,
-    isResizableY: false,
+    isResizableY: true,
     isRotatable: true
   },
   [StoryObjectType.TEXT]: {
@@ -71,13 +85,18 @@ export const WidgetPositionLimits = {
   },
   [StoryObjectType.TIMER]: {
     minWidth: 196,
+    minHeight: 100,
+    maxHeight: 189,
     maxWidth: 370,
-    isAutoHeight: true,
+    keepRatio: true,
+    ratioIndex: 1.96,
     isResizableX: true,
-    isResizableY: false,
+    isResizableY: true,
     isRotatable: true
   },
   [StoryObjectType.GIPHY]: {
+    minWidth: 20,
+    minHeight: 20,
     isResizableX: true,
     isResizableY: true,
     isRotatable: true

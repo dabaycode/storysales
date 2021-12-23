@@ -8,6 +8,18 @@
   box-shadow: 0 0 4px rgba(0, 0, 0, 0.15);
   border-radius: 50px;
   padding: 14px 11px;
+  justify-content: center;
+  position: relative;
+
+  &::after {
+    content: "";
+    display: block;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+  }
 
   @each $name, $color in $theme-colors {
     &_color_#{$name} {

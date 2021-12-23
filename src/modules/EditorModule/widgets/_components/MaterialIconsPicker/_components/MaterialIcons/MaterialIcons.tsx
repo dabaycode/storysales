@@ -19,7 +19,7 @@ export const MaterialIcons = memo(({ value, onChange }: PropsType) => {
     <div className={cn(CLASS_NAME)}>
       {icons.map((key) => (
         <div className={cn(`${CLASS_NAME}__icon`)}>
-          <MaterialIcon key={key} name={key} onClick={onChange} />
+          <MaterialIcon key={key} name={key} size={24} onClick={onChange} />
         </div>
       ))}
     </div>

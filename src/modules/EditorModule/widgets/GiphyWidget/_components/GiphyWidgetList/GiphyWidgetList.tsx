@@ -5,6 +5,7 @@ import { IGif } from '@giphy/js-types';
 import './GiphyWidgetList.scss';
 import { useAppDispatch } from '@store';
 import { storiesSlice, StoryObjectType } from '@features';
+import { WidgetPositionLimits } from '@features/stories/consts';
 import { nanoid } from 'nanoid';
 
 const b = block('GiphyWidgetList');
@@ -26,6 +27,7 @@ const GiphyWidgetListComponent: React.FunctionComponent<Props> = (props) => {
           height: 100,
           rotate: 0
         },
+        positionLimits: WidgetPositionLimits[StoryObjectType.GIPHY],
         content: {
           type: StoryObjectType.GIPHY,
           params: {

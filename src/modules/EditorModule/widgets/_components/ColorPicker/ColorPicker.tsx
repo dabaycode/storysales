@@ -16,8 +16,8 @@ const b = block('ColorPicker');
 
 type ColorValue = { type: 'color'; value: string };
 type GradientValue = { type: 'gradient'; value: string[] };
-type ImageValue = { type: 'image'; value: string };
-type VideoValue = { type: 'video'; value: string };
+type ImageValue = { type: 'image'; value: string; fileId?: string };
+type VideoValue = { type: 'video'; value: string; fileId?: string };
 
 export type BackgroundType = GradientValue | ColorValue | ImageValue | VideoValue;
 

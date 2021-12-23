@@ -9,6 +9,10 @@
   color: #AFAFAF;
   padding: 0 12px;
 
+  &_grow {
+    flex-grow: 1;
+  }
+
   &_disabled &__prefix,
   &_disabled &__postfix,
   &_disabled &__input {
@@ -31,7 +35,7 @@
 
   &__icon {
     display: flex;
-    margin-right: 6px;
+    margin-right: 10px;
 
     & svg {
       width: 14px;

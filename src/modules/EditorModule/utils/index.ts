@@ -1,6 +1,12 @@
 import hexToRgba from 'hex-to-rgba';
 import rgb2hex from 'rgb2hex';
-import { BorderType, BackgroundType } from '@features';
+import {
+  BorderType,
+  BackgroundType,
+  WidgetPositionType,
+  WidgetPositionLimitsType,
+  ElementSizeType
+} from '@features';
 import React, { memo } from 'react';
 import parseColor from 'parse-color';
 
@@ -119,3 +125,21 @@ export function renderTextBackgroundStyles({
       };
   }
 }
+
+export const calculateElementSize = (
+  position: WidgetPositionType,
+  positionLimits: WidgetPositionLimitsType,
+  elementSize: number
+) =>
+  positionLimits.minWidth
+    ? Math.round((elementSize * +position.width) / positionLimits?.minWidth)
+    : elementSize;
+
+export const calculateElementSizeByHeight = (
+  position: WidgetPositionType,
+  positionLimits: WidgetPositionLimitsType,
+  elementSize: number
+) =>
+  positionLimits.minHeight
+    ? Math.round((elementSize * position.height) / positionLimits?.minHeight)
+    : elementSize;

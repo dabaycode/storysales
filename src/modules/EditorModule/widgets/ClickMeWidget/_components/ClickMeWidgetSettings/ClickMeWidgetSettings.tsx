@@ -19,18 +19,22 @@ import {
   SettingsInput
 } from '@features/stories/editorSettings/components';
 import { WidgetPositionType, WidgetPositionLimitsType } from '@features';
-import { FONT_FAMILIES, FONT_STYLES } from '@features/stories/editorSettings/constants';
+import {
+  FONT_FAMILIES,
+  FONT_STYLES,
+  FONT_SIZE_LIMITS
+} from '@features/stories/editorSettings/constants';
 import { getChangedOpacityColor, getOpacityFromColor } from '@modules/EditorModule/utils';
-import { Icon } from '@components';
+import { Icon, IconResize } from '@components';
 import { useElementSize } from '@hooks';
 import { ClickMeWidgetParamsType } from '../../_types';
 import './ClickMeWidgetSettings.scss';
 
 export interface ClickMeWidgetSettingsProps {
   id: string;
-  positionLimits: WidgetPositionLimitsType;
   params: ClickMeWidgetParamsType;
   position: WidgetPositionType;
+  positionLimits: WidgetPositionLimitsType;
   onChangePosition(params: WidgetPositionType): void;
   onChange(params: ClickMeWidgetParamsType): void;
 }
@@ -56,10 +60,26 @@ export const ClickMeWidgetSettings = React.memo((props: ClickMeWidgetSettingsPro
   };
 
   const handleChangePosition = (field: string) => (value: any) => {
-    onChangePosition({
-      ...position,
-      [field]: value
-    });
+    if (positionLimits.keepRatio && positionLimits.ratioIndex) {
+      if (field === 'width') {
+        onChangePosition({
+          ...position,
+          width: value,
+          height: Math.round(value / positionLimits.ratioIndex)
+        });
+      } else if (field === 'height') {
+        onChangePosition({
+          ...position,
+          width: Math.round(value * positionLimits.ratioIndex),
+          height: value
+        });
+      }
+    } else {
+      onChangePosition({
+        ...position,
+        [field]: value
+      });
+    }
   };
 
   const handleChangeOpacity = (fieldName: 'backgroundColor' | 'color' | 'borderColor') => (
@@ -119,7 +139,7 @@ export const ClickMeWidgetSettings = React.memo((props: ClickMeWidgetSettingsPro
           </ControlGroup>
         </SettingsBox.Field>
         <SettingsBox.Field>
-          <ControlGroup lock>
+          <ControlGroup>
             <SettingsInput
               max={positionLimits.maxWidth}
               min={positionLimits.minWidth}
@@ -130,7 +150,7 @@ export const ClickMeWidgetSettings = React.memo((props: ClickMeWidgetSettingsPro
               onChange={handleChangePosition('width')}
             />
             <SettingsInput
-              disabled
+              min={positionLimits.minHeight}
               postfix="px"
               prefix="H"
               type="number"
@@ -155,6 +175,19 @@ export const ClickMeWidgetSettings = React.memo((props: ClickMeWidgetSettingsPro
             onChange={handleChange('borderRadius')}
           />
         </SettingsBox.Field>
+      </SettingsBox.Group>
+
+      <SettingsBox.Group title="Button color">
+        <ControlGroup sub>
+          <ColorPicker value={params.backgroundColor} onChange={handleChange('backgroundColor')} />
+          <SettingsInput
+            icon={<DropIcon />}
+            max={100}
+            type="number"
+            value={backgroundOpacity}
+            onChange={handleChangeOpacity('backgroundColor')}
+          />
+        </ControlGroup>
       </SettingsBox.Group>
 
       <SettingsBox.Group title="Button text">
@@ -182,6 +215,8 @@ export const ClickMeWidgetSettings = React.memo((props: ClickMeWidgetSettingsPro
             />
             <SettingsInput
               icon={<FontSizeIcon />}
+              max={FONT_SIZE_LIMITS.max}
+              min={FONT_SIZE_LIMITS.min}
               type="number"
               value={params.fontSize}
               onChange={handleChange('fontSize')}
@@ -200,19 +235,6 @@ export const ClickMeWidgetSettings = React.memo((props: ClickMeWidgetSettingsPro
             />
           </ControlGroup>
         </SettingsBox.Field>
-      </SettingsBox.Group>
-
-      <SettingsBox.Group title="Button color">
-        <ControlGroup sub>
-          <ColorPicker value={params.backgroundColor} onChange={handleChange('backgroundColor')} />
-          <SettingsInput
-            icon={<DropIcon />}
-            max={100}
-            type="number"
-            value={backgroundOpacity}
-            onChange={handleChangeOpacity('backgroundColor')}
-          />
-        </ControlGroup>
       </SettingsBox.Group>
 
       <SettingsBox.SwitchableGroup
@@ -247,7 +269,21 @@ export const ClickMeWidgetSettings = React.memo((props: ClickMeWidgetSettingsPro
         title="Icon"
         onToggle={handleChangeIcon}
       >
-        <MaterialIconsPicker value={params.icon} onChange={handleChange('icon')} />
+        <ControlGroup>
+          <MaterialIconsPicker type="group" value={params.icon} onChange={handleChange('icon')} />
+          <SettingsInput
+            grow
+            icon={<IconResize />}
+            max={200}
+            min={10}
+            postfix="px"
+            type="number"
+            value={params.iconSize}
+            onChange={handleChange('iconSize')}
+          />
+        </ControlGroup>
+
+        {/* <MaterialIconsPicker value={params.icon} onChange={handleChange('icon')} /> */}
       </SettingsBox.SwitchableGroup>
 
       <SettingsBox.Group title="Link">

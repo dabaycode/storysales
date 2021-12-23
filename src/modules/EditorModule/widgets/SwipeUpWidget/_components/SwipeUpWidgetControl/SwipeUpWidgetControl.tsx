@@ -28,9 +28,10 @@ export const SwipeUpWidgetControl = ({ params }: PropsType) => (
         background={params.color}
         color={renderBackgroundStyles(params.color)}
         name={params.icon.name}
+        size={params.iconSize}
       />
     </div>
-    {params.text}
+    <span className={b('text')}>{params.text}</span>
   </div>
 );
 

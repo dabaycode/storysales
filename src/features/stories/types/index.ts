@@ -17,7 +17,7 @@ export * from './StoriesState';
 
 type ColorValue = { type: 'color'; value: string };
 type GradientValue = { type: 'gradient'; value: string[] };
-type BackgrounValue = { type: 'image' | 'video'; value: string };
+type BackgrounValue = { type: 'image' | 'video'; value: string; fileId?: string };
 
 export type BackgroundBlob = { type: 'image' | 'video'; value: Blob };
 export type BackgroundType = GradientValue | ColorValue | BackgrounValue;
@@ -106,10 +106,15 @@ export interface GiphyState {
   params: GiphyWidgetParamsType;
 }
 
+export interface ElementSizeType {
+  width: number | string;
+  height: number | string;
+}
+
 export interface WidgetPositionType {
   x: number;
   y: number;
-  width: number;
+  width: number | string;
   height: number;
   rotate: number;
 }
@@ -125,6 +130,8 @@ export interface WidgetPositionLimitsType {
   maxHeight?: number;
   isAutoHeight?: boolean;
   isAutoWidth?: boolean;
+  keepRatio?: boolean;
+  ratioIndex?: number;
   isResizableX: boolean;
   isResizableY: boolean;
   isRotatable: boolean;

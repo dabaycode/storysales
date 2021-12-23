@@ -11,7 +11,7 @@ import {
   SettingsSelect,
   SettingsInput
 } from '@features/stories/editorSettings/components';
-import { WidgetPositionType } from '@features';
+import { WidgetPositionLimitsType, WidgetPositionType } from '@features';
 import { Drop } from '@custom';
 import { Icon } from '@components';
 import { useElementSize } from '@hooks';
@@ -24,12 +24,13 @@ interface Props {
   id: string;
   params: EmojiReactionWidgetParamsType;
   position: WidgetPositionType;
+  positionLimits: WidgetPositionLimitsType;
   onChange(params: EmojiReactionWidgetParamsType): void;
   onChangePosition(params: WidgetPositionType): void;
 }
 
 export const EmojiReactionWidgetSettings: React.FunctionComponent<Props> = (props) => {
-  const { id, params, position, onChangePosition, onChange } = props;
+  const { id, params, position, positionLimits, onChangePosition, onChange } = props;
 
   const elementSize = useElementSize(id, position);
 
@@ -68,14 +69,12 @@ export const EmojiReactionWidgetSettings: React.FunctionComponent<Props> = (prop
     },
     [dispatch]
   );
-
   const handleChangePosition = (field: string) => (value: any) => {
     onChangePosition({
       ...position,
       [field]: value
     });
   };
-
   useEffect(() => {
     dispatch(storiesSlice.actions.setIsPickerOpen(isEmojiOpen));
   }, [isEmojiOpen, dispatch]);
@@ -87,9 +86,10 @@ export const EmojiReactionWidgetSettings: React.FunctionComponent<Props> = (prop
   const handleChangeEmoji = (i: number) => (newEmoji: EmojiData) => {
     onChange({
       ...params,
+      // @ts-ignore
       emoji: params.emoji.map((emoji, index) =>
         // @ts-ignore
-        index === i ? { name: newEmoji.name, unicode: newEmoji.unified } : emoji
+        index === i ? { name: newEmoji.id, unicode: newEmoji.unified } : emoji
       )
     });
   };
@@ -126,7 +126,8 @@ export const EmojiReactionWidgetSettings: React.FunctionComponent<Props> = (prop
               onChange={handleChangePosition('width')}
             />
             <SettingsInput
-              disabled
+              max={positionLimits.maxHeight}
+              min={positionLimits.minHeight}
               postfix="px"
               prefix="H"
               type="number"

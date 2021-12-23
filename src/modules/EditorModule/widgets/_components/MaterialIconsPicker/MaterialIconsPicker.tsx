@@ -17,38 +17,44 @@ const DEFAUL_MATERIAL_ICON = {
 
 type PropsType = {
   value: MaterialIconValueType;
+  type?: 'single' | 'group';
   onChange: MaterialIconsPickerChangeType;
 };
 
-export const MaterialIconsPicker = memo(({ value = DEFAUL_MATERIAL_ICON, onChange }: PropsType) => {
-  const handleChange = useCallback(
-    (newValue) => {
-      onChange(newValue);
-    },
-    [onChange]
-  );
+export const MaterialIconsPicker = memo(
+  ({ value = DEFAUL_MATERIAL_ICON, type = 'single', onChange }: PropsType) => {
+    const handleChange = useCallback(
+      (newValue) => {
+        onChange(newValue);
+      },
+      [onChange]
+    );
 
-  const IconButton = useMemo(
-    () => (
-      <button className={cn(`${CLASS_NAME}__button`)} type="button">
-        <MaterialIcon color="#fff" name={value.name} />
-      </button>
-    ),
-    [value.name]
-  );
+    const IconButton = useMemo(
+      () => (
+        <button
+          className={cn(`${CLASS_NAME}__button`, `${CLASS_NAME}__button_${type}`)}
+          type="button"
+        >
+          <MaterialIcon color="#fff" name={value.name} size={18} />
+        </button>
+      ),
+      [value.name, type]
+    );
 
-  const dispatch = useAppDispatch();
+    const dispatch = useAppDispatch();
 
-  const handleDropOpen = useCallback(
-    (isOpen: boolean) => {
-      dispatch(storiesSlice.actions.setIsPickerOpen(isOpen));
-    },
-    [dispatch]
-  );
+    const handleDropOpen = useCallback(
+      (isOpen: boolean) => {
+        dispatch(storiesSlice.actions.setIsPickerOpen(isOpen));
+      },
+      [dispatch]
+    );
 
-  return (
-    <Drop control={IconButton} handleOpen={handleDropOpen}>
-      <MaterialIcons value={value} onChange={handleChange} />
-    </Drop>
-  );
-});
+    return (
+      <Drop control={IconButton} handleOpen={handleDropOpen}>
+        <MaterialIcons value={value} onChange={handleChange} />
+      </Drop>
+    );
+  }
+);

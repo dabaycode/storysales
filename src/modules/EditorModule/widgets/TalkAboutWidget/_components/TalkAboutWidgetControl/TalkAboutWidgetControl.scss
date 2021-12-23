@@ -2,14 +2,18 @@
 
 .TalkAboutWidgetControl {
   width: 100%;
+  height: 100%;
   display: flex;
   flex-direction: column;
   align-items: center;
+  justify-content: center;
   background: #FFFFFF;
   box-shadow: 0 0 4px rgba(0, 0, 0, 0.15);
   border-radius: 10px;
   padding: 12px;
-  margin-top: 20px;
+  padding-top: 30px;
+  flex-grow: 1;
+  // margin-top: 20px;
 
   @each $name, $color in $theme-colors {
     &_color_#{$name} {
@@ -18,10 +22,10 @@
   }
 
   &__text {
-    margin: 12px auto;
+    margin-bottom: 12px;
     font-weight: 500;
     font-size: 14px;
-    line-height: 17px;
+    line-height: 120%;
     text-align: center;
     color: #FFFFFF;
     word-break: break-word;
@@ -39,26 +43,45 @@
     border-radius: 8px;
     border: none;
     font-size: 16px;
-    line-height: 16px;
+    line-height: 100%;
+
 
     &::placeholder {
       color: #30303e;
-      font-size: 10px;
-      line-height: 16px;
+      font-size: 0.6em;
+      line-height: 100%;
+      vertical-align: middle;
     }
+  }
+
+  &__container {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
   }
 
   &__imageWrapper {
     width: 36px;
     height: 36px;
-    margin-top: -30px;
-    border-radius: 50px;
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    border-radius: 50%;
     border: 2px solid #FFFFFF;
     overflow: hidden;
+
   }
 
   &__image {
-    width: 32px;
-    height: 32px;
+    width: 100%;
+    height: 100%;
+  }
+
+  &__empty {
+    width: 100%;
+    height: 18px;
   }
 }

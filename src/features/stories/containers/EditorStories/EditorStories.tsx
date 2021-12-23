@@ -1,10 +1,9 @@
-import React from 'react';
+import React, { useEffect, useCallback } from 'react';
 import block from 'bem-cn';
 import Skeleton from 'react-loading-skeleton';
 import { ErrorBoundary } from 'react-error-boundary';
 import { useSelector } from 'react-redux';
 import { RootState, useAppDispatch } from '@store';
-import { useLocation } from 'react-router-dom';
 import { storiesSlice } from '../../storiesSlice';
 import AddStory from '../AddStory/AddStory';
 import StoryEditor from '../StoryEditor/StoryEditor';
@@ -17,7 +16,6 @@ const b = block('EditorStories');
 
 export const EditorStories: React.FC = () => {
   useFetchStories();
-  const location = useLocation<{ state: { story: string } }>();
   const dispatch = useAppDispatch();
   const stories = useSelector((store: RootState) => store.stories.stories);
   const state = useSelector((store: RootState) => store.stories);
@@ -26,6 +24,26 @@ export const EditorStories: React.FC = () => {
   const handleToggleStory = (id: string) => () => {
     dispatch(storiesSlice.actions.selectStory(id));
   };
+
+  const removeWidget = useCallback(
+    (event: KeyboardEvent) => {
+      if (
+        (event.code === 'Backspace' || event.code === 'Delete') &&
+        // @ts-ignore
+        event.target.localName !== 'input' &&
+        // @ts-ignore
+        event.target.localName !== 'textarea'
+      ) {
+        dispatch(storiesSlice.actions.removeStoryWidget());
+      }
+    },
+    [dispatch]
+  );
+
+  useEffect(() => {
+    document.addEventListener('keydown', removeWidget);
+    return () => document.removeEventListener('keydown', removeWidget);
+  }, [removeWidget]);
 
   if (Object.values(stories).length === 0 && state.status === 'pending') {
     return (

@@ -10,7 +10,11 @@ import {
   SettingsSlider,
   SettingsTextAlign
 } from '@features/stories/editorSettings/components';
-import { FONT_FAMILIES, FONT_STYLES } from '@features/stories/editorSettings/constants';
+import {
+  FONT_FAMILIES,
+  FONT_STYLES,
+  FONT_SIZE_LIMITS
+} from '@features/stories/editorSettings/constants';
 import { getChangedOpacityColor, getOpacityFromColor } from '@modules/EditorModule/utils';
 import { Icon } from '@components';
 import { useElementSize } from '@hooks';
@@ -152,6 +156,8 @@ export const TextWidgetSettings: React.FC<Props> = (props) => {
             />
             <SettingsInput
               icon={<FontSizeIcon />}
+              max={FONT_SIZE_LIMITS.max}
+              min={FONT_SIZE_LIMITS.min}
               type="number"
               value={params.fontSize}
               onChange={handleChange('fontSize')}

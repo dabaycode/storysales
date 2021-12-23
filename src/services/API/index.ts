@@ -62,12 +62,14 @@ export const API = {
       appId: string;
       name: string;
       image: File;
+      fileId?: string;
       startTime?: string;
       endTime?: string;
     }) {
       const reqParams = {
         app_id: params.appId,
         title: params.name,
+        file_id: params.fileId || '',
         image_url: params.image,
         start_time: params.startTime ? `${params.startTime}` : '',
         end_time: params.endTime ? `${params.endTime}` : '',
@@ -84,6 +86,7 @@ export const API = {
       const reqParams = {
         title: params.title,
         image_url: params.image,
+        file_id: params.fileId || '',
         start_time: params.startTime ? `${params.startTime}` : '',
         end_time: params.endTime ? `${params.endTime}` : '',
         active: params.active
@@ -120,7 +123,7 @@ export const API = {
         method: 'post',
         url: `/apps/${params.appId}/groups/${params.groupId}/stories`,
         data: {
-          background: 'string',
+          background: '',
           position: params.story?.position || 1,
           status: 'draft',
           story_data: {
@@ -204,8 +207,14 @@ export const API = {
       const formData = new FormData();
 
       if (params.file) {
+        let ext = 'png';
+
         // @ts-ignore
-        const ext = params.file.name.split('.').pop();
+        if (params.file.name) {
+          // @ts-ignore
+          ext = params.file.name.split('.').pop();
+        }
+
         formData.append('file', params.file as Blob, `${nanoid()}.${ext}`);
       }
 
@@ -221,6 +230,12 @@ export const API = {
             );
           }
         }
+      });
+    },
+    remove(params: { fileId: string }) {
+      return axios({
+        method: 'delete',
+        url: `/storages/${params.fileId}`
       });
     }
   }

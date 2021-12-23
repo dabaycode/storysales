@@ -6,6 +6,7 @@ export interface ClickMeWidgetParamsType {
   fontFamily: string;
   fontSize: number;
   fontParams: FontParamsType;
+  iconSize: number;
   opacity: number;
   color: BorderType;
   text: string;

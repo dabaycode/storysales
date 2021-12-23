@@ -15,22 +15,31 @@ import {
   SettingsSelect,
   SettingsInput
 } from '@features/stories/editorSettings/components';
-import { WidgetPositionType } from '@features';
-import { FONT_FAMILIES, FONT_STYLES } from '@features/stories/editorSettings/constants';
+import { WidgetPositionType, WidgetPositionLimitsType } from '@features';
+import {
+  FONT_FAMILIES,
+  FONT_STYLES,
+  FONT_SIZE_LIMITS
+} from '@features/stories/editorSettings/constants';
 import { getChangedOpacityColor, getOpacityFromColor } from '@modules/EditorModule/utils';
-import { Icon } from '@components';
+import { Icon, IconResize } from '@components';
+import { useElementSize } from '@hooks';
 import { SwipeUpWidgetParamsType } from '../../_types';
 import { MaterialIconsPicker } from '../../../_components/MaterialIconsPicker';
 
 type PropsType = {
+  id: string;
   params: SwipeUpWidgetParamsType;
   position: WidgetPositionType;
+  positionLimits: WidgetPositionLimitsType;
   onChangePosition(params: WidgetPositionType): void;
   onChange: (params: SwipeUpWidgetParamsType) => void;
 };
 
 export const SwipeUpWidgetSettings = memo(
-  ({ params, position, onChangePosition, onChange }: PropsType) => {
+  ({ id, params, position, positionLimits, onChangePosition, onChange }: PropsType) => {
+    const elementSize = useElementSize(id, position);
+
     const handleChange = (field: string) => (value: any) => {
       onChange({
         ...params,
@@ -86,7 +95,8 @@ export const SwipeUpWidgetSettings = memo(
           <SettingsBox.Field>
             <ControlGroup lock>
               <SettingsInput
-                disabled
+                max={positionLimits.maxWidth}
+                min={positionLimits.minWidth}
                 postfix="px"
                 prefix="W"
                 type="number"
@@ -98,7 +108,7 @@ export const SwipeUpWidgetSettings = memo(
                 postfix="px"
                 prefix="H"
                 type="number"
-                value={position.height}
+                value={elementSize.height}
                 onChange={handleChangePosition('height')}
               />
             </ControlGroup>
@@ -130,6 +140,8 @@ export const SwipeUpWidgetSettings = memo(
               />
               <SettingsInput
                 icon={<FontSizeIcon />}
+                max={FONT_SIZE_LIMITS.max}
+                min={FONT_SIZE_LIMITS.min}
                 type="number"
                 value={params.fontSize}
                 onChange={handleChange('fontSize')}
@@ -151,7 +163,19 @@ export const SwipeUpWidgetSettings = memo(
         </SettingsBox.Group>
 
         <SettingsBox.Group title="Icon">
-          <MaterialIconsPicker value={params.icon} onChange={handleChange('icon')} />
+          <ControlGroup>
+            <MaterialIconsPicker type="group" value={params.icon} onChange={handleChange('icon')} />
+            <SettingsInput
+              grow
+              icon={<IconResize />}
+              max={200}
+              min={10}
+              postfix="px"
+              type="number"
+              value={params.iconSize}
+              onChange={handleChange('iconSize')}
+            />
+          </ControlGroup>
         </SettingsBox.Group>
 
         <SettingsBox.Group title="Link">
