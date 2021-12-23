@@ -15,21 +15,20 @@ export const IconChevronCircleUp = ({
   gradientId
 }: PropsType) => (
   <svg
-    className={cn(className, 'stroke-current')}
+    className={className}
     fill="none"
-    height={18}
+    height="18"
     viewBox="0 0 18 18"
-    width={18}
+    width="18"
     xmlns="http://www.w3.org/2000/svg"
   >
-    {gradient && <defs>{gradient}</defs>}
-    <circle cx={9} cy={9} r={8.5} stroke={gradient ? `url(#${gradientId})` : color} />
+    <circle cx="9" cy="9" r="8.5" stroke={gradient ? `url(#${gradientId})` : color} />
     <path
-      d="M12 10L9 7l-3 3"
+      d="M12 10L9 7L6 10"
       stroke={gradient ? `url(#${gradientId})` : color}
       strokeLinecap="round"
       strokeLinejoin="round"
-      strokeWidth={1.2}
+      strokeWidth="1.2"
     />
   </svg>
 );

@@ -89,6 +89,7 @@ export const EditorWidgetsTab = () => {
             text: 'Click me',
             fontFamily: 'Roboto',
             fontSize: 16,
+            iconSize: 18,
             color: { type: 'color', value: '#ffffff' },
             fontParams: { style: 'normal', weight: 400 },
             opacity: 100,
@@ -122,7 +123,7 @@ export const EditorWidgetsTab = () => {
       </WidgetItem>
       <WidgetItem
         onClick={createObject(StoryObjectType.EMOJI_REACTION, {
-          width: 196,
+          width: '100%',
           height: 70
         })}
       >
@@ -140,7 +141,7 @@ export const EditorWidgetsTab = () => {
       <WidgetItem
         onClick={createObject(StoryObjectType.TIMER, {
           width: 196,
-          height: 110
+          height: 100
         })}
       >
         <TimerWidgetControl

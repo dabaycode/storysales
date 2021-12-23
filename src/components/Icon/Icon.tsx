@@ -70,7 +70,8 @@ import {
   IconAndroinFresh,
   IconIos,
   IconClose,
-  IconSliderArrow
+  IconSliderArrow,
+  IconResize
 } from './icons';
 
 const icons: any = {

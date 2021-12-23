@@ -1,5 +1,10 @@
 import React from 'react';
-import { WidgetType, StoryObjectType } from '@features';
+import {
+  WidgetType,
+  StoryObjectType,
+  WidgetPositionType,
+  WidgetPositionLimitsType
+} from '@features';
 import { RectangleWidgetControl } from '@modules/EditorModule/widgets/RectangleWidget/_components';
 import { EllipseWidgetControl } from '@modules/EditorModule/widgets/EllipseWidget/_components';
 import { TextWidgetControl } from '@modules/EditorModule/widgets/TextWidget/_components';
@@ -15,7 +20,11 @@ import {
 } from '@modules';
 import { EmojiReactionWidgetControl } from '@modules/EditorModule/widgets/EmojiReactionWidget';
 
-export function renderWidgetControl(content: WidgetType['content']) {
+export function renderWidgetControl(
+  content: WidgetType['content'],
+  position?: WidgetPositionType,
+  positionLimits?: WidgetPositionLimitsType
+) {
   switch (content.type) {
     case StoryObjectType.RECTANGLE:
       return <RectangleWidgetControl params={content.params} />;
@@ -26,19 +35,55 @@ export function renderWidgetControl(content: WidgetType['content']) {
     case StoryObjectType.SWIPE_UP:
       return <SwipeUpWidgetControl params={content.params} />;
     case StoryObjectType.SLIDER:
-      return <SliderWidgetControl params={content.params} />;
+      return (
+        <SliderWidgetControl
+          params={content.params}
+          position={position}
+          positionLimits={positionLimits}
+        />
+      );
     case StoryObjectType.QUESTION:
-      return <QuestionWidgetControl params={content.params} />;
+      return (
+        <QuestionWidgetControl
+          params={content.params}
+          position={position}
+          positionLimits={positionLimits}
+        />
+      );
     case StoryObjectType.CLICK_ME:
       return <ClickMeWidgetControl params={content.params} />;
     case StoryObjectType.TALK_ABOUT:
-      return <TalkAboutWidgetControl params={content.params} />;
+      return (
+        <TalkAboutWidgetControl
+          params={content.params}
+          position={position}
+          positionLimits={positionLimits}
+        />
+      );
     case StoryObjectType.EMOJI_REACTION:
-      return <EmojiReactionWidgetControl params={content.params} />;
+      return (
+        <EmojiReactionWidgetControl
+          params={content.params}
+          position={position}
+          positionLimits={positionLimits}
+        />
+      );
     case StoryObjectType.TIMER:
-      return <TimerWidgetControl params={content.params} />;
+      return (
+        <TimerWidgetControl
+          params={content.params}
+          position={position}
+          positionLimits={positionLimits}
+        />
+      );
     case StoryObjectType.CHOOSE_ANSWER:
-      return <ChooseAnswerControl params={content.params} />;
+      return (
+        <ChooseAnswerControl
+          params={content.params}
+          position={position}
+          positionLimits={positionLimits}
+        />
+      );
     case StoryObjectType.GIPHY:
       return <GiphyWidgetControl params={content.params} />;
     default:

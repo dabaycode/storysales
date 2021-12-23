@@ -14,12 +14,6 @@ interface Props extends WidgetType {
   isSelected: boolean;
 }
 
-const opacities: Array<string> = getArrayOfNumbers({
-  length: 101,
-  isStrings: true,
-  postfix: '%'
-});
-
 const PADDING = { left: 6, top: 6, right: 6, bottom: 6 };
 const RENDER_DIRECTIONS = ['nw', 'n', 'ne', 'w', 'e', 'sw', 's', 'se'];
 
@@ -57,40 +51,41 @@ const WidgetFactory = (props: Props) => {
     dispatch(storiesSlice.actions.viewWidgetSettings(true));
   };
 
-  // const handleDragOrigin = (e: any) => {
-  //   updateState({
-  //     ...position,
-  //     x: e.beforeTranslate[0],
-  //     y: e.beforeTranslate[1]
-  //   });
-  // };
-
-  // const handleDragOriginStart = (e: any) => {
-  //   e.dragStart && e.dragStart.set([position.x, position.y]);
-  // };
-
   const handleDragStart = (e: any) => {
     e.set([position.x, position.y]);
     dispatch(storiesSlice.actions.viewWidgetSettings(false));
   };
 
-  // const handleRender = (e: any) => {
-  //   e.target.style.width = `${position.width}px`;
-  //   e.target.style.height = `${position.height}px`;
-  //   e.target.style.left = `${position.x}px`;
-  //   e.target.style.top = `${position.y}px`;
-  //   e.target.style.transform = `rotate(${position.rotate}deg)`;
-  // };
-
   const handleResize = (e: any) => {
     let width = e.width;
+    let height = e.height;
 
     if (positionLimits.isResizableX && positionLimits.minWidth && width < positionLimits.minWidth) {
       width = positionLimits.minWidth;
     }
 
+    if (
+      positionLimits.isResizableY &&
+      positionLimits.minHeight &&
+      height < positionLimits.minHeight
+    ) {
+      height = positionLimits.minHeight;
+    }
+
     if (positionLimits.isResizableX && positionLimits.maxWidth && width > positionLimits.maxWidth) {
       width = positionLimits.maxWidth;
+    }
+
+    if (
+      positionLimits.isResizableY &&
+      positionLimits.maxHeight &&
+      height > positionLimits.maxHeight
+    ) {
+      height = positionLimits.maxHeight;
+    }
+
+    if (positionLimits.keepRatio && positionLimits.ratioIndex) {
+      height = Math.round(width / positionLimits.ratioIndex);
     }
 
     updateState({
@@ -98,7 +93,7 @@ const WidgetFactory = (props: Props) => {
       x: e.drag.beforeTranslate[0],
       y: e.drag.beforeTranslate[1],
       width: positionLimits.isResizableX ? width : position.width,
-      height: positionLimits.isResizableY ? e.height : position.height
+      height: positionLimits.isResizableY ? height : position.height
     });
   };
 
@@ -140,13 +135,14 @@ const WidgetFactory = (props: Props) => {
         }}
         onClick={handleSelectObject}
       >
-        {renderWidgetControl(props.content)}
+        {renderWidgetControl(props.content, position, positionLimits)}
       </div>
       <Moveable
         className={cn('storyObjectComponent__moveable', {
           storyObjectComponent__moveable_isSelected: isSelected
         })}
         draggable
+        keepRatio={positionLimits.keepRatio}
         origin={false}
         padding={PADDING}
         ref={moveableRef}

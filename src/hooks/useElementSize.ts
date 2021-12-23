@@ -8,7 +8,7 @@ type TempParamsType = {
 
 export function useElementSize(id: string, initPosition: WidgetPositionType) {
   const [tempParams, setTempParams] = useState<TempParamsType>({
-    width: initPosition.width,
+    width: initPosition.width as number,
     height: initPosition.height
   });
 

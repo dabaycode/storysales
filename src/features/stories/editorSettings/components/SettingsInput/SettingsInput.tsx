@@ -18,6 +18,7 @@ interface Props {
   className?: string;
   inputClassName?: string;
   valuePostfix?: string;
+  grow?: boolean;
 }
 
 export const SettingsInput: React.FC<Props> = (props) => {
@@ -27,6 +28,7 @@ export const SettingsInput: React.FC<Props> = (props) => {
     prefix,
     postfix,
     type,
+    grow,
     value,
     disabled,
     min,
@@ -94,6 +96,7 @@ export const SettingsInput: React.FC<Props> = (props) => {
         withIcon: !!icon,
         withPrefix: !!prefix,
         withPostfix: !!postfix,
+        grow: !!grow,
         disabled
       })} ${className || ''}`}
     >

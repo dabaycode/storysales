@@ -4,6 +4,7 @@ export interface StoriesGroupBase {
   id: string;
   title: string;
   image: string;
+  fileId?: string;
   startDate?: string;
   endDate?: string;
   // storageId: string;

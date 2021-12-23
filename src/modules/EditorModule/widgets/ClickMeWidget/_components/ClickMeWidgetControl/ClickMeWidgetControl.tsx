@@ -17,6 +17,7 @@ export const ClickMeWidgetControl: React.FunctionComponent<Props> = (props) => {
     fontParams,
     opacity,
     fontSize,
+    iconSize,
     color,
     text,
     icon,
@@ -54,6 +55,7 @@ export const ClickMeWidgetControl: React.FunctionComponent<Props> = (props) => {
             className={b('icon').toString()}
             color={renderBackgroundStyles(color)}
             name={icon.name}
+            size={iconSize}
           />
         ) : null}
 

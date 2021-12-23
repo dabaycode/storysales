@@ -10,6 +10,7 @@ const CLASS_NAME = 'MaterialIcon';
 
 type PropsType = {
   name: string;
+  size?: number | string;
   className?: string;
   color?: string;
   background?: BackgroundType;
@@ -22,6 +23,7 @@ export const MaterialIcon = memo(
     className,
     color = '#ffffff',
     background,
+    size = 'auto',
     onClick
   }: PropsType) => {
     const Icon = useMemo(() => MATERIAL_ICONS[name], [name]);
@@ -49,6 +51,7 @@ export const MaterialIcon = memo(
         <span
           className={cn(`${CLASS_NAME}`, className)}
           role="button"
+          style={{ width: size, height: size }}
           tabIndex={0}
           onClick={handleSelect}
           onKeyDown={handleSelect}

@@ -1,6 +1,8 @@
-import React from 'react';
+import React, { useCallback, useMemo } from 'react';
 import block from 'bem-cn';
 import Timer from 'react-compound-timer';
+import { WidgetPositionType, WidgetPositionLimitsType } from '@features';
+import { calculateElementSize } from '@modules/EditorModule/utils';
 import './TimerWidgetControl.scss';
 import { TimerWidgetParamsType } from '@modules';
 
@@ -8,6 +10,8 @@ const b = block('TimerWidgetControl');
 
 interface Props {
   params: TimerWidgetParamsType;
+  position?: WidgetPositionType;
+  positionLimits?: WidgetPositionLimitsType;
 }
 
 const calculateTime = (time: number) => {
@@ -22,8 +26,29 @@ const calculateTime = (time: number) => {
   };
 };
 
+const INIT_ELEMENT_STYLES = {
+  widget: {
+    borderRadius: 10,
+    padding: 15
+  },
+  text: {
+    fontSize: 16,
+    marginBottom: 8
+  },
+  digit: {
+    width: 22,
+    height: 36,
+    fontSize: 16,
+    borderRadius: 4
+  },
+  caption: {
+    marginTop: 2,
+    fontSize: 6
+  }
+};
+
 export const TimerWidgetControl: React.FunctionComponent<Props> = (props) => {
-  const { params } = props;
+  const { params, position, positionLimits } = props;
 
   const [time, setTime] = React.useState(calculateTime(params.time - new Date().getTime()));
 
@@ -33,30 +58,85 @@ export const TimerWidgetControl: React.FunctionComponent<Props> = (props) => {
     }, 1000);
   });
 
+  const calculate = useCallback(
+    (size) => {
+      if (position && positionLimits) {
+        return calculateElementSize(position, positionLimits, size);
+      }
+
+      return size;
+    },
+    [position, positionLimits]
+  );
+
+  const elementSizes = useMemo(
+    () => ({
+      text: {
+        fontSize: calculate(INIT_ELEMENT_STYLES.text.fontSize),
+        marginBottom: calculate(INIT_ELEMENT_STYLES.text.marginBottom)
+      },
+      widget: {
+        borderRadius: calculate(INIT_ELEMENT_STYLES.widget.borderRadius),
+        padding: calculate(INIT_ELEMENT_STYLES.widget.padding)
+      },
+      digit: {
+        width: calculate(INIT_ELEMENT_STYLES.digit.width),
+        height: calculate(INIT_ELEMENT_STYLES.digit.height),
+        fontSize: calculate(INIT_ELEMENT_STYLES.digit.fontSize),
+        borderRadius: calculate(INIT_ELEMENT_STYLES.digit.borderRadius)
+      },
+      caption: {
+        marginTop: calculate(INIT_ELEMENT_STYLES.caption.marginTop),
+        fontSize: calculate(INIT_ELEMENT_STYLES.caption.fontSize)
+      }
+    }),
+    [calculate]
+  );
+
   return (
-    <div className={b({ color: params.color })}>
-      <div className={b('text')}>{params.text}</div>
+    <div className={b({ color: params.color })} style={elementSizes.widget}>
+      <div className={b('text')} style={elementSizes.text}>
+        {params.text}
+      </div>
       <ul className={b('dial')}>
         <li className={b('col')}>
           <div className={b('digitRow')}>
-            <div className={b('digit')}>{time.days[0]}</div>
-            <div className={b('digit')}>{time.days[1]}</div>
+            <div className={b('digit')} style={elementSizes.digit}>
+              {time.days[0]}
+            </div>
+            <div className={b('digit')} style={elementSizes.digit}>
+              {time.days[1]}
+            </div>
           </div>
-          <div className={b('caption')}>Day</div>
+          <div className={b('caption')} style={elementSizes.caption}>
+            Day
+          </div>
         </li>
         <li className={b('col')}>
           <div className={b('digitRow')}>
-            <div className={b('digit')}>{time.hours[0]}</div>
-            <div className={b('digit')}>{time.hours[1]}</div>
+            <div className={b('digit')} style={elementSizes.digit}>
+              {time.hours[0]}
+            </div>
+            <div className={b('digit')} style={elementSizes.digit}>
+              {time.hours[1]}
+            </div>
           </div>
-          <div className={b('caption')}>Hours</div>
+          <div className={b('caption')} style={elementSizes.caption}>
+            Hours
+          </div>
         </li>
         <li className={b('col')}>
           <div className={b('digitRow')}>
-            <div className={b('digit')}>{time.minutes[0]}</div>
-            <div className={b('digit')}>{time.minutes[1]}</div>
+            <div className={b('digit')} style={elementSizes.digit}>
+              {time.minutes[0]}
+            </div>
+            <div className={b('digit')} style={elementSizes.digit}>
+              {time.minutes[1]}
+            </div>
           </div>
-          <div className={b('caption')}>Minutes</div>
+          <div className={b('caption')} style={elementSizes.caption}>
+            Minutes
+          </div>
         </li>
       </ul>
     </div>

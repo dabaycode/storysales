@@ -13,5 +13,18 @@
         padding: 8px 8px;
         font-size: 12px;
         line-height: 14px;
+        & svg {
+            width: 18px;
+            height: 18px;
+        }
+
+        &_group {
+            width: 40px;
+            height: 40px;
+            border-top-right-radius: 0;
+            border-bottom-right-radius: 0;
+            border-right: 1px solid #18182E;;
+        }
+
     }
 }

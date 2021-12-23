@@ -48,7 +48,7 @@ const StoryPreview: React.FC<Props> = (props) => {
               zIndex: index + 3
             }}
           >
-            {renderWidgetControl(widget.content)}
+            {renderWidgetControl(widget.content, widget.position, positionLimits)}
           </div>
         );
       })}

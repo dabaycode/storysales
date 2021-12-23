@@ -48,10 +48,26 @@ export const QuestionWidgetSettings = memo(
     };
 
     const handleChangePosition = (field: string) => (value: any) => {
-      onChangePosition({
-        ...position,
-        [field]: value
-      });
+      if (positionLimits.keepRatio && positionLimits.ratioIndex) {
+        if (field === 'width') {
+          onChangePosition({
+            ...position,
+            width: value,
+            height: Math.round(value / positionLimits.ratioIndex)
+          });
+        } else if (field === 'height') {
+          onChangePosition({
+            ...position,
+            width: Math.round(value * positionLimits.ratioIndex),
+            height: value
+          });
+        }
+      } else {
+        onChangePosition({
+          ...position,
+          [field]: value
+        });
+      }
     };
 
     const elementSize = useElementSize(id, position);

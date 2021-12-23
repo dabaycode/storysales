@@ -29,7 +29,9 @@ export const DashboardStories: React.FunctionComponent<PropsType> = ({ isLoading
   const { appId, groupId } = useParams<{ appId: string; groupId: string }>();
 
   const handleRemove = (storyId: string) => () => {
-    dispatch(fetchRemoveStory({ appId, groupId, storyId }));
+    const story = stories[storyId];
+
+    dispatch(fetchRemoveStory({ appId, groupId, storyId, story }));
   };
 
   const handlePublish = (storyId: string) => () => {

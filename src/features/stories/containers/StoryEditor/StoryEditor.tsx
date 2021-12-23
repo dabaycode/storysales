@@ -22,9 +22,9 @@ const StoryEditor: FunctionComponent<Props> = () => {
   const dispatch = useAppDispatch();
   const [isVideoLoading, setVideoLoading] = useState(false);
 
-  const handleRemoveObject = () => {
-    dispatch(storiesSlice.actions.removeStoryWidget());
-  };
+  // const handleRemoveObject = () => {
+  //   dispatch(storiesSlice.actions.removeStoryWidget());
+  // };
 
   const handleDiscardSelect = () => {
     dispatch(storiesSlice.actions.selectStoryWidget(null));
@@ -54,7 +54,9 @@ const StoryEditor: FunctionComponent<Props> = () => {
           zIndex={index + 3}
         />
       ))}
-      <KeyboardEventHandler handleKeys={['delete', 'backspace']} onKeyEvent={handleRemoveObject} />
+
+      {/* <KeyboardEventHandler handleKeys={['delete', 'backspace']} onKeyEvent={handleRemoveObject} /> */}
+
       {story.background.type === 'video' && (
         <StoryVideoBackground
           autoplay

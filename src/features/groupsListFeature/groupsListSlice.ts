@@ -1,7 +1,7 @@
 import { createAsyncThunk, createSlice, PayloadAction } from '@reduxjs/toolkit';
 import { API } from '@services';
 import { informSlice } from '@features';
-import { StoriesGroupBase } from '../storiesGroupFeature/types';
+import { StoriesGroupBase } from '@features/storiesGroupFeature/types';
 
 interface State {
   groups: StoriesGroupBase[];
@@ -59,6 +59,7 @@ export const fetchCreateGroup = createAsyncThunk(
       const { data } = await API.groups.create({
         appId: params.appId,
         image: storageData.data.data.file_url,
+        fileId: storageData.data.data.id,
         name: params.name,
         startTime: params.startTime
       });
@@ -69,6 +70,7 @@ export const fetchCreateGroup = createAsyncThunk(
             id: data.data.id,
             title: data.data.title,
             image: data.data.image_url,
+            fileId: data.data.file_id,
             startDate: data.data.start_time,
             endDate: data.data.end_time
             // storageId: storageData.data.id

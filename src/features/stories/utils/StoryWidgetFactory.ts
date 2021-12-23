@@ -32,6 +32,7 @@ class StoryWidgetFactory {
     text: 'Click Me',
     fontFamily: 'Roboto',
     fontSize: 16,
+    iconSize: 18,
     color: { type: 'color', value: '#ffffff' },
     fontParams: { style: 'normal', weight: 400 },
     opacity: 100,
@@ -96,12 +97,13 @@ class StoryWidgetFactory {
     text: 'Swipe Up',
     fontFamily: 'Roboto',
     fontSize: 14,
+    iconSize: 18,
     color: { type: 'color', value: '#000000' },
     opacity: 100,
     fontParams: { style: 'normal', weight: 400 },
     url: '',
     icon: {
-      name: 'ShareLineIcon'
+      name: 'IconChevronCircleUp'
     }
   };
 

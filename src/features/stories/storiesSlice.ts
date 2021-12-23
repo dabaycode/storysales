@@ -3,7 +3,6 @@ import { API } from '@services';
 import { StoryStatus, informSlice } from '@features';
 import { BackgroundType } from '@modules';
 import { RootState } from '@store';
-import { WidgetContentType } from '@storysdk/react-components';
 import { StoriesState, Story, BackgroundBlob } from './types';
 
 const initialState: StoriesState = {
@@ -194,7 +193,8 @@ export const fetchUpdateStoryBackground = createAsyncThunk(
             id: params.storyId,
             background: {
               type: params.background.type,
-              value: storageData.data.data.file_url
+              value: storageData.data.data.file_url,
+              fileId: storageData.data.data.id
             }
           })
         );
@@ -239,7 +239,8 @@ export const fetchUpdateStoryWidgetBackground = createAsyncThunk(
             params: {
               fillColor: {
                 type: params.background.type,
-                value: storageData.data.data.file_url
+                value: storageData.data.data.file_url,
+                fileId: storageData.data.data.id
               }
             }
           })
@@ -271,8 +272,29 @@ export const fetchCreateStory = createAsyncThunk(
 
 export const fetchRemoveStory = createAsyncThunk(
   'stories/fetchRemoveStory',
-  async (params: { appId: string; groupId: string; storyId: string }, { dispatch }) => {
+  async (
+    params: { appId: string; groupId: string; storyId: string; story?: Story },
+    { dispatch }
+  ) => {
     const { data, error } = await (await API.stories.remove(params)).data;
+
+    if (params.story) {
+      // @ts-ignore
+      if (params.story.background.fileId) {
+        // @ts-ignore
+        API.storage.remove({ fileId: params.story.background.fileId });
+      }
+
+      if (params.story.widgets.length) {
+        params.story.widgets.forEach((widget) => {
+          // @ts-ignore
+          if (widget.content.params.fillColor && widget.content.params.fillColor.fileId) {
+            // @ts-ignore
+            API.storage.remove({ fileId: widget.content.params.fillColor.fileId });
+          }
+        });
+      }
+    }
 
     if (data === 'ok' && !error) {
       dispatch(storiesSlice.actions.removeStory(params.storyId));
@@ -357,7 +379,7 @@ export const fetchSaveStories = createAsyncThunk(
     const response = await Promise.all(
       params.stories.map((story) => API.stories.update({ ...params, story }))
     );
-    // console.log(response);
+
     dispatch(storiesSlice.actions.setSavingStatus('saved'));
   }
 );

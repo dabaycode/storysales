@@ -75,6 +75,7 @@ export const CreateGroupModal: React.FunctionComponent<Props> = (props) => {
           startTime: DateTime.now().set({ hour: 0, minute: 0 }).toMillis().toString()
         })
       );
+
       setGroupForm(initialState);
       clearCurrentImage();
       onClose();

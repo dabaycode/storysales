@@ -1,6 +1,6 @@
 import React from 'react';
 import { GiphyWidgetParamsType, SettingsBox } from '@modules';
-import { WidgetPositionType } from '@features';
+import { WidgetPositionType, WidgetPositionLimitsType } from '@features';
 import {
   ControlGroup,
   SettingsInput,
@@ -12,11 +12,12 @@ type Props = {
   onChange(params: GiphyWidgetParamsType): void;
   onChangePosition(params: WidgetPositionType): void;
   position: WidgetPositionType;
+  positionLimits: WidgetPositionLimitsType;
   params: GiphyWidgetParamsType;
 };
 
 export const GiphyWidgetSettings: React.FC<Props> = (props) => {
-  const { params, position, onChange, onChangePosition } = props;
+  const { params, position, positionLimits, onChange, onChangePosition } = props;
 
   const handleChange = (field: string) => (value: any) => {
     onChange({
@@ -31,6 +32,7 @@ export const GiphyWidgetSettings: React.FC<Props> = (props) => {
       [field]: value
     });
   };
+
   return (
     <>
       <SettingsBox.Group title="Position">
@@ -55,6 +57,7 @@ export const GiphyWidgetSettings: React.FC<Props> = (props) => {
         <SettingsBox.Field>
           <ControlGroup unlock>
             <SettingsInput
+              min={positionLimits.minWidth}
               postfix="px"
               prefix="W"
               type="number"
@@ -62,6 +65,7 @@ export const GiphyWidgetSettings: React.FC<Props> = (props) => {
               onChange={handleChangePosition('width')}
             />
             <SettingsInput
+              min={positionLimits.minHeight}
               postfix="px"
               prefix="H"
               type="number"

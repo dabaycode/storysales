@@ -21,7 +21,7 @@
     padding: 13px 0;
     font-weight: 500;
     font-size: 12px;
-    line-height: 15px;
+    line-height: 125%;
     text-align: center;
     text-transform: uppercase;
     color: #FFFFFF;
@@ -40,9 +40,10 @@
     padding: 8px;
     border-radius: 50px;
     border: 1px solid #DBDBDB;
+    margin-bottom: 6px;
 
-    &:not(:last-child) {
-      margin-bottom: 6px;
+    &:last-child {
+      margin-bottom: 0 !important;
     }
   }
 
@@ -56,14 +57,14 @@
     background: none;
     border: 1px solid #18182E;
     font-size: 10px;
-    line-height: 12px;
+    line-height: 120%;
     color: #18182E;
     border-radius: 50px;
   }
 
   &__answerTitle {
     font-size: 10px;
-    line-height: 12px;
+    line-height: 120%;
     color: #18182E;
   }
 }

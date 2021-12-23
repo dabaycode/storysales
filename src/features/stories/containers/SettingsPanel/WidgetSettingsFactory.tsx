@@ -76,9 +76,10 @@ const renderWidget = (
     case StoryObjectType.SWIPE_UP:
       return (
         <SwipeUpWidgetSettings
-          key={id}
+          id={id}
           params={params}
           position={position}
+          positionLimits={positionLimits}
           onChange={handleChangeParams}
           onChangePosition={handleChangePosition}
         />
@@ -138,6 +139,7 @@ const renderWidget = (
           key={id}
           params={params}
           position={position}
+          positionLimits={positionLimits}
           onChange={handleChangeParams}
           onChangePosition={handleChangePosition}
         />
@@ -172,6 +174,7 @@ const renderWidget = (
           key={id}
           params={params}
           position={position}
+          positionLimits={positionLimits}
           onChange={handleChangeParams}
           onChangePosition={handleChangePosition}
         />

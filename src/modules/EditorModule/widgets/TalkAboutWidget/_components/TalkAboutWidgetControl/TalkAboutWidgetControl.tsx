@@ -1,6 +1,8 @@
-import React from 'react';
+import React, { useMemo, useCallback } from 'react';
 import block from 'bem-cn';
 import './TalkAboutWidgetControl.scss';
+import { WidgetPositionType, WidgetPositionLimitsType } from '@features';
+import { calculateElementSize } from '@modules/EditorModule/utils';
 import { IconLogoCircle } from '@components/Icon';
 import { TalkAboutWidgetParamsType } from '../../_types';
 
@@ -8,22 +10,102 @@ const b = block('TalkAboutWidgetControl');
 
 interface Props {
   params: TalkAboutWidgetParamsType;
+  position?: WidgetPositionType;
+  positionLimits?: WidgetPositionLimitsType;
 }
 
+const INIT_ELEMENT_STYLES = {
+  widget: {
+    borderRadius: 10,
+    paddingRight: 12,
+    paddingLeft: 12,
+    paddingBottom: 12,
+    paddingTop: 30
+  },
+  text: {
+    fontSize: 14,
+    marginBottom: 15
+  },
+  input: {
+    fontSize: 16,
+    padding: 8,
+    borderRadius: 8
+  },
+  empty: {
+    height: 18
+  },
+  imageWrapper: {
+    width: 36,
+    height: 36
+  }
+};
+
 export const TalkAboutWidgetControl: React.FunctionComponent<Props> = (props) => {
-  const { params } = props;
+  const { params, position, positionLimits } = props;
+
+  const calculate = useCallback(
+    (size) => {
+      if (position && positionLimits) {
+        return calculateElementSize(position, positionLimits, size);
+      }
+
+      return size;
+    },
+    [position, positionLimits]
+  );
+
+  const elementSizes = useMemo(
+    () => ({
+      widget: {
+        borderRadius: calculate(INIT_ELEMENT_STYLES.widget.borderRadius),
+        paddingRight: calculate(INIT_ELEMENT_STYLES.widget.paddingRight),
+        paddingLeft: calculate(INIT_ELEMENT_STYLES.widget.paddingLeft),
+        paddingBottom: calculate(INIT_ELEMENT_STYLES.widget.paddingBottom),
+        paddingTop: calculate(INIT_ELEMENT_STYLES.widget.paddingTop)
+      },
+      text: {
+        fontSize: calculate(INIT_ELEMENT_STYLES.text.fontSize),
+        marginBottom: calculate(INIT_ELEMENT_STYLES.text.marginBottom)
+      },
+      input: {
+        fontSize: calculate(INIT_ELEMENT_STYLES.input.fontSize),
+        padding: calculate(INIT_ELEMENT_STYLES.input.padding),
+        borderRadius: calculate(INIT_ELEMENT_STYLES.input.borderRadius)
+      },
+      empty: {
+        height: calculate(INIT_ELEMENT_STYLES.empty.height)
+      },
+      imageWrapper: {
+        width: calculate(INIT_ELEMENT_STYLES.imageWrapper.width),
+        height: calculate(INIT_ELEMENT_STYLES.imageWrapper.height)
+      }
+    }),
+    [calculate]
+  );
 
   return (
-    <div className={b({ color: params.color })}>
-      <picture className={b('imageWrapper')}>
+    <div className={b('container')}>
+      <picture className={b('imageWrapper')} style={elementSizes.imageWrapper}>
         {params.image ? (
           <img alt="" className={b('image')} src={params.image} />
         ) : (
           <IconLogoCircle className={b('image').toString()} />
         )}
       </picture>
-      <div className={b('text')}>{params.text}</div>
-      <input className={b('input')} placeholder="Enter text..." type="text" />
+      <div className={b('empty')} style={elementSizes.empty} />
+
+      <div className={b({ color: params.color })} style={elementSizes.widget}>
+        <div className={b('text')} style={elementSizes.text}>
+          {params.text}
+        </div>
+        <input
+          className={b('input')}
+          disabled
+          placeholder="Enter text..."
+          style={elementSizes.input}
+          type="text"
+        />
+      </div>
     </div>
   );
 };

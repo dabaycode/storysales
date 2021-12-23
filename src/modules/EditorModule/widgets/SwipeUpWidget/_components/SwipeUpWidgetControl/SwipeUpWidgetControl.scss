@@ -22,6 +22,12 @@
   }
 
   &__icon {
+    display: flex;
     margin-bottom: 2px;
+  }
+
+  &__text {
+    text-align: center;
+    line-height: 120%;
   }
 }
