@@ -6,6 +6,7 @@ import { renderWidgetControl } from '@features/stories/utils';
 import { Swiper, SwiperSlide } from 'swiper/react';
 import SwiperCore, { Navigation } from 'swiper';
 import { WidgetType } from '@features';
+import { WidgetInitSize } from '@features/stories/consts';
 import { IconSliderArrow } from '@components';
 import { FreshModal } from '@components/fresh';
 
@@ -102,14 +103,10 @@ export const StoryAnalitycsModal: React.FunctionComponent<Props> = (props) => {
                   >
                     {widgets.map((widget) => (
                       <SwiperSlide key={widget.id}>
-                        <div
-                          className={b('widget')}
-                          style={{
-                            width: `${widget.position.width}px`,
-                            height: `${widget.position.height}px`
-                          }}
-                        >
-                          {renderWidgetControl(widget.content)}
+                        <div className={b('widgetContainer')}>
+                          <div className={b('widget')} style={WidgetInitSize[widget.content.type]}>
+                            {renderWidgetControl(widget.content)}
+                          </div>
                         </div>
                       </SwiperSlide>
                     ))}
