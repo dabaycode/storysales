@@ -92,6 +92,7 @@ export const TalkAboutWidgetControl: React.FunctionComponent<Props> = (props) =>
           <IconLogoCircle className={b('image').toString()} />
         )}
       </picture>
+
       <div className={b('empty')} style={elementSizes.empty} />
 
       <div className={b({ color: params.color })} style={elementSizes.widget}>
