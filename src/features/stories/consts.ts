@@ -73,6 +73,7 @@ export const WidgetPositionLimits = {
     maxHeight: 240,
     keepRatio: true,
     ratioIndex: 1.54,
+    isAutoHeight: true,
     isResizableX: true,
     isResizableY: true,
     isRotatable: true

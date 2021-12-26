@@ -4,9 +4,9 @@ import './StoryPreview.scss';
 import { Story } from '@features';
 import { renderBackgroundStyles } from '@modules/EditorModule/utils';
 import { StoryVideoBackground } from '@features/stories/components';
+import { WidgetPositionLimits } from '@features/stories/consts';
 import { renderWidgetControl } from '../../utils';
 import { StoryObjectType, WidgetPositionLimitsType } from '../../types';
-import { WidgetPositionLimits } from '../../consts';
 
 const b = block('StoryPreview');
 
