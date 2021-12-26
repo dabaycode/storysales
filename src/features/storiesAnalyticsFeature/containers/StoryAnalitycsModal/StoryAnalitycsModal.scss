@@ -14,8 +14,22 @@
     margin-bottom: 32px;
   }
 
-  &__widget {
+  &__widgetContainer {
+    display: flex;
+    overflow: hidden;
+    justify-content: center;
+    align-items: center;
+    width: 290px;
     margin: 0 auto;
+    padding-top: 3px;
+    padding-bottom: 3px;
+  }
+
+  &__widget {
+    .QuestionWidgetControl__question {
+      color: map-get($fresh-theme-colors, 'black');
+    }
+
     // margin-bottom: 15px;
   }
 

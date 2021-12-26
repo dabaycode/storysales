@@ -102,3 +102,55 @@ export const WidgetPositionLimits = {
     isRotatable: true
   }
 };
+
+export const WidgetInitSize = {
+  [StoryObjectType.CHOOSE_ANSWER]: {
+    width: 196,
+    height: 150
+  },
+  [StoryObjectType.CLICK_ME]: {
+    width: 196,
+    height: 50
+  },
+  [StoryObjectType.ELLIPSE]: {
+    width: 90,
+    height: 27
+  },
+  [StoryObjectType.EMOJI_REACTION]: {
+    width: 'auto',
+    maxWidth: '100%',
+    height: 70
+  },
+  [StoryObjectType.QUESTION]: {
+    width: 196,
+    height: 90
+  },
+  [StoryObjectType.RECTANGLE]: {
+    width: 90,
+    height: 27
+  },
+  [StoryObjectType.SLIDER]: {
+    width: 196,
+    height: 100
+  },
+  [StoryObjectType.SWIPE_UP]: {
+    width: 100,
+    height: 50
+  },
+  [StoryObjectType.TALK_ABOUT]: {
+    width: 196,
+    height: 130
+  },
+  [StoryObjectType.TEXT]: {
+    width: 90,
+    height: 27
+  },
+  [StoryObjectType.TIMER]: {
+    width: 196,
+    height: 100
+  },
+  [StoryObjectType.GIPHY]: {
+    width: 100,
+    height: 100
+  }
+};
