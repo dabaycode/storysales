@@ -44,14 +44,15 @@
     border: none;
     font-size: 16px;
     line-height: 100%;
+    color: rgba(5, 5, 29, 0.6);
 
 
-    &::placeholder {
-      color: #30303e;
-      font-size: 0.6em;
-      line-height: 100%;
-      vertical-align: middle;
-    }
+    // &::placeholder {
+    //   color: #30303e;
+    //   font-size: 0.6em;
+    //   line-height: 100%;
+    //   vertical-align: middle;
+    // }
   }
 
   &__container {
