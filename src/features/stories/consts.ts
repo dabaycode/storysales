@@ -91,6 +91,7 @@ export const WidgetPositionLimits = {
     maxWidth: 370,
     keepRatio: true,
     ratioIndex: 1.96,
+    isAutoHeight: true,
     isResizableX: true,
     isResizableY: true,
     isRotatable: true
@@ -107,7 +108,7 @@ export const WidgetPositionLimits = {
 export const WidgetInitSize = {
   [StoryObjectType.CHOOSE_ANSWER]: {
     width: 196,
-    height: 150
+    height: 'auto'
   },
   [StoryObjectType.CLICK_ME]: {
     width: 196,
@@ -148,7 +149,7 @@ export const WidgetInitSize = {
   },
   [StoryObjectType.TIMER]: {
     width: 196,
-    height: 100
+    height: 'auto'
   },
   [StoryObjectType.GIPHY]: {
     width: 100,

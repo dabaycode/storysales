@@ -3,7 +3,6 @@ import block from 'bem-cn';
 import './TalkAboutWidgetControl.scss';
 import { WidgetPositionType, WidgetPositionLimitsType } from '@features';
 import { calculateElementSize } from '@modules/EditorModule/utils';
-import { nanoid } from 'nanoid';
 import { IconLogoCircle } from '@components/Icon';
 import { TalkAboutWidgetParamsType } from '../../_types';
 
