@@ -2,14 +2,13 @@
   display: flex;
   align-items: center;
   height: 34px;
-  padding: 0 12px;
+  padding: 0 14px;
   border-radius: 8px;
   color: #ffffff;
-  text-transform: uppercase;
   border: none;
-  font-size: 12px;
-  line-height: 15px;
-  font-weight: 500;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 600;
 
   &:focus {
     outline: none;
@@ -20,7 +19,7 @@
   }
 
   &__icon {
-    margin-right: 6px;
+    margin-right: 8px;
   }
 
   &_color {
@@ -30,6 +29,8 @@
 
     &_accent {
       background-color: #FF00D0;
+      font-size: 12px;
+      line-height: 18px;
     }
   }
 }

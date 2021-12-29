@@ -4,13 +4,13 @@
 
   &__line {
     &:not(:last-child) {
-      margin-bottom: 12px;
+      margin-bottom: 8px;
     }
   }
 
   &__col {
     width: 100%;
-    margin-right: 12px;
+    margin-right: 8px;
   }
 
   &__text {
@@ -30,7 +30,15 @@
     .input-input {
       font-size: 12px;
       line-height: 15px;
-      height: 38px;
+      height: 34px;
+      border-radius: 8px;
+
+  
+    }
+
+    .input-icon-wrapper {
+      width: 34px !important;
+      height: 34px !important;
     }
 
   }

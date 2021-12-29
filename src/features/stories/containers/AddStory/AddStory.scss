@@ -12,6 +12,10 @@
   align-items: center;
   cursor: pointer;
   flex-direction: column;
+
+  &_editorVariant {
+    border: 2px dashed #E9E6E9;
+  }
   //transition: .3s background-color ease-in;
 
   //&:hover  &__circle {
@@ -23,8 +27,14 @@
   //}
 
   &:hover {
+    border: none; 
+    
     .AddStory__circle {
       background-color: map-get($fresh-theme-colors, 'pink');
+    }
+
+    .AddStory__text {
+      display: none;
     }
 
     .AddStory__plus-icon {

@@ -7,25 +7,25 @@ const SkeletonSettings: React.FC = () => (
     <SettingsBox>
       <SettingsBox.Group title={<Skeleton height={15} />}>
         <SettingsBox.Field>
-          <Skeleton height={40} />
+          <Skeleton height={34} style={{ borderRadius: 8 }} />
         </SettingsBox.Field>
       </SettingsBox.Group>
       <SettingsBox.Group title={<Skeleton height={15} />}>
         <SettingsBox.Field>
-          <Skeleton height={40} />
+          <Skeleton height={34} style={{ borderRadius: 8 }} />
         </SettingsBox.Field>
       </SettingsBox.Group>
       <SettingsBox.Group title={<Skeleton height={15} />}>
         <SettingsBox.Field>
-          <Skeleton height={40} />
+          <Skeleton height={34} style={{ borderRadius: 8 }} />
         </SettingsBox.Field>
       </SettingsBox.Group>
       <SettingsBox.Group title={<Skeleton height={15} />}>
         <SettingsBox.Field>
-          <Skeleton height={40} />
+          <Skeleton height={34} style={{ borderRadius: 8 }} />
         </SettingsBox.Field>
         <SettingsBox.Field>
-          <Skeleton height={40} />
+          <Skeleton height={34} style={{ borderRadius: 8 }} />
         </SettingsBox.Field>
       </SettingsBox.Group>
     </SettingsBox>

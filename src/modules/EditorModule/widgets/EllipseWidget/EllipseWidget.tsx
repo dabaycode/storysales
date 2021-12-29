@@ -30,7 +30,7 @@ export const EllipseWidget = memo(
     readOnlyTitle = ''
   }: PropsType) => {
     if (isReadOnly || !params) {
-      return <ReadOnlyWidgetControl icon={EllipseIcon} text={readOnlyTitle} />;
+      return <ReadOnlyWidgetControl icon={EllipseIcon} justifyStart text={readOnlyTitle} />;
     }
 
     return <EllipseWidgetControl params={params} />;

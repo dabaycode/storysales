@@ -5,21 +5,26 @@ const IconLock = ({ className }) => (
   <svg
     className={className}
     fill="none"
-    height="13"
-    viewBox="0 0 9 13"
-    width="9"
+    height="14"
+    stroke="#AFAFAF"
+    viewBox="0 0 14 14"
+    width="14"
     xmlns="http://www.w3.org/2000/svg"
   >
-    <g opacity="0.3">
-      <path
-        d="M0 7C0 6.44772 0.447715 6 1 6H8C8.55229 6 9 6.44772 9 7V11C9 11.5523 8.55229 12 8 12H1C0.447715 12 0 11.5523 0 11V7Z"
-        fill="white"
-      />
-      <path
-        d="M1.5 8V4.5C1.5 2.84315 2.84315 1.5 4.5 1.5V1.5C6.15685 1.5 7.5 2.84315 7.5 4.5V8"
-        stroke="white"
-      />
-    </g>
+    <path
+      clipRule="evenodd"
+      d="M9.91663 12.2502H4.08329C3.43871 12.2502 2.91663 11.7281 2.91663 11.0835V7.00016C2.91663 6.35558 3.43871 5.8335 4.08329 5.8335H9.91663C10.5612 5.8335 11.0833 6.35558 11.0833 7.00016V11.0835C11.0833 11.7281 10.5612 12.2502 9.91663 12.2502Z"
+      fillRule="evenodd"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      strokeWidth="1.5"
+    />
+    <path
+      d="M4.66663 5.83333V4.08333V4.08333C4.66663 2.79475 5.71138 1.75 6.99996 1.75V1.75C8.28854 1.75 9.33329 2.79475 9.33329 4.08333V4.08333V5.83333"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      strokeWidth="1.5"
+    />
   </svg>
 );
 

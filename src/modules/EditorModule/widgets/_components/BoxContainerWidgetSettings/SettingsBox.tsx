@@ -6,7 +6,7 @@ import './SettingsBox.scss';
 const b = block('SettingsBox');
 
 interface SettingsBoxGroupProps {
-  title: string | React.ReactChild;
+  title?: string | React.ReactChild;
 }
 
 interface CollapsibleGroupProps extends SettingsBoxGroupProps {
@@ -20,9 +20,14 @@ interface SwitchableGroupProps extends SettingsBoxGroupProps {
 }
 
 export class SettingsBox extends React.Component {
+  static Title: React.FC<SettingsBoxGroupProps> = (props) => (
+    <div className={b('titleMain')}>{props.children}</div>
+  );
+
   static Group: React.FC<SettingsBoxGroupProps> = (props) => (
     <div className={b('group')}>
-      <div className={b('title')}>{props.title}</div>
+      {props.title && <div className={b('title')}>{props.title}</div>}
+
       <div className={b('groupContent')}>{props.children}</div>
     </div>
   );

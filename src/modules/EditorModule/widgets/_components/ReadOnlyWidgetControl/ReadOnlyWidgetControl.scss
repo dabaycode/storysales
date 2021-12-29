@@ -1,24 +1,32 @@
 .ReadOnlyWidgetControl {
   align-items: center;
   background: #05051D;
-  border-radius: 10px;
-  box-shadow: 0px 0px 4px rgba(0, 0, 0, 0.15);
+  border-radius: 12px;
+  // box-shadow: 0px 0px 4px rgba(0, 0, 0, 0.15);
   color: #fff;
   display: flex;
-  height: 69px;
+  height: 60px;
   justify-content: center;
-  width: 196px;
+  width: 100%;
+  padding: 20px;
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 100%;
 
   &--isVertical{
     flex-direction: column;
   }
 
-  &__icon-wrapper {
-    margin-bottom: 2px;    
-    margin-right: 6px; 
+  &--justifyStart {
+    justify-content: start;
+  }
+
+  &__icon-wrapper {  
+    margin-right: 10px; 
 
     &--isVertical{
       margin: 0;
+      margin-bottom: 5px; 
     }   
   }
 }

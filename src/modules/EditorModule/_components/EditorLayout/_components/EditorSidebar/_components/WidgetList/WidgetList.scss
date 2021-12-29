@@ -29,6 +29,8 @@
   //}
 
   &__item {
+    display: flex;
+    justify-content: center;
     margin-bottom: 12px;
     border: none;
     padding: 0;

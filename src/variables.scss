@@ -38,14 +38,18 @@ $lignt-grey: #AFAFAF;
   &::-webkit-scrollbar-thumb {
     background: #3f3f5c;
     border-radius: 10px;
-    border: 5px solid #18182E;
+    // border: 5px solid #18182E;
+
+    border: 5px solid #05051d;
   }
 
   &::-webkit-scrollbar-thumb:hover {
   }
 
   &::-webkit-scrollbar-track {
-    background: #18182E;
+    //background: #18182E;
+
+    background: transparent;
   }
 
   &::-webkit-scrollbar-track-piece:start {

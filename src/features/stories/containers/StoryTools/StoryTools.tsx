@@ -111,6 +111,8 @@ const StoryTools: React.FunctionComponent = () => {
 
   return (
     <SettingsBox>
+      <SettingsBox.Title>Story Settings</SettingsBox.Title>
+
       <SettingsBox.Group title="Story size">
         <ControlGroup lock>
           <SettingsInput disabled postfix="px" prefix="W" type="number" value={390} />
@@ -127,7 +129,7 @@ const StoryTools: React.FunctionComponent = () => {
       <SettingsBox.Group title="Background">
         <ColorPicker value={story.background} withVideo onChange={handleChangeBackground} />
       </SettingsBox.Group>
-      <SettingsBox.Group title="Story settings">
+      <SettingsBox.Group>
         <SettingsBox.Field>
           <SettingsButton icon={<Icon name="copy" />} onClick={handleCopyStory}>
             Duplicate

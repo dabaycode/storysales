@@ -34,12 +34,7 @@ export const SettingsSelect: React.FC<Props> = (props) => {
     <div className={b()}>
       <button className={b('btn')} onClick={handleToggle}>
         <span className={b('title')}>{`${selectedTitle}`}</span>
-        <Icon
-          className={b('chevron').toString()}
-          color="white"
-          name="chevron-down"
-          variant="editor"
-        />
+        <Icon className={b('chevron').toString()} name="chevron-down-fresh" variant="icons" />
       </button>
       <div className={b('menu', { open: isVisible })} ref={ref}>
         {options.map((option, index) => (

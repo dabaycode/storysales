@@ -22,6 +22,7 @@ export const IconChevronCircleUp = ({
     width="18"
     xmlns="http://www.w3.org/2000/svg"
   >
+    {gradient && <defs>{gradient}</defs>}
     <circle cx="9" cy="9" r="8.5" stroke={gradient ? `url(#${gradientId})` : color} />
     <path
       d="M12 10L9 7L6 10"

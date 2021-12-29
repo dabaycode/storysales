@@ -153,7 +153,7 @@ const AddStory: React.FC<Props> = (props) => {
           )}
         </div>
 
-        {!props.editorVariant && <p className={b('text')}>Add new story</p>}
+        <p className={b('text')}>Add new story</p>
 
         <div className={b('button-group')}>
           <button className={b('button')} onClick={handleCreateStory}>

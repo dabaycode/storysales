@@ -7,19 +7,20 @@
     align-items: center;
     justify-content: space-between;
     width: 100%;
-    height: 40px;
+    height: 34px;
     padding: 0 12px;
     background: #05051D;
     border-radius: 8px;
     border: none;
     font-size: 12px;
-    line-height: 16px;
+    line-height: 18px;
     color: #FFFFFF;
     text-align: left;
   }
 
-  &__chevron {
-    fill: #FFFFFF;
+  &__title {
+    white-space: nowrap;
+    text-overflow: ellipsis;
   }
 
   &__menu {
@@ -54,7 +55,7 @@
     text-decoration: none;
     background: none;
 
-    &_current {
+    &_current, &:hover {
       background: #FF00D0;
     }
   }

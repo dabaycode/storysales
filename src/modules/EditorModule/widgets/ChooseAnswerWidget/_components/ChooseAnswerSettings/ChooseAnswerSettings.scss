@@ -3,14 +3,14 @@
     position: relative;
     display: flex;
     width: 100%;
-    margin-bottom: 12px;
+    margin-bottom: 8px;
     align-items: center;
     justify-content: space-between;
     background: #05051D;
     border-radius: 8px;
     border: none;
-    height: 38px;
-    padding: 0 10px;
+    height: 34px;
+    padding: 0 12px;
 
     &_center {
       justify-content: center;
@@ -39,7 +39,7 @@
     width: 100% !important;
     font-size: 12px !important;
     line-height: 15px !important;
-    padding: 10px 0 !important;
+    padding: 9px 0 !important;
 
     &:hover, &:focus {
       outline: none;
