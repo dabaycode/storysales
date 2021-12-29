@@ -5,6 +5,7 @@ import { ErrorBoundary } from 'react-error-boundary';
 import { useSelector } from 'react-redux';
 import { RootState, useAppDispatch } from '@store';
 import { useParams } from 'react-router-dom';
+import SimpleBar from 'simplebar-react';
 import { storiesSlice } from '../../storiesSlice';
 import AddStory from '../AddStory/AddStory';
 import StoryEditor from '../StoryEditor/StoryEditor';
@@ -93,11 +94,19 @@ export const EditorStories: React.FC = () => {
         <span className={b('counter')}>{Object.values(stories).length} stories</span>
       </div>
 
-      <ul className={b('stories-carousel', { pending: stories && state.status === 'pending' })}>
+      <SimpleBar
+        className={b('storiesContainer', {
+          // noStories: !Object.keys(stories).length
+        })}
+        scrollableNodeProps={{
+          className: b('stories-carousel', { pending: stories && state.status === 'pending' })
+        }}
+      >
+        {/* <ul className={b('stories-carousel', { pending: stories && state.status === 'pending' })}> */}
         {Object.values(stories)
           .sort((storyA, storyB) => (storyA.position < storyB.position ? -1 : 1))
           .map((story) => (
-            <li className={b('carousel-item')} key={story.id}>
+            <div className={b('carousel-item')} key={story.id}>
               {story.id === selectedStory ? (
                 <ErrorBoundary FallbackComponent={StoryRenderingFallback}>
                   <div className={b('card', { selected: story.id === selectedStory })}>
@@ -111,14 +120,15 @@ export const EditorStories: React.FC = () => {
                   </ErrorBoundary>
                 </button>
               )}
-            </li>
+            </div>
           ))}
         <li className={b('carousel-item')}>
           <div className={b('card')}>
             <AddStory editorVariant />
           </div>
         </li>
-      </ul>
+        {/* </ul> */}
+      </SimpleBar>
     </section>
   );
 };
