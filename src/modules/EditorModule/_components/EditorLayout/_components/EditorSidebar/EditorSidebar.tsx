@@ -26,7 +26,7 @@ export const EditorSidebar: React.FunctionComponent = () => {
     <div className={b()}>
       <nav className={b('navigation')}>
         <button className={b('link', { active: showMain && tab === 0 })} onClick={handleSetTab(0)}>
-          <Icon className={b('icon').toString()} name="text-1" variant="editor" />
+          <Icon className={b('icon').toString()} name="text-3" variant="editor" />
         </button>
         <button className={b('link', { active: showMain && tab === 1 })} onClick={handleSetTab(1)}>
           <Icon className={b('icon').toString()} name="lightning" variant="editor" />
@@ -36,13 +36,13 @@ export const EditorSidebar: React.FunctionComponent = () => {
         </button>
       </nav>
       <div className={b('main', { show: showMain })}>
-        <div className={b('tab', { current: tab === 0 })}>
+        <div className={b('tab', { current: tab === 0, index: `${tab}` })}>
           <EditorSimpleTab />
         </div>
-        <div className={b('tab', { current: tab === 1 })}>
+        <div className={b('tab', { current: tab === 1, index: `${tab}` })}>
           <EditorWidgetsTab />
         </div>
-        <div className={b('tab', { current: tab === 2 })}>
+        <div className={b('tab', { current: tab === 2, index: `${tab}` })}>
           <EditorEmojiTab />
         </div>
       </div>

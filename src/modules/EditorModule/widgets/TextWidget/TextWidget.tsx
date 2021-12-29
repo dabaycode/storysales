@@ -45,7 +45,7 @@ export const TextWidget = memo(
     }
 
     if (isReadOnly) {
-      return <ReadOnlyWidgetControl icon={TextIcon} text={readOnlyTitle} />;
+      return <ReadOnlyWidgetControl icon={TextIcon} justifyStart text={readOnlyTitle} />;
     }
 
     return (

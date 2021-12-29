@@ -28,6 +28,7 @@ import IconSave from './icon-save';
 import IconFlagRu from './icon-flag-ru';
 import IconText1 from './icon-text-1';
 import IconText2 from './icon-text-2';
+import IconText3 from './icon-text-3';
 import IconLightning from './icon-lightning';
 import IconSticker from './icon-sticker';
 import IconRectangle from './icon-rectangle';
@@ -117,6 +118,7 @@ export {
   IconSave,
   IconText1,
   IconText2,
+  IconText3,
   IconLightning,
   IconSticker,
   IconRectangle,

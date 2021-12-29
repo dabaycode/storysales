@@ -2,17 +2,25 @@
 
 $widgets-sidebar-w: 278;
 $settings-sidebar-w: 240;
-$header-h: 58;
+$header-h: 104;
 
 .EditorLayout {
   display:  flex;
-  min-height: 100vh;
+  min-height: calc(100vh - 24px);
   margin-right: auto;
   margin-left: auto;
   align-items: stretch;
   flex-wrap: nowrap;
   flex-direction: column;
   overflow: hidden;
+  padding-left: 24px;
+  padding-right: 24px;
+  padding-bottom: 24px;
+  background-color: map-get($theme-colors, 'black');
+
+  &__header {
+    margin-bottom: 24px;
+  }
 
   &__main {
     display: grid;
@@ -47,7 +55,7 @@ $header-h: 58;
 
   &__settingsContainer {
     width: 240px;
-    height: calc(100vh - 58px);
+    height: calc(100vh - 104px);
     position: absolute;
     top: 0;
     right: 0;
@@ -67,7 +75,8 @@ $header-h: 58;
   }
 
   &__settingsContentWrapper {
-    background: linear-gradient(90deg, rgba(0,0,0,0) 0%, rgba(0,0,0,0) 52%, #18182E 52%, #18182E 100%);
+    border-radius: 16px;
+    // background: linear-gradient(90deg, rgba(0,0,0,0) 0%, rgba(0,0,0,0) 52%, #18182E 52%, #18182E 100%);
 
     .simplebar-content {
       display: flex;
@@ -76,12 +85,12 @@ $header-h: 58;
   }
 
   &__content {
-    background: #EDF5FF;
-    //display: flex;
-    overflow-x: scroll;
+    background-color: map-get($theme-colors, 'black');
+    
+    overflow-x: hidden;
     overflow-y: hidden;
 
-    @include use-light-scroll;
+    @include use-dark-scroll;
     //flex-direction: column;
     //width: calc(100% - #{$widgets-sidebar-w}px - #{$settings-sidebar-w}px);
   }

@@ -29,5 +29,5 @@ export const RectangleWidget = memo(
     opacities,
     params,
     readOnlyTitle = ''
-  }: PropsType) => <ReadOnlyWidgetControl icon={RectangleIcon} text={readOnlyTitle} />
+  }: PropsType) => <ReadOnlyWidgetControl icon={RectangleIcon} justifyStart text={readOnlyTitle} />
 );

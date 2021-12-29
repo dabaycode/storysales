@@ -34,12 +34,7 @@ export const GroupSelector: React.FC<Props> = ({ onChange }) => {
         <img alt="" className={b('img', { current: true })} src={currentGroup?.image} />
         <span className={b('text')}>{currentGroup?.title}</span>
       </span>
-      <Icon
-        className={b('chevron').toString()}
-        color="white"
-        name="chevron-down"
-        variant="editor"
-      />
+      <Icon className={b('chevron').toString()} name="chevron-down-fresh" variant="icons" />
     </div>
   );
 

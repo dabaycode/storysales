@@ -70,7 +70,12 @@ export const EditorHeader = () => {
     <>
       <div className={b()}>
         <div className={b('column', { left: true })}>
-          <HeaderButton color="primary" icon="back" iconVariant="editor" onClick={handleGoBack}>
+          <HeaderButton
+            color="primary"
+            icon="back-fresh"
+            iconVariant="editor"
+            onClick={handleGoBack}
+          >
             Back
           </HeaderButton>
           {/* TODO: Включить, когда потребуется локализация */}
@@ -88,7 +93,7 @@ export const EditorHeader = () => {
           <HeaderButton
             color="accent"
             disabled={['saving', 'saved'].includes(state.savingStatus)}
-            icon="save"
+            icon="save-fresh"
             iconVariant="icons"
             onClick={handleSave}
           >

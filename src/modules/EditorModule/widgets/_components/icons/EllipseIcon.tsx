@@ -8,11 +8,19 @@ export const EllipseIcon = ({ className = '' }: PropsType) => (
   <svg
     className={className}
     fill="none"
-    height="18"
-    viewBox="0 0 18 18"
-    width="18"
+    height="20"
+    stroke="#AFAFAF"
+    viewBox="0 0 20 20"
+    width="20"
     xmlns="http://www.w3.org/2000/svg"
   >
-    <circle cx="9" cy="9" r="8.3" stroke="white" strokeWidth="1.4" />
+    <path
+      clipRule="evenodd"
+      d="M10 17.5V17.5C5.8575 17.5 2.5 14.1425 2.5 10V10C2.5 5.8575 5.8575 2.5 10 2.5V2.5C14.1425 2.5 17.5 5.8575 17.5 10V10C17.5 14.1425 14.1425 17.5 10 17.5Z"
+      fillRule="evenodd"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      strokeWidth="1.5"
+    />
   </svg>
 );

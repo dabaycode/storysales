@@ -1,9 +1,10 @@
 import React, { useEffect, useCallback } from 'react';
 import block from 'bem-cn';
-import Skeleton from 'react-loading-skeleton';
+import Skeleton, { SkeletonTheme } from 'react-loading-skeleton';
 import { ErrorBoundary } from 'react-error-boundary';
 import { useSelector } from 'react-redux';
 import { RootState, useAppDispatch } from '@store';
+import { useParams } from 'react-router-dom';
 import { storiesSlice } from '../../storiesSlice';
 import AddStory from '../AddStory/AddStory';
 import StoryEditor from '../StoryEditor/StoryEditor';
@@ -20,6 +21,10 @@ export const EditorStories: React.FC = () => {
   const stories = useSelector((store: RootState) => store.stories.stories);
   const state = useSelector((store: RootState) => store.stories);
   const selectedStory = useSelector((store: RootState) => store.stories.editor.selectedStory);
+
+  const { groupId, appId } = useParams<{ groupId: string; appId: string }>();
+  const groups = useSelector((store: RootState) => store.groupsList.groups);
+  const currentGroup = groups.find((group) => group.id === groupId);
 
   const handleToggleStory = (id: string) => () => {
     dispatch(storiesSlice.actions.selectStory(id));
@@ -47,38 +52,47 @@ export const EditorStories: React.FC = () => {
 
   if (Object.values(stories).length === 0 && state.status === 'pending') {
     return (
-      <section className={b({ skeleton: true })}>
-        <ul className={b('stories-carousel')}>
-          <li className={b('carousel-item')}>
-            <div className={b('card', { skeleton: true })}>
-              <Skeleton height="100%" width="100%" />
-            </div>
-            <div className={b('toolbar-wrapper')}>
-              <Skeleton height={30} />
-            </div>
-          </li>
-          <li className={b('carousel-item')}>
-            <div className={b('card', { skeleton: true })}>
-              <Skeleton height="100%" width="100%" />
-            </div>
-          </li>
-          <li className={b('carousel-item')}>
-            <div className={b('card', { skeleton: true })}>
-              <Skeleton height="100%" width="100%" />
-            </div>
-          </li>
-          <li className={b('carousel-item')}>
-            <div className={b('card', { skeleton: true })}>
-              <Skeleton height="100%" width="100%" />
-            </div>
-          </li>
-        </ul>
-      </section>
+      <SkeletonTheme color="#18182E" highlightColor="#0e0e2a">
+        <section className={b({ skeleton: true })}>
+          <div className={b('titleContainer')}>
+            <Skeleton height={40} style={{ marginRight: 20, borderRadius: 12 }} width={138} />
+            <Skeleton height={36} style={{ borderRadius: 12 }} width={84} />
+          </div>
+
+          <ul className={b('stories-carousel')}>
+            <li className={b('carousel-item')}>
+              <div className={b('card', { skeleton: true })}>
+                <Skeleton height="100%" width="100%" />
+              </div>
+            </li>
+            <li className={b('carousel-item')}>
+              <div className={b('card', { skeleton: true })}>
+                <Skeleton height="100%" width="100%" />
+              </div>
+            </li>
+            <li className={b('carousel-item')}>
+              <div className={b('card', { skeleton: true })}>
+                <Skeleton height="100%" width="100%" />
+              </div>
+            </li>
+            <li className={b('carousel-item')}>
+              <div className={b('card', { skeleton: true })}>
+                <Skeleton height="100%" width="100%" />
+              </div>
+            </li>
+          </ul>
+        </section>
+      </SkeletonTheme>
     );
   }
 
   return (
     <section className={b()}>
+      <div className={b('titleContainer')}>
+        <p className={b('title')}>{currentGroup?.title}</p>
+        <span className={b('counter')}>{Object.values(stories).length} stories</span>
+      </div>
+
       <ul className={b('stories-carousel', { pending: stories && state.status === 'pending' })}>
         {Object.values(stories)
           .sort((storyA, storyB) => (storyA.position < storyB.position ? -1 : 1))

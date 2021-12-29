@@ -70,8 +70,11 @@ import {
   IconAndroinFresh,
   IconIos,
   IconClose,
+  IconBackFresh,
   IconSliderArrow,
-  IconResize
+  IconSelectArrowFresh,
+  IconResize,
+  IconText3
 } from './icons';
 
 const icons: any = {
@@ -99,7 +102,7 @@ const icons: any = {
   img: IconImg,
   image: IconImg,
   calendar: IconCalendar,
-  'calendar-fresg': IconCalendarFresh,
+  'calendar-fresh': IconCalendarFresh,
   'chevron-left': IconChevronLeft,
   'chevron-right': IconChevronRight,
   chart: IconChart,
@@ -123,7 +126,8 @@ const icons: any = {
   close: IconClose,
   ios: IconIos,
   'android-fresh': IconAndroinFresh,
-  'edit-fresh': IconEditFresh
+  'edit-fresh': IconEditFresh,
+  'chevron-down-fresh': IconSelectArrowFresh
 };
 
 const flagIcons: any = {
@@ -133,6 +137,7 @@ const flagIcons: any = {
 const editorIcons: any = {
   'text-1': IconText1,
   'text-2': IconText2,
+  'text-3': IconText3,
   lightning: IconLightning,
   sticker: IconSticker,
   rectangle: IconRectangle,
@@ -150,6 +155,7 @@ const editorIcons: any = {
   add: IconPlusBold,
   'add-large': IconAddPlusLarge,
   back: IconBack,
+  'back-fresh': IconBackFresh,
   'chevron-down': IconChevronDown,
   'align-left': IconAlignLeft,
   'align-center': IconAlignCenter,

@@ -154,7 +154,7 @@ export const EmojiReactionWidgetSettings: React.FunctionComponent<Props> = (prop
               <div className={b('itemEmoji')}>
                 <span className={b('itemEmojiIconWrapper')}>
                   <Drop
-                    control={<Emoji emoji={emoji.name} set="apple" size={24} />}
+                    control={<Emoji emoji={emoji.name} set="apple" size={18} />}
                     handleOpen={handleDropChangeOpen}
                   >
                     <EmojiWidget onChange={handleChangeEmoji(index)} />

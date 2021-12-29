@@ -30,7 +30,12 @@ body {
 }
 
 .simplebar-scrollbar:before {
-  background: #474760
+  background: #3f3f5c;
+  border-radius: 10px;
+}
+
+.simplebar-track.simplebar-vertical {
+  width: 10px;
 }
 
 .simplebar-scrollbar.simplebar-visible:before {
