@@ -60,28 +60,28 @@ export const EditorStories: React.FC = () => {
             <Skeleton height={36} style={{ borderRadius: 12 }} width={84} />
           </div>
 
-          <ul className={b('stories-carousel')}>
-            <li className={b('carousel-item')}>
+          <div className={b('storiesSkeleton')}>
+            <div className={b('carousel-item')}>
               <div className={b('card', { skeleton: true })}>
                 <Skeleton height="100%" width="100%" />
               </div>
-            </li>
-            <li className={b('carousel-item')}>
+            </div>
+            <div className={b('carousel-item')}>
               <div className={b('card', { skeleton: true })}>
                 <Skeleton height="100%" width="100%" />
               </div>
-            </li>
-            <li className={b('carousel-item')}>
+            </div>
+            <div className={b('carousel-item')}>
               <div className={b('card', { skeleton: true })}>
                 <Skeleton height="100%" width="100%" />
               </div>
-            </li>
-            <li className={b('carousel-item')}>
+            </div>
+            <div className={b('carousel-item')}>
               <div className={b('card', { skeleton: true })}>
                 <Skeleton height="100%" width="100%" />
               </div>
-            </li>
-          </ul>
+            </div>
+          </div>
         </section>
       </SkeletonTheme>
     );
