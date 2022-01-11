@@ -101,13 +101,13 @@ export const API = {
     remove(params: { appId: string; groupId: string }) {
       return axios({
         method: 'delete',
-        url: `/apps/${params.groupId}/groups/${params.appId}`
+        url: `/apps/${params.appId}/groups/${params.groupId}`
       });
     },
     get(params: { appId: string; groupId: string }) {
       return axios({
         method: 'get',
-        url: `/apps/${params.groupId}/groups/${params.appId}`
+        url: `/apps/${params.appId}/groups/${params.groupId}`
       });
     },
     getList(params: { appId: string }) {
