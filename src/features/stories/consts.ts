@@ -141,7 +141,7 @@ export const WidgetInitSize = {
   },
   [StoryObjectType.TALK_ABOUT]: {
     width: 196,
-    height: 130
+    height: 'auto'
   },
   [StoryObjectType.TEXT]: {
     width: 90,
