@@ -4,7 +4,11 @@ import block from 'bem-cn';
 import { useParams, NavLink } from 'react-router-dom';
 import { RootState, useAppDispatch } from '@store';
 import { useSelector } from 'react-redux';
-import { storiesAnalyticsGroupSlice, fetchAnalyticsStoriesGroup, Story } from '@features';
+import {
+  storiesAnalyticsGroupSlice,
+  fetchAnalyticsStoriesGroup,
+  fetchAnalyticsStory
+} from '@features';
 import { ErrorBoundary } from 'react-error-boundary';
 import { StoryRenderingFallback } from '@features/stories/components/StoryRenderingFallback/StoryRenderingFallback';
 import StoryPreview from '@features/stories/components/StoryPreview/StoryPreview';
@@ -24,11 +28,14 @@ export const InteractionsTab = () => {
 
   const groupData = useSelector((store: RootState) => store.storiesAnalyticsGroup.data);
   const loadStatus = useSelector((store: RootState) => store.storiesAnalyticsGroup.status);
+  const storyLoadStatus = useSelector(
+    (store: RootState) => store.storiesAnalyticsGroup.storyStatus
+  );
   const appLoadStatus = useSelector((store: RootState) => store.appManager.status);
 
   const groups = useSelector((store: RootState) => store.groupsList.groups);
-
   const groupStatus = useSelector((store: RootState) => store.groupsList.status);
+  const range = useSelector((store: RootState) => store.storiesAnalyticsGroup.range);
 
   const [isMoreOpen, setMoreOpen] = useState<boolean>(false);
 
@@ -36,11 +43,9 @@ export const InteractionsTab = () => {
     setMoreOpen(true);
 
     if (groupData && groupData.stories.length) {
-      dispatch(
-        storiesAnalyticsGroupSlice.actions.setCurrentStory(
-          groupData.stories.filter((item) => item.id === storyId)[0]
-        )
-      );
+      if (appId && groupId && groupId !== 'all') {
+        dispatch(fetchAnalyticsStory({ appId, groupId, storyId }));
+      }
     }
   };
 
@@ -51,9 +56,9 @@ export const InteractionsTab = () => {
 
   useEffect(() => {
     if (appId && groupId && groupId !== 'all') {
-      dispatch(fetchAnalyticsStoriesGroup({ appId, groupId }));
+      dispatch(fetchAnalyticsStoriesGroup({ appId, groupId, range }));
     }
-  }, [appId, dispatch, groupId]);
+  }, [appId, dispatch, groupId, range]);
 
   return (
     <div className={b()}>
@@ -129,13 +134,17 @@ export const InteractionsTab = () => {
                           <div className={b('storyStatGeneral')}>
                             <div className={b('storyStatGeneralItem')}>
                               <p className={b('storyStatGeneralItemTitle')}>Interactions</p>
-                              <p className={b('storyStatGeneralItemNumber')}>0</p>
+                              <p className={b('storyStatGeneralItemNumber')}>
+                                {story.statistic?.actions || 0}
+                              </p>
                               <p className={b('storyStatGeneralItemDesc')}>actions</p>
                             </div>
 
                             <div className={b('storyStatGeneralItem')}>
                               <p className={b('storyStatGeneralItemTitle')}>Statistics</p>
-                              <p className={b('storyStatGeneralItemNumber')}>0</p>
+                              <p className={b('storyStatGeneralItemNumber')}>
+                                {story.statistic?.views || 0}
+                              </p>
                               <p className={b('storyStatGeneralItemDesc')}>views</p>
                             </div>
                           </div>
@@ -166,7 +175,11 @@ export const InteractionsTab = () => {
                   ))}
               </div>
 
-              <StoryAnalitycsModal isOpen={isMoreOpen} onClose={handleMoreClose} />
+              <StoryAnalitycsModal
+                isOpen={isMoreOpen}
+                loadStatus={storyLoadStatus}
+                onClose={handleMoreClose}
+              />
             </>
           ) : (
             <div className={b('stories')}>

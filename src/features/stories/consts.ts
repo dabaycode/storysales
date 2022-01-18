@@ -112,7 +112,7 @@ export const WidgetInitSize = {
   },
   [StoryObjectType.CLICK_ME]: {
     width: 196,
-    height: 50
+    height: 'auto'
   },
   [StoryObjectType.ELLIPSE]: {
     width: 90,
@@ -137,7 +137,7 @@ export const WidgetInitSize = {
   },
   [StoryObjectType.SWIPE_UP]: {
     width: 100,
-    height: 50
+    height: 'auto'
   },
   [StoryObjectType.TALK_ABOUT]: {
     width: 196,
@@ -145,7 +145,7 @@ export const WidgetInitSize = {
   },
   [StoryObjectType.TEXT]: {
     width: 90,
-    height: 27
+    height: 'auto'
   },
   [StoryObjectType.TIMER]: {
     width: 196,

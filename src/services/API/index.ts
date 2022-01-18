@@ -104,16 +104,20 @@ export const API = {
         url: `/apps/${params.appId}/groups/${params.groupId}`
       });
     },
-    get(params: { appId: string; groupId: string }) {
+    get(params: { appId: string; groupId: string; reqStatistic?: boolean }) {
       return axios({
         method: 'get',
-        url: `/apps/${params.appId}/groups/${params.groupId}`
+        url: `/apps/${params.appId}/groups/${params.groupId}?statistic=${
+          params.reqStatistic || false
+        }`
       });
     },
-    getList(params: { appId: string }) {
+    getList(params: { appId: string; dateFrom?: string; dateTo?: string; reqStatistic?: boolean }) {
       return axios({
         method: 'get',
-        url: `/apps/${params.appId}/groups`
+        url: `/apps/${params.appId}/groups?statistic=${params.reqStatistic || false}&date_from=${
+          params.dateFrom
+        }&date_to=${params.dateTo}`
       });
     }
   },
@@ -133,10 +137,26 @@ export const API = {
         }
       });
     },
-    getList(params: { appId: string; groupId: string }) {
+    getList(params: {
+      appId: string;
+      groupId: string;
+      dateFrom?: string;
+      dateTo?: string;
+      reqStatistic?: boolean;
+    }) {
       return axios({
         method: 'get',
-        url: `/apps/${params.appId}/groups/${params.groupId}/stories`
+        url: `/apps/${params.appId}/groups/${params.groupId}/stories?statistic=${
+          params.reqStatistic || false
+        }&date_from=${params.dateFrom}&date_to=${params.dateTo}`
+      });
+    },
+    getStory(params: { appId: string; groupId: string; storyId: string; reqStatistic?: boolean }) {
+      return axios({
+        method: 'get',
+        url: `/apps/${params.appId}/groups/${params.groupId}/stories/${params.storyId}?statistic=${
+          params.reqStatistic || false
+        }`
       });
     },
     remove(params: { appId: string; groupId: string; storyId: string }) {

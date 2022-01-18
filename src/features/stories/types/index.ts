@@ -156,6 +156,15 @@ export interface WidgetType {
     | GiphyState;
 }
 
+export interface StoryStatistic {
+  actions: number;
+  back: number;
+  close: number;
+  interactions: any;
+  next: number;
+  views: number;
+}
+
 export interface Story {
   id: string;
   createdAt: string;
@@ -163,6 +172,7 @@ export interface Story {
   status: StoryStatus;
   background: BackgroundType;
   position: number;
+  statistic?: StoryStatistic;
 }
 
 export interface StoryState extends Story {

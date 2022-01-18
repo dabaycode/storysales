@@ -1,18 +1,28 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import './StoryGroupsTab.scss';
 import block from 'bem-cn';
 import { useSelector } from 'react-redux';
+import { fetchGroupsAnalytic } from '@features';
 import { RootState, useAppDispatch } from '@store';
 import Skeleton from 'react-loading-skeleton';
 import { Link, useParams } from 'react-router-dom';
+import { Duration } from 'luxon';
 
 const b = block('StoryGroupsTab');
 
 export const StoryGroupsTab = () => {
+  const dispatch = useAppDispatch();
   const { appId } = useParams<{ appId: string }>();
 
-  const groups = useSelector((store: RootState) => store.groupsList.groups);
-  const status = useSelector((store: RootState) => store.groupsList.status);
+  const groups = useSelector((store: RootState) => store.groupsAnalytic.data);
+  const status = useSelector((store: RootState) => store.groupsAnalytic.status);
+  const range = useSelector((store: RootState) => store.storiesAnalyticsGroup.range);
+
+  useEffect(() => {
+    if (appId) {
+      dispatch(fetchGroupsAnalytic({ appId, range }));
+    }
+  }, [appId, range, dispatch]);
 
   return (
     <div className={b()}>
@@ -92,19 +102,25 @@ export const StoryGroupsTab = () => {
                     </Link>
 
                     <div className={b('tableCol')}>
-                      <p className={b('tableText')}>00</p>
+                      <p className={b('tableText')}>{item.statistic?.open || 0}</p>
                     </div>
 
                     <div className={b('tableCol')}>
-                      <p className={b('tableText')}>00</p>
+                      <p className={b('tableText')}>{item.statistic?.impression || 0}</p>
                     </div>
 
                     <div className={b('tableCol')}>
-                      <p className={b('tableText')}>00:00:00</p>
+                      <p className={b('tableText')}>
+                        {item.statistic?.duration
+                          ? Duration.fromMillis(item.statistic?.duration * 1000).toFormat(
+                              'hh:mm:ss'
+                            )
+                          : '00:00:00'}
+                      </p>
                     </div>
 
                     <div className={b('tableCol')}>
-                      <p className={b('tableText')}>0</p>
+                      <p className={b('tableText')}>{item.statistic?.click || 0}</p>
                     </div>
                   </div>
                 ))}
