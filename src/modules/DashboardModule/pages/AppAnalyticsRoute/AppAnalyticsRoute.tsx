@@ -2,7 +2,7 @@ import React, { useMemo, useCallback, useState, useEffect } from 'react';
 import block from 'bem-cn';
 import { Link, useParams, useHistory } from 'react-router-dom';
 import { RootState, useAppDispatch } from '@store';
-import { fetchGroupsList } from '@features';
+import { fetchGroupsList, storiesAnalyticsGroupSlice } from '@features';
 import { useSelector } from 'react-redux';
 import Skeleton from 'react-loading-skeleton';
 import { Header, Tabs, TabType, Datepicker } from '@components';
@@ -24,7 +24,19 @@ export const AppAnalyticsRoute: React.FunctionComponent<Props> = (props) => {
   const groups = useSelector((store: RootState) => store.groupsList.groups);
   const app = useSelector((store: RootState) => store.appManager);
 
-  React.useEffect(() => {
+  type RangeType = {
+    from: Date;
+    to: Date;
+  };
+
+  const [isFromChoosen, setIsFromChoosen] = useState<boolean>(false);
+
+  const [range, setRange] = useState<RangeType>({
+    from: new Date(),
+    to: new Date()
+  });
+
+  useEffect(() => {
     if (!groups.length) {
       dispatch(fetchGroupsList({ appId }));
     }
@@ -58,18 +70,6 @@ export const AppAnalyticsRoute: React.FunctionComponent<Props> = (props) => {
     [handleInteractionsAnalitycsTabClick, handleStoryGroupsAnalitycsTabClick]
   );
 
-  type RangeType = {
-    from: Date;
-    to: Date;
-  };
-
-  const [isFromChoosen, setIsFromChoosen] = useState<boolean>(false);
-
-  const [range, setRange] = useState<RangeType>({
-    from: new Date(),
-    to: new Date()
-  });
-
   useEffect(() => {
     const date = new Date();
     const firstDay = new Date(date.getFullYear(), date.getMonth(), 1);
@@ -80,6 +80,10 @@ export const AppAnalyticsRoute: React.FunctionComponent<Props> = (props) => {
       to: lastDay
     });
   }, []);
+
+  useEffect(() => {
+    dispatch(storiesAnalyticsGroupSlice.actions.setRange(range));
+  }, [dispatch, range]);
 
   const handleChangeDate = (date: any) => {
     const newDate = new Date(date.value);
@@ -106,8 +110,20 @@ export const AppAnalyticsRoute: React.FunctionComponent<Props> = (props) => {
             <div className={b('header')}>
               {app.status === 'pending' ? (
                 <>
-                  <Skeleton height={40} width={138} />
-                  <Skeleton height={40} width={240} />
+                  <Skeleton
+                    height={40}
+                    style={{
+                      borderRadius: 12
+                    }}
+                    width={138}
+                  />
+                  <Skeleton
+                    height={40}
+                    style={{
+                      borderRadius: 12
+                    }}
+                    width={240}
+                  />
                 </>
               ) : (
                 <>

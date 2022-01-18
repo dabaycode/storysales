@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useRef, useState, useCallback } from 'react';
 import block from 'bem-cn';
 import { useSelector } from 'react-redux';
 import { RootState, useAppDispatch } from '@store';
@@ -17,6 +17,7 @@ const b = block('StoryAnalitycsModal');
 
 interface Props {
   isOpen: boolean;
+  loadStatus: string;
   onClose(): void;
 }
 
@@ -34,7 +35,7 @@ const STAT_WIGETS_TYPES = [
 ];
 
 export const StoryAnalitycsModal: React.FunctionComponent<Props> = (props) => {
-  const { isOpen, onClose } = props;
+  const { isOpen, loadStatus, onClose } = props;
 
   const storyData = useSelector((store: RootState) => store.storiesAnalyticsGroup.currentStory);
 
@@ -42,7 +43,7 @@ export const StoryAnalitycsModal: React.FunctionComponent<Props> = (props) => {
   const navigationNextRef = useRef(null);
 
   const [widgets, setWidgets] = useState<WidgetType[]>([]);
-  const [activeWidget, setAciveWidget] = useState<WidgetType | null>(null);
+  const [activeWidget, setAciveWidget] = useState<any>(null);
 
   useEffect(() => {
     if (storyData && storyData.widgets.length) {
@@ -52,17 +53,32 @@ export const StoryAnalitycsModal: React.FunctionComponent<Props> = (props) => {
 
       setWidgets(widgetsFiltered);
 
-      if (widgetsFiltered.length) {
-        setAciveWidget(widgetsFiltered[0]);
+      if (widgetsFiltered.length && storyData.statistic) {
+        setAciveWidget(storyData.statistic.interactions[widgetsFiltered[0].id]);
       }
     }
   }, [storyData]);
 
   const handleChangeWidget = (index: number) => {
-    if (widgets[index]) {
-      setAciveWidget(widgets[index]);
+    if (widgets[index] && storyData && storyData.statistic) {
+      setAciveWidget(storyData.statistic.interactions[widgets[index].id]);
     }
   };
+
+  const renderAnswerVariants = useCallback((data: any) => {
+    const array = [];
+
+    for (const key in data) {
+      if (data[key]) {
+        array.push({
+          answer: key,
+          count: data[key]
+        });
+      }
+    }
+
+    return array;
+  }, []);
 
   return (
     <>
@@ -110,37 +126,48 @@ export const StoryAnalitycsModal: React.FunctionComponent<Props> = (props) => {
                         </div>
                       </SwiperSlide>
                     ))}
-                    <button
-                      aria-label="Prev"
-                      className={b('widgetsNav', { prev: true })}
-                      ref={navigationPrevRef}
-                    >
-                      <IconSliderArrow className={b('widgetsNavIcon', { prev: true })} />
-                    </button>
-                    <button aria-label="Next" className={b('widgetsNav')} ref={navigationNextRef}>
-                      <IconSliderArrow className={b('widgetsNavIcon', { next: true })} />
-                    </button>
+
+                    {widgets.length > 1 ? (
+                      <>
+                        <button
+                          aria-label="Prev"
+                          className={b('widgetsNav', { prev: true })}
+                          ref={navigationPrevRef}
+                        >
+                          <IconSliderArrow className={b('widgetsNavIcon', { prev: true })} />
+                        </button>
+                        <button
+                          aria-label="Next"
+                          className={b('widgetsNav')}
+                          ref={navigationNextRef}
+                        >
+                          <IconSliderArrow className={b('widgetsNavIcon', { next: true })} />
+                        </button>
+                      </>
+                    ) : null}
                   </Swiper>
                 </div>
 
                 <div className={b('mainIndicatorContainer')}>
-                  <p className={b('mainIndicatorValue')}>0</p>
+                  <p className={b('mainIndicatorValue')}>
+                    {activeWidget && activeWidget.reactions ? activeWidget.reactions : 0}
+                  </p>
                   <p className={b('mainIndicatorDesc')}>reactions</p>
                 </div>
 
-                <div className={b('statList')}>
-                  <div className={b('statListItem')}>
-                    <span className={b('statListItemTitle')}>Liked</span>
-                    <span className={b('statListItemValue')}>
-                      0 <span className={b('statListItemValueAdditional')}>(100%)</span>
-                    </span>
+                {activeWidget && activeWidget.variants && (
+                  <div className={b('statList')}>
+                    {renderAnswerVariants(activeWidget.variants).map((item) => (
+                      <div className={b('statListItem')}>
+                        <span className={b('statListItemTitle')}>{item.answer}</span>
+                        <span className={b('statListItemValue')}>
+                          {item.count}{' '}
+                          {/* <span className={b('statListItemValueAdditional')}>(100%)</span> */}
+                        </span>
+                      </div>
+                    ))}
                   </div>
-
-                  <div className={b('statListItem')}>
-                    <span className={b('statListItemTitle')}>Don&apos;t like</span>
-                    <span className={b('statListItemValue')}>0</span>
-                  </div>
-                </div>
+                )}
               </div>
             ) : null}
 
@@ -148,31 +175,41 @@ export const StoryAnalitycsModal: React.FunctionComponent<Props> = (props) => {
               <p className={b('title')}>Statistics</p>
 
               <div className={b('mainIndicatorContainer')}>
-                <p className={b('mainIndicatorValue')}>0</p>
+                <p className={b('mainIndicatorValue')}>{storyData.statistic?.views || 0}</p>
                 <p className={b('mainIndicatorDesc')}>show</p>
               </div>
 
               <div className={b('statList')}>
                 <div className={b('statListItem')}>
                   <span className={b('statListItemTitle', { bold: true })}>Navigation</span>
-                  <span className={b('statListItemValue', { bold: true })}>0</span>
+                  <span className={b('statListItemValue', { bold: true })}>
+                    {(storyData.statistic?.back || 0) +
+                      (storyData.statistic?.next || 0) +
+                      (storyData.statistic?.close || 0)}
+                  </span>
                 </div>
 
                 <div className={b('statListItem')}>
                   <span className={b('statListItemTitle', { thin: true, grey: true })}>
                     Next story
                   </span>
-                  <span className={b('statListItemValue', { thin: true, grey: true })}>0</span>
+                  <span className={b('statListItemValue', { thin: true, grey: true })}>
+                    {storyData.statistic?.next || 0}
+                  </span>
                 </div>
 
                 <div className={b('statListItem')}>
                   <span className={b('statListItemTitle', { thin: true, grey: true })}>Back</span>
-                  <span className={b('statListItemValue', { thin: true, grey: true })}>0</span>
+                  <span className={b('statListItemValue', { thin: true, grey: true })}>
+                    {storyData.statistic?.back || 0}
+                  </span>
                 </div>
 
                 <div className={b('statListItem')}>
                   <span className={b('statListItemTitle', { thin: true, grey: true })}>Close</span>
-                  <span className={b('statListItemValue', { thin: true, grey: true })}>0</span>
+                  <span className={b('statListItemValue', { thin: true, grey: true })}>
+                    {storyData.statistic?.close || 0}
+                  </span>
                 </div>
 
                 <div className={b('statListItem')}>

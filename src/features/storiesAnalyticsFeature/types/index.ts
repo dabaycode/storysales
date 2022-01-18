@@ -13,10 +13,17 @@ export interface StoriesGroup extends StoriesGroupBase {
   active: boolean;
 }
 
+export interface RangeType {
+  from: Date | null;
+  to: Date | null;
+}
+
 export interface StoriesGroupState {
   data: StoriesGroup | null;
   currentStory: Story | null;
   status: string;
+  storyStatus: string;
+  range: RangeType;
 }
 
 export interface CropProps {

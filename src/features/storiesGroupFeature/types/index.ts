@@ -1,5 +1,12 @@
 import { Story } from '@features';
 
+export interface StoriesGroupAnalytic {
+  click: number;
+  duration: number;
+  impression: number;
+  open: number;
+}
+
 export interface StoriesGroupBase {
   id: string;
   title: string;
@@ -7,7 +14,7 @@ export interface StoriesGroupBase {
   fileId?: string;
   startDate?: string;
   endDate?: string;
-  // storageId: string;
+  statistic?: StoriesGroupAnalytic;
 }
 
 export interface StoriesGroup extends StoriesGroupBase {

@@ -2,6 +2,7 @@ import { configureStore } from '@reduxjs/toolkit';
 import { useDispatch } from 'react-redux';
 import { reducer as reduxFormReducer } from 'redux-form';
 import { storiesAnalyticsGroupSlice } from './features/storiesAnalyticsFeature';
+import { groupsAnalyticsFeature } from './features/groupsAnalyticsFeature';
 import { informSlice } from './features/inform';
 import { collaboratorsSlice } from './features';
 import { groupsListSlice } from './features/groupsListFeature';
@@ -19,6 +20,7 @@ const store = configureStore({
     groupsList: groupsListSlice.reducer,
     storiesGroup: storiesGroupSlice.reducer,
     storiesAnalyticsGroup: storiesAnalyticsGroupSlice.reducer,
+    groupsAnalytic: groupsAnalyticsFeature.reducer,
     // collaborators: collaboratorsSlice.reducer,
     stories: storiesSlice.reducer
   }

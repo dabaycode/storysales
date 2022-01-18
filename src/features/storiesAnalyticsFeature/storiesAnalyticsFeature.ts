@@ -1,12 +1,14 @@
 // import { Story, StoryStatus } from '@features';
 import { createAsyncThunk, createSlice, PayloadAction } from '@reduxjs/toolkit';
 import { API } from '@services';
+import { DateTime } from 'luxon';
 import { Story } from '../stories/types';
-import { StoriesGroup, StoriesGroupState } from './types';
+import { StoriesGroup, StoriesGroupState, RangeType } from './types';
 
 const convertFromRaw = (raw: any): Story => ({
   id: raw.id,
   createdAt: raw.created_at,
+  statistic: raw.statistic,
   widgets: raw.story_data.widgets ? [...raw.story_data.widgets] : [],
   background: raw.story_data.background || { type: 'color', value: '#ffffff' },
   status: raw.status,
@@ -16,7 +18,12 @@ const convertFromRaw = (raw: any): Story => ({
 const initialState: StoriesGroupState = {
   data: null,
   currentStory: null,
-  status: 'idle'
+  status: 'idle',
+  storyStatus: 'idle',
+  range: {
+    from: null,
+    to: null
+  }
 };
 
 export const storiesAnalyticsGroupSlice = createSlice({
@@ -30,19 +37,35 @@ export const storiesAnalyticsGroupSlice = createSlice({
     setStatus: (state, action: PayloadAction<string>) => {
       state.status = action.payload;
     },
+    setRange: (state, action: PayloadAction<RangeType>) => {
+      state.range = action.payload;
+    },
+    setStoryStatus: (state, action: PayloadAction<string>) => {
+      state.storyStatus = action.payload;
+    },
     setCurrentStory: (state, action: PayloadAction<Story | null>) => {
       state.currentStory = action.payload;
+      state.storyStatus = 'loaded';
     }
   }
 });
 
 export const fetchAnalyticsStoriesGroup = createAsyncThunk(
   'storiesAnalyticsGroup/fetchStoriesGroup',
-  async (params: { appId: string; groupId: string }, { dispatch }) => {
+  async (params: { appId: string; groupId: string; range: RangeType }, { dispatch }) => {
     dispatch(storiesAnalyticsGroupSlice.actions.setStatus('pending'));
 
+    const dateFrom = params.range.from ? DateTime.fromJSDate(params.range.from).toJSON() : '';
+    const dateTo = params.range.to ? DateTime.fromJSDate(params.range.to).toJSON() : '';
+
     const groupResponse = await API.groups.get(params);
-    const storiesResponse = await API.stories.getList(params);
+    const storiesResponse = await API.stories.getList({
+      appId: params.appId,
+      groupId: params.groupId,
+      dateFrom,
+      dateTo,
+      reqStatistic: true
+    });
 
     if (groupResponse.data.data && storiesResponse.data.data) {
       const group = groupResponse.data.data;
@@ -59,6 +82,21 @@ export const fetchAnalyticsStoriesGroup = createAsyncThunk(
           active: group.active
         })
       );
+    }
+  }
+);
+
+export const fetchAnalyticsStory = createAsyncThunk(
+  'storiesAnalyticsGroup/fetchStoriesGroup',
+  async (params: { appId: string; groupId: string; storyId: string }, { dispatch }) => {
+    dispatch(storiesAnalyticsGroupSlice.actions.setStoryStatus('pending'));
+
+    const storyResponse = await API.stories.getStory({ ...params, reqStatistic: true });
+
+    if (storyResponse.data.data) {
+      const story = storyResponse.data.data;
+
+      dispatch(storiesAnalyticsGroupSlice.actions.setCurrentStory(convertFromRaw(story)));
     }
   }
 );

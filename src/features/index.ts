@@ -3,6 +3,7 @@ export * from './appsManagerSlice';
 export * from './collaboratorsFeature';
 export * from './storiesGroupFeature';
 export * from './storiesAnalyticsFeature';
+export * from './groupsAnalyticsFeature';
 export * from './user';
 export * from './inform';
 export * from './stories';
