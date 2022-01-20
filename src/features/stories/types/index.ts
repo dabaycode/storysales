@@ -161,6 +161,7 @@ export interface StoryStatistic {
   back: number;
   close: number;
   interactions: any;
+  duration?: number;
   next: number;
   views: number;
 }
