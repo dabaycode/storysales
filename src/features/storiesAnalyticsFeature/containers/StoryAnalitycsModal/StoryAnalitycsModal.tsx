@@ -1,15 +1,16 @@
 import React, { useEffect, useRef, useState, useCallback } from 'react';
 import block from 'bem-cn';
 import { useSelector } from 'react-redux';
-import { RootState, useAppDispatch } from '@store';
+import { RootState } from '@store';
 import { renderWidgetControl } from '@features/stories/utils';
 import { Swiper, SwiperSlide } from 'swiper/react';
 import SwiperCore, { Navigation } from 'swiper';
 import { WidgetType } from '@features';
 import { WidgetInitSize } from '@features/stories/consts';
+import { StoryObjectType } from '@features/stories';
+import { Duration } from 'luxon';
 import { IconSliderArrow } from '@components';
 import { FreshModal } from '@components/fresh';
-
 import './StoryAnalitycsModal.scss';
 import 'swiper/swiper.scss';
 
@@ -30,7 +31,6 @@ const STAT_WIGETS_TYPES = [
   'click_me',
   'talk_about',
   'emoji_reaction',
-  'timer',
   'choose_answer'
 ];
 
@@ -54,30 +54,113 @@ export const StoryAnalitycsModal: React.FunctionComponent<Props> = (props) => {
       setWidgets(widgetsFiltered);
 
       if (widgetsFiltered.length && storyData.statistic) {
-        setAciveWidget(storyData.statistic.interactions[widgetsFiltered[0].id]);
+        setAciveWidget({
+          id: widgetsFiltered[0].id,
+          type: widgetsFiltered[0].content.type,
+          params: widgetsFiltered[0].content.params,
+          statistic: storyData.statistic.interactions[widgetsFiltered[0].id]
+        });
       }
     }
   }, [storyData]);
 
   const handleChangeWidget = (index: number) => {
     if (widgets[index] && storyData && storyData.statistic) {
-      setAciveWidget(storyData.statistic.interactions[widgets[index].id]);
+      setAciveWidget({
+        id: widgets[index].id,
+        type: widgets[index].content.type,
+        params: widgets[index].content.params,
+        statistic: storyData.statistic.interactions[widgets[index].id]
+      });
     }
   };
 
-  const renderAnswerVariants = useCallback((data: any) => {
-    const array = [];
+  const getPercent = useCallback(
+    (value: number, total: number) => `${Math.round((value / total) * 100)}%`,
+    []
+  );
 
-    for (const key in data) {
-      if (data[key]) {
-        array.push({
-          answer: key,
-          count: data[key]
-        });
+  type OutputAnswerItemType = {
+    answer: string;
+    count: number;
+    percent?: string;
+  };
+
+  const renderAnswerVariants = useCallback(
+    (type: StoryObjectType, data: any, params?: any) => {
+      const input = [];
+      let totalCount = 0;
+
+      for (const key in data) {
+        if (data[key]) {
+          input.push({
+            answer: key,
+            count: data[key]
+          });
+        }
       }
+
+      if (type === StoryObjectType.SLIDER) {
+        let left = 0;
+        let right = 0;
+
+        totalCount = input.length;
+
+        input.forEach((item) => {
+          if (+item.answer <= 50) {
+            left += 1;
+          } else {
+            right += 1;
+          }
+        });
+
+        return [
+          { answer: 'Left', count: left, percent: getPercent(left, input.length) },
+          { answer: 'Right', count: right, percent: getPercent(right, input.length) }
+        ];
+      }
+
+      if (
+        type === StoryObjectType.SWIPE_UP ||
+        type === StoryObjectType.CLICK_ME ||
+        type === StoryObjectType.CHOOSE_ANSWER ||
+        type === StoryObjectType.QUESTION
+      ) {
+        input.forEach((item) => {
+          totalCount += item.count;
+        });
+
+        return input.map((item: OutputAnswerItemType) => ({
+          ...item,
+          percent: getPercent(item.count, totalCount)
+        }));
+      }
+
+      if (type === StoryObjectType.EMOJI_REACTION) {
+        input.forEach((item) => {
+          totalCount += item.count;
+        });
+
+        return input.map((item: OutputAnswerItemType) => ({
+          ...item,
+          answer: item.answer,
+          percent: getPercent(item.count, totalCount)
+        }));
+      }
+
+      return input;
+    },
+    [getPercent]
+  );
+
+  const convetEmoji = useCallback((input: string) => {
+    const charcode = parseInt(input, 16);
+
+    if (!isNaN(charcode)) {
+      return String.fromCodePoint(charcode);
     }
 
-    return array;
+    return input;
   }, []);
 
   return (
@@ -150,20 +233,39 @@ export const StoryAnalitycsModal: React.FunctionComponent<Props> = (props) => {
 
                 <div className={b('mainIndicatorContainer')}>
                   <p className={b('mainIndicatorValue')}>
-                    {activeWidget && activeWidget.reactions ? activeWidget.reactions : 0}
+                    {activeWidget?.statistic?.reactions || 0}
                   </p>
                   <p className={b('mainIndicatorDesc')}>reactions</p>
                 </div>
 
-                {activeWidget && activeWidget.variants && (
+                {activeWidget && activeWidget.statistic && activeWidget.statistic.variants && (
                   <div className={b('statList')}>
-                    {renderAnswerVariants(activeWidget.variants).map((item) => (
-                      <div className={b('statListItem')}>
-                        <span className={b('statListItemTitle')}>{item.answer}</span>
-                        <span className={b('statListItemValue')}>
-                          {item.count}{' '}
-                          {/* <span className={b('statListItemValueAdditional')}>(100%)</span> */}
+                    {renderAnswerVariants(
+                      activeWidget.type,
+                      activeWidget.statistic.variants,
+                      activeWidget.params
+                    ).map((item: OutputAnswerItemType) => (
+                      <div className={b('statListItem')} key={`answer-${item.answer}`}>
+                        <span
+                          className={b('statListItemTitle', {
+                            emoji: activeWidget.type === StoryObjectType.EMOJI_REACTION
+                          })}
+                        >
+                          {activeWidget.type === StoryObjectType.EMOJI_REACTION
+                            ? convetEmoji(item.answer)
+                            : item.answer}
                         </span>
+
+                        {activeWidget.type !== StoryObjectType.TALK_ABOUT && (
+                          <span className={b('statListItemValue')}>
+                            {item.count}{' '}
+                            {item.percent && item.count && (
+                              <span className={b('statListItemValueAdditional')}>
+                                ({item.percent})
+                              </span>
+                            )}
+                          </span>
+                        )}
                       </div>
                     ))}
                   </div>
@@ -214,7 +316,11 @@ export const StoryAnalitycsModal: React.FunctionComponent<Props> = (props) => {
 
                 <div className={b('statListItem')}>
                   <span className={b('statListItemTitle', { bold: true })}>Average time</span>
-                  <span className={b('statListItemValue', { bold: true })}>00:00</span>
+                  <span className={b('statListItemValue', { bold: true })}>
+                    {storyData.statistic?.duration
+                      ? Duration.fromMillis(storyData.statistic.duration * 1000).toFormat('mm:ss')
+                      : '00:00'}
+                  </span>
                 </div>
               </div>
             </div>
