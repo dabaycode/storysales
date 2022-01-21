@@ -74,7 +74,8 @@ import {
   IconSliderArrow,
   IconSelectArrowFresh,
   IconResize,
-  IconText3
+  IconText3,
+  IconPlay
 } from './icons';
 
 const icons: any = {
@@ -127,7 +128,8 @@ const icons: any = {
   ios: IconIos,
   'android-fresh': IconAndroinFresh,
   'edit-fresh': IconEditFresh,
-  'chevron-down-fresh': IconSelectArrowFresh
+  'chevron-down-fresh': IconSelectArrowFresh,
+  play: IconPlay
 };
 
 const flagIcons: any = {

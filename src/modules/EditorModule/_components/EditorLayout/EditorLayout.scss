@@ -62,7 +62,7 @@ $header-h: 104;
     display: flex;
     justify-content: flex-end;
     // overflow-y: auto;
-    z-index: 100001;
+    z-index: 500;
     // @include use-dark-scroll;
 
     &_pickerOpen {
