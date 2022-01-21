@@ -82,7 +82,7 @@ export const EditorHeader = () => {
           <GroupSelector onChange={handleSelectGroup} />
         </div>
         <div className={b('column', { right: true })}>
-          {Object.values(state.stories).length && currentGroup && (
+          {Object.values(state.stories).length && currentGroup ? (
             <CustomGroupControl
               group={{
                 id: currentGroup?.id,
@@ -108,7 +108,7 @@ export const EditorHeader = () => {
                 Preview
               </HeaderButton>
             </CustomGroupControl>
-          )}
+          ) : null}
 
           <HeaderButton
             color="accent"
