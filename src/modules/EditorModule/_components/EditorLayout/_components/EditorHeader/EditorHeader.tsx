@@ -4,9 +4,11 @@ import { useSelector } from 'react-redux';
 import block from 'bem-cn';
 import { RootState, useAppDispatch } from '@store';
 import { fetchGetStories, fetchSaveStories, GroupSelector } from '@features';
+import { CustomGroupControl } from '@storysdk/react';
 import HeaderButton from './_components/HeaderButton/HeaderButton';
 import SaveChangesModal from './_components/SaveChangesModal/SaveChangesModal';
 import './EditorHeader.scss';
+import '@storysdk/react/dist/bundle.css';
 
 const b = block('EditorHeader');
 
@@ -15,8 +17,10 @@ export const EditorHeader = () => {
   const { appId, groupId } = useParams<{ appId: string; groupId: string }>();
   const dispatch = useAppDispatch();
   const state = useSelector((store: RootState) => store.stories);
+  const groups = useSelector((store: RootState) => store.groupsList.groups);
+  const currentGroup = groups.find((group) => group.id === groupId);
   const [isSaveOpen, setIsSaveOpen] = useState<boolean>(false);
-
+  const [isPreviewOpen, setIsPreviewOpen] = useState<boolean>(false);
   const dashboardURL = useMemo(() => `/dashboard/${appId}/stories/${groupId}`, [appId, groupId]);
 
   const handleGoBack = () => {
@@ -54,18 +58,9 @@ export const EditorHeader = () => {
     dispatch(fetchSaveStories({ appId, groupId, stories: Object.values(state.stories) }));
   };
 
-  // useEffect(
-  //   () => () => {
-  //     if (history.action === 'POP') {
-  //       if (state.savingStatus !== 'saved') {
-  //         history.go(1);
-  //         setIsSaveOpen(true);
-  //       }
-  //     }
-  //   },
-  //   [history, state]
-  // );
-
+  const handleClosePreviewModal = () => {
+    setIsPreviewOpen(false);
+  };
   return (
     <>
       <div className={b()}>
@@ -87,9 +82,34 @@ export const EditorHeader = () => {
           <GroupSelector onChange={handleSelectGroup} />
         </div>
         <div className={b('column', { right: true })}>
-          {/* <HeaderButton color="primary" onClick={handleCancel}> */}
-          {/*  Cancel */}
-          {/* </HeaderButton> */}
+          {Object.values(state.stories).length && currentGroup && (
+            <CustomGroupControl
+              group={{
+                id: currentGroup?.id,
+                imageUrl: currentGroup?.image,
+                title: currentGroup?.title,
+                // @ts-ignore
+                stories: Object.values(state.stories)
+                  .sort((storyA, storyB) => (storyA.position < storyB.position ? -1 : 1))
+                  .map((item) => ({
+                    ...item,
+                    storyData: item.widgets,
+                    positionIndex: item.position
+                  }))
+              }}
+              handleCloseModal={handleClosePreviewModal}
+              handleNextGroup={() => {}}
+              handlePrevGroup={() => {}}
+              isFirstGroup
+              isLastGroup
+              isShowing={isPreviewOpen}
+            >
+              <HeaderButton color="primary" icon="play" onClick={() => setIsPreviewOpen(true)}>
+                Preview
+              </HeaderButton>
+            </CustomGroupControl>
+          )}
+
           <HeaderButton
             color="accent"
             disabled={['saving', 'saved'].includes(state.savingStatus)}
