@@ -11,6 +11,7 @@ import { StoryObjectType } from '@features/stories';
 import { Duration } from 'luxon';
 import { IconSliderArrow } from '@components';
 import { FreshModal } from '@components/fresh';
+import { shortEnglishHumanizer } from '@utils';
 import './StoryAnalitycsModal.scss';
 import 'swiper/swiper.scss';
 
@@ -318,8 +319,8 @@ export const StoryAnalitycsModal: React.FunctionComponent<Props> = (props) => {
                   <span className={b('statListItemTitle', { bold: true })}>Average time</span>
                   <span className={b('statListItemValue', { bold: true })}>
                     {storyData.statistic?.duration
-                      ? Duration.fromMillis(storyData.statistic.duration * 1000).toFormat('mm:ss')
-                      : '00:00'}
+                      ? shortEnglishHumanizer(storyData.statistic.duration * 1000)
+                      : '0s'}
                   </span>
                 </div>
               </div>

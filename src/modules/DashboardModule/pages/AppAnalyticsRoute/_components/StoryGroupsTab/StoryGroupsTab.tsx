@@ -6,7 +6,7 @@ import { fetchGroupsAnalytic } from '@features';
 import { RootState, useAppDispatch } from '@store';
 import Skeleton from 'react-loading-skeleton';
 import { Link, useParams } from 'react-router-dom';
-import { Duration } from 'luxon';
+import { shortEnglishHumanizer } from '@utils';
 
 const b = block('StoryGroupsTab');
 
@@ -23,6 +23,42 @@ export const StoryGroupsTab = () => {
       dispatch(fetchGroupsAnalytic({ appId, range }));
     }
   }, [appId, range, dispatch]);
+
+  const renderGroup = (item: any) => {
+    const watchDuration = shortEnglishHumanizer(item.statistic?.duration * 1000);
+
+    // Duration.fromObject({ seconds: item.statistic?.duration })
+    //   .normalize()
+    //   .toObject();
+
+    return (
+      <div className={b('tableRow')} key={`group-${item.id}`}>
+        <Link
+          className={b('tableCol', { first: true, link: true })}
+          to={`/dashboard/${appId}/analytics/${item.id}`}
+        >
+          <img className={b('tableGroupImg')} src={item.image} />
+          <p className={b('tableText')}>{item.title}</p>
+        </Link>
+
+        <div className={b('tableCol')}>
+          <p className={b('tableText')}>{item.statistic?.open || 0}</p>
+        </div>
+
+        <div className={b('tableCol')}>
+          <p className={b('tableText')}>{item.statistic?.impression || 0}</p>
+        </div>
+
+        <div className={b('tableCol')}>
+          <p className={b('tableText')}>{item.statistic?.duration ? `${watchDuration}` : '0s'}</p>
+        </div>
+
+        <div className={b('tableCol')}>
+          <p className={b('tableText')}>{item.statistic?.click || 0}</p>
+        </div>
+      </div>
+    );
+  };
 
   return (
     <div className={b()}>
@@ -90,41 +126,7 @@ export const StoryGroupsTab = () => {
                 </div>
               </div>
 
-              <div className={b('tableContent')}>
-                {groups.map((item) => (
-                  <div className={b('tableRow')} key={`group-${item.id}`}>
-                    <Link
-                      className={b('tableCol', { first: true, link: true })}
-                      to={`/dashboard/${appId}/analytics/${item.id}`}
-                    >
-                      <img className={b('tableGroupImg')} src={item.image} />
-                      <p className={b('tableText')}>{item.title}</p>
-                    </Link>
-
-                    <div className={b('tableCol')}>
-                      <p className={b('tableText')}>{item.statistic?.open || 0}</p>
-                    </div>
-
-                    <div className={b('tableCol')}>
-                      <p className={b('tableText')}>{item.statistic?.impression || 0}</p>
-                    </div>
-
-                    <div className={b('tableCol')}>
-                      <p className={b('tableText')}>
-                        {item.statistic?.duration
-                          ? Duration.fromMillis(item.statistic?.duration * 1000).toFormat(
-                              'hh:mm:ss'
-                            )
-                          : '00:00:00'}
-                      </p>
-                    </div>
-
-                    <div className={b('tableCol')}>
-                      <p className={b('tableText')}>{item.statistic?.click || 0}</p>
-                    </div>
-                  </div>
-                ))}
-              </div>
+              <div className={b('tableContent')}>{groups.map((item) => renderGroup(item))}</div>
             </div>
           ) : (
             <p>No groups. No data.</p>

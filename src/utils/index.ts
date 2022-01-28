@@ -5,3 +5,4 @@ export * from './AuthWrapper';
 export * from './Auth';
 export * from './dataURLtoFile';
 export * from './axiosTokenRefresh';
+export * from './humanizeDuration';
