@@ -1,12 +1,7 @@
 import React, { useEffect, useState } from 'react';
-import { Field, reduxForm, Form } from 'redux-form';
 import block from 'bem-cn';
-import cn from 'classnames';
-import { SettingsTabLayout } from '@layouts';
-import { renderLightField, validators, Auth } from '@utils';
-import { Button } from '@custom';
-import { Output, IconSave, InputGroup, IconSaveFresh, IconIos } from '@components';
-import { FreshButton, FreshInput, FreshOutput } from '@components/fresh';
+import { Auth } from '@utils';
+import { FreshOutput } from '@components/fresh';
 import { ChangePasswordModal } from '../ChangePasswordModal/ChangePasswordModal';
 
 import './AccountSettingsTab.scss';
@@ -29,9 +24,9 @@ export const AccountSettingsTab: React.FunctionComponent = () => {
     event.preventDefault();
   };
 
-  const handleChange = ({ fieldName, value }: any) => {
-    setFormData((prevState) => ({ ...prevState, [fieldName]: value }));
-  };
+  // const handleChange = ({ fieldName, value }: any) => {
+  //   setFormData((prevState) => ({ ...prevState, [fieldName]: value }));
+  // };
 
   const handleChangePasswordClick = () => {
     fetch('https://api.diffapp.link/api/v1/auth/reset-password', {
@@ -78,13 +73,15 @@ export const AccountSettingsTab: React.FunctionComponent = () => {
         <div className={s('formHeader')}>
           <h1 className={s('formHeaderTitle')}>Account settings</h1>
 
-          <FreshButton
+          {/* TODO: Uncomment when user info can be changed */}
+
+          {/* <FreshButton
             disabled={!formData.name}
             leftIcon={IconSaveFresh}
             size="md"
             text="Save settings"
             type="submit"
-          />
+          /> */}
         </div>
 
         <div className={s('formColumn')}>
@@ -100,6 +97,11 @@ export const AccountSettingsTab: React.FunctionComponent = () => {
             <div className={s('fieldGroup')}>
               <p className={s('fieldLabel')}>Name</p>
 
+              <FreshOutput className={`${b('descGroup')}`} value={formData.name as string} />
+
+              {/* TODO: Uncomment when user info can be changed */}
+
+              {/* 
               <FreshInput
                 fieldName="name"
                 invalid={!formData.name}
@@ -107,7 +109,7 @@ export const AccountSettingsTab: React.FunctionComponent = () => {
                 type="text"
                 value={formData.name as string}
                 onChange={handleChange}
-              />
+              /> */}
             </div>
           </div>
         </div>

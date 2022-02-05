@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React from 'react';
 import block from 'bem-cn';
 import { useSelector } from 'react-redux';
 import { RootState } from '@store';
@@ -13,31 +13,35 @@ const b = block('EditorLayout');
 
 export const EditorLayout: React.FC = ({ children }) => {
   const isPickerOpen = useSelector((store: RootState) => store.stories.editor.isPickerOpen);
-  const stories = useSelector((store: RootState) => store.stories.stories);
+  const state = useSelector((store: RootState) => store.stories);
+  const stories = state.stories;
+  const story = state.stories[state.editor.selectedStory];
 
   return (
     <div className={b()}>
       <div className={b('header')}>
         <EditorHeader />
       </div>
-      <main className={b('main', { noStories: !Object.keys(stories).length })}>
-        <div className={b('sidebar', { noStories: !Object.keys(stories).length })}>
+      <main className={b('main', { noStories: !Object.keys(stories).length || !story })}>
+        <div className={b('sidebar', { noStories: !Object.keys(stories).length || !story })}>
           <EditorSidebar />
         </div>
 
         <div className={b('content')}>{children}</div>
 
-        <SimpleBar
-          className={b('settingsContainer', {
-            pickerOpen: isPickerOpen,
-            noStories: !Object.keys(stories).length
-          })}
-          scrollableNodeProps={{ className: b('settingsContentWrapper') }}
-        >
-          <div className={b('settings')}>
-            <WidgetSettingsFactory />
-          </div>
-        </SimpleBar>
+        {story && (
+          <SimpleBar
+            className={b('settingsContainer', {
+              pickerOpen: isPickerOpen,
+              noStories: !Object.keys(stories).length || !story
+            })}
+            scrollableNodeProps={{ className: b('settingsContentWrapper') }}
+          >
+            <div className={b('settings')}>
+              <WidgetSettingsFactory />
+            </div>
+          </SimpleBar>
+        )}
       </main>
     </div>
   );

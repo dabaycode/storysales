@@ -189,7 +189,7 @@ const WidgetSettingsFactory: React.FunctionComponent = () => {
   const state = useSelector((store: RootState) => store.stories);
 
   const story = state.stories[state.editor.selectedStory];
-  if (!story || state.status === 'pending') {
+  if (state.status === 'pending') {
     return <SkeletonSettings />;
   }
 

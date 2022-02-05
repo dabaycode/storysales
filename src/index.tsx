@@ -7,6 +7,7 @@ import 'typeface-roboto';
 import 'typeface-inter';
 import 'typeface-open-sans';
 import 'emoji-mart/css/emoji-mart.css';
+import 'react-loading-skeleton/dist/skeleton.css';
 import './index.scss';
 
 axios.defaults.baseURL = 'https://api.diffapp.link/api/v1';

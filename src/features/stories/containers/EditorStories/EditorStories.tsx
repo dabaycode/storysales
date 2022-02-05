@@ -1,4 +1,4 @@
-import React, { useEffect, useCallback } from 'react';
+import React, { useEffect, useCallback, useRef, BaseSyntheticEvent } from 'react';
 import block from 'bem-cn';
 import Skeleton, { SkeletonTheme } from 'react-loading-skeleton';
 import { ErrorBoundary } from 'react-error-boundary';
@@ -23,7 +23,7 @@ export const EditorStories: React.FC = () => {
   const state = useSelector((store: RootState) => store.stories);
   const selectedStory = useSelector((store: RootState) => store.stories.editor.selectedStory);
 
-  const { groupId, appId } = useParams<{ groupId: string; appId: string }>();
+  const { groupId } = useParams<{ groupId: string; appId: string }>();
   const groups = useSelector((store: RootState) => store.groupsList.groups);
   const currentGroup = groups.find((group) => group.id === groupId);
 
@@ -48,12 +48,27 @@ export const EditorStories: React.FC = () => {
 
   useEffect(() => {
     document.addEventListener('keydown', removeWidget);
-    return () => document.removeEventListener('keydown', removeWidget);
+    return () => {
+      document.removeEventListener('keydown', removeWidget);
+    };
   }, [removeWidget]);
+
+  const handleEditorClick = useCallback(
+    (e: any) => {
+      if (
+        !e.nativeEvent.path.some(
+          (item: any) => item.classList && item.classList.contains('StoryPreview')
+        )
+      ) {
+        dispatch(storiesSlice.actions.selectStory(''));
+      }
+    },
+    [dispatch]
+  );
 
   if (Object.values(stories).length === 0 && state.status === 'pending') {
     return (
-      <SkeletonTheme color="#18182E" highlightColor="#0e0e2a">
+      <SkeletonTheme baseColor="#18182E" highlightColor="#0e0e2a">
         <section className={b({ skeleton: true })}>
           <div className={b('titleContainer')}>
             <Skeleton height={40} style={{ marginRight: 20, borderRadius: 12 }} width={138} />
@@ -88,7 +103,8 @@ export const EditorStories: React.FC = () => {
   }
 
   return (
-    <section className={b()}>
+    // eslint-disable-next-line
+    <section className={b()} onClick={handleEditorClick}>
       <div className={b('titleContainer')}>
         <p className={b('title')}>{currentGroup?.title}</p>
         <span className={b('counter')}>{Object.values(stories).length} stories</span>
