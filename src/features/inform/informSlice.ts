@@ -1,5 +1,4 @@
-import { createAsyncThunk, createSlice, PayloadAction } from '@reduxjs/toolkit';
-import { API } from '@services';
+import { createSlice, PayloadAction } from '@reduxjs/toolkit';
 import { nanoid } from 'nanoid';
 import { State, Message } from './types';
 
@@ -13,6 +12,9 @@ export const informSlice = createSlice({
   reducers: {
     init: (state, action: PayloadAction<State>) => {
       state = action.payload;
+    },
+    removeAllButOne: (state, action: PayloadAction<string>) => {
+      state.messages = state.messages.filter((item) => item.id === action.payload);
     },
     updateMessage: (state, action: PayloadAction<any>) => {
       state.messages = state.messages.map((item) =>

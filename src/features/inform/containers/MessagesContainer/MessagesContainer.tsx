@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useCallback } from 'react';
 import block from 'bem-cn';
 import './MessagesContainer.scss';
 import { useSelector } from 'react-redux';
@@ -11,25 +11,40 @@ const contaner = block('MessagesContainer');
 
 export const MessagesContainer: React.FunctionComponent = () => {
   const storeMessages = useSelector((store: RootState) => store.inform.messages);
-
-  const [messages, setMessages] = useState(storeMessages);
   const dispatch = useAppDispatch();
 
-  const closeMessage = (id: string) => {
-    dispatch(informSlice.actions.removeMessage(id));
-  };
+  const closeMessage = useCallback(
+    (id: string) => {
+      dispatch(informSlice.actions.removeMessage(id));
+    },
+    [dispatch]
+  );
 
   useEffect(() => {
-    setMessages(storeMessages);
-  }, [storeMessages]);
+    let timeout: NodeJS.Timeout;
 
-  if (!messages.length) {
+    if (storeMessages.length) {
+      if (storeMessages.length > 5) {
+        dispatch(
+          informSlice.actions.removeAllButOne(storeMessages[storeMessages.length - 1].id as string)
+        );
+      } else {
+        timeout = setTimeout(() => {
+          closeMessage(storeMessages[storeMessages.length - 1].id as string);
+        }, 3000);
+      }
+    }
+
+    return () => clearTimeout(timeout);
+  }, [storeMessages, closeMessage, dispatch]);
+
+  if (!storeMessages.length) {
     return null;
   }
 
   return (
     <section className={contaner()}>
-      {messages.map((item, index) => (
+      {storeMessages.map((item) => (
         <InformMessage
           closeMessage={closeMessage}
           id={item.id || nanoid(6)}

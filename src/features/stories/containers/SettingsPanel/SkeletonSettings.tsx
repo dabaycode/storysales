@@ -3,7 +3,7 @@ import { SettingsBox } from '@modules';
 import Skeleton, { SkeletonTheme } from 'react-loading-skeleton';
 
 const SkeletonSettings: React.FC = () => (
-  <SkeletonTheme color="#05051d" highlightColor="#0e0e2a">
+  <SkeletonTheme baseColor="#05051d" highlightColor="#0e0e2a">
     <SettingsBox>
       <SettingsBox.Group title={<Skeleton height={15} />}>
         <SettingsBox.Field>
