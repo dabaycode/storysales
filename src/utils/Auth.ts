@@ -70,7 +70,7 @@ export class Auth {
   static refreshAccessToken() {
     if (
       Auth.storage &&
-      DateTime.fromISO(Auth.storage.expirationTime).toMillis() < DateTime.now().toMillis()
+      DateTime.fromISO(Auth.storage.expirationTime).toSeconds() < DateTime.now().toSeconds() + 3600
     ) {
       axios({
         method: 'post',
