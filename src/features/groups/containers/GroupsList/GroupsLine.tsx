@@ -70,7 +70,7 @@ export const GroupsLine: React.FunctionComponent = (props) => {
     return (
       <div className={b({ showed: !!appId })}>
         <div className={b('groupsList')}>
-          <div className={b('groupItem')}>
+          <div className={b('groupItem', { noHover: true })}>
             <span className={b('addGroup', { noBackground: true })}>
               <Skeleton height={64} style={{ borderRadius: '50%' }} width={64} />
             </span>
@@ -79,7 +79,7 @@ export const GroupsLine: React.FunctionComponent = (props) => {
             </div>
           </div>
 
-          <div className={b('groupItem')}>
+          <div className={b('groupItem', { noHover: true })}>
             <span className={b('addGroup', { noBackground: true })}>
               <Skeleton height={64} style={{ borderRadius: '50%' }} width={64} />
             </span>
@@ -88,7 +88,7 @@ export const GroupsLine: React.FunctionComponent = (props) => {
             </div>
           </div>
 
-          <div className={b('groupItem')}>
+          <div className={b('groupItem', { noHover: true })}>
             <span className={b('addGroup', { noBackground: true })}>
               <Skeleton height={64} style={{ borderRadius: '50%' }} width={64} />
             </span>
@@ -97,7 +97,7 @@ export const GroupsLine: React.FunctionComponent = (props) => {
             </div>
           </div>
 
-          <div className={b('groupItem')}>
+          <div className={b('groupItem', { noHover: true })}>
             <span className={b('addGroup', { noBackground: true })}>
               <Skeleton height={64} style={{ borderRadius: '50%' }} width={64} />
             </span>
@@ -106,7 +106,7 @@ export const GroupsLine: React.FunctionComponent = (props) => {
             </div>
           </div>
 
-          <div className={b('groupItem')}>
+          <div className={b('groupItem', { noHover: true })}>
             <span className={b('addGroup', { noBackground: true })}>
               <Skeleton height={64} style={{ borderRadius: '50%' }} width={64} />
             </span>

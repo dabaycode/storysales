@@ -8,6 +8,7 @@ const initialState: State = {
   status: 'idle',
   current: null,
   name: '',
+  groupView: 'circle',
   sdkToken: ''
 };
 
@@ -26,6 +27,7 @@ export const appsManagerSlice = createSlice({
       state.current = action.payload.id;
       state.name = action.payload.name as string;
       state.sdkToken = action.payload.sdkToken as string;
+      // state.groupView = action.payload.groupView as string;
       state.iosAppId = action.payload.iosAppId as string;
       state.androidAppId = action.payload.androidAppId as string;
       state.settingAndroid = action.payload.settingAndroid;
@@ -75,6 +77,7 @@ export const fetchUpdateApp = createAsyncThunk(
     params: {
       id: string;
       title?: string;
+      groupView?: string;
       iosAppId?: string;
       androidAppId?: string;
       settingAndroid?: any;
@@ -90,7 +93,8 @@ export const fetchUpdateApp = createAsyncThunk(
         dispatch(
           appsManagerSlice.actions.updateApp({
             id: params.id,
-            name: params.title
+            name: params.title,
+            groupView: params.groupView
           })
         );
       } else if (params.iosAppId) {

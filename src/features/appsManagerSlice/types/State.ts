@@ -1,6 +1,7 @@
 import { App } from './App';
 
 export interface State {
+  groupView: string;
   appsList: App[];
   current: App['id'] | null;
   name: string;

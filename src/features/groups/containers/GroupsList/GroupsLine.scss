@@ -67,6 +67,15 @@
       }
     }
 
+    &_noHover {
+      &:hover {
+        .GroupsLine__addGroup {
+          background: transparent;
+        }
+
+      }
+    }
+
     &:focus {
       outline: none;
     }

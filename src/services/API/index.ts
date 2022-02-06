@@ -32,6 +32,7 @@ export const API = {
       title?: string;
       sdkToken?: string;
       iosAppId?: string;
+      groupView?: string;
       androidAppId?: string;
       settingAndroid?: any;
       settingIos?: any;
@@ -42,6 +43,7 @@ export const API = {
         url: `/apps/${params.id}`,
         data: {
           title: params.title,
+          groupView: params.groupView,
           ios_app_id: params.iosAppId,
           setting_ios: params.settingIos,
           android_app_id: params.androidAppId,
