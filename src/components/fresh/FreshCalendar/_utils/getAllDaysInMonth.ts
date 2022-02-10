@@ -1,14 +1,18 @@
-export const getAllDaysInMonth = (getDate: Date) => {
-  const getMonth = getDate.getMonth();
-  const year = getDate.getFullYear();
-  const date = new Date(year, getMonth, 1);
+import { DateTime } from 'luxon';
+
+export const getAllDaysInMonth = (getDateInSeconds: number) => {
+  const dateTime = DateTime.fromSeconds(getDateInSeconds);
+  const getMonth = dateTime.month;
+
+  let newDateTime = DateTime.fromSeconds(getDateInSeconds).startOf('month');
+
   const allDaysInMonth = [];
-  while (date.getMonth() === getMonth) {
-    const newDate = new Date(date);
-    // newDate.setHours(0);
-    // newDate.setMinutes(0);
+
+  while (newDateTime.month === getMonth) {
+    const newDate = DateTime.fromSeconds(newDateTime.toSeconds());
     allDaysInMonth.push(newDate);
-    date.setDate(date.getDate() + 1);
+
+    newDateTime = newDateTime.plus({ days: 1 });
   }
   return allDaysInMonth;
 };

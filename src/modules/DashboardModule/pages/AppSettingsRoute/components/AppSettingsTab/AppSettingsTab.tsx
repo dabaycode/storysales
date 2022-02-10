@@ -41,7 +41,11 @@ export const AppSettingsTab = () => {
   const app = appState.appManager;
 
   useEffect(() => {
-    setFormData((prevState) => ({ ...prevState, name: app.name, groupView: app.groupView }));
+    setFormData((prevState) => ({
+      ...prevState,
+      name: app.name,
+      groupView: app.settings?.groupView || 'circle'
+    }));
   }, [app]);
 
   const handleChange = ({ fieldName, value }: any) => {
@@ -56,7 +60,9 @@ export const AppSettingsTab = () => {
         fetchUpdateApp({
           id: app.current as string,
           title: formData.name as string,
-          groupView: formData.groupView as string
+          settings: {
+            groupView: formData.groupView as string
+          }
         })
       );
     }

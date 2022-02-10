@@ -16,6 +16,9 @@ export const API = {
           title: params.name,
           share: false,
           sdk_token: params.sdkToken,
+          settings: {
+            groupView: 'circle'
+          },
           setting_ios: {},
           setting_android: {}
         }
@@ -32,7 +35,7 @@ export const API = {
       title?: string;
       sdkToken?: string;
       iosAppId?: string;
-      groupView?: string;
+      settings?: any;
       androidAppId?: string;
       settingAndroid?: any;
       settingIos?: any;
@@ -43,7 +46,7 @@ export const API = {
         url: `/apps/${params.id}`,
         data: {
           title: params.title,
-          groupView: params.groupView,
+          settings: params.settings,
           ios_app_id: params.iosAppId,
           setting_ios: params.settingIos,
           android_app_id: params.androidAppId,
@@ -118,8 +121,8 @@ export const API = {
       return axios({
         method: 'get',
         url: `/apps/${params.appId}/groups?statistic=${params.reqStatistic || false}&date_from=${
-          params.dateFrom
-        }&date_to=${params.dateTo}`
+          params.dateFrom || ''
+        }&date_to=${params.dateTo || ''}`
       });
     }
   },
@@ -150,7 +153,7 @@ export const API = {
         method: 'get',
         url: `/apps/${params.appId}/groups/${params.groupId}/stories?statistic=${
           params.reqStatistic || false
-        }&date_from=${params.dateFrom}&date_to=${params.dateTo}`
+        }&date_from=${params.dateFrom || ''}&date_to=${params.dateTo || ''}`
       });
     },
     getStory(params: { appId: string; groupId: string; storyId: string; reqStatistic?: boolean }) {

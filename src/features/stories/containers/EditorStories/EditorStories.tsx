@@ -29,6 +29,7 @@ export const EditorStories: React.FC = () => {
 
   const handleToggleStory = (id: string) => () => {
     dispatch(storiesSlice.actions.selectStory(id));
+    dispatch(storiesSlice.actions.selectStoryWidget(''));
   };
 
   const removeWidget = useCallback(
@@ -60,7 +61,7 @@ export const EditorStories: React.FC = () => {
           (item: any) => item.classList && item.classList.contains('StoryPreview')
         )
       ) {
-        dispatch(storiesSlice.actions.selectStory(''));
+        dispatch(storiesSlice.actions.selectStoryWidget(''));
       }
     },
     [dispatch]

@@ -55,7 +55,7 @@ export const InteractionsTab = () => {
   };
 
   useEffect(() => {
-    if (appId && groupId && groupId !== 'all') {
+    if (appId && groupId && groupId !== 'all' && range.from && range.to) {
       dispatch(fetchAnalyticsStoriesGroup({ appId, groupId, range }));
     }
   }, [appId, dispatch, groupId, range]);

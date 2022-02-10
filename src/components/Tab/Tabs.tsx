@@ -1,7 +1,7 @@
 import React, { useEffect } from 'react';
 import block from 'bem-cn';
 import './Tabs.scss';
-import { useHistory, useParams } from 'react-router-dom';
+import { useParams } from 'react-router-dom';
 
 const b = block('Tabs');
 

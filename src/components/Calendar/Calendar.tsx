@@ -36,7 +36,7 @@ export const Calendar = memo(
     const allDaysInMonth = useMemo(() => getAllDaysInMonth(getDate), [getDate]);
 
     const prevfirstDayOnWeek = new Array(
-      allDaysInMonth[0] && allDaysInMonth[0].getDay() === 0 ? 6 : allDaysInMonth[0].getDay() - 1
+      allDaysInMonth.length && allDaysInMonth[0].getDay() === 0 ? 6 : allDaysInMonth[0].getDay() - 1
     )
       .fill(1)
       .map((item, index) => item + index);

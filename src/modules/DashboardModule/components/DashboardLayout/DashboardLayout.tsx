@@ -28,6 +28,7 @@ export const DashboardLayout: React.FunctionComponent<Props> = (props) => {
         sdkToken: appsState.appsList.find((app) => app.id === appId)?.sdkToken || 'unknown',
         iosAppId: appsState.appsList.find((app) => app.id === appId)?.iosAppId as string,
         androidAppId: appsState.appsList.find((app) => app.id === appId)?.androidAppId as string,
+        settings: appsState.appsList.find((app) => app.id === appId)?.settings,
         settingAndroid: appsState.appsList.find((app) => app.id === appId)?.settingAndroid,
         settingIos: appsState.appsList.find((app) => app.id === appId)?.settingIos,
         share: appsState.appsList.find((app) => app.id === appId)?.share

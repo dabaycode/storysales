@@ -1,11 +1,12 @@
 import React, { useMemo, useCallback, useState, useEffect } from 'react';
 import block from 'bem-cn';
-import { Link, useParams, useHistory } from 'react-router-dom';
+import { useParams, useHistory } from 'react-router-dom';
 import { RootState, useAppDispatch } from '@store';
 import { fetchGroupsList, storiesAnalyticsGroupSlice } from '@features';
 import { useSelector } from 'react-redux';
 import Skeleton from 'react-loading-skeleton';
-import { Header, Tabs, TabType, Datepicker } from '@components';
+import { DateTime } from 'luxon';
+import { Tabs, TabType } from '@components';
 import { FreshDatepicker } from '@components/fresh';
 import './AppAnalyticsRoute.scss';
 import { StoryGroupsTab } from './_components/StoryGroupsTab/StoryGroupsTab';
@@ -15,32 +16,26 @@ const b = block('AppAnalyticsRoute');
 
 interface Props {}
 
+type RangeType = {
+  from: any;
+  to: any;
+};
+
 export const AppAnalyticsRoute: React.FunctionComponent<Props> = (props) => {
   const { appId, groupId } = useParams<{ appId: string; groupId?: string }>();
 
   const history = useHistory();
   const dispatch = useAppDispatch();
 
-  const groups = useSelector((store: RootState) => store.groupsList.groups);
+  const groups = useSelector((store: RootState) => store.groupsAnalytic.data);
   const app = useSelector((store: RootState) => store.appManager);
-
-  type RangeType = {
-    from: Date;
-    to: Date;
-  };
 
   const [isFromChoosen, setIsFromChoosen] = useState<boolean>(false);
 
   const [range, setRange] = useState<RangeType>({
-    from: new Date(),
-    to: new Date()
+    from: DateTime.now().startOf('month').toSeconds(),
+    to: DateTime.now().endOf('month').toSeconds()
   });
-
-  useEffect(() => {
-    if (!groups.length) {
-      dispatch(fetchGroupsList({ appId }));
-    }
-  }, [appId, dispatch, groups.length]);
 
   const handleStoryGroupsAnalitycsTabClick = useCallback(() => {
     history.push(`/dashboard/${appId}/analytics`);
@@ -71,26 +66,18 @@ export const AppAnalyticsRoute: React.FunctionComponent<Props> = (props) => {
   );
 
   useEffect(() => {
-    const date = new Date();
-    const firstDay = new Date(date.getFullYear(), date.getMonth(), 1);
-    const lastDay = new Date(date.getFullYear(), date.getMonth() + 1, 0);
-
-    setRange({
-      from: firstDay,
-      to: lastDay
-    });
-  }, []);
-
-  useEffect(() => {
     dispatch(storiesAnalyticsGroupSlice.actions.setRange(range));
   }, [dispatch, range]);
 
   const handleChangeDate = (date: any) => {
-    const newDate = new Date(date.value);
+    const newDate = date.value;
 
     if (isFromChoosen) {
       if (newDate >= range.from) {
-        setRange((prevState) => ({ ...prevState, to: newDate }));
+        setRange((prevState) => ({
+          ...prevState,
+          to: DateTime.fromSeconds(newDate).endOf('day').toSeconds()
+        }));
         setIsFromChoosen(false);
       } else {
         setRange((prevState) => ({ ...prevState, from: newDate }));

@@ -14,8 +14,8 @@ export interface StoriesGroup extends StoriesGroupBase {
 }
 
 export interface RangeType {
-  from: Date | null;
-  to: Date | null;
+  from: number | null;
+  to: number | null;
 }
 
 export interface StoriesGroupState {
