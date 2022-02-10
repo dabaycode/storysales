@@ -4,6 +4,7 @@ export interface App {
   groupView?: string;
   sdkToken?: string;
   iosAppId?: string;
+  settings?: any;
   androidAppId?: string;
   settingAndroid?: any;
   settingIos?: any;

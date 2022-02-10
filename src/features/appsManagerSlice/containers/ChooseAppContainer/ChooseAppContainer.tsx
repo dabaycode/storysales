@@ -46,6 +46,7 @@ export const ChooseAppContainer: React.FunctionComponent = () => {
         sdkToken: state.appsList.find((app) => app.id === appId)?.sdkToken as string,
         iosAppId: state.appsList.find((app) => app.id === appId)?.iosAppId as string,
         androidAppId: state.appsList.find((app) => app.id === appId)?.androidAppId as string,
+        settings: state.appsList.find((app) => app.id === appId)?.settings,
         settingAndroid: state.appsList.find((app) => app.id === appId)?.settingAndroid,
         settingIos: state.appsList.find((app) => app.id === appId)?.settingIos,
         share: state.appsList.find((app) => app.id === appId)?.share

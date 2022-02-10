@@ -19,7 +19,7 @@ export const StoryGroupsTab = () => {
   const range = useSelector((store: RootState) => store.storiesAnalyticsGroup.range);
 
   useEffect(() => {
-    if (appId) {
+    if (appId && range.from && range.to) {
       dispatch(fetchGroupsAnalytic({ appId, range }));
     }
   }, [appId, range, dispatch]);

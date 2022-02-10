@@ -1,7 +1,9 @@
 import { App } from './App';
 
-export interface State {
+type SettingsType = {
   groupView: string;
+};
+export interface State {
   appsList: App[];
   current: App['id'] | null;
   name: string;
@@ -10,6 +12,7 @@ export interface State {
   iosAppId?: string;
   androidAppId?: string;
   settingAndroid?: any;
+  settings: SettingsType;
   settingIos?: any;
   share?: boolean;
 }

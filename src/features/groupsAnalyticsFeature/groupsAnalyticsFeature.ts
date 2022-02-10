@@ -36,8 +36,8 @@ export const fetchGroupsAnalytic = createAsyncThunk(
   async (params: { appId: string; range: RangeType }, { dispatch }) => {
     dispatch(groupsAnalyticsFeature.actions.setStatus('pending'));
 
-    const dateFrom = params.range.from ? DateTime.fromJSDate(params.range.from).toJSON() : '';
-    const dateTo = params.range.to ? DateTime.fromJSDate(params.range.to).toJSON() : '';
+    const dateFrom = params.range.from ? DateTime.fromSeconds(params.range.from).toJSON() : '';
+    const dateTo = params.range.to ? DateTime.fromSeconds(params.range.to).toJSON() : '';
 
     const groupsResponse = await API.groups.getList({
       appId: params.appId,

@@ -1,5 +1,6 @@
 import axios from 'axios';
 import { DateTime } from 'luxon';
+import { parseJwt } from './parseJWT';
 
 const AUTH_STORAGE_KEY = 'auth';
 
@@ -68,9 +69,10 @@ export class Auth {
   }
 
   static refreshAccessToken() {
+    const jwt = parseJwt(Auth.storage?.accessToken);
     if (
       Auth.storage &&
-      DateTime.fromISO(Auth.storage.expirationTime).toSeconds() < DateTime.now().toSeconds() + 3600
+      DateTime.now().toSeconds() + 1000 > DateTime.fromSeconds(jwt.exp).toSeconds()
     ) {
       axios({
         method: 'post',

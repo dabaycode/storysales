@@ -2,15 +2,13 @@ import React, { useState, useEffect } from 'react';
 import block from 'bem-cn';
 import './SettingsTab.scss';
 import { useSelector } from 'react-redux';
-import { Field, reduxForm } from 'redux-form';
-import { useHistory, useParams } from 'react-router-dom';
-import { informSlice } from '@features';
+import { useHistory } from 'react-router-dom';
 import { CropGroupImageModal } from '@features/groupsListFeature/containers/CropGroupImageModal/CropGroupImageModal';
 import { DeleteGroupModal } from '@features/groupsListFeature/containers/DeleteGroupModal/DeleteGroupModal';
 import { CropProps } from '@features/storiesGroupFeature/types';
+import { DateTime } from 'luxon';
 import { fetchUpdateGroup, fetchDeleteGroup } from '@features/groupsListFeature/groupsListSlice';
 import { RootState, useAppDispatch } from '@store';
-import { Button } from '@custom';
 import {
   FreshButton,
   FreshDropArea,
@@ -22,8 +20,8 @@ import { IconSaveFresh } from '@components/Icon/icons';
 
 interface FormProps {
   name: string | null;
-  startDate: number | Date | null;
-  endDate: number | Date | null;
+  startDate: number | null;
+  endDate: number | null;
   isActive: boolean;
   image: string | null;
 }
@@ -68,7 +66,7 @@ export const SettingsTab: React.FunctionComponent = () => {
       setFormData({
         image: storiesGroup.image,
         name: storiesGroup.title,
-        startDate: +storiesGroup.startDate || new Date().getTime(),
+        startDate: +storiesGroup.startDate || DateTime.now().toMillis(),
         endDate: +storiesGroup.endDate || null,
         isActive: storiesGroup.active
       });
@@ -109,7 +107,7 @@ export const SettingsTab: React.FunctionComponent = () => {
   };
 
   const handleChangeDate = ({ value }: any, type: string) => {
-    const time = value.getTime();
+    const time = DateTime.fromSeconds(value).toMillis();
 
     switch (type) {
       case 'startDate':
@@ -198,7 +196,11 @@ export const SettingsTab: React.FunctionComponent = () => {
               id="StartDatePicker"
               label="Start date"
               theme="light"
-              value={formData.startDate ? new Date(formData.startDate) : new Date()}
+              value={
+                formData.startDate
+                  ? DateTime.fromMillis(formData.startDate).toSeconds()
+                  : DateTime.now().toSeconds()
+              }
               withTime
               onChange={(date) => handleChangeDate(date, 'startDate')}
             />
@@ -208,7 +210,7 @@ export const SettingsTab: React.FunctionComponent = () => {
               id="EndDatePicker"
               label="End date"
               theme="light"
-              value={formData.endDate ? new Date(formData.endDate) : null}
+              value={formData.endDate ? DateTime.fromMillis(formData.endDate).toSeconds() : null}
               withTime
               onChange={(date) => handleChangeDate(date, 'endDate')}
             />
