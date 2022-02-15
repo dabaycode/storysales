@@ -12,6 +12,7 @@ import {
 import { useAppDispatch } from '@store';
 import { storiesSlice, StoryObjectType, WidgetType } from '@features';
 import StoryWidgetFactory from '@features/stories/utils/StoryWidgetFactory';
+import { DateTime } from 'luxon';
 import { EmojiReactionWidgetControl } from '../../../../../widgets/EmojiReactionWidget';
 import { WidgetItem, WidgetList } from './WidgetList/WidgetList';
 
@@ -162,7 +163,7 @@ export const EditorWidgetsTab = () => {
       >
         <TimerWidgetControl
           params={{
-            time: new Date(new Date().getTime() + 1000 * 3600 * 12 * 3).getTime(),
+            time: DateTime.now().toUTC().toMillis(),
             text: 'Timer',
             color: 'white'
           }}

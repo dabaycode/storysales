@@ -10,6 +10,7 @@ import { WidgetPositionType, WidgetPositionLimitsType } from '@features';
 import './TimerWidgetSettings.scss';
 import { useAppDispatch } from '@store';
 import { storiesSlice } from '@features/stories/storiesSlice';
+import { DateTime } from 'luxon';
 import { Drop } from '@custom';
 import { Icon, Datepicker } from '@components';
 import { useElementSize } from '@hooks';
@@ -39,7 +40,7 @@ export const TimerWidgetSettings: React.FunctionComponent<Props> = (props) => {
   };
 
   const handleChangeDate = ({ value }: any) => {
-    onChange({ ...params, time: value.getTime() });
+    onChange({ ...params, time: DateTime.fromJSDate(value).toUTC().toMillis() });
   };
 
   const handleChangePosition = (field: string) => (value: any) => {
