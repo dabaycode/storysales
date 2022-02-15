@@ -1,6 +1,6 @@
-import React, { useMemo } from 'react';
+import React, { useMemo, useEffect } from 'react';
 import { ShapeWidgetParamsType, SettingsBox, ColorPicker, DropIcon, ThicknessIcon } from '@modules';
-import { RootState, useAppDispatch } from '@store';
+import { useAppDispatch } from '@store';
 import { WidgetPositionType } from '@features';
 import {
   ControlGroup,
@@ -14,6 +14,7 @@ import { BackgroundBlob, BackgroundType } from '@features/stories/types';
 import { onUploadProgress } from '@features/inform/utils';
 import { nanoid } from 'nanoid';
 import { Icon } from '@components';
+import { useElementSize } from '@hooks';
 
 type Props = {
   id: string;
@@ -103,6 +104,17 @@ export const ReactangleWidgetSettings: React.FC<Props> = (props) => {
 
     return 100;
   }, [params.strokeColor]);
+
+  const elementSize = useElementSize(id, position);
+
+  useEffect(() => {
+    onChangePosition({
+      ...position,
+      realWidth: +position.width,
+      realHeight: +position.height
+    });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [elementSize]);
 
   return (
     <>

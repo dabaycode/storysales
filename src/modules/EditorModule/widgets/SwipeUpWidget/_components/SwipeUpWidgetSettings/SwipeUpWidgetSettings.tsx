@@ -1,14 +1,5 @@
-import React, { memo, useCallback, useMemo } from 'react';
-import cn from 'classnames';
-import {
-  BackgroundType,
-  BorderRadiusIcon,
-  ColorPicker,
-  ThicknessIcon,
-  SettingsBox,
-  DropIcon,
-  FontSizeIcon
-} from '@modules';
+import React, { memo, useEffect, useMemo } from 'react';
+import { ColorPicker, SettingsBox, DropIcon, FontSizeIcon } from '@modules';
 import {
   ControlGroup,
   SettingsInputText,
@@ -70,6 +61,15 @@ export const SwipeUpWidgetSettings = memo(
 
       return 100;
     }, [params.color]);
+
+    useEffect(() => {
+      onChangePosition({
+        ...position,
+        realWidth: +position.width,
+        realHeight: elementSize.height
+      });
+      // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [elementSize]);
 
     return (
       <>

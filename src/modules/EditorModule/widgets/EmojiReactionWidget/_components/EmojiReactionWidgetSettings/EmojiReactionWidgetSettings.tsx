@@ -3,14 +3,8 @@ import block from 'bem-cn';
 import { Emoji, EmojiData } from 'emoji-mart';
 import { SettingsBox, EmojiWidget, WidgetThemes, WidgetThemesColor } from '@modules';
 import { storiesSlice } from '@features/stories/storiesSlice';
-import { RootState, useAppDispatch } from '@store';
-import {
-  SettingsTextarea,
-  ControlGroup,
-  SettingsInputText,
-  SettingsSelect,
-  SettingsInput
-} from '@features/stories/editorSettings/components';
+import { useAppDispatch } from '@store';
+import { ControlGroup, SettingsInput } from '@features/stories/editorSettings/components';
 import { WidgetPositionLimitsType, WidgetPositionType } from '@features';
 import { Drop } from '@custom';
 import { Icon } from '@components';
@@ -93,6 +87,15 @@ export const EmojiReactionWidgetSettings: React.FunctionComponent<Props> = (prop
       )
     });
   };
+
+  useEffect(() => {
+    onChangePosition({
+      ...position,
+      realWidth: elementSize.width,
+      realHeight: elementSize.height
+    });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [elementSize]);
 
   return (
     <>

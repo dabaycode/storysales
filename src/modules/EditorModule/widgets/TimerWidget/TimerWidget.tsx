@@ -1,9 +1,6 @@
 import React, { memo } from 'react';
-import cn from 'classnames';
 import { Input, Button } from '@components';
 import { SettingsBox } from '../_components';
-
-const CLASS_NAME = 'TimerWidget';
 
 export const TimerWidget = memo(() => (
   <SettingsBox>

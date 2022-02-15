@@ -1,17 +1,16 @@
-import React, { useState, useEffect, useCallback, useRef } from 'react';
+import React, { useEffect, useCallback } from 'react';
 import block from 'bem-cn';
 import {
   SettingsTextarea,
   ControlGroup,
-  SettingsInputText,
-  SettingsSelect,
   SettingsInput
 } from '@features/stories/editorSettings/components';
 import { SettingsBox, TimerWidgetParamsType, WidgetThemes, WidgetThemesColor } from '@modules';
 import { WidgetPositionType, WidgetPositionLimitsType } from '@features';
 import './TimerWidgetSettings.scss';
-import { RootState, useAppDispatch } from '@store';
+import { useAppDispatch } from '@store';
 import { storiesSlice } from '@features/stories/storiesSlice';
+import { DateTime } from 'luxon';
 import { Drop } from '@custom';
 import { Icon, Datepicker } from '@components';
 import { useElementSize } from '@hooks';
@@ -41,7 +40,7 @@ export const TimerWidgetSettings: React.FunctionComponent<Props> = (props) => {
   };
 
   const handleChangeDate = ({ value }: any) => {
-    onChange({ ...params, time: value.getTime() });
+    onChange({ ...params, time: DateTime.fromJSDate(value).toUTC().toMillis() });
   };
 
   const handleChangePosition = (field: string) => (value: any) => {
@@ -75,6 +74,15 @@ export const TimerWidgetSettings: React.FunctionComponent<Props> = (props) => {
     },
     [dispatch]
   );
+
+  useEffect(() => {
+    onChangePosition({
+      ...position,
+      width: +position.width,
+      height: elementSize.height
+    });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [elementSize]);
 
   return (
     <>

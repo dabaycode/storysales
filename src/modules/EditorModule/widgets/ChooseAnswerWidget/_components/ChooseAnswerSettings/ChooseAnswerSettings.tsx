@@ -1,18 +1,16 @@
-import React, { useCallback } from 'react';
+import React, { useCallback, useEffect } from 'react';
 import block from 'bem-cn';
 import './ChooseAnswerSettings.scss';
 import { SettingsBox, WidgetThemes, WidgetThemesColor } from '@modules';
 import {
   SettingsTextarea,
   ControlGroup,
-  SettingsInputText,
-  SettingsSelect,
   SettingsInput
 } from '@features/stories/editorSettings/components';
 import { WidgetPositionType, WidgetPositionLimitsType } from '@features';
-import { RootState, useAppDispatch } from '@store';
+import { useAppDispatch } from '@store';
 import { storiesSlice } from '@features/stories/storiesSlice';
-import { Icon, Input, SwitchButton } from '@components';
+import { Icon } from '@components';
 import { Drop } from '@custom';
 import { useElementSize } from '@hooks';
 import { ChooseAnswerParamsType } from '../../_types';
@@ -115,6 +113,15 @@ export const ChooseAnswerSettings: React.FunctionComponent<Props> = (props) => {
     },
     [dispatch]
   );
+
+  useEffect(() => {
+    onChangePosition({
+      ...position,
+      realWidth: +position.width,
+      realHeight: elementSize.height
+    });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [elementSize]);
 
   return (
     <>

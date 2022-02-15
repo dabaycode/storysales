@@ -1,11 +1,9 @@
-import React, { memo, useCallback } from 'react';
+import React, { memo, useCallback, useEffect } from 'react';
 import block from 'bem-cn';
-import cn from 'classnames';
 import {
   SettingsTextarea,
   SettingsInputText,
   ControlGroup,
-  SettingsSelect,
   SettingsInput
 } from '@features/stories/editorSettings/components';
 import { WidgetPositionType, WidgetPositionLimitsType } from '@features';
@@ -71,6 +69,15 @@ export const QuestionWidgetSettings = memo(
     };
 
     const elementSize = useElementSize(id, position);
+
+    useEffect(() => {
+      onChangePosition({
+        ...position,
+        realWidth: +position.width,
+        realHeight: elementSize.height
+      });
+      // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [elementSize]);
 
     return (
       <>

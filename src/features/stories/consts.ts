@@ -56,7 +56,8 @@ export const WidgetPositionLimits = {
     ratioIndex: 1.96,
     isResizableX: true,
     isResizableY: true,
-    isRotatable: true
+    isRotatable: true,
+    isAutoHeight: true
   },
   [StoryObjectType.SWIPE_UP]: {
     minWidth: 100,

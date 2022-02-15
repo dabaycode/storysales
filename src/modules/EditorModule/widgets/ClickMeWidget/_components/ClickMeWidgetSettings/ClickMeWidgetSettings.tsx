@@ -1,12 +1,7 @@
-import React, { useCallback, useMemo } from 'react';
-import block from 'bem-cn';
+import React, { useCallback, useMemo, useEffect } from 'react';
 import {
-  BackgroundType,
-  BorderRadiusIcon,
   SettingsBox,
   ColorPicker,
-  ColorPickerChangeParamsType,
-  LinkIcon,
   MaterialIconsPicker,
   ThicknessIcon,
   DropIcon,
@@ -116,6 +111,15 @@ export const ClickMeWidgetSettings = React.memo((props: ClickMeWidgetSettingsPro
 
     return 100;
   }, [params.borderColor]);
+
+  useEffect(() => {
+    onChangePosition({
+      ...position,
+      realWidth: +position.width,
+      realHeight: elementSize.height
+    });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [elementSize]);
 
   return (
     <>

@@ -6,7 +6,7 @@ import { renderBackgroundStyles } from '@modules/EditorModule/utils';
 import { StoryVideoBackground } from '@features/stories/components';
 import { WidgetPositionLimits } from '@features/stories/consts';
 import { renderWidgetControl } from '../../utils';
-import { StoryObjectType, WidgetPositionLimitsType } from '../../types';
+import { WidgetPositionLimitsType } from '../../types';
 
 const b = block('StoryPreview');
 

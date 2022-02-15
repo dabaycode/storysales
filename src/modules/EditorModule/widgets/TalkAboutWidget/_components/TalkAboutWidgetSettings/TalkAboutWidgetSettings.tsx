@@ -1,16 +1,14 @@
-import React, { useCallback } from 'react';
+import React, { useCallback, useEffect } from 'react';
 import block from 'bem-cn';
 import { API } from '@services';
 import {
   SettingsUploadImage,
   SettingsTextarea,
-  SettingsInputText,
   ControlGroup,
-  SettingsSelect,
   SettingsInput
 } from '@features/stories/editorSettings/components';
 import { WidgetPositionType, WidgetPositionLimitsType } from '@features';
-import { RootState, useAppDispatch } from '@store';
+import { useAppDispatch } from '@store';
 import { storiesSlice } from '@features/stories/storiesSlice';
 import { Drop } from '@custom';
 import { Icon } from '@components';
@@ -18,8 +16,6 @@ import { useElementSize } from '@hooks';
 import { SettingsBox, WidgetThemes, WidgetThemesColor } from '../../../_components';
 import './TalkAboutWidgetSettings.scss';
 import { TalkAboutWidgetParamsType } from '../../_types';
-
-const b = block('TalkAboutWidgetSettings');
 
 interface Props {
   id: string;
@@ -83,6 +79,15 @@ export const TalkAboutWidgetSettings: React.FunctionComponent<Props> = (props) =
   );
 
   const elementSize = useElementSize(id, position);
+
+  useEffect(() => {
+    onChangePosition({
+      ...position,
+      realWidth: +position.width,
+      realHeight: +elementSize.height
+    });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [elementSize]);
 
   return (
     <>

@@ -171,6 +171,7 @@ const renderWidget = (
     case StoryObjectType.GIPHY:
       return (
         <GiphyWidgetSettings
+          id={id}
           key={id}
           params={params}
           position={position}
