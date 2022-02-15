@@ -31,6 +31,8 @@ export const EditorWidgetsTab = () => {
           y: 100,
           width: 100,
           height: 100,
+          realWidth: 100,
+          realHeight: 100,
           ...position
         })
       )
@@ -43,7 +45,9 @@ export const EditorWidgetsTab = () => {
       <WidgetItem
         onClick={createObject(StoryObjectType.SWIPE_UP, {
           width: 100,
-          height: 50
+          height: 50,
+          realWidth: 100,
+          realHeight: 50
         })}
       >
         <ReadOnlyWidgetControl icon={SwipeUpIcon} isVertical text="Swipe up" />
@@ -51,7 +55,9 @@ export const EditorWidgetsTab = () => {
       <WidgetItem
         onClick={createObject(StoryObjectType.SLIDER, {
           width: 196,
-          height: 100
+          height: 100,
+          realWidth: 196,
+          realHeight: 100
         })}
       >
         <SliderWidget
@@ -68,7 +74,9 @@ export const EditorWidgetsTab = () => {
       <WidgetItem
         onClick={createObject(StoryObjectType.QUESTION, {
           width: 196,
-          height: 90
+          height: 90,
+          realWidth: 196,
+          realHeight: 90
         })}
       >
         <QuestionWidget
@@ -81,7 +89,9 @@ export const EditorWidgetsTab = () => {
       <WidgetItem
         onClick={createObject(StoryObjectType.CLICK_ME, {
           width: 196,
-          height: 50
+          height: 50,
+          realWidth: 196,
+          realHeight: 50
         })}
       >
         <ClickMeWidgetControl
@@ -110,7 +120,9 @@ export const EditorWidgetsTab = () => {
       <WidgetItem
         onClick={createObject(StoryObjectType.TALK_ABOUT, {
           width: 196,
-          height: 130
+          height: 130,
+          realWidth: 196,
+          realHeight: 130
         })}
       >
         <TalkAboutWidgetControl
@@ -124,7 +136,9 @@ export const EditorWidgetsTab = () => {
       <WidgetItem
         onClick={createObject(StoryObjectType.EMOJI_REACTION, {
           width: '100%',
-          height: 70
+          height: 70,
+          realWidth: 190,
+          realHeight: 70
         })}
       >
         <EmojiReactionWidgetControl
@@ -141,7 +155,9 @@ export const EditorWidgetsTab = () => {
       <WidgetItem
         onClick={createObject(StoryObjectType.TIMER, {
           width: 196,
-          height: 100
+          height: 100,
+          realWidth: 196,
+          realHeight: 100
         })}
       >
         <TimerWidgetControl
@@ -155,7 +171,9 @@ export const EditorWidgetsTab = () => {
       <WidgetItem
         onClick={createObject(StoryObjectType.CHOOSE_ANSWER, {
           width: 196,
-          height: 150
+          height: 150,
+          realWidth: 196,
+          realHeight: 150
         })}
       >
         <ChooseAnswerControl

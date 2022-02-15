@@ -1,4 +1,4 @@
-import React, { useEffect, useCallback, useRef, BaseSyntheticEvent } from 'react';
+import React, { useEffect, useCallback } from 'react';
 import block from 'bem-cn';
 import Skeleton, { SkeletonTheme } from 'react-loading-skeleton';
 import { ErrorBoundary } from 'react-error-boundary';

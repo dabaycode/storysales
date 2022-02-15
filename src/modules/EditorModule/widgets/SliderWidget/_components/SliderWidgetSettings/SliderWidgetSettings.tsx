@@ -89,6 +89,15 @@ export const SliderWidgetSettings = memo(
       [dispatch]
     );
 
+    useEffect(() => {
+      onChangePosition({
+        ...position,
+        realWidth: +position.width,
+        realHeight: elementSize.height
+      });
+      // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [elementSize]);
+
     return (
       <>
         <SettingsBox.Group title="Position">

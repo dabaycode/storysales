@@ -1,16 +1,14 @@
-import React, { useState, useEffect, useCallback, useRef } from 'react';
+import React, { useEffect, useCallback } from 'react';
 import block from 'bem-cn';
 import {
   SettingsTextarea,
   ControlGroup,
-  SettingsInputText,
-  SettingsSelect,
   SettingsInput
 } from '@features/stories/editorSettings/components';
 import { SettingsBox, TimerWidgetParamsType, WidgetThemes, WidgetThemesColor } from '@modules';
 import { WidgetPositionType, WidgetPositionLimitsType } from '@features';
 import './TimerWidgetSettings.scss';
-import { RootState, useAppDispatch } from '@store';
+import { useAppDispatch } from '@store';
 import { storiesSlice } from '@features/stories/storiesSlice';
 import { Drop } from '@custom';
 import { Icon, Datepicker } from '@components';
@@ -75,6 +73,15 @@ export const TimerWidgetSettings: React.FunctionComponent<Props> = (props) => {
     },
     [dispatch]
   );
+
+  useEffect(() => {
+    onChangePosition({
+      ...position,
+      width: +position.width,
+      height: elementSize.height
+    });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [elementSize]);
 
   return (
     <>

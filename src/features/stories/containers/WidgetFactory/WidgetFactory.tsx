@@ -1,13 +1,11 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect } from 'react';
 import cn from 'classnames';
 import Moveable from 'react-moveable';
 import './WidgetFactory.scss';
 import { useAppDispatch } from '@store';
 import { WidgetType } from '@features';
-import { getArrayOfNumbers } from '@utils';
 import { storiesSlice } from '../../storiesSlice';
 import { renderWidgetControl } from '../../utils';
-import { StoryObjectType } from '../../types';
 
 interface Props extends WidgetType {
   zIndex: number;

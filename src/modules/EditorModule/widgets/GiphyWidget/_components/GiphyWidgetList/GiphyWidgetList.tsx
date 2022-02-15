@@ -25,6 +25,8 @@ const GiphyWidgetListComponent: React.FunctionComponent<Props> = (props) => {
           y: 100,
           width: 100,
           height: 100,
+          realWidth: 100,
+          realHeight: 100,
           rotate: 0
         },
         positionLimits: WidgetPositionLimits[StoryObjectType.GIPHY],

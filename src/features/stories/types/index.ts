@@ -117,6 +117,8 @@ export interface WidgetPositionType {
   width: number | string;
   height: number;
   rotate: number;
+  realWidth?: number;
+  realHeight?: number;
 }
 
 export interface WidgetPositionLimitsType {

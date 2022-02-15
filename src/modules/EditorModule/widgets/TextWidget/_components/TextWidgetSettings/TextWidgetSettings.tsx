@@ -75,6 +75,15 @@ export const TextWidgetSettings: React.FC<Props> = (props) => {
     return 100;
   }, [params.color]);
 
+  useEffect(() => {
+    onChangePosition({
+      ...position,
+      width: +position.width,
+      height: elementSize.height
+    });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [elementSize]);
+
   return (
     <>
       <SettingsBox.Group title="Position">

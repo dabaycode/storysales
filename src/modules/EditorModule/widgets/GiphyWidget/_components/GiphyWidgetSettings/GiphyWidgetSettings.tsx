@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { GiphyWidgetParamsType, SettingsBox } from '@modules';
 import { WidgetPositionType, WidgetPositionLimitsType } from '@features';
 import {
@@ -7,8 +7,10 @@ import {
   SettingsSlider
 } from '@features/stories/editorSettings/components';
 import { Icon } from '@components';
+import { useElementSize } from '@hooks';
 
 type Props = {
+  id: string;
   onChange(params: GiphyWidgetParamsType): void;
   onChangePosition(params: WidgetPositionType): void;
   position: WidgetPositionType;
@@ -17,7 +19,7 @@ type Props = {
 };
 
 export const GiphyWidgetSettings: React.FC<Props> = (props) => {
-  const { params, position, positionLimits, onChange, onChangePosition } = props;
+  const { id, params, position, positionLimits, onChange, onChangePosition } = props;
 
   const handleChange = (field: string) => (value: any) => {
     onChange({
@@ -32,6 +34,17 @@ export const GiphyWidgetSettings: React.FC<Props> = (props) => {
       [field]: value
     });
   };
+
+  const elementSize = useElementSize(id, position);
+
+  useEffect(() => {
+    onChangePosition({
+      ...position,
+      realWidth: +position.width,
+      realHeight: +position.height
+    });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [elementSize]);
 
   return (
     <>

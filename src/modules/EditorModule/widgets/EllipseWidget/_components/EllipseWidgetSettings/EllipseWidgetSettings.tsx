@@ -1,4 +1,4 @@
-import React, { useMemo } from 'react';
+import React, { useMemo, useEffect } from 'react';
 import { ShapeWidgetParamsType, SettingsBox, ColorPicker, DropIcon, ThicknessIcon } from '@modules';
 import { WidgetPositionType } from '@features';
 import {
@@ -6,7 +6,7 @@ import {
   SettingsInput,
   SettingsSlider
 } from '@features/stories/editorSettings/components';
-import { RootState, useAppDispatch } from '@store';
+import { useAppDispatch } from '@store';
 import { informSlice } from '@features/inform';
 import { getChangedOpacityColor, getOpacityFromColor } from '@modules/EditorModule/utils';
 import { onUploadProgress } from '@features/inform/utils';
@@ -14,6 +14,7 @@ import { fetchUpdateStoryWidgetBackground } from '@features/stories/storiesSlice
 import { BackgroundBlob, BackgroundType } from '@features/stories/types';
 import { nanoid } from 'nanoid';
 import { Icon } from '@components';
+import { useElementSize } from '@hooks';
 
 type Props = {
   id: string;
@@ -102,6 +103,17 @@ export const EllipseWidgetSettings: React.FC<Props> = (props) => {
 
     return 100;
   }, [params.strokeColor]);
+
+  const elementSize = useElementSize(id, position);
+
+  useEffect(() => {
+    onChangePosition({
+      ...position,
+      realWidth: +position.width,
+      realHeight: +position.height
+    });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [elementSize]);
 
   return (
     <>
