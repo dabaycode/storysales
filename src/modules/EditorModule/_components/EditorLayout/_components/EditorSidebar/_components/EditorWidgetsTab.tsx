@@ -46,9 +46,9 @@ export const EditorWidgetsTab = () => {
       <WidgetItem
         onClick={createObject(StoryObjectType.SWIPE_UP, {
           width: 100,
-          height: 50,
+          height: 37,
           realWidth: 100,
-          realHeight: 50
+          realHeight: 37
         })}
       >
         <ReadOnlyWidgetControl icon={SwipeUpIcon} isVertical text="Swipe up" />
@@ -58,7 +58,7 @@ export const EditorWidgetsTab = () => {
           width: 196,
           height: 100,
           realWidth: 196,
-          realHeight: 100
+          realHeight: 95
         })}
       >
         <SliderWidget
@@ -121,9 +121,9 @@ export const EditorWidgetsTab = () => {
       <WidgetItem
         onClick={createObject(StoryObjectType.TALK_ABOUT, {
           width: 196,
-          height: 130,
+          height: 126,
           realWidth: 196,
-          realHeight: 130
+          realHeight: 126
         })}
       >
         <TalkAboutWidgetControl
@@ -156,9 +156,9 @@ export const EditorWidgetsTab = () => {
       <WidgetItem
         onClick={createObject(StoryObjectType.TIMER, {
           width: 196,
-          height: 100,
+          height: 119,
           realWidth: 196,
-          realHeight: 100
+          realHeight: 119
         })}
       >
         <TimerWidgetControl
@@ -172,9 +172,9 @@ export const EditorWidgetsTab = () => {
       <WidgetItem
         onClick={createObject(StoryObjectType.CHOOSE_ANSWER, {
           width: 196,
-          height: 150,
+          height: 143,
           realWidth: 196,
-          realHeight: 150
+          realHeight: 143
         })}
       >
         <ChooseAnswerControl

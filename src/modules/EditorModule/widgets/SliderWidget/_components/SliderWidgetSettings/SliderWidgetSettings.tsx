@@ -1,13 +1,12 @@
-import React, { memo, useCallback, useState, useEffect } from 'react';
+import React, { memo, useCallback, useEffect } from 'react';
 import { Emoji } from 'emoji-mart';
 import { SettingsBox, WidgetThemes, WidgetThemesColor, EmojiWidget } from '@modules';
 import { storiesSlice } from '@features/stories/storiesSlice';
-import { RootState, useAppDispatch } from '@store';
+import { useAppDispatch } from '@store';
 import {
   SettingsTextarea,
   ControlGroup,
-  SettingsInput,
-  SettingsSlider
+  SettingsInput
 } from '@features/stories/editorSettings/components';
 import { WidgetPositionType, WidgetPositionLimitsType } from '@features';
 import { Button, Icon } from '@components';
