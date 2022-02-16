@@ -1,7 +1,5 @@
 import React from 'react';
 import block from 'bem-cn';
-import { OverlayScrollbarsComponent } from 'overlayscrollbars-react';
-import 'overlayscrollbars/css/OverlayScrollbars.css';
 import { useSelector } from 'react-redux';
 import {
   ChooseAnswerSettings,
