@@ -1,7 +1,9 @@
+import { GoogleFont } from '@features/stories/editorSettings/components/SettingsFontSelector/SettingsFontSelector';
 import { App } from './App';
 
 type SettingsType = {
   groupView: string;
+  fonts: GoogleFont[];
 };
 export interface State {
   appsList: App[];

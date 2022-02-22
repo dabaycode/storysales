@@ -1,6 +1,8 @@
 import { createAsyncThunk, createSlice, PayloadAction } from '@reduxjs/toolkit';
 import { API } from '@services';
 import { informSlice } from '@features';
+import { GoogleFont } from '@features/stories/editorSettings/components/SettingsFontSelector/SettingsFontSelector';
+import { AppDispatch, RootState } from '@store';
 import { App, FormState, State } from './types';
 
 const initialState: State = {
@@ -9,7 +11,8 @@ const initialState: State = {
   current: null,
   name: '',
   settings: {
-    groupView: 'circle'
+    groupView: 'circle',
+    fonts: []
   },
   sdkToken: ''
 };

@@ -13,6 +13,7 @@ import {
   FONT_SIZE_LIMITS
 } from '@features/stories/editorSettings/constants';
 import { getChangedOpacityColor, getOpacityFromColor } from '@modules/EditorModule/utils';
+import { SettingsFontSelector } from '@features/stories/editorSettings/components/SettingsFontSelector/SettingsFontSelector';
 import { Icon, IconResize } from '@components';
 import { useElementSize } from '@hooks';
 import { SwipeUpWidgetParamsType } from '../../_types';
@@ -125,11 +126,7 @@ export const SwipeUpWidgetSettings = memo(
         </SettingsBox.Group>
         <SettingsBox.Group title="Text">
           <SettingsBox.Field>
-            <SettingsSelect
-              options={FONT_FAMILIES}
-              value={params.fontFamily}
-              onChange={handleChange('fontFamily')}
-            />
+            <SettingsFontSelector value={params.fontFamily} onChange={handleChange('fontFamily')} />
           </SettingsBox.Field>
           <SettingsBox.Field>
             <ControlGroup sub>

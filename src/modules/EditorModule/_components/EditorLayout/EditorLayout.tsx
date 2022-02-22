@@ -3,6 +3,7 @@ import block from 'bem-cn';
 import { useSelector } from 'react-redux';
 import { RootState } from '@store';
 import SimpleBar from 'simplebar-react';
+import { FontsContainer } from '@features/fonts';
 import WidgetSettingsFactory from '../../../../features/stories/containers/SettingsPanel/WidgetSettingsFactory';
 import { EditorHeader, EditorSidebar } from './_components';
 
@@ -19,6 +20,7 @@ export const EditorLayout: React.FC = ({ children }) => {
 
   return (
     <div className={b()}>
+      <FontsContainer />
       <div className={b('header')}>
         <EditorHeader />
       </div>
