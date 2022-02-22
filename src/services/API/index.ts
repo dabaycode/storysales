@@ -30,6 +30,12 @@ export const API = {
         url: '/apps'
       });
     },
+    get(params: { appId: string }) {
+      return axios({
+        method: 'get',
+        url: `/apps/${params.appId}`
+      });
+    },
     update(params: {
       id: string;
       title?: string;
