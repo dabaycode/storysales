@@ -14,7 +14,8 @@ const initialState: State = {
     groupView: 'circle',
     fonts: []
   },
-  sdkToken: ''
+  sdkToken: '',
+  locales: []
 };
 
 export const appsManagerSlice = createSlice({
@@ -24,6 +25,9 @@ export const appsManagerSlice = createSlice({
     initApps: (state, action: PayloadAction<State['appsList']>) => {
       state.appsList = action.payload;
       state.status = 'loaded';
+    },
+    initLocales: (state, action: PayloadAction<State['locales']>) => {
+      state.locales = action.payload;
     },
     setStatus: (state, action: PayloadAction<string>) => {
       state.status = action.payload;
@@ -132,6 +136,25 @@ export const fetchUpdateApp = createAsyncThunk(
           type: 'error',
           text: 'An error has occurred. The app has not been updated.'
         })
+      );
+    }
+  }
+);
+
+export const fetchGetLocales = createAsyncThunk(
+  'appsManager/fetchGetLocales',
+  async (params, { dispatch }) => {
+    const { data } = await API.apps.getLocales();
+
+    if (data.data && !data.error) {
+      dispatch(
+        appsManagerSlice.actions.initLocales(
+          data.data.map((item: any) => ({
+            name: item.name,
+            shortName: item.short_name,
+            icon: item.icon
+          }))
+        )
       );
     }
   }

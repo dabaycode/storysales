@@ -24,6 +24,12 @@ export const API = {
         }
       });
     },
+    getLocales() {
+      return axios({
+        method: 'get',
+        url: '/static/locales'
+      });
+    },
     getList() {
       return axios({
         method: 'get',
@@ -79,9 +85,13 @@ export const API = {
     }) {
       const reqParams = {
         app_id: params.appId,
-        title: params.name,
+        title: {
+          en: params.name
+        },
         file_id: params.fileId || '',
-        image_url: params.image,
+        image_url: {
+          en: params.image
+        },
         start_time: params.startTime ? `${params.startTime}` : '',
         end_time: params.endTime ? `${params.endTime}` : '',
         active: true
@@ -126,9 +136,9 @@ export const API = {
     getList(params: { appId: string; dateFrom?: string; dateTo?: string; reqStatistic?: boolean }) {
       return axios({
         method: 'get',
-        url: `/apps/${params.appId}/groups?statistic=${params.reqStatistic || false}&date_from=${
-          params.dateFrom || ''
-        }&date_to=${params.dateTo || ''}`
+        url: `/apps/${params.appId}/groups${params.reqStatistic ? '?statistic=true' : ''}${
+          params.reqStatistic && params.dateFrom ? `&date_from=${params.dateFrom}` : ''
+        }${params.reqStatistic && params.dateFrom ? `&date_to=${params.dateTo}` : ''}`
       });
     }
   },
@@ -138,12 +148,13 @@ export const API = {
         method: 'post',
         url: `/apps/${params.appId}/groups/${params.groupId}/stories`,
         data: {
-          background: '',
           position: params.story?.position || 1,
           status: 'draft',
           story_data: {
-            widgets: params.story?.widgets || [],
-            background: params.story?.background || ''
+            en: {
+              background: params.story?.background || '',
+              widgets: params.story?.widgets || []
+            }
           }
         }
       });
@@ -157,9 +168,11 @@ export const API = {
     }) {
       return axios({
         method: 'get',
-        url: `/apps/${params.appId}/groups/${params.groupId}/stories?statistic=${
-          params.reqStatistic || false
-        }&date_from=${params.dateFrom || ''}&date_to=${params.dateTo || ''}`
+        url: `/apps/${params.appId}/groups/${params.groupId}/stories${
+          params.reqStatistic ? '?statistic=true' : ''
+        }${params.reqStatistic && params.dateFrom ? `&date_from=${params.dateFrom}` : ''}${
+          params.reqStatistic && params.dateFrom ? `&date_to=${params.dateTo}` : ''
+        }`
       });
     },
     getStory(params: { appId: string; groupId: string; storyId: string; reqStatistic?: boolean }) {

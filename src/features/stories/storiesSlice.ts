@@ -146,8 +146,8 @@ export const storiesSlice = createSlice({
 const convertFromRaw = (raw: any): Story => ({
   id: raw.id,
   createdAt: raw.created_at,
-  widgets: raw.story_data.widgets ? [...raw.story_data.widgets] : [],
-  background: raw.story_data.background || { type: 'color', value: '#ffffff' },
+  widgets: raw.story_data.en.widgets ? [...raw.story_data.en.widgets] : [],
+  background: raw.story_data.en.background || { type: 'color', value: '#ffffff' },
   status: raw.status,
   position: raw.position
 });

@@ -22,7 +22,6 @@ interface Props {
 
 const AddStory: React.FC<Props> = (props) => {
   const history = useHistory();
-  const [isOpen, setOpen] = React.useState(false);
   const state = useSelector((store: RootState) => store.stories);
   const { appId, groupId } = useParams<{ appId: string; groupId: string }>();
   const dispatch = useAppDispatch();

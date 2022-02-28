@@ -14,7 +14,10 @@ axios.defaults.baseURL = 'https://api.diffapp.link/api/v1';
 createAxiosResponseInterceptor();
 
 if (Auth.check && Auth.accessToken) {
-  axios.defaults.headers.common = { Authorization: `Bearer ${Auth.accessToken}` };
+  axios.defaults.headers.common = {
+    Authorization: `Bearer ${Auth.accessToken}`,
+    'Accept-Language': 'en'
+  };
 }
 
 ReactDOM.render(

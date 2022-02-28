@@ -1,10 +1,10 @@
 import React, { useState } from 'react';
 import block from 'bem-cn';
-import { Link, useParams, useHistory, useLocation } from 'react-router-dom';
+import { Link, useParams, useHistory } from 'react-router-dom';
 import './GroupsLine.scss';
 import { useSelector } from 'react-redux';
 import Skeleton from 'react-loading-skeleton';
-import { Icon, TabContainer, TabPane, GroupAvatar } from '@components';
+import { Icon, GroupAvatar } from '@components';
 import { RootState, useAppDispatch } from '../../../../store';
 import { CreateGroupModal } from '../../../groupsListFeature/containers/CreateGroupModal/CreateGroupModal';
 import { fetchGroupsList } from '../../../groupsListFeature/groupsListSlice';

@@ -1,8 +1,7 @@
 import React from 'react';
 import block from 'bem-cn';
 import './SettingsTabLayout.scss';
-import { Typography, IconSave } from '@components';
-import { Button } from '@custom';
+import { Typography } from '@components';
 
 const b = block('SettingsTabLayout');
 

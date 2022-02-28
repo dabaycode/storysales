@@ -7,7 +7,7 @@ import { useHistory, useParams } from 'react-router-dom';
 import { Select } from '@custom';
 import { Icon, IconAddPlus } from '@components';
 import { RootState, useAppDispatch } from '../../../../store';
-import { appsManagerSlice, fetchGetApps } from '../../index';
+import { appsManagerSlice, fetchGetApps, fetchGetLocales } from '../../index';
 import { CreateAppContainer } from '../CreateAppContainer/CreateAppContainer';
 
 const b = block('ChooseAppContainer');
@@ -24,7 +24,11 @@ export const ChooseAppContainer: React.FunctionComponent = () => {
   );
 
   React.useEffect(() => {
-    if (state.status === 'idle') dispatch(fetchGetApps());
+    if (state.status === 'idle') {
+      dispatch(fetchGetApps());
+      dispatch(fetchGetLocales());
+    }
+
     if (
       state.status === 'loaded' &&
       !state.appsList.find((app) => app.id === appId) &&

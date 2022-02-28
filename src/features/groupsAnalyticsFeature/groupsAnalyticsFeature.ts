@@ -54,8 +54,8 @@ export const fetchGroupsAnalytic = createAsyncThunk(
           appId: params.appId,
           groups: groups.map((group: any) => ({
             id: group.id,
-            title: group.title,
-            image: group.image_url,
+            title: group.title.en,
+            image: group.image_url.en,
             statistic: group.statistic
           }))
         })

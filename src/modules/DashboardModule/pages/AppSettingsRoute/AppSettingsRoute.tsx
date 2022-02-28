@@ -4,6 +4,7 @@ import { Tabs, TabType } from '@components';
 import { AppSettingsTab } from './components/AppSettingsTab/AppSettingsTab';
 import { AndroidSettingsTab } from './components/AndroidSettingsTab/AndroidSettingsTab';
 import { IosSettingsTab } from './components/IosSettingsTab/IosSettingsTab';
+import { LocalizationTab } from './components/LocalizationTab/LocalizationTab';
 
 import './AppSettingsRoute.scss';
 
@@ -13,6 +14,11 @@ const tabsItems: TabType[] = [
     title: 'App Settings',
     component: AppSettingsTab
   },
+  // {
+  //   id: 'Localization',
+  //   title: 'Localization',
+  //   component: LocalizationTab
+  // },
   {
     id: 'IosSettingsTab',
     title: 'iOS Settings',

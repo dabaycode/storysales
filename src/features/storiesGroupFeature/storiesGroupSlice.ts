@@ -63,9 +63,12 @@ export const fetchStoriesGroup = createAsyncThunk(
       dispatch(
         storiesGroupSlice.actions.init({
           id: group.id,
-          title: group.title,
-          image: group.image_url,
-          stories: stories.map((story: any) => ({ ...story, storyData: story.story_data })),
+          title: group.title.en,
+          image: group.image_url.en,
+          stories: stories.map((story: any) => ({
+            ...story,
+            storyData: story.story_data.en
+          })),
           startDate: group.start_time,
           endDate: group.end_time,
           active: group.active
@@ -83,7 +86,12 @@ export const fetchCreateStory2 = createAsyncThunk(
     } = await API.stories.create(params);
 
     if (data && !error) {
-      dispatch(storiesGroupSlice.actions.addStory({ ...data, storyData: data.story_data }));
+      dispatch(
+        storiesGroupSlice.actions.addStory({
+          ...data,
+          storyData: data.story_data.en
+        })
+      );
     }
   }
 );

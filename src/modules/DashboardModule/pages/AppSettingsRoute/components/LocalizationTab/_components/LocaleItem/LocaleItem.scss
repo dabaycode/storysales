@@ -1,0 +1,49 @@
+@import "./src/variables.scss";
+
+.LocaleItem {
+  display: flex;
+  align-items: center;
+  border: 1px solid #E9E6E9;
+  box-sizing: border-box;
+  border-radius: 12px;
+  width: 320px;
+  padding: 14px 16px;
+
+  &:not(&:last-child) {
+    margin-bottom: 12px;
+  }
+
+  &__icon {
+    display: flex;
+    align-items: center;
+    margin-right: 16px;
+
+    & > svg {
+      width: 18px;
+      height: 12px;
+    }
+  }
+
+  &__title {
+    font-size: 14px;
+    line-height: 20px;
+    color: map-get($fresh-theme-colors, 'black');
+    margin: 0;
+    margin-right: 16px;
+  }
+
+  &__defaultLabel {
+    display: flex;
+    align-items: center;
+    padding: 4px 18px;
+
+    background: #F8F7F8;
+    border-radius: 16px;
+
+
+    font-weight: 600;
+    font-size: 14px;
+    line-height: 20px;
+    color: #A49BA4;
+  }
+}

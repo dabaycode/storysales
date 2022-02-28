@@ -87,6 +87,7 @@ import IconInfoSuccess from './icon-info-succeess';
 import IconInfoError from './icon-info-error';
 import IconResize from './icon-resize';
 import IconPlay from './icon-play';
+import IconActionsFresh from './icon-actions-fresh';
 
 export {
   IconAngle,
@@ -177,5 +178,6 @@ export {
   IconInfoWarning,
   IconInfoSuccess,
   IconResize,
-  IconPlay
+  IconPlay,
+  IconActionsFresh
 };
