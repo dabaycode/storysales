@@ -1,9 +1,8 @@
 import React from 'react';
 import block from 'bem-cn';
 import './CreateAppContainer.scss';
-import { useSelector } from 'react-redux';
 import { nanoid } from 'nanoid';
-import { FormGroup, Input, FormLabel, Accordion } from '@components';
+import { FormGroup, FormLabel } from '@components';
 import {
   FreshModal,
   FreshModalTitle,
@@ -11,8 +10,7 @@ import {
   FreshAccordion,
   FreshButton
 } from '@components/fresh';
-import { Button } from '@custom';
-import { RootState, useAppDispatch } from '../../../../store';
+import { useAppDispatch } from '../../../../store';
 import { fetchCreateApp } from '../../appsManagerSlice';
 import { FormState } from '../../types';
 
@@ -30,7 +28,11 @@ const initFormState: FormState = {
   name: '',
   android: null,
   ios: null,
-  sdkToken: nanoid()
+  sdkToken: nanoid(),
+  localization: {
+    default: 'en',
+    languages: ['en']
+  }
 };
 
 export const CreateAppContainer: React.FunctionComponent<Props> = (props) => {
@@ -61,15 +63,11 @@ export const CreateAppContainer: React.FunctionComponent<Props> = (props) => {
   }, [formState]);
 
   const dispatch = useAppDispatch();
-  const appsState = useSelector((store: RootState) => store.appManager);
-
   const handleTogglePlatform = (platform: Platform) => (isShowed: boolean) =>
     isShowed && setFormState({ ...formState, [platform]: null });
 
   const handleChange = ({ value, fieldName }: InputEvent) =>
     setFormState({ ...formState, [fieldName]: value });
-
-  const handleGoNextStep = (nextStep: number) => () => setStep(nextStep);
 
   const handleCreate = () => {
     dispatch(fetchCreateApp(formState));

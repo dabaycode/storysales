@@ -58,7 +58,7 @@ export const fetchCreateGroup = createAsyncThunk(
     if (storageData && storageData.data && !storageData.data.error) {
       const { data } = await API.groups.create({
         appId: params.appId,
-        image: storageData.data.data.file_url.en,
+        image: storageData.data.data.file_url,
         fileId: storageData.data.data.id,
         name: params.name,
         startTime: params.startTime
@@ -68,8 +68,8 @@ export const fetchCreateGroup = createAsyncThunk(
         dispatch(
           groupsListSlice.actions.create({
             id: data.data.id,
-            title: data.data.title,
-            image: data.data.image_url,
+            title: data.data.title.en,
+            image: data.data.image_url.en,
             fileId: data.data.file_id,
             startDate: data.data.start_time,
             endDate: data.data.end_time

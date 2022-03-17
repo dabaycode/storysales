@@ -14,11 +14,11 @@ const tabsItems: TabType[] = [
     title: 'App Settings',
     component: AppSettingsTab
   },
-  // {
-  //   id: 'Localization',
-  //   title: 'Localization',
-  //   component: LocalizationTab
-  // },
+  {
+    id: 'Localization',
+    title: 'Localization',
+    component: LocalizationTab
+  },
   {
     id: 'IosSettingsTab',
     title: 'iOS Settings',

@@ -15,8 +15,7 @@ createAxiosResponseInterceptor();
 
 if (Auth.check && Auth.accessToken) {
   axios.defaults.headers.common = {
-    Authorization: `Bearer ${Auth.accessToken}`,
-    'Accept-Language': 'en'
+    Authorization: `Bearer ${Auth.accessToken}`
   };
 }
 

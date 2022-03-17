@@ -6,7 +6,7 @@ import { Icon } from '@components';
 const b = block('HeaderButton');
 
 interface Props {
-  color: 'primary' | 'accent';
+  color: 'primary' | 'accent' | 'transparent';
   onClick?(): void;
   icon?: string;
   iconVariant?: string;

@@ -25,8 +25,9 @@ export const ChooseAppContainer: React.FunctionComponent = () => {
 
   React.useEffect(() => {
     if (state.status === 'idle') {
-      dispatch(fetchGetApps());
-      dispatch(fetchGetLocales());
+      dispatch(fetchGetLocales()).then(() => {
+        dispatch(fetchGetApps());
+      });
     }
 
     if (
@@ -53,7 +54,8 @@ export const ChooseAppContainer: React.FunctionComponent = () => {
         settings: state.appsList.find((app) => app.id === appId)?.settings,
         settingAndroid: state.appsList.find((app) => app.id === appId)?.settingAndroid,
         settingIos: state.appsList.find((app) => app.id === appId)?.settingIos,
-        share: state.appsList.find((app) => app.id === appId)?.share
+        share: state.appsList.find((app) => app.id === appId)?.share,
+        appLocalization: state.appsList.find((app) => app.id === appId)?.appLocalization
       })
     );
     history.push(`/dashboard/${params.value.id}/stories`);

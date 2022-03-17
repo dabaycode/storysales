@@ -6,13 +6,15 @@ type SettingsType = {
   fonts: GoogleFont[];
 };
 
-type LocaleType = {
+export type LocaleType = {
   name: string;
   icon: string;
   shortName: string;
 };
 export interface State {
   appsList: App[];
+  currentLocale?: string;
+  appLocalization: App['appLocalization'];
   current: App['id'] | null;
   name: string;
   status: string;
@@ -31,4 +33,5 @@ export interface FormState {
   ios: string | null;
   android: string | null;
   sdkToken: string;
+  localization: App['appLocalization'];
 }

@@ -2,7 +2,6 @@ import React, { FunctionComponent, useEffect, useState } from 'react';
 import block from 'bem-cn';
 import './StoryEditor.scss';
 import { useSelector } from 'react-redux';
-import KeyboardEventHandler from 'react-keyboard-event-handler';
 import { RootState, useAppDispatch } from '@store';
 import { renderBackgroundStyles } from '@modules/EditorModule/utils';
 import { WidgetPositionLimits } from '@features/stories/consts';

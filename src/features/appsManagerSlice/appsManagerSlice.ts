@@ -1,14 +1,18 @@
+import { stat } from 'fs';
 import { createAsyncThunk, createSlice, PayloadAction } from '@reduxjs/toolkit';
 import { API } from '@services';
 import { informSlice } from '@features';
 import { GoogleFont } from '@features/stories/editorSettings/components/SettingsFontSelector/SettingsFontSelector';
 import { AppDispatch, RootState } from '@store';
-import { App, FormState, State } from './types';
+import actions from 'redux-form/lib/actions';
+import { App, FormState, State, LocaleType } from './types';
 
 const initialState: State = {
   appsList: [],
   status: 'idle',
   current: null,
+  appLocalization: null,
+  currentLocale: 'en',
   name: '',
   settings: {
     groupView: 'circle',
@@ -29,6 +33,33 @@ export const appsManagerSlice = createSlice({
     initLocales: (state, action: PayloadAction<State['locales']>) => {
       state.locales = action.payload;
     },
+    addAppLocalization: (state, action: PayloadAction<LocaleType>) => {
+      if (
+        !state.appLocalization.languages.find(
+          (item: LocaleType) => item.shortName === action.payload.shortName
+        )
+      ) {
+        state.appLocalization.languages = [...state.appLocalization.languages, action.payload];
+      }
+    },
+    removeAppLocalization: (state, action: PayloadAction<string>) => {
+      const newLocales = state.appLocalization.languages.filter(
+        (item: any) => item.shortName !== action.payload
+      );
+
+      if (action.payload === state.appLocalization.default) {
+        state.appLocalization.default = newLocales[0].shortName;
+      }
+
+      state.appLocalization.languages = newLocales;
+    },
+    setDefaultLanguage: (state, action: PayloadAction<string>) => {
+      state.appLocalization.default = action.payload;
+      state.currentLocale = action.payload;
+    },
+    setCurrentLocale: (state, action: PayloadAction<string>) => {
+      state.currentLocale = action.payload;
+    },
     setStatus: (state, action: PayloadAction<string>) => {
       state.status = action.payload;
     },
@@ -42,6 +73,11 @@ export const appsManagerSlice = createSlice({
       state.settingAndroid = action.payload.settingAndroid;
       state.settingIos = action.payload.settingIos;
       state.share = action.payload.share;
+      state.appLocalization = action.payload.appLocalization;
+
+      if (action.payload.appLocalization) {
+        state.currentLocale = action.payload.appLocalization.default;
+      }
     },
     createApp: (state, action: PayloadAction<App>) => {
       state.appsList = state.appsList.concat([action.payload]);
@@ -73,7 +109,8 @@ export const fetchCreateApp = createAsyncThunk(
           name: form.name,
           sdkToken: form.sdkToken,
           iosAppId: form.ios as string,
-          androidAppId: form.android as string
+          androidAppId: form.android as string,
+          appLocalization: form.localization
         })
       );
     }
@@ -92,6 +129,7 @@ export const fetchUpdateApp = createAsyncThunk(
       settingAndroid?: any;
       settingIos?: any;
       share?: boolean;
+      appLocalization?: any;
     },
     { dispatch }
   ) => {
@@ -162,24 +200,35 @@ export const fetchGetLocales = createAsyncThunk(
 
 export const fetchGetApps = createAsyncThunk(
   'appsManager/fetchGetApps',
-  async (params, { dispatch }) => {
+  async (params, { dispatch, getState }) => {
     dispatch(appsManagerSlice.actions.setStatus('pending'));
     const { data } = await API.apps.getList();
-
+    const state = getState();
     if (data.data && !data.error) {
       dispatch(
         appsManagerSlice.actions.initApps(
-          data.data.map((app: any) => ({
-            id: app.id,
-            name: app.title,
-            sdkToken: app.sdk_token,
-            iosAppId: app.ios_app_id,
-            androidAppId: app.android_app_id,
-            settingAndroid: app.setting_android,
-            settingIos: app.setting_ios,
-            settings: app.settings,
-            share: app.share
-          }))
+          data.data.map((app: any) => {
+            const appLocalization = {
+              ...app.localization,
+              languages: app.localization.languages.map((langItem: string) =>
+                // @ts-ignore
+                state.appManager.locales.find((locale: any) => locale.shortName === langItem)
+              )
+            };
+
+            return {
+              id: app.id,
+              name: app.title,
+              sdkToken: app.sdk_token,
+              iosAppId: app.ios_app_id,
+              androidAppId: app.android_app_id,
+              settingAndroid: app.setting_android,
+              settingIos: app.setting_ios,
+              settings: app.settings,
+              share: app.share,
+              appLocalization
+            };
+          })
         )
       );
     }

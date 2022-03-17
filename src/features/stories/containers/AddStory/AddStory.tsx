@@ -9,7 +9,7 @@ import { informSlice } from '@features';
 import { BackgroundBlob } from '@features/stories/types';
 import { nanoid } from 'nanoid';
 import { onUploadProgress } from '@features/inform/utils';
-import { Icon, CropImageModal, DropArea, CropProps } from '@components';
+import { Icon } from '@components';
 import { fetchCreateStory } from '../../storiesSlice';
 import './AddStory.scss';
 import { StoryStatus } from '../../types';
