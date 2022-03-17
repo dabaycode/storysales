@@ -1,11 +1,18 @@
 import axios from 'axios';
 import { nanoid } from 'nanoid';
 import { Story } from '@features';
+import { current } from '@reduxjs/toolkit';
 import { Auth } from '@utils';
 
 export const API = {
   apps: {
-    create(params: { android: string | null; ios: string | null; name: string; sdkToken: string }) {
+    create(params: {
+      android: string | null;
+      ios: string | null;
+      name: string;
+      sdkToken: string;
+      localization: any;
+    }) {
       return axios({
         method: 'post',
         url: '/apps',
@@ -16,12 +23,19 @@ export const API = {
           title: params.name,
           share: false,
           sdk_token: params.sdkToken,
+          localization: params.localization,
           settings: {
             groupView: 'circle'
           },
           setting_ios: {},
           setting_android: {}
         }
+      });
+    },
+    getLocales() {
+      return axios({
+        method: 'get',
+        url: '/static/locales'
       });
     },
     getList() {
@@ -46,6 +60,7 @@ export const API = {
       settingAndroid?: any;
       settingIos?: any;
       share?: boolean;
+      appLocalization?: any;
     }) {
       return axios({
         method: 'put',
@@ -57,7 +72,11 @@ export const API = {
           setting_ios: params.settingIos,
           android_app_id: params.androidAppId,
           setting_android: params.settingAndroid,
-          share: params.share
+          share: params.share,
+          localization: {
+            ...params.appLocalization,
+            languages: params.appLocalization.languages.map((item: any) => item.shortName)
+          }
         }
       });
     },
@@ -79,9 +98,13 @@ export const API = {
     }) {
       const reqParams = {
         app_id: params.appId,
-        title: params.name,
+        title: {
+          en: params.name
+        },
         file_id: params.fileId || '',
-        image_url: params.image,
+        image_url: {
+          en: params.image
+        },
         start_time: params.startTime ? `${params.startTime}` : '',
         end_time: params.endTime ? `${params.endTime}` : '',
         active: true
@@ -126,9 +149,9 @@ export const API = {
     getList(params: { appId: string; dateFrom?: string; dateTo?: string; reqStatistic?: boolean }) {
       return axios({
         method: 'get',
-        url: `/apps/${params.appId}/groups?statistic=${params.reqStatistic || false}&date_from=${
-          params.dateFrom || ''
-        }&date_to=${params.dateTo || ''}`
+        url: `/apps/${params.appId}/groups${params.reqStatistic ? '?statistic=true' : ''}${
+          params.reqStatistic && params.dateFrom ? `&date_from=${params.dateFrom}` : ''
+        }${params.reqStatistic && params.dateFrom ? `&date_to=${params.dateTo}` : ''}`
       });
     }
   },
@@ -138,12 +161,13 @@ export const API = {
         method: 'post',
         url: `/apps/${params.appId}/groups/${params.groupId}/stories`,
         data: {
-          background: '',
           position: params.story?.position || 1,
           status: 'draft',
           story_data: {
-            widgets: params.story?.widgets || [],
-            background: params.story?.background || ''
+            en: {
+              background: params.story?.background || '',
+              widgets: params.story?.widgets || []
+            }
           }
         }
       });
@@ -157,9 +181,11 @@ export const API = {
     }) {
       return axios({
         method: 'get',
-        url: `/apps/${params.appId}/groups/${params.groupId}/stories?statistic=${
-          params.reqStatistic || false
-        }&date_from=${params.dateFrom || ''}&date_to=${params.dateTo || ''}`
+        url: `/apps/${params.appId}/groups/${params.groupId}/stories${
+          params.reqStatistic ? '?statistic=true' : ''
+        }${params.reqStatistic && params.dateFrom ? `&date_from=${params.dateFrom}` : ''}${
+          params.reqStatistic && params.dateFrom ? `&date_to=${params.dateTo}` : ''
+        }`
       });
     },
     getStory(params: { appId: string; groupId: string; storyId: string; reqStatistic?: boolean }) {
@@ -176,22 +202,30 @@ export const API = {
         url: `/apps/${params.appId}/groups/${params.groupId}/stories/${params.storyId}`
       });
     },
-    update(params: { appId: string; groupId: string; story: Story }) {
-      const { appId, groupId, story } = params;
+    update(params: { appId: string; groupId: string; story: Story; currentLocale?: string }) {
+      const { appId, groupId, story, currentLocale } = params;
+
+      const data = {
+        background: 'null',
+        position: story.position,
+        statistic: {},
+        status: story.status,
+        story_data: {} as any
+      };
+
+      data.story_data = { ...story.storyData };
+
+      if (currentLocale) {
+        data.story_data[currentLocale] = {
+          widgets: story.widgets,
+          background: story.background
+        };
+      }
 
       return axios({
         method: 'put',
         url: `/apps/${appId}/groups/${groupId}/stories/${story.id}`,
-        data: {
-          background: 'null',
-          position: story.position,
-          statistic: {},
-          status: story.status,
-          story_data: {
-            widgets: story.widgets,
-            background: story.background
-          }
-        }
+        data
       });
     }
   },

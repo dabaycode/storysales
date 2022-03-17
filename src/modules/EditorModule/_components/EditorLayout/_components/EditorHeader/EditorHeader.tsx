@@ -3,7 +3,7 @@ import { useHistory, useParams } from 'react-router-dom';
 import { useSelector } from 'react-redux';
 import block from 'bem-cn';
 import { RootState, useAppDispatch } from '@store';
-import { fetchGetStories, fetchSaveStories, GroupSelector } from '@features';
+import { fetchGetStories, fetchSaveStories, GroupSelector, LocaleSelector } from '@features';
 import { CustomGroupControl } from '@storysdk/react';
 import HeaderButton from './_components/HeaderButton/HeaderButton';
 import SaveChangesModal from './_components/SaveChangesModal/SaveChangesModal';
@@ -66,13 +66,14 @@ export const EditorHeader = () => {
       <div className={b()}>
         <div className={b('column', { left: true })}>
           <HeaderButton
-            color="primary"
+            color="transparent"
             icon="back-fresh"
             iconVariant="editor"
             onClick={handleGoBack}
           >
             Back
           </HeaderButton>
+          <LocaleSelector onChange={() => {}} />
           {/* TODO: Включить, когда потребуется локализация */}
           {/* <HeaderButton color="primary" icon="ru" iconVariant="flag"> */}
           {/*  Russian */}

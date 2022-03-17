@@ -143,24 +143,32 @@ export const storiesSlice = createSlice({
   }
 });
 
-const convertFromRaw = (raw: any): Story => ({
+const convertFromRaw = (raw: any, currentLocale: string): Story => ({
   id: raw.id,
   createdAt: raw.created_at,
-  widgets: raw.story_data.widgets ? [...raw.story_data.widgets] : [],
-  background: raw.story_data.background || { type: 'color', value: '#ffffff' },
+  widgets: raw.story_data[currentLocale]?.widgets ? [...raw.story_data[currentLocale].widgets] : [],
+  background: raw.story_data[currentLocale]?.background || { type: 'color', value: '#ffffff' },
   status: raw.status,
-  position: raw.position
+  position: raw.position,
+  storyData: raw.story_data
 });
 
 export const fetchGetStories = createAsyncThunk(
   'stories/fetchGetStories',
-  async (params: { appId: string; groupId: string }, { dispatch }) => {
+  async (params: { appId: string; groupId: string }, { dispatch, getState }) => {
     dispatch(storiesSlice.actions.setLoadingStatus('pending'));
+
+    const state = getState() as any;
+    const currentLocale = state.appManager.currentLocale;
 
     const { data, error } = await (await API.stories.getList(params)).data;
 
     if (data && !error) {
-      dispatch(storiesSlice.actions.initStories(data.map(convertFromRaw)));
+      dispatch(
+        storiesSlice.actions.initStories(
+          data.map((item: any) => convertFromRaw(item, currentLocale))
+        )
+      );
     }
   }
 );
@@ -259,13 +267,16 @@ export const fetchUpdateStoryWidgetBackground = createAsyncThunk(
 
 export const fetchCreateStory = createAsyncThunk(
   'stories/fetchCreateStory',
-  async (params: { appId: string; groupId: string; story?: Story }, { dispatch }) => {
+  async (params: { appId: string; groupId: string; story?: Story }, { dispatch, getState }) => {
     dispatch(storiesSlice.actions.setCreatingStatus('creating'));
+
+    const state = getState() as any;
+    const currentLocale = state.appManager.currentLocale;
 
     const { data, error } = await (await API.stories.create(params)).data;
 
     if (data && !error) {
-      dispatch(storiesSlice.actions.addStory(convertFromRaw(data)));
+      dispatch(storiesSlice.actions.addStory(convertFromRaw(data, currentLocale)));
     }
   }
 );
@@ -373,11 +384,14 @@ export const fetchUpdateStoryStatus = createAsyncThunk<
 
 export const fetchSaveStories = createAsyncThunk(
   'stories/fetchSaveStories',
-  async (params: { appId: string; groupId: string; stories: Story[] }, { dispatch }) => {
+  async (params: { appId: string; groupId: string; stories: Story[] }, { dispatch, getState }) => {
     dispatch(storiesSlice.actions.setSavingStatus('saving'));
 
-    const response = await Promise.all(
-      params.stories.map((story) => API.stories.update({ ...params, story }))
+    const state = getState() as any;
+    const currentLocale = state.appManager.currentLocale;
+
+    await Promise.all(
+      params.stories.map((story) => API.stories.update({ ...params, story, currentLocale }))
     );
 
     dispatch(storiesSlice.actions.setSavingStatus('saved'));

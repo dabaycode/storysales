@@ -1,19 +1,11 @@
 import React, { useState, useEffect } from 'react';
-import { Field, reduxForm } from 'redux-form';
 import block from 'bem-cn';
 import { useSelector } from 'react-redux';
 import { informSlice } from '@features';
-import { SettingsTabLayout } from '@layouts';
-import { renderLightField, validators } from '@utils';
-import { Button } from '@custom';
-import { IconSave, InputGroup, IconSaveFresh, IconAndroinFresh } from '@components';
-import { FreshButton, FreshInput, FreshOutput } from '@components/fresh';
-import { IconDisk } from '../../../../../../components/Icon';
+import { IconSaveFresh, IconAndroinFresh } from '@components';
+import { FreshButton, FreshInput } from '@components/fresh';
 import { RootState, useAppDispatch } from '../../../../../../store';
-import {
-  fetchUpdateApp,
-  fetchRemoveApp
-} from '../../../../../../features/appsManagerSlice/appsManagerSlice';
+import { fetchUpdateApp } from '../../../../../../features/appsManagerSlice/appsManagerSlice';
 
 interface FormProps {
   id: string | null;

@@ -10,11 +10,7 @@ import {
   SettingsSlider,
   SettingsTextAlign
 } from '@features/stories/editorSettings/components';
-import {
-  FONT_FAMILIES,
-  FONT_STYLES,
-  FONT_SIZE_LIMITS
-} from '@features/stories/editorSettings/constants';
+import { FONT_STYLES, FONT_SIZE_LIMITS } from '@features/stories/editorSettings/constants';
 import { getChangedOpacityColor, getOpacityFromColor } from '@modules/EditorModule/utils';
 import { SettingsFontSelector } from '@features/stories/editorSettings/components/SettingsFontSelector/SettingsFontSelector';
 import { Icon } from '@components';

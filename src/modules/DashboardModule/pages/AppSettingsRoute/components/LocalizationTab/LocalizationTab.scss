@@ -1,0 +1,17 @@
+@import "./src/variables.scss";
+
+.LocalizationTab {
+  &__languages {
+
+  }
+
+
+  &__languagesTitle {
+    font-weight: 600;
+    font-size: 14px;
+    line-height: 20px;
+    color: map-get($fresh-theme-colors, 'black');
+    margin-bottom: 12px;
+  }
+}
+

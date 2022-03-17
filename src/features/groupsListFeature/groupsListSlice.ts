@@ -68,8 +68,8 @@ export const fetchCreateGroup = createAsyncThunk(
         dispatch(
           groupsListSlice.actions.create({
             id: data.data.id,
-            title: data.data.title,
-            image: data.data.image_url,
+            title: data.data.title.en,
+            image: data.data.image_url.en,
             fileId: data.data.file_id,
             startDate: data.data.start_time,
             endDate: data.data.end_time
@@ -127,8 +127,8 @@ export const fetchUpdateGroup = createAsyncThunk(
         dispatch(
           groupsListSlice.actions.update({
             id: data.data.id,
-            title: data.data.title,
-            image: data.data.image_url,
+            title: data.data.title.en,
+            image: data.data.image_url.en,
             startDate: data.data.start_time,
             endDate: data.data.end_time
           })
@@ -165,8 +165,8 @@ export const fetchGroupsList = createAsyncThunk(
           appId: params.appId,
           groups: data.data.map((group: any) => ({
             id: group.id,
-            title: group.title,
-            image: group.image_url
+            title: group.title.en,
+            image: group.image_url.en
           }))
         })
       );

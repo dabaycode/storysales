@@ -31,7 +31,8 @@ export const DashboardLayout: React.FunctionComponent<Props> = (props) => {
         settings: appsState.appsList.find((app) => app.id === appId)?.settings,
         settingAndroid: appsState.appsList.find((app) => app.id === appId)?.settingAndroid,
         settingIos: appsState.appsList.find((app) => app.id === appId)?.settingIos,
-        share: appsState.appsList.find((app) => app.id === appId)?.share
+        share: appsState.appsList.find((app) => app.id === appId)?.share,
+        appLocalization: appsState.appsList.find((app) => app.id === appId)?.appLocalization
       })
     );
   }, [appsState.appsList, dispatch, appId]);

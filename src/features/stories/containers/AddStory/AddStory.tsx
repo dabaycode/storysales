@@ -9,7 +9,7 @@ import { informSlice } from '@features';
 import { BackgroundBlob } from '@features/stories/types';
 import { nanoid } from 'nanoid';
 import { onUploadProgress } from '@features/inform/utils';
-import { Icon, CropImageModal, DropArea, CropProps } from '@components';
+import { Icon } from '@components';
 import { fetchCreateStory } from '../../storiesSlice';
 import './AddStory.scss';
 import { StoryStatus } from '../../types';
@@ -22,7 +22,6 @@ interface Props {
 
 const AddStory: React.FC<Props> = (props) => {
   const history = useHistory();
-  const [isOpen, setOpen] = React.useState(false);
   const state = useSelector((store: RootState) => store.stories);
   const { appId, groupId } = useParams<{ appId: string; groupId: string }>();
   const dispatch = useAppDispatch();
