@@ -148,7 +148,7 @@ const convertFromRaw = (raw: any, currentLocale: string): Story => ({
   createdAt: raw.created_at,
   widgets: raw.story_data[currentLocale]?.widgets ? [...raw.story_data[currentLocale].widgets] : [],
   background: raw.story_data[currentLocale]?.background || { type: 'color', value: '#ffffff' },
-  status: raw.status,
+  status: raw.story_data[currentLocale]?.status,
   position: raw.position,
   storyData: raw.story_data
 });
@@ -271,12 +271,12 @@ export const fetchCreateStory = createAsyncThunk(
     dispatch(storiesSlice.actions.setCreatingStatus('creating'));
 
     const state = getState() as any;
-    const currentLocale = state.appManager.currentLocale;
+    const defaultLocale = state.appManager.appLocalization.default;
 
-    const { data, error } = await (await API.stories.create(params)).data;
+    const { data, error } = await (await API.stories.create(params, defaultLocale)).data;
 
     if (data && !error) {
-      dispatch(storiesSlice.actions.addStory(convertFromRaw(data, currentLocale)));
+      dispatch(storiesSlice.actions.addStory(convertFromRaw(data, defaultLocale)));
     }
   }
 );
