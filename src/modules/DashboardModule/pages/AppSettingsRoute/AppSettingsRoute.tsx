@@ -1,5 +1,6 @@
 import React from 'react';
 import block from 'bem-cn';
+import { useParams } from 'react-router-dom';
 import { Tabs, TabType } from '@components';
 import { AppSettingsTab } from './components/AppSettingsTab/AppSettingsTab';
 import { AndroidSettingsTab } from './components/AndroidSettingsTab/AndroidSettingsTab';
@@ -44,10 +45,15 @@ const tabsItems: TabType[] = [
 
 const b = block('AppSettingsRoute');
 
-export const AppSettingsRoute: React.FunctionComponent = () => (
-  <div className={b()}>
-    <div className={b('tabs')}>
-      <Tabs tabs={tabsItems} />
+export const AppSettingsRoute: React.FunctionComponent = () => {
+  // @ts-ignore
+  const { tab } = useParams();
+
+  return (
+    <div className={b()}>
+      <div className={b('tabs')}>
+        <Tabs initialTabId={tab || 'AppSettingsTab'} tabs={tabsItems} />
+      </div>
     </div>
-  </div>
-);
+  );
+};

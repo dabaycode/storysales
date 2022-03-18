@@ -29,7 +29,7 @@ export const DashboardModule: React.FunctionComponent = (props) => (
           <AppAnalyticsRoute />
         </DashboardLayout>
       </Route>
-      <Route exact path="/dashboard/:appId/settings">
+      <Route exact path="/dashboard/:appId/settings/:tab?">
         <DashboardLayout>
           <AppSettingsRoute />
         </DashboardLayout>

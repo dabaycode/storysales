@@ -55,7 +55,7 @@ export const LocaleSelector: React.FC<Props> = ({ onChange }) => {
           <div className={b('menu')}>
             <a
               className={b('menuManage')}
-              href={`/dashboard/${appId}/settings`}
+              href={`/dashboard/${appId}/settings/Localization`}
               rel="noreferrer"
               target="_blank"
             >
