@@ -77,21 +77,3 @@ export const fetchStoriesGroup = createAsyncThunk(
     }
   }
 );
-
-export const fetchCreateStory2 = createAsyncThunk(
-  'storiesGroup/fetchCreateStory',
-  async (params: { appId: string; groupId: string }, { dispatch }) => {
-    const {
-      data: { data, error }
-    } = await API.stories.create(params);
-
-    if (data && !error) {
-      dispatch(
-        storiesGroupSlice.actions.addStory({
-          ...data,
-          storyData: data.story_data.en
-        })
-      );
-    }
-  }
-);

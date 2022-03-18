@@ -156,20 +156,23 @@ export const API = {
     }
   },
   stories: {
-    create(params: { appId: string; groupId: string; story?: Story }) {
+    create(params: { appId: string; groupId: string; story?: Story }, currentLocale: string) {
+      const data = {
+        position: params.story?.position || 1,
+        story_data: {}
+      };
+
+      // @ts-ignore
+      data.story_data[currentLocale] = {
+        status: 'draft',
+        background: params.story?.background || '',
+        widgets: params.story?.widgets || []
+      };
+
       return axios({
         method: 'post',
         url: `/apps/${params.appId}/groups/${params.groupId}/stories`,
-        data: {
-          position: params.story?.position || 1,
-          status: 'draft',
-          story_data: {
-            en: {
-              background: params.story?.background || '',
-              widgets: params.story?.widgets || []
-            }
-          }
-        }
+        data
       });
     },
     getList(params: {
@@ -217,6 +220,7 @@ export const API = {
 
       if (currentLocale) {
         data.story_data[currentLocale] = {
+          status: 'draft',
           widgets: story.widgets,
           background: story.background
         };
