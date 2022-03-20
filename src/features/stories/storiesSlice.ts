@@ -332,14 +332,26 @@ export const fetchUpdateStoryStatus = createAsyncThunk<
   { appId: string; groupId: string; storyId: string; status: StoryStatus },
   { state: RootState }
 >('stories/fetchUpdateStoryStatus', async (params, { dispatch, getState }) => {
-  const { stories } = getState();
+  const { stories, appManager } = getState();
+
+  const currentLocale = appManager.currentLocale || appManager.appLocalization.default;
+
+  const story = stories.stories[params.storyId];
+
+  const storyData = {
+    ...story,
+    storyData: {
+      ...story.storyData,
+      [currentLocale]: {
+        ...story.storyData[currentLocale],
+        status: params.status
+      }
+    }
+  };
 
   const { data } = await API.stories.update({
     ...params,
-    story: {
-      ...stories.stories[params.storyId],
-      status: params.status
-    }
+    story: storyData
   });
 
   if (data.data && !data.error) {
