@@ -14,6 +14,7 @@ export const StoriesTab: React.FunctionComponent = () => {
   const dispatch = useAppDispatch();
   const [isNoGroup, setNoGroup] = React.useState<boolean>(false);
   const { appId, groupId } = useParams<{ appId: string; groupId: string }>();
+  const app = useSelector((store: RootState) => store.appManager);
 
   const storiesGroupState = useSelector((state: RootState) => state.storiesGroup);
 
@@ -25,7 +26,7 @@ export const StoriesTab: React.FunctionComponent = () => {
       dispatch(storiesGroupSlice.actions.init(null));
       setNoGroup(true);
     }
-  }, [appId, groupId, dispatch]);
+  }, [appId, groupId, dispatch, app.currentLocale]);
 
   if (storiesGroupState.status === 'pending') {
     return (

@@ -4,7 +4,6 @@ import './DashboardLayout.scss';
 import { useParams } from 'react-router-dom';
 import { useSelector } from 'react-redux';
 import { Header } from '@components';
-import { AppHeaderNav } from '../AppHeaderNav/AppHeaderNav';
 import { AppSideNav } from '../AppSideNav/AppSideNav';
 import { ChooseAppContainer } from '../../../../features/appsManagerSlice/containers/ChooseAppContainer/ChooseAppContainer';
 import { RootState, useAppDispatch } from '../../../../store';
@@ -21,21 +20,23 @@ export const DashboardLayout: React.FunctionComponent<Props> = (props) => {
   const dispatch = useAppDispatch();
 
   useEffect(() => {
-    dispatch(
-      appsManagerSlice.actions.selectApp({
-        id: appId || 'unknown',
-        name: appsState.appsList.find((app) => app.id === appId)?.name || 'unknown',
-        sdkToken: appsState.appsList.find((app) => app.id === appId)?.sdkToken || 'unknown',
-        iosAppId: appsState.appsList.find((app) => app.id === appId)?.iosAppId as string,
-        androidAppId: appsState.appsList.find((app) => app.id === appId)?.androidAppId as string,
-        settings: appsState.appsList.find((app) => app.id === appId)?.settings,
-        settingAndroid: appsState.appsList.find((app) => app.id === appId)?.settingAndroid,
-        settingIos: appsState.appsList.find((app) => app.id === appId)?.settingIos,
-        share: appsState.appsList.find((app) => app.id === appId)?.share,
-        appLocalization: appsState.appsList.find((app) => app.id === appId)?.appLocalization
-      })
-    );
-  }, [appsState.appsList, dispatch, appId]);
+    if (!appsState.name && appsState.status === 'loaded') {
+      dispatch(
+        appsManagerSlice.actions.selectApp({
+          id: appId,
+          name: appsState.appsList.find((app) => app.id === appId)?.name,
+          sdkToken: appsState.appsList.find((app) => app.id === appId)?.sdkToken,
+          iosAppId: appsState.appsList.find((app) => app.id === appId)?.iosAppId as string,
+          androidAppId: appsState.appsList.find((app) => app.id === appId)?.androidAppId as string,
+          settings: appsState.appsList.find((app) => app.id === appId)?.settings,
+          settingAndroid: appsState.appsList.find((app) => app.id === appId)?.settingAndroid,
+          settingIos: appsState.appsList.find((app) => app.id === appId)?.settingIos,
+          share: appsState.appsList.find((app) => app.id === appId)?.share,
+          appLocalization: appsState.appsList.find((app) => app.id === appId)?.appLocalization
+        })
+      );
+    }
+  }, [appsState, dispatch, appId]);
 
   return (
     <div className={b()}>

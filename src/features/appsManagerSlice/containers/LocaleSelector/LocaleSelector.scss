@@ -22,6 +22,15 @@
     border-radius: 8px;
     background-color: map-get($theme-colors, 'black');
     border: none;
+
+    &_theme {
+      &_light {
+        height: 38px;
+        border-radius: 12px;
+        border: 1px solid  map-get($fresh-theme-colors, 'pink');
+        background-color: #ffffff;
+      }
+    }
   }
 
   &__title {
@@ -30,6 +39,15 @@
     line-height: 18px;
     color: #ffffff;
     margin: 0;
+
+    &_theme {
+      &_light {
+        color: map-get($theme-colors, 'black');
+        font-weight: 400;
+        font-size: 14px;
+        line-height: 20px;
+      }
+    }
   }
 
   &__chevron {

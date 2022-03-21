@@ -50,7 +50,10 @@ export const storiesGroupSlice = createSlice({
 
 export const fetchStoriesGroup = createAsyncThunk(
   'storiesGroup/fetchStoriesGroup',
-  async (params: { appId: string; groupId: string }, { dispatch }) => {
+  async (params: { appId: string; groupId: string }, { dispatch, getState }) => {
+    const state = getState() as any;
+    const currentLocale = state.appManager.currentLocale;
+
     dispatch(storiesGroupSlice.actions.setStatus('pending'));
 
     const groupResponse = await API.groups.get(params);
@@ -67,7 +70,7 @@ export const fetchStoriesGroup = createAsyncThunk(
           image: group.image_url.en,
           stories: stories.map((story: any) => ({
             ...story,
-            storyData: story.story_data.en
+            storyData: story.story_data[currentLocale]
           })),
           startDate: group.start_time,
           endDate: group.end_time,

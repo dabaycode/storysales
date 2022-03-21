@@ -2,8 +2,8 @@ import React from 'react';
 import { Link, useHistory } from 'react-router-dom';
 import block from 'bem-cn';
 import cn from 'classnames';
+import { LocaleSelector } from '@features';
 import {
-  Icon,
   Logo,
   IconSelectArrowFresh,
   IconProfile,
@@ -11,7 +11,7 @@ import {
   IconLogout
 } from '@components';
 import { Auth } from '@utils';
-import { Select, Drop } from '@custom';
+import { Drop } from '@custom';
 import './Header.scss';
 
 type Props = {
@@ -45,6 +45,10 @@ export const Header: React.FunctionComponent<Props> = (props) => {
         </div>
         <div className={b('col', { centered: true })}>{centerNav}</div>
         <div className={b('col', { right: true })}>
+          <LocaleSelector theme="light" />
+
+          <div className={b('separator')} />
+
           <Drop
             control={
               <div className={b('authControl')}>

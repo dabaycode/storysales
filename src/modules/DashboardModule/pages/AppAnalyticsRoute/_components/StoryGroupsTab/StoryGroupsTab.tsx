@@ -17,12 +17,13 @@ export const StoryGroupsTab = () => {
   const groups = useSelector((store: RootState) => store.groupsAnalytic.data);
   const status = useSelector((store: RootState) => store.groupsAnalytic.status);
   const range = useSelector((store: RootState) => store.storiesAnalyticsGroup.range);
+  const appsState = useSelector((store: RootState) => store.appManager);
 
   useEffect(() => {
-    if (appId && range.from && range.to) {
+    if (appId && range.from && range.to && appsState.status === 'loaded') {
       dispatch(fetchGroupsAnalytic({ appId, range }));
     }
-  }, [appId, range, dispatch]);
+  }, [appId, range, dispatch, appsState]);
 
   const renderGroup = (item: any) => {
     const watchDuration = shortEnglishHumanizer(item.statistic?.duration * 1000);

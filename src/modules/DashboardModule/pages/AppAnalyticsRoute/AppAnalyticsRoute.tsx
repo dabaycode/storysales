@@ -2,7 +2,7 @@ import React, { useMemo, useCallback, useState, useEffect } from 'react';
 import block from 'bem-cn';
 import { useParams, useHistory } from 'react-router-dom';
 import { RootState, useAppDispatch } from '@store';
-import { fetchGroupsList, storiesAnalyticsGroupSlice } from '@features';
+import { storiesAnalyticsGroupSlice } from '@features';
 import { useSelector } from 'react-redux';
 import Skeleton from 'react-loading-skeleton';
 import { DateTime } from 'luxon';

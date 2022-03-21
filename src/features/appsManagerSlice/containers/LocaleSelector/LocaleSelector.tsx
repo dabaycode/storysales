@@ -1,9 +1,9 @@
-import React, { useEffect, useCallback, useMemo } from 'react';
+import React, { useEffect, useMemo } from 'react';
 import block from 'bem-cn';
 import './LocaleSelector.scss';
 import { useSelector } from 'react-redux';
 import { RootState, useAppDispatch } from '@store';
-import { useParams } from 'react-router-dom';
+import { useParams, Link } from 'react-router-dom';
 import { appsManagerSlice } from '@features';
 import axios from 'axios';
 import { Drop } from '@custom';
@@ -12,10 +12,10 @@ import { Icon, IconExtLink, IconCheckDown } from '@components';
 const b = block('LocaleSelector');
 
 interface Props {
-  onChange(groupId: string): void;
+  theme?: 'light' | 'dark';
 }
 
-export const LocaleSelector: React.FC<Props> = ({ onChange }) => {
+export const LocaleSelector: React.FC<Props> = ({ theme = 'dark' }) => {
   const dispatch = useAppDispatch();
   const { appId } = useParams<{ groupId: string; appId: string }>();
   const app = useSelector((store: RootState) => store.appManager);
@@ -33,16 +33,16 @@ export const LocaleSelector: React.FC<Props> = ({ onChange }) => {
   }, [app]);
 
   useEffect(() => {
-    axios.defaults.headers.common['Accept-Language'] = currentLocale?.shortName;
+    axios.defaults.headers.common['Accept-Language'] = currentLocale?.shortName || 'en';
   }, [currentLocale]);
 
   const control = (
-    <div className={b('btn')}>
+    <div className={b('btn', { theme })}>
       <div
         className={b('icon')}
         dangerouslySetInnerHTML={{ __html: currentLocale?.icon as string }}
       />
-      <p className={b('title')}>{currentLocale?.name}</p>
+      <p className={b('title', { theme })}>{currentLocale?.name}</p>
 
       <Icon className={b('chevron').toString()} name="chevron-down-fresh" variant="icons" />
     </div>
@@ -53,15 +53,10 @@ export const LocaleSelector: React.FC<Props> = ({ onChange }) => {
       <div className={b()}>
         <Drop control={control}>
           <div className={b('menu')}>
-            <a
-              className={b('menuManage')}
-              href={`/dashboard/${appId}/settings/Localization`}
-              rel="noreferrer"
-              target="_blank"
-            >
+            <Link className={b('menuManage')} to={`/dashboard/${appId}/settings/Localization`}>
               <p className={b('menuExtLink')}>Manage localization</p>
               <IconExtLink className={b('menuExtIcon')} />
-            </a>
+            </Link>
 
             <div className={b('menuContent')}>
               {app.appLocalization?.languages?.map((item: any) => (
