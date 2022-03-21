@@ -27,7 +27,9 @@ export const LocalizationTab = () => {
     );
   };
   const handleAddLocale = (locale: LocaleType) => {
-    dispatch(appsManagerSlice.actions.addAppLocalization(locale));
+    dispatch(
+      appsManagerSlice.actions.addAppLocalization({ id: app.current as string, language: locale })
+    );
   };
   const handleMakeDefaultLocale = (localeShortName: string) => {
     dispatch(appsManagerSlice.actions.setDefaultLanguage(localeShortName));
