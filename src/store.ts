@@ -5,7 +5,6 @@ import { fontsSlice } from '@features/fonts';
 import { storiesAnalyticsGroupSlice } from './features/storiesAnalyticsFeature';
 import { groupsAnalyticsFeature } from './features/groupsAnalyticsFeature';
 import { informSlice } from './features/inform';
-import { collaboratorsSlice } from './features';
 import { groupsListSlice } from './features/groupsListFeature';
 import { appsManagerSlice } from './features/appsManagerSlice';
 import { storiesSlice } from './features/stories';

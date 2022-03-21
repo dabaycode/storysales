@@ -31,7 +31,8 @@ export const InteractionsTab = () => {
   const storyLoadStatus = useSelector(
     (store: RootState) => store.storiesAnalyticsGroup.storyStatus
   );
-  const appLoadStatus = useSelector((store: RootState) => store.appManager.status);
+  const appsState = useSelector((store: RootState) => store.appManager);
+  const appLoadStatus = appsState.status;
 
   const groups = useSelector((store: RootState) => store.groupsList.groups);
   const groupStatus = useSelector((store: RootState) => store.groupsList.status);
@@ -55,10 +56,17 @@ export const InteractionsTab = () => {
   };
 
   useEffect(() => {
-    if (appId && groupId && groupId !== 'all' && range.from && range.to) {
+    if (
+      appId &&
+      groupId &&
+      groupId !== 'all' &&
+      range.from &&
+      range.to &&
+      appsState.status === 'loaded'
+    ) {
       dispatch(fetchAnalyticsStoriesGroup({ appId, groupId, range }));
     }
-  }, [appId, dispatch, groupId, range]);
+  }, [appId, dispatch, groupId, range, appsState]);
 
   return (
     <div className={b()}>

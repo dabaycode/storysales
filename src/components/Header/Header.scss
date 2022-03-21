@@ -3,6 +3,13 @@
 .Header {
   padding-right: 24px;
 
+  &__separator {
+    background:  map-get($fresh-theme-colors, 'grey-light');
+    height: 10px;
+    width: 1px;
+    margin: 0 24px;
+  }
+
   &__container{
     display: flex;
     justify-content: space-between;

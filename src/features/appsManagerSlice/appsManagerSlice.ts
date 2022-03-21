@@ -1,10 +1,6 @@
-import { stat } from 'fs';
 import { createAsyncThunk, createSlice, PayloadAction } from '@reduxjs/toolkit';
 import { API } from '@services';
 import { informSlice } from '@features';
-import { GoogleFont } from '@features/stories/editorSettings/components/SettingsFontSelector/SettingsFontSelector';
-import { AppDispatch, RootState } from '@store';
-import actions from 'redux-form/lib/actions';
 import { App, FormState, State, LocaleType } from './types';
 
 const initialState: State = {
@@ -12,7 +8,7 @@ const initialState: State = {
   status: 'idle',
   current: null,
   appLocalization: null,
-  currentLocale: 'en',
+  currentLocale: undefined,
   name: '',
   settings: {
     groupView: 'circle',

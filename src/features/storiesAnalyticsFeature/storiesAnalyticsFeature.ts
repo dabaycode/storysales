@@ -5,12 +5,12 @@ import { DateTime } from 'luxon';
 import { Story } from '../stories/types';
 import { StoriesGroup, StoriesGroupState, RangeType } from './types';
 
-const convertFromRaw = (raw: any): Story => ({
+const convertFromRaw = (raw: any, locale: string): Story => ({
   id: raw.id,
   createdAt: raw.created_at,
   statistic: raw.statistic,
-  widgets: raw.story_data.widgets ? [...raw.story_data.widgets] : [],
-  background: raw.story_data.background || { type: 'color', value: '#ffffff' },
+  widgets: raw.story_data[locale].widgets ? [...raw.story_data[locale].widgets] : [],
+  background: raw.story_data[locale].background || { type: 'color', value: '#ffffff' },
   status: raw.status,
   position: raw.position
 });
@@ -52,8 +52,11 @@ export const storiesAnalyticsGroupSlice = createSlice({
 
 export const fetchAnalyticsStoriesGroup = createAsyncThunk(
   'storiesAnalyticsGroup/fetchStoriesGroup',
-  async (params: { appId: string; groupId: string; range: RangeType }, { dispatch }) => {
+  async (params: { appId: string; groupId: string; range: RangeType }, { dispatch, getState }) => {
     dispatch(storiesAnalyticsGroupSlice.actions.setStatus('pending'));
+
+    const state = getState() as any;
+    const currentLocale = state.appManager.currentLocale;
 
     const dateFrom = params.range.from ? DateTime.fromSeconds(params.range.from).toJSON() : '';
     const dateTo = params.range.to ? DateTime.fromSeconds(params.range.to).toJSON() : '';
@@ -76,7 +79,7 @@ export const fetchAnalyticsStoriesGroup = createAsyncThunk(
           id: group.id,
           title: group.title,
           image: group.image_url,
-          stories: stories.map(convertFromRaw),
+          stories: stories.map((item: any) => convertFromRaw(item, currentLocale)),
           startDate: group.start_time,
           endDate: group.end_time,
           active: group.active
@@ -88,15 +91,20 @@ export const fetchAnalyticsStoriesGroup = createAsyncThunk(
 
 export const fetchAnalyticsStory = createAsyncThunk(
   'storiesAnalyticsGroup/fetchStoriesGroup',
-  async (params: { appId: string; groupId: string; storyId: string }, { dispatch }) => {
+  async (params: { appId: string; groupId: string; storyId: string }, { dispatch, getState }) => {
     dispatch(storiesAnalyticsGroupSlice.actions.setStoryStatus('pending'));
+
+    const state = getState() as any;
+    const currentLocale = state.appManager.currentLocale;
 
     const storyResponse = await API.stories.getStory({ ...params, reqStatistic: true });
 
     if (storyResponse.data.data) {
       const story = storyResponse.data.data;
 
-      dispatch(storiesAnalyticsGroupSlice.actions.setCurrentStory(convertFromRaw(story)));
+      dispatch(
+        storiesAnalyticsGroupSlice.actions.setCurrentStory(convertFromRaw(story, currentLocale))
+      );
     }
   }
 );

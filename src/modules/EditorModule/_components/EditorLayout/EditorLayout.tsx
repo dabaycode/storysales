@@ -33,21 +33,23 @@ export const EditorLayout: React.FC = ({ children }) => {
   }, [dispatch, appsState.status]);
 
   useEffect(() => {
-    dispatch(
-      appsManagerSlice.actions.selectApp({
-        id: appId,
-        name: appsState.appsList.find((app) => app.id === appId)?.name,
-        sdkToken: appsState.appsList.find((app) => app.id === appId)?.sdkToken,
-        iosAppId: appsState.appsList.find((app) => app.id === appId)?.iosAppId as string,
-        androidAppId: appsState.appsList.find((app) => app.id === appId)?.androidAppId as string,
-        settings: appsState.appsList.find((app) => app.id === appId)?.settings,
-        settingAndroid: appsState.appsList.find((app) => app.id === appId)?.settingAndroid,
-        settingIos: appsState.appsList.find((app) => app.id === appId)?.settingIos,
-        share: appsState.appsList.find((app) => app.id === appId)?.share,
-        appLocalization: appsState.appsList.find((app) => app.id === appId)?.appLocalization
-      })
-    );
-  }, [appsState.appsList, dispatch, appId]);
+    if (!appsState.name && appsState.status === 'loaded') {
+      dispatch(
+        appsManagerSlice.actions.selectApp({
+          id: appId,
+          name: appsState.appsList.find((app) => app.id === appId)?.name,
+          sdkToken: appsState.appsList.find((app) => app.id === appId)?.sdkToken,
+          iosAppId: appsState.appsList.find((app) => app.id === appId)?.iosAppId as string,
+          androidAppId: appsState.appsList.find((app) => app.id === appId)?.androidAppId as string,
+          settings: appsState.appsList.find((app) => app.id === appId)?.settings,
+          settingAndroid: appsState.appsList.find((app) => app.id === appId)?.settingAndroid,
+          settingIos: appsState.appsList.find((app) => app.id === appId)?.settingIos,
+          share: appsState.appsList.find((app) => app.id === appId)?.share,
+          appLocalization: appsState.appsList.find((app) => app.id === appId)?.appLocalization
+        })
+      );
+    }
+  }, [appsState, dispatch, appId]);
 
   return (
     <div className={b()}>

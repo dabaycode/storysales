@@ -50,10 +50,6 @@ export const EditorHeader = () => {
     history.push(`/editor/${appId}/${newGroupId}`);
   };
 
-  const handleCancel = () => {
-    dispatch(fetchGetStories({ appId, groupId }));
-  };
-
   const handleSave = () => {
     dispatch(fetchSaveStories({ appId, groupId, stories: Object.values(state.stories) }));
   };
@@ -73,11 +69,7 @@ export const EditorHeader = () => {
           >
             Back
           </HeaderButton>
-          <LocaleSelector onChange={() => {}} />
-          {/* TODO: Включить, когда потребуется локализация */}
-          {/* <HeaderButton color="primary" icon="ru" iconVariant="flag"> */}
-          {/*  Russian */}
-          {/* </HeaderButton> */}
+          <LocaleSelector />
         </div>
         <div className={b('column')}>
           <GroupSelector onChange={handleSelectGroup} />
