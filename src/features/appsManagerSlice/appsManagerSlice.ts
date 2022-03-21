@@ -29,13 +29,25 @@ export const appsManagerSlice = createSlice({
     initLocales: (state, action: PayloadAction<State['locales']>) => {
       state.locales = action.payload;
     },
-    addAppLocalization: (state, action: PayloadAction<LocaleType>) => {
+    addAppLocalization: (state, action: PayloadAction<{ id: string; language: LocaleType }>) => {
       if (
         !state.appLocalization.languages.find(
-          (item: LocaleType) => item.shortName === action.payload.shortName
+          (item: LocaleType) => item.shortName === action.payload.language.shortName
         )
       ) {
-        state.appLocalization.languages = [...state.appLocalization.languages, action.payload];
+        state.appLocalization.languages = [
+          ...state.appLocalization.languages,
+          action.payload.language
+        ];
+
+        const app = state.appsList.find((item: any) => item.id === action.payload.id);
+
+        if (app) {
+          app.appLocalization.languages = [
+            ...app.appLocalization.languages,
+            action.payload.language
+          ];
+        }
       }
     },
     removeAppLocalization: (state, action: PayloadAction<string>) => {
@@ -94,9 +106,18 @@ export const appsManagerSlice = createSlice({
 
 export const fetchCreateApp = createAsyncThunk(
   'appsManager/fetchCreateApp',
-  async (form: FormState, { dispatch }) => {
+  async (form: FormState, { dispatch, getState }) => {
     dispatch(appsManagerSlice.actions.setStatus('pending'));
     const { data } = await API.apps.create(form);
+    const state = getState();
+
+    const appLocalization = {
+      ...form.localization,
+      languages: form.localization.languages.map((langItem: string) =>
+        // @ts-ignore
+        state.appManager.locales.find((locale: any) => locale.shortName === langItem)
+      )
+    };
 
     if (data && !data.error) {
       dispatch(
@@ -106,7 +127,7 @@ export const fetchCreateApp = createAsyncThunk(
           sdkToken: form.sdkToken,
           iosAppId: form.ios as string,
           androidAppId: form.android as string,
-          appLocalization: form.localization
+          appLocalization
         })
       );
     }

@@ -48,14 +48,15 @@ export const ChooseAppContainer: React.FunctionComponent = () => {
       appsManagerSlice.actions.selectApp({
         id: params.value.id as string,
         name: params.value.label as string,
-        sdkToken: state.appsList.find((app) => app.id === appId)?.sdkToken as string,
-        iosAppId: state.appsList.find((app) => app.id === appId)?.iosAppId as string,
-        androidAppId: state.appsList.find((app) => app.id === appId)?.androidAppId as string,
-        settings: state.appsList.find((app) => app.id === appId)?.settings,
-        settingAndroid: state.appsList.find((app) => app.id === appId)?.settingAndroid,
-        settingIos: state.appsList.find((app) => app.id === appId)?.settingIos,
-        share: state.appsList.find((app) => app.id === appId)?.share,
-        appLocalization: state.appsList.find((app) => app.id === appId)?.appLocalization
+        sdkToken: state.appsList.find((app) => app.id === params.value.id)?.sdkToken as string,
+        iosAppId: state.appsList.find((app) => app.id === params.value.id)?.iosAppId as string,
+        androidAppId: state.appsList.find((app) => app.id === params.value.id)
+          ?.androidAppId as string,
+        settings: state.appsList.find((app) => app.id === params.value.id)?.settings,
+        settingAndroid: state.appsList.find((app) => app.id === params.value.id)?.settingAndroid,
+        settingIos: state.appsList.find((app) => app.id === params.value.id)?.settingIos,
+        share: state.appsList.find((app) => app.id === params.value.id)?.share,
+        appLocalization: state.appsList.find((app) => app.id === params.value.id)?.appLocalization
       })
     );
     history.push(`/dashboard/${params.value.id}/stories`);
