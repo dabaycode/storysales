@@ -17,16 +17,18 @@ export const GroupsLine: React.FunctionComponent = (props) => {
   const dispatch = useAppDispatch();
   const history = useHistory();
   const groupsList = useSelector((store: RootState) => store.groupsList);
+  const appState = useSelector((state: RootState) => state);
+  const currentLocale = appState.appManager.currentLocale;
 
   const { appId, groupId } = useParams<{ appId: string; groupId?: string }>();
 
   const [isOpen, setOpen] = React.useState(false);
 
   React.useEffect(() => {
-    if (appId) {
+    if (appId && currentLocale && appState.appManager.status === 'loaded') {
       dispatch(fetchGroupsList({ appId }));
     }
-  }, [appId, dispatch]);
+  }, [appId, dispatch, currentLocale, appState.appManager.status]);
 
   React.useEffect(() => {
     if (!groupId && groupsList.groups.length > 0 && appId === groupsList.appId) {

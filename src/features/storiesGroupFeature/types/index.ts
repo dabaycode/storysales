@@ -15,6 +15,7 @@ export interface StoriesGroupBase {
   startDate?: string;
   endDate?: string;
   statistic?: StoriesGroupAnalytic;
+  groupData?: any;
 }
 
 export interface StoriesGroup extends StoriesGroupBase {
