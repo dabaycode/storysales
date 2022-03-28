@@ -185,7 +185,7 @@ export interface Story {
   createdAt: string;
   storyData?: any;
   widgets: WidgetType[];
-  status: StoryStatus;
+  // status: StoryStatus;
   background: BackgroundType;
   position: number;
   statistic?: StoryStatistic;

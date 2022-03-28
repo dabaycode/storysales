@@ -82,7 +82,7 @@ export const storiesSlice = createSlice({
       state,
       action: PayloadAction<{ id: string; status: StoryStatus; currentLocale: string }>
     ) {
-      state.stories[action.payload.id].status = action.payload.status;
+      // state.stories[action.payload.id].status = action.payload.status;
       state.stories[action.payload.id].storyData[action.payload.currentLocale].status =
         action.payload.status;
     },
@@ -164,7 +164,7 @@ const convertFromRaw = (raw: any, currentLocale: string): Story => ({
   createdAt: raw.created_at,
   widgets: raw.story_data[currentLocale]?.widgets ? [...raw.story_data[currentLocale].widgets] : [],
   background: raw.story_data[currentLocale]?.background || { type: 'color', value: '#ffffff' },
-  status: raw.story_data[currentLocale]?.status,
+  // status: raw.story_data[currentLocale]?.status,
   position: raw.position,
   storyData: raw.story_data
 });
@@ -287,12 +287,18 @@ export const fetchCreateStory = createAsyncThunk(
     dispatch(storiesSlice.actions.setCreatingStatus('creating'));
 
     const state = getState() as any;
-    const defaultLocale = state.appManager.appLocalization.default;
+    const locales = state.appManager.locales;
+    const currentLocale = state.appManager.appLocalization.currentLocale;
 
-    const { data, error } = await (await API.stories.create(params, defaultLocale)).data;
+    const { data, error } = await (
+      await API.stories.create(
+        params,
+        locales.map((item: any) => item.shortName)
+      )
+    ).data;
 
     if (data && !error) {
-      dispatch(storiesSlice.actions.addStory(convertFromRaw(data, defaultLocale)));
+      dispatch(storiesSlice.actions.addStory(convertFromRaw(data, currentLocale)));
     }
   }
 );

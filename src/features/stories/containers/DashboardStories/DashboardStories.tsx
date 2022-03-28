@@ -24,6 +24,7 @@ type PropsType = {
 export const DashboardStories: React.FunctionComponent<PropsType> = ({ isLoading }) => {
   useFetchStories();
   const dispatch = useAppDispatch();
+  const app = useSelector((store: RootState) => store.appManager);
   const stories = useSelector((store: RootState) => store.stories.stories);
   const filter = useSelector((state: RootState) => state.stories.filter);
   const { appId, groupId } = useParams<{ appId: string; groupId: string }>();
@@ -72,67 +73,69 @@ export const DashboardStories: React.FunctionComponent<PropsType> = ({ isLoading
         </div>
       </div>
 
-      {Object.values(stories)
-        .filter((story) => story.status === filter)
-        .sort((storyA, storyB) => (storyA.position < storyB.position ? -1 : 1))
-        .map((story) => (
-          <div className={b('storyItem')} key={story.id}>
-            <div className={b('story')}>
-              <ErrorBoundary FallbackComponent={StoryRenderingFallback}>
-                <StoryPreview dashboardVariant story={story} />
-              </ErrorBoundary>
-              <div className={b('overlay')}>
-                <div className={b('mainButtons')}>
-                  {(filter === StoryStatus.DRAFT || filter === StoryStatus.INACTIVE) && (
-                    <button className={b('btn')} onClick={handlePublish(story.id)}>
-                      <Icon className={b('btn-icon').toString()} name="publish" />
-                      Publish
-                    </button>
-                  )}
+      {!!app.currentLocale &&
+        Object.values(stories)
+          // @ts-ignore
+          .filter((story) => story.storyData[app.currentLocale].status === filter)
+          .sort((storyA, storyB) => (storyA.position < storyB.position ? -1 : 1))
+          .map((story) => (
+            <div className={b('storyItem')} key={story.id}>
+              <div className={b('story')}>
+                <ErrorBoundary FallbackComponent={StoryRenderingFallback}>
+                  <StoryPreview dashboardVariant story={story} />
+                </ErrorBoundary>
+                <div className={b('overlay')}>
+                  <div className={b('mainButtons')}>
+                    {(filter === StoryStatus.DRAFT || filter === StoryStatus.INACTIVE) && (
+                      <button className={b('btn')} onClick={handlePublish(story.id)}>
+                        <Icon className={b('btn-icon').toString()} name="publish" />
+                        Publish
+                      </button>
+                    )}
 
-                  {(filter === StoryStatus.ACTIVE || filter === StoryStatus.INACTIVE) && (
-                    <button className={b('btn')} onClick={handleDePublish(story.id)}>
-                      <Icon className={b('btn-icon').toString()} name="archive" />
-                      Remove to draft
-                    </button>
-                  )}
+                    {(filter === StoryStatus.ACTIVE || filter === StoryStatus.INACTIVE) && (
+                      <button className={b('btn')} onClick={handleDePublish(story.id)}>
+                        <Icon className={b('btn-icon').toString()} name="archive" />
+                        Remove to draft
+                      </button>
+                    )}
 
-                  <Link
-                    className={b('btn')}
-                    to={{
-                      pathname: `/editor/${appId}/${groupId}`,
-                      state: { story: story.id }
-                    }}
-                  >
-                    <Icon className={b('btn-icon').toString()} name="edit-fresh" />
-                    Open in editor
-                  </Link>
+                    <Link
+                      className={b('btn')}
+                      to={{
+                        pathname: `/editor/${appId}/${groupId}`,
+                        state: { story: story.id }
+                      }}
+                    >
+                      <Icon className={b('btn-icon').toString()} name="edit-fresh" />
+                      Open in editor
+                    </Link>
+                  </div>
+
+                  <div className={b('toolBar')}>
+                    <button className={b('removeBtn')} onClick={handleRemove(story.id)}>
+                      <Icon
+                        className={b('removeBtnIcon', { single: true }).toString()}
+                        name="delete-fresh"
+                      />
+                    </button>
+                  </div>
                 </div>
+              </div>
 
-                <div className={b('toolBar')}>
-                  <button className={b('removeBtn')} onClick={handleRemove(story.id)}>
-                    <Icon
-                      className={b('removeBtnIcon', { single: true }).toString()}
-                      name="delete-fresh"
-                    />
-                  </button>
+              <div className={b('storyParams')}>
+                <div className={b('storyParamsItem')}>
+                  {DateTime.fromISO(story.createdAt)
+                    .toLocaleString({
+                      day: 'numeric',
+                      month: 'numeric',
+                      year: '2-digit'
+                    })
+                    .replaceAll('/', '.')}
                 </div>
               </div>
             </div>
-
-            <div className={b('storyParams')}>
-              <div className={b('storyParamsItem')}>
-                {DateTime.fromISO(story.createdAt)
-                  .toLocaleString({
-                    day: 'numeric',
-                    month: 'numeric',
-                    year: '2-digit'
-                  })
-                  .replaceAll('/', '.')}
-              </div>
-            </div>
-          </div>
-        ))}
+          ))}
     </div>
   );
 };
