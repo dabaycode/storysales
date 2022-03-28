@@ -165,8 +165,8 @@ export const getTextWidgetLayout = (widgetType: string, position: any, params: a
         width: position.width,
         height: position.height,
         html: `<div class="TextWidgetControl" style="opacity: ${
-          params.widgetOpacity
-        }%;" ><div class="TextWidgetControl__container ${
+          params.widgetOpacity ? +params.widgetOpacity / 100 : 1
+        };" ><div class="TextWidgetControl__container ${
           params.color.type === 'gradient' ? 'TextWidgetControl__container_gradient' : ''
         }" style="font-style: ${params.fontParams.style}; font-weight: ${
           params.fontParams.weight
