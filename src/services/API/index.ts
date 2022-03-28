@@ -95,20 +95,26 @@ export const API = {
       fileId?: string;
       startTime?: string;
       endTime?: string;
+      languages?: string[];
     }) {
       const reqParams = {
         app_id: params.appId,
-        title: {
-          en: params.name
-        },
+        title: {},
         file_id: params.fileId || '',
-        image_url: {
-          en: params.image
-        },
+        image_url: {},
         start_time: params.startTime ? `${params.startTime}` : '',
         end_time: params.endTime ? `${params.endTime}` : '',
         active: true
       };
+
+      if (params.languages) {
+        params.languages.forEach((lang: string) => {
+          // @ts-ignore
+          reqParams.title[lang] = params.name;
+          // @ts-ignore
+          reqParams.image_url[lang] = params.image;
+        });
+      }
 
       return axios({
         method: 'post',
@@ -230,6 +236,13 @@ export const API = {
         method: 'put',
         url: `/apps/${appId}/groups/${groupId}/stories/${story.id}`,
         data
+      });
+    },
+    html2img(params: any) {
+      return axios({
+        method: 'post',
+        url: `/static/html2img`,
+        data: params
       });
     }
   },

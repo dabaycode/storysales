@@ -3,10 +3,14 @@ import { useHistory, useParams } from 'react-router-dom';
 import { useSelector } from 'react-redux';
 import block from 'bem-cn';
 import { RootState, useAppDispatch } from '@store';
-import { fetchGetStories, fetchSaveStories, GroupSelector, LocaleSelector } from '@features';
+import { storiesSlice, GroupSelector, LocaleSelector, fetchSaveStories } from '@features';
+import { API } from '@services';
 import { CustomGroupControl } from '@storysdk/react';
+import { asyncForEach } from '@utils';
+import { getTextWidgetLayout } from '../../../../utils/index';
 import HeaderButton from './_components/HeaderButton/HeaderButton';
 import SaveChangesModal from './_components/SaveChangesModal/SaveChangesModal';
+
 import './EditorHeader.scss';
 import '@storysdk/react/dist/bundle.css';
 
@@ -50,13 +54,76 @@ export const EditorHeader = () => {
     history.push(`/editor/${appId}/${newGroupId}`);
   };
 
-  const handleSave = () => {
-    dispatch(fetchSaveStories({ appId, groupId, stories: Object.values(state.stories) }));
+  const preSave = (stories: any) => {
+    dispatch(storiesSlice.actions.setSavingStatus('saving'));
+    const storiesArr = Object.values(stories);
+    let currentStoryIndex = 0;
+
+    asyncForEach(storiesArr, async (story: any) => {
+      currentStoryIndex += 1;
+      if (story.widgets.length) {
+        const widgetsCount = story.widgets.length;
+        let currentWidgetIndex = 0;
+
+        await asyncForEach(story.widgets, async (widget: any) => {
+          currentWidgetIndex += 1;
+
+          if (
+            widget.content.type === 'text' ||
+            widget.content.type === 'click_me' ||
+            widget.content.type === 'swipe_up'
+          ) {
+            const layoutData = getTextWidgetLayout(
+              widget.content.type,
+              widget.position,
+              widget.content.params
+            );
+
+            // @ts-ignore
+            const { data } = await API.stories.html2img({ js: '', ...layoutData });
+
+            if (data && !data.error) {
+              dispatch(
+                storiesSlice.actions.updateStoryWidget({
+                  widgetId: widget.id,
+                  widget: {
+                    ...widget,
+                    content: {
+                      ...widget.content,
+                      widgetImage: data.data
+                    }
+                  }
+                })
+              );
+            }
+          }
+
+          if (currentWidgetIndex === widgetsCount && currentStoryIndex === storiesArr.length) {
+            dispatch(storiesSlice.actions.setReadyToSave(true));
+          }
+        });
+      } else {
+        dispatch(storiesSlice.actions.setReadyToSave(true));
+      }
+    });
+  };
+
+  const handleSave = async () => {
+    const stories = state.stories;
+
+    preSave(stories);
   };
 
   const handleClosePreviewModal = () => {
     setIsPreviewOpen(false);
   };
+
+  useEffect(() => {
+    if (state.readyToSave) {
+      dispatch(fetchSaveStories({ appId, groupId, stories: Object.values(state.stories) }));
+    }
+  }, [appId, dispatch, groupId, state.readyToSave, state.stories]);
+
   return (
     <>
       <div className={b()}>

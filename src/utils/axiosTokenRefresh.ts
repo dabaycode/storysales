@@ -6,7 +6,7 @@ export const createAxiosResponseInterceptor = () => {
     (response) => response,
     (error) => {
       // Reject promise if usual error
-      if (error.response.status !== 401) {
+      if ((error && error.response && error.response.status !== 401) || !error || !error.response) {
         return Promise.reject(error);
       }
 

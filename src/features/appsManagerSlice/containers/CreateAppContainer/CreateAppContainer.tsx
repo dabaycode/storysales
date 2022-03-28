@@ -49,14 +49,7 @@ export const CreateAppContainer: React.FunctionComponent<Props> = (props) => {
 
   React.useEffect(() => {
     if (String(formState.name).trim().length !== 0) {
-      if (
-        (formState.ios && String(formState.ios).trim().length !== 0) ||
-        (formState.android && String(formState.android).trim().length !== 0)
-      ) {
-        setButtonDisabled(false);
-      } else {
-        setButtonDisabled(true);
-      }
+      setButtonDisabled(false);
     } else {
       setButtonDisabled(true);
     }
@@ -92,7 +85,7 @@ export const CreateAppContainer: React.FunctionComponent<Props> = (props) => {
               onChange={handleChange}
             />
           </FormGroup>
-          <FormGroup>
+          {/* <FormGroup>
             <FreshAccordion
               icon="ios"
               title="The app is available on iOS"
@@ -125,7 +118,7 @@ export const CreateAppContainer: React.FunctionComponent<Props> = (props) => {
                 onChange={handleChange}
               />
             </FreshAccordion>
-          </FormGroup>
+          </FormGroup> */}
         </div>
         <FreshButton
           className={b('btn')}

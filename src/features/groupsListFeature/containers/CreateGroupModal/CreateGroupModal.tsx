@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import block from 'bem-cn';
 import { useParams } from 'react-router-dom';
 import { DateTime } from 'luxon';
-import { FormGroup, FormLabel, Input, Modal, ModalTitle, DropArea } from '@components';
+import { FormGroup, FormLabel } from '@components';
 import {
   FreshModal,
   FreshModalTitle,
@@ -10,7 +10,6 @@ import {
   FreshInput,
   FreshDropArea
 } from '@components/fresh';
-import { Button } from '@custom';
 import { fetchCreateGroup } from '../../groupsListSlice';
 import { CropProps } from '../../../storiesGroupFeature/types';
 import { useAppDispatch } from '../../../../store';

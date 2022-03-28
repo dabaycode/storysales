@@ -17,14 +17,16 @@ interface Props {
 export const GroupSelector: React.FC<Props> = ({ onChange }) => {
   const dispatch = useAppDispatch();
   const { groupId, appId } = useParams<{ groupId: string; appId: string }>();
+
+  const currentLocale = useSelector((store: RootState) => store.appManager.currentLocale);
   const groups = useSelector((store: RootState) => store.groupsList.groups);
   const currentGroup = groups.find((group) => group.id === groupId);
 
   React.useEffect(() => {
-    if (groups.length === 0) {
+    if (currentLocale) {
       dispatch(fetchGroupsList({ appId }));
     }
-  }, [appId, dispatch, groups.length, groupId]);
+  }, [appId, dispatch, groups.length, groupId, currentLocale]);
 
   const handleChange = (id: string) => () => onChange(id);
 
