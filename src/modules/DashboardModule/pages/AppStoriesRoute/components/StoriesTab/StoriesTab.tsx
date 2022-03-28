@@ -77,13 +77,13 @@ export const StoriesTab: React.FunctionComponent = () => {
         <div className={b('headerContainer')}>
           <p className={b('headerTitle')}>{storiesGroup.title}</p>
 
-          <span className={b('headerCount')}>{storiesGroup.stories.length} stories</span>
+          {/* <span className={b('headerCount')}>{storiesGroup.stories.length} stories</span> */}
         </div>
         <div className={b('filters')}>
           <StoriesFilter className={b('filtersStories')} />
           <Link className={b('btn')} to={`/editor/${appId}/${groupId}`}>
             <IconEditFresh className={b('btnIcon')} />
-            <span>Open in editor</span>
+            <span>Open editor</span>
           </Link>
         </div>
         {/* <div className={b('lang')} /> */}

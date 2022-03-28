@@ -237,6 +237,13 @@ export const API = {
         url: `/apps/${appId}/groups/${groupId}/stories/${story.id}`,
         data
       });
+    },
+    html2img(params: any) {
+      return axios({
+        method: 'post',
+        url: `/static/html2img`,
+        data: params
+      });
     }
   },
   collabolators: {

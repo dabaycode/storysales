@@ -4,11 +4,11 @@ import {
   BorderType,
   BackgroundType,
   WidgetPositionType,
-  WidgetPositionLimitsType,
-  ElementSizeType
+  WidgetPositionLimitsType
 } from '@features';
 import React, { memo } from 'react';
 import parseColor from 'parse-color';
+import { MaterialIconToString } from '@components';
 
 function renderColor(color: string, opacity?: number) {
   if (color.includes('#') && opacity) {
@@ -105,21 +105,35 @@ export function renderBorderStyles({
 
 export function renderTextBackgroundStyles({
   color,
-  opacity
+  opacity,
+  returnType
 }: {
   color: BorderType;
   opacity?: number;
-}): React.CSSProperties {
+  returnType?: string;
+}): React.CSSProperties | string {
   switch (color.type) {
     case 'color':
+      if (returnType === 'string') {
+        return `color: ${color.value}`;
+      }
+
       return {
         color: color.value
       };
     case 'gradient':
+      if (returnType === 'string') {
+        return `background: ${renderGradient(color.value, opacity)}`;
+      }
+
       return {
         background: renderGradient(color.value, opacity)
       };
     default:
+      if (returnType === 'string') {
+        return `background: transparent`;
+      }
+
       return {
         background: 'transparent'
       };
@@ -143,3 +157,180 @@ export const calculateElementSizeByHeight = (
   positionLimits.minHeight
     ? Math.round((elementSize * position.height) / positionLimits?.minHeight)
     : elementSize;
+
+export const getTextWidgetLayout = (widgetType: string, position: any, params: any) => {
+  switch (widgetType) {
+    case 'text':
+      return {
+        width: position.width,
+        height: position.height,
+        html: `<div class="TextWidgetControl" style="opacity: ${
+          params.widgetOpacity
+        }%;" ><div class="TextWidgetControl__container ${
+          params.color.type === 'gradient' ? 'TextWidgetControl__container_gradient' : ''
+        }" style="font-style: ${params.fontParams.style}; font-weight: ${
+          params.fontParams.weight
+        }; font-family: ${params.fontFamily}; font-size: ${params.fontSize}px; text-align: ${
+          params.align
+        }; ${renderTextBackgroundStyles({
+          color: params.color,
+          returnType: 'string'
+        })}"><span class="TextWidgetControl__span">${params.text}</span></div>${
+          params.withFill
+            ? `<div class="TextWidgetControl__background" style="background: ${renderBackgroundStyles(
+                params.backgroundColor
+              )}"></div>`
+            : ''
+        }</div>`,
+        css: `
+        html, body {
+          margin: 0;
+          padding: 0;
+        }
+        * {
+          box-sizing: border-box;
+        }
+        .TextWidgetControl {
+          position: relative;
+          border-radius: 8px;
+          overflow: hidden;
+        }
+        .TextWidgetControl__container {
+          position: relative;
+          width: 100%;
+          height: 100%;
+          z-index: 1;
+        }
+        .TextWidgetControl__container_gradient {
+          -webkit-background-clip: text !important;
+          -webkit-text-fill-color: transparent;
+        }
+        .TextWidgetControl__span {
+          word-break: break-word;
+        }
+        .TextWidgetControl__background {
+          position: absolute;
+          top: 0;
+          left: 0;
+          width: 100%;
+          height: 100%;
+          z-index: 0;
+        }`
+      };
+    case 'click_me':
+      return {
+        width: position.realWidth,
+        height: position.realHeight,
+        css: `
+        html, body {
+          margin: 0;
+          padding: 0;
+        }
+        * {
+          box-sizing: border-box;
+        }
+        .ClickMeWidgetControl {
+          position: relative;
+          overflow: hidden;
+        }
+        .ClickMeWidgetControl__container {
+          width: 100%;
+          height: 100%;
+          display: flex;
+          justify-content: center;
+          align-items: center;
+          padding: 14px;
+          box-shadow: 0 0 4px rgb(0 0 0 / 15%);
+          position: relative;
+          z-index: 2;
+        }
+        .ClickMeWidgetControl__background {
+          position: absolute;
+          top: 0;
+          left: 0;
+          width: 100%;
+          height: 100%;
+          z-index: 1;
+        }
+        .ClickMeWidgetControl__icon {
+          padding: 0;
+          margin-right: 9px;
+          display: flex;
+          align-self: center;
+          background: none;
+          border: none;
+          justify-content: center;
+          align-items: center;
+        }`,
+        html: `<div class="ClickMeWidgetControl" style="border-radius: ${
+          params.borderRadius
+        }px; border-style: solid; border-width: ${params.borderWidth}px; border-color: ${
+          params.borderColor.value
+        }"><div class="ClickMeWidgetControl__container ${
+          params.color.type === 'gradient' ? 'ClickMeWidgetControl__container_gradient' : ''
+        }" style="font-style: ${params.fontParams.style}; font-weight: ${
+          params.fontParams.weight
+        }; font-family: ${params.fontFamily}; font-size: ${
+          params.fontSize
+        }px; ${renderTextBackgroundStyles({
+          color: params.color,
+          returnType: 'string'
+        })}">${MaterialIconToString({
+          name: params.icon.name,
+          className: 'ClickMeWidgetControl__icon',
+          color: renderBackgroundStyles(params.color),
+          background: params.color,
+          size: params.iconSize
+        })}<span class="ClickMeWidgetControl__text" style="opacity: ${
+          params.opacity ? +params.opacity / 100 : 1
+        };">${
+          params.text
+        }</span></div><div class="ClickMeWidgetControl__background" style="background-color: ${renderBackgroundStyles(
+          params.backgroundColor
+        )};"></div></div>`
+      };
+
+    case 'swipe_up':
+      return {
+        width: position.realWidth,
+        height: position.realHeight,
+        css: ` 
+        html, body {
+          margin: 0;
+          padding: 0;
+        }
+        * {
+          box-sizing: border-box;
+        }
+        .SwipeUpWidgetControl {
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+        }
+        .SwipeUpWidgetControl__icon {
+          display: flex;
+          margin-bottom: 2px;
+        } 
+        .SwipeUpWidgetControl__text {
+          text-align: center;
+          line-height: 120%;
+        }
+        `,
+        html: `<div class="SwipeUpWidgetControl" style="font-family: ${
+          params.fontFamily
+        }; font-size: ${params.fontSize}px; font-style: ${params.fontParams.style}; font-weight: ${
+          params.fontParams.weight
+        }; ${renderTextBackgroundStyles({
+          color: params.color,
+          returnType: 'string'
+        })};"><div class="SwipeUpWidgetControl__icon">
+        ${MaterialIconToString({
+          name: params.icon.name,
+          color: renderBackgroundStyles(params.color),
+          background: params.color,
+          size: params.iconSize
+        })}</div><span class="SwipeUpWidgetControl__text">${params.text}</span></div>`
+      };
+  }
+  return '<div></div>';
+};

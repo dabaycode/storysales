@@ -48,61 +48,73 @@ export enum StoryStatus {
 
 export interface RectangleState {
   type: StoryObjectType.RECTANGLE;
+  widgetImage?: string;
   params: RectangleWidgetParamsType;
 }
 
 export interface EllipseState {
   type: StoryObjectType.ELLIPSE;
+  widgetImage?: string;
   params: EllipseWidgetParamsType;
 }
 
 export interface TextState {
   type: StoryObjectType.TEXT;
+  widgetImage?: string;
   params: TextWidgetParamsType;
 }
 
 export interface SwipeUpState {
   type: StoryObjectType.SWIPE_UP;
+  widgetImage?: string;
   params: SwipeUpWidgetParamsType;
 }
 
 export interface SliderState {
   type: StoryObjectType.SLIDER;
+  widgetImage?: string;
   params: SliderWidgetParamsType;
 }
 
 export interface QuestionState {
   type: StoryObjectType.QUESTION;
+  widgetImage?: string;
   params: QuestionWidgetParamsType;
 }
 
 export interface ClickMeState {
   type: StoryObjectType.CLICK_ME;
+  widgetImage?: string;
   params: ClickMeWidgetParamsType;
 }
 
 export interface TalkAboutState {
   type: StoryObjectType.TALK_ABOUT;
+  widgetImage?: string;
   params: TalkAboutWidgetParamsType;
 }
 
 export interface EmojiReactionState {
   type: StoryObjectType.EMOJI_REACTION;
+  widgetImage?: string;
   params: EmojiReactionWidgetParamsType;
 }
 
 export interface TimerState {
   type: StoryObjectType.TIMER;
+  widgetImage?: string;
   params: TimerWidgetParamsType;
 }
 
 export interface ChooseAnswerState {
   type: StoryObjectType.CHOOSE_ANSWER;
+  widgetImage?: string;
   params: ChooseAnswerParamsType;
 }
 
 export interface GiphyState {
   type: StoryObjectType.GIPHY;
+  widgetImage?: string;
   params: GiphyWidgetParamsType;
 }
 

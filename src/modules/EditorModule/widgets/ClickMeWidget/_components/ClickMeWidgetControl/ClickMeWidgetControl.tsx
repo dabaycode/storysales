@@ -46,6 +46,7 @@ export const ClickMeWidgetControl: React.FunctionComponent<Props> = (props) => {
           fontWeight: fontParams.weight,
           fontFamily,
           fontSize,
+          // @ts-ignore
           ...renderTextBackgroundStyles({ color })
         }}
       >

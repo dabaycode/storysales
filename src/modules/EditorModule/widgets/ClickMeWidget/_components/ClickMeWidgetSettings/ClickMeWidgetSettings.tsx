@@ -245,7 +245,11 @@ export const ClickMeWidgetSettings = React.memo((props: ClickMeWidgetSettingsPro
       >
         <SettingsBox.Field>
           <ControlGroup sub>
-            <ColorPicker value={params.borderColor} onChange={handleChange('borderColor')} />
+            <ColorPicker
+              onlyColor
+              value={params.borderColor}
+              onChange={handleChange('borderColor')}
+            />
             <SettingsInput
               icon={<DropIcon />}
               type="number"
