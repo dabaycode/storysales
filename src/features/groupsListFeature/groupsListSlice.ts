@@ -54,7 +54,7 @@ export const fetchCreateGroup = createAsyncThunk(
     { dispatch, getState }
   ) => {
     const state = getState() as any;
-    const languages = state.appManager.appLocalization.languages;
+    const languages = state.appManager.locales;
     const currentLocale = state.appManager.currentLocale;
 
     const storageData = await API.storage.create({ file: params.image });

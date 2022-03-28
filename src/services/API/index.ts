@@ -162,18 +162,20 @@ export const API = {
     }
   },
   stories: {
-    create(params: { appId: string; groupId: string; story?: Story }, currentLocale: string) {
+    create(params: { appId: string; groupId: string; story?: Story }, locales: string[]) {
       const data = {
         position: params.story?.position || 1,
         story_data: {}
       };
 
-      // @ts-ignore
-      data.story_data[currentLocale] = {
-        status: 'draft',
-        background: params.story?.background || '',
-        widgets: params.story?.widgets || []
-      };
+      locales.forEach((locale: string) => {
+        // @ts-ignore
+        data.story_data[locale] = {
+          status: 'draft',
+          background: params.story?.background || '',
+          widgets: params.story?.widgets || []
+        };
+      });
 
       return axios({
         method: 'post',
@@ -218,7 +220,7 @@ export const API = {
         background: 'null',
         position: story.position,
         statistic: {},
-        status: story.status,
+        // status: story.status,
         story_data: {} as any
       };
 

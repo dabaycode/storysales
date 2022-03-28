@@ -27,12 +27,14 @@ export const StoriesFilter: React.FC<PropsType> = ({ className }) => {
       archive: 0
     };
 
-    if (app.currentLocale) {
+    if (app.currentLocale && stories.status === 'loaded') {
       // eslint-disable-next-line guard-for-in
       for (const key in stories.stories) {
-        const currentStatus = stories.stories[key].storyData[app.currentLocale].status;
-        // @ts-ignore
-        currentCount[currentStatus] += 1;
+        if (stories.stories[key].storyData[app.currentLocale]) {
+          const currentStatus = stories.stories[key].storyData[app.currentLocale].status;
+          // @ts-ignore
+          currentCount[currentStatus] += 1;
+        }
       }
       setCounts(currentCount);
     }
