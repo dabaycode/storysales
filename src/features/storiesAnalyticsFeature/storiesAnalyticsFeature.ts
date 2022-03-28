@@ -11,7 +11,7 @@ const convertFromRaw = (raw: any, locale: string): Story => ({
   statistic: raw.statistic,
   widgets: raw.story_data[locale].widgets ? [...raw.story_data[locale].widgets] : [],
   background: raw.story_data[locale].background || { type: 'color', value: '#ffffff' },
-  status: raw.status,
+  // status: raw.status,
   position: raw.position
 });
 

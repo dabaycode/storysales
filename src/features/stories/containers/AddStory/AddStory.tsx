@@ -40,7 +40,7 @@ const AddStory: React.FC<Props> = (props) => {
           id: 'id',
           widgets: [],
           createdAt: DateTime.now().toSQL(),
-          status: StoryStatus.DRAFT,
+          // status: StoryStatus.DRAFT,
           position: Object.values(state.stories).length + 1,
           background: { type: 'color', value: '#ffffff' }
         }
@@ -58,7 +58,7 @@ const AddStory: React.FC<Props> = (props) => {
             id: 'id',
             widgets: [],
             createdAt: DateTime.now().toSQL(),
-            status: StoryStatus.DRAFT,
+            // status: StoryStatus.DRAFT,
             position: Object.values(state.stories).length + 1,
             background: { type: 'color', value: '#ffffff' }
           }
@@ -99,7 +99,7 @@ const AddStory: React.FC<Props> = (props) => {
               id: 'id',
               widgets: [],
               createdAt: DateTime.now().toSQL(),
-              status: StoryStatus.DRAFT,
+              // status: StoryStatus.DRAFT,
               position: Object.values(state.stories).length + 1,
               background: { type: background.type, value: data.data.file_url }
             }
