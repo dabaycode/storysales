@@ -33,8 +33,11 @@ export const groupsAnalyticsFeature = createSlice({
 
 export const fetchGroupsAnalytic = createAsyncThunk(
   'groupsAnalytic/fetchGroups',
-  async (params: { appId: string; range: RangeType }, { dispatch }) => {
+  async (params: { appId: string; range: RangeType }, { dispatch, getState }) => {
     dispatch(groupsAnalyticsFeature.actions.setStatus('pending'));
+
+    const state = getState() as any;
+    const currentLocale = state.appManager.currentLocale;
 
     const dateFrom = params.range.from ? DateTime.fromSeconds(params.range.from).toJSON() : '';
     const dateTo = params.range.to ? DateTime.fromSeconds(params.range.to).toJSON() : '';
@@ -54,8 +57,8 @@ export const fetchGroupsAnalytic = createAsyncThunk(
           appId: params.appId,
           groups: groups.map((group: any) => ({
             id: group.id,
-            title: group.title.en,
-            image: group.image_url.en,
+            title: group.title[currentLocale],
+            image: group.image_url[currentLocale],
             statistic: group.statistic
           }))
         })

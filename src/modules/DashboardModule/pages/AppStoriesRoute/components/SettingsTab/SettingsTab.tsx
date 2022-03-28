@@ -222,7 +222,7 @@ export const SettingsTab: React.FunctionComponent = () => {
           </div>
 
           <div className={b('filedSet', { flex: 'between' })}>
-            <p className={b('fieldLabel', { noMargin: true })}>Active group</p>
+            <p className={b('fieldLabel', { noMargin: true })}>Published group</p>
 
             <FreshSwitchControl
               className={b('switch')}

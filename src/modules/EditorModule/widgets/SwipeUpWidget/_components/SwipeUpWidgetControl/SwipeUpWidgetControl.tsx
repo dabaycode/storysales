@@ -1,4 +1,4 @@
-import React, { memo } from 'react';
+import React from 'react';
 import block from 'bem-cn';
 import { renderBackgroundStyles, renderTextBackgroundStyles } from '@modules/EditorModule/utils';
 import { MaterialIcon } from '@components/MaterialIcon';
@@ -20,6 +20,7 @@ export const SwipeUpWidgetControl = ({ params }: PropsType) => (
       fontSize: `${params.fontSize}px`,
       fontStyle: params.fontParams.style,
       fontWeight: params.fontParams.weight,
+      // @ts-ignore
       ...renderTextBackgroundStyles({ color: params.color })
     }}
   >

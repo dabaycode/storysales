@@ -66,15 +66,19 @@ export const fetchStoriesGroup = createAsyncThunk(
       dispatch(
         storiesGroupSlice.actions.init({
           id: group.id,
-          title: group.title.en,
-          image: group.image_url.en,
+          title: group.title[currentLocale],
+          image: group.image_url[currentLocale],
           stories: stories.map((story: any) => ({
             ...story,
             storyData: story.story_data[currentLocale]
           })),
           startDate: group.start_time,
           endDate: group.end_time,
-          active: group.active
+          active: group.active,
+          groupData: {
+            title: group.title,
+            image: group.image_url
+          }
         })
       );
     }

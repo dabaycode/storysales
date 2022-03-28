@@ -16,7 +16,8 @@ const initialState: StoriesState = {
   filter: 'draft',
   status: 'idle',
   savingStatus: 'saved',
-  creatingStatus: 'created'
+  creatingStatus: 'created',
+  readyToSave: false
 };
 
 export const storiesSlice = createSlice({
@@ -38,6 +39,7 @@ export const storiesSlice = createSlice({
     updateStories(state, action: PayloadAction<Story[]>) {
       state.stories = action.payload.reduce((a, story) => ({ ...a, [story.id]: story }), {});
       state.savingStatus = 'notsaved';
+      state.readyToSave = false;
     },
     setLoadingStatus(state, action: PayloadAction<StoriesState['status']>) {
       state.status = action.payload;
@@ -74,23 +76,32 @@ export const storiesSlice = createSlice({
 
       state.stories[selectedStory].position = payload;
       state.savingStatus = 'notsaved';
+      state.readyToSave = false;
     },
-    setStatus(state, action: PayloadAction<{ id: string; status: StoryStatus }>) {
+    setStatus(
+      state,
+      action: PayloadAction<{ id: string; status: StoryStatus; currentLocale: string }>
+    ) {
       state.stories[action.payload.id].status = action.payload.status;
+      state.stories[action.payload.id].storyData[action.payload.currentLocale].status =
+        action.payload.status;
     },
     setBackground(state, action: PayloadAction<{ id: string; background: BackgroundType }>) {
       state.stories[action.payload.id].background = action.payload.background;
       state.savingStatus = 'notsaved';
+      state.readyToSave = false;
     },
     addStoryWidget(state, action: PayloadAction<any>) {
       state.stories[state.editor.selectedStory].widgets.push(action.payload);
       state.savingStatus = 'notsaved';
+      state.readyToSave = false;
     },
     removeStoryWidget(state) {
       state.stories[state.editor.selectedStory].widgets = state.stories[
         state.editor.selectedStory
       ].widgets.filter(({ id }) => id !== state.editor.selectedWidget);
       state.savingStatus = 'notsaved';
+      state.readyToSave = false;
     },
     updateStoryWidget(state, action: PayloadAction<{ widgetId: string; widget: any }>) {
       state.stories[state.editor.selectedStory].widgets = state.stories[
@@ -106,6 +117,7 @@ export const storiesSlice = createSlice({
         return widget;
       });
       state.savingStatus = 'notsaved';
+      state.readyToSave = false;
     },
     updateStoryWidgetContentParams(
       state,
@@ -130,6 +142,7 @@ export const storiesSlice = createSlice({
         return widget;
       });
       state.savingStatus = 'notsaved';
+      state.readyToSave = false;
     },
     selectStoryWidget(state, action: PayloadAction<string | null>) {
       state.editor.selectedWidget = action.payload;
@@ -139,6 +152,9 @@ export const storiesSlice = createSlice({
     },
     setIsPickerOpen(state, action: PayloadAction<boolean>) {
       state.editor.isPickerOpen = action.payload;
+    },
+    setReadyToSave(state, action: PayloadAction<boolean>) {
+      state.readyToSave = action.payload;
     }
   }
 });
@@ -355,7 +371,9 @@ export const fetchUpdateStoryStatus = createAsyncThunk<
   });
 
   if (data.data && !data.error) {
-    dispatch(storiesSlice.actions.setStatus({ id: params.storyId, status: params.status }));
+    dispatch(
+      storiesSlice.actions.setStatus({ id: params.storyId, status: params.status, currentLocale })
+    );
 
     switch (params.status) {
       case StoryStatus.ACTIVE:

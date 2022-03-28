@@ -14,16 +14,21 @@ export const TextWidgetControl = (props: PropsType) => {
   const { params } = props;
 
   return (
-    <div className={b()}>
+    <div
+      className={b()}
+      style={{
+        opacity: params.widgetOpacity / 100
+      }}
+    >
       <div
         className={b('container', { gradient: params.color.type === 'gradient' })}
         style={{
-          opacity: params.widgetOpacity / 100,
           fontStyle: params.fontParams.style,
           fontWeight: params.fontParams.weight,
           fontFamily: params.fontFamily,
           fontSize: `${params.fontSize}px`,
           textAlign: params.align,
+          // @ts-ignore
           ...renderTextBackgroundStyles({ color: params.color })
         }}
       >

@@ -153,7 +153,7 @@ export const EditorWidgetsTab = () => {
           }}
         />
       </WidgetItem>
-      <WidgetItem
+      {/* <WidgetItem
         onClick={createObject(StoryObjectType.TIMER, {
           width: 196,
           height: 119,
@@ -168,7 +168,7 @@ export const EditorWidgetsTab = () => {
             color: 'white'
           }}
         />
-      </WidgetItem>
+      </WidgetItem> */}
       <WidgetItem
         onClick={createObject(StoryObjectType.CHOOSE_ANSWER, {
           width: 196,

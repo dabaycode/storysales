@@ -19,17 +19,17 @@ const tabsItems: TabType[] = [
     id: 'Localization',
     title: 'Localization',
     component: LocalizationTab
-  },
-  {
-    id: 'IosSettingsTab',
-    title: 'iOS Settings',
-    component: IosSettingsTab
-  },
-  {
-    id: 'AndroidSettingsTab',
-    title: 'Android Settings',
-    component: AndroidSettingsTab
   }
+  // {
+  //   id: 'IosSettingsTab',
+  //   title: 'iOS Settings',
+  //   component: IosSettingsTab
+  // },
+  // {
+  //   id: 'AndroidSettingsTab',
+  //   title: 'Android Settings',
+  //   component: AndroidSettingsTab
+  // }
 
   // {
   //   id: 'TestDeviceTab',

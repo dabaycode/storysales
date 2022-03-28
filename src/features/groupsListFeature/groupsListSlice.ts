@@ -51,8 +51,12 @@ export const fetchCreateGroup = createAsyncThunk(
   'groupsList/fetchCreateGroup',
   async (
     params: { name: string; image: Blob | null; appId: string; startTime: string },
-    { dispatch }
+    { dispatch, getState }
   ) => {
+    const state = getState() as any;
+    const languages = state.appManager.appLocalization.languages;
+    const currentLocale = state.appManager.currentLocale;
+
     const storageData = await API.storage.create({ file: params.image });
 
     if (storageData && storageData.data && !storageData.data.error) {
@@ -61,19 +65,23 @@ export const fetchCreateGroup = createAsyncThunk(
         image: storageData.data.data.file_url,
         fileId: storageData.data.data.id,
         name: params.name,
-        startTime: params.startTime
+        startTime: params.startTime,
+        languages: languages.map((item: any) => item.shortName)
       });
 
       if (data.data && !data.error) {
         dispatch(
           groupsListSlice.actions.create({
             id: data.data.id,
-            title: data.data.title.en,
-            image: data.data.image_url.en,
+            title: data.data.title[currentLocale],
+            image: data.data.image_url[currentLocale],
             fileId: data.data.file_id,
             startDate: data.data.start_time,
-            endDate: data.data.end_time
-            // storageId: storageData.data.id
+            endDate: data.data.end_time,
+            groupData: {
+              title: data.data.title,
+              image: data.data.image
+            }
           })
         );
       }
@@ -107,7 +115,11 @@ export const fetchDeleteGroup = createAsyncThunk(
 
 export const fetchUpdateGroup = createAsyncThunk(
   'groupsList/fetchUpdateGroup',
-  async (params: any, { dispatch }) => {
+  async (params: any, { dispatch, getState }) => {
+    const state = getState() as any;
+    const currentLocale = state.appManager.currentLocale;
+    const currentGroup = state.storiesGroup.data;
+
     let storageData;
 
     if (params.image) {
@@ -115,10 +127,16 @@ export const fetchUpdateGroup = createAsyncThunk(
     }
 
     if ((storageData && storageData.data && !storageData.data.error) || !params.image) {
-      const reqParams = params;
+      const reqParams = { ...params };
+      let image = null;
+
+      reqParams.title = { ...currentGroup.groupData.title, [currentLocale]: params.title };
 
       if (storageData && storageData.data) {
-        reqParams.image = storageData.data.data.file_url;
+        image = storageData.data.data.file_url;
+        reqParams.image = { ...currentGroup.groupData.image, [currentLocale]: image };
+      } else {
+        reqParams.image = currentGroup.groupData.image;
       }
 
       const { data } = await API.groups.update(reqParams);
@@ -127,10 +145,14 @@ export const fetchUpdateGroup = createAsyncThunk(
         dispatch(
           groupsListSlice.actions.update({
             id: data.data.id,
-            title: data.data.title.en,
-            image: data.data.image_url.en,
+            title: data.data.title[currentLocale],
+            image: data.data.image_url[currentLocale],
             startDate: data.data.start_time,
-            endDate: data.data.end_time
+            endDate: data.data.end_time,
+            groupData: {
+              title: data.data.title,
+              image: data.data.image_url
+            }
           })
         );
 
@@ -154,8 +176,11 @@ export const fetchUpdateGroup = createAsyncThunk(
 
 export const fetchGroupsList = createAsyncThunk(
   'groupsList/fetchGroupsList',
-  async (params: { appId: string }, { dispatch }) => {
+  async (params: { appId: string }, { dispatch, getState }) => {
     dispatch(groupsListSlice.actions.setStatus('pending'));
+
+    const state = getState() as any;
+    const currentLocale = state.appManager.currentLocale;
 
     const { data } = await API.groups.getList(params);
 
@@ -165,8 +190,12 @@ export const fetchGroupsList = createAsyncThunk(
           appId: params.appId,
           groups: data.data.map((group: any) => ({
             id: group.id,
-            title: group.title.en,
-            image: group.image_url.en
+            title: group.title[currentLocale],
+            image: group.image_url[currentLocale],
+            groupData: {
+              title: group.title,
+              image: group.image_url
+            }
           }))
         })
       );

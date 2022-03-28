@@ -7,6 +7,7 @@ const b = block('FilterControlGroup');
 export type FilterControlGroupItemType = {
   id: string;
   title: string;
+  count?: number;
 };
 
 interface Props {
@@ -32,6 +33,7 @@ export const FilterControlGroup: React.FunctionComponent<Props> = (props) => {
           onClick={handleClick(btn.id)}
         >
           {btn.title}
+          {(btn.count || btn.count === 0) && ` (${+btn.count})`}
         </button>
       ))}
     </div>
