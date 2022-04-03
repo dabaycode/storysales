@@ -3,9 +3,8 @@ import block from 'bem-cn';
 import { useParams } from 'react-router-dom';
 import { Tabs, TabType } from '@components';
 import { AppSettingsTab } from './components/AppSettingsTab/AppSettingsTab';
-import { AndroidSettingsTab } from './components/AndroidSettingsTab/AndroidSettingsTab';
-import { IosSettingsTab } from './components/IosSettingsTab/IosSettingsTab';
 import { LocalizationTab } from './components/LocalizationTab/LocalizationTab';
+import { StyleTab } from './components/StyleTab/StyleTab';
 
 import './AppSettingsRoute.scss';
 
@@ -16,10 +15,16 @@ const tabsItems: TabType[] = [
     component: AppSettingsTab
   },
   {
+    id: 'Style',
+    title: 'Style',
+    component: StyleTab
+  },
+  {
     id: 'Localization',
     title: 'Localization',
     component: LocalizationTab
   }
+
   // {
   //   id: 'IosSettingsTab',
   //   title: 'iOS Settings',

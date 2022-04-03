@@ -41,6 +41,15 @@
       background: map-get($fresh-theme-colors, 'black');
       color: #ffffff;
     }
+
+    &_white {
+      background: #F8F7F8;
+      color: map-get($fresh-theme-colors, 'black');
+
+      &:hover {
+        background: #A49BA4;
+      }
+    }
   }
 
 

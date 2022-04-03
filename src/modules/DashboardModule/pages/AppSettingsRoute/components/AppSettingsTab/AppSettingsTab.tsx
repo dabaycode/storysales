@@ -11,24 +11,18 @@ import {
   fetchRemoveApp
 } from '../../../../../../features/appsManagerSlice/appsManagerSlice';
 import { DeleteAppModal } from '../../../../../../features/appsManagerSlice/containers/DeleteAppModal/DeleteAppModal';
-import { GroupViewContainer } from './_components';
-
 import './AppSettingsTab.scss';
 
 interface FormProps {
   name: string | null;
-  groupView: 'circle' | 'square' | 'bigSquare' | 'rectangle' | string;
 }
 
 const b = block('AppSettingsTab');
 const s = block('SettingsTab');
 
-const groupViewData = ['circle', 'square', 'bigSquare', 'rectangle'];
-
 export const AppSettingsTab = () => {
   const initialFormData = {
-    name: null,
-    groupView: 'circle'
+    name: null
   };
 
   const dispatch = useAppDispatch();
@@ -43,8 +37,7 @@ export const AppSettingsTab = () => {
   useEffect(() => {
     setFormData((prevState) => ({
       ...prevState,
-      name: app.name,
-      groupView: app.settings?.groupView || 'circle'
+      name: app.name
     }));
   }, [app]);
 
@@ -59,10 +52,7 @@ export const AppSettingsTab = () => {
       dispatch(
         fetchUpdateApp({
           id: app.current as string,
-          title: formData.name as string,
-          settings: {
-            groupView: formData.groupView as string
-          }
+          title: formData.name as string
         })
       );
     }
@@ -119,22 +109,6 @@ export const AppSettingsTab = () => {
               <FreshOutput className={`${b('descGroup')}`} isCopy value={app.sdkToken} />
 
               <p className={b('desc')}>Use this token to setup SDKs.</p>
-            </div>
-          </div>
-        </div>
-
-        <div className={s('filedSet', { noBorder: true })} style={{ marginBottom: 16 }}>
-          <div className={s('fieldGroup')}>
-            <p className={s('fieldLabel')}>Style for group stories</p>
-
-            <div className={b('groupViewContainer')}>
-              {groupViewData.map((item: string) => (
-                <GroupViewContainer
-                  handleSelect={() => handleChange({ fieldName: 'groupView', value: item })}
-                  isActive={formData.groupView === item}
-                  type={item}
-                />
-              ))}
             </div>
           </div>
         </div>

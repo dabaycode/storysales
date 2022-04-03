@@ -11,7 +11,12 @@ const initialState: State = {
   currentLocale: undefined,
   name: '',
   settings: {
-    groupView: 'circle',
+    groupView: {
+      ios: 'circle',
+      android: 'circle',
+      react: 'circle',
+      web: 'circle'
+    },
     fonts: []
   },
   sdkToken: '',
@@ -148,9 +153,13 @@ export const fetchUpdateApp = createAsyncThunk(
       share?: boolean;
       appLocalization?: any;
     },
-    { dispatch }
+    { dispatch, getState }
   ) => {
-    const { data } = await API.apps.update(params);
+    const state = getState();
+    // @ts-ignore
+    const app = state.appManager.appsList.filter((item: any) => item.id === params.id)[0];
+
+    const { data } = await API.apps.update({ ...app, ...params });
 
     if (data.data && !data.error) {
       if (params.title && params.settings) {

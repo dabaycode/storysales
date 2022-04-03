@@ -18,6 +18,7 @@ type PropsType = {
   value: any;
   withTime?: boolean;
   type: 'single' | 'range';
+  canBeEmpty?: boolean;
 };
 
 export const FreshCalendar = ({
@@ -27,7 +28,8 @@ export const FreshCalendar = ({
   onChange,
   value,
   withTime = false,
-  type
+  type,
+  canBeEmpty
 }: PropsType) => {
   const nowDateTime = useMemo(() => DateTime.now().startOf('day').toSeconds(), []);
 
@@ -201,6 +203,20 @@ export const FreshCalendar = ({
             value={time.minutes}
             onChange={handleChangeTime}
           />
+        </div>
+      )}
+
+      {canBeEmpty && (
+        <div className={cn(`${CLASS_NAME}__bottomBtnContainer`)}>
+          <button
+            className={cn(`${CLASS_NAME}__withoutBtn`)}
+            onClick={(e) => {
+              e.preventDefault();
+              onChange({ value: null });
+            }}
+          >
+            Without date
+          </button>
         </div>
       )}
     </div>

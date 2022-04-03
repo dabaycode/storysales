@@ -1,5 +1,6 @@
 import React from 'react';
 import block from 'bem-cn';
+import { FreshModal, FreshModalTitle, FreshButton } from '@components/fresh';
 import { Modal, ModalTitle } from '@components';
 import { Button } from '@custom';
 
@@ -18,16 +19,13 @@ const SaveChangesModal: React.FunctionComponent<Props> = (props) => {
   const { isOpen, onClose, handleSaveChanges, handlRejectChanges } = props;
 
   return (
-    <Modal isOpen={isOpen} onClose={onClose}>
-      <div className={b()}>
-        <ModalTitle centered>Do you want to save your changes?</ModalTitle>
-
-        <div className={b('btnContainer')}>
-          <Button block text="Yes" onClick={handleSaveChanges} />
-          <Button block color="black" text="No" onClick={handlRejectChanges} />
-        </div>
+    <FreshModal isOpen={isOpen} size="lg" template="dark" onClose={onClose}>
+      <FreshModalTitle>Do you want to save your changes?</FreshModalTitle>
+      <div className={b('btnContainer')}>
+        <FreshButton className={b('btn')} color="white" text="No" onClick={handlRejectChanges} />
+        <FreshButton className={b('btn')} text="Yes" onClick={handleSaveChanges} />
       </div>
-    </Modal>
+    </FreshModal>
   );
 };
 
