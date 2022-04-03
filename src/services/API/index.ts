@@ -25,7 +25,12 @@ export const API = {
           sdk_token: params.sdkToken,
           localization: params.localization,
           settings: {
-            groupView: 'circle'
+            groupView: {
+              ios: 'circle',
+              android: 'circle',
+              react: 'circle',
+              web: 'circle'
+            }
           },
           setting_ios: {},
           setting_android: {}

@@ -25,6 +25,7 @@ type PropsType = {
   dropdownPosition?: 'left' | 'right';
   type?: 'single' | 'range';
   handleOpen?: (isOpen: boolean) => void;
+  canBeEmpty?: boolean;
 };
 
 export const FreshDatepicker = ({
@@ -38,6 +39,7 @@ export const FreshDatepicker = ({
   className = '',
   dropdownPosition = 'right',
   type = 'single',
+  canBeEmpty,
   handleOpen
 }: PropsType) => {
   const datepickerRef = useRef<HTMLInputElement>(null);
@@ -130,6 +132,7 @@ export const FreshDatepicker = ({
           ref={ref}
         >
           <FreshCalendar
+            canBeEmpty={canBeEmpty}
             id={id}
             type={type}
             value={value}

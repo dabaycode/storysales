@@ -71,6 +71,19 @@
         background: #ffffff;
         color: map-get($fresh-theme-colors, 'black');
       }
+
+      &_dark {
+        background: #18182E;
+        color: #ffffff;
+
+        .FreshModal__title {
+          color: #FFFFFF;
+        }
+
+        .FreshModal__closeBtn {
+          background: #05051D;
+        }
+      }
     }
   }
 
@@ -80,7 +93,7 @@
     font-weight: 600;
     font-size: 22px;
     line-height: 32px;
-    padding: 0 40px;
+    padding: 0 50px;
     text-align: center;
     color: map-get($fresh-theme-colors, 'black');
 

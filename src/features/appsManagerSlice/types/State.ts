@@ -2,7 +2,12 @@ import { GoogleFont } from '@features/stories/editorSettings/components/Settings
 import { App } from './App';
 
 type SettingsType = {
-  groupView: string;
+  groupView: {
+    ios: string;
+    android: string;
+    react: string;
+    web: string;
+  };
   fonts: GoogleFont[];
 };
 

@@ -23,6 +23,27 @@
 
   }
 
+  &__withoutBtn {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: #2B1E2A;
+    font-weight: 600;
+    font-size: 14px;
+    line-height: 20px;
+  }
+
+  &__bottomBtnContainer {
+    justify-content: center;
+    align-items: center;
+    padding: 0 16px 16px;
+   }
+ 
+
   &__timeContainer {
    display: grid;
    grid-template-columns: 116px 20px 116px;

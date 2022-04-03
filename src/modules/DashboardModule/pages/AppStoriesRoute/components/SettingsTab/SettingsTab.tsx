@@ -107,7 +107,7 @@ export const SettingsTab: React.FunctionComponent = () => {
   };
 
   const handleChangeDate = ({ value }: any, type: string) => {
-    const time = DateTime.fromSeconds(value).toMillis();
+    const time = value ? DateTime.fromSeconds(value).toMillis() : null;
 
     switch (type) {
       case 'startDate':
@@ -206,6 +206,7 @@ export const SettingsTab: React.FunctionComponent = () => {
             />
 
             <FreshDatepicker
+              canBeEmpty
               className={b('datepicker')}
               id="EndDatePicker"
               label="End date"
