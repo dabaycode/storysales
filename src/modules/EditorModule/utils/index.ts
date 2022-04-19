@@ -6,9 +6,12 @@ import {
   WidgetPositionType,
   WidgetPositionLimitsType
 } from '@features';
-import React, { memo } from 'react';
+import React from 'react';
 import parseColor from 'parse-color';
+import { GoogleFont } from '@features/stories/editorSettings/components/SettingsFontSelector/SettingsFontSelector';
 import { MaterialIconToString } from '@components';
+
+const IMAGE_QUALITY_INDEX = 2;
 
 function renderColor(color: string, opacity?: number) {
   if (color.includes('#') && opacity) {
@@ -158,21 +161,39 @@ export const calculateElementSizeByHeight = (
     ? Math.round((elementSize * position.height) / positionLimits?.minHeight)
     : elementSize;
 
-export const getTextWidgetLayout = (widgetType: string, position: any, params: any) => {
+export const getFontLink = (fonts: GoogleFont[]) => {
+  if (fonts.length) {
+    return `<link type="text/css" rel="stylesheet" id="googleFonts" href="https://fonts.googleapis.com/css2?family=${fonts
+      .map((font) => font.family.split(' ').join('+'))
+      .join('&family=')}">`;
+  }
+
+  return null;
+};
+
+export const getTextWidgetLayout = (
+  widgetType: string,
+  position: any,
+  params: any,
+  fonts: GoogleFont[]
+) => {
+  const fontLink = getFontLink(fonts);
+
   switch (widgetType) {
     case 'text':
       return {
-        width: position.width,
-        height: position.height,
-        html: `<div class="TextWidgetControl" style="opacity: ${
+        width: Math.round(position.width * IMAGE_QUALITY_INDEX),
+        height: Math.round(position.height * IMAGE_QUALITY_INDEX),
+        head: fontLink || '',
+        body: `<div class="TextWidgetControl" style="opacity: ${
           params.widgetOpacity ? +params.widgetOpacity / 100 : 1
         };" ><div class="TextWidgetControl__container ${
           params.color.type === 'gradient' ? 'TextWidgetControl__container_gradient' : ''
         }" style="font-style: ${params.fontParams.style}; font-weight: ${
           params.fontParams.weight
-        }; font-family: ${params.fontFamily}; font-size: ${params.fontSize}px; text-align: ${
-          params.align
-        }; ${renderTextBackgroundStyles({
+        }; font-family: ${params.fontFamily}; font-size: ${Math.round(
+          params.fontSize * IMAGE_QUALITY_INDEX
+        )}px; text-align: ${params.align}; ${renderTextBackgroundStyles({
           color: params.color,
           returnType: 'string'
         })}"><span class="TextWidgetControl__span">${params.text}</span></div>${
@@ -219,8 +240,8 @@ export const getTextWidgetLayout = (widgetType: string, position: any, params: a
       };
     case 'click_me':
       return {
-        width: position.realWidth,
-        height: position.realHeight,
+        width: Math.round(position.realWidth * IMAGE_QUALITY_INDEX),
+        height: Math.round(position.realHeight * IMAGE_QUALITY_INDEX),
         css: `
         html, body {
           margin: 0;
@@ -262,7 +283,8 @@ export const getTextWidgetLayout = (widgetType: string, position: any, params: a
           justify-content: center;
           align-items: center;
         }`,
-        html: `<div class="ClickMeWidgetControl" style="border-radius: ${
+        head: fontLink || '',
+        body: `<div class="ClickMeWidgetControl" style="border-radius: ${
           params.borderRadius
         }px; border-style: solid; border-width: ${params.borderWidth}px; border-color: ${
           params.borderColor.value
@@ -270,9 +292,9 @@ export const getTextWidgetLayout = (widgetType: string, position: any, params: a
           params.color.type === 'gradient' ? 'ClickMeWidgetControl__container_gradient' : ''
         }" style="font-style: ${params.fontParams.style}; font-weight: ${
           params.fontParams.weight
-        }; font-family: ${params.fontFamily}; font-size: ${
-          params.fontSize
-        }px; ${renderTextBackgroundStyles({
+        }; font-family: ${params.fontFamily}; font-size: ${Math.round(
+          params.fontSize * IMAGE_QUALITY_INDEX
+        )}px; ${renderTextBackgroundStyles({
           color: params.color,
           returnType: 'string'
         })}">${MaterialIconToString({
@@ -292,8 +314,8 @@ export const getTextWidgetLayout = (widgetType: string, position: any, params: a
 
     case 'swipe_up':
       return {
-        width: position.realWidth,
-        height: position.realHeight,
+        width: Math.round(position.realWidth * IMAGE_QUALITY_INDEX),
+        height: Math.round(position.realHeight * IMAGE_QUALITY_INDEX),
         css: ` 
         html, body {
           margin: 0;
@@ -316,11 +338,12 @@ export const getTextWidgetLayout = (widgetType: string, position: any, params: a
           line-height: 120%;
         }
         `,
-        html: `<div class="SwipeUpWidgetControl" style="font-family: ${
+        head: fontLink || '',
+        body: `<div class="SwipeUpWidgetControl" style="font-family: ${
           params.fontFamily
-        }; font-size: ${params.fontSize}px; font-style: ${params.fontParams.style}; font-weight: ${
-          params.fontParams.weight
-        }; ${renderTextBackgroundStyles({
+        }; font-size: ${Math.round(params.fontSize * IMAGE_QUALITY_INDEX)}px; font-style: ${
+          params.fontParams.style
+        }; font-weight: ${params.fontParams.weight}; ${renderTextBackgroundStyles({
           color: params.color,
           returnType: 'string'
         })};"><div class="SwipeUpWidgetControl__icon">

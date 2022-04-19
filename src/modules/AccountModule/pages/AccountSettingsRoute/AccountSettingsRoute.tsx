@@ -2,6 +2,7 @@ import React from 'react';
 import block from 'bem-cn';
 import { Tabs, TabType } from '@components';
 import { AccountSettingsTab } from './components/AccountSettingsTab/AccountSettingsTab';
+import { PlansTab } from './components/PlansTab/PlansTab';
 
 import './AccountSettingsRoute.scss';
 
@@ -11,6 +12,11 @@ const tabsItems: TabType[] = [
     title: 'Accounts',
     component: AccountSettingsTab
   }
+  // {
+  //   id: 'PlansTab',
+  //   title: 'Plans',
+  //   component: PlansTab
+  // }
 ];
 
 const b = block('AccountSettingsRoute');

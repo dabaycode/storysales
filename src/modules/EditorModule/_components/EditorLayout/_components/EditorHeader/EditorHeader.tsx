@@ -20,6 +20,7 @@ export const EditorHeader = () => {
   const history = useHistory();
   const { appId, groupId } = useParams<{ appId: string; groupId: string }>();
   const dispatch = useAppDispatch();
+  const fontsState = useSelector((store: RootState) => store.fonts);
   const state = useSelector((store: RootState) => store.stories);
   const groups = useSelector((store: RootState) => store.groupsList.groups);
   const currentGroup = groups.find((group) => group.id === groupId);
@@ -76,7 +77,8 @@ export const EditorHeader = () => {
             const layoutData = getTextWidgetLayout(
               widget.content.type,
               widget.position,
-              widget.content.params
+              widget.content.params,
+              fontsState.fonts
             );
 
             // @ts-ignore

@@ -90,6 +90,7 @@ import IconPlay from './icon-play';
 import IconActionsFresh from './icon-actions-fresh';
 import IconExtLink from './icon-ext-link';
 import IconCheckDown from './icon-check-down';
+import IconSwitch from './icon-switch';
 
 export {
   IconAngle,
@@ -183,5 +184,6 @@ export {
   IconPlay,
   IconActionsFresh,
   IconExtLink,
-  IconCheckDown
+  IconCheckDown,
+  IconSwitch
 };
