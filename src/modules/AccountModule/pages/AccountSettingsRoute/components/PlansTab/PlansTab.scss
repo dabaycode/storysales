@@ -1,0 +1,20 @@
+@import 'src/variables.scss';
+
+.PlansTab {
+
+  &__link {
+    color: $pink;
+    // font-size: 18px;
+    // line-height: 22px;
+    // font-weight: 700;
+    margin-bottom: 20px;
+    text-decoration: none;
+    display: inline-block;
+    cursor: pointer;
+
+    &:hover {
+      color: $pink;
+      text-decoration: none;
+    }
+  }
+}

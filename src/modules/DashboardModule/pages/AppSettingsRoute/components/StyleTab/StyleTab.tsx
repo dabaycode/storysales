@@ -85,19 +85,19 @@ export const StyleTab = () => {
         items={[
           {
             id: 'ios',
-            title: 'iOS SDK'
+            title: 'iOS'
           },
           {
             id: 'android',
-            title: 'Android SDK'
+            title: 'Android'
           },
-          {
-            id: 'react',
-            title: 'React Native SDK'
-          },
+          // {
+          //   id: 'react',
+          //   title: 'React Native SDK'
+          // },
           {
             id: 'web',
-            title: 'Web SDK'
+            title: 'Web'
           }
         ]}
         onChange={setSubTab}

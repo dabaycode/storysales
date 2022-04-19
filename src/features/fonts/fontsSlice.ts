@@ -39,26 +39,28 @@ export const fontsSlice = createSlice({
   }
 });
 
-export const fetchGetFonts = createAsyncThunk(
-  'fonts/fetchGetFonts',
-  async (appId: string, { dispatch }) => {
-    const { data } = await API.apps.get({ appId });
-
-    const response = await fetch(
-      `https://www.googleapis.com/webfonts/v1/webfonts?key=AIzaSyC-9VCGf0XoxtERAHI1iSi81AvzLCSRkDE`
-    );
-
-    const { items } = await response.json();
-
-    if (data.data.settings?.fonts) {
-      dispatch(
-        fontsSlice.actions.init({ appId, fonts: data.data.settings.fonts, googleFonts: items })
-      );
-    } else {
-      dispatch(fontsSlice.actions.init({ appId, fonts: [], googleFonts: items }));
-    }
+export const fetchGetFonts = createAsyncThunk<
+  void,
+  string,
+  {
+    state: RootState;
   }
-);
+>('fonts/fetchGetFonts', async (appId: string, { dispatch, getState }) => {
+  const state = getState();
+  const app = state.appManager.appsList.filter((item) => item.id === appId)[0];
+
+  const response = await fetch(
+    `https://www.googleapis.com/webfonts/v1/webfonts?key=AIzaSyC-9VCGf0XoxtERAHI1iSi81AvzLCSRkDE`
+  );
+
+  const { items } = await response.json();
+
+  if (app?.settings?.fonts) {
+    dispatch(fontsSlice.actions.init({ appId, fonts: app.settings.fonts, googleFonts: items }));
+  } else {
+    dispatch(fontsSlice.actions.init({ appId, fonts: [], googleFonts: items }));
+  }
+});
 
 export const fetchInstallFont = createAsyncThunk<
   void,
@@ -67,17 +69,17 @@ export const fetchInstallFont = createAsyncThunk<
     state: RootState;
   }
 >('fonts/fetchInstallFont', async (font, { dispatch, getState }) => {
-  const state = getState().fonts;
+  const state = getState();
   dispatch(fontsSlice.actions.installFont(font));
 
-  if (state.appId) {
-    const { data } = await API.apps.get({ appId: state.appId });
+  if (state.fonts.appId) {
+    const app = state.appManager.appsList.filter((item) => item.id === state.fonts.appId)[0];
 
     await API.apps.update({
-      id: data.data.id,
+      ...app,
       settings: {
-        ...data.data.settings,
-        fonts: [...state.fonts, font]
+        ...app.settings,
+        fonts: [...state.fonts.fonts, font]
       }
     });
   }

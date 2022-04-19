@@ -3,7 +3,6 @@ import block from 'bem-cn';
 import { useSelector } from 'react-redux';
 import { RootState, useAppDispatch } from '@store';
 import SimpleBar from 'simplebar-react';
-import { FontsContainer } from '@features/fonts';
 import { useParams } from 'react-router-dom';
 import { appsManagerSlice, fetchGetApps, fetchGetLocales } from '@features';
 import WidgetSettingsFactory from '../../../../features/stories/containers/SettingsPanel/WidgetSettingsFactory';
@@ -53,7 +52,6 @@ export const EditorLayout: React.FC = ({ children }) => {
 
   return (
     <div className={b()}>
-      <FontsContainer />
       <div className={b('header')}>
         <EditorHeader />
       </div>

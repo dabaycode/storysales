@@ -34,13 +34,15 @@ function loadFontsToPage(fonts: GoogleFont[]) {
 }
 
 export const FontsContainer: React.FC = () => {
-  const { appId } = useParams<{ appId: string }>();
+  const appManager = useSelector((store: RootState) => store.appManager);
   const fonts = useSelector((store: RootState) => store.fonts).fonts;
   const dispatch = useAppDispatch();
 
   React.useEffect(() => {
-    dispatch(fetchGetFonts(appId));
-  }, [appId, dispatch]);
+    if (appManager.appsList.length && appManager.current) {
+      dispatch(fetchGetFonts(appManager.current));
+    }
+  }, [dispatch, appManager]);
 
   React.useEffect(() => {
     loadFontsToPage(fonts);
