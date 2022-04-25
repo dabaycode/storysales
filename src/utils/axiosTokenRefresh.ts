@@ -46,40 +46,20 @@ export const createAxiosResponseInterceptor = () => {
                 Auth.setStorage(newAuthData);
               }
 
-              // axios.defaults.headers.common = {
-              //   Authorization: `Bearer ${response.data.data.access_token}`
-              // };
-
               error.response.config.headers.Authorization = `Bearer ${response.data.data.access_token}`;
             }
 
             return axios(error.response.config);
           })
           .catch((errorRefresh) => {
-            localStorage.removeItem('auth');
-            window.location.href = '/';
-            return Promise.reject(errorRefresh);
+            // localStorage.removeItem('auth');
+            // window.location.href = '/';
+            // return Promise.reject(errorRefresh);
           })
           .finally(createAxiosResponseInterceptor);
       }
 
       return null;
-
-      // return axios
-      //   .post('/api/refresh_token', {
-      //     refresh_token: this._getToken('refresh_token')
-      //   })
-      //   .then((response) => {
-      //     saveToken();
-      //     error.response.config.headers.Authorization = `Bearer ${response.data.access_token}`;
-      //     return axios(error.response.config);
-      //   })
-      //   .catch((error) => {
-      //     destroyToken();
-      //     this.router.push('/login');
-      //     return Promise.reject(error);
-      //   })
-      //   .finally(createAxiosResponseInterceptor);
     }
   );
 };
