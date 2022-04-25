@@ -70,10 +70,8 @@ export class Auth {
 
   static refreshAccessToken() {
     const jwt = parseJwt(Auth.storage?.accessToken);
-    if (
-      Auth.storage &&
-      DateTime.now().toSeconds() + 1000 > DateTime.fromSeconds(jwt.exp).toSeconds()
-    ) {
+
+    if (Auth.storage && DateTime.now().toSeconds() - 1000 > jwt.exp) {
       axios({
         method: 'post',
         url: '/auth/refresh',

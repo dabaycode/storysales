@@ -282,6 +282,10 @@ export const getTextWidgetLayout = (
           border: none;
           justify-content: center;
           align-items: center;
+        }
+        .MaterialIcon>svg {
+          width: 100%;
+          height: 100%;
         }`,
         head: fontLink || '',
         body: `<div class="ClickMeWidgetControl" style="border-radius: ${
@@ -302,7 +306,7 @@ export const getTextWidgetLayout = (
           className: 'ClickMeWidgetControl__icon',
           color: renderBackgroundStyles(params.color),
           background: params.color,
-          size: params.iconSize
+          size: params.iconSize * IMAGE_QUALITY_INDEX
         })}<span class="ClickMeWidgetControl__text" style="opacity: ${
           params.opacity ? +params.opacity / 100 : 1
         };">${
@@ -337,6 +341,10 @@ export const getTextWidgetLayout = (
           text-align: center;
           line-height: 120%;
         }
+        .MaterialIcon>svg {
+          width: 100%;
+          height: 100%;
+        }
         `,
         head: fontLink || '',
         body: `<div class="SwipeUpWidgetControl" style="font-family: ${
@@ -351,7 +359,7 @@ export const getTextWidgetLayout = (
           name: params.icon.name,
           color: renderBackgroundStyles(params.color),
           background: params.color,
-          size: params.iconSize
+          size: params.iconSize * IMAGE_QUALITY_INDEX
         })}</div><span class="SwipeUpWidgetControl__text">${params.text}</span></div>`
       };
   }
