@@ -52,9 +52,9 @@ export const createAxiosResponseInterceptor = () => {
             return axios(error.response.config);
           })
           .catch((errorRefresh) => {
-            // localStorage.removeItem('auth');
-            // window.location.href = '/';
-            // return Promise.reject(errorRefresh);
+            localStorage.removeItem('auth');
+            window.location.href = '/';
+            return Promise.reject(errorRefresh);
           })
           .finally(createAxiosResponseInterceptor);
       }
