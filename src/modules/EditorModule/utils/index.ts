@@ -290,7 +290,9 @@ export const getTextWidgetLayout = (
         head: fontLink || '',
         body: `<div class="ClickMeWidgetControl" style="border-radius: ${
           params.borderRadius
-        }px; border-style: solid; border-width: ${params.borderWidth}px; border-color: ${
+        }px; border-style: solid; border-width: ${
+          params.hasBorder ? params.borderWidth : 0
+        }px; border-color: ${
           params.borderColor.value
         }"><div class="ClickMeWidgetControl__container ${
           params.color.type === 'gradient' ? 'ClickMeWidgetControl__container_gradient' : ''
@@ -311,7 +313,7 @@ export const getTextWidgetLayout = (
           params.opacity ? +params.opacity / 100 : 1
         };">${
           params.text
-        }</span></div><div class="ClickMeWidgetControl__background" style="background-color: ${renderBackgroundStyles(
+        }</span></div><div class="ClickMeWidgetControl__background" style="background: ${renderBackgroundStyles(
           params.backgroundColor
         )};"></div></div>`
       };
