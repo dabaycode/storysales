@@ -11,8 +11,6 @@ import parseColor from 'parse-color';
 import { GoogleFont } from '@features/stories/editorSettings/components/SettingsFontSelector/SettingsFontSelector';
 import { MaterialIconToString } from '@components';
 
-const IMAGE_QUALITY_INDEX = 2;
-
 function renderColor(color: string, opacity?: number) {
   if (color.includes('#') && opacity) {
     color = hexToRgba(color, opacity / 100);
@@ -178,12 +176,13 @@ export const getTextWidgetLayout = (
   fonts: GoogleFont[]
 ) => {
   const fontLink = getFontLink(fonts);
+  const IMAGE_QUALITY_INDEX = 2;
 
   switch (widgetType) {
     case 'text':
       return {
-        width: Math.round(position.width * IMAGE_QUALITY_INDEX),
-        height: Math.round(position.height * IMAGE_QUALITY_INDEX),
+        width: Math.round(position.realWidth * IMAGE_QUALITY_INDEX),
+        height: Math.round(position.realHeight * IMAGE_QUALITY_INDEX),
         head: fontLink || '',
         body: `<div class="TextWidgetControl" style="opacity: ${
           params.widgetOpacity ? +params.widgetOpacity / 100 : 1
@@ -251,8 +250,11 @@ export const getTextWidgetLayout = (
           box-sizing: border-box;
         }
         .ClickMeWidgetControl {
+          width: 100%;
+          height: 100%;
           position: relative;
           overflow: hidden;
+          flex-grow: 1;
         }
         .ClickMeWidgetControl__container {
           width: 100%;
@@ -288,8 +290,10 @@ export const getTextWidgetLayout = (
           height: 100%;
         }`,
         head: fontLink || '',
-        body: `<div class="ClickMeWidgetControl" style="border-radius: ${
-          params.borderRadius
+        body: `<div class="ClickMeWidgetControl" style="height: ${Math.round(
+          position.realHeight * IMAGE_QUALITY_INDEX
+        )}px; border-radius: ${
+          params.borderRadius * IMAGE_QUALITY_INDEX
         }px; border-style: solid; border-width: ${
           params.hasBorder ? params.borderWidth : 0
         }px; border-color: ${
@@ -342,6 +346,12 @@ export const getTextWidgetLayout = (
         .SwipeUpWidgetControl__text {
           text-align: center;
           line-height: 120%;
+        }
+        .MaterialIcon {
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          background: none;
         }
         .MaterialIcon>svg {
           width: 100%;
