@@ -76,7 +76,9 @@ export const TextWidgetSettings: React.FC<Props> = (props) => {
     onChangePosition({
       ...position,
       width: +position.width,
-      height: elementSize.height
+      height: elementSize.height,
+      realWidth: +position.width,
+      realHeight: elementSize.height
     });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [elementSize]);
