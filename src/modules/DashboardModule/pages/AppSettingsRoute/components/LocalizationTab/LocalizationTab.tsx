@@ -48,7 +48,7 @@ export const LocalizationTab = () => {
       </div>
 
       <div className={b('languages')}>
-        <p className={b('languagesTitle')}>Stories and groud stories localizations</p>
+        <p className={b('languagesTitle')}>Stories and group stories localizations</p>
 
         {app.locales && (
           <LocaleItemGroup

@@ -6,7 +6,8 @@ const initialState: State = {
   user: {
     name: null,
     email: null,
-    isEmailConfirmed: false
+    isEmailConfirmed: false,
+    locale: 'en'
   }
 };
 
@@ -25,6 +26,9 @@ export const userSlice = createSlice({
     },
     setEmailConfirmStatus: (state, action: PayloadAction<boolean>) => {
       state.user.isEmailConfirmed = action.payload;
+    },
+    setUserLocale: (state, action: PayloadAction<string>) => {
+      state.user.locale = action.payload;
     }
   }
 });

@@ -1,9 +1,8 @@
 import React, { useEffect, useState } from 'react';
 import block from 'bem-cn';
 import { Auth } from '@utils';
-import { FreshOutput } from '@components/fresh';
+import { FreshOutput, FreshDropInput } from '@components/fresh';
 import { ChangePasswordModal } from '../ChangePasswordModal/ChangePasswordModal';
-
 import './AccountSettingsTab.scss';
 
 interface FormProps {
@@ -29,7 +28,7 @@ export const AccountSettingsTab: React.FunctionComponent = () => {
   // };
 
   const handleChangePasswordClick = () => {
-    fetch('https://api.diffapp.link/api/v1/auth/reset-password', {
+    fetch(`${process.env.REACT_APP_API_URL}/auth/reset-password`, {
       method: 'post',
       body: JSON.stringify({ email: Auth.user?.email })
     })
@@ -55,7 +54,7 @@ export const AccountSettingsTab: React.FunctionComponent = () => {
   }, []);
 
   const handleSubmitNewPasswordForm = (data: any) => {
-    fetch('https://api.diffapp.link/api/v1/auth/new-password', {
+    fetch(`${process.env.REACT_APP_API_URL}/auth/new-password`, {
       method: 'post',
       body: JSON.stringify(data)
     })
@@ -93,7 +92,7 @@ export const AccountSettingsTab: React.FunctionComponent = () => {
             </div>
           </div>
 
-          <div className={s('filedSet')}>
+          <div className={s('filedSet', { noBorder: true })}>
             <div className={s('fieldGroup')}>
               <p className={s('fieldLabel')}>Name</p>
 
@@ -109,9 +108,19 @@ export const AccountSettingsTab: React.FunctionComponent = () => {
                 type="text"
                 value={formData.name as string}
                 onChange={handleChange}
-              /> */}
+            /> */}
             </div>
           </div>
+
+          {/* <div className={s('filedSet')}>
+            <div className={s('fieldGroup')}>
+              <p className={s('fieldLabel')}>Choose your language</p>
+
+              <FreshDropInput value="test" />
+
+
+            </div>
+          </div> */}
         </div>
 
         <a

@@ -19,7 +19,7 @@ export const SignInPage: React.FunctionComponent = () => {
   }
 
   const handleSubmit: FormSubmitHandler = (data: any) => {
-    fetch('https://api.diffapp.link/api/v1/auth/sign-in', {
+    fetch(`${process.env.REACT_APP_API_URL}/auth/sign-in`, {
       method: 'post',
       body: JSON.stringify(data)
     })

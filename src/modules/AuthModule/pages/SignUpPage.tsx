@@ -18,7 +18,7 @@ export const SignUpPage: React.FunctionComponent = (props) => {
   }
 
   const handleSubmit: FormSubmitHandler = (data: any) => {
-    fetch('https://api.diffapp.link/api/v1/auth/sign-up', {
+    fetch(`${process.env.REACT_APP_API_URL}/auth/sign-up`, {
       method: 'post',
       body: JSON.stringify({
         ...data,
