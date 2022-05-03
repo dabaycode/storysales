@@ -27,17 +27,10 @@ export const ConfirmEmailPage: React.FunctionComponent = () => {
   }, [history, userState]);
 
   const resendConfirmEmail = (email: string) => {
-    fetch(
-      `${
-        process.env.NAMESPACE === 'production'
-          ? process.env.REACT_APP_API_URL_PRODUCTION
-          : process.env.REACT_APP_API_URL
-      }/auth/resend-confirm-email`,
-      {
-        method: 'post',
-        body: JSON.stringify({ email })
-      }
-    )
+    fetch(`${process.env.REACT_APP_API_URL}/auth/resend-confirm-email`, {
+      method: 'post',
+      body: JSON.stringify({ email })
+    })
       .then((r) => r.json())
       .then((response) => {
         if (response.error) {

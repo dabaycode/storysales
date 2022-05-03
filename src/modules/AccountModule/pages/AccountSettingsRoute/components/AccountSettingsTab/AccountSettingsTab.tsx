@@ -28,17 +28,10 @@ export const AccountSettingsTab: React.FunctionComponent = () => {
   // };
 
   const handleChangePasswordClick = () => {
-    fetch(
-      `${
-        process.env.NAMESPACE === 'production'
-          ? process.env.REACT_APP_API_URL_PRODUCTION
-          : process.env.REACT_APP_API_URL
-      }/auth/reset-password`,
-      {
-        method: 'post',
-        body: JSON.stringify({ email: Auth.user?.email })
-      }
-    )
+    fetch(`${process.env.REACT_APP_API_URL}/auth/reset-password`, {
+      method: 'post',
+      body: JSON.stringify({ email: Auth.user?.email })
+    })
       .then((r) => r.json())
       .then((response) => {
         if (!response.error) {
@@ -61,17 +54,10 @@ export const AccountSettingsTab: React.FunctionComponent = () => {
   }, []);
 
   const handleSubmitNewPasswordForm = (data: any) => {
-    fetch(
-      `${
-        process.env.NAMESPACE === 'production'
-          ? process.env.REACT_APP_API_URL_PRODUCTION
-          : process.env.REACT_APP_API_URL
-      }/auth/new-password`,
-      {
-        method: 'post',
-        body: JSON.stringify(data)
-      }
-    )
+    fetch(`${process.env.REACT_APP_API_URL}/auth/new-password`, {
+      method: 'post',
+      body: JSON.stringify(data)
+    })
       .then((r) => r.json())
       .then((response) => {
         if (!response.error) {
