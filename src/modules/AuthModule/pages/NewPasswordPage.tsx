@@ -16,7 +16,7 @@ export const NewPasswordPage: React.FC = () => {
   const handleSubmit: FormSubmitHandler = (data) => {
     fetch(
       `${
-        process.env.NODE_ENV === 'production'
+        process.env.NAMESPACE === 'production'
           ? process.env.REACT_APP_API_URL_PRODUCTION
           : process.env.REACT_APP_API_URL
       }/auth/new-password`,

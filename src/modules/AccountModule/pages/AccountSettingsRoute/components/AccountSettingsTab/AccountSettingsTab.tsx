@@ -30,7 +30,7 @@ export const AccountSettingsTab: React.FunctionComponent = () => {
   const handleChangePasswordClick = () => {
     fetch(
       `${
-        process.env.NODE_ENV === 'production'
+        process.env.NAMESPACE === 'production'
           ? process.env.REACT_APP_API_URL_PRODUCTION
           : process.env.REACT_APP_API_URL
       }/auth/reset-password`,
@@ -63,7 +63,7 @@ export const AccountSettingsTab: React.FunctionComponent = () => {
   const handleSubmitNewPasswordForm = (data: any) => {
     fetch(
       `${
-        process.env.NODE_ENV === 'production'
+        process.env.NAMESPACE === 'production'
           ? process.env.REACT_APP_API_URL_PRODUCTION
           : process.env.REACT_APP_API_URL
       }/auth/new-password`,
