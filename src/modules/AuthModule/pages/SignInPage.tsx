@@ -21,7 +21,7 @@ export const SignInPage: React.FunctionComponent = () => {
   const handleSubmit: FormSubmitHandler = (data: any) => {
     fetch(
       `${
-        process.env.NAMESPACE === 'production'
+        process.env.TARGET_ENV === 'production'
           ? process.env.REACT_APP_API_URL_PRODUCTION
           : process.env.REACT_APP_API_URL
       }/auth/sign-in`,

@@ -29,7 +29,7 @@ export const ConfirmEmailPage: React.FunctionComponent = () => {
   const resendConfirmEmail = (email: string) => {
     fetch(
       `${
-        process.env.NAMESPACE === 'production'
+        process.env.TARGET_ENV === 'production'
           ? process.env.REACT_APP_API_URL_PRODUCTION
           : process.env.REACT_APP_API_URL
       }/auth/resend-confirm-email`,

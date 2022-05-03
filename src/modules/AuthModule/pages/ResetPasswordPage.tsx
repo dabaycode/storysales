@@ -15,7 +15,7 @@ export const ResetPasswordPage: React.FC = () => {
   const handleSubmit: FormSubmitHandler = (data) => {
     fetch(
       `${
-        process.env.NAMESPACE === 'production'
+        process.env.TARGET_ENV === 'production'
           ? process.env.REACT_APP_API_URL_PRODUCTION
           : process.env.REACT_APP_API_URL
       }/auth/reset-password`,

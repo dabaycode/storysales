@@ -11,7 +11,7 @@ import 'react-loading-skeleton/dist/skeleton.css';
 import './index.scss';
 
 axios.defaults.baseURL =
-  process.env.NAMESPACE === 'production'
+  process.env.TARGET_ENV === 'production'
     ? process.env.REACT_APP_API_URL_PRODUCTION
     : process.env.REACT_APP_API_URL;
 createAxiosResponseInterceptor();

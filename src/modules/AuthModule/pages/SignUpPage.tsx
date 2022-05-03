@@ -20,7 +20,7 @@ export const SignUpPage: React.FunctionComponent = (props) => {
   const handleSubmit: FormSubmitHandler = (data: any) => {
     fetch(
       `${
-        process.env.NAMESPACE === 'production'
+        process.env.TARGET_ENV === 'production'
           ? process.env.REACT_APP_API_URL_PRODUCTION
           : process.env.REACT_APP_API_URL
       }/auth/sign-up`,

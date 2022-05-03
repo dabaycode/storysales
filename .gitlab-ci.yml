@@ -37,6 +37,7 @@ deploy_staging:
     NAMESPACE: staging
   extends: .deploy
   environment:
+    TARGET_ENV: staging
     name: "staging"
   only:
     - tags
@@ -47,6 +48,7 @@ deploy_production:
     NAMESPACE: production
   extends: .deploy
   environment:
+    TARGET_ENV: production
     name: "production"
   only:
     - tags
