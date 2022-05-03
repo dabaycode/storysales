@@ -18,13 +18,20 @@ export const SignUpPage: React.FunctionComponent = (props) => {
   }
 
   const handleSubmit: FormSubmitHandler = (data: any) => {
-    fetch(`${process.env.REACT_APP_API_URL}/auth/sign-up`, {
-      method: 'post',
-      body: JSON.stringify({
-        ...data,
-        password_confirmation: data.password
-      })
-    })
+    fetch(
+      `${
+        process.env.TARGET_ENV === 'production'
+          ? process.env.REACT_APP_API_URL_PRODUCTION
+          : process.env.REACT_APP_API_URL
+      }/auth/sign-up`,
+      {
+        method: 'post',
+        body: JSON.stringify({
+          ...data,
+          password_confirmation: data.password
+        })
+      }
+    )
       .then((r) => r.json())
       .then((response) => {
         if (!response.error) {
