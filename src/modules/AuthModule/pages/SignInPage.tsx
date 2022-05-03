@@ -19,10 +19,17 @@ export const SignInPage: React.FunctionComponent = () => {
   }
 
   const handleSubmit: FormSubmitHandler = (data: any) => {
-    fetch(`${process.env.REACT_APP_API_URL}/auth/sign-in`, {
-      method: 'post',
-      body: JSON.stringify(data)
-    })
+    fetch(
+      `${
+        process.env.NODE_ENV === 'production'
+          ? process.env.REACT_APP_API_URL_PRODUCTION
+          : process.env.REACT_APP_API_URL
+      }/auth/sign-in`,
+      {
+        method: 'post',
+        body: JSON.stringify(data)
+      }
+    )
       .then((r) => r.json())
       .then((response) => {
         if (!response.error) {
