@@ -27,7 +27,7 @@ export const ConfirmEmailPage: React.FunctionComponent = () => {
   }, [history, userState]);
 
   const resendConfirmEmail = (email: string) => {
-    fetch('https://api.diffapp.link/api/v1/auth/resend-confirm-email', {
+    fetch(`${process.env.REACT_APP_API_URL}/auth/resend-confirm-email`, {
       method: 'post',
       body: JSON.stringify({ email })
     })

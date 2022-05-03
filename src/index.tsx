@@ -10,7 +10,7 @@ import 'emoji-mart/css/emoji-mart.css';
 import 'react-loading-skeleton/dist/skeleton.css';
 import './index.scss';
 
-axios.defaults.baseURL = 'https://api.diffapp.link/api/v1';
+axios.defaults.baseURL = process.env.REACT_APP_API_URL;
 createAxiosResponseInterceptor();
 
 if (Auth.check && Auth.accessToken) {

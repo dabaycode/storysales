@@ -14,7 +14,7 @@ export const NewPasswordPage: React.FC = () => {
   const dispatch = useAppDispatch();
 
   const handleSubmit: FormSubmitHandler = (data) => {
-    fetch('https://api.diffapp.link/api/v1/auth/new-password', {
+    fetch(`${process.env.REACT_APP_API_URL}/auth/new-password`, {
       method: 'post',
       body: JSON.stringify(data)
     })

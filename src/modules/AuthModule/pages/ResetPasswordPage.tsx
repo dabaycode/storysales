@@ -1,11 +1,11 @@
 import React from 'react';
 // eslint-disable-next-line import/named
 import { FormSubmitHandler } from 'redux-form';
-import { useHistory, Link } from 'react-router-dom';
+import { useHistory } from 'react-router-dom';
 import { ResetPasswordForm } from '@forms';
 import { informSlice } from '@features';
 import { AuthLayout } from '@layouts';
-import { RootState, useAppDispatch } from '../../../store';
+import { useAppDispatch } from '../../../store';
 import { FooterLinks } from '../_components';
 
 export const ResetPasswordPage: React.FC = () => {
@@ -13,7 +13,7 @@ export const ResetPasswordPage: React.FC = () => {
   const dispatch = useAppDispatch();
 
   const handleSubmit: FormSubmitHandler = (data) => {
-    fetch('https://api.diffapp.link/api/v1/auth/reset-password', {
+    fetch(`${process.env.REACT_APP_API_URL}/auth/reset-password`, {
       method: 'post',
       body: JSON.stringify(data)
     })
