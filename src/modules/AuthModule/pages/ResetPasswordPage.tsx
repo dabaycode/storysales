@@ -4,6 +4,7 @@ import { FormSubmitHandler } from 'redux-form';
 import { useHistory } from 'react-router-dom';
 import { ResetPasswordForm } from '@forms';
 import { informSlice } from '@features';
+import env from 'react-dotenv';
 import { AuthLayout } from '@layouts';
 import { useAppDispatch } from '../../../store';
 import { FooterLinks } from '../_components';
@@ -15,9 +16,7 @@ export const ResetPasswordPage: React.FC = () => {
   const handleSubmit: FormSubmitHandler = (data) => {
     fetch(
       `${
-        process.env.TARGET_ENV === 'production'
-          ? process.env.REACT_APP_API_URL_PRODUCTION
-          : process.env.REACT_APP_API_URL
+        env.TARGET_ENV === 'production' ? env.REACT_APP_API_URL_PRODUCTION : env.REACT_APP_API_URL
       }/auth/reset-password`,
       {
         method: 'post',
