@@ -33,7 +33,7 @@ spec:
               protocol: TCP
           envFrom:
           - configMapRef:
-            name: {{ .Values.configmaps.name }}
+              name: {{ .Values.configmaps.name }}
           resources:
             {{- toYaml .Values.resources | nindent 12 }}
       imagePullSecrets:
