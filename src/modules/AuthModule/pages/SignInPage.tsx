@@ -5,6 +5,7 @@ import { useHistory, Link } from 'react-router-dom';
 import axios from 'axios';
 import { SignInForm } from '@forms';
 import { userSlice, informSlice } from '@features';
+import env from 'react-dotenv';
 import { AuthLayout } from '@layouts';
 import { Auth } from '@utils';
 import { RootState, useAppDispatch } from '../../../store';
@@ -21,9 +22,7 @@ export const SignInPage: React.FunctionComponent = () => {
   const handleSubmit: FormSubmitHandler = (data: any) => {
     fetch(
       `${
-        process.env.TARGET_ENV === 'production'
-          ? process.env.REACT_APP_API_URL_PRODUCTION
-          : process.env.REACT_APP_API_URL
+        env.TARGET_ENV === 'production' ? env.REACT_APP_API_URL_PRODUCTION : env.REACT_APP_API_URL
       }/auth/sign-in`,
       {
         method: 'post',
