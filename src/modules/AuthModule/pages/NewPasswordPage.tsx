@@ -4,7 +4,6 @@ import { FormSubmitHandler } from 'redux-form';
 import { useHistory, Link } from 'react-router-dom';
 import { NewPasswordForm } from '@forms';
 import { informSlice } from '@features';
-import env from 'react-dotenv';
 import { Auth } from '@utils';
 import { AuthLayout } from '@layouts';
 import { RootState, useAppDispatch } from '../../../store';
@@ -17,7 +16,7 @@ export const NewPasswordPage: React.FC = () => {
   const handleSubmit: FormSubmitHandler = (data) => {
     fetch(
       `${
-        env.TARGET_ENV === 'production' ? env.REACT_APP_API_URL_PRODUCTION : env.REACT_APP_API_URL
+        process.env.TARGET_ENV === 'production' ? process.env.REACT_APP_API_URL_PRODUCTION : process.env.REACT_APP_API_URL
       }/auth/new-password`,
       {
         method: 'post',
