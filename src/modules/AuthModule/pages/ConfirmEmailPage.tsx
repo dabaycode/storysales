@@ -7,7 +7,6 @@ import { SignInForm } from '@forms';
 import cn from 'classnames';
 import { useSelector } from 'react-redux';
 import { informSlice } from '@features';
-import env from 'react-dotenv';
 import { AuthLayout } from '@layouts';
 import { AuthPageConfirmMessage } from '../_components/AuthPageConfirmMessage';
 import { RootState, useAppDispatch } from '../../../store';
@@ -28,15 +27,10 @@ export const ConfirmEmailPage: React.FunctionComponent = () => {
   }, [history, userState]);
 
   const resendConfirmEmail = (email: string) => {
-    fetch(
-      `${
-        env.TARGET_ENV === 'production' ? env.REACT_APP_API_URL_PRODUCTION : env.REACT_APP_API_URL
-      }/auth/resend-confirm-email`,
-      {
-        method: 'post',
-        body: JSON.stringify({ email })
-      }
-    )
+    fetch(`${process.env.REACT_APP_API_URL}/auth/resend-confirm-email`, {
+      method: 'post',
+      body: JSON.stringify({ email })
+    })
       .then((r) => r.json())
       .then((response) => {
         if (response.error) {

@@ -1,7 +1,6 @@
 import React from 'react';
 import ReactDOM from 'react-dom';
 import axios from 'axios';
-import env from 'react-dotenv';
 import { Auth, createAxiosResponseInterceptor } from '@utils';
 import { App } from './App';
 import 'typeface-roboto';
@@ -11,8 +10,7 @@ import 'emoji-mart/css/emoji-mart.css';
 import 'react-loading-skeleton/dist/skeleton.css';
 import './index.scss';
 
-axios.defaults.baseURL =
-  env.TARGET_ENV === 'production' ? env.REACT_APP_API_URL_PRODUCTION : env.REACT_APP_API_URL;
+axios.defaults.baseURL = process.env.REACT_APP_API_URL;
 createAxiosResponseInterceptor();
 
 if (Auth.check && Auth.accessToken) {
