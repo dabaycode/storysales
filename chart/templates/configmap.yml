@@ -8,12 +8,10 @@ metadata:
     "helm.sh/hook-weight": "1"
 data:
 {{- if (eq .Values.global.env "production") }}
-  TARGET_ENV: "production"
   REACT_APP_API_URL: "https://api.storysdk.com/api/v1"
 {{- end }}
 {{- if (eq .Values.global.env "develop") }}
 {{- end }}
 {{- if (eq .Values.global.env "staging") }}
-  TARGET_ENV: "staging"
   REACT_APP_API_URL: "https://api.diffapp.link/api/v1"
 {{- end }}
