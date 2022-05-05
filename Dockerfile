@@ -8,7 +8,7 @@ RUN npm install
 
 COPY ./ /app/
 
-RUN env > /usr/share/nginx/html/.env
+RUN mkdir -p /usr/share/nginx/html/ && env > /usr/share/nginx/html/.env
 
 RUN npm run build
 
