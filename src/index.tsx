@@ -13,7 +13,7 @@ import './index.scss';
 axios.defaults.baseURL = process.env.REACT_APP_API_URL;
 createAxiosResponseInterceptor();
 
-console.log(process.env)
+console.log(process.env);
 
 if (Auth.check && Auth.accessToken) {
   axios.defaults.headers.common = {
