@@ -9,9 +9,11 @@ metadata:
 data:
 {{- if (eq .Values.global.env "production") }}
   REACT_APP_API_URL: "https://api.storysdk.com/api/v1"
+  APPP_URL: "https://api.storysdk.com/api/v1"
 {{- end }}
 {{- if (eq .Values.global.env "develop") }}
 {{- end }}
 {{- if (eq .Values.global.env "staging") }}
   REACT_APP_API_URL: "https://api.diffapp.link/api/v1"
+  APPP_URL: "https://api.diffapp.link/api/v1"
 {{- end }}

@@ -47,6 +47,7 @@
     "bootstrap": "4.6.0",
     "classnames": "2.2.6",
     "cropperjs": "^1.5.12",
+    "dotenv": "^16.0.0",
     "emoji-mart": "3.0.1",
     "hex-to-rgba": "^2.0.1",
     "humanize-duration": "^3.27.1",
