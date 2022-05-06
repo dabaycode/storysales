@@ -27,7 +27,7 @@ spec:
         - name: nginx
           image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"
           imagePullPolicy: {{ .Values.image.pullPolicy }}
-          command: "env > .env"
+          command: ["/bin/sh", "env", ">", ".env"]
           ports:
             - name: http
               containerPort: 8080
