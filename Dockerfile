@@ -8,7 +8,7 @@ RUN npm install
 
 COPY ./ /app/
 
-RUN env > .env && npm run build
+RUN npm run build
 
 FROM nginx:1.18.0-alpine
 COPY --from=build-stage /app/build/ /usr/share/nginx/html
