@@ -13,7 +13,7 @@ export const ResetPasswordPage: React.FC = () => {
   const dispatch = useAppDispatch();
 
   const handleSubmit: FormSubmitHandler = (data) => {
-    fetch(`${process.env.REACT_APP_API_URL}/auth/reset-password`, {
+    fetch(`/auth/reset-password`, {
       method: 'post',
       body: JSON.stringify(data)
     })
