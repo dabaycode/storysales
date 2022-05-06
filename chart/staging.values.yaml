@@ -49,7 +49,7 @@ certbot:
   secret: storysdk-react-staging-tls
 
 nodeSelector:
-  environment: production
+  environment: staging
 
 resources: 
   limits:

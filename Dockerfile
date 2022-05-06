@@ -8,7 +8,6 @@ RUN npm install
 
 COPY ./ /app/
 
-RUN env > .env
 RUN npm run build
 
 FROM nginx:1.18.0-alpine
