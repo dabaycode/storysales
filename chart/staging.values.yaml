@@ -1,4 +1,4 @@
-replicaCount: 3
+replicaCount: 1
 
 name: storysdk-react
 
@@ -49,7 +49,7 @@ certbot:
   secret: storysdk-react-staging-tls
 
 nodeSelector:
-  environment: staging
+  environment: production
 
 resources: 
   limits:
