@@ -60,7 +60,7 @@ export const EditorHeader = () => {
 
   const preSave = (stories: any) => {
     dispatch(storiesSlice.actions.setSavingStatus('saving'));
-    dispatch(storiesSlice.actions.setGlobalSavingStatus('saving'));
+    dispatch(storiesSlice.actions.setStoriesSavingStatus('saving'));
     const storiesArr = Object.values(stories);
     let currentStoryIndex = 0;
 
@@ -180,13 +180,13 @@ export const EditorHeader = () => {
             color="accent"
             disabled={
               ['saving', 'saved'].includes(state.savingStatus) ||
-              ['saving'].includes(state.globalSavingStatus)
+              ['saving'].includes(state.storiesSavingStatus)
             }
             icon="save-fresh"
             iconVariant="icons"
             onClick={handleSave}
           >
-            {state.globalSavingStatus === 'saving' ? t('form.saving') : t('form.save')}
+            {state.storiesSavingStatus === 'saving' ? t('form.saving') : t('form.save')}
           </HeaderButton>
         </div>
       </div>
