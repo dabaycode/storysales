@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useMemo, useRef } from 'react';
 import block from 'bem-cn';
 import SimpleBar from 'simplebar-react';
 import './SettingsFontSelector.scss';
@@ -6,6 +6,7 @@ import { fetchInstallFont, storiesSlice } from '@features';
 import { RootState, useAppDispatch } from '@store';
 import { useSelector } from 'react-redux';
 import { FONT_FAMILIES } from '@features/stories/editorSettings/constants';
+import { useTranslation } from 'react-i18next';
 import { Icon } from '@components';
 import { useVisible } from '@hooks';
 
@@ -94,16 +95,34 @@ export const SettingsFontSelector: React.FC<Props> = (props) => {
     setSearchInputFocus(false);
   };
 
+  const { t } = useTranslation();
+
+  const menuRef = useRef<HTMLDivElement>(null);
+
+  const getMenuOffsetTop = () => {
+    const HEADER_SIZE_PX = 80;
+
+    if (menuRef.current) {
+      return menuRef.current.getBoundingClientRect().y - HEADER_SIZE_PX;
+    }
+
+    return 0;
+  };
+
   return (
     <div className={b()} ref={ref}>
       <button className={b('control')} onClick={handleToggle}>
         <span className={b('title')}>{selectedTitle}</span>
         <Icon className={b('chevron').toString()} name="chevron-down-fresh" variant="icons" />
       </button>
-      <div className={b('menu', { open: isVisible })}>
+      <div
+        className={b('menu', { open: isVisible })}
+        ref={menuRef}
+        style={{ top: `-${getMenuOffsetTop()}px` }}
+      >
         <input
           className={b('input')}
-          placeholder="Search.."
+          placeholder={t('form.search')}
           type="text"
           value={searchQuery}
           onBlur={handleBlur}

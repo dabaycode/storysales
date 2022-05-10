@@ -1,4 +1,4 @@
-import React, { useCallback, useMemo, useState, useEffect, useRef } from 'react';
+import React, { useCallback, useMemo, useEffect } from 'react';
 import { SettingsBox, ColorPicker, DropIcon, FontSizeIcon } from '@modules';
 import { TextWidgetParamsType } from '@modules/EditorModule/widgets/TextWidget/_types';
 import { WidgetPositionType } from '@features';

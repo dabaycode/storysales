@@ -19,7 +19,7 @@ const initialState: StoriesState = {
   savingStatus: 'saved',
   creatingStatus: 'created',
   readyToSave: false,
-  globalSavingStatus: 'saved'
+  storiesSavingStatus: 'notsaved'
 };
 
 export const storiesSlice = createSlice({
@@ -52,8 +52,8 @@ export const storiesSlice = createSlice({
     setSavingStatus(state, action: PayloadAction<StoriesState['savingStatus']>) {
       state.savingStatus = action.payload;
     },
-    setGlobalSavingStatus(state, action: PayloadAction<StoriesState['globalSavingStatus']>) {
-      state.globalSavingStatus = action.payload;
+    setStoriesSavingStatus(state, action: PayloadAction<StoriesState['storiesSavingStatus']>) {
+      state.storiesSavingStatus = action.payload;
     },
     setCreatingStatus(state, action: PayloadAction<StoriesState['creatingStatus']>) {
       state.creatingStatus = action.payload;
@@ -427,7 +427,7 @@ export const fetchSaveStories = createAsyncThunk(
   'stories/fetchSaveStories',
   async (params: { appId: string; groupId: string; stories: Story[] }, { dispatch, getState }) => {
     dispatch(storiesSlice.actions.setSavingStatus('saving'));
-    dispatch(storiesSlice.actions.setGlobalSavingStatus('saving'));
+    dispatch(storiesSlice.actions.setStoriesSavingStatus('saving'));
 
     const state = getState() as any;
     const currentLocale = state.appManager.currentLocale;
@@ -436,7 +436,17 @@ export const fetchSaveStories = createAsyncThunk(
       params.stories.map((story) => API.stories.update({ ...params, story, currentLocale }))
     );
 
-    dispatch(storiesSlice.actions.setGlobalSavingStatus('saved'));
+    dispatch(storiesSlice.actions.setStoriesSavingStatus('saved'));
     dispatch(storiesSlice.actions.setSavingStatus('saved'));
+
+    dispatch(storiesSlice.actions.setReadyToSave(false));
+
+    dispatch(
+      informSlice.actions.addMessage({
+        type: 'success',
+        // @ts-ignore
+        text: i18n.t('notification.stories.saved')
+      })
+    );
   }
 );
