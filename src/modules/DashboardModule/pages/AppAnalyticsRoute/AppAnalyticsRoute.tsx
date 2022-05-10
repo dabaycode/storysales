@@ -6,6 +6,7 @@ import { storiesAnalyticsGroupSlice } from '@features';
 import { useSelector } from 'react-redux';
 import Skeleton from 'react-loading-skeleton';
 import { DateTime } from 'luxon';
+import { useTranslation } from 'react-i18next';
 import { Tabs, TabType } from '@components';
 import { FreshDatepicker } from '@components/fresh';
 import './AppAnalyticsRoute.scss';
@@ -30,6 +31,8 @@ export const AppAnalyticsRoute: React.FunctionComponent<Props> = (props) => {
   const groups = useSelector((store: RootState) => store.groupsAnalytic.data);
   const app = useSelector((store: RootState) => store.appManager);
 
+  const { t } = useTranslation();
+
   const [isFromChoosen, setIsFromChoosen] = useState<boolean>(false);
 
   const [range, setRange] = useState<RangeType>({
@@ -51,13 +54,13 @@ export const AppAnalyticsRoute: React.FunctionComponent<Props> = (props) => {
     () => [
       {
         id: 'StoryGroupsAnalitycsTab',
-        title: 'Story groups',
+        title: t('dashboard.analitycs.storyGroup'),
         component: StoryGroupsTab,
         onClick: handleStoryGroupsAnalitycsTabClick
       },
       {
         id: 'InteractionsAnalitycsTab',
-        title: 'Interactions',
+        title: t('dashboard.analitycs.interactions'),
         component: InteractionsTab,
         onClick: handleInteractionsAnalitycsTabClick
       }

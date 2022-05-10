@@ -4,6 +4,7 @@ import { FormSubmitHandler } from 'redux-form';
 import { useHistory } from 'react-router-dom';
 import { ResetPasswordForm } from '@forms';
 import { informSlice } from '@features';
+import { useTranslation } from 'react-i18next';
 import { AuthLayout } from '@layouts';
 import { useAppDispatch } from '../../../store';
 import { FooterLinks } from '../_components';
@@ -11,6 +12,8 @@ import { FooterLinks } from '../_components';
 export const ResetPasswordPage: React.FC = () => {
   const history = useHistory();
   const dispatch = useAppDispatch();
+
+  const { t } = useTranslation();
 
   const handleSubmit: FormSubmitHandler = (data) => {
     fetch(`${process.env.REACT_APP_API_URL}/auth/reset-password`, {
@@ -25,7 +28,7 @@ export const ResetPasswordPage: React.FC = () => {
           dispatch(
             informSlice.actions.addMessage({
               type: 'error',
-              text: 'Something went wrong'
+              text: t('errors.somethingWentWrong')
             })
           );
         }
@@ -39,15 +42,15 @@ export const ResetPasswordPage: React.FC = () => {
           <FooterLinks
             links={[
               {
-                title: 'Sign In',
+                title: t('auth.signIn'),
                 href: '/'
               },
               {
-                title: 'Sign Up',
+                title: t('auth.signUp'),
                 href: '/signup'
               },
               {
-                title: 'Help',
+                title: t('auth.help'),
                 href: 'https://docs.storysdk.com/'
               }
             ]}
@@ -55,7 +58,7 @@ export const ResetPasswordPage: React.FC = () => {
         </>
       }
       template="form"
-      title="Reset Password"
+      title={t('auth.resetPassword')}
     >
       <ResetPasswordForm onSubmit={handleSubmit} />
     </AuthLayout>

@@ -3,6 +3,7 @@ import { Link, useHistory } from 'react-router-dom';
 import block from 'bem-cn';
 import cn from 'classnames';
 import { LocaleSelector } from '@features';
+import { useTranslation } from 'react-i18next';
 import {
   Logo,
   IconSelectArrowFresh,
@@ -31,6 +32,8 @@ export const Header: React.FunctionComponent<Props> = (props) => {
     localStorage.removeItem('auth');
     history.push('/');
   };
+
+  const { t } = useTranslation();
 
   return (
     <header className={b()}>
@@ -66,7 +69,7 @@ export const Header: React.FunctionComponent<Props> = (props) => {
             <div className={cn('SelectDropdown', `${b('authControlDropdown')}`)}>
               <Link className={b('authControlDropdownItem')} to="/account/settings">
                 <IconDashboardSettings className={b('authControlDropdownItemIcon')} />
-                Settings
+                {t('nav.settings')}
               </Link>
               <div
                 className={b('authControlDropdownItem')}
@@ -76,7 +79,7 @@ export const Header: React.FunctionComponent<Props> = (props) => {
                 onKeyDown={handleLogout}
               >
                 <IconLogout className={b('authControlDropdownItemIcon')} />
-                Logout
+                {t('nav.logout')}
               </div>
             </div>
           </Drop>

@@ -6,6 +6,7 @@ import { RootState, useAppDispatch } from '@store';
 import { storiesSlice, GroupSelector, LocaleSelector, fetchSaveStories } from '@features';
 import { API } from '@services';
 import { CustomGroupControl } from '@storysdk/react';
+import { useTranslation } from 'react-i18next';
 import { asyncForEach } from '@utils';
 import { getTextWidgetLayout } from '../../../../utils/index';
 import HeaderButton from './_components/HeaderButton/HeaderButton';
@@ -27,6 +28,8 @@ export const EditorHeader = () => {
   const [isSaveOpen, setIsSaveOpen] = useState<boolean>(false);
   const [isPreviewOpen, setIsPreviewOpen] = useState<boolean>(false);
   const dashboardURL = useMemo(() => `/dashboard/${appId}/stories/${groupId}`, [appId, groupId]);
+
+  const { t } = useTranslation();
 
   const handleGoBack = () => {
     if (state.savingStatus === 'saved') {
@@ -57,6 +60,7 @@ export const EditorHeader = () => {
 
   const preSave = (stories: any) => {
     dispatch(storiesSlice.actions.setSavingStatus('saving'));
+    dispatch(storiesSlice.actions.setGlobalSavingStatus('saving'));
     const storiesArr = Object.values(stories);
     let currentStoryIndex = 0;
 
@@ -136,7 +140,7 @@ export const EditorHeader = () => {
             iconVariant="editor"
             onClick={handleGoBack}
           >
-            Back
+            {t('editor.header.back')}
           </HeaderButton>
           <LocaleSelector />
         </div>
@@ -167,19 +171,22 @@ export const EditorHeader = () => {
               isShowing={isPreviewOpen}
             >
               <HeaderButton color="primary" icon="play" onClick={() => setIsPreviewOpen(true)}>
-                Preview
+                {t('editor.header.preview')}
               </HeaderButton>
             </CustomGroupControl>
           ) : null}
 
           <HeaderButton
             color="accent"
-            disabled={['saving', 'saved'].includes(state.savingStatus)}
+            disabled={
+              ['saving', 'saved'].includes(state.savingStatus) ||
+              ['saving'].includes(state.globalSavingStatus)
+            }
             icon="save-fresh"
             iconVariant="icons"
             onClick={handleSave}
           >
-            Save
+            {state.globalSavingStatus === 'saving' ? t('form.saving') : t('form.save')}
           </HeaderButton>
         </div>
       </div>

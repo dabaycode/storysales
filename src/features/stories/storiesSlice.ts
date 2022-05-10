@@ -3,6 +3,7 @@ import { API } from '@services';
 import { StoryStatus, informSlice } from '@features';
 import { BackgroundType } from '@modules';
 import { RootState } from '@store';
+import i18n from '../../i18n/i18n';
 import { StoriesState, Story, BackgroundBlob } from './types';
 
 const initialState: StoriesState = {
@@ -17,7 +18,8 @@ const initialState: StoriesState = {
   status: 'idle',
   savingStatus: 'saved',
   creatingStatus: 'created',
-  readyToSave: false
+  readyToSave: false,
+  globalSavingStatus: 'saved'
 };
 
 export const storiesSlice = createSlice({
@@ -49,6 +51,9 @@ export const storiesSlice = createSlice({
     },
     setSavingStatus(state, action: PayloadAction<StoriesState['savingStatus']>) {
       state.savingStatus = action.payload;
+    },
+    setGlobalSavingStatus(state, action: PayloadAction<StoriesState['globalSavingStatus']>) {
+      state.globalSavingStatus = action.payload;
     },
     setCreatingStatus(state, action: PayloadAction<StoriesState['creatingStatus']>) {
       state.creatingStatus = action.payload;
@@ -227,7 +232,7 @@ export const fetchUpdateStoryBackground = createAsyncThunk(
       dispatch(
         informSlice.actions.addMessage({
           type: 'error',
-          text: 'An error has occurred. The file has not been uploaded.'
+          text: i18n.t('notification.files.uploadeError')
         })
       );
     }
@@ -274,7 +279,7 @@ export const fetchUpdateStoryWidgetBackground = createAsyncThunk(
       dispatch(
         informSlice.actions.addMessage({
           type: 'error',
-          text: 'An error has occurred. The file has not been uploaded.'
+          text: i18n.t('notification.files.uploadeError')
         })
       );
     }
@@ -335,14 +340,14 @@ export const fetchRemoveStory = createAsyncThunk(
       dispatch(
         informSlice.actions.addMessage({
           type: 'success',
-          text: 'The story has been removed.'
+          text: i18n.t('notification.stories.removed')
         })
       );
     } else {
       dispatch(
         informSlice.actions.addMessage({
           type: 'error',
-          text: 'An error has occurred. The story has not been deleted.'
+          text: i18n.t('notification.stories.removeError')
         })
       );
     }
@@ -386,7 +391,7 @@ export const fetchUpdateStoryStatus = createAsyncThunk<
         dispatch(
           informSlice.actions.addMessage({
             type: 'success',
-            text: 'The story has been published.'
+            text: i18n.t('notification.stories.published')
           })
         );
         break;
@@ -394,7 +399,7 @@ export const fetchUpdateStoryStatus = createAsyncThunk<
         dispatch(
           informSlice.actions.addMessage({
             type: 'success',
-            text: 'The story has been removed to drafts.'
+            text: i18n.t('notification.stories.drafted')
           })
         );
         break;
@@ -403,7 +408,7 @@ export const fetchUpdateStoryStatus = createAsyncThunk<
         dispatch(
           informSlice.actions.addMessage({
             type: 'success',
-            text: 'The story has been archived.'
+            text: i18n.t('notification.stories.archived')
           })
         );
         break;
@@ -412,7 +417,7 @@ export const fetchUpdateStoryStatus = createAsyncThunk<
     dispatch(
       informSlice.actions.addMessage({
         type: 'error',
-        text: 'An error has occurred. The story has not been updated.'
+        text: i18n.t('notification.stories.updateError')
       })
     );
   }
@@ -422,6 +427,7 @@ export const fetchSaveStories = createAsyncThunk(
   'stories/fetchSaveStories',
   async (params: { appId: string; groupId: string; stories: Story[] }, { dispatch, getState }) => {
     dispatch(storiesSlice.actions.setSavingStatus('saving'));
+    dispatch(storiesSlice.actions.setGlobalSavingStatus('saving'));
 
     const state = getState() as any;
     const currentLocale = state.appManager.currentLocale;
@@ -430,6 +436,7 @@ export const fetchSaveStories = createAsyncThunk(
       params.stories.map((story) => API.stories.update({ ...params, story, currentLocale }))
     );
 
+    dispatch(storiesSlice.actions.setGlobalSavingStatus('saved'));
     dispatch(storiesSlice.actions.setSavingStatus('saved'));
   }
 );

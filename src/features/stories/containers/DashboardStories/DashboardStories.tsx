@@ -7,6 +7,7 @@ import { RootState, useAppDispatch } from '@store';
 import { DateTime } from 'luxon';
 import Skeleton from 'react-loading-skeleton';
 import { StoryStatus } from '@features/stories/types';
+import { useTranslation } from 'react-i18next';
 import { Icon } from '@components';
 import AddStory from '../AddStory/AddStory';
 import StoryPreview from '../../components/StoryPreview/StoryPreview';
@@ -28,6 +29,8 @@ export const DashboardStories: React.FunctionComponent<PropsType> = ({ isLoading
   const stories = useSelector((store: RootState) => store.stories.stories);
   const filter = useSelector((state: RootState) => state.stories.filter);
   const { appId, groupId } = useParams<{ appId: string; groupId: string }>();
+
+  const { t } = useTranslation();
 
   const handleRemove = (storyId: string) => () => {
     const story = stories[storyId];
@@ -89,14 +92,14 @@ export const DashboardStories: React.FunctionComponent<PropsType> = ({ isLoading
                     {(filter === StoryStatus.DRAFT || filter === StoryStatus.INACTIVE) && (
                       <button className={b('btn')} onClick={handlePublish(story.id)}>
                         <Icon className={b('btn-icon').toString()} name="publish" />
-                        Publish
+                        {t('dashboard.stories.publish')}
                       </button>
                     )}
 
                     {(filter === StoryStatus.ACTIVE || filter === StoryStatus.INACTIVE) && (
                       <button className={b('btn')} onClick={handleDePublish(story.id)}>
                         <Icon className={b('btn-icon').toString()} name="archive" />
-                        Remove to draft
+                        {t('dashboard.stories.removeToDraft')}
                       </button>
                     )}
 
@@ -108,7 +111,7 @@ export const DashboardStories: React.FunctionComponent<PropsType> = ({ isLoading
                       }}
                     >
                       <Icon className={b('btn-icon').toString()} name="edit-fresh" />
-                      Open in editor
+                      {t('dashboard.stories.openInEditor')}
                     </Link>
                   </div>
 

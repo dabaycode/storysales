@@ -17,6 +17,7 @@ import { WidgetPositionType, WidgetPositionLimitsType } from '@features';
 import { FONT_STYLES, FONT_SIZE_LIMITS } from '@features/stories/editorSettings/constants';
 import { getChangedOpacityColor, getOpacityFromColor } from '@modules/EditorModule/utils';
 import { SettingsFontSelector } from '@features/stories/editorSettings/components/SettingsFontSelector/SettingsFontSelector';
+import { useTranslation } from 'react-i18next';
 import { Icon, IconResize } from '@components';
 import { useElementSize } from '@hooks';
 import { ClickMeWidgetParamsType } from '../../_types';
@@ -35,6 +36,8 @@ export const ClickMeWidgetSettings = React.memo((props: ClickMeWidgetSettingsPro
   const { id, params, position, positionLimits, onChange, onChangePosition } = props;
 
   const elementSize = useElementSize(id, position);
+
+  const { t } = useTranslation();
 
   const handleChangeIcon = useCallback(() => {
     onChange({ ...params, hasIcon: !params.hasIcon });
@@ -120,7 +123,7 @@ export const ClickMeWidgetSettings = React.memo((props: ClickMeWidgetSettingsPro
 
   return (
     <>
-      <SettingsBox.Group title="Position">
+      <SettingsBox.Group title={t('editor.position')}>
         <SettingsBox.Field>
           <ControlGroup>
             <SettingsInput
@@ -178,7 +181,7 @@ export const ClickMeWidgetSettings = React.memo((props: ClickMeWidgetSettingsPro
         </SettingsBox.Field>
       </SettingsBox.Group>
 
-      <SettingsBox.Group title="Button color">
+      <SettingsBox.Group title={t('editor.buttonColor')}>
         <ControlGroup sub>
           <ColorPicker value={params.backgroundColor} onChange={handleChange('backgroundColor')} />
           <SettingsInput
@@ -191,7 +194,7 @@ export const ClickMeWidgetSettings = React.memo((props: ClickMeWidgetSettingsPro
         </ControlGroup>
       </SettingsBox.Group>
 
-      <SettingsBox.Group title="Button text">
+      <SettingsBox.Group title={t('editor.buttonText')}>
         <SettingsInputText
           name="text"
           value={params.text}
@@ -199,7 +202,7 @@ export const ClickMeWidgetSettings = React.memo((props: ClickMeWidgetSettingsPro
         />
       </SettingsBox.Group>
 
-      <SettingsBox.Group title="Text">
+      <SettingsBox.Group title={t('editor.text')}>
         <SettingsBox.Field>
           <SettingsFontSelector value={params.fontFamily} onChange={handleChange('fontFamily')} />
         </SettingsBox.Field>
@@ -236,7 +239,7 @@ export const ClickMeWidgetSettings = React.memo((props: ClickMeWidgetSettingsPro
 
       <SettingsBox.SwitchableGroup
         isChecked={params.hasBorder}
-        title="Border"
+        title={t('editor.border')}
         onToggle={handleChangeBorder}
       >
         <SettingsBox.Field>
@@ -267,7 +270,7 @@ export const ClickMeWidgetSettings = React.memo((props: ClickMeWidgetSettingsPro
 
       <SettingsBox.SwitchableGroup
         isChecked={params.hasIcon}
-        title="Icon"
+        title={t('editor.icon')}
         onToggle={handleChangeIcon}
       >
         <ControlGroup>
@@ -287,11 +290,11 @@ export const ClickMeWidgetSettings = React.memo((props: ClickMeWidgetSettingsPro
         {/* <MaterialIconsPicker value={params.icon} onChange={handleChange('icon')} /> */}
       </SettingsBox.SwitchableGroup>
 
-      <SettingsBox.Group title="Link">
+      <SettingsBox.Group title={t('editor.link')}>
         <SettingsInputText
           icon="url"
           name="url"
-          placeholder="Swipe up URL"
+          placeholder={t('editor.swipeUpPlaceholder')}
           value={params.url}
           onChange={(fieldName, value) => handleChange(fieldName)(value)}
         />

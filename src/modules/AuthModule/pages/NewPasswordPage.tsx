@@ -1,17 +1,20 @@
 import React from 'react';
 // eslint-disable-next-line import/named
 import { FormSubmitHandler } from 'redux-form';
-import { useHistory, Link } from 'react-router-dom';
+import { useHistory } from 'react-router-dom';
 import { NewPasswordForm } from '@forms';
 import { informSlice } from '@features';
+import { useTranslation } from 'react-i18next';
 import { Auth } from '@utils';
 import { AuthLayout } from '@layouts';
-import { RootState, useAppDispatch } from '../../../store';
+import { useAppDispatch } from '../../../store';
 import { FooterLinks } from '../_components';
 
 export const NewPasswordPage: React.FC = () => {
   const history = useHistory();
   const dispatch = useAppDispatch();
+
+  const { t } = useTranslation();
 
   const handleSubmit: FormSubmitHandler = (data) => {
     fetch(`${process.env.REACT_APP_API_URL}/auth/new-password`, {
@@ -27,7 +30,7 @@ export const NewPasswordPage: React.FC = () => {
           dispatch(
             informSlice.actions.addMessage({
               type: 'error',
-              text: 'Something went wrong'
+              text: t('errors.somethingWentWrongs')
             })
           );
         }
@@ -41,15 +44,15 @@ export const NewPasswordPage: React.FC = () => {
           <FooterLinks
             links={[
               {
-                title: 'Sign In',
+                title: t('auth.signIn'),
                 href: '/'
               },
               {
-                title: 'Sign Up',
+                title: t('auth.signUp'),
                 href: '/signup'
               },
               {
-                title: 'Help',
+                title: t('auth.help'),
                 href: 'https://docs.storysdk.com/'
               }
             ]}
@@ -57,7 +60,7 @@ export const NewPasswordPage: React.FC = () => {
         </>
       }
       template="form"
-      title="New Password"
+      title={t('auth.newPassword')}
     >
       <NewPasswordForm onSubmit={handleSubmit} />
     </AuthLayout>

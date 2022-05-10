@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect, useMemo, useRef } from 'react';
 import { FormGroup } from 'reactstrap';
 import { DateTime } from 'luxon';
+import { useTranslation } from 'react-i18next';
 import { IconCalendarFresh } from '@components';
 import { FreshInput, FreshCalendar } from '@components/fresh';
 import './FreshDatepicker.scss';
@@ -48,6 +49,8 @@ export const FreshDatepicker = ({
 
   const { ref, isVisible, setIsVisible } = useVisible(false);
 
+  const { t } = useTranslation();
+
   useEffect(() => {
     if (handleOpen) {
       handleOpen(isVisible);
@@ -75,11 +78,11 @@ export const FreshDatepicker = ({
         )} - ${DateTime.fromSeconds(rangeVal.to).toFormat('dd MMM y')}`;
       }
     } else {
-      formatedValue = 'Without date';
+      formatedValue = t('form.withoutDate');
     }
 
     return formatedValue;
-  }, [value, type]);
+  }, [value, type, t]);
 
   useEffect(() => {
     document.addEventListener('click', handleOutsideClick);
@@ -117,7 +120,7 @@ export const FreshDatepicker = ({
         <div className={`${CLASS_NAME}__input ${CLASS_NAME}__input_${type}`} ref={inputRef}>
           <FreshInput
             iconClassName={`${CLASS_NAME}__icon ${
-              inputValue !== 'Without date' ? `${CLASS_NAME}__icon_pink` : ''
+              inputValue !== t('form.withoutDate') ? `${CLASS_NAME}__icon_pink` : ''
             }`}
             rightIcon={IconCalendarFresh}
             type="text"

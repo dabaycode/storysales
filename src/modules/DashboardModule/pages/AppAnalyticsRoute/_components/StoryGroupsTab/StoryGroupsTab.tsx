@@ -6,6 +6,7 @@ import { fetchGroupsAnalytic } from '@features';
 import { RootState, useAppDispatch } from '@store';
 import Skeleton from 'react-loading-skeleton';
 import { Link, useParams } from 'react-router-dom';
+import { t } from 'i18next';
 import { shortEnglishHumanizer } from '@utils';
 
 const b = block('StoryGroupsTab');
@@ -111,26 +112,36 @@ export const StoryGroupsTab = () => {
             <div className={b('table')}>
               <div className={b('tableHeader')}>
                 <div className={b('tableCol', { first: true, head: true })}>
-                  <p className={b('tableText', { bold: true })}>Story groups</p>
+                  <p className={b('tableText', { bold: true })}>
+                    {t('dashboard.analitycs.groups.title')}
+                  </p>
                 </div>
                 <div className={b('tableCol', { head: true })}>
-                  <p className={b('tableText', { bold: true })}>Open</p>
+                  <p className={b('tableText', { bold: true })}>
+                    {t('dashboard.analitycs.groups.open')}
+                  </p>
                 </div>
                 <div className={b('tableCol', { head: true })}>
-                  <p className={b('tableText', { bold: true })}>Impression</p>
+                  <p className={b('tableText', { bold: true })}>
+                    {t('dashboard.analitycs.groups.impression')}
+                  </p>
                 </div>
                 <div className={b('tableCol', { head: true })}>
-                  <p className={b('tableText', { bold: true })}>Duration</p>
+                  <p className={b('tableText', { bold: true })}>
+                    {t('dashboard.analitycs.groups.duration')}
+                  </p>
                 </div>
                 <div className={b('tableCol', { head: true })}>
-                  <p className={b('tableText', { bold: true })}>Clicks</p>
+                  <p className={b('tableText', { bold: true })}>
+                    {t('dashboard.analitycs.groups.clicks')}
+                  </p>
                 </div>
               </div>
 
               <div className={b('tableContent')}>{groups.map((item) => renderGroup(item))}</div>
             </div>
           ) : (
-            <p>No groups. No data.</p>
+            <p>{t('dashboard.analitycs.groups.noData')}</p>
           )}
         </>
       )}

@@ -2,6 +2,7 @@ import React from 'react';
 import block from 'bem-cn';
 import { Icon } from '@components';
 import { EditorEmojiTab, EditorSimpleTab, EditorWidgetsTab } from './_components';
+
 import './EditorSidebar.scss';
 
 const b = block('EditorSidebar');

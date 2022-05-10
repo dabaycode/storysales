@@ -6,6 +6,7 @@ import { useSelector } from 'react-redux';
 import { RootState, useAppDispatch } from '@store';
 import { useParams } from 'react-router-dom';
 import SimpleBar from 'simplebar-react';
+import { useTranslation } from 'react-i18next';
 import { storiesSlice, fetchGetStories } from '../../storiesSlice';
 import AddStory from '../AddStory/AddStory';
 import StoryEditor from '../StoryEditor/StoryEditor';
@@ -18,6 +19,8 @@ const b = block('EditorStories');
 export const EditorStories: React.FC = () => {
   const dispatch = useAppDispatch();
   const stories = useSelector((store: RootState) => store.stories.stories);
+
+  const { t } = useTranslation();
 
   const state = useSelector((store: RootState) => store.stories);
   const selectedStory = useSelector((store: RootState) => store.stories.editor.selectedStory);
@@ -113,7 +116,9 @@ export const EditorStories: React.FC = () => {
     <section className={b()} onClick={handleEditorClick}>
       <div className={b('titleContainer')}>
         <p className={b('title')}>{currentGroup?.title}</p>
-        <span className={b('counter')}>{Object.values(stories).length} stories</span>
+        <span className={b('counter')}>
+          {Object.values(stories).length} {t('editor.stories')}
+        </span>
       </div>
 
       <SimpleBar

@@ -13,6 +13,7 @@ import {
 import { FONT_STYLES, FONT_SIZE_LIMITS } from '@features/stories/editorSettings/constants';
 import { getChangedOpacityColor, getOpacityFromColor } from '@modules/EditorModule/utils';
 import { SettingsFontSelector } from '@features/stories/editorSettings/components/SettingsFontSelector/SettingsFontSelector';
+import { useTranslation } from 'react-i18next';
 import { Icon } from '@components';
 import { useElementSize } from '@hooks';
 
@@ -28,6 +29,8 @@ export const TextWidgetSettings: React.FC<Props> = (props) => {
   const { id, params, position, onChangePosition, onChange } = props;
 
   const elementSize = useElementSize(id, position);
+
+  const { t } = useTranslation();
 
   const handleChange = (field: string) => (value: any) => {
     onChange({
@@ -85,7 +88,7 @@ export const TextWidgetSettings: React.FC<Props> = (props) => {
 
   return (
     <>
-      <SettingsBox.Group title="Position">
+      <SettingsBox.Group title={t('editor.position')}>
         <SettingsBox.Field>
           <ControlGroup>
             <SettingsInput
@@ -125,7 +128,7 @@ export const TextWidgetSettings: React.FC<Props> = (props) => {
         </SettingsBox.Field>
         <SettingsBox.Field>
           <SettingsSlider
-            title="Opacity"
+            title={t('editor.opacity')}
             value={params.widgetOpacity}
             onChange={handleChange('widgetOpacity')}
           />
@@ -141,13 +144,13 @@ export const TextWidgetSettings: React.FC<Props> = (props) => {
         </SettingsBox.Field>
       </SettingsBox.Group>
 
-      <SettingsBox.Group title="Title">
+      <SettingsBox.Group title={t('editor.title')}>
         <SettingsBox.Field>
           <SettingsTextarea value={params.text} onChange={handleChange('text')} />
         </SettingsBox.Field>
       </SettingsBox.Group>
 
-      <SettingsBox.Group title="Text">
+      <SettingsBox.Group title={t('editor.text')}>
         <SettingsBox.Field>
           <SettingsFontSelector value={params.fontFamily} onChange={handleChange('fontFamily')} />
         </SettingsBox.Field>
@@ -187,7 +190,7 @@ export const TextWidgetSettings: React.FC<Props> = (props) => {
 
       <SettingsBox.SwitchableGroup
         isChecked={params.withFill}
-        title="Fill background"
+        title={t('editor.fillBackground')}
         onToggle={handleChangeFill}
       >
         <ControlGroup sub>

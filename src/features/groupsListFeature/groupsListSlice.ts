@@ -2,6 +2,7 @@ import { createAsyncThunk, createSlice, PayloadAction } from '@reduxjs/toolkit';
 import { API } from '@services';
 import { informSlice } from '@features';
 import { StoriesGroupBase } from '@features/storiesGroupFeature/types';
+import i18n from '../../i18n/i18n';
 
 interface State {
   groups: StoriesGroupBase[];
@@ -99,14 +100,14 @@ export const fetchDeleteGroup = createAsyncThunk(
       dispatch(
         informSlice.actions.addMessage({
           type: 'success',
-          text: 'The group has been deleted.'
+          text: i18n.t('notification.groups.deleted')
         })
       );
     } else {
       dispatch(
         informSlice.actions.addMessage({
           type: 'error',
-          text: 'An error has occurred. The group has not been deleted.'
+          text: i18n.t('notification.groups.deleteError')
         })
       );
     }
@@ -159,14 +160,14 @@ export const fetchUpdateGroup = createAsyncThunk(
         dispatch(
           informSlice.actions.addMessage({
             type: 'success',
-            text: 'The group has been updated.'
+            text: i18n.t('notification.groups.updated')
           })
         );
       } else {
         dispatch(
           informSlice.actions.addMessage({
             type: 'error',
-            text: 'An error has occurred. The group has not been updated.'
+            text: i18n.t('notification.groups.updateError')
           })
         );
       }

@@ -9,6 +9,7 @@ import {
   SettingsInput
 } from '@features/stories/editorSettings/components';
 import { WidgetPositionType, WidgetPositionLimitsType } from '@features';
+import { useTranslation } from 'react-i18next';
 import { Button, Icon } from '@components';
 import { Drop } from '@custom';
 import { useElementSize } from '@hooks';
@@ -34,6 +35,8 @@ export const SliderWidgetSettings = memo(
     onChange
   }: PropsType) => {
     const elementSize = useElementSize(id, position);
+
+    const { t } = useTranslation();
 
     const handleChangeText = useCallback(
       (value) => {
@@ -99,7 +102,7 @@ export const SliderWidgetSettings = memo(
 
     return (
       <>
-        <SettingsBox.Group title="Position">
+        <SettingsBox.Group title={t('editor.position')}>
           <SettingsBox.Field>
             <ControlGroup>
               <SettingsInput
@@ -149,11 +152,11 @@ export const SliderWidgetSettings = memo(
             />
           </SettingsBox.Field>
         </SettingsBox.Group>
-        <SettingsBox.Group title="Title">
+        <SettingsBox.Group title={t('editor.title')}>
           <SettingsTextarea value={text || ''} onChange={handleChangeText} />
         </SettingsBox.Group>
 
-        <SettingsBox.Group title="Emoji">
+        <SettingsBox.Group title={t('editor.emoji')}>
           <Drop
             control={
               <Button className="box-button1" color="black" iconName="xxx" onlyIcon>
@@ -166,7 +169,7 @@ export const SliderWidgetSettings = memo(
           </Drop>
         </SettingsBox.Group>
 
-        <SettingsBox.Group title="Themes">
+        <SettingsBox.Group title={t('editor.themes')}>
           <Drop
             control={<WidgetThemesColor color={color} hasDarkBackground />}
             handleOpen={handleDropOpen}

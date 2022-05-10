@@ -1,12 +1,9 @@
 import React, { useEffect, useState } from 'react';
 // eslint-disable-next-line import/named
-import { FormSubmitHandler } from 'redux-form';
 import { useHistory, Link } from 'react-router-dom';
-import axios from 'axios';
-import { SignInForm } from '@forms';
-import cn from 'classnames';
 import { useSelector } from 'react-redux';
 import { informSlice } from '@features';
+import { useTranslation } from 'react-i18next';
 import { AuthLayout } from '@layouts';
 import { AuthPageConfirmMessage } from '../_components/AuthPageConfirmMessage';
 import { RootState, useAppDispatch } from '../../../store';
@@ -17,6 +14,8 @@ export const ConfirmEmailPage: React.FunctionComponent = () => {
   const history = useHistory();
   const [isSending, setSending] = useState(false);
   const dispatch = useAppDispatch();
+
+  const { t } = useTranslation();
 
   useEffect(() => {
     if (localStorage.getItem('auth')) {
@@ -37,7 +36,7 @@ export const ConfirmEmailPage: React.FunctionComponent = () => {
           dispatch(
             informSlice.actions.addMessage({
               type: 'error',
-              text: 'Something went wrong'
+              text: t('errors.somethingWentWrong')
             })
           );
         }
@@ -53,11 +52,11 @@ export const ConfirmEmailPage: React.FunctionComponent = () => {
           <FooterLinks
             links={[
               {
-                title: 'Sign In',
+                title: t('auth.signIn'),
                 href: '/'
               },
               {
-                title: 'Help',
+                title: t('auth.help'),
                 href: 'https://docs.storysdk.com/'
               }
             ]}
@@ -65,7 +64,7 @@ export const ConfirmEmailPage: React.FunctionComponent = () => {
         </>
       }
       template="form"
-      title="Congratulations"
+      title={t('auth.congratulations')}
     >
       <AuthPageConfirmMessage
         email={userState.user.email as string}

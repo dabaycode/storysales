@@ -14,6 +14,7 @@ import {
 } from '@features/stories/editorSettings/constants';
 import { getChangedOpacityColor, getOpacityFromColor } from '@modules/EditorModule/utils';
 import { SettingsFontSelector } from '@features/stories/editorSettings/components/SettingsFontSelector/SettingsFontSelector';
+import { useTranslation } from 'react-i18next';
 import { Icon, IconResize } from '@components';
 import { useElementSize } from '@hooks';
 import { SwipeUpWidgetParamsType } from '../../_types';
@@ -31,6 +32,8 @@ type PropsType = {
 export const SwipeUpWidgetSettings = memo(
   ({ id, params, position, positionLimits, onChangePosition, onChange }: PropsType) => {
     const elementSize = useElementSize(id, position);
+
+    const { t } = useTranslation();
 
     const handleChange = (field: string) => (value: any) => {
       onChange({
@@ -74,7 +77,7 @@ export const SwipeUpWidgetSettings = memo(
 
     return (
       <>
-        <SettingsBox.Group title="Position">
+        <SettingsBox.Group title={t('editor.position')}>
           <SettingsBox.Field>
             <ControlGroup>
               <SettingsInput
@@ -124,7 +127,7 @@ export const SwipeUpWidgetSettings = memo(
             />
           </SettingsBox.Field>
         </SettingsBox.Group>
-        <SettingsBox.Group title="Text">
+        <SettingsBox.Group title={t('editor.text')}>
           <SettingsBox.Field>
             <SettingsFontSelector value={params.fontFamily} onChange={handleChange('fontFamily')} />
           </SettingsBox.Field>
@@ -159,7 +162,7 @@ export const SwipeUpWidgetSettings = memo(
           </SettingsBox.Field>
         </SettingsBox.Group>
 
-        <SettingsBox.Group title="Icon">
+        <SettingsBox.Group title={t('editor.icon')}>
           <ControlGroup>
             <MaterialIconsPicker type="group" value={params.icon} onChange={handleChange('icon')} />
             <SettingsInput
@@ -175,11 +178,11 @@ export const SwipeUpWidgetSettings = memo(
           </ControlGroup>
         </SettingsBox.Group>
 
-        <SettingsBox.Group title="Link">
+        <SettingsBox.Group title={t('editor.link')}>
           <SettingsInputText
             icon="url"
             name="url"
-            placeholder="Swipe up URL"
+            placeholder={t('editor.swipeUpPlaceholder')}
             value={params.url}
             onChange={(fieldName, value) => handleChange(fieldName)(value)}
           />

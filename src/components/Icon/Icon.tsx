@@ -75,7 +75,9 @@ import {
   IconSelectArrowFresh,
   IconResize,
   IconText3,
-  IconPlay
+  IconPlay,
+  IconFlagEn,
+  IconFlagEs
 } from './icons';
 
 const icons: any = {
@@ -133,7 +135,9 @@ const icons: any = {
 };
 
 const flagIcons: any = {
-  ru: IconFlagRu
+  ru: IconFlagRu,
+  en: IconFlagEn,
+  es: IconFlagEs
 };
 
 const editorIcons: any = {

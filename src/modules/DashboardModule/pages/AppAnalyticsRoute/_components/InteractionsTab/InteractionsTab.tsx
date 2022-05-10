@@ -16,6 +16,7 @@ import { StoryAnalitycsModal } from '@features/storiesAnalyticsFeature/container
 import Skeleton from 'react-loading-skeleton';
 import { DateTime } from 'luxon';
 import cn from 'classnames';
+import { useTranslation } from 'react-i18next';
 import { IconChartFresh } from '@components';
 
 const b = block('InteractionsTab');
@@ -37,6 +38,8 @@ export const InteractionsTab = () => {
   const groups = useSelector((store: RootState) => store.groupsList.groups);
   const groupStatus = useSelector((store: RootState) => store.groupsList.status);
   const range = useSelector((store: RootState) => store.storiesAnalyticsGroup.range);
+
+  const { t } = useTranslation();
 
   const [isMoreOpen, setMoreOpen] = useState<boolean>(false);
 
@@ -141,19 +144,27 @@ export const InteractionsTab = () => {
                         <div className={b('storyStat')}>
                           <div className={b('storyStatGeneral')}>
                             <div className={b('storyStatGeneralItem')}>
-                              <p className={b('storyStatGeneralItemTitle')}>Interactions</p>
+                              <p className={b('storyStatGeneralItemTitle')}>
+                                {t('dashboard.analitycs.interactions')}
+                              </p>
                               <p className={b('storyStatGeneralItemNumber')}>
                                 {story.statistic?.actions || 0}
                               </p>
-                              <p className={b('storyStatGeneralItemDesc')}>actions</p>
+                              <p className={b('storyStatGeneralItemDesc')}>
+                                {t('dashboard.analitycs.actions')}
+                              </p>
                             </div>
 
                             <div className={b('storyStatGeneralItem')}>
-                              <p className={b('storyStatGeneralItemTitle')}>Statistics</p>
+                              <p className={b('storyStatGeneralItemTitle')}>
+                                {t('dashboard.analitycs.statistics')}
+                              </p>
                               <p className={b('storyStatGeneralItemNumber')}>
                                 {story.statistic?.views || 0}
                               </p>
-                              <p className={b('storyStatGeneralItemDesc')}>views</p>
+                              <p className={b('storyStatGeneralItemDesc')}>
+                                {t('dashboard.analitycs.views')}
+                              </p>
                             </div>
                           </div>
 
@@ -163,7 +174,9 @@ export const InteractionsTab = () => {
                               onClick={() => handleMoreOpen(story.id)}
                             >
                               <IconChartFresh className={b('storyStatButtonIcon')} />
-                              <span className={b('storyStatButtonText')}>More</span>
+                              <span className={b('storyStatButtonText')}>
+                                {t('dashboard.analitycs.more')}
+                              </span>
                             </button>
                           </div>
                         </div>
@@ -193,7 +206,7 @@ export const InteractionsTab = () => {
             <div className={b('stories')}>
               <div className={cn(d('storyItem').toString(), b('storyItem').toString())}>
                 <div className={b('emptyStory')}>
-                  <p className={b('emptyStoryTitle')}>No stories. No data.</p>
+                  <p className={b('emptyStoryTitle')}>{t('dashboard.analitycs.groups.noData')}</p>
                 </div>
               </div>
             </div>

@@ -17,4 +17,14 @@
       text-decoration: none;
     }
   }
+
+  &__locales {
+    width: 100%;
+    height: 122px;
+  }
+
+  &__currentLocale {
+    display: flex;
+    align-items: center;
+  }
 }

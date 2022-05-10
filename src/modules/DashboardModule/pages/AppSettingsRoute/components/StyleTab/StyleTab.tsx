@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import block from 'bem-cn';
 import { useSelector } from 'react-redux';
+import { useTranslation } from 'react-i18next';
 import { IconSaveFresh, FilterControlGroup } from '@components';
 import { FreshButton } from '@components/fresh';
 import { RootState, useAppDispatch } from '../../../../../../store';
@@ -37,6 +38,8 @@ export const StyleTab = () => {
 
   const dispatch = useAppDispatch();
 
+  const { t } = useTranslation();
+
   const handleSubmit = (e: any) => {
     e.preventDefault();
 
@@ -68,12 +71,12 @@ export const StyleTab = () => {
   return (
     <>
       <div className={s('formHeader')}>
-        <h1 className={s('formHeaderTitle')}>Style for group stories</h1>
+        <h1 className={s('formHeaderTitle')}>{t('dashboard.apps.styles.title')}</h1>
 
         <FreshButton
           leftIcon={IconSaveFresh}
           size="md"
-          text="Save settings"
+          text={t('form.saveSettings')}
           type="button"
           onClick={handleSubmit}
         />
@@ -118,7 +121,7 @@ export const StyleTab = () => {
         </div>
       </div>
 
-      <p className={b('note')}>The style changes automatically. No app update required.</p>
+      <p className={b('note')}>{t('dashboard.apps.styles.desc')}</p>
     </>
   );
 };

@@ -1,8 +1,10 @@
 import React from 'react';
 import { Field, reduxForm } from 'redux-form';
 import block from 'bem-cn';
+import { useTranslation } from 'react-i18next';
 import { validators, renderLightField } from '@utils';
 import { FreshButton } from '@components/fresh';
+
 import './NewPasswordForm.scss';
 
 const b = block('NewPasswordForm');
@@ -12,23 +14,25 @@ export const NewPasswordForm = reduxForm({
 })((props) => {
   const { handleSubmit, submitting, invalid, pristine } = props;
 
+  const { t } = useTranslation();
+
   return (
     <form onSubmit={handleSubmit}>
       <Field
         autoComplete="off"
         component={renderLightField}
-        label="Code from email"
+        label={t('auth.codeFromEmail')}
         name="code"
-        placeholder="Enter code from email"
+        placeholder={t('auth.enterCodeFromEmail')}
         type="text"
         validate={[validators.required]}
       />
       <Field
         autoComplete="off"
         component={renderLightField}
-        label="New password"
+        label={t('auth.newPassword')}
         name="password"
-        placeholder="Enter new password"
+        placeholder={t('auth.newPasswordPlaceholder')}
         type="password"
         validate={[
           validators.required,
@@ -40,7 +44,7 @@ export const NewPasswordForm = reduxForm({
       <FreshButton
         className={b('btn').toString()}
         disabled={invalid || submitting || pristine}
-        text="Update Password"
+        text={t('auth.updatePassword')}
         type="submit"
       />
     </form>

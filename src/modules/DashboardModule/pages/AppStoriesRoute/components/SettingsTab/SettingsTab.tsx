@@ -9,6 +9,7 @@ import { CropProps } from '@features/storiesGroupFeature/types';
 import { DateTime } from 'luxon';
 import { fetchUpdateGroup, fetchDeleteGroup } from '@features/groupsListFeature/groupsListSlice';
 import { RootState, useAppDispatch } from '@store';
+import { useTranslation } from 'react-i18next';
 import {
   FreshButton,
   FreshDropArea,
@@ -56,6 +57,8 @@ export const SettingsTab: React.FunctionComponent = () => {
   const appState = useSelector((state: RootState) => state);
   const storiesGroup = appState.storiesGroup.data;
   const app = appState.appManager;
+
+  const { t } = useTranslation();
 
   useEffect(() => {
     if (storiesGroup) {
@@ -162,7 +165,7 @@ export const SettingsTab: React.FunctionComponent = () => {
             disabled={!formData.name}
             leftIcon={IconSaveFresh}
             size="md"
-            text="Save settings"
+            text={t('form.saveSettings')}
             type="submit"
           />
         </div>
@@ -175,12 +178,12 @@ export const SettingsTab: React.FunctionComponent = () => {
               handleFileChange={handleFileChange}
             />
             <div className={b('fieldGroup')}>
-              <p className={b('fieldLabel')}>Group Name</p>
+              <p className={b('fieldLabel')}>{t('dashboard.groups.groupName')}</p>
 
               <FreshInput
                 fieldName="name"
                 invalid={!formData.name}
-                placeholder="Group Name"
+                placeholder={t('dashboard.groups.groupName')}
                 type="text"
                 value={formData.name as string}
                 onChange={handleChangeName}
@@ -188,13 +191,13 @@ export const SettingsTab: React.FunctionComponent = () => {
             </div>
           </div>
 
-          <h2 className={b('subTitle')}>Display period</h2>
+          <h2 className={b('subTitle')}>{t('dashboard.groups.displayPeriod')}</h2>
 
           <div className={b('filedSet', { col: 'twoEqualDesc' })}>
             <FreshDatepicker
               className={b('datepicker')}
               id="StartDatePicker"
-              label="Start date"
+              label={t('dashboard.groups.startDate')}
               theme="light"
               value={
                 formData.startDate
@@ -209,21 +212,20 @@ export const SettingsTab: React.FunctionComponent = () => {
               canBeEmpty
               className={b('datepicker')}
               id="EndDatePicker"
-              label="End date"
+              label={t('dashboard.groups.endDate')}
               theme="light"
               value={formData.endDate ? DateTime.fromMillis(formData.endDate).toSeconds() : null}
               withTime
               onChange={(date) => handleChangeDate(date, 'endDate')}
             />
 
-            <p className={b('filedSetDesc')}>
-              Your story group will be live starting from the Start Date. If you wish to give a due
-              date for your group, you can give an End Date.
-            </p>
+            <p className={b('filedSetDesc')}>{t('dashboard.groups.dateDesc')}</p>
           </div>
 
           <div className={b('filedSet', { flex: 'between' })}>
-            <p className={b('fieldLabel', { noMargin: true })}>Published group</p>
+            <p className={b('fieldLabel', { noMargin: true })}>
+              {t('dashboard.groups.publishedGroup')}
+            </p>
 
             <FreshSwitchControl
               className={b('switch')}
@@ -239,7 +241,7 @@ export const SettingsTab: React.FunctionComponent = () => {
             onClick={() => setDeleteOpen(true)}
             onKeyDown={() => setDeleteOpen(true)}
           >
-            Delete group
+            {t('dashboard.groups.deleteGroup')}
           </a>
         </div>
       </form>

@@ -5,14 +5,17 @@ import { useHistory, Link } from 'react-router-dom';
 import axios from 'axios';
 import { SignInForm } from '@forms';
 import { userSlice, informSlice } from '@features';
+import { useTranslation } from 'react-i18next';
 import { AuthLayout } from '@layouts';
 import { Auth } from '@utils';
-import { RootState, useAppDispatch } from '../../../store';
+import { useAppDispatch } from '../../../store';
 import { FooterLinks } from '../_components';
 
 export const SignInPage: React.FunctionComponent = () => {
   const history = useHistory();
   const dispatch = useAppDispatch();
+
+  const { t } = useTranslation();
 
   if (localStorage.getItem('auth')) {
     history.push('/dashboard');
@@ -42,14 +45,14 @@ export const SignInPage: React.FunctionComponent = () => {
           dispatch(
             informSlice.actions.addMessage({
               type: 'error',
-              text: 'Invalid email or password'
+              text: t('errors.invalidEmailOrPassword')
             })
           );
         } else {
           dispatch(
             informSlice.actions.addMessage({
               type: 'error',
-              text: 'Something went wrong'
+              text: t('errors.somethingWentWrong')
             })
           );
         }
@@ -63,15 +66,15 @@ export const SignInPage: React.FunctionComponent = () => {
           <FooterLinks
             links={[
               {
-                title: 'Forget password',
+                title: t('auth.forgetPassword'),
                 href: '/auth/reset-password'
               },
               {
-                title: 'Sign Up',
+                title: t('auth.signUp'),
                 href: '/signup'
               },
               {
-                title: 'Help',
+                title: t('auth.help'),
                 href: 'https://docs.storysdk.com/'
               }
             ]}
@@ -79,7 +82,7 @@ export const SignInPage: React.FunctionComponent = () => {
         </>
       }
       template="form"
-      title="Welcome back"
+      title={t('auth.welcomeBack')}
     >
       <SignInForm onSubmit={handleSubmit} />
     </AuthLayout>

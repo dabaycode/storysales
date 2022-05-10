@@ -6,6 +6,7 @@ import { useSelector } from 'react-redux';
 import { DashboardStories, StoriesFilter, fetchStoriesGroup, storiesGroupSlice } from '@features';
 import { RootState, useAppDispatch } from '@store';
 import Skeleton from 'react-loading-skeleton';
+import { useTranslation } from 'react-i18next';
 import { IconEditFresh } from '@components';
 
 const b = block('StoriesTab');
@@ -17,6 +18,8 @@ export const StoriesTab: React.FunctionComponent = () => {
   const app = useSelector((store: RootState) => store.appManager);
 
   const storiesGroupState = useSelector((state: RootState) => state.storiesGroup);
+
+  const { t } = useTranslation();
 
   React.useEffect(() => {
     if (groupId) {
@@ -50,7 +53,7 @@ export const StoriesTab: React.FunctionComponent = () => {
       <div className={b()}>
         <div className={b('carousel')}>
           <div className={b('emptyStory')}>
-            <p className={b('emptyStoryTitle')}>Create a group to create stories.</p>
+            <p className={b('emptyStoryTitle')}>{t('dashboard.stories.noGroupText')}</p>
           </div>
         </div>
       </div>
@@ -62,7 +65,7 @@ export const StoriesTab: React.FunctionComponent = () => {
       <div className={b()}>
         <div className={b('carousel')}>
           <div className={b('emptyStory')}>
-            <p className={b('emptyStoryTitle')}>No stories. No data.</p>
+            <p className={b('emptyStoryTitle')}>{t('dashboard.stories.emptyText')}</p>
           </div>
         </div>
       </div>
@@ -83,7 +86,7 @@ export const StoriesTab: React.FunctionComponent = () => {
           <StoriesFilter className={b('filtersStories')} />
           <Link className={b('btn')} to={`/editor/${appId}/${groupId}`}>
             <IconEditFresh className={b('btnIcon')} />
-            <span>Open editor</span>
+            <span>{t('dashboard.stories.openEditor')}</span>
           </Link>
         </div>
         {/* <div className={b('lang')} /> */}

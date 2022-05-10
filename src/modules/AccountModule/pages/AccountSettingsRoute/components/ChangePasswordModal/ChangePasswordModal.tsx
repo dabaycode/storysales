@@ -1,8 +1,7 @@
-import React, { useState, useEffect } from 'react';
+import React from 'react';
 import block from 'bem-cn';
 import { NewPasswordForm } from '@forms';
-import { Button } from '@custom';
-import { Modal, ModalTitle } from '@components';
+import { useTranslation } from 'react-i18next';
 import { FreshModal, FreshModalTitle } from '@components/fresh';
 
 import './ChangePasswordModal.scss';
@@ -17,11 +16,12 @@ export const ChangePasswordModal: React.FunctionComponent<Props> = (props) => {
   const { isOpen, onClose, handleSubmitNewPasswordForm } = props;
 
   const b = block('DeleteGroupModal');
+  const { t } = useTranslation();
 
   return (
     <FreshModal isOpen={isOpen} onClose={onClose}>
       <div className={b()}>
-        <FreshModalTitle centered>Check your email and enter the code</FreshModalTitle>
+        <FreshModalTitle centered>{t('auth.chekEmailText')}</FreshModalTitle>
 
         <NewPasswordForm onSubmit={handleSubmitNewPasswordForm} />
       </div>

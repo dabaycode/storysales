@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import block from 'bem-cn';
 import { useParams } from 'react-router-dom';
 import { DateTime } from 'luxon';
+import { useTranslation } from 'react-i18next';
 import { FormGroup, FormLabel } from '@components';
 import {
   FreshModal,
@@ -40,6 +41,8 @@ export const CreateGroupModal: React.FunctionComponent<Props> = (props) => {
   const imageFiles = React.useRef<File[] | null>(null);
   const dispatch = useAppDispatch();
   const { appId } = useParams<{ appId: string }>();
+
+  const { t } = useTranslation();
 
   // region form
 
@@ -98,7 +101,7 @@ export const CreateGroupModal: React.FunctionComponent<Props> = (props) => {
     <>
       <FreshModal isOpen={isOpen} onClose={onClose}>
         <div className={b()}>
-          <FreshModalTitle>Add new story group</FreshModalTitle>
+          <FreshModalTitle>{t('dashboard.modals.addNewGroup.title')}</FreshModalTitle>
           <FreshDropArea
             className={`${b('dropArea')}`}
             currentImage={currentImage.dataUrl}
@@ -106,12 +109,12 @@ export const CreateGroupModal: React.FunctionComponent<Props> = (props) => {
           />
           <FormGroup>
             <FormLabel invalid={isInvalid} isBlack>
-              Group name
+              {t('dashboard.modals.addNewGroup.groupName')}
             </FormLabel>
             <FreshInput
               fieldName="name"
               invalid={isInvalid}
-              placeholder="Enter app name"
+              placeholder={t('dashboard.modals.addNewGroup.groupNamePlaceholder')}
               type="text"
               value={groupForm.name}
               onChange={handleChangeName}
@@ -120,7 +123,7 @@ export const CreateGroupModal: React.FunctionComponent<Props> = (props) => {
           <FreshButton
             className={b('btn')}
             disabled={buttonDisabled}
-            text="Add group"
+            text={t('dashboard.modals.addNewGroup.addBtn')}
             onClick={handleCreateGroup}
           />
         </div>

@@ -2,6 +2,7 @@ import React from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import block from 'bem-cn';
 import cn from 'classnames';
+import { useTranslation } from 'react-i18next';
 import './AppSideNav.scss';
 import {
   Logo,
@@ -23,6 +24,8 @@ export const AppSideNav: React.FunctionComponent<Props> = (props) => {
 
   const tab = location.pathname.split('/')[3];
 
+  const { t } = useTranslation();
+
   return (
     <nav className={cn(b(), className)}>
       <Link className={b('brand')} to="/">
@@ -37,7 +40,7 @@ export const AppSideNav: React.FunctionComponent<Props> = (props) => {
           to={`/dashboard/${appId}/stories`}
         >
           <IconDashboardStories className={b('icon')} />
-          Stories
+          {t('dashboard.sideMenu.stories')}
         </Link>
         <Link
           className={b('link', {
@@ -46,7 +49,7 @@ export const AppSideNav: React.FunctionComponent<Props> = (props) => {
           to={`/dashboard/${appId}/analytics`}
         >
           <IconDashboardAnalytics className={b('icon')} />
-          Analytics
+          {t('dashboard.sideMenu.analytics')}
         </Link>
         <Link
           className={b('link', {
@@ -55,7 +58,7 @@ export const AppSideNav: React.FunctionComponent<Props> = (props) => {
           to={`/dashboard/${appId}/settings`}
         >
           <IconDashboardSettings className={b('icon')} />
-          Settings
+          {t('dashboard.sideMenu.settings')}
         </Link>
       </div>
     </nav>

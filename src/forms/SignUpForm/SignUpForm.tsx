@@ -1,9 +1,12 @@
 import React from 'react';
 import { Field, reduxForm } from 'redux-form';
 import block from 'bem-cn';
+import { useTranslation } from 'react-i18next';
+import i18n from 'i18next';
 import { validators, renderField, renderLightField } from '@utils';
 import { FormGroup, Checkbox } from '@components';
 import { FreshButton, FreshCheckbox } from '@components/fresh';
+
 import './SignUpForm.scss';
 
 const signUpValidate = (values: any) => {
@@ -20,34 +23,36 @@ const b = block('SignUpForm');
 
 export const SignUpForm = reduxForm({
   form: 'signUp',
-  validate: signUpValidate
+  validate: () => signUpValidate
 })((props) => {
   const { handleSubmit, submitting, invalid, pristine } = props;
+
+  const { t } = useTranslation();
 
   return (
     <form className={b()} onSubmit={handleSubmit}>
       <Field
         component={renderLightField}
-        label="Email"
+        label={t('auth.email')}
         name="email"
-        placeholder="Enter your email"
+        placeholder={t('auth.emailPlaceholder')}
         type="email"
         validate={[validators.required, validators.email]}
       />
       <Field
         component={renderLightField}
-        label="Full name"
+        label={t('auth.fullName')}
         name="full_name"
-        placeholder="Enter your full name"
+        placeholder={t('auth.fullNamePlaceholder')}
         type="text"
         validate={[validators.required]}
       />
       <Field
         autocomplete="off"
         component={renderLightField}
-        label="Password"
+        label={t('auth.password')}
         name="password"
-        placeholder="Enter your password"
+        placeholder={t('auth.passwordPlaceholder')}
         type="password"
         validate={[
           validators.required,
@@ -64,13 +69,13 @@ export const SignUpForm = reduxForm({
               invalid={!!error}
               label={
                 <>
-                  I accept{' '}
+                  {t('auth.accept')}{' '}
                   <a
                     href="https://legal.storysdk.com/privacy-policy"
                     rel="noreferrer"
                     target="_blank"
                   >
-                    Privacy Policy
+                    {t('auth.privacyPolicy')}
                   </a>
                 </>
               }
@@ -89,7 +94,7 @@ export const SignUpForm = reduxForm({
                     marginTop: '12px'
                   }}
                 >
-                  You must accept the privacy policy
+                  {t('auth.privacyPolicyAgreement')}
                 </span>
               ) ||
                 (warning && <span>{warning}</span>))}
@@ -103,7 +108,7 @@ export const SignUpForm = reduxForm({
       <FreshButton
         className={b('btn').toString()}
         disabled={invalid || submitting || pristine}
-        text="Next"
+        text={t('auth.next')}
         type="submit"
       />
     </form>

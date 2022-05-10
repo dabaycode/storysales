@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import classNames from 'classnames/bind';
 import { DateTime } from 'luxon';
+import { useTranslation } from 'react-i18next';
 import { FreshInput } from '@components/fresh';
 import { getWeekDays, getMonthName, getAllDaysInMonth, getDaysOfNextMonth } from './_utils';
 import { FreshCalendarHeader } from './_components/FreshCalendarHeader';
@@ -32,6 +33,8 @@ export const FreshCalendar = ({
   canBeEmpty
 }: PropsType) => {
   const nowDateTime = useMemo(() => DateTime.now().startOf('day').toSeconds(), []);
+
+  const { t } = useTranslation();
 
   const now = useMemo(() => {
     if (type === 'single') {
@@ -215,7 +218,7 @@ export const FreshCalendar = ({
               onChange({ value: null });
             }}
           >
-            Without date
+            {t('form.withoutDate')}
           </button>
         </div>
       )}

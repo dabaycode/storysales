@@ -6,6 +6,7 @@ import {
   SettingsInput,
   SettingsSlider
 } from '@features/stories/editorSettings/components';
+import { useTranslation } from 'react-i18next';
 import { Icon } from '@components';
 import { useElementSize } from '@hooks';
 
@@ -20,6 +21,8 @@ type Props = {
 
 export const GiphyWidgetSettings: React.FC<Props> = (props) => {
   const { id, params, position, positionLimits, onChange, onChangePosition } = props;
+
+  const { t } = useTranslation();
 
   const handleChange = (field: string) => (value: any) => {
     onChange({
@@ -48,7 +51,7 @@ export const GiphyWidgetSettings: React.FC<Props> = (props) => {
 
   return (
     <>
-      <SettingsBox.Group title="Position">
+      <SettingsBox.Group title={t('editor.position')}>
         <SettingsBox.Field>
           <ControlGroup>
             <SettingsInput
@@ -89,7 +92,7 @@ export const GiphyWidgetSettings: React.FC<Props> = (props) => {
         </SettingsBox.Field>
         <SettingsBox.Field>
           <SettingsSlider
-            title="Opacity"
+            title={t('editor.opacity')}
             value={params.widgetOpacity}
             onChange={handleChange('widgetOpacity')}
           />

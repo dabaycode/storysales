@@ -1,5 +1,6 @@
 import React from 'react';
 import block from 'bem-cn';
+import { useTranslation } from 'react-i18next';
 import { IconAddPlus } from '@components';
 import { useVisible } from '@hooks';
 import { LocaleItem, LocaleType } from '../LocaleItem/LocaleItem';
@@ -15,6 +16,8 @@ interface Props {
 
 export const LocaleAdd: React.FC<Props> = ({ locales, onLocaleClick }) => {
   const { ref, isVisible, setIsVisible } = useVisible(false);
+
+  const { t } = useTranslation();
 
   const addLocale = (item: LocaleType) => {
     onLocaleClick(item);
@@ -33,7 +36,7 @@ export const LocaleAdd: React.FC<Props> = ({ locales, onLocaleClick }) => {
         <span className={b('addIconWrapper')}>
           <IconAddPlus className={b('addIcon')} />
         </span>
-        Add new locale
+        {t('dashboard.apps.localizations.add')}
       </button>
 
       {isVisible && (

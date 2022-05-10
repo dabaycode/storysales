@@ -8,7 +8,21 @@ const initialState: State = {
     email: null,
     isEmailConfirmed: false,
     locale: 'en'
-  }
+  },
+  uiLocales: [
+    {
+      id: 'en',
+      name: 'English'
+    },
+    {
+      id: 'ru',
+      name: 'Russian'
+    },
+    {
+      id: 'es',
+      name: 'Spanish'
+    }
+  ]
 };
 
 export const userSlice = createSlice({

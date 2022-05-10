@@ -13,6 +13,7 @@ import { getChangedOpacityColor, getOpacityFromColor } from '@modules/EditorModu
 import { BackgroundBlob, BackgroundType } from '@features/stories/types';
 import { onUploadProgress } from '@features/inform/utils';
 import { nanoid } from 'nanoid';
+import { useTranslation } from 'react-i18next';
 import { Icon } from '@components';
 import { useElementSize } from '@hooks';
 
@@ -35,6 +36,7 @@ export const ReactangleWidgetSettings: React.FC<Props> = (props) => {
   };
 
   const dispatch = useAppDispatch();
+  const { t } = useTranslation();
 
   // TODO: Unify this function
   const handleChangeBackground = (background: BackgroundBlob | BackgroundType) => {
@@ -118,7 +120,7 @@ export const ReactangleWidgetSettings: React.FC<Props> = (props) => {
 
   return (
     <>
-      <SettingsBox.Group title="Position">
+      <SettingsBox.Group title={t('editor.position')}>
         <SettingsBox.Field>
           <ControlGroup>
             <SettingsInput
@@ -157,7 +159,7 @@ export const ReactangleWidgetSettings: React.FC<Props> = (props) => {
         </SettingsBox.Field>
         <SettingsBox.Field>
           <SettingsSlider
-            title="Opacity"
+            title={t('editor.opacity')}
             value={params.widgetOpacity}
             onChange={handleChange('widgetOpacity')}
           />
@@ -180,7 +182,7 @@ export const ReactangleWidgetSettings: React.FC<Props> = (props) => {
         </SettingsBox.Field>
       </SettingsBox.Group>
 
-      <SettingsBox.Group title="FILL">
+      <SettingsBox.Group title={t('editor.fill')}>
         <SettingsBox.Field>
           <ControlGroup sub>
             <ColorPicker value={params.fillColor} onChange={handleChangeBackground} />
@@ -195,7 +197,7 @@ export const ReactangleWidgetSettings: React.FC<Props> = (props) => {
       </SettingsBox.Group>
       <SettingsBox.SwitchableGroup
         isChecked={params.hasBorder}
-        title="border"
+        title={t('editor.border')}
         onToggle={handleChangeBorder}
       >
         <SettingsBox.Field>

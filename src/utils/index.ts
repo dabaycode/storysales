@@ -7,3 +7,4 @@ export * from './dataURLtoFile';
 export * from './axiosTokenRefresh';
 export * from './humanizeDuration';
 export * from './asyncForEach';
+export * from './LocaleWeapper';

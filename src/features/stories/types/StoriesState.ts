@@ -12,5 +12,6 @@ export interface StoriesState {
   status: 'idle' | 'pending' | 'loaded';
   savingStatus: 'notsaved' | 'saving' | 'saved';
   creatingStatus: 'notcreated' | 'creating' | 'created';
+  globalSavingStatus: 'notsaved' | 'saving' | 'saved';
   readyToSave: boolean;
 }
