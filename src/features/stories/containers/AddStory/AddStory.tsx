@@ -9,10 +9,10 @@ import { informSlice } from '@features';
 import { BackgroundBlob } from '@features/stories/types';
 import { nanoid } from 'nanoid';
 import { onUploadProgress } from '@features/inform/utils';
+import { useTranslation } from 'react-i18next';
 import { Icon } from '@components';
 import { fetchCreateStory } from '../../storiesSlice';
 import './AddStory.scss';
-import { StoryStatus } from '../../types';
 
 const b = block('AddStory');
 
@@ -25,6 +25,8 @@ const AddStory: React.FC<Props> = (props) => {
   const state = useSelector((store: RootState) => store.stories);
   const { appId, groupId } = useParams<{ appId: string; groupId: string }>();
   const dispatch = useAppDispatch();
+
+  const { t } = useTranslation();
 
   const fileInputRef = React.useRef<HTMLInputElement | null>(null);
 
@@ -124,7 +126,7 @@ const AddStory: React.FC<Props> = (props) => {
           dispatch(
             informSlice.actions.addMessage({
               type: 'warn',
-              text: 'File size must not exceed 50MB.'
+              text: `${t('errors.fileSize')} 50MB.`
             })
           );
         } else if (files[0].type.includes('image')) {
@@ -152,12 +154,12 @@ const AddStory: React.FC<Props> = (props) => {
           )}
         </div>
 
-        <p className={b('text')}>Add new story</p>
+        <p className={b('text')}>{t('dashboard.stories.add')}</p>
 
         <div className={b('button-group')}>
           <button className={b('button')} onClick={handleCreateStory}>
             <Icon className={b('btn-icon').toString()} name="blank" variant="editor" />
-            Blank story
+            {t('dashboard.stories.blankStory')}
           </button>
           <button className={b('button')} onClick={handleClickImageInput}>
             <Icon className={b('btn-icon').toString()} name="image" variant="editor" />
@@ -168,7 +170,7 @@ const AddStory: React.FC<Props> = (props) => {
               type="file"
               onChange={inputChangeHandler}
             />
-            Upload image
+            {t('dashboard.stories.uploadImage')}
           </button>
         </div>
       </button>

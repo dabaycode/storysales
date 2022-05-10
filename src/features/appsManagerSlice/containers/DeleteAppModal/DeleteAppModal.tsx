@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import block from 'bem-cn';
+import { useTranslation } from 'react-i18next';
 import { Button } from '@custom';
 import { Modal, ModalTitle } from '@components';
 import { FreshModal, FreshModalTitle, FreshButton } from '@components/fresh';
@@ -17,15 +18,26 @@ export const DeleteAppModal: React.FunctionComponent<Props> = (props) => {
   const { isOpen, onClose, handleDeleteApp, title } = props;
 
   const b = block('DeleteAppModal');
+  const { t } = useTranslation();
 
   return (
     <FreshModal isOpen={isOpen} onClose={onClose}>
       <div className={b()}>
-        <FreshModalTitle>Delete {title}?</FreshModalTitle>
+        <FreshModalTitle>
+          {t('dashboard.modals.deleteApp.title')} {title}?
+        </FreshModalTitle>
 
         <section className={b('btnContaier')}>
-          <FreshButton color="grey" text="Cancel" onClick={onClose} />
-          <FreshButton color="black" text="Delete app" onClick={handleDeleteApp} />
+          <FreshButton
+            color="grey"
+            text={t('dashboard.modals.deleteApp.cancel')}
+            onClick={onClose}
+          />
+          <FreshButton
+            color="black"
+            text={t('dashboard.modals.deleteApp.delete')}
+            onClick={handleDeleteApp}
+          />
         </section>
       </div>
     </FreshModal>

@@ -6,6 +6,7 @@ import { storiesSlice } from '@features/stories/storiesSlice';
 import { useAppDispatch } from '@store';
 import { ControlGroup, SettingsInput } from '@features/stories/editorSettings/components';
 import { WidgetPositionLimitsType, WidgetPositionType } from '@features';
+import { useTranslation } from 'react-i18next';
 import { Drop } from '@custom';
 import { Icon } from '@components';
 import { useElementSize } from '@hooks';
@@ -27,6 +28,8 @@ export const EmojiReactionWidgetSettings: React.FunctionComponent<Props> = (prop
   const { id, params, position, positionLimits, onChangePosition, onChange } = props;
 
   const elementSize = useElementSize(id, position);
+
+  const { t } = useTranslation();
 
   const handleChangeColor = (color: string) => {
     onChange({ ...params, color });
@@ -99,7 +102,7 @@ export const EmojiReactionWidgetSettings: React.FunctionComponent<Props> = (prop
 
   return (
     <>
-      <SettingsBox.Group title="Position">
+      <SettingsBox.Group title={t('editor.position')}>
         <SettingsBox.Field>
           <ControlGroup>
             <SettingsInput
@@ -150,7 +153,7 @@ export const EmojiReactionWidgetSettings: React.FunctionComponent<Props> = (prop
         </SettingsBox.Field>
       </SettingsBox.Group>
 
-      <SettingsBox.Group title="Emoji">
+      <SettingsBox.Group title={t('editor.emoji')}>
         <div className={b('list')}>
           {params.emoji.map((emoji, index) => (
             <div className={b('item')} key={`emoji-react-${index}`}>
@@ -180,7 +183,7 @@ export const EmojiReactionWidgetSettings: React.FunctionComponent<Props> = (prop
                   <button className={b('btn')}>
                     <Icon className={b('icon').toString()} name="add" variant="editor" />
                   </button>
-                  <span className={b('addText')}>Add</span>
+                  <span className={b('addText')}>{t('editor.add')}</span>
                 </div>
               }
               handleOpen={handleDropOpen}
@@ -191,7 +194,7 @@ export const EmojiReactionWidgetSettings: React.FunctionComponent<Props> = (prop
         </div>
       </SettingsBox.Group>
 
-      <SettingsBox.Group title="THEMES">
+      <SettingsBox.Group title={t('editor.themes')}>
         <div className={b('color')}>
           <Drop
             control={<WidgetThemesColor color={params.color} hasDarkBackground />}

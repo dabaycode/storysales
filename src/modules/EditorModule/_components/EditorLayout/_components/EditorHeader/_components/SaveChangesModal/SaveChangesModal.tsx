@@ -1,8 +1,7 @@
 import React from 'react';
 import block from 'bem-cn';
+import { useTranslation } from 'react-i18next';
 import { FreshModal, FreshModalTitle, FreshButton } from '@components/fresh';
-import { Modal, ModalTitle } from '@components';
-import { Button } from '@custom';
 
 import './SaveChangesModal.scss';
 
@@ -18,12 +17,19 @@ interface Props {
 const SaveChangesModal: React.FunctionComponent<Props> = (props) => {
   const { isOpen, onClose, handleSaveChanges, handlRejectChanges } = props;
 
+  const { t } = useTranslation();
+
   return (
     <FreshModal isOpen={isOpen} size="lg" template="dark" onClose={onClose}>
-      <FreshModalTitle>Do you want to save your changes?</FreshModalTitle>
+      <FreshModalTitle>{t('editor.saveChangesModal.question')}</FreshModalTitle>
       <div className={b('btnContainer')}>
-        <FreshButton className={b('btn')} color="white" text="No" onClick={handlRejectChanges} />
-        <FreshButton className={b('btn')} text="Yes" onClick={handleSaveChanges} />
+        <FreshButton
+          className={b('btn')}
+          color="white"
+          text={t('form.no')}
+          onClick={handlRejectChanges}
+        />
+        <FreshButton className={b('btn')} text={t('form.yes')} onClick={handleSaveChanges} />
       </div>
     </FreshModal>
   );

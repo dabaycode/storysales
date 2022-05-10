@@ -4,6 +4,7 @@ import { Link, useParams, useHistory } from 'react-router-dom';
 import './GroupsLine.scss';
 import { useSelector } from 'react-redux';
 import Skeleton from 'react-loading-skeleton';
+import { useTranslation } from 'react-i18next';
 import { Icon, GroupAvatar } from '@components';
 import { RootState, useAppDispatch } from '../../../../store';
 import { CreateGroupModal } from '../../../groupsListFeature/containers/CreateGroupModal/CreateGroupModal';
@@ -19,6 +20,8 @@ export const GroupsLine: React.FunctionComponent = (props) => {
   const groupsList = useSelector((store: RootState) => store.groupsList);
   const appState = useSelector((state: RootState) => state);
   const currentLocale = appState.appManager.currentLocale;
+
+  const { t } = useTranslation();
 
   const { appId, groupId } = useParams<{ appId: string; groupId?: string }>();
 
@@ -129,7 +132,7 @@ export const GroupsLine: React.FunctionComponent = (props) => {
             <span className={b('addGroup')}>
               <Icon className={b('addGroupIcon').toString()} name="add-large" variant="editor" />
             </span>
-            <div className={b('groupTitle')}>Add group</div>
+            <div className={b('groupTitle')}>{t('dashboard.header.addGroup')}</div>
           </button>
           {groupsList.status === 'loaded' &&
             groupsList.groups.map((group) => (

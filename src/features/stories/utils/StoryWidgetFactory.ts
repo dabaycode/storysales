@@ -14,22 +14,23 @@ import { TalkAboutWidgetParamsType } from '@modules/EditorModule/widgets/TalkAbo
 import { TimerWidgetParamsType } from '@modules/EditorModule/widgets/TimerWidget/_types';
 import { GiphyWidgetParamsType } from '@modules/EditorModule/widgets/GiphyWidget/_types';
 import { WidgetPositionLimits } from '@features/stories/consts';
+import i18n from '../../../i18n/i18n';
 import { StoryObjectType, WidgetType } from '../types';
 
 class StoryWidgetFactory {
-  protected [StoryObjectType.CHOOSE_ANSWER]: ChooseAnswerParamsType = {
-    text: 'Choose answer',
+  protected [StoryObjectType.CHOOSE_ANSWER] = (): ChooseAnswerParamsType => ({
+    text: i18n.t('editor.widgets.howAreYou'),
     color: 'black',
     markCorrectAnswer: false,
     answers: [
-      { id: 'A', title: 'Answer 1' },
-      { id: 'B', title: 'Answer 2' }
+      { id: 'A', title: i18n.t('editor.widgets.answers.answer1') },
+      { id: 'B', title: i18n.t('editor.widgets.answers.answer2') }
     ],
     correct: 'A'
-  };
+  });
 
-  protected [StoryObjectType.CLICK_ME]: ClickMeWidgetParamsType = {
-    text: 'Click Me',
+  protected [StoryObjectType.CLICK_ME] = (): ClickMeWidgetParamsType => ({
+    text: i18n.t('editor.widgets.clickMe'),
     fontFamily: 'Roboto',
     fontSize: 16,
     iconSize: 18,
@@ -47,9 +48,9 @@ class StoryWidgetFactory {
     icon: {
       name: 'ShareLineIcon'
     }
-  };
+  });
 
-  protected [StoryObjectType.ELLIPSE]: EllipseWidgetParamsType = {
+  protected [StoryObjectType.ELLIPSE] = (): EllipseWidgetParamsType => ({
     fillColor: { type: 'color', value: '#5E50B5' },
     fillOpacity: 100,
     widgetOpacity: 100,
@@ -57,25 +58,25 @@ class StoryWidgetFactory {
     strokeColor: { type: 'color', value: '#FFFFFF' },
     strokeOpacity: 100,
     hasBorder: false
-  };
+  });
 
-  protected [StoryObjectType.EMOJI_REACTION]: EmojiReactionWidgetParamsType = {
+  protected [StoryObjectType.EMOJI_REACTION] = (): EmojiReactionWidgetParamsType => ({
     color: 'white',
     emoji: [
       { name: 'smile', unicode: '1f604' },
       { name: 'thumbsup', unicode: '1f44d' },
       { name: 'fire', unicode: '1f525' }
     ]
-  };
+  });
 
-  protected [StoryObjectType.QUESTION]: QuestionWidgetParamsType = {
-    question: 'How Are You?',
-    confirm: 'Yes',
-    decline: 'No',
+  protected [StoryObjectType.QUESTION] = (): QuestionWidgetParamsType => ({
+    question: i18n.t('editor.widgets.howAreYou'),
+    confirm: i18n.t('form.yes'),
+    decline: i18n.t('form.no'),
     color: '#000000'
-  };
+  });
 
-  protected [StoryObjectType.RECTANGLE]: RectangleWidgetParamsType = {
+  protected [StoryObjectType.RECTANGLE] = (): RectangleWidgetParamsType => ({
     fillColor: { type: 'color', value: '#5E50B5' },
     fillBorderRadius: 5,
     widgetOpacity: 100,
@@ -84,17 +85,17 @@ class StoryWidgetFactory {
     strokeColor: { type: 'color', value: '#FFFFFF' },
     strokeOpacity: 100,
     hasBorder: false
-  };
+  });
 
-  protected [StoryObjectType.SLIDER]: SliderWidgetParamsType = {
+  protected [StoryObjectType.SLIDER] = (): SliderWidgetParamsType => ({
     value: 50,
     emoji: { name: 'smile', unicode: '1f604' },
-    text: 'How Are You?',
+    text: i18n.t('editor.widgets.howAreYou'),
     color: 'white'
-  };
+  });
 
-  protected [StoryObjectType.SWIPE_UP]: SwipeUpWidgetParamsType = {
-    text: 'Swipe Up',
+  protected [StoryObjectType.SWIPE_UP] = (): SwipeUpWidgetParamsType => ({
+    text: i18n.t('editor.widgets.swipeUp'),
     fontFamily: 'Roboto',
     fontSize: 14,
     iconSize: 18,
@@ -105,16 +106,16 @@ class StoryWidgetFactory {
     icon: {
       name: 'IconChevronCircleUp'
     }
-  };
+  });
 
-  protected [StoryObjectType.TALK_ABOUT]: TalkAboutWidgetParamsType = {
-    text: 'I talk about...',
+  protected [StoryObjectType.TALK_ABOUT] = (): TalkAboutWidgetParamsType => ({
+    text: i18n.t('editor.widgets.talkAbout'),
     image: null,
     color: 'white'
-  };
+  });
 
-  protected [StoryObjectType.TEXT]: TextWidgetParamsType = {
-    text: 'Your text',
+  protected [StoryObjectType.TEXT] = (): TextWidgetParamsType => ({
+    text: i18n.t('editor.widgets.yourText'),
     fontFamily: 'Roboto',
     fontSize: 16,
     fontParams: { style: 'normal', weight: 400 },
@@ -125,54 +126,54 @@ class StoryWidgetFactory {
     widgetOpacity: 100,
     backgroundColor: { type: 'color', value: '#ffffff' },
     backgroundOpacity: 100
-  };
+  });
 
-  protected [StoryObjectType.TIMER]: TimerWidgetParamsType = {
+  protected [StoryObjectType.TIMER] = (): TimerWidgetParamsType => ({
     time: new Date(new Date().getTime() + 1000 * 3600 * 12 * 3).getTime(),
-    text: 'Timer',
+    text: i18n.t('editor.widgets.timer'),
     color: 'white'
-  };
+  });
 
-  protected [StoryObjectType.GIPHY]: GiphyWidgetParamsType = {
+  protected [StoryObjectType.GIPHY] = (): GiphyWidgetParamsType => ({
     gif: 'null',
     widgetOpacity: 100,
     borderRadius: 0
-  };
+  });
 
   public getDefaultParams(type: StoryObjectType): WidgetType['content'] {
     switch (type) {
       case StoryObjectType.TIMER:
-        return { type: StoryObjectType.TIMER, params: this[StoryObjectType.TIMER] };
+        return { type: StoryObjectType.TIMER, params: this[StoryObjectType.TIMER]() };
       case StoryObjectType.TEXT:
-        return { type: StoryObjectType.TEXT, params: this[StoryObjectType.TEXT] };
+        return { type: StoryObjectType.TEXT, params: this[StoryObjectType.TEXT]() };
       case StoryObjectType.TALK_ABOUT:
         return {
           type: StoryObjectType.TALK_ABOUT,
-          params: this[StoryObjectType.TALK_ABOUT]
+          params: this[StoryObjectType.TALK_ABOUT]()
         };
       case StoryObjectType.SWIPE_UP:
-        return { type: StoryObjectType.SWIPE_UP, params: this[StoryObjectType.SWIPE_UP] };
+        return { type: StoryObjectType.SWIPE_UP, params: this[StoryObjectType.SWIPE_UP]() };
       case StoryObjectType.SLIDER:
-        return { type: StoryObjectType.SLIDER, params: this[StoryObjectType.SLIDER] };
+        return { type: StoryObjectType.SLIDER, params: this[StoryObjectType.SLIDER]() };
       case StoryObjectType.RECTANGLE:
-        return { type: StoryObjectType.RECTANGLE, params: this[StoryObjectType.RECTANGLE] };
+        return { type: StoryObjectType.RECTANGLE, params: this[StoryObjectType.RECTANGLE]() };
       case StoryObjectType.QUESTION:
-        return { type: StoryObjectType.QUESTION, params: this[StoryObjectType.QUESTION] };
+        return { type: StoryObjectType.QUESTION, params: this[StoryObjectType.QUESTION]() };
       case StoryObjectType.GIPHY:
-        return { type: StoryObjectType.GIPHY, params: this[StoryObjectType.GIPHY] };
+        return { type: StoryObjectType.GIPHY, params: this[StoryObjectType.GIPHY]() };
       case StoryObjectType.EMOJI_REACTION:
         return {
           type: StoryObjectType.EMOJI_REACTION,
-          params: this[StoryObjectType.EMOJI_REACTION]
+          params: this[StoryObjectType.EMOJI_REACTION]()
         };
       case StoryObjectType.ELLIPSE:
-        return { type: StoryObjectType.ELLIPSE, params: this[StoryObjectType.ELLIPSE] };
+        return { type: StoryObjectType.ELLIPSE, params: this[StoryObjectType.ELLIPSE]() };
       case StoryObjectType.CLICK_ME:
-        return { type: StoryObjectType.CLICK_ME, params: this[StoryObjectType.CLICK_ME] };
+        return { type: StoryObjectType.CLICK_ME, params: this[StoryObjectType.CLICK_ME]() };
       case StoryObjectType.CHOOSE_ANSWER:
         return {
           type: StoryObjectType.CHOOSE_ANSWER,
-          params: this[StoryObjectType.CHOOSE_ANSWER]
+          params: this[StoryObjectType.CHOOSE_ANSWER]()
         };
       default:
         throw new Error('');

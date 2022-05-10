@@ -3,6 +3,7 @@ import block from 'bem-cn';
 import cn from 'classnames';
 import { useSelector } from 'react-redux';
 import { useHistory } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import { IconSaveFresh } from '@components';
 import { FreshButton, FreshInput, FreshOutput } from '@components/fresh';
 import { RootState, useAppDispatch } from '../../../../../../store';
@@ -33,6 +34,8 @@ export const AppSettingsTab = () => {
 
   const appState = useSelector((state: RootState) => state);
   const app = appState.appManager;
+
+  const { t } = useTranslation();
 
   useEffect(() => {
     setFormData((prevState) => ({
@@ -81,7 +84,7 @@ export const AppSettingsTab = () => {
             disabled={!formData.name}
             leftIcon={IconSaveFresh}
             size="md"
-            text="Save settings"
+            text={t('form.saveSettings')}
             type="submit"
           />
         </div>
@@ -89,12 +92,12 @@ export const AppSettingsTab = () => {
         <div className={s('formColumn')}>
           <div className={s('filedSet')}>
             <div className={s('fieldGroup')}>
-              <p className={s('fieldLabel')}>App name</p>
+              <p className={s('fieldLabel')}>{t('dashboard.apps.appName')}</p>
 
               <FreshInput
                 fieldName="name"
                 invalid={!formData.name}
-                placeholder="Application Name"
+                placeholder={t('dashboard.apps.appNamePlaceholder')}
                 type="text"
                 value={formData.name as string}
                 onChange={handleChange}
@@ -104,11 +107,11 @@ export const AppSettingsTab = () => {
 
           <div className={s('filedSet')}>
             <div className={s('fieldGroup')}>
-              <p className={s('fieldLabel')}>SDK token</p>
+              <p className={s('fieldLabel')}>{t('dashboard.apps.sdkToken')}</p>
 
               <FreshOutput className={`${b('descGroup')}`} isCopy value={app.sdkToken} />
 
-              <p className={b('desc')}>Use this token to setup SDKs.</p>
+              <p className={b('desc')}>{t('dashboard.apps.sdkTokenDesc')}</p>
             </div>
           </div>
         </div>
@@ -120,7 +123,7 @@ export const AppSettingsTab = () => {
           onClick={() => setDeleteOpen(true)}
           onKeyDown={() => setDeleteOpen(true)}
         >
-          Delete app
+          {t('dashboard.apps.deleteApp')}
         </a>
       </form>
 

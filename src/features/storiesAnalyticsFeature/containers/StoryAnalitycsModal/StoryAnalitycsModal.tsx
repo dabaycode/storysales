@@ -9,6 +9,7 @@ import { WidgetType } from '@features';
 import { WidgetInitSize } from '@features/stories/consts';
 import { StoryObjectType } from '@features/stories';
 import { Duration } from 'luxon';
+import { useTranslation } from 'react-i18next';
 import { IconSliderArrow } from '@components';
 import { FreshModal } from '@components/fresh';
 import { shortEnglishHumanizer } from '@utils';
@@ -45,6 +46,8 @@ export const StoryAnalitycsModal: React.FunctionComponent<Props> = (props) => {
 
   const [widgets, setWidgets] = useState<WidgetType[]>([]);
   const [activeWidget, setAciveWidget] = useState<any>(null);
+
+  const { t } = useTranslation();
 
   useEffect(() => {
     if (storyData && storyData.widgets.length) {
@@ -178,7 +181,7 @@ export const StoryAnalitycsModal: React.FunctionComponent<Props> = (props) => {
           <div className={b()}>
             {widgets.length ? (
               <div className={b('widgetsStat')}>
-                <p className={b('title')}>Interactions</p>
+                <p className={b('title')}>{t('dashboard.analitycs.storyModal.title')}</p>
                 <div className={b('widgetsContainer')}>
                   <Swiper
                     centeredSlides
@@ -236,7 +239,9 @@ export const StoryAnalitycsModal: React.FunctionComponent<Props> = (props) => {
                   <p className={b('mainIndicatorValue')}>
                     {activeWidget?.statistic?.reactions || 0}
                   </p>
-                  <p className={b('mainIndicatorDesc')}>reactions</p>
+                  <p className={b('mainIndicatorDesc')}>
+                    {t('dashboard.analitycs.storyModal.reactions')}
+                  </p>
                 </div>
 
                 {activeWidget && activeWidget.statistic && activeWidget.statistic.variants && (
@@ -275,16 +280,18 @@ export const StoryAnalitycsModal: React.FunctionComponent<Props> = (props) => {
             ) : null}
 
             <div className={b('storyStat')}>
-              <p className={b('title')}>Statistics</p>
+              <p className={b('title')}>{t('dashboard.analitycs.storyModal.statistics')}</p>
 
               <div className={b('mainIndicatorContainer')}>
                 <p className={b('mainIndicatorValue')}>{storyData.statistic?.views || 0}</p>
-                <p className={b('mainIndicatorDesc')}>show</p>
+                <p className={b('mainIndicatorDesc')}>{t('dashboard.analitycs.storyModal.show')}</p>
               </div>
 
               <div className={b('statList')}>
                 <div className={b('statListItem')}>
-                  <span className={b('statListItemTitle', { bold: true })}>Navigation</span>
+                  <span className={b('statListItemTitle', { bold: true })}>
+                    {t('dashboard.analitycs.storyModal.navigation')}
+                  </span>
                   <span className={b('statListItemValue', { bold: true })}>
                     {(storyData.statistic?.back || 0) +
                       (storyData.statistic?.next || 0) +
@@ -294,7 +301,7 @@ export const StoryAnalitycsModal: React.FunctionComponent<Props> = (props) => {
 
                 <div className={b('statListItem')}>
                   <span className={b('statListItemTitle', { thin: true, grey: true })}>
-                    Next story
+                    {t('dashboard.analitycs.storyModal.nextStory')}
                   </span>
                   <span className={b('statListItemValue', { thin: true, grey: true })}>
                     {storyData.statistic?.next || 0}
@@ -302,21 +309,27 @@ export const StoryAnalitycsModal: React.FunctionComponent<Props> = (props) => {
                 </div>
 
                 <div className={b('statListItem')}>
-                  <span className={b('statListItemTitle', { thin: true, grey: true })}>Back</span>
+                  <span className={b('statListItemTitle', { thin: true, grey: true })}>
+                    {t('dashboard.analitycs.storyModal.back')}
+                  </span>
                   <span className={b('statListItemValue', { thin: true, grey: true })}>
                     {storyData.statistic?.back || 0}
                   </span>
                 </div>
 
                 <div className={b('statListItem')}>
-                  <span className={b('statListItemTitle', { thin: true, grey: true })}>Close</span>
+                  <span className={b('statListItemTitle', { thin: true, grey: true })}>
+                    {t('dashboard.analitycs.storyModal.close')}
+                  </span>
                   <span className={b('statListItemValue', { thin: true, grey: true })}>
                     {storyData.statistic?.close || 0}
                   </span>
                 </div>
 
                 <div className={b('statListItem')}>
-                  <span className={b('statListItemTitle', { bold: true })}>Average time</span>
+                  <span className={b('statListItemTitle', { bold: true })}>
+                    {t('dashboard.analitycs.storyModal.averageTime')}
+                  </span>
                   <span className={b('statListItemValue', { bold: true })}>
                     {storyData.statistic?.duration
                       ? shortEnglishHumanizer(storyData.statistic.duration * 1000)

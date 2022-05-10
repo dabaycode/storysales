@@ -10,6 +10,7 @@ import {
 import { WidgetPositionType, WidgetPositionLimitsType } from '@features';
 import { useAppDispatch } from '@store';
 import { storiesSlice } from '@features/stories/storiesSlice';
+import { useTranslation } from 'react-i18next';
 import { Drop } from '@custom';
 import { Icon } from '@components';
 import { useElementSize } from '@hooks';
@@ -28,6 +29,8 @@ interface Props {
 
 export const TalkAboutWidgetSettings: React.FunctionComponent<Props> = (props) => {
   const { id, params, positionLimits, position, onChangePosition, onChange } = props;
+
+  const { t } = useTranslation();
 
   const handleChangeColor = useCallback(
     (newColor) => {
@@ -91,7 +94,7 @@ export const TalkAboutWidgetSettings: React.FunctionComponent<Props> = (props) =
 
   return (
     <>
-      <SettingsBox.Group title="Position">
+      <SettingsBox.Group title={t('editor.position')}>
         <SettingsBox.Field>
           <ControlGroup>
             <SettingsInput
@@ -142,14 +145,14 @@ export const TalkAboutWidgetSettings: React.FunctionComponent<Props> = (props) =
         </SettingsBox.Field>
       </SettingsBox.Group>
 
-      <SettingsBox.Group title="Title">
+      <SettingsBox.Group title={t('editor.title')}>
         <SettingsTextarea value={params.text} onChange={handleChangeText} />
       </SettingsBox.Group>
 
-      <SettingsBox.Group title="Image">
+      <SettingsBox.Group title={t('editor.image')}>
         <SettingsUploadImage image={params.image} onChange={handleFileChange} />
       </SettingsBox.Group>
-      <SettingsBox.Group title="THEMES">
+      <SettingsBox.Group title={t('editor.themes')}>
         <Drop
           control={<WidgetThemesColor color={params.color} hasDarkBackground />}
           handleOpen={handleDropOpen}

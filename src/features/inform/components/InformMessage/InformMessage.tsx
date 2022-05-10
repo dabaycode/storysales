@@ -1,5 +1,6 @@
 import React, { useCallback } from 'react';
 import block from 'bem-cn';
+import { useTranslation } from 'react-i18next';
 import {
   IconClose,
   IconInfoInformation,
@@ -18,7 +19,6 @@ interface Props {
 }
 
 const b = block('InformMessage');
-
 export const InformMessage: React.FunctionComponent<Props> = ({
   id,
   type,
@@ -26,22 +26,24 @@ export const InformMessage: React.FunctionComponent<Props> = ({
   progress = 0,
   closeMessage
 }) => {
+  const { t } = useTranslation();
+
   const renderTitle = useCallback(() => {
     switch (type) {
       case 'success':
-        return 'Succesfully';
+        return t('notification.types.success');
       case 'error':
-        return 'Error';
+        return t('notification.types.error');
       case 'info':
-        return 'Info';
+        return t('notification.types.info');
       case 'warn':
-        return 'Warning';
+        return t('notification.types.warn');
       case 'progress':
-        return 'File uploading';
+        return t('notification.types.progressUploading');
       default:
         return type;
     }
-  }, [type]);
+  }, [t, type]);
 
   const renderIcon = useCallback(() => {
     switch (type) {

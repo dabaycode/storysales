@@ -6,6 +6,7 @@ import { RootState, useAppDispatch } from '@store';
 import { useParams, Link } from 'react-router-dom';
 import { appsManagerSlice } from '@features';
 import axios from 'axios';
+import { useTranslation } from 'react-i18next';
 import { Drop } from '@custom';
 import { Icon, IconExtLink, IconCheckDown } from '@components';
 
@@ -19,6 +20,8 @@ export const LocaleSelector: React.FC<Props> = ({ theme = 'dark' }) => {
   const dispatch = useAppDispatch();
   const { appId } = useParams<{ groupId: string; appId: string }>();
   const app = useSelector((store: RootState) => store.appManager);
+
+  const { t } = useTranslation();
 
   const handleChange = (shortName: string) => {
     dispatch(appsManagerSlice.actions.setCurrentLocale(shortName));
@@ -54,7 +57,7 @@ export const LocaleSelector: React.FC<Props> = ({ theme = 'dark' }) => {
         <Drop control={control}>
           <div className={b('menu')}>
             <Link className={b('menuManage')} to={`/dashboard/${appId}/settings/Localization`}>
-              <p className={b('menuExtLink')}>Manage localization</p>
+              <p className={b('menuExtLink')}>{t('dashboard.header.manageLocalization')}</p>
               <IconExtLink className={b('menuExtIcon')} />
             </Link>
 

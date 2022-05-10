@@ -2,6 +2,7 @@ import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { storiesSlice, StoryStatus } from '@features';
 import { useSelector } from 'react-redux';
 import { RootState, useAppDispatch } from '@store';
+import { useTranslation } from 'react-i18next';
 import { FilterControlGroup } from '@components';
 
 type PropsType = {
@@ -13,6 +14,8 @@ export const StoriesFilter: React.FC<PropsType> = ({ className }) => {
   const stories = useSelector((state: RootState) => state.stories);
   const app = useSelector((state: RootState) => state.appManager);
   const filter = stories.filter;
+
+  const { t } = useTranslation();
 
   const [counts, setCounts] = useState({
     draft: 0,
@@ -51,17 +54,17 @@ export const StoriesFilter: React.FC<PropsType> = ({ className }) => {
       items={[
         {
           id: StoryStatus.DRAFT,
-          title: 'Draft',
+          title: t('dashboard.stories.draft'),
           count: counts.draft
         },
         {
           id: StoryStatus.ACTIVE,
-          title: 'Published',
+          title: t('dashboard.stories.published'),
           count: counts.active
         },
         {
           id: StoryStatus.INACTIVE,
-          title: 'Expired',
+          title: t('dashboard.stories.expired'),
           count: counts.archive
         }
       ]}

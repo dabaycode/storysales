@@ -1,6 +1,7 @@
 import { createAsyncThunk, createSlice, PayloadAction } from '@reduxjs/toolkit';
 import { API } from '@services';
 import { informSlice } from '@features';
+import i18n from '../../i18n/i18n';
 import { App, FormState, State, LocaleType } from './types';
 
 const initialState: State = {
@@ -191,14 +192,14 @@ export const fetchUpdateApp = createAsyncThunk(
       dispatch(
         informSlice.actions.addMessage({
           type: 'success',
-          text: 'The app has been updated.'
+          text: i18n.t('notification.apps.updated')
         })
       );
     } else {
       dispatch(
         informSlice.actions.addMessage({
           type: 'error',
-          text: 'An error has occurred. The app has not been updated.'
+          text: i18n.t('notification.apps.updateError')
         })
       );
     }
@@ -272,14 +273,14 @@ export const fetchRemoveApp = createAsyncThunk(
       dispatch(
         informSlice.actions.addMessage({
           type: 'success',
-          text: 'The app has been deleted.'
+          text: i18n.t('notification.apps.deleted')
         })
       );
     } else {
       dispatch(
         informSlice.actions.addMessage({
           type: 'error',
-          text: 'An error has occurred. The app has not been deleted.'
+          text: i18n.t('notification.apps.deleteError')
         })
       );
     }

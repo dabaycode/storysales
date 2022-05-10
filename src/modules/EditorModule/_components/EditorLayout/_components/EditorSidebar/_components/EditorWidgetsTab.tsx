@@ -12,7 +12,7 @@ import {
 import { useAppDispatch } from '@store';
 import { storiesSlice, StoryObjectType, WidgetType } from '@features';
 import StoryWidgetFactory from '@features/stories/utils/StoryWidgetFactory';
-import { DateTime } from 'luxon';
+import { useTranslation } from 'react-i18next';
 import { EmojiReactionWidgetControl } from '../../../../../widgets/EmojiReactionWidget';
 import { WidgetItem, WidgetList } from './WidgetList/WidgetList';
 
@@ -20,6 +20,8 @@ const storyWidgetFactory = new StoryWidgetFactory();
 
 export const EditorWidgetsTab = () => {
   const dispatch = useAppDispatch();
+
+  const { t } = useTranslation();
 
   const createObject = (type: StoryObjectType, position: Partial<WidgetType['position']>) => (
     e: React.MouseEvent<HTMLButtonElement>
@@ -51,7 +53,7 @@ export const EditorWidgetsTab = () => {
           realHeight: 37
         })}
       >
-        <ReadOnlyWidgetControl icon={SwipeUpIcon} isVertical text="Swipe up" />
+        <ReadOnlyWidgetControl icon={SwipeUpIcon} isVertical text={t('editor.widgets.swipeUp')} />
       </WidgetItem>
       <WidgetItem
         onClick={createObject(StoryObjectType.SLIDER, {
@@ -66,7 +68,7 @@ export const EditorWidgetsTab = () => {
             color: 'white',
             emoji: { name: 'smile', unicode: '1f604' },
             value: 50,
-            text: 'How are you?'
+            text: t('editor.widgets.howAreYou')
           }}
           onChange={() => {}}
           onChangeParams={() => {}}
@@ -82,7 +84,12 @@ export const EditorWidgetsTab = () => {
       >
         <QuestionWidget
           isReadOnly
-          params={{ question: 'How are you?', confirm: 'Yes', decline: 'No', color: '#ffffff' }}
+          params={{
+            question: t('editor.widgets.howAreYou'),
+            confirm: t('form.yes'),
+            decline: t('form.no'),
+            color: '#ffffff'
+          }}
           onChange={() => {}}
           onChangeParams={() => {}}
         />
@@ -97,7 +104,7 @@ export const EditorWidgetsTab = () => {
       >
         <ClickMeWidgetControl
           params={{
-            text: 'Click me',
+            text: t('editor.widgets.clickMe'),
             fontFamily: 'Roboto',
             fontSize: 16,
             iconSize: 18,
@@ -128,7 +135,7 @@ export const EditorWidgetsTab = () => {
       >
         <TalkAboutWidgetControl
           params={{
-            text: 'I talk about...',
+            text: t('editor.widgets.talkAbout'),
             image: null,
             color: 'white'
           }}
@@ -179,12 +186,12 @@ export const EditorWidgetsTab = () => {
       >
         <ChooseAnswerControl
           params={{
-            text: 'Choose answer',
+            text: t('editor.widgets.chooseAnswer'),
             color: 'black',
             markCorrectAnswer: false,
             answers: [
-              { id: 'A', title: 'Answer 1' },
-              { id: 'B', title: 'Answer 2' }
+              { id: 'A', title: t('editor.widgets.answers.answer1') },
+              { id: 'B', title: t('editor.widgets.answers.answer2') }
             ],
             correct: 'A'
           }}

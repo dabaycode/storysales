@@ -3,6 +3,7 @@ import block from 'bem-cn';
 import './TalkAboutWidgetControl.scss';
 import { WidgetPositionType, WidgetPositionLimitsType } from '@features';
 import { calculateElementSize } from '@modules/EditorModule/utils';
+import { useTranslation } from 'react-i18next';
 import { IconLogoCircle } from '@components/Icon';
 import { TalkAboutWidgetParamsType } from '../../_types';
 
@@ -42,6 +43,8 @@ const INIT_ELEMENT_STYLES = {
 
 export const TalkAboutWidgetControl: React.FunctionComponent<Props> = (props) => {
   const { params, position, positionLimits } = props;
+
+  const { t } = useTranslation();
 
   const calculate = useCallback(
     (size) => {
@@ -102,7 +105,7 @@ export const TalkAboutWidgetControl: React.FunctionComponent<Props> = (props) =>
         <input
           className={b('input')}
           disabled
-          placeholder="Enter text..."
+          placeholder={t('form.enterTextPlaceholder')}
           style={elementSizes.input}
           type="text"
         />

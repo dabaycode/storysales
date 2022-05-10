@@ -8,6 +8,7 @@ import 'typeface-inter';
 import 'typeface-open-sans';
 import 'emoji-mart/css/emoji-mart.css';
 import 'react-loading-skeleton/dist/skeleton.css';
+import './i18n/i18n';
 import './index.scss';
 
 axios.defaults.baseURL = process.env.REACT_APP_API_URL;

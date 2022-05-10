@@ -4,6 +4,7 @@ import './ChooseAppContainer.scss';
 import Skeleton from 'react-loading-skeleton';
 import { useSelector } from 'react-redux';
 import { useHistory, useParams } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import { Select } from '@custom';
 import { Icon, IconAddPlus } from '@components';
 import { RootState, useAppDispatch } from '../../../../store';
@@ -18,6 +19,8 @@ export const ChooseAppContainer: React.FunctionComponent = () => {
 
   const state = useSelector((store: RootState) => store.appManager);
   const dispatch = useAppDispatch();
+
+  const { t } = useTranslation();
 
   const [modalIsOpen, toggleModal] = React.useState(
     state.status === 'loaded' && state.appsList.length === 0
@@ -95,7 +98,7 @@ export const ChooseAppContainer: React.FunctionComponent = () => {
                 <span className={b('addIconWrapper')}>
                   <IconAddPlus className={b('addIcon').toString()} />
                 </span>
-                Add new app
+                {t('dashboard.header.addNewApp')}
               </button>
             </div>
           </>

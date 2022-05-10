@@ -7,6 +7,7 @@ import {
   SettingsInput
 } from '@features/stories/editorSettings/components';
 import { WidgetPositionType, WidgetPositionLimitsType } from '@features';
+import { useTranslation } from 'react-i18next';
 import { Icon } from '@components';
 import { useElementSize } from '@hooks';
 import { SettingsBox } from '../../../_components';
@@ -79,9 +80,11 @@ export const QuestionWidgetSettings = memo(
       // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [elementSize]);
 
+    const { t } = useTranslation();
+
     return (
       <>
-        <SettingsBox.Group title="Position">
+        <SettingsBox.Group title={t('editor.position')}>
           <SettingsBox.Field>
             <ControlGroup>
               <SettingsInput
@@ -132,11 +135,11 @@ export const QuestionWidgetSettings = memo(
           </SettingsBox.Field>
         </SettingsBox.Group>
 
-        <SettingsBox.Group title="Question">
+        <SettingsBox.Group title={t('editor.question')}>
           <SettingsTextarea value={question} onChange={handleChangeText} />
         </SettingsBox.Group>
 
-        <SettingsBox.Group title="Answer">
+        <SettingsBox.Group title={t('editor.answers')}>
           <SettingsInputText
             className={b('input')}
             name="confirm"

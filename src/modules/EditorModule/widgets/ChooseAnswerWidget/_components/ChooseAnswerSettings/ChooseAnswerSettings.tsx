@@ -10,6 +10,7 @@ import {
 import { WidgetPositionType, WidgetPositionLimitsType } from '@features';
 import { useAppDispatch } from '@store';
 import { storiesSlice } from '@features/stories/storiesSlice';
+import { useTranslation } from 'react-i18next';
 import { Icon } from '@components';
 import { Drop } from '@custom';
 import { useElementSize } from '@hooks';
@@ -41,6 +42,8 @@ export const ChooseAnswerSettings: React.FunctionComponent<Props> = (props) => {
   };
 
   const elementSize = useElementSize(props.id, position);
+
+  const { t } = useTranslation();
 
   // const handleChangeMark = () => {
   //   onChange({ ...params, markCorrectAnswer: !params.markCorrectAnswer });
@@ -125,7 +128,7 @@ export const ChooseAnswerSettings: React.FunctionComponent<Props> = (props) => {
 
   return (
     <>
-      <SettingsBox.Group title="Position">
+      <SettingsBox.Group title={t('editor.position')}>
         <SettingsBox.Field>
           <ControlGroup>
             <SettingsInput
@@ -175,11 +178,11 @@ export const ChooseAnswerSettings: React.FunctionComponent<Props> = (props) => {
           />
         </SettingsBox.Field>
       </SettingsBox.Group>
-      <SettingsBox.Group title="Title">
+      <SettingsBox.Group title={t('editor.title')}>
         <SettingsTextarea value={params.text} onChange={handleChangeText} />
       </SettingsBox.Group>
 
-      <SettingsBox.Group title="Answers">
+      <SettingsBox.Group title={t('editor.answers')}>
         <div className={b('answersList')}>
           {params.answers.map((answer) => (
             <div className={b('answerItem')} key={answer.id}>
@@ -206,12 +209,12 @@ export const ChooseAnswerSettings: React.FunctionComponent<Props> = (props) => {
             <div className={b('btn')}>
               <Icon className={b('icon').toString()} name="add" variant="editor" />
             </div>
-            <span className={b('addText')}>Add</span>
+            <span className={b('addText')}>{t('editor.add')}</span>
           </button>
         </div>
       </SettingsBox.Group>
 
-      <SettingsBox.Group title="Themes">
+      <SettingsBox.Group title={t('editor.themes')}>
         <Drop
           control={<WidgetThemesColor color={params.color} hasDarkBackground />}
           handleOpen={handleDropOpen}

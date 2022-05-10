@@ -2,9 +2,9 @@ import React, { useState, useEffect } from 'react';
 import block from 'bem-cn';
 import cn from 'classnames';
 import { DateTime } from 'luxon';
+import { useTranslation } from 'react-i18next';
 import { useInterval } from '@hooks';
 import { Icon } from '@components';
-import { Button } from '@custom';
 import { FreshButton } from '@components/fresh';
 
 import './AuthPageConfirmMessage.scss';
@@ -13,7 +13,6 @@ const MILLIS_IN_MINUTE = 60000;
 const MILLIS_IN_SECOND = 1000;
 
 const b = block('AuthPageMessage');
-const AUTH_LAYOUT_CLASSNAME = 'AuthLayout';
 const AUTH_PAGE_MESSAGE_CLASSNAME = 'AuthPageMessage';
 
 interface Props {
@@ -45,25 +44,32 @@ export const AuthPageConfirmMessage: React.FunctionComponent<Props> = (props) =>
     }
   }, [isSending]);
 
+  const { t } = useTranslation();
+
   return (
     <section className={b()}>
       <Icon className={cn(`${AUTH_PAGE_MESSAGE_CLASSNAME}__icon`)} name="circle-success-fresh" />
       <p className={cn(`${AUTH_PAGE_MESSAGE_CLASSNAME}__title`)}>
-        Confirm your email{' '}
-        <span className={`${AUTH_PAGE_MESSAGE_CLASSNAME}__title_bold`}>{email}</span> and start
-        using StorySDK
+        {t('auth.confirmEmail')}{' '}
+        <span className={`${AUTH_PAGE_MESSAGE_CLASSNAME}__title_bold`}>{email}</span>
+        {t('auth.startUsing')}
       </p>
       <FreshButton
         className={`${AUTH_PAGE_MESSAGE_CLASSNAME}__btn`}
         disabled={leftMillis > 0 || isSending}
-        text="Resent confirmation"
+        text={t('auth.resentConfirmation')}
         type="submit"
         onClick={resendConfirmation}
       />
 
       <p className={cn(`${AUTH_PAGE_MESSAGE_CLASSNAME}__timer-text`)}>
-        You can resend confirmation{' '}
-        {leftMillis > 0 && <> via {DateTime.fromMillis(leftMillis).toFormat('mm:ss')} </>}
+        {t('auth.resendConfirmation')}{' '}
+        {leftMillis > 0 && (
+          <>
+            {' '}
+            {t('auth.via')} {DateTime.fromMillis(leftMillis).toFormat('mm:ss')}{' '}
+          </>
+        )}
       </p>
     </section>
   );

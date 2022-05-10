@@ -15,6 +15,7 @@ import { nanoid } from 'nanoid';
 import { Story, BackgroundBlob, BackgroundType } from '@features/stories/types';
 import { informSlice } from '@features/inform';
 import { onUploadProgress } from '@features/inform/utils';
+import { useTranslation } from 'react-i18next';
 import { Icon } from '@components';
 import './StoryTools.scss';
 import { SettingsButton } from '../../editorSettings/components/SettingsButton/SettingsButton';
@@ -33,6 +34,8 @@ const StoryTools: React.FunctionComponent = () => {
     value: index + 1,
     title: `#${index + 1}`
   }));
+
+  const { t } = useTranslation();
 
   const handleChangeBackground = (background: BackgroundBlob | BackgroundType): void => {
     if (background.type === 'video' || background.type === 'image') {
@@ -111,33 +114,33 @@ const StoryTools: React.FunctionComponent = () => {
 
   return (
     <SettingsBox>
-      <SettingsBox.Title>Story Settings</SettingsBox.Title>
+      <SettingsBox.Title>{t('editor.storySettings')}</SettingsBox.Title>
 
-      <SettingsBox.Group title="Story size">
+      <SettingsBox.Group title={t('editor.storySize')}>
         <ControlGroup lock>
           <SettingsInput disabled postfix="px" prefix="W" type="number" value={390} />
           <SettingsInput disabled postfix="px" prefix="H" type="number" value={694} />
         </ControlGroup>
       </SettingsBox.Group>
-      <SettingsBox.Group title="Story position">
+      <SettingsBox.Group title={t('editor.storyPosition')}>
         <SettingsSelect
           options={positionsValues}
           value={story.position}
           onChange={handleChangePosition}
         />
       </SettingsBox.Group>
-      <SettingsBox.Group title="Background">
+      <SettingsBox.Group title={t('editor.background')}>
         <ColorPicker value={story.background} withVideo onChange={handleChangeBackground} />
       </SettingsBox.Group>
       <SettingsBox.Group>
         <SettingsBox.Field>
           <SettingsButton icon={<Icon name="copy" />} onClick={handleCopyStory}>
-            Duplicate
+            {t('editor.duplicate')}
           </SettingsButton>
         </SettingsBox.Field>
         <SettingsBox.Field>
           <SettingsButton icon={<Icon name="delete" />} onClick={handleRemoveStory}>
-            Delete
+            {t('editor.delete')}
           </SettingsButton>
         </SettingsBox.Field>
       </SettingsBox.Group>

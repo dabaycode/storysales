@@ -2,6 +2,7 @@ import React from 'react';
 import block from 'bem-cn';
 import './CreateAppContainer.scss';
 import { nanoid } from 'nanoid';
+import { useTranslation } from 'react-i18next';
 import { FormGroup, FormLabel } from '@components';
 import {
   FreshModal,
@@ -42,6 +43,8 @@ export const CreateAppContainer: React.FunctionComponent<Props> = (props) => {
   const [step, setStep] = React.useState(0);
   const [isOpenModal, setOpenModal] = React.useState(isOpen);
 
+  const { t } = useTranslation();
+
   React.useEffect(() => {
     setOpenModal(isOpen);
     setFormState((prevState) => ({ ...prevState, sdkToken: nanoid() }));
@@ -73,13 +76,13 @@ export const CreateAppContainer: React.FunctionComponent<Props> = (props) => {
   return (
     <FreshModal isOpen={isOpenModal} size={step === 0 ? 'sm' : 'lg'} onClose={onClose}>
       <>
-        <FreshModalTitle>Add your app</FreshModalTitle>
+        <FreshModalTitle>{t('dashboard.modals.addNewApp.title')}</FreshModalTitle>
         <div className={b()}>
           <FormGroup>
-            <FormLabel>App Name</FormLabel>
+            <FormLabel>{t('dashboard.modals.addNewApp.appName')}</FormLabel>
             <FreshInput
               fieldName="name"
-              placeholder="Enter app name"
+              placeholder={t('dashboard.modals.addNewApp.appNamePlaceholder')}
               type="text"
               value={formState.name}
               onChange={handleChange}
@@ -123,7 +126,7 @@ export const CreateAppContainer: React.FunctionComponent<Props> = (props) => {
         <FreshButton
           className={b('btn')}
           disabled={buttonDisabled}
-          text="Add app"
+          text={t('dashboard.modals.addNewApp.addBtn')}
           onClick={handleCreate}
         />
       </>

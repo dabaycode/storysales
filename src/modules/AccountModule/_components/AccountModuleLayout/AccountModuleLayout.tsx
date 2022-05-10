@@ -5,6 +5,7 @@ import block from 'bem-cn';
 import { useParams } from 'react-router-dom';
 import { useSelector } from 'react-redux';
 import { AppSideNav } from '@modules/DashboardModule/components/AppSideNav/AppSideNav';
+import { useTranslation } from 'react-i18next';
 import { Header, NavButton } from '@components';
 import { RootState } from '../../../../store';
 
@@ -16,11 +17,13 @@ export const AccountModuleLayout: React.FunctionComponent<Props> = (props) => {
   const { children } = props;
   const app = useSelector((store: RootState) => store.appManager);
 
+  const { t } = useTranslation();
+
   return (
     <div className={b()}>
       <Header
         className={`${b('header')}`}
-        leftNav={<NavButton link="/dashboard" text="Back to projects" />}
+        leftNav={<NavButton link="/dashboard" text={t('dashboard.header.backToProjects')} />}
         withLogo={false}
       />
 

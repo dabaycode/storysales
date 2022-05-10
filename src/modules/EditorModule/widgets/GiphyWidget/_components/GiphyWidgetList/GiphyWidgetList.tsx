@@ -7,6 +7,7 @@ import { useAppDispatch } from '@store';
 import { storiesSlice, StoryObjectType } from '@features';
 import { WidgetPositionLimits } from '@features/stories/consts';
 import { nanoid } from 'nanoid';
+import { useTranslation } from 'react-i18next';
 
 const b = block('GiphyWidgetList');
 
@@ -15,6 +16,8 @@ interface Props {}
 const GiphyWidgetListComponent: React.FunctionComponent<Props> = (props) => {
   const dispatch = useAppDispatch();
   const { fetchGifs, searchKey } = React.useContext(SearchContext);
+
+  const { t } = useTranslation();
 
   const handleGifClick = (gif: IGif) => {
     dispatch(
@@ -44,7 +47,7 @@ const GiphyWidgetListComponent: React.FunctionComponent<Props> = (props) => {
 
   return (
     <div className={b()}>
-      <SearchBar className={b('search')} placeholder="Search GIPHY" />
+      <SearchBar className={b('search')} placeholder={t('editor.searchGiphy')} />
       <div className={b('grid')}>
         <Grid
           columns={2}

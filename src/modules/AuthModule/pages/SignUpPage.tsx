@@ -2,16 +2,19 @@ import React from 'react';
 import axios from 'axios';
 // eslint-disable-next-line import/named
 import { FormSubmitHandler } from 'redux-form';
-import { Link, useHistory } from 'react-router-dom';
+import { useHistory } from 'react-router-dom';
 import { SignUpForm } from '@forms';
 import { userSlice, informSlice } from '@features';
+import { useTranslation } from 'react-i18next';
 import { AuthLayout } from '@layouts';
-import { RootState, useAppDispatch } from '../../../store';
+import { useAppDispatch } from '../../../store';
 import { FooterLinks } from '../_components';
 
 export const SignUpPage: React.FunctionComponent = (props) => {
   const history = useHistory();
   const dispatch = useAppDispatch();
+
+  const { t } = useTranslation();
 
   if (localStorage.getItem('auth')) {
     history.push('/dashboard');
@@ -35,7 +38,7 @@ export const SignUpPage: React.FunctionComponent = (props) => {
           dispatch(
             informSlice.actions.addMessage({
               type: 'error',
-              text: 'Something went wrong'
+              text: t('errors.somethingWentWrong')
             })
           );
         }
@@ -49,11 +52,11 @@ export const SignUpPage: React.FunctionComponent = (props) => {
           <FooterLinks
             links={[
               {
-                title: 'Sign In',
+                title: t('auth.signIn'),
                 href: '/'
               },
               {
-                title: 'Help',
+                title: t('auth.help'),
                 href: 'https://docs.storysdk.com/'
               }
             ]}
@@ -61,7 +64,7 @@ export const SignUpPage: React.FunctionComponent = (props) => {
         </>
       }
       template="form"
-      title="Create account now"
+      title={t('auth.createAccountNow')}
     >
       <SignUpForm initialValues={{ privacyPolicy: true }} onSubmit={handleSubmit} />
     </AuthLayout>

@@ -11,6 +11,7 @@ import './TimerWidgetSettings.scss';
 import { useAppDispatch } from '@store';
 import { storiesSlice } from '@features/stories/storiesSlice';
 import { DateTime } from 'luxon';
+import { useTranslation } from 'react-i18next';
 import { Drop } from '@custom';
 import { Icon, Datepicker } from '@components';
 import { useElementSize } from '@hooks';
@@ -68,6 +69,8 @@ export const TimerWidgetSettings: React.FunctionComponent<Props> = (props) => {
 
   const dispatch = useAppDispatch();
 
+  const { t } = useTranslation();
+
   const handleDropOpen = useCallback(
     (isOpen: boolean) => {
       dispatch(storiesSlice.actions.setIsPickerOpen(isOpen));
@@ -86,7 +89,7 @@ export const TimerWidgetSettings: React.FunctionComponent<Props> = (props) => {
 
   return (
     <>
-      <SettingsBox.Group title="Position">
+      <SettingsBox.Group title={t('editor.position')}>
         <SettingsBox.Field>
           <ControlGroup>
             <SettingsInput
@@ -137,11 +140,11 @@ export const TimerWidgetSettings: React.FunctionComponent<Props> = (props) => {
         </SettingsBox.Field>
       </SettingsBox.Group>
 
-      <SettingsBox.Group title="title">
+      <SettingsBox.Group title={t('editor.title')}>
         <SettingsTextarea value={params.text} onChange={handleChangeText} />
       </SettingsBox.Group>
 
-      <SettingsBox.Group title="Finish date">
+      <SettingsBox.Group title={t('editor.finishDate')}>
         <Datepicker
           className={b('timer')}
           dropdownPosition="left"
@@ -155,7 +158,7 @@ export const TimerWidgetSettings: React.FunctionComponent<Props> = (props) => {
         />
       </SettingsBox.Group>
 
-      <SettingsBox.Group title="THEMES">
+      <SettingsBox.Group title={t('editor.themes')}>
         <Drop
           control={<WidgetThemesColor color={params.color} hasDarkBackground />}
           handleOpen={handleDropOpen}

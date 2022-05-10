@@ -1,0 +1,249 @@
+{
+ "errors": {
+     "somethingWentWrong": "Something went wrong",
+     "invalidEmailOrPassword": "Invalid email or password",
+     "fileSize": "File size must not exceed"
+ },
+ "form": {
+    "required": "Required field",
+    "saveSettings": "Save settings",
+    "save": "Save",
+    "saving": "Saving...",
+    "yes": "Yes",
+    "no": "No",
+    "enterTextPlaceholder": "Enter text...",
+    "withoutDate": "Without date",
+    "name": "Name",
+    "email": "Email"
+ },
+ "auth": {
+     "email": "Email",
+     "emailPlaceholder": "Enter your email",
+     "password": "Password",
+     "newPassword": "New password",
+     "newPasswordPlaceholder": "Enter new password",
+     "passwordPlaceholder": "Enter your password",
+     "codeFromEmail": "Code from email",
+     "enterCodeFromEmail": "Enter code from email",
+     "signIn": "Sign In",
+     "signUp": "Sign Up",
+     "updatePassword":"Update Password",
+     "help": "Help",
+     "fullName": "Full name",
+     "fullNamePlaceholder": "Enter your full name",
+     "accept": "I accept",
+     "privacyPolicy": "Privacy Policy",
+     "privacyPolicyAgreement": "You must accept the privacy policy",
+     "next": "Next",
+     "congratulations": "Congratulations",
+     "confirmEmail": "Confirm your email",
+     "startUsing": "and start using StorySDK",
+     "resendConfirmation": "You can resend confirmation",
+     "via": "via",
+     "resetPassword": "Reset Password",
+     "createAccountNow": "Create account now",
+     "forgetPassword": "Forget password",
+     "welcomeBack": "Welcome back",
+     "chekEmailText": "Check your email and enter the code", 
+     "resentConfirmation": "Resent confirmation"
+ }, 
+ "nav": {
+    "settings": "Settings",
+    "logout": "Logout"
+ },
+ "user": {
+    "accountSettings": "Account settings",
+    "chooseYourLanguage": "Choose your language",
+    "changePassword": "Change Password"
+ },
+ "dashboard": {
+     "sideMenu": {
+         "stories": "Stories",
+         "analytics": "Analytics",
+         "settings": "Settings"
+     }, 
+     "header": {
+         "addNewApp": "Add new app",
+         "addGroup": "Add group",
+         "manageLocalization": "Manage localization",
+         "backToProjects": "Back to projects"
+     },
+     "modals": {
+         "deleteApp": {
+            "title": "Delete",
+            "cancel": "Cancel",
+            "delete": "Delete app"
+         },
+         "addNewApp": {
+             "title": "Add your app",
+             "appName": "App Name",
+             "appNamePlaceholder": "Enter app name",
+             "addBtn": "Add app"
+         },
+         "addNewGroup": {
+            "title": "Add new story group",
+            "groupName": "Group name",
+            "groupNamePlaceholder": "Enter group name",
+            "addBtn": "Add group"
+        }
+     }, 
+     "stories": {
+         "draft": "Draft",
+         "published": "Published",
+         "expired": "Expired",
+         "title": "Stories",
+         "noGroupText":  "Create a group to create stories.",
+         "emptyText": "No stories. No data.",
+         "openEditor": "Open editor",
+         "publish": "Publish",
+         "removeToDraft": "Remove to draft",
+         "openInEditor": "Open in editor",
+         "add": "Add new story",
+         "blankStory": "Blank story",
+         "uploadImage": "Upload image"
+     },
+     "groups": {
+         "title": "Group Settings",
+         "groupName": "Group Name",
+         "displayPeriod": "Display period",
+         "startDate": "Start date",
+         "endDate": "End date",
+         "dateDesc": "Your story group will be live starting from the Start Date. If you wish to give a due date for your group, you can give an End Date.", 
+         "publishedGroup": "Published group",
+         "deleteGroup": "Delete group"
+     },
+     "apps": {
+         "nav": {
+            "settings": "App Settings",
+            "style": "Style", 
+            "localization": "Localization"
+         },
+         "appName": "App name",
+         "appNamePlaceholder": "Application Name",
+         "sdkToken": "SDK token",
+         "sdkTokenDesc": "Use this token to setup SDKs.",
+         "deleteApp": "Delete app",
+         "localizations": {
+             "title": "Localizations",
+             "desc": "Stories and group stories localizations",
+             "add": "Add new locale"
+         },
+         "styles": {
+             "title": "Style for group stories",
+             "desc": "The style changes automatically. No app update required."
+         }
+     },
+     "analitycs": {
+         "storyGroup": "Story groups",
+         "interactions": "Interactions",
+         "actions": "actions",
+         "statistics": "Statistics",
+         "views": "views",
+         "more": "More",
+         "groups": {
+             "title": "Story groups",
+             "open": "Open",
+             "impression": "Impression",
+             "duration": "Duration",
+             "clicks": "Clicks",
+             "noData": "No groups. No data."
+         },
+         "storyModal": {
+             "title": "Interactions",
+             "reactions": "reactions",
+             "statistics": "Statistics",
+             "show": "show",
+             "navigation": "Navigation",
+             "nextStory": "Next story", 
+             "back": "Back",
+             "close": "Close",
+             "averageTime": "Average time"
+         }
+     }
+ },
+ "editor": {
+    "stories": "stories",
+    "header": {
+        "back": "Back",
+        "preview": "Preview"
+    },
+    "add": "Add",
+    "themes": "Themes",
+    "storySettings": "Story Settings",
+    "duplicate": "Duplicate",
+    "delete": "Delete",
+    "storySize": "Story size",
+    "storyPosition": "Story position",
+    "background": "Background",
+    "position": "Position",
+    "buttonColor": "Button color",
+    "buttonText": "Button text",
+    "title": "Title",
+    "answers": "Answers",
+    "text": "Text",
+    "border": "Border",
+    "icon": "Icon",
+    "link": "Link",
+    "image": "Image",
+    "fillBackground": "Fill background",
+    "swipeUpPlaceholder": "Swipe up URL",
+    "opacity": "Opacity",
+    "fill": "Fill",
+    "emoji": "Emoji",
+    "question": "Question",
+    "finishDate": "Finish date",
+    "searchGiphy": "Search GIPHY",
+    "saveChangesModal": {
+        "question": "Do you want to save your changes?"
+    }, 
+    "widgets": {
+        "text": "Text",
+        "rectangle": "Rectangle",
+        "ellipse": "Ellipse",
+        "swipeUp": "Swipe up", 
+        "howAreYou": "How are you?",
+        "timer": "Timer",
+        "yourText": "Yout text",
+        "clickMe": "Click me",
+        "talkAbout": "I talk about...",
+        "chooseAnswer": "Choose answer",
+        "answers": {
+            "answer1": "Answer 1",
+            "answer2": "Answer 2"
+        }
+    }
+ },
+ "notification": {
+     "types": {
+         "success": "Succesfully",
+         "error": "Error",
+         "info": "Info",
+         "warn": "Warning",
+         "progressUploading": "File uploading"
+     },
+     "files": {
+        "uploaded": "The file has been uploaded.",
+        "uploadeError": "An error has occurred. The file has not been uploaded."
+     },
+     "apps": {
+         "updated": "The app has been updated.",
+         "updateError": "An error has occurred. The app has not been updated.",
+         "deleted": "The app has been deleted.",
+         "deleteError": "An error has occurred. The app has not been deleted."
+     },
+     "groups": {
+        "updated": "The group has been updated.",
+        "updateError": "An error has occurred. The group has not been updated.",
+         "deleted": "The group has been deleted.",
+         "deleteError": "An error has occurred. The group has not been deleted."
+     },
+     "stories": {
+        "removed": "The story has been removed.",
+        "removeError": "An error has occurred. The story has not been deleted.",
+        "published": "The story has been published.",
+        "drafted": "The story has been removed to drafts.",
+        "archived": "The story has been archived.",
+        "updateError": "An error has occurred. The story has not been updated."
+     }
+ }
+}

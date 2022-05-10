@@ -25,7 +25,7 @@ import IconSettings from './icon-settings';
 import IconCaret from './icon-caret';
 import IconTool from './icon-tool';
 import IconSave from './icon-save';
-import IconFlagRu from './icon-flag-ru';
+// import IconFlagRu from './icon-flag-ru';
 import IconText1 from './icon-text-1';
 import IconText2 from './icon-text-2';
 import IconText3 from './icon-text-3';
@@ -91,6 +91,9 @@ import IconActionsFresh from './icon-actions-fresh';
 import IconExtLink from './icon-ext-link';
 import IconCheckDown from './icon-check-down';
 import IconSwitch from './icon-switch';
+import IconFlagEn from './flags/icon-flag-en';
+import IconFlagEs from './flags/icon-flag-es';
+import IconFlagRu from './flags/icon-flag-ru';
 
 export {
   IconAngle,
@@ -185,5 +188,7 @@ export {
   IconActionsFresh,
   IconExtLink,
   IconCheckDown,
-  IconSwitch
+  IconSwitch,
+  IconFlagEn,
+  IconFlagEs
 };
