@@ -2,10 +2,10 @@ import React from 'react';
 import { Field, reduxForm } from 'redux-form';
 import block from 'bem-cn';
 import { useTranslation } from 'react-i18next';
-import i18n from 'i18next';
 import { validators, renderField, renderLightField } from '@utils';
 import { FormGroup, Checkbox } from '@components';
 import { FreshButton, FreshCheckbox } from '@components/fresh';
+import i18n from '../../i18n/i18n';
 
 import './SignUpForm.scss';
 
@@ -13,7 +13,7 @@ const signUpValidate = (values: any) => {
   const errors: any = {};
 
   if (!values.privacyPolicy) {
-    errors.privacyPolicy = 'Required field';
+    errors.privacyPolicy = i18n.t('form.required');
   }
 
   return errors;
@@ -23,7 +23,7 @@ const b = block('SignUpForm');
 
 export const SignUpForm = reduxForm({
   form: 'signUp',
-  validate: () => signUpValidate
+  validate: signUpValidate
 })((props) => {
   const { handleSubmit, submitting, invalid, pristine } = props;
 
