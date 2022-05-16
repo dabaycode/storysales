@@ -5,7 +5,8 @@ import {
   SignUpPage,
   NewPasswordPage,
   ResetPasswordPage,
-  ConfirmEmailPage
+  ConfirmEmailPage,
+  ConfirmEmailRedirectPage
 } from './pages';
 
 export const AuthModule: React.FunctionComponent = () => (
@@ -14,6 +15,7 @@ export const AuthModule: React.FunctionComponent = () => (
     <Route component={SignUpPage} path="/signup" />
     <Route component={ResetPasswordPage} path="/auth/reset-password" />
     <Route component={NewPasswordPage} path="/auth/new-password" />
+    <Route component={ConfirmEmailRedirectPage} exact path="/confirm/:token" />
     <Route component={ConfirmEmailPage} path="/confirm" />
   </Switch>
 );

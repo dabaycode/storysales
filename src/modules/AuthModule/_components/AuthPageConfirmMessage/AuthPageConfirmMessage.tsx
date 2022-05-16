@@ -51,7 +51,7 @@ export const AuthPageConfirmMessage: React.FunctionComponent<Props> = (props) =>
       <Icon className={cn(`${AUTH_PAGE_MESSAGE_CLASSNAME}__icon`)} name="circle-success-fresh" />
       <p className={cn(`${AUTH_PAGE_MESSAGE_CLASSNAME}__title`)}>
         {t('auth.confirmEmail')}{' '}
-        <span className={`${AUTH_PAGE_MESSAGE_CLASSNAME}__title_bold`}>{email}</span>
+        <span className={`${AUTH_PAGE_MESSAGE_CLASSNAME}__title_bold`}>{email}</span>{' '}
         {t('auth.startUsing')}
       </p>
       <FreshButton

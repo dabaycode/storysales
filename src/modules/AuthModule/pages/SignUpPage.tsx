@@ -7,6 +7,7 @@ import { SignUpForm } from '@forms';
 import { userSlice, informSlice } from '@features';
 import { useTranslation } from 'react-i18next';
 import { AuthLayout } from '@layouts';
+import { Auth } from '@utils';
 import { useAppDispatch } from '../../../store';
 import { FooterLinks } from '../_components';
 
@@ -33,7 +34,13 @@ export const SignUpPage: React.FunctionComponent = (props) => {
         if (!response.error) {
           dispatch(userSlice.actions.setEmail(data.email));
 
-          history.push('/confirm');
+          Auth.setStorage({
+            ...response,
+            user: { ...response.user, email: data.email }
+          });
+
+          axios.defaults.headers.common = { Authorization: `Bearer ${response.access_token}` };
+          history.push('/dashboard');
         } else {
           dispatch(
             informSlice.actions.addMessage({

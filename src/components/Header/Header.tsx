@@ -4,6 +4,7 @@ import block from 'bem-cn';
 import cn from 'classnames';
 import { LocaleSelector } from '@features';
 import { useTranslation } from 'react-i18next';
+import { useDispatch } from 'react-redux';
 import {
   Logo,
   IconSelectArrowFresh,
@@ -11,7 +12,7 @@ import {
   IconDashboardSettings,
   IconLogout
 } from '@components';
-import { Auth } from '@utils';
+import { Auth, logout } from '@utils';
 import { Drop } from '@custom';
 import './Header.scss';
 
@@ -26,10 +27,12 @@ const b = block('Header');
 
 export const Header: React.FunctionComponent<Props> = (props) => {
   const { leftNav, centerNav, className, withLogo = true } = props;
+
+  const dispatch = useDispatch();
   const history = useHistory();
 
   const handleLogout = () => {
-    localStorage.removeItem('auth');
+    logout(dispatch);
     history.push('/');
   };
 

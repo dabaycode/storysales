@@ -12,6 +12,8 @@ export function useFetchStories() {
   const app = useSelector((store: RootState) => store.appManager);
 
   useEffect(() => {
-    dispatch(fetchGetStories({ appId, groupId }));
+    if (appId && groupId) {
+      dispatch(fetchGetStories({ appId, groupId }));
+    }
   }, [appId, groupId, dispatch, app.currentLocale]);
 }

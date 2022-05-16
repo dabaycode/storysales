@@ -16,7 +16,7 @@ interface AuthData {
 }
 
 export class Auth {
-  static get check(): boolean {
+  static get isLoggedIn(): boolean {
     return localStorage.getItem(AUTH_STORAGE_KEY) !== null;
   }
 
@@ -47,6 +47,10 @@ export class Auth {
 
   static setStorage(data: object) {
     localStorage.setItem(AUTH_STORAGE_KEY, JSON.stringify(data) as string);
+  }
+
+  static clear() {
+    localStorage.removeItem('auth');
   }
 
   static get user() {

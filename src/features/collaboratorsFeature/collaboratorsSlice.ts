@@ -28,6 +28,7 @@ export const collaboratorsSlice = createSlice({
   name: 'collaborators',
   initialState,
   reducers: {
+    reset: () => initialState,
     init: (state, action: PayloadAction<Collabarator[]>) => {
       state.list = action.payload;
       state.status = 'loaded';

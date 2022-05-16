@@ -4,6 +4,7 @@ import './DashboardLayout.scss';
 import { useParams } from 'react-router-dom';
 import { useSelector } from 'react-redux';
 import { Header } from '@components';
+import { useAuth } from '@hooks';
 import { AppSideNav } from '../AppSideNav/AppSideNav';
 import { ChooseAppContainer } from '../../../../features/appsManagerSlice/containers/ChooseAppContainer/ChooseAppContainer';
 import { RootState, useAppDispatch } from '../../../../store';
@@ -18,6 +19,8 @@ export const DashboardLayout: React.FunctionComponent<Props> = (props) => {
   const { appId } = useParams<{ appId: string }>();
   const appsState = useSelector((store: RootState) => store.appManager);
   const dispatch = useAppDispatch();
+
+  useAuth();
 
   useEffect(() => {
     if (!appsState.name && appsState.status === 'loaded') {

@@ -10,6 +10,7 @@ export const informSlice = createSlice({
   name: 'inform',
   initialState,
   reducers: {
+    reset: () => initialState,
     init: (state, action: PayloadAction<State>) => {
       state = action.payload;
     },

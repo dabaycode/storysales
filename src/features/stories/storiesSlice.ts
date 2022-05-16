@@ -26,6 +26,7 @@ export const storiesSlice = createSlice({
   name: 'stories',
   initialState,
   reducers: {
+    reset: () => initialState,
     initStories(state, action: PayloadAction<Story[]>) {
       state.stories = action.payload.reduce((a, story) => ({ ...a, [story.id]: story }), {});
       state.editor = {

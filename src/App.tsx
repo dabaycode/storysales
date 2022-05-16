@@ -20,10 +20,9 @@ export const App: React.FC = () => {
           <DashboardModule />
           <EditorModule />
           <AccountModule />
-
-          <FontsContainer />
         </Router>
 
+        <FontsContainer />
         <MessagesContainer />
       </LocaleWrapper>
     </ReduxProvider>
