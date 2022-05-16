@@ -20,6 +20,7 @@ export const groupsAnalyticsFeature = createSlice({
   name: 'groupsAnalytic',
   initialState,
   reducers: {
+    reset: () => initialState,
     init: (state, action: PayloadAction<{ groups: StoriesGroupBase[]; appId: string }>) => {
       state.data = action.payload.groups;
       state.appId = action.payload.appId;

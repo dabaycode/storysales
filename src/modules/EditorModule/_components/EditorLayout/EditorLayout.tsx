@@ -5,6 +5,7 @@ import { RootState, useAppDispatch } from '@store';
 import SimpleBar from 'simplebar-react';
 import { useParams } from 'react-router-dom';
 import { appsManagerSlice, fetchGetApps, fetchGetLocales } from '@features';
+import { useAuth } from '@hooks';
 import WidgetSettingsFactory from '../../../../features/stories/containers/SettingsPanel/WidgetSettingsFactory';
 import { EditorHeader, EditorSidebar } from './_components';
 
@@ -20,6 +21,8 @@ export const EditorLayout: React.FC = ({ children }) => {
   const story = state.stories[state.editor.selectedStory];
   const dispatch = useAppDispatch();
   const { appId } = useParams<{ appId: string }>();
+
+  useAuth();
 
   const appsState = useSelector((store: RootState) => store.appManager);
 

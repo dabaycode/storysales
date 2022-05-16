@@ -30,6 +30,7 @@ export const storiesAnalyticsGroupSlice = createSlice({
   name: 'storiesAnalyticsGroup',
   initialState,
   reducers: {
+    reset: () => initialState,
     init: (state, action: PayloadAction<StoriesGroup | null>) => {
       state.data = action.payload;
       state.status = 'loaded';

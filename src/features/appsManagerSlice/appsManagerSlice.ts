@@ -28,6 +28,7 @@ export const appsManagerSlice = createSlice({
   name: 'appsManager',
   initialState,
   reducers: {
+    reset: () => initialState,
     initApps: (state, action: PayloadAction<State['appsList']>) => {
       state.appsList = action.payload;
       state.status = 'loaded';
@@ -128,9 +129,9 @@ export const fetchCreateApp = createAsyncThunk(
     if (data && !data.error) {
       dispatch(
         appsManagerSlice.actions.createApp({
-          id: data.id,
-          name: form.name,
-          sdkToken: form.sdkToken,
+          id: data.data.id,
+          name: data.data.title,
+          sdkToken: data.data.sdk_token,
           iosAppId: form.ios as string,
           androidAppId: form.android as string,
           appLocalization

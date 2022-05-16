@@ -1,10 +1,17 @@
 import axios from 'axios';
 import { nanoid } from 'nanoid';
 import { Story } from '@features';
-import { current } from '@reduxjs/toolkit';
 import { Auth } from '@utils';
 
 export const API = {
+  user: {
+    init() {
+      return axios({
+        method: 'get',
+        url: '/users/whoami'
+      });
+    }
+  },
   apps: {
     create(params: {
       android: string | null;

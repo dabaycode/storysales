@@ -14,7 +14,7 @@ import './index.scss';
 axios.defaults.baseURL = process.env.REACT_APP_API_URL;
 createAxiosResponseInterceptor();
 
-if (Auth.check && Auth.accessToken) {
+if (Auth.isLoggedIn && Auth.accessToken) {
   axios.defaults.headers.common = {
     Authorization: `Bearer ${Auth.accessToken}`
   };

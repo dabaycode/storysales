@@ -22,6 +22,7 @@ export const groupsListSlice = createSlice({
   name: 'groupsList',
   initialState,
   reducers: {
+    reset: () => initialState,
     init: (state, action: PayloadAction<{ groups: StoriesGroupBase[]; appId: string }>) => {
       state.groups = action.payload.groups;
       state.appId = action.payload.appId;

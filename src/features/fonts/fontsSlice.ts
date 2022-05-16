@@ -21,6 +21,7 @@ export const fontsSlice = createSlice({
   name: 'fonts',
   initialState,
   reducers: {
+    reset: () => initialState,
     setStatus(state, action: PayloadAction<string>) {
       state.status = action.payload;
     },

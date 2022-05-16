@@ -51,6 +51,7 @@ export const groupSlice = createSlice({
   name: 'groups',
   initialState,
   reducers: {
+    reset: () => initialState,
     init: (state, action: PayloadAction<GroupItem[]>) => {
       state.list = action.payload;
       state.status = 'loaded';
