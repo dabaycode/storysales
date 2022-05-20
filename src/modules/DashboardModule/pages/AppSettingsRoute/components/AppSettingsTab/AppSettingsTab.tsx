@@ -11,7 +11,7 @@ import {
   fetchUpdateApp,
   fetchRemoveApp
 } from '../../../../../../features/appsManagerSlice/appsManagerSlice';
-import { DeleteAppModal } from '../../../../../../features/appsManagerSlice/containers/DeleteAppModal/DeleteAppModal';
+import { DeleteAppModal } from '../../../../../../features/appsManagerSlice/components/DeleteAppModal/DeleteAppModal';
 import './AppSettingsTab.scss';
 
 interface FormProps {

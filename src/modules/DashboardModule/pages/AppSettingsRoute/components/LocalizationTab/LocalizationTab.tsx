@@ -1,4 +1,4 @@
-import React, { useEffect, useCallback } from 'react';
+import React from 'react';
 import block from 'bem-cn';
 import { useSelector } from 'react-redux';
 import { appsManagerSlice, fetchUpdateApp } from '@features/appsManagerSlice';

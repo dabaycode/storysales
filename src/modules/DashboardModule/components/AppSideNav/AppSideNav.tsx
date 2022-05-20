@@ -15,11 +15,12 @@ const b = block('AppSideNav');
 
 interface Props {
   appId: string;
+  onlyLogo?: boolean;
   className?: string;
 }
 
 export const AppSideNav: React.FunctionComponent<Props> = (props) => {
-  const { appId, className } = props;
+  const { appId, className, onlyLogo } = props;
   const location = useLocation();
 
   const tab = location.pathname.split('/')[3];
@@ -32,35 +33,37 @@ export const AppSideNav: React.FunctionComponent<Props> = (props) => {
         <Logo className={b('logo')} color="black" />
       </Link>
 
-      <div className={b('linkContainer')}>
-        <Link
-          className={b('link', {
-            current: tab === 'stories'
-          })}
-          to={`/dashboard/${appId}/stories`}
-        >
-          <IconDashboardStories className={b('icon')} />
-          {t('dashboard.sideMenu.stories')}
-        </Link>
-        <Link
-          className={b('link', {
-            current: tab === 'analytics'
-          })}
-          to={`/dashboard/${appId}/analytics`}
-        >
-          <IconDashboardAnalytics className={b('icon')} />
-          {t('dashboard.sideMenu.analytics')}
-        </Link>
-        <Link
-          className={b('link', {
-            current: tab === 'settings'
-          })}
-          to={`/dashboard/${appId}/settings`}
-        >
-          <IconDashboardSettings className={b('icon')} />
-          {t('dashboard.sideMenu.settings')}
-        </Link>
-      </div>
+      {!onlyLogo && (
+        <div className={b('linkContainer')}>
+          <Link
+            className={b('link', {
+              current: tab === 'stories'
+            })}
+            to={`/dashboard/${appId}/stories`}
+          >
+            <IconDashboardStories className={b('icon')} />
+            {t('dashboard.sideMenu.stories')}
+          </Link>
+          <Link
+            className={b('link', {
+              current: tab === 'analytics'
+            })}
+            to={`/dashboard/${appId}/analytics`}
+          >
+            <IconDashboardAnalytics className={b('icon')} />
+            {t('dashboard.sideMenu.analytics')}
+          </Link>
+          <Link
+            className={b('link', {
+              current: tab === 'settings'
+            })}
+            to={`/dashboard/${appId}/settings`}
+          >
+            <IconDashboardSettings className={b('icon')} />
+            {t('dashboard.sideMenu.settings')}
+          </Link>
+        </div>
+      )}
     </nav>
   );
 };

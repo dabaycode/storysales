@@ -1,6 +1,6 @@
 import React, { useMemo } from 'react';
 import block from 'bem-cn';
-import { BorderType } from '@features/stories/types';
+import hexOpacity from 'hex-opacity';
 import parse from 'parse-color';
 
 import './ColorExample.scss';
@@ -17,6 +17,9 @@ export const ColorExample: React.FunctionComponent<Props> = (props) => {
   const { color, index, onClick } = props;
 
   const parsed = useMemo(() => parse(color), [color]);
+  const hex = useMemo(() => hexOpacity.create(parsed.hex, parsed.rgba[parsed.rgba.length - 1]), [
+    parsed
+  ]);
   const alpha = useMemo(() => (parsed ? parsed.rgba[parsed.rgba.length - 1] : 1), [parsed]);
 
   return (
@@ -25,8 +28,8 @@ export const ColorExample: React.FunctionComponent<Props> = (props) => {
       className={b()}
       role="button"
       tabIndex={index}
-      onClick={() => onClick(color)}
-      onKeyDown={() => onClick(color)}
+      onClick={() => onClick(hex)}
+      onKeyDown={() => onClick(hex)}
     >
       <div
         className={b('mainColor', { opacity: alpha < 1 })}

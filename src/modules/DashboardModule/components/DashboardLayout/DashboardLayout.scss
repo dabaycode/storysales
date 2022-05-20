@@ -9,6 +9,14 @@
   grid-template-rows: 56px minmax(1px, 1fr);
   background: map-get($fresh-theme-colors, 'grey-background');
 
+  &_noNav {
+    height: 100%;
+    grid-template-areas: "header"
+    "content";   
+    grid-template-columns: 1fr;
+    padding-left: 24px;
+  }
+
   &__header {
       padding: 18px 24px;
       grid-area: header;
@@ -20,5 +28,12 @@
 
   &__side-nav {
       grid-area: nav;
+  }
+
+  &__addAppText {
+    color: map-get($fresh-theme-colors, 'black');
+    font-weight: 600;
+    font-size: 12px;
+    line-height: 18px;
   }
 }

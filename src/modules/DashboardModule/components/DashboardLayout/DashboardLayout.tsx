@@ -1,14 +1,16 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import block from 'bem-cn';
 import './DashboardLayout.scss';
 import { useParams } from 'react-router-dom';
 import { useSelector } from 'react-redux';
+import { ConfirmEmailModal } from '@modules/AuthModule/_components';
+import { useTranslation } from 'react-i18next';
+import { AddAppPage } from '@modules';
 import { Header } from '@components';
-import { useAuth } from '@hooks';
+import { useAuth, useFetchApps, useSelectApp } from '@hooks';
 import { AppSideNav } from '../AppSideNav/AppSideNav';
 import { ChooseAppContainer } from '../../../../features/appsManagerSlice/containers/ChooseAppContainer/ChooseAppContainer';
-import { RootState, useAppDispatch } from '../../../../store';
-import { appsManagerSlice } from '../../../../features/appsManagerSlice/index';
+import { RootState } from '../../../../store';
 
 const b = block('DashboardLayout');
 
@@ -17,35 +19,43 @@ interface Props {}
 export const DashboardLayout: React.FunctionComponent<Props> = (props) => {
   const { children } = props;
   const { appId } = useParams<{ appId: string }>();
-  const appsState = useSelector((store: RootState) => store.appManager);
-  const dispatch = useAppDispatch();
+  const userState = useSelector((store: RootState) => store.user);
+  const app = useSelector((store: RootState) => store.appManager);
 
-  useAuth();
+  const [isConfirmOpen, setIsConfrimOpen] = useState(false);
+
+  const { t } = useTranslation();
 
   useEffect(() => {
-    if (!appsState.name && appsState.status === 'loaded') {
-      dispatch(
-        appsManagerSlice.actions.selectApp({
-          id: appId,
-          name: appsState.appsList.find((app) => app.id === appId)?.name,
-          sdkToken: appsState.appsList.find((app) => app.id === appId)?.sdkToken,
-          iosAppId: appsState.appsList.find((app) => app.id === appId)?.iosAppId as string,
-          androidAppId: appsState.appsList.find((app) => app.id === appId)?.androidAppId as string,
-          settings: appsState.appsList.find((app) => app.id === appId)?.settings,
-          settingAndroid: appsState.appsList.find((app) => app.id === appId)?.settingAndroid,
-          settingIos: appsState.appsList.find((app) => app.id === appId)?.settingIos,
-          share: appsState.appsList.find((app) => app.id === appId)?.share,
-          appLocalization: appsState.appsList.find((app) => app.id === appId)?.appLocalization
-        })
-      );
+    if (userState.user.email && !userState.user.isEmailConfirmed) {
+      setIsConfrimOpen(true);
     }
-  }, [appsState, dispatch, appId]);
+  }, [userState]);
+
+  useAuth();
+  useFetchApps();
+  useSelectApp(appId);
 
   return (
-    <div className={b()}>
-      <Header className={`${b('header')}`} leftNav={<ChooseAppContainer />} withLogo={false} />
-      <AppSideNav appId={appId} className={`${b('side-nav')}`} />
-      <section className={b('content')}>{children}</section>
+    <div className={b({ noNav: !app.current })}>
+      <Header
+        className={`${b('header')}`}
+        leftNav={
+          app.current ? (
+            <ChooseAppContainer />
+          ) : (
+            <div className={b('addAppText')}>{t('dashboard.header.addNewApp')}</div>
+          )
+        }
+        withLogo={false}
+      />
+
+      {app.current && <AppSideNav appId={appId} className={`${b('side-nav')}`} />}
+
+      <section className={b('content')}>
+        {!app.current && app.status === 'loaded' ? <AddAppPage /> : children}
+      </section>
+      <ConfirmEmailModal isOpen={isConfirmOpen} onClose={() => setIsConfrimOpen(false)} />
     </div>
   );
 };

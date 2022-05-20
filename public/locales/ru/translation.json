@@ -1,8 +1,8 @@
 {
     "errors": {
         "somethingWentWrong": "Что-то пошло не так",
-        "invalidEmailOrPassword": "неверный адрес электронной почты или пароль",
-        "fileSize": ""
+        "invalidEmailOrPassword": "Неверный адрес электронной почты или пароль",
+        "fileSize": "Размер файла не должен превышать"
     },
     "form": {
         "required": "Обязательное поле",
@@ -10,38 +10,42 @@
         "save": "Сохранять",
         "yes": "Да",
         "no": "Нет",
-        "enterTextPlaceholder": "",
-        "withoutDate": ""
+        "enterTextPlaceholder": "Введите текст...",
+        "withoutDate": "Без даты",
+        "name": "Имя",
+        "email": "Email",
+        "saving": "Сохранение...",
+        "search": "Поиск..."
     },
     "auth": {
-        "email": "Эл. адрес",
-        "emailPlaceholder": "Введите адрес электронной почты",
+        "email": "Email",
+        "emailPlaceholder": "Введите ваш email",
         "password": "Пароль",
         "newPassword": "Новый пароль",
         "newPasswordPlaceholder": "Введите новый пароль",
         "passwordPlaceholder": "Введите ваш пароль",
         "codeFromEmail": "Код из электронной почты",
-        "enterCodeFromEmail": "Введите код из электронной почты",
+        "enterCodeFromEmail": "Введите код из email",
         "signIn": "Войти",
         "signUp": "Зарегистрироваться",
         "updatePassword": "Обновить пароль",
         "help": "Помощь",
-        "fullName": "ФИО",
-        "fullNamePlaceholder": "Введите свое полное имя",
+        "fullName": "Username",
+        "fullNamePlaceholder": "Придумайте никнейм",
         "accept": "Я принимаю",
         "privacyPolicy": "Политика конфиденциальности",
         "privacyPolicyAgreement": "Вы должны принять политику конфиденциальности",
-        "next": "Следующий",
-        "congratulations": "Поздравления",
-        "confirmEmail": "Подтвердите ваш адрес электронной почты",
+        "next": "Далее",
+        "congratulations": "Поздравляем",
+        "confirmEmail": "Подтвердите ваш email",
         "startUsing": "и начните использовать StorySDK",
         "resendConfirmation": "Вы можете повторно отправить подтверждение",
         "via": "через",
         "resetPassword": "Сброс пароля",
-        "createAccountNow": "Создать учетную запись сейчас",
-        "forgetPassword": "Забыть пароль",
+        "createAccountNow": "Создать аккаунт сейчас",
+        "forgetPassword": "Забыл пароль",
         "welcomeBack": "С возвращением",
-        "chekEmailText": "Проверьте свою электронную почту и введите код",
+        "chekEmailText": "Проверьте свой email и введите код",
         "resentConfirmation": "Недавнее подтверждение"
     },
     "nav": {
@@ -50,7 +54,7 @@
     },
     "dashboard": {
         "sideMenu": {
-            "stories": "Рассказы",
+            "stories": "Истории",
             "analytics": "Аналитика",
             "settings": "Настройки"
         },
@@ -63,8 +67,8 @@
         "modals": {
             "deleteApp": {
                 "title": "Удалить",
-                "cancel": "",
-                "delete": ""
+                "cancel": "Отмена",
+                "delete": "Удалить приложение"
             },
             "addNewApp": {
                 "title": "Добавьте свое приложение",
@@ -73,10 +77,10 @@
                 "addBtn": "Добавить приложение"
             },
             "addNewGroup": {
-                "title": "",
-                "groupName": "",
-                "groupNamePlaceholder": "",
-                "addBtn": ""
+                "title": "Добавить новую группу историй",
+                "groupName": "Имя группы",
+                "groupNamePlaceholder": "Введите имя",
+                "addBtn": "Добавить группу"
             }
         },
         "stories": {
@@ -87,12 +91,12 @@
             "publish": "Публиковать",
             "removeToDraft": "Удалить в черновик",
             "openInEditor": "Открыть в редакторе",
-            "draft": "",
-            "published": "",
-            "expired": "",
-            "add": "",
-            "blankStory": "",
-            "uploadImage": ""
+            "draft": "Черновик",
+            "published": "Опубликовано",
+            "expired": "Истекло",
+            "add": "Добавить историю",
+            "blankStory": "Пустая история",
+            "uploadImage": "Загрузить изображение"
         },
         "groups": {
             "title": "Настройки группы",
@@ -100,7 +104,7 @@
             "displayPeriod": "Период показа",
             "startDate": "Дата начала",
             "endDate": "Дата окончания",
-            "dateDesc": "Ваша группа историй будет активна, начиная с Даты начала. Если вы хотите указать дату выполнения для вашей группы, вы можете указать Дату окончания.",
+            "dateDesc": "Показ историй начнется с начальной даты и продлится до тех пор, пока вы не укажите конечную дату.",
             "publishedGroup": "Опубликованная группа",
             "deleteGroup": "Удалить группу"
         },
@@ -113,30 +117,31 @@
             "appName": "Название приложения",
             "appNamePlaceholder": "Имя приложения",
             "sdkToken": "Токен SDK",
-            "sdkTokenDesc": "Используйте этот токен для настройки SDK.",
+            "sdkTokenDesc": "Используйте этот токен для настройки SDK",
             "deleteApp": "Удалить приложение",
             "localizations": {
-                "title": "Локализации",
-                "desc": "Истории и групповые локализации историй",
-                "add": ""
+                "title": "Локализация",
+                "desc": "Для настройки языка историй",
+                "add": "Добавить новый язык"
             },
             "styles": {
-                "title": "Стиль для групповых историй",
+                "title": "Стиль для горизонтальной плашки",
                 "desc": "Стиль меняется автоматически. Обновление приложения не требуется."
-            }
+            },
+            "addFirstApp": "Привет! Создай первое приложение, чтобы начать"
         },
         "analitycs": {
-            "storyGroup": "Сюжетные группы",
+            "storyGroup": "Группы историй",
             "interactions": "Взаимодействия",
             "actions": "действия",
             "statistics": "Статистика",
-            "views": "взгляды",
-            "more": "Более",
+            "views": "просмотры",
+            "more": "Подробнее",
             "groups": {
-                "title": "Сюжетные группы",
-                "open": "Открытым",
-                "impression": "Впечатление",
-                "duration": "Продолжительность",
+                "title": "Группы историй",
+                "open": "Открытие",
+                "impression": "Взаимодействие (>2сек)",
+                "duration": "Длительность",
                 "clicks": "Клики",
                 "noData": "Нет групп. Нет данных."
             },
@@ -144,44 +149,44 @@
                 "title": "Взаимодействия",
                 "reactions": "реакции",
                 "statistics": "Статистика",
-                "show": "шоу",
-                "navigation": "Навигация",
-                "nextStory": "Следующая история",
+                "show": "показы",
+                "navigation": "Действия",
+                "nextStory": "Вперед",
                 "back": "Назад",
-                "close": "Закрывать",
+                "close": "Закрыть",
                 "averageTime": "Среднее время"
             }
         }
     },
     "editor": {
-        "stories": "рассказы",
+        "stories": "истории",
         "header": {
             "back": "Назад",
-            "preview": "Предварительный просмотр"
+            "preview": "Предпросмотр"
         },
-        "add": "Добавлять",
-        "themes": "Темы",
-        "storySettings": "Настройки истории",
+        "add": "Добавить",
+        "themes": "Тема оформления",
+        "storySettings": "Настройки историй",
         "duplicate": "Дублировать",
         "delete": "Удалить",
         "storySize": "Размер истории",
-        "storyPosition": "Сюжетная позиция",
+        "storyPosition": "Позиция",
         "background": "Фон",
-        "position": "Позиция",
+        "position": "Порядковый номер",
         "buttonColor": "Цвет кнопки",
         "buttonText": "Текст кнопки",
-        "title": "Заголовок",
+        "title": "Введите текст",
         "answers": "Ответы",
-        "text": "Текст",
-        "border": "Граница",
-        "icon": "Икона",
-        "link": "Связь",
-        "image": "Изображение",
+        "text": "Шрифт",
+        "border": "Обводка",
+        "icon": "Иконка",
+        "link": "Ссылка",
+        "image": "Картинка",
         "fillBackground": "Заполнить фон",
-        "swipeUpPlaceholder": "Проведите вверх по URL-адресу",
+        "swipeUpPlaceholder": "URL-адрес",
         "opacity": "Непрозрачность",
-        "fill": "Наполнять",
-        "emoji": "эмодзи",
+        "fill": "Заливка",
+        "emoji": "Эмодзи",
         "question": "Вопрос",
         "finishDate": "Дата окончания",
         "searchGiphy": "Поиск Giphy",
@@ -189,53 +194,59 @@
             "question": "Вы хотите сохранить изменения?"
         },
         "widgets": {
-            "text": "Текст",
+            "text": "Шрифт",
             "rectangle": "Прямоугольник",
-            "ellipse": "Эллипс",
-            "swipeUp": "Проведите вверх",
-            "howAreYou": "Как дела?",
+            "ellipse": "Круг",
+            "swipeUp": "Нажмите сюда",
+            "howAreYou": "Вам нравится проект?",
             "clickMe": "Нажми на меня",
-            "talkAbout": "Я говорю о...",
+            "talkAbout": "Напишите свой отзыв",
             "chooseAnswer": "Выберите ответ",
-            "timer": "",
-            "yourText": "",
+            "timer": "Таймер",
+            "yourText": "Ваш текст",
             "answers": {
-                "answer1": "",
-                "answer2": ""
+                "answer1": "Ответ 1",
+                "answer2": "Ответ 2"
             }
         }
     },
     "notification": {
         "types": {
-            "success": "",
-            "error": "",
-            "info": "",
-            "warn": "",
-            "progressUploading": ""
+            "success": "Успешно",
+            "error": "Ошибка",
+            "info": "Информация",
+            "warn": "Предупреждение",
+            "progressUploading": "Загрузка файла"
         },
         "files": {
-            "uploaded": "",
-            "uploadeError": ""
+            "uploaded": "Файл загружен",
+            "uploadeError": "Произошла ошибка. Файл не загружен."
         },
         "apps": {
-            "updated": "",
-            "updateError": "",
-            "deleted": "",
-            "deleteError": ""
+            "updated": "Приложение обновлено.",
+            "updateError": "Произошла ошибка. Приложение не обновлено.",
+            "deleted": "Приложение удалено.",
+            "deleteError": "Произошла ошибка. Приложение не удалено."
         },
         "groups": {
-            "updated": "",
-            "updateError": "",
-            "deleted": "",
-            "deleteError": ""
+            "updated": "Группа обновлена.",
+            "updateError": "Произошла ошибка. Группа не обновлена.",
+            "deleted": "Группа удалена.",
+            "deleteError": "Произошла ошибка. Приложение не удалено."
         },
         "stories": {
-            "removed": "",
-            "removeError": "",
-            "published": "",
-            "drafted": "",
-            "archived": "",
-            "updateError": ""
+            "removed": "История удалена.",
+            "removeError": "Произошла ошибка. История не удалена.",
+            "published": "История опубликована.",
+            "drafted": "История удалена из черновика",
+            "archived": "История заархивирована.",
+            "updateError": "Произошла ошибка. Мы не обновили иисторию.",
+            "saved": "История сохранена"
         }
+    },
+    "user": {
+        "accountSettings": "Настройки профиля",
+        "chooseYourLanguage": "Выберите ваш язык",
+        "changePassword": "Изменить пароль"
     }
 }

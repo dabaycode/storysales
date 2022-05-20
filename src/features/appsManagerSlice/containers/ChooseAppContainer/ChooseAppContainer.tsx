@@ -1,68 +1,58 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import block from 'bem-cn';
 import './ChooseAppContainer.scss';
 import Skeleton from 'react-loading-skeleton';
 import { useSelector } from 'react-redux';
-import { useHistory, useParams } from 'react-router-dom';
+import { useHistory } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
+import { CreateAppModal } from '@features';
 import { Select } from '@custom';
-import { Icon, IconAddPlus } from '@components';
+import { IconAddPlus } from '@components';
 import { RootState, useAppDispatch } from '../../../../store';
-import { appsManagerSlice, fetchGetApps, fetchGetLocales } from '../../index';
-import { CreateAppContainer } from '../CreateAppContainer/CreateAppContainer';
+import { appsManagerSlice } from '../../index';
 
 const b = block('ChooseAppContainer');
 
 export const ChooseAppContainer: React.FunctionComponent = () => {
   const history = useHistory();
-  const { appId } = useParams<{ appId: string }>();
-
   const state = useSelector((store: RootState) => store.appManager);
   const dispatch = useAppDispatch();
 
   const { t } = useTranslation();
 
-  const [modalIsOpen, toggleModal] = React.useState(
+  const [modalIsOpen, toggleModal] = useState(
     state.status === 'loaded' && state.appsList.length === 0
   );
 
-  React.useEffect(() => {
-    if (state.status === 'idle') {
-      dispatch(fetchGetLocales()).then(() => {
-        dispatch(fetchGetApps());
-      });
+  useEffect(() => {
+    if (state.status === 'loaded' && state.appsList.length) {
+      history.push(`/dashboard/${state.current}/stories`);
     }
-
-    if (
-      state.status === 'loaded' &&
-      !state.appsList.find((app) => app.id === appId) &&
-      state.appsList[0]
-    ) {
-      history.push(`/dashboard/${state.appsList[0].id}/stories`);
-    }
-  }, [appId, dispatch, history, state.appsList, state.status]);
+  }, [history, state]);
 
   const handleOpenAppModal = () => toggleModal(true);
 
   const handleCloseAppModal = () => toggleModal(false);
 
   const handleSelect = (params: any) => {
-    dispatch(
-      appsManagerSlice.actions.selectApp({
-        id: params.value.id as string,
-        name: params.value.label as string,
-        sdkToken: state.appsList.find((app) => app.id === params.value.id)?.sdkToken as string,
-        iosAppId: state.appsList.find((app) => app.id === params.value.id)?.iosAppId as string,
-        androidAppId: state.appsList.find((app) => app.id === params.value.id)
-          ?.androidAppId as string,
-        settings: state.appsList.find((app) => app.id === params.value.id)?.settings,
-        settingAndroid: state.appsList.find((app) => app.id === params.value.id)?.settingAndroid,
-        settingIos: state.appsList.find((app) => app.id === params.value.id)?.settingIos,
-        share: state.appsList.find((app) => app.id === params.value.id)?.share,
-        appLocalization: state.appsList.find((app) => app.id === params.value.id)?.appLocalization
-      })
-    );
-    history.push(`/dashboard/${params.value.id}/stories`);
+    const currentApp = state.appsList.find((app) => app.id === params.value.id);
+
+    if (currentApp) {
+      dispatch(
+        appsManagerSlice.actions.selectApp({
+          id: params.value.id as string,
+          name: params.value.label as string,
+          sdkToken: currentApp?.sdkToken as string,
+          iosAppId: currentApp?.iosAppId as string,
+          androidAppId: currentApp?.androidAppId as string,
+          settings: currentApp?.settings,
+          settingAndroid: currentApp?.settingAndroid,
+          settingIos: currentApp?.settingIos,
+          share: currentApp?.share,
+          appLocalization: currentApp?.appLocalization
+        })
+      );
+    }
   };
 
   return (
@@ -84,8 +74,8 @@ export const ChooseAppContainer: React.FunctionComponent = () => {
                     label: app.name as string
                   }))}
                   selected={{
-                    id: appId || 'unknown',
-                    label: state.appsList.find((app) => app.id === appId)?.name || 'unknown'
+                    id: state.current || 'unknown',
+                    label: state.appsList.find((app) => app.id === state.current)?.name || 'unknown'
                   }}
                   withArrow
                   onChange={handleSelect}
@@ -105,7 +95,7 @@ export const ChooseAppContainer: React.FunctionComponent = () => {
         )}
       </div>
 
-      <CreateAppContainer isOpen={modalIsOpen} onClose={handleCloseAppModal} />
+      <CreateAppModal isOpen={modalIsOpen} onClose={handleCloseAppModal} />
     </>
   );
 };

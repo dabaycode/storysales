@@ -48,6 +48,7 @@
     "classnames": "2.2.6",
     "cropperjs": "^1.5.12",
     "emoji-mart": "3.0.1",
+    "hex-opacity": "^1.0.16",
     "hex-to-rgba": "^2.0.1",
     "humanize-duration": "^3.27.1",
     "i18next": "^21.7.1",

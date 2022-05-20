@@ -1,16 +1,9 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import block from 'bem-cn';
 import './CreateAppContainer.scss';
-import { nanoid } from 'nanoid';
 import { useTranslation } from 'react-i18next';
 import { FormGroup, FormLabel } from '@components';
-import {
-  FreshModal,
-  FreshModalTitle,
-  FreshInput,
-  FreshAccordion,
-  FreshButton
-} from '@components/fresh';
+import { FreshModalTitle, FreshInput, FreshButton } from '@components/fresh';
 import { useAppDispatch } from '../../../../store';
 import { fetchCreateApp } from '../../appsManagerSlice';
 import { FormState } from '../../types';
@@ -18,39 +11,29 @@ import { FormState } from '../../types';
 const b = block('CreateAppContainer');
 
 interface Props {
-  isOpen: boolean;
-  onClose(): void;
+  className?: string;
+  title?: string;
+  setOpenModal?: (param: boolean) => void;
 }
 
-type Platform = 'ios' | 'android';
 type InputEvent = { value: string; fieldName: string };
 
 const initFormState: FormState = {
   name: '',
-  android: null,
-  ios: null,
-  sdkToken: nanoid(),
   localization: {
     default: 'en',
     languages: ['en']
   }
 };
 
-export const CreateAppContainer: React.FunctionComponent<Props> = (props) => {
-  const { isOpen, onClose } = props;
-  const [formState, setFormState] = React.useState<FormState>(initFormState);
-  const [buttonDisabled, setButtonDisabled] = React.useState(true);
-  const [step, setStep] = React.useState(0);
-  const [isOpenModal, setOpenModal] = React.useState(isOpen);
+export const CreateAppContainer: React.FC<Props> = (props) => {
+  const { className, title, setOpenModal } = props;
+  const [formState, setFormState] = useState<FormState>(initFormState);
+  const [buttonDisabled, setButtonDisabled] = useState(true);
 
   const { t } = useTranslation();
 
-  React.useEffect(() => {
-    setOpenModal(isOpen);
-    setFormState((prevState) => ({ ...prevState, sdkToken: nanoid() }));
-  }, [isOpen]);
-
-  React.useEffect(() => {
+  useEffect(() => {
     if (String(formState.name).trim().length !== 0) {
       setButtonDisabled(false);
     } else {
@@ -59,77 +42,41 @@ export const CreateAppContainer: React.FunctionComponent<Props> = (props) => {
   }, [formState]);
 
   const dispatch = useAppDispatch();
-  const handleTogglePlatform = (platform: Platform) => (isShowed: boolean) =>
-    isShowed && setFormState({ ...formState, [platform]: null });
 
   const handleChange = ({ value, fieldName }: InputEvent) =>
     setFormState({ ...formState, [fieldName]: value });
 
   const handleCreate = () => {
     dispatch(fetchCreateApp(formState));
-    setOpenModal(false);
-    setStep(0);
     setFormState(initFormState);
     setButtonDisabled(true);
+
+    if (setOpenModal) {
+      setOpenModal(false);
+    }
   };
 
   return (
-    <FreshModal isOpen={isOpenModal} size={step === 0 ? 'sm' : 'lg'} onClose={onClose}>
-      <>
-        <FreshModalTitle>{t('dashboard.modals.addNewApp.title')}</FreshModalTitle>
-        <div className={b()}>
-          <FormGroup>
-            <FormLabel>{t('dashboard.modals.addNewApp.appName')}</FormLabel>
-            <FreshInput
-              fieldName="name"
-              placeholder={t('dashboard.modals.addNewApp.appNamePlaceholder')}
-              type="text"
-              value={formState.name}
-              onChange={handleChange}
-            />
-          </FormGroup>
-          {/* <FormGroup>
-            <FreshAccordion
-              icon="ios"
-              title="The app is available on iOS"
-              toggleSwitch
-              onChange={handleTogglePlatform('ios')}
-            >
-              <FormLabel>Bundle ID</FormLabel>
-              <FreshInput
-                fieldName="ios"
-                placeholder="com.company.app"
-                type="text"
-                value={formState.ios}
-                onChange={handleChange}
-              />
-            </FreshAccordion>
-          </FormGroup>
-          <FormGroup>
-            <FreshAccordion
-              icon="android-fresh"
-              title="The app is available on Android"
-              toggleSwitch
-              onChange={handleTogglePlatform('android')}
-            >
-              <FormLabel>Google Play package name</FormLabel>
-              <FreshInput
-                fieldName="android"
-                placeholder="com.company.app"
-                type="text"
-                value={formState.android}
-                onChange={handleChange}
-              />
-            </FreshAccordion>
-          </FormGroup> */}
-        </div>
-        <FreshButton
-          className={b('btn')}
-          disabled={buttonDisabled}
-          text={t('dashboard.modals.addNewApp.addBtn')}
-          onClick={handleCreate}
-        />
-      </>
-    </FreshModal>
+    <div className={className}>
+      <FreshModalTitle>{title ?? t('dashboard.modals.addNewApp.title')}</FreshModalTitle>
+      <div className={b()}>
+        <FormGroup>
+          <FormLabel>{t('dashboard.modals.addNewApp.appName')}</FormLabel>
+          <FreshInput
+            fieldName="name"
+            placeholder={t('dashboard.modals.addNewApp.appNamePlaceholder')}
+            type="text"
+            value={formState.name}
+            onChange={handleChange}
+          />
+        </FormGroup>
+      </div>
+      <FreshButton
+        className={b('btn')}
+        disabled={buttonDisabled}
+        text={t('dashboard.modals.addNewApp.addBtn')}
+        onClick={handleCreate}
+      />
+    </div>
   );
 };
