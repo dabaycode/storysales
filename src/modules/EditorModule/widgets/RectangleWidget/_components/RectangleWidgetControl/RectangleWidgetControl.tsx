@@ -1,8 +1,7 @@
 import React, { memo } from 'react';
 import './RectangleWidgetControl.scss';
-import hexToRgba from 'hex-to-rgba';
-import { RectangleWidgetParamsType, ShapeWidgetParamsType } from '@modules';
-import { renderBackgroundStyles, renderBorderStyles } from '../../../../utils';
+import { RectangleWidgetParamsType } from '@modules';
+import { renderBackgroundStyles } from '../../../../utils';
 
 type PropsType = {
   params: RectangleWidgetParamsType;

@@ -1,5 +1,252 @@
 {
- "auth": {
-     "email": "Email"
- }
+    "errors": {
+        "somethingWentWrong": "Algo salió mal",
+        "invalidEmailOrPassword": "Correo electrónico o contraseña no válidos",
+        "fileSize": "El tamaño del archivo no debe exceder"
+    },
+    "form": {
+        "required": "Campo requerido",
+        "saveSettings": "Guardar ajustes",
+        "save": "Guardar",
+        "yes": "Sí",
+        "no": "No",
+        "enterTextPlaceholder": "Ingrese texto...",
+        "withoutDate": "sin fecha",
+        "name": "Nombre",
+        "email": "Correo electrónico",
+        "saving": "Ahorro...",
+        "search": "Búsqueda..."
+    },
+    "auth": {
+        "email": "Correo electrónico",
+        "emailPlaceholder": "Introduce tu correo electrónico",
+        "password": "Clave",
+        "newPassword": "Nueva contraseña",
+        "newPasswordPlaceholder": "Ingrese nueva clave",
+        "passwordPlaceholder": "Ingresa tu contraseña",
+        "codeFromEmail": "Código del correo electrónico",
+        "enterCodeFromEmail": "Ingrese el código del correo electrónico",
+        "signIn": "Iniciar sesión",
+        "signUp": "Inscribirse",
+        "updatePassword": "Actualiza contraseña",
+        "help": "Ayudar",
+        "fullName": "Nombre de usuario",
+        "fullNamePlaceholder": "Ingrese su nombre de usuario",
+        "accept": "Acepto",
+        "privacyPolicy": "Política de privacidad",
+        "privacyPolicyAgreement": "Debes aceptar la política de privacidad",
+        "next": "próximo",
+        "congratulations": "Felicidades",
+        "confirmEmail": "confirme su email",
+        "startUsing": "y empieza a usar StorySDK",
+        "resendConfirmation": "Puede reenviar la confirmación",
+        "via": "a través de",
+        "resetPassword": "Restablecer la contraseña",
+        "createAccountNow": "Crear cuenta ahora",
+        "forgetPassword": "Contraseña olvidada",
+        "welcomeBack": "Bienvenido de nuevo",
+        "chekEmailText": "Revisa tu correo electrónico e ingresa el código",
+        "resentConfirmation": "Reenviar confirmación"
+    },
+    "nav": {
+        "settings": "Ajustes",
+        "logout": "Cerrar sesión"
+    },
+    "dashboard": {
+        "sideMenu": {
+            "stories": "Cuentos",
+            "analytics": "Analítica",
+            "settings": "Ajustes"
+        },
+        "header": {
+            "addNewApp": "Agregar nueva aplicación",
+            "addGroup": "Añadir grupo",
+            "manageLocalization": "Administrar la localización",
+            "backToProjects": "volver a proyectos"
+        },
+        "modals": {
+            "deleteApp": {
+                "title": "Borrar",
+                "cancel": "Cancelar",
+                "delete": "Eliminar aplicación"
+            },
+            "addNewApp": {
+                "title": "Agrega tu aplicación",
+                "appName": "Nombre de la aplicación",
+                "appNamePlaceholder": "Ingrese el nombre de la aplicación",
+                "addBtn": "Agregar aplicación"
+            },
+            "addNewGroup": {
+                "title": "Agregar nuevo grupo de historias",
+                "groupName": "Nombre del grupo",
+                "groupNamePlaceholder": "Ingrese el nombre del grupo",
+                "addBtn": "Añadir grupo"
+            }
+        },
+        "stories": {
+            "title": "Cuentos",
+            "noGroupText": "Crea un grupo para crear historias.",
+            "emptyText": "Sin historias Sin datos.",
+            "openEditor": "Editor abierto",
+            "publish": "Publicar",
+            "removeToDraft": "Quitar al borrador",
+            "openInEditor": "Abrir en el editor",
+            "draft": "Sequía",
+            "published": "Publicado",
+            "expired": "Venció",
+            "add": "Agregar nueva historia",
+            "blankStory": "historia en blanco",
+            "uploadImage": "Cargar imagen"
+        },
+        "groups": {
+            "title": "Configuración de grupo",
+            "groupName": "Nombre del grupo",
+            "displayPeriod": "Período de visualización",
+            "startDate": "Fecha de inicio",
+            "endDate": "Fecha final",
+            "dateDesc": "Su grupo de historias estará en vivo a partir de la fecha de inicio. Si desea dar una fecha de vencimiento para su grupo, puede dar una fecha de finalización.",
+            "publishedGroup": "Grupo publicado",
+            "deleteGroup": "Eliminar grupo"
+        },
+        "apps": {
+            "nav": {
+                "settings": "Ajustes de Aplicacion",
+                "style": "Estilo",
+                "localization": "Localización"
+            },
+            "appName": "Nombre de la aplicación",
+            "appNamePlaceholder": "Nombre de la aplicación",
+            "sdkToken": "token de SDK",
+            "sdkTokenDesc": "Utilice este token para configurar los SDK.",
+            "deleteApp": "Eliminar aplicación",
+            "localizations": {
+                "title": "Localizaciones",
+                "desc": "Localizaciones de historias e historias grupales",
+                "add": "Añadir nueva configuración regional"
+            },
+            "styles": {
+                "title": "Estilo para grupos",
+                "desc": "El estilo cambia automáticamente. No se requiere actualización de la aplicación."
+            },
+            "addFirstApp": "¡Bienvenido! Agrega tu primera aplicación"
+        },
+        "analitycs": {
+            "storyGroup": "grupo de cuentos",
+            "interactions": "Interacciones",
+            "actions": "comportamiento",
+            "statistics": "Estadísticas",
+            "views": "puntos de vista",
+            "more": "Más",
+            "groups": {
+                "title": "grupo de cuentos",
+                "open": "Abierto",
+                "impression": "Impresión",
+                "duration": "Duración",
+                "clicks": "Clics",
+                "noData": "Sin grupos. Sin datos."
+            },
+            "storyModal": {
+                "title": "Interacciones",
+                "reactions": "reacciones",
+                "statistics": "Estadísticas",
+                "show": "show",
+                "navigation": "Navegación",
+                "nextStory": "siguiente historia",
+                "back": "Atrás",
+                "close": "Cerrar",
+                "averageTime": "Tiempo promedio"
+            }
+        }
+    },
+    "editor": {
+        "stories": "cuentos",
+        "header": {
+            "back": "Atrás",
+            "preview": "Avance"
+        },
+        "add": "Agregar",
+        "themes": "Temas",
+        "storySettings": "Configuración de la historia",
+        "duplicate": "Duplicar",
+        "delete": "Borrar",
+        "storySize": "Tamaño de la historia",
+        "storyPosition": "orden de la historia",
+        "background": "Fondo",
+        "position": "Posición",
+        "buttonColor": "Color del boton",
+        "buttonText": "Botón de texto",
+        "title": "Título",
+        "answers": "respuestas",
+        "text": "Texto",
+        "border": "Frontera",
+        "icon": "Icono",
+        "link": "Enlace",
+        "image": "Imagen",
+        "fillBackground": "fondo de relleno",
+        "swipeUpPlaceholder": "Deslizar URL hacia arriba",
+        "opacity": "Opacidad",
+        "fill": "Llenar",
+        "emoji": "emoticonos",
+        "question": "Pregunta",
+        "finishDate": "Fecha de finalización",
+        "searchGiphy": "Buscar GIPHY",
+        "saveChangesModal": {
+            "question": "¿Quieres guardar tus cambios?"
+        },
+        "widgets": {
+            "text": "fuentes",
+            "rectangle": "Rectángulo",
+            "ellipse": "Elipse",
+            "swipeUp": "Muévase hacia arriba",
+            "howAreYou": "¿Te gusta la aplicación?",
+            "clickMe": "Haz click en mi",
+            "talkAbout": "Escribe tu opinión...",
+            "chooseAnswer": "elegir respuesta",
+            "timer": "Temporizador",
+            "yourText": "tu texto",
+            "answers": {
+                "answer1": "respuesta 1",
+                "answer2": "respuesta 2"
+            }
+        }
+    },
+    "notification": {
+        "types": {
+            "success": "con exito",
+            "error": "Error",
+            "info": "Información",
+            "warn": "Advertencia",
+            "progressUploading": "Carga de archivos"
+        },
+        "files": {
+            "uploaded": "El archivo ha sido subido.",
+            "uploadeError": "Se ha producido un error. El archivo no ha sido subido."
+        },
+        "apps": {
+            "updated": "La aplicación ha sido actualizada.",
+            "updateError": "Se ha producido un error. La aplicación no ha sido actualizada.",
+            "deleted": "La aplicación ha sido eliminada.",
+            "deleteError": "Se ha producido un error. La aplicación no se ha eliminado."
+        },
+        "groups": {
+            "updated": "El grupo ha sido actualizado.",
+            "updateError": "Se ha producido un error. El grupo no ha sido actualizado.",
+            "deleted": "El grupo ha sido eliminado.",
+            "deleteError": "Se ha producido un error. El grupo no ha sido eliminado."
+        },
+        "stories": {
+            "removed": "La historia ha sido eliminada.",
+            "removeError": "Se ha producido un error. La historia no ha sido eliminada.",
+            "published": "La historia ha sido publicada.",
+            "drafted": "La historia ha sido eliminada a borradores.",
+            "archived": "La historia ha sido archivada.",
+            "updateError": "Se ha producido un error. La historia no ha sido actualizada.",
+            "saved": "Las historias se han guardado."
+        }
+    },
+    "user": {
+        "accountSettings": "Configuraciones de la cuenta",
+        "chooseYourLanguage": "Elige tu idioma",
+        "changePassword": "Cambia la contraseña"
+    }
 }

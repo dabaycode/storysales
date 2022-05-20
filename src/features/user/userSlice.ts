@@ -57,15 +57,15 @@ export const fetchInitUser = createAsyncThunk(
   async (params, { dispatch, getState }) => {
     const { data } = await API.user.init();
 
-    if (data?.data && !data.error) {
+    if (data) {
       const state: any = getState();
 
       dispatch(
         userSlice.actions.setUser({
-          id: data.data.id,
-          name: data.data.full_name,
-          email: data.data.email,
-          isEmailConfirmed: data.data.confirm,
+          id: data.id,
+          name: data.full_name,
+          email: data.email,
+          isEmailConfirmed: data.confirm,
           locale: state.user?.user?.locale ?? 'en'
         })
       );

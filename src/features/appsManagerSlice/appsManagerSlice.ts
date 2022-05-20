@@ -83,10 +83,6 @@ export const appsManagerSlice = createSlice({
       state.name = action.payload.name as string;
       state.sdkToken = action.payload.sdkToken as string;
       state.settings = action.payload.settings;
-      state.iosAppId = action.payload.iosAppId as string;
-      state.androidAppId = action.payload.androidAppId as string;
-      state.settingAndroid = action.payload.settingAndroid;
-      state.settingIos = action.payload.settingIos;
       state.share = action.payload.share;
       state.appLocalization = action.payload.appLocalization;
 
@@ -127,16 +123,17 @@ export const fetchCreateApp = createAsyncThunk(
     };
 
     if (data && !data.error) {
-      dispatch(
-        appsManagerSlice.actions.createApp({
-          id: data.data.id,
-          name: data.data.title,
-          sdkToken: data.data.sdk_token,
-          iosAppId: form.ios as string,
-          androidAppId: form.android as string,
-          appLocalization
-        })
-      );
+      const payload = {
+        id: data.data.id,
+        name: data.data.title,
+        sdkToken: data.data.sdk_token,
+        settings: data.data.settings,
+        share: data.data.share,
+        appLocalization
+      };
+
+      dispatch(appsManagerSlice.actions.createApp(payload));
+      dispatch(appsManagerSlice.actions.selectApp(payload));
     }
   }
 );
@@ -233,43 +230,54 @@ export const fetchGetApps = createAsyncThunk(
     const { data } = await API.apps.getList();
     const state = getState();
     if (data.data && !data.error) {
-      dispatch(
-        appsManagerSlice.actions.initApps(
-          data.data.map((app: any) => {
-            const appLocalization = {
-              ...app.localization,
-              languages: app.localization.languages.map((langItem: string) =>
-                // @ts-ignore
-                state.appManager.locales.find((locale: any) => locale.shortName === langItem)
-              )
-            };
+      const apps = data.data.map((app: any) => {
+        const appLocalization = {
+          ...app.localization,
+          languages: app.localization.languages.map((langItem: string) =>
+            // @ts-ignore
+            state.appManager.locales.find((locale: any) => locale.shortName === langItem)
+          )
+        };
 
-            return {
-              id: app.id,
-              name: app.title,
-              sdkToken: app.sdk_token,
-              iosAppId: app.ios_app_id,
-              androidAppId: app.android_app_id,
-              settingAndroid: app.setting_android,
-              settingIos: app.setting_ios,
-              settings: app.settings,
-              share: app.share,
-              appLocalization
-            };
-          })
-        )
-      );
+        return {
+          id: app.id,
+          name: app.title,
+          sdkToken: app.sdk_token,
+          iosAppId: app.ios_app_id,
+          androidAppId: app.android_app_id,
+          settingAndroid: app.setting_android,
+          settingIos: app.setting_ios,
+          settings: app.settings,
+          share: app.share,
+          appLocalization
+        };
+      });
+
+      dispatch(appsManagerSlice.actions.initApps(apps));
+
+      if (apps.length) {
+        dispatch(appsManagerSlice.actions.selectApp(apps[0]));
+      }
     }
   }
 );
 
 export const fetchRemoveApp = createAsyncThunk(
   'appsManager/fetchRemoveApp',
-  async (params: { id: string }, { dispatch }) => {
+  async (params: { id: string }, { dispatch, getState }) => {
     const { data } = await API.apps.remove({ id: params.id });
+    const state = getState() as any;
 
     if (data.data && !data.error) {
       dispatch(appsManagerSlice.actions.removeApp(params.id));
+
+      const leftApps = state.appManager.appsList.filter((item: any) => item.id !== params.id);
+
+      if (leftApps.length) {
+        dispatch(appsManagerSlice.actions.selectApp(leftApps[0]));
+      } else {
+        dispatch(appsManagerSlice.actions.reset());
+      }
 
       dispatch(
         informSlice.actions.addMessage({

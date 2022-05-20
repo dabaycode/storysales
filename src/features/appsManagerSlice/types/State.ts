@@ -35,8 +35,5 @@ export interface State {
 
 export interface FormState {
   name: string;
-  ios: string | null;
-  android: string | null;
-  sdkToken: string;
   localization: App['appLocalization'];
 }

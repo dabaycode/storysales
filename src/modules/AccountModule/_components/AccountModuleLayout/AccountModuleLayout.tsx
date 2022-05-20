@@ -22,14 +22,15 @@ export const AccountModuleLayout: React.FunctionComponent<Props> = (props) => {
   const { t } = useTranslation();
 
   return (
-    <div className={b()}>
+    <div className={b({ noNav: !app.current })}>
       <Header
         className={`${b('header')}`}
         leftNav={<NavButton link="/dashboard" text={t('dashboard.header.backToProjects')} />}
         withLogo={false}
       />
 
-      <AppSideNav appId={app.current as string} className={`${b('side-nav')}`} />
+      {app.current && <AppSideNav appId={app.current} className={`${b('side-nav')}`} />}
+
       <section className={b('content')}>{children}</section>
     </div>
   );

@@ -1,6 +1,7 @@
 import React, { useMemo } from 'react';
 import block from 'bem-cn';
-import { BorderType } from '@features/stories/types';
+import hexOpacity from 'hex-opacity';
+import parse from 'parse-color';
 
 import './ColorExampleGradient.scss';
 
@@ -15,17 +16,22 @@ interface Props {
 export const ColorExampleGradient: React.FunctionComponent<Props> = (props) => {
   const { colors, index, onClick } = props;
 
+  const hexColors = colors.map((color: string) => {
+    const parsed = parse(color);
+    return hexOpacity.create(parsed.hex, parsed.rgba[parsed.rgba.length - 1]);
+  });
+
   return (
     <div
-      aria-label={colors[0]}
+      aria-label={hexColors[0]}
       className={b()}
       role="button"
       style={{
-        background: `linear-gradient(${colors[0]}, ${colors[1]})`
+        background: `linear-gradient(${hexColors[0]}, ${hexColors[1]})`
       }}
       tabIndex={index}
-      onClick={() => onClick(colors)}
-      onKeyDown={() => onClick(colors)}
+      onClick={() => onClick(hexColors)}
+      onKeyDown={() => onClick(hexColors)}
     />
   );
 };

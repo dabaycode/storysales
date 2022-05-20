@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import block from 'bem-cn';
 import { Link, useParams, useHistory } from 'react-router-dom';
 import './GroupsLine.scss';
@@ -25,23 +25,28 @@ export const GroupsLine: React.FunctionComponent = (props) => {
 
   const { appId, groupId } = useParams<{ appId: string; groupId?: string }>();
 
-  const [isOpen, setOpen] = React.useState(false);
+  const [isOpen, setOpen] = useState(false);
 
-  React.useEffect(() => {
+  useEffect(() => {
     if (appId && currentLocale && appState.appManager.status === 'loaded') {
       dispatch(fetchGroupsList({ appId }));
     }
   }, [appId, dispatch, currentLocale, appState.appManager.status]);
 
-  React.useEffect(() => {
+  useEffect(() => {
     if (!groupId && groupsList.groups.length > 0 && appId === groupsList.appId) {
       history.push(`/dashboard/${appId}/stories/${groupsList.groups[0].id}`);
     }
 
-    if (!groupId && groupsList.groups.length === 0 && appId === groupsList.appId) {
+    if (
+      !groupId &&
+      !groupsList.groups.length &&
+      appId === groupsList.appId &&
+      appState.user.user.isEmailConfirmed
+    ) {
       setOpen(true);
     }
-  }, [appId, groupId, groupsList.appId, groupsList.groups, history]);
+  }, [appId, groupId, groupsList.appId, groupsList.groups, appState.user.user, history]);
 
   const handleOpenModal = () => setOpen(true);
 

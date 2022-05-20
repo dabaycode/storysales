@@ -1,5 +1,6 @@
 import React, { useEffect } from 'react';
 import block from 'bem-cn';
+import hexOpacity from 'hex-opacity';
 import './GradientPicker.scss';
 import { Picker } from '../Picker/Picker';
 
@@ -23,7 +24,7 @@ const GradientPicker: React.FunctionComponent<Props> = (props) => {
     (colorParams) => {
       setGradient({
         ...gradientState,
-        [currentColor]: `rgba(${colorParams.rgb.r}, ${colorParams.rgb.g}, ${colorParams.rgb.b}, ${colorParams.rgb.a})`,
+        [currentColor]: hexOpacity.create(colorParams.hex, colorParams.rgb.a),
         changed: true
       });
     },

@@ -13,23 +13,17 @@ export const API = {
     }
   },
   apps: {
-    create(params: {
-      android: string | null;
-      ios: string | null;
-      name: string;
-      sdkToken: string;
-      localization: any;
-    }) {
+    create(params: { name: string; localization: any }) {
       return axios({
         method: 'post',
         url: '/apps',
         data: {
           user_id: Auth.user ? Auth.user.id : '',
-          ios_app_id: params.ios,
-          android_app_id: params.android,
+          ios_app_id: '',
+          android_app_id: '',
           title: params.name,
           share: false,
-          sdk_token: params.sdkToken,
+          sdk_token: '',
           localization: params.localization,
           settings: {
             groupView: {

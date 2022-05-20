@@ -1,8 +1,8 @@
 import React, { memo, useEffect, useCallback } from 'react';
 import block from 'bem-cn';
 import { ColorChangeHandler } from 'react-color';
-import { useSelector } from 'react-redux';
-import { RootState, useAppDispatch } from '@store';
+import hexOpacity from 'hex-opacity';
+import { useAppDispatch } from '@store';
 import { storiesSlice } from '@features/stories/storiesSlice';
 import { BackgroundBlob } from '@features/stories/types';
 import { useVisible } from '@hooks';
@@ -63,7 +63,7 @@ export const ColorPicker = memo(
     const handleChangeColor: ColorChangeHandler = (params) => {
       onChange({
         type: 'color',
-        value: `rgba(${params.rgb.r}, ${params.rgb.g}, ${params.rgb.b}, ${params.rgb.a})`
+        value: hexOpacity.create(params.hex, params.rgb.a)
       });
     };
 

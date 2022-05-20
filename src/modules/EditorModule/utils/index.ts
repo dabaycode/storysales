@@ -1,4 +1,5 @@
 import hexToRgba from 'hex-to-rgba';
+import hexOpacity from 'hex-opacity';
 import rgb2hex from 'rgb2hex';
 import {
   BorderType,
@@ -13,7 +14,7 @@ import { MaterialIconToString } from '@components';
 
 function renderColor(color: string, opacity?: number) {
   if (color.includes('#') && opacity) {
-    color = hexToRgba(color, opacity / 100);
+    color = hexOpacity.create(color, opacity / 100);
   }
 
   return color;
@@ -32,7 +33,7 @@ export const renderBackgroundStyles = (background: BackgroundType, opacity?: num
   switch (background.type) {
     case 'color':
       if (color.includes('#') && opacity !== undefined) {
-        color = hexToRgba(background.value, opacity / 100);
+        color = hexOpacity.create(background.value, opacity / 100);
       } else if (opacity !== undefined) {
         const parsed = parseColor(background.value);
         return `rgba(${parsed.rgb[0]}, ${parsed.rgb[1]}, ${parsed.rgb[2]}, ${opacity / 100})`;
@@ -59,15 +60,18 @@ export const roundToPercent = (value?: number) => (value ? Math.round(value * 10
 
 export const getChangedOpacityColor = (color: string, opacity: number) => {
   const parsedColor = parseColor(color);
+
   const newColor = `rgba(${parsedColor.rgba[0]}, ${parsedColor.rgba[1]}, ${parsedColor.rgba[2]}, ${
     opacity / 100 > 1 ? 1 : opacity / 100
   })`;
 
-  return newColor;
+  const hex = rgb2hex(newColor);
+
+  return hexOpacity.create(hex.hex, hex.alpha);
 };
 
 export const getOpacityFromColor = (color: string) => {
-  const parsed = parseColor(color);
+  const parsed = parseColor(hexToRgba(color));
 
   return Math.round(parsed.rgba[parsed.rgba.length - 1] * 100);
 };
