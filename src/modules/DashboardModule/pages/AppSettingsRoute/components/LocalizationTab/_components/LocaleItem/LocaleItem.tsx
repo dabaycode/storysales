@@ -1,5 +1,6 @@
 import React from 'react';
 import block from 'bem-cn';
+import { useTranslation } from 'react-i18next';
 import { IconActionsFresh } from '@components/Icon';
 import { useVisible } from '@hooks';
 
@@ -30,11 +31,13 @@ export const LocaleItem: React.FC<Props> = ({
 }) => {
   const { ref, isVisible, setIsVisible } = useVisible(false);
 
+  const { t } = useTranslation();
+
   return (
     <div className={b()}>
       <div className={b('icon')} dangerouslySetInnerHTML={{ __html: localeItem.icon }} />
       <p className={b('title')}>{localeItem.name}</p>
-      {isDefault && <div className={b('defaultLabel')}>Default</div>}
+      {isDefault && <div className={b('defaultLabel')}> {t('user.default')}</div>}
       {isDeleteAvailable && (
         <div className={b('actionsBtnWrapper')}>
           <button
@@ -56,7 +59,7 @@ export const LocaleItem: React.FC<Props> = ({
                 onClick={() => onMakeDefault(localeItem.shortName)}
                 onKeyDown={() => onMakeDefault(localeItem.shortName)}
               >
-                Make Default
+                {t('user.makeDefault')}
               </a>
 
               <a
@@ -66,7 +69,7 @@ export const LocaleItem: React.FC<Props> = ({
                 onClick={() => onDeleteLocale(localeItem.shortName)}
                 onKeyDown={() => onDeleteLocale(localeItem.shortName)}
               >
-                Delete
+                {t('user.delete')}
               </a>
             </div>
           )}

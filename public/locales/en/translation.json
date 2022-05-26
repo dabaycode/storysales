@@ -247,6 +247,9 @@
     "user": {
         "accountSettings": "Account settings",
         "chooseYourLanguage": "Choose your language",
-        "changePassword": "Change Password"
+        "changePassword": "Change Password",
+        "default": "Default",
+        "makeDefault": "Make Default",
+        "delete": "Delete"
     }
 }

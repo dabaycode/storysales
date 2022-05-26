@@ -34,7 +34,7 @@ export const LocaleAdd: React.FC<Props> = ({ locales, onLocaleClick }) => {
         }}
       >
         <span className={b('addIconWrapper')}>
-          <IconAddPlus className={b('addIcon')} />
+          <IconAddPlus className={b('addIcon').toString()} />
         </span>
         {t('dashboard.apps.localizations.add')}
       </button>

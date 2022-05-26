@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React, { useCallback, useEffect, useMemo } from 'react';
 import cn from 'classnames';
 import Moveable from 'react-moveable';
 import './WidgetFactory.scss';
@@ -23,6 +23,28 @@ const WidgetFactory = (props: Props) => {
 
   const { position, id, positionLimits, isSelected, zIndex, content } = props;
 
+  const getWidgetWidth = useCallback(
+    (width?: number): number => {
+      if (width && positionLimits.isResizableX) {
+        return Math.round(width);
+      }
+
+      return Math.round(position.width as number);
+    },
+    [position.width, positionLimits.isResizableX]
+  );
+
+  const getWidgetHeight = useCallback(
+    (height?: number): number => {
+      if (height && positionLimits.isResizableY) {
+        return Math.round(height);
+      }
+
+      return Math.round(position.height as number);
+    },
+    [position.height, positionLimits.isResizableY]
+  );
+
   const updateState = (newPosition: WidgetType['position']) => {
     dispatch(
       storiesSlice.actions.updateStoryWidget({
@@ -40,8 +62,12 @@ const WidgetFactory = (props: Props) => {
   const handleDrag = (e: any) => {
     updateState({
       ...position,
-      x: e.beforeTranslate[0],
-      y: e.beforeTranslate[1]
+      x: Math.round(e.beforeTranslate[0]),
+      y: Math.round(e.beforeTranslate[1]),
+      center: {
+        x: Math.round(e.beforeTranslate[0] + getWidgetWidth() / 2),
+        y: Math.round(e.beforeTranslate[1] + getWidgetHeight() / 2)
+      }
     });
   };
 
@@ -88,10 +114,14 @@ const WidgetFactory = (props: Props) => {
 
     updateState({
       ...position,
-      x: e.drag.beforeTranslate[0],
-      y: e.drag.beforeTranslate[1],
-      width: positionLimits.isResizableX ? width : position.width,
-      height: positionLimits.isResizableY ? height : position.height
+      x: Math.round(e.drag.beforeTranslate[0]),
+      y: Math.round(e.drag.beforeTranslate[1]),
+      center: {
+        x: Math.round(e.drag.beforeTranslate[0] + getWidgetWidth(width) / 2),
+        y: Math.round(e.drag.beforeTranslate[1] + getWidgetHeight(height) / 2)
+      },
+      width: getWidgetWidth(width),
+      height: getWidgetWidth(height)
     });
   };
 
