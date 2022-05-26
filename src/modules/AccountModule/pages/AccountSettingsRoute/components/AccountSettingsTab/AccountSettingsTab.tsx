@@ -103,13 +103,11 @@ export const AccountSettingsTab: React.FunctionComponent = () => {
         <div className={s('formHeader')}>
           <h1 className={s('formHeaderTitle')}>{t('user.accountSettings')}</h1>
 
-          {/* TODO: Uncomment when user info can be changed */}
-
           <FreshButton
             disabled={!formData.name}
             leftIcon={IconSaveFresh}
             size="md"
-            text="Save settings"
+            text={t('form.saveSettings')}
             type="submit"
           />
         </div>

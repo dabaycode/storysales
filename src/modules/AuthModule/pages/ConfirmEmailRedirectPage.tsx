@@ -1,13 +1,17 @@
 import React, { useEffect } from 'react';
 import { useHistory, useParams } from 'react-router-dom';
+import { useSelector } from 'react-redux';
+import { RootState } from '@store';
 import { Auth } from '@utils';
 
 export const ConfirmEmailRedirectPage: React.FunctionComponent = () => {
   const history = useHistory();
   const { token } = useParams<{ token: string }>();
 
+  const userState = useSelector((store: RootState) => store.user);
+
   useEffect(() => {
-    if (Auth.isLoggedIn) {
+    if (Auth.isLoggedIn && userState.user.isEmailConfirmed) {
       history.push('/dashboard');
     } else if (token) {
       fetch(`${process.env.REACT_APP_API_URL}/auth/confirm-email/${token}`, {

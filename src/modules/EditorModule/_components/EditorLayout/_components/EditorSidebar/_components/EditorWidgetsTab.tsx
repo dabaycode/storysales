@@ -32,6 +32,10 @@ export const EditorWidgetsTab = () => {
           rotate: 0,
           x: 100,
           y: 100,
+          center: {
+            x: 150,
+            y: 150
+          },
           width: 100,
           height: 100,
           realWidth: 100,

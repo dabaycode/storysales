@@ -26,6 +26,10 @@ export const EditorSimpleTab = () => {
           y: 85,
           width: 90,
           height: 27,
+          center: {
+            x: 140 + 45,
+            y: 85 + 27 / 2
+          },
           realWidth: 90,
           realHeight: 27,
           rotate: 0

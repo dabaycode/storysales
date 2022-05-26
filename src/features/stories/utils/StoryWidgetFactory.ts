@@ -186,6 +186,10 @@ class StoryWidgetFactory {
       y: 100,
       width: 100,
       height: 100,
+      center: {
+        x: 150,
+        y: 150
+      },
       rotate: 0
     });
   }
