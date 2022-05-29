@@ -2,12 +2,13 @@ import React, { useEffect } from 'react';
 import { useHistory, useParams } from 'react-router-dom';
 import { useSelector } from 'react-redux';
 import { RootState } from '@store';
+import axios from 'axios';
+import { rest } from 'lodash';
 import { Auth } from '@utils';
 
 export const ConfirmEmailRedirectPage: React.FunctionComponent = () => {
   const history = useHistory();
   const { token } = useParams<{ token: string }>();
-
   const userState = useSelector((store: RootState) => store.user);
 
   useEffect(() => {
@@ -16,13 +17,22 @@ export const ConfirmEmailRedirectPage: React.FunctionComponent = () => {
     } else if (token) {
       fetch(`${process.env.REACT_APP_API_URL}/auth/confirm-email/${token}`, {
         method: 'get'
-      }).then((res) => {
-        if (res.status === 200) {
-          alert('redirect to dashboard');
-        } else {
-          history.push('/');
-        }
-      });
+      })
+        .then((r) => r.json())
+        .then((response) => {
+          if (response.user) {
+            Auth.setStorage({
+              ...response,
+              user: { ...response.user }
+            });
+
+            axios.defaults.headers.common = { Authorization: `Bearer ${response.access_token}` };
+
+            history.push('/dashboard');
+          } else {
+            history.push('/');
+          }
+        });
     } else {
       history.push('/');
     }
