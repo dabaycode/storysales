@@ -4,13 +4,10 @@
   position: relative;
   background-position: center;
   background-size: cover;
-
-  @media screen and (max-height: 800px) {
-    transform: scale(0.738) translate(-69px, -123px);
-  }
+  transform-origin: top left;
 
   &_dashboardVariant {
-    transform: scale(0.608, 0.599) translate(-128px, -232px);
+    transform: scale(0.608, 0.599);
   }
 
   &__widget {

@@ -1,0 +1,25 @@
+import { useWindowSize } from '@react-hook/window-size';
+import { useEffect, useState } from 'react';
+
+export const useCardSize = () => {
+  const [, height] = useWindowSize();
+
+  const RATIO_INDEX = {
+    WIDTH: 0.41,
+    HEIGHT: 0.73
+  };
+
+  const [cardSize, setCardSize] = useState({
+    width: 390,
+    height: 694
+  });
+
+  useEffect(() => {
+    setCardSize({
+      width: Math.round(RATIO_INDEX.WIDTH * height),
+      height: Math.round(RATIO_INDEX.HEIGHT * height)
+    });
+  }, [height]);
+
+  return cardSize;
+};

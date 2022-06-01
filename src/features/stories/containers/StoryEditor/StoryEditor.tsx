@@ -6,6 +6,7 @@ import { RootState, useAppDispatch } from '@store';
 import { renderBackgroundStyles } from '@modules/EditorModule/utils';
 import { WidgetPositionLimits } from '@features/stories/consts';
 import { StoryVideoBackground } from '@features/stories/components';
+import { useCardScale } from '@hooks';
 import StoryObjectComponent from '../WidgetFactory/WidgetFactory';
 import { storiesSlice } from '../../storiesSlice';
 
@@ -21,9 +22,7 @@ const StoryEditor: FunctionComponent<Props> = () => {
   const dispatch = useAppDispatch();
   const [isVideoLoading, setVideoLoading] = useState(false);
 
-  // const handleRemoveObject = () => {
-  //   dispatch(storiesSlice.actions.removeStoryWidget());
-  // };
+  const scale = useCardScale();
 
   const handleDiscardSelect = () => {
     dispatch(storiesSlice.actions.selectStoryWidget(null));
@@ -39,7 +38,10 @@ const StoryEditor: FunctionComponent<Props> = () => {
     // eslint-disable-next-line jsx-a11y/click-events-have-key-events,jsx-a11y/no-static-element-interactions
     <div
       className={b()}
-      style={{ background: renderBackgroundStyles(story.background) }}
+      style={{
+        background: renderBackgroundStyles(story.background),
+        transform: `scale(${scale})`
+      }}
       onClick={handleDiscardSelect}
     >
       {story.widgets.map((widget, index) => (
