@@ -1,4 +1,4 @@
-import React, { useEffect, useCallback } from 'react';
+import React, { useEffect, useCallback, useState } from 'react';
 import block from 'bem-cn';
 import Skeleton, { SkeletonTheme } from 'react-loading-skeleton';
 import { ErrorBoundary } from 'react-error-boundary';
@@ -7,6 +7,7 @@ import { RootState, useAppDispatch } from '@store';
 import { useParams } from 'react-router-dom';
 import SimpleBar from 'simplebar-react';
 import { useTranslation } from 'react-i18next';
+import { useCardSize } from '@hooks';
 import { storiesSlice, fetchGetStories } from '../../storiesSlice';
 import AddStory from '../AddStory/AddStory';
 import StoryEditor from '../StoryEditor/StoryEditor';
@@ -39,6 +40,8 @@ export const EditorStories: React.FC = () => {
   useEffect(() => {
     dispatch(fetchGetStories({ appId, groupId }));
   }, [appId, groupId, currentLocale, dispatch]);
+
+  const cardSize = useCardSize();
 
   const removeWidget = useCallback(
     (event: KeyboardEvent) => {
@@ -129,19 +132,32 @@ export const EditorStories: React.FC = () => {
           className: b('stories-carousel', { pending: stories && state.status === 'pending' })
         }}
       >
-        {/* <ul className={b('stories-carousel', { pending: stories && state.status === 'pending' })}> */}
+        {' '}
         {Object.values(stories)
           .sort((storyA, storyB) => (storyA.position < storyB.position ? -1 : 1))
           .map((story) => (
             <div className={b('carousel-item')} key={story.id}>
               {story.id === selectedStory ? (
                 <ErrorBoundary FallbackComponent={StoryRenderingFallback}>
-                  <div className={b('card', { selected: story.id === selectedStory })}>
+                  <div
+                    className={b('card', { selected: story.id === selectedStory })}
+                    style={{
+                      width: cardSize.width,
+                      height: cardSize.height
+                    }}
+                  >
                     <StoryEditor />
                   </div>
                 </ErrorBoundary>
               ) : (
-                <button className={b('card')} onClick={handleToggleStory(story.id)}>
+                <button
+                  className={b('card')}
+                  style={{
+                    width: cardSize.width,
+                    height: cardSize.height
+                  }}
+                  onClick={handleToggleStory(story.id)}
+                >
                   <ErrorBoundary FallbackComponent={StoryRenderingFallback}>
                     <StoryPreview story={story} />
                   </ErrorBoundary>
@@ -150,7 +166,13 @@ export const EditorStories: React.FC = () => {
             </div>
           ))}
         <li className={b('carousel-item')}>
-          <div className={b('card')}>
+          <div
+            className={b('card')}
+            style={{
+              width: cardSize.width,
+              height: cardSize.height
+            }}
+          >
             <AddStory editorVariant />
           </div>
         </li>

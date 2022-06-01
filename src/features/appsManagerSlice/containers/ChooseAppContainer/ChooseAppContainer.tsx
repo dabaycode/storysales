@@ -52,6 +52,8 @@ export const ChooseAppContainer: React.FunctionComponent = () => {
           appLocalization: currentApp?.appLocalization
         })
       );
+
+      history.push(`/dashboard/${currentApp.id}/stories`);
     }
   };
 

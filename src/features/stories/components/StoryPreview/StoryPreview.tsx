@@ -5,6 +5,7 @@ import { Story } from '@features';
 import { renderBackgroundStyles } from '@modules/EditorModule/utils';
 import { StoryVideoBackground } from '@features/stories/components';
 import { WidgetPositionLimits } from '@features/stories/consts';
+import { useCardScale } from '@hooks';
 import { renderWidgetControl } from '../../utils';
 import { WidgetPositionLimitsType } from '../../types';
 
@@ -26,10 +27,16 @@ const StoryPreview: React.FC<Props> = (props) => {
     }
   }, [story.background.type]);
 
+  const scale = useCardScale();
+
   return (
     <div
       className={`${b({ dashboardVariant })} ${className || ''}`}
-      style={{ background: renderBackgroundStyles(story.background) }}
+      style={{
+        background: renderBackgroundStyles(story.background),
+        transform: !dashboardVariant ? `scale(${scale})` : undefined,
+        transformOrigin: scale > 1 && !dashboardVariant ? 'left' : 'top left'
+      }}
     >
       {story.widgets.map((widget, index) => {
         const positionLimits = WidgetPositionLimits[

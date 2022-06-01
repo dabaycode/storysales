@@ -4,6 +4,7 @@
   position: relative;
   background-position: center;
   background-size: cover;
+  transform-origin: top left;
 
   &__video {
     width: 100%;
@@ -11,6 +12,6 @@
   }
 
   @media screen and (max-height: 800px) {
-    transform: scale(0.738) translate(-69px, -123px);
+    transform: scale(0.738);
   }
 }
