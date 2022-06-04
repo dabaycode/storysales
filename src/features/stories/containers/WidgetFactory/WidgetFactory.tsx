@@ -24,23 +24,23 @@ const WidgetFactory = (props: Props) => {
   const { position, id, positionLimits, isSelected, zIndex, content } = props;
 
   const getWidgetWidth = useCallback(
-    (width?: number): number => {
+    (width?: number): any => {
       if (width && positionLimits.isResizableX) {
-        return Math.round(width);
+        return width;
       }
 
-      return Math.round(position.width as number);
+      return position.width;
     },
     [position.width, positionLimits.isResizableX]
   );
 
   const getWidgetHeight = useCallback(
-    (height?: number): number => {
+    (height?: number): any => {
       if (height && positionLimits.isResizableY) {
-        return Math.round(height);
+        return height;
       }
 
-      return Math.round(position.height as number);
+      return position.height;
     },
     [position.height, positionLimits.isResizableY]
   );
@@ -65,8 +65,8 @@ const WidgetFactory = (props: Props) => {
       x: Math.round(e.beforeTranslate[0]),
       y: Math.round(e.beforeTranslate[1]),
       center: {
-        x: Math.round(e.beforeTranslate[0] + getWidgetWidth() / 2),
-        y: Math.round(e.beforeTranslate[1] + getWidgetHeight() / 2)
+        x: Math.round(e.beforeTranslate[0] + (position.realWidth as number) / 2),
+        y: Math.round(e.beforeTranslate[1] + (position.realHeight as number) / 2)
       }
     });
   };
@@ -117,11 +117,11 @@ const WidgetFactory = (props: Props) => {
       x: Math.round(e.drag.beforeTranslate[0]),
       y: Math.round(e.drag.beforeTranslate[1]),
       center: {
-        x: Math.round(e.drag.beforeTranslate[0] + getWidgetWidth(width) / 2),
-        y: Math.round(e.drag.beforeTranslate[1] + getWidgetHeight(height) / 2)
+        x: Math.round(e.drag.beforeTranslate[0] + (position.realWidth as number) / 2),
+        y: Math.round(e.drag.beforeTranslate[1] + (position.realHeight as number) / 2)
       },
       width: getWidgetWidth(width),
-      height: getWidgetWidth(height)
+      height: getWidgetHeight(height)
     });
   };
 
