@@ -24,12 +24,6 @@ export const ChooseAppContainer: React.FunctionComponent = () => {
     state.status === 'loaded' && state.appsList.length === 0
   );
 
-  useEffect(() => {
-    if (state.status === 'loaded' && state.appsList.length) {
-      history.push(`/dashboard/${state.current}/stories`);
-    }
-  }, []);
-
   const handleOpenAppModal = () => toggleModal(true);
 
   const handleCloseAppModal = () => toggleModal(false);

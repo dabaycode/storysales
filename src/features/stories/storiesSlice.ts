@@ -10,6 +10,7 @@ const initialState: StoriesState = {
   stories: {},
   editor: {
     selectedWidget: null,
+    changedStories: [],
     selectedStory: 'none',
     viewSettings: false,
     isPickerOpen: false
@@ -31,6 +32,7 @@ export const storiesSlice = createSlice({
       state.stories = action.payload.reduce((a, story) => ({ ...a, [story.id]: story }), {});
       state.editor = {
         selectedWidget: null,
+        changedStories: [],
         selectedStory: action.payload.length ? action.payload[0].id : '',
         viewSettings: false,
         isPickerOpen: false
@@ -39,10 +41,17 @@ export const storiesSlice = createSlice({
       state.savingStatus = 'saved';
       state.creatingStatus = 'created';
     },
+    addChangedStory(state, action: PayloadAction<Story['id']>) {
+      if (!state.editor.changedStories.some((id) => id === action.payload)) {
+        state.editor.changedStories = [...state.editor.changedStories, action.payload];
+      }
+    },
     updateStories(state, action: PayloadAction<Story[]>) {
       state.stories = action.payload.reduce((a, story) => ({ ...a, [story.id]: story }), {});
-      state.savingStatus = 'notsaved';
       state.readyToSave = false;
+    },
+    setChangedStories(state, action: PayloadAction<string[]>) {
+      state.editor.changedStories = action.payload;
     },
     setLoadingStatus(state, action: PayloadAction<StoriesState['status']>) {
       state.status = action.payload;
@@ -81,6 +90,11 @@ export const storiesSlice = createSlice({
       }
 
       state.stories[selectedStory].position = payload;
+
+      if (!state.editor.changedStories.some((id) => id === selectedStory)) {
+        state.editor.changedStories = [...state.editor.changedStories, selectedStory];
+      }
+
       state.savingStatus = 'notsaved';
       state.readyToSave = false;
     },
@@ -88,17 +102,28 @@ export const storiesSlice = createSlice({
       state,
       action: PayloadAction<{ id: string; status: StoryStatus; currentLocale: string }>
     ) {
-      // state.stories[action.payload.id].status = action.payload.status;
       state.stories[action.payload.id].storyData[action.payload.currentLocale].status =
         action.payload.status;
     },
     setBackground(state, action: PayloadAction<{ id: string; background: BackgroundType }>) {
       state.stories[action.payload.id].background = action.payload.background;
+
+      state.editor.changedStories = [...state.editor.changedStories, action.payload.id];
+
+      if (!state.editor.changedStories.some((id) => id === action.payload.id)) {
+        state.editor.changedStories = [...state.editor.changedStories, action.payload.id];
+      }
+
       state.savingStatus = 'notsaved';
       state.readyToSave = false;
     },
     addStoryWidget(state, action: PayloadAction<any>) {
       state.stories[state.editor.selectedStory].widgets.push(action.payload);
+
+      if (!state.editor.changedStories.some((id) => id === state.editor.selectedStory)) {
+        state.editor.changedStories = [...state.editor.changedStories, state.editor.selectedStory];
+      }
+
       state.savingStatus = 'notsaved';
       state.readyToSave = false;
     },
@@ -106,6 +131,11 @@ export const storiesSlice = createSlice({
       state.stories[state.editor.selectedStory].widgets = state.stories[
         state.editor.selectedStory
       ].widgets.filter(({ id }) => id !== state.editor.selectedWidget);
+
+      if (!state.editor.changedStories.some((id) => id === state.editor.selectedStory)) {
+        state.editor.changedStories = [...state.editor.changedStories, state.editor.selectedStory];
+      }
+
       state.savingStatus = 'notsaved';
       state.readyToSave = false;
     },
@@ -122,6 +152,11 @@ export const storiesSlice = createSlice({
 
         return widget;
       });
+
+      if (!state.editor.changedStories.some((id) => id === state.editor.selectedStory)) {
+        state.editor.changedStories = [...state.editor.changedStories, state.editor.selectedStory];
+      }
+
       state.savingStatus = 'notsaved';
       state.readyToSave = false;
     },
@@ -147,6 +182,11 @@ export const storiesSlice = createSlice({
 
         return widget;
       });
+
+      if (!state.editor.changedStories.some((id) => id === state.editor.selectedStory)) {
+        state.editor.changedStories = [...state.editor.changedStories, state.editor.selectedStory];
+      }
+
       state.savingStatus = 'notsaved';
       state.readyToSave = false;
     },
@@ -448,8 +488,8 @@ export const fetchSaveStories = createAsyncThunk(
 
     dispatch(storiesSlice.actions.setStoriesSavingStatus('saved'));
     dispatch(storiesSlice.actions.setSavingStatus('saved'));
-
     dispatch(storiesSlice.actions.setReadyToSave(false));
+    dispatch(storiesSlice.actions.setChangedStories([]));
 
     if (!params.noNotification) {
       dispatch(

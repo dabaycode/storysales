@@ -28,9 +28,5 @@ export const useSelectApp = (appId?: string) => {
         })
       );
     }
-
-    // else if (appsState.status === 'loaded') {
-    //   history.push('/dashboard');
-    // }
   }, [appsState, dispatch, appId, history]);
 };

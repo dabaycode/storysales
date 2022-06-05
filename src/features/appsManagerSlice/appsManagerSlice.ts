@@ -262,8 +262,11 @@ export const fetchGetApps = createAsyncThunk(
 
       if (apps.length) {
         dispatch(appsManagerSlice.actions.selectApp(apps[0]));
+
+        return apps[0].id;
       }
     }
+    return '';
   }
 );
 

@@ -24,7 +24,15 @@ export const groupsSlice = createSlice({
     reset: () => initialState,
     init: (state, action: PayloadAction<{ groups: StoriesGroup[]; appId: string }>) => {
       state.groups = action.payload.groups;
-      state.current = action.payload.groups.length ? action.payload.groups[0].id : null;
+
+      const newCurrent = action.payload.groups.find((group) => group.id === state.current);
+
+      if (newCurrent) {
+        state.current = newCurrent.id;
+      } else {
+        state.current = action.payload.groups.length ? action.payload.groups[0].id : null;
+      }
+
       state.appId = action.payload.appId;
       state.status = 'loaded';
     },
@@ -201,6 +209,9 @@ export const fetchGroups = createAsyncThunk(
             id: group.id,
             title: group.title[currentLocale],
             image: group.image_url[currentLocale],
+            active: group.active,
+            startDate: group.start_time,
+            endDate: group.end_time,
             groupData: {
               title: group.title,
               image: group.image_url
