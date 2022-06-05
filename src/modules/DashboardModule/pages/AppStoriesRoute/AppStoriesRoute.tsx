@@ -1,9 +1,9 @@
 import React, { useEffect, useState } from 'react';
 import block from 'bem-cn';
-import { useSelector } from 'react-redux';
-import { GroupsLine } from '@features/groups/containers/GroupsList/GroupsLine';
-import { RootState } from '@store';
+import { GroupsLine } from '@features';
 import { useTranslation } from 'react-i18next';
+import { useParams } from 'react-router-dom';
+import { useGroup } from '@features/groups/hooks';
 import { Tabs, TabType } from '@components';
 import { SettingsTab } from './components/SettingsTab/SettingsTab';
 import { StoriesTab } from './components/StoriesTab/StoriesTab';
@@ -12,10 +12,10 @@ import './AppStoriesRoute.scss';
 
 const b = block('AppStoriesRoute');
 
-interface Props {}
+export const AppStoriesRoute: React.FC = () => {
+  const { groupId } = useParams<{ groupId: string }>();
 
-export const AppStoriesRoute: React.FunctionComponent<Props> = (props) => {
-  const group = useSelector((store: RootState) => store.storiesGroup);
+  const storiesGroup = useGroup(groupId);
 
   const { t } = useTranslation();
 
@@ -35,12 +35,12 @@ export const AppStoriesRoute: React.FunctionComponent<Props> = (props) => {
   const [tabs, setTabs] = useState(tabsItems);
 
   useEffect(() => {
-    if (!group.data) {
+    if (!storiesGroup) {
       setTabs(tabsItems.filter((item) => item.id !== 'settings'));
     } else {
       setTabs(tabsItems);
     }
-  }, [group]);
+  }, [storiesGroup]);
 
   return (
     <div className={b()}>

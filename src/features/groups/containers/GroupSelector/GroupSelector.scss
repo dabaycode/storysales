@@ -67,7 +67,7 @@
     text-align: left;
     color: white;
 
-    &:hover {
+    &:hover, &_current {
       background: #05051d;
     }
   }

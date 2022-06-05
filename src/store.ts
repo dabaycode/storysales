@@ -5,11 +5,10 @@ import { fontsSlice } from '@features/fonts';
 import { storiesAnalyticsGroupSlice } from './features/storiesAnalyticsFeature';
 import { groupsAnalyticsFeature } from './features/groupsAnalyticsFeature';
 import { informSlice } from './features/inform';
-import { groupsListSlice } from './features/groupsListFeature';
+import { groupsSlice } from './features/groups';
 import { appsManagerSlice } from './features/appsManagerSlice';
 import { storiesSlice } from './features/stories';
 import { userSlice } from './features/user';
-import { storiesGroupSlice } from './features/storiesGroupFeature/storiesGroupSlice';
 
 const store = configureStore({
   reducer: {
@@ -17,8 +16,7 @@ const store = configureStore({
     user: userSlice.reducer,
     inform: informSlice.reducer,
     appManager: appsManagerSlice.reducer,
-    groupsList: groupsListSlice.reducer,
-    storiesGroup: storiesGroupSlice.reducer,
+    groups: groupsSlice.reducer,
     storiesAnalyticsGroup: storiesAnalyticsGroupSlice.reducer,
     groupsAnalytic: groupsAnalyticsFeature.reducer,
     // collaborators: collaboratorsSlice.reducer,

@@ -40,9 +40,9 @@ const AddStory: React.FC<Props> = (props) => {
         groupId,
         story: {
           id: 'id',
+          type: 'new',
           widgets: [],
           createdAt: DateTime.now().toSQL(),
-          // status: StoryStatus.DRAFT,
           position: Object.values(state.stories).length + 1,
           background: { type: 'color', value: '#ffffff' }
         }
@@ -59,6 +59,7 @@ const AddStory: React.FC<Props> = (props) => {
           story: {
             id: 'id',
             widgets: [],
+            type: 'new',
             createdAt: DateTime.now().toSQL(),
             // status: StoryStatus.DRAFT,
             position: Object.values(state.stories).length + 1,
@@ -100,6 +101,7 @@ const AddStory: React.FC<Props> = (props) => {
             story: {
               id: 'id',
               widgets: [],
+              type: 'new',
               createdAt: DateTime.now().toSQL(),
               // status: StoryStatus.DRAFT,
               position: Object.values(state.stories).length + 1,

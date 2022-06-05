@@ -3,6 +3,7 @@ import block from 'bem-cn';
 import { useParams } from 'react-router-dom';
 import { DateTime } from 'luxon';
 import { useTranslation } from 'react-i18next';
+import { CropProps } from '@features';
 import { FormGroup, FormLabel } from '@components';
 import {
   FreshModal,
@@ -11,8 +12,7 @@ import {
   FreshInput,
   FreshDropArea
 } from '@components/fresh';
-import { fetchCreateGroup } from '../../groupsListSlice';
-import { CropProps } from '../../../storiesGroupFeature/types';
+import { fetchCreateGroup } from '../../groupsSlice';
 import { useAppDispatch } from '../../../../store';
 import './CreateGroupModal.scss';
 

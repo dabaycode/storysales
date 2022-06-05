@@ -1,10 +1,10 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import block from 'bem-cn';
 import './GroupSelector.scss';
 import { useSelector } from 'react-redux';
 import { RootState, useAppDispatch } from '@store';
 import { useParams } from 'react-router-dom';
-import { fetchGroupsList } from '@features';
+import { fetchGroups } from '@features';
 import { Drop } from '@custom';
 import { Icon } from '@components';
 
@@ -19,12 +19,12 @@ export const GroupSelector: React.FC<Props> = ({ onChange }) => {
   const { groupId, appId } = useParams<{ groupId: string; appId: string }>();
 
   const currentLocale = useSelector((store: RootState) => store.appManager.currentLocale);
-  const groups = useSelector((store: RootState) => store.groupsList.groups);
+  const groups = useSelector((store: RootState) => store.groups.groups);
   const currentGroup = groups.find((group) => group.id === groupId);
 
-  React.useEffect(() => {
-    if (currentLocale) {
-      dispatch(fetchGroupsList({ appId }));
+  useEffect(() => {
+    if (currentLocale && !groups.length) {
+      dispatch(fetchGroups({ appId }));
     }
   }, [appId, dispatch, groups.length, groupId, currentLocale]);
 
@@ -45,7 +45,11 @@ export const GroupSelector: React.FC<Props> = ({ onChange }) => {
       <Drop control={control}>
         <div className={b('menu')}>
           {groups.map((group) => (
-            <button className={b('group')} key={group.id} onClick={handleChange(group.id)}>
+            <button
+              className={b('group', { current: group.id === groupId })}
+              key={group.id}
+              onClick={handleChange(group.id)}
+            >
               <img
                 alt=""
                 className={b('img', { current: group.id === groupId })}

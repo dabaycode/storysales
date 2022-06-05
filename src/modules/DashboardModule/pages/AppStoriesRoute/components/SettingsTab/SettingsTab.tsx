@@ -2,14 +2,14 @@ import React, { useState, useEffect } from 'react';
 import block from 'bem-cn';
 import './SettingsTab.scss';
 import { useSelector } from 'react-redux';
-import { useHistory } from 'react-router-dom';
-import { CropGroupImageModal } from '@features/groupsListFeature/containers/CropGroupImageModal/CropGroupImageModal';
-import { DeleteGroupModal } from '@features/groupsListFeature/containers/DeleteGroupModal/DeleteGroupModal';
-import { CropProps } from '@features/storiesGroupFeature/types';
+import { useHistory, useParams } from 'react-router-dom';
+import { CropGroupImageModal } from '@features/groups/containers/CropGroupImageModal/CropGroupImageModal';
+import { DeleteGroupModal } from '@features/groups/containers/DeleteGroupModal/DeleteGroupModal';
+import { CropProps, fetchUpdateGroup, fetchDeleteGroup } from '@features';
 import { DateTime } from 'luxon';
-import { fetchUpdateGroup, fetchDeleteGroup } from '@features/groupsListFeature/groupsListSlice';
 import { RootState, useAppDispatch } from '@store';
 import { useTranslation } from 'react-i18next';
+import { useGroup } from '@features/groups/hooks';
 import {
   FreshButton,
   FreshDropArea,
@@ -55,7 +55,10 @@ export const SettingsTab: React.FunctionComponent = () => {
   const imageFiles = React.useRef<File[] | null>(null);
 
   const appState = useSelector((state: RootState) => state);
-  const storiesGroup = appState.storiesGroup.data;
+  const { groupId } = useParams<{ groupId: string }>();
+
+  const storiesGroup = useGroup(groupId);
+
   const app = appState.appManager;
 
   const { t } = useTranslation();
@@ -76,7 +79,7 @@ export const SettingsTab: React.FunctionComponent = () => {
     }
   }, [storiesGroup]);
 
-  if (!appState.storiesGroup.data) {
+  if (!storiesGroup) {
     return null;
   }
 
@@ -126,12 +129,12 @@ export const SettingsTab: React.FunctionComponent = () => {
   const handleSubmit = (e: any) => {
     e.preventDefault();
 
-    if (app && storiesGroup) {
+    if (app.current && storiesGroup) {
       dispatch(
         fetchUpdateGroup({
           appId: app.current as string,
           groupId: storiesGroup.id,
-          image: croppedImage.blob || null,
+          image: croppedImage.blob ?? null,
           active: formData.isActive,
           title: formData.name,
           startTime: formData.startDate,

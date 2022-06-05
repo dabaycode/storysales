@@ -1,19 +1,24 @@
 import { useEffect } from 'react';
-import { useParams } from 'react-router-dom';
 import { useSelector } from 'react-redux';
 import { RootState, useAppDispatch } from '@store';
+import { usePrevious } from '@hooks';
 import { fetchGetStories } from '../storiesSlice';
 
-type PageParams = { appId: string; groupId: string };
-
-export function useFetchStories() {
+export const useFetchStories = (appId: string, stopFetching?: boolean) => {
   const dispatch = useAppDispatch();
-  const { appId, groupId } = useParams<PageParams>();
+
   const app = useSelector((store: RootState) => store.appManager);
+  const groups = useSelector((store: RootState) => store.groups);
+
+  const currentLocale = app.currentLocale;
+  const prevLocale = usePrevious(currentLocale);
 
   useEffect(() => {
-    if (appId && groupId) {
-      dispatch(fetchGetStories({ appId, groupId }));
+    if (
+      (appId && groups.current && !stopFetching) ||
+      (currentLocale && prevLocale && currentLocale !== prevLocale)
+    ) {
+      dispatch(fetchGetStories({ appId, groupId: groups.current as string }));
     }
-  }, [appId, groupId, dispatch, app.currentLocale]);
-}
+  }, [groups.current, dispatch, currentLocale, prevLocale]);
+};

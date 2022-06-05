@@ -58,20 +58,20 @@ export const Header: React.FunctionComponent<Props> = (props) => {
           <Drop
             control={
               <div className={b('authControl')}>
-                <IconProfile className={b('authControlIcon')} />
+                <IconProfile className={b('authControlIcon').toString()} />
 
                 <span className={b('authControlText')}>
                   {Auth.user ? Auth.user.fullName : 'unknown'}
                 </span>
 
-                <IconSelectArrowFresh className={b('authControlArrow')} />
+                <IconSelectArrowFresh className={b('authControlArrow').toString()} />
               </div>
             }
             isRight
           >
             <div className={cn('SelectDropdown', `${b('authControlDropdown')}`)}>
               <Link className={b('authControlDropdownItem')} to="/account/settings">
-                <IconDashboardSettings className={b('authControlDropdownItemIcon')} />
+                <IconDashboardSettings className={b('authControlDropdownItemIcon').toString()} />
                 {t('nav.settings')}
               </Link>
               <div
@@ -81,7 +81,7 @@ export const Header: React.FunctionComponent<Props> = (props) => {
                 onClick={handleLogout}
                 onKeyDown={handleLogout}
               >
-                <IconLogout className={b('authControlDropdownItemIcon')} />
+                <IconLogout className={b('authControlDropdownItemIcon').toString()} />
                 {t('nav.logout')}
               </div>
             </div>

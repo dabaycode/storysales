@@ -22,6 +22,7 @@ export const LocalizationTab = () => {
 
   const handleSubmit = (e: any) => {
     e.preventDefault();
+
     dispatch(
       fetchUpdateApp({
         id: app.current as string,

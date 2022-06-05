@@ -1,6 +1,6 @@
 import { createAsyncThunk, createSlice, PayloadAction } from '@reduxjs/toolkit';
 import { API } from '@services';
-import { informSlice } from '@features';
+import { groupsSlice, informSlice } from '@features';
 import i18n from '../../i18n/i18n';
 import { App, FormState, State, LocaleType } from './types';
 
@@ -134,7 +134,12 @@ export const fetchCreateApp = createAsyncThunk(
 
       dispatch(appsManagerSlice.actions.createApp(payload));
       dispatch(appsManagerSlice.actions.selectApp(payload));
+      dispatch(groupsSlice.actions.reset());
+
+      return data.data.id;
     }
+
+    return '';
   }
 );
 

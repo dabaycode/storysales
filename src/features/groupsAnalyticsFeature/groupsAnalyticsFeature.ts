@@ -1,6 +1,6 @@
 import { createAsyncThunk, createSlice, PayloadAction } from '@reduxjs/toolkit';
 import { API } from '@services';
-import { StoriesGroupBase } from '@features/storiesGroupFeature/types';
+import { StoriesGroupBase } from '@features';
 import { RangeType } from '@features/storiesAnalyticsFeature/types';
 import { DateTime } from 'luxon';
 

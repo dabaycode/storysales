@@ -11,7 +11,6 @@ import { useTranslation } from 'react-i18next';
 import { Icon } from '@components';
 import AddStory from '../AddStory/AddStory';
 import StoryPreview from '../../components/StoryPreview/StoryPreview';
-import { useFetchStories } from '../../hooks';
 import './DashboardStories.scss';
 import { fetchRemoveStory, fetchUpdateStoryStatus } from '../../storiesSlice';
 import { StoryRenderingFallback } from '../../components/StoryRenderingFallback/StoryRenderingFallback';
@@ -23,12 +22,12 @@ type PropsType = {
 };
 
 export const DashboardStories: React.FunctionComponent<PropsType> = ({ isLoading }) => {
-  useFetchStories();
+  const { appId, groupId } = useParams<{ appId: string; groupId: string }>();
+
   const dispatch = useAppDispatch();
   const app = useSelector((store: RootState) => store.appManager);
   const stories = useSelector((store: RootState) => store.stories.stories);
   const filter = useSelector((state: RootState) => state.stories.filter);
-  const { appId, groupId } = useParams<{ appId: string; groupId: string }>();
 
   const { t } = useTranslation();
 

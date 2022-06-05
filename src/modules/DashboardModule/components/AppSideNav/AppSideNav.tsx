@@ -41,7 +41,7 @@ export const AppSideNav: React.FunctionComponent<Props> = (props) => {
             })}
             to={`/dashboard/${appId}/stories`}
           >
-            <IconDashboardStories className={b('icon')} />
+            <IconDashboardStories className={b('icon').toString()} />
             {t('dashboard.sideMenu.stories')}
           </Link>
           <Link
@@ -50,7 +50,7 @@ export const AppSideNav: React.FunctionComponent<Props> = (props) => {
             })}
             to={`/dashboard/${appId}/analytics`}
           >
-            <IconDashboardAnalytics className={b('icon')} />
+            <IconDashboardAnalytics className={b('icon').toString()} />
             {t('dashboard.sideMenu.analytics')}
           </Link>
           <Link
@@ -59,7 +59,7 @@ export const AppSideNav: React.FunctionComponent<Props> = (props) => {
             })}
             to={`/dashboard/${appId}/settings`}
           >
-            <IconDashboardSettings className={b('icon')} />
+            <IconDashboardSettings className={b('icon').toString()} />
             {t('dashboard.sideMenu.settings')}
           </Link>
         </div>

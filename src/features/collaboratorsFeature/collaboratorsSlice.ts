@@ -1,6 +1,5 @@
 import { createAsyncThunk, createSlice, PayloadAction } from '@reduxjs/toolkit';
 import { API } from '@services';
-import { StoriesGroupBase } from '../storiesGroupFeature/types';
 
 interface Collabarator {
   id: string;

@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import block from 'bem-cn';
 import './CreateAppContainer.scss';
 import { useTranslation } from 'react-i18next';
+import { useHistory } from 'react-router-dom';
 import { FormGroup, FormLabel } from '@components';
 import { FreshModalTitle, FreshInput, FreshButton } from '@components/fresh';
 import { useAppDispatch } from '../../../../store';
@@ -31,6 +32,7 @@ export const CreateAppContainer: React.FC<Props> = (props) => {
   const [formState, setFormState] = useState<FormState>(initFormState);
   const [buttonDisabled, setButtonDisabled] = useState(true);
 
+  const history = useHistory();
   const { t } = useTranslation();
 
   useEffect(() => {
@@ -47,7 +49,15 @@ export const CreateAppContainer: React.FC<Props> = (props) => {
     setFormState({ ...formState, [fieldName]: value });
 
   const handleCreate = () => {
-    dispatch(fetchCreateApp(formState));
+    dispatch(fetchCreateApp(formState))
+      .unwrap()
+      .then((appId) => {
+        if (appId) {
+          history.push(`/dashboard/${appId}/stories`);
+        } else {
+          history.push(`/dashboard`);
+        }
+      });
     setFormState(initFormState);
     setButtonDisabled(true);
 

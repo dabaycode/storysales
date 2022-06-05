@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import block from 'bem-cn';
 import './Tabs.scss';
 import { useParams } from 'react-router-dom';
@@ -20,7 +20,7 @@ interface Props {
 
 export const Tabs: React.FunctionComponent<Props> = (props) => {
   const { tabs, initialTabId, tabHeaderControl } = props;
-  const [currentTabId, setCurrentTabId] = React.useState(initialTabId || tabs[0].id);
+  const [currentTabId, setCurrentTabId] = useState(initialTabId || tabs[0].id);
 
   const handleToggleTab = (tab: TabType['id']) => () => {
     setCurrentTabId(tab);

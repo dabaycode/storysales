@@ -1,23 +1,23 @@
 import React, { useState, useEffect } from 'react';
 import block from 'bem-cn';
-import { Link, useParams, useHistory } from 'react-router-dom';
+import { useParams, useHistory } from 'react-router-dom';
 import './GroupsLine.scss';
 import { useSelector } from 'react-redux';
 import Skeleton from 'react-loading-skeleton';
 import { useTranslation } from 'react-i18next';
+import { CropProps } from '@features';
 import { Icon, GroupAvatar } from '@components';
 import { RootState, useAppDispatch } from '../../../../store';
-import { CreateGroupModal } from '../../../groupsListFeature/containers/CreateGroupModal/CreateGroupModal';
-import { fetchGroupsList } from '../../../groupsListFeature/groupsListSlice';
-import { CropGroupImageModal } from '../../../groupsListFeature/containers/CropGroupImageModal/CropGroupImageModal';
-import { CropProps } from '../../../storiesGroupFeature/types';
+import { CreateGroupModal } from '../CreateGroupModal/CreateGroupModal';
+import { fetchGroups, groupsSlice } from '../../groupsSlice';
+import { CropGroupImageModal } from '../CropGroupImageModal/CropGroupImageModal';
 
 const b = block('GroupsLine');
 
 export const GroupsLine: React.FunctionComponent = (props) => {
   const dispatch = useAppDispatch();
   const history = useHistory();
-  const groupsList = useSelector((store: RootState) => store.groupsList);
+  const groupsList = useSelector((store: RootState) => store.groups);
   const appState = useSelector((state: RootState) => state);
   const currentLocale = appState.appManager.currentLocale;
 
@@ -29,9 +29,9 @@ export const GroupsLine: React.FunctionComponent = (props) => {
 
   useEffect(() => {
     if (appId && currentLocale && appState.appManager.status === 'loaded') {
-      dispatch(fetchGroupsList({ appId }));
+      dispatch(fetchGroups({ appId: appState.appManager.current as string }));
     }
-  }, [appId, dispatch, currentLocale, appState.appManager.status]);
+  }, [dispatch, currentLocale, appState.appManager.current]);
 
   useEffect(() => {
     if (!groupId && groupsList.groups.length > 0 && appId === groupsList.appId) {
@@ -49,7 +49,6 @@ export const GroupsLine: React.FunctionComponent = (props) => {
   }, [appId, groupId, groupsList.appId, groupsList.groups, appState.user.user, history]);
 
   const handleOpenModal = () => setOpen(true);
-
   const handleCloseModal = () => setOpen(false);
 
   const initialCroppedState = {
@@ -74,6 +73,12 @@ export const GroupsLine: React.FunctionComponent = (props) => {
     });
     setCropOpen(false);
     handleOpenModal();
+  };
+
+  const onSelect = (id: string) => {
+    history.push(`/dashboard/${appId}/stories/${id}`);
+
+    dispatch(groupsSlice.actions.select(id));
   };
 
   if (groupsList.status === 'pending') {
@@ -141,14 +146,17 @@ export const GroupsLine: React.FunctionComponent = (props) => {
           </button>
           {groupsList.status === 'loaded' &&
             groupsList.groups.map((group) => (
-              <Link
+              <div
                 className={b('groupItem', { active: group.id === groupId })}
                 key={group.id}
-                to={`/dashboard/${appId}/stories/${group.id}`}
+                role="button"
+                tabIndex={0}
+                onClick={() => onSelect(group.id)}
+                onKeyDown={() => onSelect(group.id)}
               >
                 <GroupAvatar current={group.id === groupId} size="lg" src={group.image} />
                 <div className={b('groupTitle')}>{group.title}</div>
-              </Link>
+              </div>
             ))}
         </div>
       </div>

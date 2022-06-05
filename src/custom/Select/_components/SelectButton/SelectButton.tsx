@@ -26,6 +26,6 @@ export const SelectButton = ({
   <button className={cn(b().toString(), className)} type="button">
     {Icon && <Icon />}
     <span className={b('text')}>{text || placeholder}</span>
-    {withArrow && <IconSelectArrowFresh className={b('arrow', { opened })} />}
+    {withArrow && <IconSelectArrowFresh className={b('arrow', { opened }).toString()} />}
   </button>
 );

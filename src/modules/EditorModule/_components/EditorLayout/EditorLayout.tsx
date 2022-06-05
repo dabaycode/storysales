@@ -4,7 +4,8 @@ import { useSelector } from 'react-redux';
 import { RootState } from '@store';
 import SimpleBar from 'simplebar-react';
 import { useParams } from 'react-router-dom';
-import { useAuth, useFetchApps, useSelectApp } from '@hooks';
+import { useFetchApps, useSelectApp } from '@features';
+import { useAuth } from '@hooks';
 import WidgetSettingsFactory from '../../../../features/stories/containers/SettingsPanel/WidgetSettingsFactory';
 import { EditorHeader, EditorSidebar } from './_components';
 

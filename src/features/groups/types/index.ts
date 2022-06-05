@@ -1,5 +1,3 @@
-import { Story } from '@features';
-
 export interface StoriesGroupAnalytic {
   click: number;
   duration: number;
@@ -19,7 +17,6 @@ export interface StoriesGroupBase {
 }
 
 export interface StoriesGroup extends StoriesGroupBase {
-  stories: Story[];
   startDate: string;
   endDate: string;
   active: boolean;
