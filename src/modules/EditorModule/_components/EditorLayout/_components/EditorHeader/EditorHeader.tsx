@@ -35,6 +35,13 @@ export const EditorHeader = () => {
   const [isSaveOpen, setIsSaveOpen] = useState<boolean>(false);
   const [isPreviewOpen, setIsPreviewOpen] = useState<boolean>(false);
   const dashboardURL = useMemo(() => `/dashboard/${appId}/stories/${groupId}`, [appId, groupId]);
+  const changedStories = useMemo(
+    () =>
+      Object.values(state.stories).filter((story: Story) =>
+        state.editor.changedStories.some((id) => id === story.id)
+      ),
+    [state.editor.changedStories, state.stories]
+  );
 
   const { t } = useTranslation();
 
@@ -66,10 +73,10 @@ export const EditorHeader = () => {
     dispatch(groupsSlice.actions.select(newGroupId));
   };
 
-  const preSave = (stories: any) => {
+  const preSave = () => {
     dispatch(storiesSlice.actions.setSavingStatus('saving'));
     dispatch(storiesSlice.actions.setStoriesSavingStatus('saving'));
-    const storiesArr = Object.values(stories);
+    const storiesArr = changedStories;
     let currentStoryIndex = 0;
 
     asyncForEach(storiesArr, async (story: Story) => {
@@ -122,10 +129,8 @@ export const EditorHeader = () => {
     });
   };
 
-  const handleSave = async () => {
-    const stories = state.stories;
-
-    preSave(stories);
+  const handleSave = () => {
+    preSave();
   };
 
   const handleClosePreviewModal = () => {
@@ -134,9 +139,15 @@ export const EditorHeader = () => {
 
   useEffect(() => {
     if (state.readyToSave) {
-      dispatch(fetchSaveStories({ appId, groupId, stories: Object.values(state.stories) }));
+      dispatch(
+        fetchSaveStories({
+          appId,
+          groupId,
+          stories: changedStories
+        })
+      );
     }
-  }, [appId, dispatch, groupId, state.readyToSave, state.stories]);
+  }, [appId, dispatch, groupId, state.readyToSave, state.stories, changedStories]);
 
   return (
     <>

@@ -2,16 +2,22 @@ import { useEffect } from 'react';
 import { fetchGetApps, fetchGetLocales } from '@features';
 import { useSelector } from 'react-redux';
 import { RootState, useAppDispatch } from '@store';
+import { useHistory } from 'react-router-dom';
 
 export const useFetchApps = () => {
   const appsState = useSelector((store: RootState) => store.appManager);
   const dispatch = useAppDispatch();
+  const history = useHistory();
 
   useEffect(() => {
     if (appsState.status === 'idle') {
       dispatch(fetchGetLocales()).then(() => {
-        dispatch(fetchGetApps());
+        dispatch(fetchGetApps()).then((app) => {
+          if (app.payload) {
+            history.push(`/dashboard/${app.payload}/stories`);
+          }
+        });
       });
     }
-  }, [dispatch, appsState.status]);
+  }, [dispatch, appsState.status, history]);
 };

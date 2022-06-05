@@ -242,7 +242,7 @@ export const API = {
         if (story.type === 'new' && locales) {
           locales.forEach((locale: string) => {
             data.story_data[locale] = {
-              status: 'draft',
+              ...story.storyData[locale],
               widgets: story.widgets,
               background: story.background
             };
@@ -250,7 +250,7 @@ export const API = {
         }
 
         data.story_data[currentLocale] = {
-          status: 'draft',
+          ...story.storyData[currentLocale],
           widgets: story.widgets,
           background: story.background
         };

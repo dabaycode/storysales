@@ -7,6 +7,7 @@ export interface StoriesState {
     selectedStory: string;
     viewSettings: boolean;
     isPickerOpen: boolean;
+    changedStories: string[];
   };
   filter: any;
   status: 'idle' | 'pending' | 'loaded';
