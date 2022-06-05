@@ -28,7 +28,7 @@ export const GroupsLine: React.FunctionComponent = (props) => {
   const [isOpen, setOpen] = useState(false);
 
   useEffect(() => {
-    if (appId && currentLocale && appState.appManager.status === 'loaded') {
+    if (appState.appManager.current && currentLocale && appState.appManager.status === 'loaded') {
       dispatch(fetchGroups({ appId: appState.appManager.current as string }));
     }
   }, [dispatch, currentLocale, appState.appManager.current]);
