@@ -1,130 +1,213 @@
 import { createAsyncThunk, createSlice, PayloadAction } from '@reduxjs/toolkit';
 import { API } from '@services';
+import { informSlice, StoriesGroup } from '@features';
+import i18n from '../../i18n/i18n';
 
-export interface GroupItem {
-  id: string;
-  appId: string;
-  active: boolean;
-  createdAt?: string;
-  dynamicSegmentation?: object;
-  endTime: string;
-  imageUrl: string;
-  startTime: string;
-  staticSegmentation: object;
-  targetLimit: object;
-  title: string;
-  updatedAt: string;
-  userId: string;
+interface State {
+  groups: StoriesGroup[];
+  current: StoriesGroup['id'] | null;
+  status: string;
+  appId: string | null;
 }
 
-export const convertGroup = (data: any): GroupItem => ({
-  id: data.id,
-  appId: data.app_id,
-  active: data.active,
-  createdAt: data.created_at,
-  dynamicSegmentation: data.dynamic_segmentation,
-  endTime: data.end_time,
-  imageUrl: data.image_url,
-  startTime: data.start_time,
-  staticSegmentation: data.static_segmentation,
-  targetLimit: data.target_limit,
-  title: data.title,
-  updatedAt: data.updated_at,
-  userId: data.user_id
-});
-
-type LoadingStatusType = 'idle' | 'pending' | 'loaded';
-
-interface GroupsState {
-  list: GroupItem[];
-  status: LoadingStatusType;
-  current: GroupItem['id'] | null;
-}
-
-const initialState: GroupsState = {
-  list: [],
+const initialState: State = {
+  groups: [],
+  current: null,
   status: 'idle',
-  current: null
+  appId: null
 };
 
-export const groupSlice = createSlice({
+export const groupsSlice = createSlice({
   name: 'groups',
   initialState,
   reducers: {
     reset: () => initialState,
-    init: (state, action: PayloadAction<GroupItem[]>) => {
-      state.list = action.payload;
+    init: (state, action: PayloadAction<{ groups: StoriesGroup[]; appId: string }>) => {
+      state.groups = action.payload.groups;
+      state.current = action.payload.groups.length ? action.payload.groups[0].id : null;
+      state.appId = action.payload.appId;
       state.status = 'loaded';
     },
-    setStatus: (state, action: PayloadAction<LoadingStatusType>) => {
+    setStatus: (state, action: PayloadAction<string>) => {
       state.status = action.payload;
+    },
+    create: (state, action: PayloadAction<StoriesGroup>) => {
+      state.groups.push(action.payload);
     },
     select: (state, action: PayloadAction<string>) => {
       state.current = action.payload;
     },
-    create: (state, action: PayloadAction<GroupItem>) => {
-      state.list.push(action.payload);
-    },
     remove: (state, action: PayloadAction<string>) => {
-      const findIndex = state.list.findIndex(({ id }) => id === action.payload);
-      state.list.splice(findIndex, 1);
+      const findIndex = state.groups.findIndex(({ id }) => id === action.payload);
+      state.groups.splice(findIndex, 1);
     },
-    update: (state, action: PayloadAction<GroupItem>) => {
-      state.list = state.list.map((group) =>
+    update: (state, action: PayloadAction<StoriesGroup>) => {
+      state.groups = state.groups.map((group) =>
         group.id === action.payload.id ? action.payload : group
       );
     }
   }
 });
 
-export const fetchGetGroupsList = createAsyncThunk(
-  'groups/fetchGetGroupsList',
-  async (params: { appId: string }, { dispatch }) => {
-    const {
-      data: { data, error }
-    } = await API.groups.getList(params);
+export const fetchCreateGroup = createAsyncThunk(
+  'groups/fetchCreateGroup',
+  async (
+    params: { name: string; image: Blob | null; appId: string; startTime: string },
+    { dispatch, getState }
+  ) => {
+    const state = getState() as any;
+    const languages = state.appManager.locales;
+    const currentLocale = state.appManager.currentLocale;
 
-    if (data && !error) {
-      dispatch(groupSlice.actions.create(data.map(convertGroup)));
+    const storageData = await API.storage.create({ file: params.image });
+
+    if (storageData && storageData.data && !storageData.data.error) {
+      const { data } = await API.groups.create({
+        appId: params.appId,
+        image: storageData.data.data.file_url,
+        fileId: storageData.data.data.id,
+        name: params.name,
+        startTime: params.startTime,
+        languages: languages.map((item: any) => item.shortName)
+      });
+
+      if (data.data && !data.error) {
+        dispatch(
+          groupsSlice.actions.create({
+            id: data.data.id,
+            title: data.data.title[currentLocale],
+            image: data.data.image_url[currentLocale],
+            fileId: data.data.file_id,
+            startDate: data.data.start_time,
+            endDate: data.data.end_time,
+            active: true,
+            groupData: {
+              title: data.data.title,
+              image: data.data.image
+            }
+          })
+        );
+      }
     }
   }
 );
 
-export const fetchCreateGroup = createAsyncThunk(
-  'groups/fetchCreateGroup',
-  async (params: { name: string; image: File; appId: string }, { dispatch }) => {
-    const {
-      data: { data, error }
-    } = await API.groups.create(params);
+export const fetchDeleteGroup = createAsyncThunk(
+  'groups/fetchDeleteGroup',
+  async (params: { groupId: string; appId: string }, { dispatch }) => {
+    const { data } = await API.groups.remove(params);
 
-    if (data && !error) {
-      dispatch(groupSlice.actions.create(convertGroup(data)));
+    if (data.data && !data.error) {
+      dispatch(groupsSlice.actions.remove(params.groupId));
+      dispatch(
+        informSlice.actions.addMessage({
+          type: 'success',
+          text: i18n.t('notification.groups.deleted')
+        })
+      );
+    } else {
+      dispatch(
+        informSlice.actions.addMessage({
+          type: 'error',
+          text: i18n.t('notification.groups.deleteError')
+        })
+      );
     }
   }
 );
 
 export const fetchUpdateGroup = createAsyncThunk(
   'groups/fetchUpdateGroup',
-  async (params: any, { dispatch }) => {
-    const {
-      data: { data, error }
-    } = await API.groups.update(params);
+  async (params: any, { dispatch, getState }) => {
+    const state = getState() as any;
+    const currentLocale = state.appManager.currentLocale;
+    const currentGroup = state.groups.groups.find(
+      (item: StoriesGroup) => item.id === params.groupId
+    );
 
-    if (data && !error) {
-      dispatch(groupSlice.actions.update(convertGroup(data)));
+    let storageData;
+
+    if (params.image) {
+      storageData = await API.storage.create({ file: params.image });
+    }
+
+    if (
+      ((storageData && storageData.data && !storageData.data.error) || !params.image) &&
+      currentGroup
+    ) {
+      const reqParams = { ...params };
+      let image = null;
+
+      reqParams.title = { ...currentGroup.groupData.title, [currentLocale]: params.title };
+
+      if (storageData && storageData.data) {
+        image = storageData.data.data.file_url;
+        reqParams.image = { ...currentGroup.groupData.image, [currentLocale]: image };
+      } else {
+        reqParams.image = currentGroup.groupData.image;
+      }
+
+      const { data } = await API.groups.update(reqParams);
+
+      if (data.data && !data.error) {
+        dispatch(
+          groupsSlice.actions.update({
+            id: data.data.id,
+            title: data.data.title[currentLocale],
+            image: data.data.image_url[currentLocale],
+            startDate: data.data.start_time,
+            endDate: data.data.end_time,
+            active: data.data.active,
+            groupData: {
+              title: data.data.title,
+              image: data.data.image_url
+            }
+          })
+        );
+
+        dispatch(
+          informSlice.actions.addMessage({
+            type: 'success',
+            text: i18n.t('notification.groups.updated')
+          })
+        );
+      } else {
+        dispatch(
+          informSlice.actions.addMessage({
+            type: 'error',
+            text: i18n.t('notification.groups.updateError')
+          })
+        );
+      }
     }
   }
 );
 
-export const fetchRemoveGroup = createAsyncThunk(
-  'groups/fetchRemoveGroup',
-  async (params: { groupId: string; appId: string }, { dispatch }) => {
-    const {
-      data: { data, error }
-    } = await API.groups.remove(params);
+export const fetchGroups = createAsyncThunk(
+  'groups/fetchGroups',
+  async (params: { appId: string }, { dispatch, getState }) => {
+    dispatch(groupsSlice.actions.setStatus('pending'));
 
-    if (data === 'ok' && !error) {
-      dispatch(groupSlice.actions.remove(params.groupId));
+    const state = getState() as any;
+    const currentLocale = state.appManager.currentLocale;
+
+    const { data } = await API.groups.getList(params);
+
+    if (data.data && !data.error) {
+      dispatch(
+        groupsSlice.actions.init({
+          appId: params.appId,
+          groups: data.data.map((group: any) => ({
+            id: group.id,
+            title: group.title[currentLocale],
+            image: group.image_url[currentLocale],
+            groupData: {
+              title: group.title,
+              image: group.image_url
+            }
+          }))
+        })
+      );
     }
   }
 );

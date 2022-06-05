@@ -3,35 +3,26 @@ import block from 'bem-cn';
 import './StoriesTab.scss';
 import { useParams, Link } from 'react-router-dom';
 import { useSelector } from 'react-redux';
-import { DashboardStories, StoriesFilter, fetchStoriesGroup, storiesGroupSlice } from '@features';
-import { RootState, useAppDispatch } from '@store';
+import { DashboardStories, StoriesFilter } from '@features';
+import { RootState } from '@store';
 import Skeleton from 'react-loading-skeleton';
 import { useTranslation } from 'react-i18next';
+import { useFetchStories } from '@features/stories/hooks';
+import { useGroup } from '@features/groups/hooks';
 import { IconEditFresh } from '@components';
 
 const b = block('StoriesTab');
 
 export const StoriesTab: React.FunctionComponent = () => {
-  const dispatch = useAppDispatch();
-  const [isNoGroup, setNoGroup] = React.useState<boolean>(false);
   const { appId, groupId } = useParams<{ appId: string; groupId: string }>();
-  const app = useSelector((store: RootState) => store.appManager);
+  useFetchStories(appId);
 
-  const storiesGroupState = useSelector((state: RootState) => state.storiesGroup);
+  const groupsList = useSelector((store: RootState) => store.groups);
+  const storiesGroup = useGroup(groupId);
 
   const { t } = useTranslation();
 
-  React.useEffect(() => {
-    if (groupId) {
-      dispatch(fetchStoriesGroup({ appId, groupId }));
-      setNoGroup(false);
-    } else {
-      dispatch(storiesGroupSlice.actions.init(null));
-      setNoGroup(true);
-    }
-  }, [appId, groupId, dispatch, app.currentLocale]);
-
-  if (storiesGroupState.status === 'pending') {
+  if (groupsList.status === 'pending') {
     return (
       <div className={b()}>
         <div className={b('header')}>
@@ -48,7 +39,7 @@ export const StoriesTab: React.FunctionComponent = () => {
     );
   }
 
-  if (isNoGroup) {
+  if (!storiesGroup) {
     return (
       <div className={b()}>
         <div className={b('carousel')}>
@@ -60,7 +51,7 @@ export const StoriesTab: React.FunctionComponent = () => {
     );
   }
 
-  if (!storiesGroupState.data) {
+  if (!groupsList.groups) {
     return (
       <div className={b()}>
         <div className={b('carousel')}>
@@ -72,24 +63,19 @@ export const StoriesTab: React.FunctionComponent = () => {
     );
   }
 
-  const storiesGroup = storiesGroupState.data;
-
   return (
     <div className={b()}>
       <div className={b('header')}>
         <div className={b('headerContainer')}>
-          <p className={b('headerTitle')}>{storiesGroup.title}</p>
-
-          {/* <span className={b('headerCount')}>{storiesGroup.stories.length} stories</span> */}
+          <p className={b('headerTitle')}>{storiesGroup?.title}</p>
         </div>
         <div className={b('filters')}>
           <StoriesFilter className={b('filtersStories')} />
           <Link className={b('btn')} to={`/editor/${appId}/${groupId}`}>
-            <IconEditFresh className={b('btnIcon')} />
+            <IconEditFresh className={b('btnIcon').toString()} />
             <span>{t('dashboard.stories.openEditor')}</span>
           </Link>
         </div>
-        {/* <div className={b('lang')} /> */}
       </div>
       <div className={b('carousel')}>
         <DashboardStories />

@@ -1,11 +1,9 @@
 import React, { useState, useEffect, useRef } from 'react';
 import block from 'bem-cn';
-import cn from 'classnames';
 import Cropper from 'react-cropper';
-import { FormGroup, FormLabel, Input, Modal, ModalTitle, DropArea } from '@components';
+import { CropProps } from '@features';
 import { FreshModal, FreshModalTitle, FreshButton } from '@components/fresh';
-import { Button } from '@custom';
-import { CropProps } from '../../../storiesGroupFeature/types';
+
 import 'cropperjs/dist/cropper.css';
 
 import './CropGroupImageModal.scss';

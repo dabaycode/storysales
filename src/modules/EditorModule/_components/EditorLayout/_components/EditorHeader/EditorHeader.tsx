@@ -3,7 +3,14 @@ import { useHistory, useParams } from 'react-router-dom';
 import { useSelector } from 'react-redux';
 import block from 'bem-cn';
 import { RootState, useAppDispatch } from '@store';
-import { storiesSlice, GroupSelector, LocaleSelector, fetchSaveStories } from '@features';
+import {
+  storiesSlice,
+  GroupSelector,
+  LocaleSelector,
+  fetchSaveStories,
+  Story,
+  groupsSlice
+} from '@features';
 import { API } from '@services';
 import { CustomGroupControl } from '@storysdk/react';
 import { useTranslation } from 'react-i18next';
@@ -23,7 +30,7 @@ export const EditorHeader = () => {
   const dispatch = useAppDispatch();
   const fontsState = useSelector((store: RootState) => store.fonts);
   const state = useSelector((store: RootState) => store.stories);
-  const groups = useSelector((store: RootState) => store.groupsList.groups);
+  const groups = useSelector((store: RootState) => store.groups.groups);
   const currentGroup = groups.find((group) => group.id === groupId);
   const [isSaveOpen, setIsSaveOpen] = useState<boolean>(false);
   const [isPreviewOpen, setIsPreviewOpen] = useState<boolean>(false);
@@ -56,6 +63,7 @@ export const EditorHeader = () => {
 
   const handleSelectGroup = (newGroupId: string) => {
     history.push(`/editor/${appId}/${newGroupId}`);
+    dispatch(groupsSlice.actions.select(newGroupId));
   };
 
   const preSave = (stories: any) => {
@@ -64,7 +72,7 @@ export const EditorHeader = () => {
     const storiesArr = Object.values(stories);
     let currentStoryIndex = 0;
 
-    asyncForEach(storiesArr, async (story: any) => {
+    asyncForEach(storiesArr, async (story: Story) => {
       currentStoryIndex += 1;
       if (story.widgets.length) {
         const widgetsCount = story.widgets.length;

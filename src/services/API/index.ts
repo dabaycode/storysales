@@ -132,7 +132,7 @@ export const API = {
       const reqParams = {
         title: params.title,
         image_url: params.image,
-        file_id: params.fileId || '',
+        file_id: params.fileId ?? '',
         start_time: params.startTime ? `${params.startTime}` : '',
         end_time: params.endTime ? `${params.endTime}` : '',
         active: params.active
@@ -219,8 +219,14 @@ export const API = {
         url: `/apps/${params.appId}/groups/${params.groupId}/stories/${params.storyId}`
       });
     },
-    update(params: { appId: string; groupId: string; story: Story; currentLocale?: string }) {
-      const { appId, groupId, story, currentLocale } = params;
+    update(params: {
+      appId: string;
+      groupId: string;
+      story: Story;
+      currentLocale?: string;
+      locales?: string[];
+    }) {
+      const { appId, groupId, story, currentLocale, locales } = params;
 
       const data = {
         background: 'null',
@@ -233,6 +239,16 @@ export const API = {
       data.story_data = { ...story.storyData };
 
       if (currentLocale) {
+        if (story.type === 'new' && locales) {
+          locales.forEach((locale: string) => {
+            data.story_data[locale] = {
+              status: 'draft',
+              widgets: story.widgets,
+              background: story.background
+            };
+          });
+        }
+
         data.story_data[currentLocale] = {
           status: 'draft',
           widgets: story.widgets,

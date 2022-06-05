@@ -58,7 +58,7 @@ export const LocaleSelector: React.FC<Props> = ({ theme = 'dark' }) => {
           <div className={b('menu')}>
             <Link className={b('menuManage')} to={`/dashboard/${appId}/settings/Localization`}>
               <p className={b('menuExtLink')}>{t('dashboard.header.manageLocalization')}</p>
-              <IconExtLink className={b('menuExtIcon')} />
+              <IconExtLink className={b('menuExtIcon').toString()} />
             </Link>
 
             <div className={b('menuContent')}>
@@ -78,7 +78,7 @@ export const LocaleSelector: React.FC<Props> = ({ theme = 'dark' }) => {
                   <p className={b('menuItemTitle')}>{item.name}</p>
 
                   {currentLocale.shortName === item.shortName && (
-                    <IconCheckDown className={b('checkIcon')} />
+                    <IconCheckDown className={b('checkIcon').toString()} />
                   )}
                 </div>
               ))}

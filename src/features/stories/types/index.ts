@@ -188,6 +188,7 @@ export interface Story {
   id: string;
   createdAt: string;
   storyData?: any;
+  type: 'new' | 'exist';
   widgets: WidgetType[];
   // status: StoryStatus;
   background: BackgroundType;

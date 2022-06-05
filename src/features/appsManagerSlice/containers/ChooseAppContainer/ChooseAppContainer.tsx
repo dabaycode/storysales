@@ -86,12 +86,18 @@ export const ChooseAppContainer: React.FunctionComponent = () => {
             )}
 
             <div className={b('item')}>
-              <button className={b('control')} onClick={handleOpenAppModal}>
+              <div
+                className={b('control')}
+                role="button"
+                tabIndex={0}
+                onClick={handleOpenAppModal}
+                onKeyDown={handleOpenAppModal}
+              >
                 <span className={b('addIconWrapper')}>
                   <IconAddPlus className={b('addIcon').toString()} />
                 </span>
                 {t('dashboard.header.addNewApp')}
-              </button>
+              </div>
             </div>
           </>
         )}

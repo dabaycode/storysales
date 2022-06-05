@@ -1,8 +1,5 @@
-import React, { useState, useEffect } from 'react';
+import React from 'react';
 import block from 'bem-cn';
-import { useParams } from 'react-router-dom';
-import { Button } from '@custom';
-import { Modal, ModalTitle } from '@components';
 import { FreshModal, FreshModalTitle, FreshButton } from '@components/fresh';
 
 import './DeleteGroupModal.scss';

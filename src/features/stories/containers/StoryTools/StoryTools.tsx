@@ -1,9 +1,8 @@
-import React, { useState, useEffect } from 'react';
-import block from 'bem-cn';
+import React from 'react';
 import { useParams } from 'react-router-dom';
 import { useSelector } from 'react-redux';
 import { RootState, useAppDispatch } from '@store';
-import { ColorPicker, ColorPickerChangeParamsType, SettingsBox } from '@modules';
+import { ColorPicker, SettingsBox } from '@modules';
 import {
   fetchCreateStory,
   fetchRemoveStory,
@@ -90,7 +89,7 @@ const StoryTools: React.FunctionComponent = () => {
       } else {
         dispatch(storiesSlice.actions.selectStory(''));
       }
-      dispatch(fetchSaveStories({ appId, groupId, stories: newStories }));
+      dispatch(fetchSaveStories({ appId, groupId, stories: newStories, noNotification: true }));
     });
   };
 
