@@ -1,2 +1,2 @@
-export * from './RectangleWidget';
 export * from './types';
+export * from './_components';

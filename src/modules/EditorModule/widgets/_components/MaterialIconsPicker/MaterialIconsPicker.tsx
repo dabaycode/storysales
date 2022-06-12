@@ -1,8 +1,8 @@
 import React, { memo, useCallback, useMemo } from 'react';
 import cn from 'classnames';
-import { RootState, useAppDispatch } from '@store';
+import { useAppDispatch } from '@store';
 import { storiesSlice } from '@features/stories/storiesSlice';
-import { Icon, MaterialIcon, MaterialIconValueType } from '@components';
+import { MaterialIcon, MaterialIconValueType } from '@components';
 import { Drop } from '@custom';
 import { MaterialIcons } from './_components/MaterialIcons';
 import { MaterialIconsPickerChangeType } from './_types';

@@ -7,3 +7,4 @@ export * from './MaterialIconsPicker';
 export * from './ReadOnlyWidgetControl';
 export * from './ShapeWidgetDropdown';
 export * from './WidgetThemes';
+export * from './ImageLoaderWrapper';

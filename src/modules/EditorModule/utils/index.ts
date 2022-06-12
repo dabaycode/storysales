@@ -53,7 +53,7 @@ export const renderColorFromRgba = (color: string) => {
     return rgb2hex(color).hex;
   }
 
-  return color;
+  return color.slice(0, 7);
 };
 
 export const roundToPercent = (value?: number) => (value ? Math.round(value * 100) : 0);
@@ -267,7 +267,6 @@ export const getTextWidgetLayout = (
           justify-content: center;
           align-items: center;
           padding: 14px;
-          box-shadow: 0 0 4px rgb(0 0 0 / 15%);
           position: relative;
           z-index: 2;
         }

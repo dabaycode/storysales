@@ -1,2 +1,2 @@
-export * from './EllipseWidget';
+export * from './_components';
 export * from './types';

@@ -1,7 +1,7 @@
 import React, { useEffect } from 'react';
 import block from 'bem-cn';
 import { FileDrop } from 'react-file-drop';
-import { RootState, useAppDispatch } from '@store';
+import { useAppDispatch } from '@store';
 import { informSlice } from '@features';
 import { Icon } from '@components';
 import './ImageLoader.scss';
@@ -51,18 +51,6 @@ const ImageLoader: React.FunctionComponent<Props> = (props) => {
       }
     }
   };
-
-  // const handleFileChange = (files: FileList) => {
-  //   onLoad('image', files[0]);
-  //   const reader = new FileReader();
-  //   reader.readAsDataURL(files[0]);
-
-  //   reader.onload = () => {
-  //     if (typeof reader.result === 'string') {
-  //       setImage(reader.result);
-  //     }
-  //   };
-  // };
 
   const onTargetClick = () => {
     if (fileInputRef && fileInputRef.current) {

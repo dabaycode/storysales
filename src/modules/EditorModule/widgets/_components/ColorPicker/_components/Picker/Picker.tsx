@@ -1,9 +1,10 @@
-import React from 'react';
+import React, { useCallback, useEffect, useState } from 'react';
 import block from 'bem-cn';
 import { Alpha, Hue, Saturation, EditableInput } from 'react-color/lib/components/common';
-import { ColorChangeHandler, ColorResult, CustomPicker } from 'react-color';
+import { Color, ColorChangeHandler, ColorResult, CustomPicker } from 'react-color';
 import { roundToPercent } from '@modules/EditorModule/utils';
 import SimpleBar from 'simplebar-react';
+import _ from 'lodash';
 import { Icon } from '@components';
 import { ColorExample } from '../ColorExample/ColorExample';
 import { ColorExampleGradient } from '../ColorExampleGradient/ColorExampleGradient';
@@ -75,6 +76,9 @@ const gradientExamples = [
 
 interface Props {
   type: 'color' | 'gradient';
+  hex?: ColorResult['hex'];
+  hsl?: ColorResult['hsl'];
+  rgb?: ColorResult['rgb'];
   onChangeGradient?: (params: Array<string>) => void;
 }
 
@@ -82,6 +86,8 @@ interface State {
   mode: string;
   index: number;
 }
+
+type ColorType = 'hex' | 'rgb' | 'hsl';
 
 const hueStyles = {
   slider: {
@@ -101,10 +107,24 @@ const CustomPointerSaturation = () => <div className={b('pointer', { saturation:
 const CustomPointer = () => <div className={b('pointer', { slider: true })} />;
 
 export const Picker = CustomPicker<Props>((props) => {
-  const [state, setState] = React.useState<State>({
+  const [state, setState] = useState<State>({
     mode: 'hex',
     index: 0
   });
+
+  const [colorsState, setColorsState] = useState({
+    hsl: props.hsl,
+    rgb: props.rgb,
+    hex: props.hex
+  });
+
+  useEffect(() => {
+    setColorsState({
+      rgb: props.rgb,
+      hsl: props.hsl,
+      hex: props.hex
+    });
+  }, [props]);
 
   const handleChange = (color: any) => {
     if (props.onChange) {
@@ -115,6 +135,26 @@ export const Picker = CustomPicker<Props>((props) => {
   const handleChangeGradient = (colors: Array<string>) => {
     if (props.onChangeGradient) {
       props.onChangeGradient(colors);
+    }
+  };
+
+  const handleChangeEdit = (e: any, type: string) => {
+    const value = e.target.value;
+
+    switch (type) {
+      case 'hex':
+        setColorsState(() => ({
+          ...colorsState,
+          hex: value
+        }));
+        break;
+    }
+  };
+
+  const applyColor = (type: ColorType) => {
+    if (props.onChange) {
+      // @ts-ignore
+      props.onChange({ [type]: colorsState[type] });
     }
   };
 
@@ -143,22 +183,27 @@ export const Picker = CustomPicker<Props>((props) => {
         {state.mode === 'hex' && (
           <input
             className={b('inputItem')}
-            readOnly
             type="text"
-            value={props.hex?.toUpperCase()}
-            // onChange={(e) => handleChangeEdit(e, 'hex')}
+            value={colorsState.hex?.toUpperCase()}
+            onBlur={() => applyColor('hex')}
+            onChange={(e) => handleChangeEdit(e, 'hex')}
+            onKeyDown={(e) => {
+              if (e.key === 'Enter') {
+                applyColor('hex');
+              }
+            }}
           />
         )}
         {state.mode === 'rgb' && (
           <>
-            <input className={b('inputItem')} readOnly type="text" value={props.rgb?.r} />
-            <input className={b('inputItem')} readOnly type="text" value={props.rgb?.g} />
-            <input className={b('inputItem')} readOnly type="text" value={props.rgb?.b} />
+            <input className={b('inputItem')} readOnly type="text" value={colorsState.rgb?.r} />
+            <input className={b('inputItem')} readOnly type="text" value={colorsState.rgb?.g} />
+            <input className={b('inputItem')} readOnly type="text" value={colorsState.rgb?.b} />
             <input
               className={b('inputItem', { wide: true })}
               readOnly
               type="text"
-              value={`${roundToPercent(props.rgb?.a)}%`}
+              value={`${roundToPercent(colorsState.rgb?.a)}%`}
             />
           </>
         )}
@@ -208,6 +253,7 @@ export const Picker = CustomPicker<Props>((props) => {
                     color={color.value}
                     index={index}
                     key={`color-exp-${index}`}
+                    // @ts-ignore
                     onClick={(value) => handleChange(value)}
                   />
                 ))}

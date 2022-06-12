@@ -1,8 +1,17 @@
 import React from 'react';
-import { EllipseWidget, RectangleWidget, TextWidget } from '@modules';
+import { EllipseIcon, ImageIcon, ReadOnlyWidgetControl, RectangleIcon, TextIcon } from '@modules';
 import { useAppDispatch } from '@store';
-import { storiesSlice, StoryObjectType } from '@features';
+import {
+  BackgroundBlob,
+  fetchUpdateStoryWidgetBackground,
+  informSlice,
+  storiesSlice,
+  StoryObjectType
+} from '@features';
 import { useTranslation } from 'react-i18next';
+import { ImageLoaderWrapper } from '@modules/EditorModule/widgets';
+import { nanoid } from 'nanoid';
+import { onUploadProgress } from '@features/inform/utils';
 import StoryWidgetFactory from '../../../../../../../features/stories/utils/StoryWidgetFactory';
 import { WidgetItem, WidgetList } from './WidgetList/WidgetList';
 
@@ -27,8 +36,8 @@ export const EditorSimpleTab = () => {
           width: 90,
           height: 27,
           center: {
-            x: 140 + 45,
-            y: 85 + 27 / 2
+            x: 185,
+            y: 98.5
           },
           realWidth: 90,
           realHeight: 27,
@@ -39,16 +48,50 @@ export const EditorSimpleTab = () => {
     e.currentTarget.blur();
   };
 
+  const handleLoadImage = async (type: 'image' | 'video', file: Blob) => {
+    const widget = storyWidgetFactory.make(StoryObjectType.RECTANGLE);
+    await dispatch(storiesSlice.actions.addStoryWidget(widget));
+
+    const newModalId = nanoid(6);
+
+    dispatch(
+      informSlice.actions.addMessage({
+        id: newModalId,
+        type: 'progress',
+        // @ts-ignoresss
+        text: file.name
+      })
+    );
+
+    dispatch(
+      fetchUpdateStoryWidgetBackground({
+        widgetId: widget.id,
+        background: { type, value: file } as BackgroundBlob,
+        onUploadProgress: onUploadProgress(dispatch),
+        modalProgressId: newModalId
+      })
+    );
+  };
+
   return (
     <WidgetList>
       <WidgetItem onClick={createText}>
-        <TextWidget isReadOnly readOnlyTitle={t('editor.widgets.text')} />
+        <ReadOnlyWidgetControl icon={TextIcon} justifyStart text={t('editor.widgets.text')} />
       </WidgetItem>
       <WidgetItem onClick={createObject(StoryObjectType.RECTANGLE)}>
-        <RectangleWidget isReadOnly readOnlyTitle={t('editor.widgets.rectangle')} />
+        <ReadOnlyWidgetControl
+          icon={RectangleIcon}
+          justifyStart
+          text={t('editor.widgets.rectangle')}
+        />
       </WidgetItem>
       <WidgetItem onClick={createObject(StoryObjectType.ELLIPSE)}>
-        <EllipseWidget isReadOnly readOnlyTitle={t('editor.widgets.ellipse')} />
+        <ReadOnlyWidgetControl icon={EllipseIcon} justifyStart text={t('editor.widgets.ellipse')} />
+      </WidgetItem>
+      <WidgetItem>
+        <ImageLoaderWrapper onLoad={handleLoadImage}>
+          <ReadOnlyWidgetControl icon={ImageIcon} justifyStart text={t('editor.widgets.image')} />
+        </ImageLoaderWrapper>
       </WidgetItem>
     </WidgetList>
   );

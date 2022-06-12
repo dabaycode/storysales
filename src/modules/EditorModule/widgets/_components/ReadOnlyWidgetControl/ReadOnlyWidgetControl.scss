@@ -2,13 +2,12 @@
   align-items: center;
   background: #05051D;
   border-radius: 12px;
-  // box-shadow: 0px 0px 4px rgba(0, 0, 0, 0.15);
   color: #fff;
   display: flex;
   height: 60px;
   justify-content: center;
   width: 100%;
-  padding: 20px;
+  padding: 5px 20px;
   font-weight: 600;
   font-size: 14px;
   line-height: 100%;
@@ -23,6 +22,13 @@
 
   &__icon-wrapper {  
     margin-right: 10px; 
+    width: 20px;
+    height: 20px;
+
+    svg {
+      width: 20px;
+      height: 20px;
+    }
 
     &--isVertical{
       margin: 0;
