@@ -1,5 +1,4 @@
 import React, { memo } from 'react';
-import { Drop } from '@custom';
 import { SliderWidgetControl } from './_components';
 import { SliderWidgetParamsType } from './_types';
 

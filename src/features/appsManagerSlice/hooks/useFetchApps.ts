@@ -4,7 +4,7 @@ import { useSelector } from 'react-redux';
 import { RootState, useAppDispatch } from '@store';
 import { useHistory } from 'react-router-dom';
 
-export const useFetchApps = () => {
+export const useFetchApps = (redirectToDashboard?: boolean) => {
   const appsState = useSelector((store: RootState) => store.appManager);
   const dispatch = useAppDispatch();
   const history = useHistory();
@@ -13,11 +13,11 @@ export const useFetchApps = () => {
     if (appsState.status === 'idle') {
       dispatch(fetchGetLocales()).then(() => {
         dispatch(fetchGetApps()).then((app) => {
-          if (app.payload) {
+          if (app.payload && redirectToDashboard) {
             history.push(`/dashboard/${app.payload}/stories`);
           }
         });
       });
     }
-  }, [dispatch, appsState.status, history]);
+  }, [dispatch, appsState.status, history, redirectToDashboard]);
 };

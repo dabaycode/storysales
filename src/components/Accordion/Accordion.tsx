@@ -3,7 +3,7 @@ import block from 'bem-cn';
 import cn from 'classnames';
 import './Accordion.scss';
 import { CustomInput } from 'reactstrap';
-import { Icon, Input, SwitchButton } from '@components';
+import { Icon } from '@components';
 
 const b = block('Accordion');
 

@@ -197,6 +197,7 @@
             "text": "Fonts",
             "rectangle": "Rectangle",
             "ellipse": "Ellipse",
+            "image": "Image",
             "swipeUp": "Swipe up",
             "howAreYou": "Do you like the app?",
             "clickMe": "Click me",

@@ -1,1 +1,2 @@
-export * from './TextWidget';
+export * from './_components';
+export * from './_types';
