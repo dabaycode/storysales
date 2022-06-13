@@ -1,7 +1,7 @@
 import React from 'react';
 // eslint-disable-next-line import/named
 import { FormSubmitHandler } from 'redux-form';
-import { useHistory, Link } from 'react-router-dom';
+import { useHistory } from 'react-router-dom';
 import axios from 'axios';
 import { SignInForm } from '@forms';
 import { userSlice, informSlice } from '@features';

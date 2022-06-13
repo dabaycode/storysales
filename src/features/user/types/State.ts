@@ -12,4 +12,5 @@ export interface State {
     isEmailConfirmed: boolean;
     locale: string;
   };
+  status: 'idle' | 'loading' | 'loaded';
 }

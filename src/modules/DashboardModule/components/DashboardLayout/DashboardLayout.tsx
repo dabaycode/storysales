@@ -28,7 +28,7 @@ export const DashboardLayout: React.FunctionComponent<Props> = (props) => {
   const { t } = useTranslation();
 
   useEffect(() => {
-    if (userState.user.email && !userState.user.isEmailConfirmed) {
+    if (userState.status === 'loaded' && userState.user.email && !userState.user.isEmailConfirmed) {
       setIsConfrimOpen(true);
     }
   }, [userState]);
