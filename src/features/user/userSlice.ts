@@ -23,7 +23,8 @@ const initialState: State = {
       id: 'es',
       name: 'Spanish'
     }
-  ]
+  ],
+  status: 'idle'
 };
 
 export const userSlice = createSlice({
@@ -36,6 +37,7 @@ export const userSlice = createSlice({
     },
     setUser: (state, action: PayloadAction<State['user']>) => {
       state.user = action.payload;
+      state.status = 'loaded';
     },
     setName: (state, action: PayloadAction<string>) => {
       state.user.name = action.payload;
@@ -48,6 +50,9 @@ export const userSlice = createSlice({
     },
     setUserLocale: (state, action: PayloadAction<string>) => {
       state.user.locale = action.payload;
+    },
+    setStatus: (state, action: PayloadAction<State['status']>) => {
+      state.status = action.payload;
     }
   }
 });
@@ -55,6 +60,8 @@ export const userSlice = createSlice({
 export const fetchInitUser = createAsyncThunk(
   'user/fetchInitUser',
   async (params, { dispatch, getState }) => {
+    dispatch(userSlice.actions.setStatus('loading'));
+
     const { data } = await API.user.init();
 
     if (data) {
@@ -69,6 +76,8 @@ export const fetchInitUser = createAsyncThunk(
           locale: state.user?.user?.locale ?? 'en'
         })
       );
+    } else {
+      dispatch(userSlice.actions.setStatus('loaded'));
     }
   }
 );
