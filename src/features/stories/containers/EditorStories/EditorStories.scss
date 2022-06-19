@@ -9,6 +9,10 @@
     overflow-x: hidden;
   }
 
+  &__storiesContainer {
+    flex-grow: 1;
+  }
+
   &__title {
     font-weight: 600;
     font-size: 30px;
