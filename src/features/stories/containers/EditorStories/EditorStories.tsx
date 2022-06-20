@@ -83,7 +83,10 @@ export const EditorStories: React.FC = () => {
     [dispatch]
   );
 
-  if (Object.values(stories).length === 0 && state.status === 'pending') {
+  if (
+    Object.values(stories).length === 0 &&
+    (state.status === 'pending' || state.status === 'idle')
+  ) {
     return (
       <SkeletonTheme baseColor="#18182E" highlightColor="#0e0e2a">
         <section className={b({ skeleton: true })}>
@@ -94,22 +97,46 @@ export const EditorStories: React.FC = () => {
 
           <div className={b('storiesSkeleton')}>
             <div className={b('carousel-item')}>
-              <div className={b('card', { skeleton: true })}>
+              <div
+                className={b('card', { skeleton: true })}
+                style={{
+                  width: cardSize.width,
+                  height: cardSize.height
+                }}
+              >
                 <Skeleton height="100%" width="100%" />
               </div>
             </div>
             <div className={b('carousel-item')}>
-              <div className={b('card', { skeleton: true })}>
+              <div
+                className={b('card', { skeleton: true })}
+                style={{
+                  width: cardSize.width,
+                  height: cardSize.height
+                }}
+              >
                 <Skeleton height="100%" width="100%" />
               </div>
             </div>
             <div className={b('carousel-item')}>
-              <div className={b('card', { skeleton: true })}>
+              <div
+                className={b('card', { skeleton: true })}
+                style={{
+                  width: cardSize.width,
+                  height: cardSize.height
+                }}
+              >
                 <Skeleton height="100%" width="100%" />
               </div>
             </div>
             <div className={b('carousel-item')}>
-              <div className={b('card', { skeleton: true })}>
+              <div
+                className={b('card', { skeleton: true })}
+                style={{
+                  width: cardSize.width,
+                  height: cardSize.height
+                }}
+              >
                 <Skeleton height="100%" width="100%" />
               </div>
             </div>

@@ -91,7 +91,9 @@ export const EditorHeader = () => {
           if (
             widget.content.type === 'text' ||
             widget.content.type === 'click_me' ||
-            widget.content.type === 'swipe_up'
+            widget.content.type === 'swipe_up' ||
+            widget.content.type === 'ellipse' ||
+            widget.content.type === 'rectangle'
           ) {
             const layoutData = getTextWidgetLayout(
               widget.content.type,

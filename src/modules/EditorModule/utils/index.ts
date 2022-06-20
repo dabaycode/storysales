@@ -5,7 +5,8 @@ import {
   BorderType,
   BackgroundType,
   WidgetPositionType,
-  WidgetPositionLimitsType
+  WidgetPositionLimitsType,
+  getScalableValue
 } from '@features';
 import React from 'react';
 import parseColor from 'parse-color';
@@ -151,8 +152,8 @@ export const calculateElementSize = (
   elementSize: number
 ) =>
   positionLimits.minWidth
-    ? Math.round((elementSize * +position.width) / positionLimits?.minWidth)
-    : elementSize;
+    ? getScalableValue(Math.round((elementSize * +position.width) / positionLimits?.minWidth))
+    : getScalableValue(elementSize);
 
 export const calculateElementSizeByHeight = (
   position: WidgetPositionType,
@@ -160,8 +161,8 @@ export const calculateElementSizeByHeight = (
   elementSize: number
 ) =>
   positionLimits.minHeight
-    ? Math.round((elementSize * position.height) / positionLimits?.minHeight)
-    : elementSize;
+    ? getScalableValue(Math.round((elementSize * position.height) / positionLimits?.minHeight))
+    : getScalableValue(elementSize);
 
 export const getFontLink = (fonts: GoogleFont[]) => {
   if (fonts.length) {
@@ -180,7 +181,7 @@ export const getTextWidgetLayout = (
   fonts: GoogleFont[]
 ) => {
   const fontLink = getFontLink(fonts);
-  const IMAGE_QUALITY_INDEX = 2;
+  const IMAGE_QUALITY_INDEX = 1;
 
   switch (widgetType) {
     case 'text':
@@ -376,6 +377,72 @@ export const getTextWidgetLayout = (
           background: params.color,
           size: params.iconSize * IMAGE_QUALITY_INDEX
         })}</div><span class="SwipeUpWidgetControl__text">${params.text}</span></div>`
+      };
+    case 'rectangle':
+      return {
+        width: Math.round(position.realWidth * IMAGE_QUALITY_INDEX),
+        height: Math.round(position.realHeight * IMAGE_QUALITY_INDEX),
+        head: fontLink || '',
+        body: `<div class="RectangleWidgetControl" style="border-radius: ${
+          params.fillBorderRadius * IMAGE_QUALITY_INDEX
+        }px; border-style: solid; border-width: ${
+          params.hasBorder ? params.strokeThickness : 0
+        }px; border-color: ${renderBackgroundStyles(params.strokeColor)}; opacity: ${
+          params.widgetOpacity ? +params.widgetOpacity / 100 : 1
+        };"><div class="RectangleWidgetControl__background" style="background: ${renderBackgroundStyles(
+          params.fillColor
+        )}; border-radius: ${params.fillBorderRadius - params.strokeThickness}px;"></div></div>`,
+        css: `
+        html, body {
+          margin: 0;
+          padding: 0;
+        }
+        * {
+          box-sizing: border-box;
+        }
+        .RectangleWidgetControl {
+          width: 100%;
+          height: 100%;
+          background-position: center;
+          background-size: cover;
+        }
+        .RectangleWidgetControl__background {
+          width: 100%;
+          height: 100%;
+        }`
+      };
+    case 'ellipse':
+      return {
+        width: Math.round(position.realWidth * IMAGE_QUALITY_INDEX),
+        height: Math.round(position.realHeight * IMAGE_QUALITY_INDEX),
+        head: fontLink || '',
+        body: `<div class="EllipseWidgetControl" style="border-style: solid; border-width: ${
+          params.hasBorder ? params.strokeThickness : 0
+        }px; border-color: ${renderBackgroundStyles(params.strokeColor)}; opacity: ${
+          params.widgetOpacity ? +params.widgetOpacity / 100 : 1
+        };"><div class="EllipseWidgetControl__background" style="background: ${renderBackgroundStyles(
+          params.fillColor
+        )};"></div></div>`,
+        css: `
+        html, body {
+          margin: 0;
+          padding: 0;
+        }
+        * {
+          box-sizing: border-box;
+        }
+        .EllipseWidgetControl {
+          width: 100%;
+          height: 100%;
+          border-radius: 50%;
+        }        
+        .EllipseWidgetControl__background {
+          width: 100%;
+          height: 100%;
+          border-radius: 50%;
+          background-position: center;
+          background-size: cover;
+        }`
       };
   }
   return '<div></div>';

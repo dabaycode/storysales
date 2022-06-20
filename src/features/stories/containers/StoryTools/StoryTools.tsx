@@ -117,8 +117,8 @@ const StoryTools: React.FunctionComponent = () => {
 
       <SettingsBox.Group title={t('editor.storySize')}>
         <ControlGroup lock>
-          <SettingsInput disabled postfix="px" prefix="W" type="number" value={390} />
-          <SettingsInput disabled postfix="px" prefix="H" type="number" value={694} />
+          <SettingsInput disabled postfix="px" prefix="W" type="number" value={1080} />
+          <SettingsInput disabled postfix="px" prefix="H" type="number" value={1920} />
         </ControlGroup>
       </SettingsBox.Group>
       <SettingsBox.Group title={t('editor.storyPosition')}>

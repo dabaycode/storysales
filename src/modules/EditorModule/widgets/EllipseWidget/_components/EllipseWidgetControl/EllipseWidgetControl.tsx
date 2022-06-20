@@ -1,7 +1,7 @@
 import React from 'react';
 import './EllipseWidgetControl.scss';
 import { EllipseWidgetParamsType } from '@modules';
-import { renderBackgroundStyles, renderBorderStyles } from '../../../../utils';
+import { renderBackgroundStyles } from '../../../../utils';
 
 type PropsType = {
   params: EllipseWidgetParamsType;
@@ -12,7 +12,6 @@ export const EllipseWidgetControl = React.memo((props: PropsType) => {
 
   const styles = {
     opacity: widgetOpacity / 100,
-    // padding: `${hasBorder ? strokeThickness : 0}px`,
     borderStyle: 'solid',
     borderWidth: `${hasBorder ? strokeThickness : 0}px`,
     borderColor: renderBackgroundStyles(strokeColor)

@@ -88,6 +88,17 @@ export const DashboardStories: React.FunctionComponent<PropsType> = ({ isLoading
                 </ErrorBoundary>
                 <div className={b('overlay')}>
                   <div className={b('mainButtons')}>
+                    <Link
+                      className={b('btn')}
+                      to={{
+                        pathname: `/editor/${appId}/${groupId}`,
+                        state: { story: story.id }
+                      }}
+                    >
+                      <Icon className={b('btn-icon').toString()} name="edit-fresh" />
+                      {t('dashboard.stories.openInEditor')}
+                    </Link>
+
                     {(filter === StoryStatus.DRAFT || filter === StoryStatus.INACTIVE) && (
                       <button className={b('btn')} onClick={handlePublish(story.id)}>
                         <Icon className={b('btn-icon').toString()} name="publish" />
@@ -101,17 +112,6 @@ export const DashboardStories: React.FunctionComponent<PropsType> = ({ isLoading
                         {t('dashboard.stories.removeToDraft')}
                       </button>
                     )}
-
-                    <Link
-                      className={b('btn')}
-                      to={{
-                        pathname: `/editor/${appId}/${groupId}`,
-                        state: { story: story.id }
-                      }}
-                    >
-                      <Icon className={b('btn-icon').toString()} name="edit-fresh" />
-                      {t('dashboard.stories.openInEditor')}
-                    </Link>
                   </div>
 
                   <div className={b('toolBar')}>

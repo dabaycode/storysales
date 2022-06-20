@@ -10,8 +10,8 @@ export const useCardSize = () => {
   };
 
   const [cardSize, setCardSize] = useState({
-    width: 390,
-    height: 694
+    width: 1080,
+    height: 1920
   });
 
   useEffect(() => {

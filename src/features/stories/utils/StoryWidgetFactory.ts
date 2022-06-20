@@ -16,6 +16,7 @@ import { GiphyWidgetParamsType } from '@modules/EditorModule/widgets/GiphyWidget
 import { WidgetPositionLimits } from '@features/stories/consts';
 import i18n from '../../../i18n/i18n';
 import { StoryObjectType, WidgetType } from '../types';
+import { getScalableValue } from './calculateWidgetsValues';
 
 class StoryWidgetFactory {
   protected [StoryObjectType.CHOOSE_ANSWER] = (): ChooseAnswerParamsType => ({
@@ -32,16 +33,16 @@ class StoryWidgetFactory {
   protected [StoryObjectType.CLICK_ME] = (): ClickMeWidgetParamsType => ({
     text: i18n.t('editor.widgets.clickMe'),
     fontFamily: 'Roboto',
-    fontSize: 16,
-    iconSize: 18,
+    fontSize: getScalableValue(16),
+    iconSize: getScalableValue(18),
     color: { type: 'color', value: '#ffffff' },
     fontParams: { style: 'normal', weight: 400 },
     opacity: 100,
     borderOpacity: 100,
     hasIcon: true,
-    borderRadius: 50,
+    borderRadius: getScalableValue(50),
     backgroundColor: { type: 'color', value: '#5E50B5' },
-    borderWidth: 2,
+    borderWidth: getScalableValue(2),
     borderColor: { type: 'color', value: '#ffffff' },
     hasBorder: false,
     url: '',
@@ -97,8 +98,8 @@ class StoryWidgetFactory {
   protected [StoryObjectType.SWIPE_UP] = (): SwipeUpWidgetParamsType => ({
     text: i18n.t('editor.widgets.swipeUp'),
     fontFamily: 'Roboto',
-    fontSize: 14,
-    iconSize: 18,
+    fontSize: getScalableValue(14),
+    iconSize: getScalableValue(18),
     color: { type: 'color', value: '#000000' },
     opacity: 100,
     fontParams: { style: 'normal', weight: 400 },
@@ -117,7 +118,7 @@ class StoryWidgetFactory {
   protected [StoryObjectType.TEXT] = (): TextWidgetParamsType => ({
     text: i18n.t('editor.widgets.yourText'),
     fontFamily: 'Roboto',
-    fontSize: 16,
+    fontSize: getScalableValue(16),
     fontParams: { style: 'normal', weight: 400 },
     align: 'left',
     color: { type: 'color', value: '#000000' },
@@ -182,13 +183,13 @@ class StoryWidgetFactory {
 
   public make(type: StoryObjectType): WidgetType {
     return this.makeWithPosition(type, {
-      x: 100,
-      y: 100,
-      width: 100,
-      height: 100,
+      x: getScalableValue(100),
+      y: getScalableValue(100),
+      width: getScalableValue(100),
+      height: getScalableValue(100),
       center: {
-        x: 150,
-        y: 150
+        x: getScalableValue(150),
+        y: getScalableValue(150)
       },
       rotate: 0
     });
