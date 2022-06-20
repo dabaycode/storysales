@@ -4,6 +4,7 @@ import { useAppDispatch } from '@store';
 import {
   BackgroundBlob,
   fetchUpdateStoryWidgetBackground,
+  getScalableValue,
   informSlice,
   storiesSlice,
   StoryObjectType
@@ -31,16 +32,16 @@ export const EditorSimpleTab = () => {
     dispatch(
       storiesSlice.actions.addStoryWidget(
         storyWidgetFactory.makeWithPosition(StoryObjectType.TEXT, {
-          x: 140,
-          y: 85,
-          width: 90,
-          height: 27,
+          x: getScalableValue(140),
+          y: getScalableValue(85),
+          width: getScalableValue(90),
+          height: getScalableValue(27),
           center: {
-            x: 185,
-            y: 98.5
+            x: getScalableValue(185),
+            y: getScalableValue(98.5)
           },
-          realWidth: 90,
-          realHeight: 27,
+          realWidth: getScalableValue(90),
+          realHeight: getScalableValue(27),
           rotate: 0
         })
       )

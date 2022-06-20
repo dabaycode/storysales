@@ -4,7 +4,7 @@ import { Grid, SearchBar, SearchContextManager, SearchContext } from '@giphy/rea
 import { IGif } from '@giphy/js-types';
 import './GiphyWidgetList.scss';
 import { useAppDispatch } from '@store';
-import { storiesSlice, StoryObjectType } from '@features';
+import { getScalableValue, storiesSlice, StoryObjectType } from '@features';
 import { WidgetPositionLimits } from '@features/stories/consts';
 import { nanoid } from 'nanoid';
 import { useTranslation } from 'react-i18next';
@@ -24,12 +24,12 @@ const GiphyWidgetListComponent: React.FunctionComponent<Props> = (props) => {
       storiesSlice.actions.addStoryWidget({
         id: `WG${nanoid()}`,
         position: {
-          x: 100,
-          y: 100,
-          width: 100,
-          height: 100,
-          realWidth: 100,
-          realHeight: 100,
+          x: getScalableValue(100),
+          y: getScalableValue(100),
+          width: getScalableValue(100),
+          height: getScalableValue(100),
+          realWidth: getScalableValue(100),
+          realHeight: getScalableValue(100),
           rotate: 0
         },
         positionLimits: WidgetPositionLimits[StoryObjectType.GIPHY],

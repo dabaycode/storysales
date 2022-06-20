@@ -12,7 +12,7 @@ interface Props extends WidgetType {
   isSelected: boolean;
 }
 
-const PADDING = { left: 6, top: 6, right: 6, bottom: 6 };
+const PADDING = { left: 16, top: 16, right: 16, bottom: 16 };
 const RENDER_DIRECTIONS = ['nw', 'n', 'ne', 'w', 'e', 'sw', 's', 'se'];
 
 const WidgetFactory = (props: Props) => {
@@ -181,7 +181,7 @@ const WidgetFactory = (props: Props) => {
         target={targetRef}
         throttleResize={5}
         warpable
-        zoom={1}
+        zoom={2.7}
         onDrag={handleDrag}
         onDragEnd={handleDragEnd}
         // onDragOrigin={handleDragOrigin}
