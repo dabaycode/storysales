@@ -43,7 +43,7 @@ export const renderBackgroundStyles = (background: BackgroundType, opacity?: num
     case 'gradient':
       return `linear-gradient(180deg, ${background.value[0]} 0%, ${background.value[1]} 100%)`;
     case 'image':
-      return `center / cover url("${background.value}")`;
+      return `url('${background.value}') center / cover`;
     default:
       return 'transparent';
   }
@@ -383,7 +383,11 @@ export const getTextWidgetLayout = (
         width: Math.round(position.realWidth * IMAGE_QUALITY_INDEX),
         height: Math.round(position.realHeight * IMAGE_QUALITY_INDEX),
         head: fontLink || '',
-        body: `<div class="RectangleWidgetControl" style="border-radius: ${
+        body: `<div style="width: ${Math.round(
+          position.realWidth * IMAGE_QUALITY_INDEX
+        )}px; height: ${Math.round(
+          position.realHeight * IMAGE_QUALITY_INDEX
+        )}px"><div class="RectangleWidgetControl" style="border-radius: ${
           params.fillBorderRadius * IMAGE_QUALITY_INDEX
         }px; border-style: solid; border-width: ${
           params.hasBorder ? params.strokeThickness : 0
@@ -391,7 +395,9 @@ export const getTextWidgetLayout = (
           params.widgetOpacity ? +params.widgetOpacity / 100 : 1
         };"><div class="RectangleWidgetControl__background" style="background: ${renderBackgroundStyles(
           params.fillColor
-        )}; border-radius: ${params.fillBorderRadius - params.strokeThickness}px;"></div></div>`,
+        )}; border-radius: ${
+          params.fillBorderRadius - params.strokeThickness
+        }px;"></div></div></div>`,
         css: `
         html, body {
           margin: 0;
@@ -405,6 +411,7 @@ export const getTextWidgetLayout = (
           height: 100%;
           background-position: center;
           background-size: cover;
+          flex-grow: 1;
         }
         .RectangleWidgetControl__background {
           width: 100%;
@@ -416,13 +423,17 @@ export const getTextWidgetLayout = (
         width: Math.round(position.realWidth * IMAGE_QUALITY_INDEX),
         height: Math.round(position.realHeight * IMAGE_QUALITY_INDEX),
         head: fontLink || '',
-        body: `<div class="EllipseWidgetControl" style="border-style: solid; border-width: ${
+        body: `<div style="width: ${Math.round(
+          position.realWidth * IMAGE_QUALITY_INDEX
+        )}px; height: ${Math.round(
+          position.realHeight * IMAGE_QUALITY_INDEX
+        )}px"><div class="EllipseWidgetControl" style="border-style: solid; border-width: ${
           params.hasBorder ? params.strokeThickness : 0
         }px; border-color: ${renderBackgroundStyles(params.strokeColor)}; opacity: ${
           params.widgetOpacity ? +params.widgetOpacity / 100 : 1
         };"><div class="EllipseWidgetControl__background" style="background: ${renderBackgroundStyles(
           params.fillColor
-        )};"></div></div>`,
+        )};"></div></div></div>`,
         css: `
         html, body {
           margin: 0;
@@ -435,6 +446,7 @@ export const getTextWidgetLayout = (
           width: 100%;
           height: 100%;
           border-radius: 50%;
+          flex-grow: 1;
         }        
         .EllipseWidgetControl__background {
           width: 100%;
