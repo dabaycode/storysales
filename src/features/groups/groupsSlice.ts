@@ -41,6 +41,10 @@ export const groupsSlice = createSlice({
     },
     create: (state, action: PayloadAction<StoriesGroup>) => {
       state.groups.push(action.payload);
+
+      if (state.groups.length === 1) {
+        state.current = action.payload.id;
+      }
     },
     select: (state, action: PayloadAction<string>) => {
       state.current = action.payload;
