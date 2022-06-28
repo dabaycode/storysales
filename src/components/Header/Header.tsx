@@ -25,7 +25,7 @@ type Props = {
 
 const b = block('Header');
 
-export const Header: React.FunctionComponent<Props> = (props) => {
+export const Header: React.FC<Props> = (props) => {
   const { leftNav, centerNav, className, withLogo = true } = props;
 
   const dispatch = useDispatch();

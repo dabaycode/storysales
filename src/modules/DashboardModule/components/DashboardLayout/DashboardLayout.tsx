@@ -34,7 +34,7 @@ export const DashboardLayout: React.FunctionComponent<Props> = (props) => {
   }, [userState]);
 
   useAuth();
-  useFetchApps(true);
+  useFetchApps(!appId);
   useSelectApp(appId);
 
   return (
