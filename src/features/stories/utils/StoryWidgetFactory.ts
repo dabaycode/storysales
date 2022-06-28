@@ -187,6 +187,8 @@ class StoryWidgetFactory {
       y: getScalableValue(100),
       width: getScalableValue(100),
       height: getScalableValue(100),
+      realWidth: getScalableValue(100),
+      realHeight: getScalableValue(100),
       center: {
         x: getScalableValue(150),
         y: getScalableValue(150)

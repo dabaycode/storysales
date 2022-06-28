@@ -18,6 +18,8 @@ export const useFetchApps = (redirectToDashboard?: boolean) => {
           }
         });
       });
+    } else if (appsState.status === 'loaded' && appsState.current && redirectToDashboard) {
+      history.push(`/dashboard/${appsState.current}/stories`);
     }
   }, [dispatch, appsState.status, history, redirectToDashboard]);
 };
