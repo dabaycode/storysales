@@ -10,13 +10,15 @@ type PropTypes = {
   handleFileChange: (params: any) => void;
   currentImage: string | ArrayBuffer | null;
   theme?: 'dark' | 'light';
+  defaultImage?: string;
 };
 
 export const FreshDropArea: React.FunctionComponent<PropTypes> = ({
   className,
   handleFileChange,
   currentImage,
-  theme = 'light'
+  theme = 'light',
+  defaultImage = '/images/group-default.jpg'
 }) => {
   const b = block('FreshDropArea');
   const [isHighligted, setHighligted] = useState<boolean>(false);
@@ -54,10 +56,7 @@ export const FreshDropArea: React.FunctionComponent<PropTypes> = ({
 
   return (
     <div
-      className={cn(
-        className?.toString(),
-        `${b({ highligted: isHighligted, theme, border: !currentImage })}`
-      )}
+      className={cn(className?.toString(), `${b({ highligted: isHighligted, theme })}`)}
       role="button"
       tabIndex={0}
       onClick={onClick}
@@ -77,7 +76,9 @@ export const FreshDropArea: React.FunctionComponent<PropTypes> = ({
         onChange={inputChangeHandler}
       />
 
-      {currentImage && <img className={b('image')} src={currentImage as string} />}
+      <Icon className={`${b('uploadIcon')}`} name="upload" variant="editor" />
+
+      <img className={b('image')} src={currentImage ? (currentImage as string) : defaultImage} />
     </div>
   );
 };

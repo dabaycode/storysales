@@ -71,35 +71,43 @@ export const fetchCreateGroup = createAsyncThunk(
     const languages = state.appManager.locales;
     const currentLocale = state.appManager.currentLocale;
 
-    const storageData = await API.storage.create({ file: params.image });
+    let imageUrl = `${process.env.REACT_APP_SITE_URL}/images/group-default.jpg`;
+    let fileId;
 
-    if (storageData && storageData.data && !storageData.data.error) {
-      const { data } = await API.groups.create({
-        appId: params.appId,
-        image: storageData.data.data.file_url,
-        fileId: storageData.data.data.id,
-        name: params.name,
-        startTime: params.startTime,
-        languages: languages.map((item: any) => item.shortName)
-      });
+    if (params.image) {
+      const storageData = await API.storage.create({ file: params.image });
 
-      if (data.data && !data.error) {
-        dispatch(
-          groupsSlice.actions.create({
-            id: data.data.id,
-            title: data.data.title[currentLocale],
-            image: data.data.image_url[currentLocale],
-            fileId: data.data.file_id,
-            startDate: data.data.start_time,
-            endDate: data.data.end_time,
-            active: true,
-            groupData: {
-              title: data.data.title,
-              image: data.data.image
-            }
-          })
-        );
+      if (storageData && storageData.data && !storageData.data.error) {
+        imageUrl = storageData.data.data.image_url;
+        fileId = storageData.data.data.id;
       }
+    }
+
+    const { data } = await API.groups.create({
+      appId: params.appId,
+      image: imageUrl,
+      fileId,
+      name: params.name,
+      startTime: params.startTime,
+      languages: languages.map((item: any) => item.shortName)
+    });
+
+    if (data.data && !data.error) {
+      dispatch(
+        groupsSlice.actions.create({
+          id: data.data.id,
+          title: data.data.title[currentLocale],
+          image: data.data.image_url[currentLocale],
+          fileId: data.data.file_id,
+          startDate: data.data.start_time,
+          endDate: data.data.end_time,
+          active: true,
+          groupData: {
+            title: data.data.title,
+            image: data.data.image
+          }
+        })
+      );
     }
   }
 );

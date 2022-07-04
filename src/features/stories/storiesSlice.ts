@@ -1,4 +1,4 @@
-import { createAsyncThunk, createSlice, PayloadAction } from '@reduxjs/toolkit';
+import { createAsyncThunk, createSlice, nanoid, PayloadAction } from '@reduxjs/toolkit';
 import { API } from '@services';
 import { StoryStatus, informSlice } from '@features';
 import { BackgroundType } from '@modules';
@@ -208,10 +208,14 @@ export const storiesSlice = createSlice({
 const convertFromRaw = (raw: any, currentLocale: string, type: Story['type']): Story => ({
   id: raw.id,
   createdAt: raw.created_at,
-  widgets: raw.story_data[currentLocale]?.widgets ? [...raw.story_data[currentLocale].widgets] : [],
+  widgets: raw.story_data[currentLocale]?.widgets
+    ? [...raw.story_data[currentLocale].widgets].map((widget) => ({
+        ...widget,
+        id: `W${nanoid()}`
+      }))
+    : [],
   background: raw.story_data[currentLocale]?.background || { type: 'color', value: '#ffffff' },
   type,
-  // status: raw.story_data[currentLocale]?.status,
   position: raw.position,
   storyData: raw.story_data
 });
@@ -337,7 +341,7 @@ export const fetchCreateStory = createAsyncThunk(
 
     const state = getState() as any;
     const locales = state.appManager.locales;
-    const currentLocale = state.appManager.appLocalization.currentLocale;
+    const currentLocale = state.appManager.currentLocale;
 
     const { data, error } = await (
       await API.stories.create(

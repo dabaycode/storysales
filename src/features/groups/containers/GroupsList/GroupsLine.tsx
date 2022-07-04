@@ -10,7 +10,6 @@ import { Icon, GroupAvatar } from '@components';
 import { RootState, useAppDispatch } from '../../../../store';
 import { CreateGroupModal } from '../CreateGroupModal/CreateGroupModal';
 import { fetchGroups, groupsSlice } from '../../groupsSlice';
-import { CropGroupImageModal } from '../CropGroupImageModal/CropGroupImageModal';
 
 const b = block('GroupsLine');
 
@@ -56,24 +55,7 @@ export const GroupsLine: React.FunctionComponent = (props) => {
     blob: null
   };
 
-  const [isCropOpen, setCropOpen] = useState<boolean>(false);
-  const [originalImage, setOriginalImage] = useState<string | ArrayBuffer | null>(null);
   const [croppedImage, setCroppedImage] = useState<CropProps>(initialCroppedState);
-
-  const openCrop = (image: string) => {
-    setOriginalImage(image);
-    setCropOpen(true);
-    handleCloseModal();
-  };
-
-  const onCrop = (params: CropProps) => {
-    setCroppedImage({
-      dataUrl: params.dataUrl,
-      blob: params.blob
-    });
-    setCropOpen(false);
-    handleOpenModal();
-  };
 
   const onSelect = (id: string) => {
     history.push(`/dashboard/${appId}/stories/${id}`);
@@ -165,13 +147,7 @@ export const GroupsLine: React.FunctionComponent = (props) => {
         currentImage={croppedImage}
         isOpen={isOpen}
         onClose={handleCloseModal}
-        onImageLoaded={openCrop}
-      />
-      <CropGroupImageModal
-        image={originalImage}
-        isOpen={isCropOpen}
-        onClose={() => setCropOpen(false)}
-        onCrop={onCrop}
+        onImageLoaded={setCroppedImage}
       />
     </>
   );

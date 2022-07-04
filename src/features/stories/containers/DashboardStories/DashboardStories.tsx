@@ -6,13 +6,13 @@ import { Link, useParams } from 'react-router-dom';
 import { RootState, useAppDispatch } from '@store';
 import { DateTime } from 'luxon';
 import Skeleton from 'react-loading-skeleton';
-import { StoryStatus } from '@features/stories/types';
+import { Story, StoryStatus } from '@features/stories/types';
 import { useTranslation } from 'react-i18next';
 import { Icon } from '@components';
 import AddStory from '../AddStory/AddStory';
 import StoryPreview from '../../components/StoryPreview/StoryPreview';
 import './DashboardStories.scss';
-import { fetchRemoveStory, fetchUpdateStoryStatus } from '../../storiesSlice';
+import { fetchCreateStory, fetchRemoveStory, fetchUpdateStoryStatus } from '../../storiesSlice';
 import { StoryRenderingFallback } from '../../components/StoryRenderingFallback/StoryRenderingFallback';
 
 const b = block('DashboardStories');
@@ -29,6 +29,11 @@ export const DashboardStories: React.FunctionComponent<PropsType> = ({ isLoading
   const stories = useSelector((store: RootState) => store.stories.stories);
   const filter = useSelector((state: RootState) => state.stories.filter);
 
+  const positionsValues = Object.values(stories).map((story: Story, index) => ({
+    value: index + 1,
+    title: `#${index + 1}`
+  }));
+
   const { t } = useTranslation();
 
   const handleRemove = (storyId: string) => () => {
@@ -43,6 +48,19 @@ export const DashboardStories: React.FunctionComponent<PropsType> = ({ isLoading
 
   const handleDePublish = (storyId: string) => () => {
     dispatch(fetchUpdateStoryStatus({ appId, groupId, storyId, status: StoryStatus.DRAFT }));
+  };
+
+  const handleCopyStory = (storyId: string) => () => {
+    dispatch(
+      fetchCreateStory({
+        appId,
+        groupId,
+        story: {
+          ...stories[storyId],
+          position: positionsValues[positionsValues.length - 1].value + 1
+        }
+      })
+    );
   };
 
   if (isLoading) {
@@ -112,6 +130,11 @@ export const DashboardStories: React.FunctionComponent<PropsType> = ({ isLoading
                         {t('dashboard.stories.removeToDraft')}
                       </button>
                     )}
+
+                    <button className={b('btn')} onClick={handleCopyStory(story.id)}>
+                      <Icon className={b('btn-icon').toString()} name="copy" />
+                      {t('editor.duplicate')}
+                    </button>
                   </div>
 
                   <div className={b('toolBar')}>

@@ -5,7 +5,7 @@ import { useHistory, useParams } from 'react-router-dom';
 import { RootState, useAppDispatch } from '@store';
 import { API } from '@services';
 import { DateTime } from 'luxon';
-import { informSlice } from '@features';
+import { informSlice, KB_IN_MB, MAX_FILE_SIZE_KB, MAX_FILE_SIZE_MB } from '@features';
 import { BackgroundBlob } from '@features/stories/types';
 import { nanoid } from 'nanoid';
 import { onUploadProgress } from '@features/inform/utils';
@@ -29,9 +29,6 @@ const AddStory: React.FC<Props> = (props) => {
   const { t } = useTranslation();
 
   const fileInputRef = React.useRef<HTMLInputElement | null>(null);
-
-  const MAX_FILE_SIZE_KB = 50000;
-  const KB_IN_MB = 1024;
 
   const handleCreateStory = () => {
     dispatch(
@@ -128,7 +125,7 @@ const AddStory: React.FC<Props> = (props) => {
           dispatch(
             informSlice.actions.addMessage({
               type: 'warn',
-              text: `${t('errors.fileSize')} 50MB.`
+              text: `${t('errors.fileSize')} ${MAX_FILE_SIZE_MB}MB.`
             })
           );
         } else if (files[0].type.includes('image')) {

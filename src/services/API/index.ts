@@ -97,7 +97,7 @@ export const API = {
     create(params: {
       appId: string;
       name: string;
-      image: File;
+      image: string;
       fileId?: string;
       startTime?: string;
       endTime?: string;
