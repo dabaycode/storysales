@@ -35,6 +35,7 @@ export const EditorHeader = () => {
   const [isSaveOpen, setIsSaveOpen] = useState<boolean>(false);
   const [isPreviewOpen, setIsPreviewOpen] = useState<boolean>(false);
   const dashboardURL = useMemo(() => `/dashboard/${appId}/stories/${groupId}`, [appId, groupId]);
+  const currentLocale = useSelector((store: RootState) => store.appManager.currentLocale);
   const changedStories = useMemo(
     () =>
       Object.values(state.stories).filter((story: Story) =>
@@ -177,6 +178,7 @@ export const EditorHeader = () => {
                 title: currentGroup?.title,
                 // @ts-ignore
                 stories: Object.values(state.stories)
+                  .filter((item) => currentLocale && item.storyData[currentLocale].active)
                   .sort((storyA, storyB) => (storyA.position < storyB.position ? -1 : 1))
                   .map((item) => ({
                     ...item,

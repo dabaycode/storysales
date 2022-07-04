@@ -12,9 +12,7 @@ import { storiesSlice } from '../../storiesSlice';
 
 const b = block('StoryEditor');
 
-interface Props {}
-
-const StoryEditor: FunctionComponent<Props> = () => {
+const StoryEditor: FunctionComponent = () => {
   const story = useSelector(
     ({ stories }: RootState) => stories.stories[stories.editor.selectedStory]
   );
@@ -55,8 +53,6 @@ const StoryEditor: FunctionComponent<Props> = () => {
           zIndex={index + 3}
         />
       ))}
-
-      {/* <KeyboardEventHandler handleKeys={['delete', 'backspace']} onKeyEvent={handleRemoveObject} /> */}
 
       {story.background.type === 'video' && (
         <StoryVideoBackground

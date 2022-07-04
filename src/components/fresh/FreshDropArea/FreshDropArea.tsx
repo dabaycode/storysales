@@ -66,8 +66,6 @@ export const FreshDropArea: React.FunctionComponent<PropTypes> = ({
       onDrop={dropHandler}
       onKeyDown={onClick}
     >
-      <Icon className={`${b('icon')}`} name="image-fresh" />
-
       <input
         accept="image/jpeg,image/png,image/gif,image/webp"
         hidden

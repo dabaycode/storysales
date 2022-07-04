@@ -71,13 +71,14 @@ import {
   IconIos,
   IconClose,
   IconBackFresh,
-  IconSliderArrow,
+  IconPasswordHidden,
   IconSelectArrowFresh,
   IconResize,
   IconText3,
   IconPlay,
   IconFlagEn,
-  IconFlagEs
+  IconFlagEs,
+  IconPasswordShown
 } from './icons';
 
 const icons: any = {
@@ -131,7 +132,9 @@ const icons: any = {
   'android-fresh': IconAndroinFresh,
   'edit-fresh': IconEditFresh,
   'chevron-down-fresh': IconSelectArrowFresh,
-  play: IconPlay
+  play: IconPlay,
+  hide: IconPasswordHidden,
+  show: IconPasswordShown
 };
 
 const flagIcons: any = {
@@ -168,15 +171,6 @@ const editorIcons: any = {
   'align-right': IconAlignRight,
   upload: IconUploadEditor,
   edit: IconEditFresh
-  // sentiment-dissatisfied
-  // sentiment-neutral
-  // sentiment-satisfied
-  // sentiment-very-dissatisfied
-  // sentiment-very-satisfied
-  // thumb-up
-  // whatshot
-  // share
-  // thumb-down
 };
 
 const variants: any = {

@@ -1,3 +1,5 @@
+@import 'src/variables.scss';
+
 .SettingsButton {
   display: flex;
   align-items: center;
@@ -11,13 +13,23 @@
   font-weight: 600;
   font-size: 12px;
   line-height: 18px;
-  color: #AFAFAF;
+  color: $lignt-grey;
 
   &__icon {
     margin-right: 8px;
 
     & svg > path {
-      stroke: #AFAFAF!important;
+      stroke: #AFAFAF !important;
+ 
+    }
+  }
+
+  &:hover {
+    background: map-get($fresh-theme-colors, 'pink');
+    color: #FFFFFF;
+    & svg > path {
+      stroke: #FFFFFF !important;
+      fill: map-get($fresh-theme-colors, 'pink');
     }
   }
 }

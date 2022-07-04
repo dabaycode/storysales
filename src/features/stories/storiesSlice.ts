@@ -98,6 +98,13 @@ export const storiesSlice = createSlice({
       state.savingStatus = 'notsaved';
       state.readyToSave = false;
     },
+    setVisibility(
+      state,
+      action: PayloadAction<{ id: string; active: boolean; currentLocale: string }>
+    ) {
+      state.stories[action.payload.id].storyData[action.payload.currentLocale].active =
+        action.payload.active;
+    },
     setStatus(
       state,
       action: PayloadAction<{ id: string; status: StoryStatus; currentLocale: string }>
@@ -286,6 +293,68 @@ export const fetchUpdateStoryBackground = createAsyncThunk(
     }
   }
 );
+
+export const fetchChangeStoryVisibility = createAsyncThunk<
+  void,
+  { appId: string; groupId: string; storyId: string; active: boolean },
+  { state: RootState }
+>('stories/fetchChangeStoryVisibility', async (params, { dispatch, getState }) => {
+  const { stories, appManager } = getState();
+
+  const currentLocale = appManager.currentLocale || appManager.appLocalization.default;
+
+  const story = stories.stories[params.storyId];
+
+  const storyData = {
+    ...story,
+    storyData: {
+      ...story.storyData,
+      [currentLocale]: {
+        ...story.storyData[currentLocale],
+        active: params.active
+      }
+    }
+  };
+
+  const { data } = await API.stories.update({
+    appId: params.appId,
+    groupId: params.groupId,
+    story: storyData
+  });
+
+  if (data.data && !data.error) {
+    dispatch(
+      storiesSlice.actions.setVisibility({
+        id: params.storyId,
+        active: params.active,
+        currentLocale
+      })
+    );
+
+    if (params.active) {
+      dispatch(
+        informSlice.actions.addMessage({
+          type: 'success',
+          text: i18n.t('notification.stories.shown')
+        })
+      );
+    } else {
+      dispatch(
+        informSlice.actions.addMessage({
+          type: 'success',
+          text: i18n.t('notification.stories.hidden')
+        })
+      );
+    }
+  } else {
+    dispatch(
+      informSlice.actions.addMessage({
+        type: 'error',
+        text: i18n.t('notification.stories.updateError')
+      })
+    );
+  }
+});
 
 export const fetchUpdateStoryWidgetBackground = createAsyncThunk(
   'stories/fetchUpdateStoryWidgetBackground',
