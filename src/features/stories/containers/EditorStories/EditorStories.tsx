@@ -7,14 +7,15 @@ import { RootState, useAppDispatch } from '@store';
 import { useParams } from 'react-router-dom';
 import SimpleBar from 'simplebar-react';
 import { useTranslation } from 'react-i18next';
-import { useFetchStories } from '@features/stories/hooks';
+import { StoryCardMessage, StoryHiddenMessage } from '@features/stories/components';
+import { useFetchStories, useIsDefaultLanguageChoosen } from '@features/stories/hooks';
 import { useCardSize } from '@hooks';
+import { StoryRenderingFallback } from '../../components/StoryRenderingFallback/StoryRenderingFallback';
 import { storiesSlice } from '../../storiesSlice';
 import AddStory from '../AddStory/AddStory';
 import StoryEditor from '../StoryEditor/StoryEditor';
 import StoryPreview from '../../components/StoryPreview/StoryPreview';
 import './EditorStories.scss';
-import { StoryRenderingFallback } from '../../components/StoryRenderingFallback/StoryRenderingFallback';
 
 const b = block('EditorStories');
 
@@ -27,6 +28,9 @@ export const EditorStories: React.FC = () => {
   const state = useSelector((store: RootState) => store.stories);
   const stories = useSelector((store: RootState) => store.stories.stories);
   const selectedStory = useSelector((store: RootState) => store.stories.editor.selectedStory);
+  const appState = useSelector((store: RootState) => store);
+  const currentLocale = appState.appManager.currentLocale ?? 'en';
+  const onDefaultLocale = useIsDefaultLanguageChoosen();
 
   const [isBlockFetchStories, setIsBlockFetchStories] = useState(!!Object.values(stories).length);
 
@@ -96,50 +100,19 @@ export const EditorStories: React.FC = () => {
           </div>
 
           <div className={b('storiesSkeleton')}>
-            <div className={b('carousel-item')}>
-              <div
-                className={b('card', { skeleton: true })}
-                style={{
-                  width: cardSize.width,
-                  height: cardSize.height
-                }}
-              >
-                <Skeleton height="100%" width="100%" />
+            {Array.from(Array(4)).map(() => (
+              <div className={b('carousel-item')}>
+                <div
+                  className={b('card', { skeleton: true })}
+                  style={{
+                    width: cardSize.width,
+                    height: cardSize.height
+                  }}
+                >
+                  <Skeleton height="100%" width="100%" />
+                </div>
               </div>
-            </div>
-            <div className={b('carousel-item')}>
-              <div
-                className={b('card', { skeleton: true })}
-                style={{
-                  width: cardSize.width,
-                  height: cardSize.height
-                }}
-              >
-                <Skeleton height="100%" width="100%" />
-              </div>
-            </div>
-            <div className={b('carousel-item')}>
-              <div
-                className={b('card', { skeleton: true })}
-                style={{
-                  width: cardSize.width,
-                  height: cardSize.height
-                }}
-              >
-                <Skeleton height="100%" width="100%" />
-              </div>
-            </div>
-            <div className={b('carousel-item')}>
-              <div
-                className={b('card', { skeleton: true })}
-                style={{
-                  width: cardSize.width,
-                  height: cardSize.height
-                }}
-              >
-                <Skeleton height="100%" width="100%" />
-              </div>
-            </div>
+            ))}
           </div>
         </section>
       </SkeletonTheme>
@@ -177,6 +150,10 @@ export const EditorStories: React.FC = () => {
                     }}
                   >
                     <StoryEditor />
+
+                    {!story.storyData[currentLocale].active && !onDefaultLocale && (
+                      <StoryHiddenMessage />
+                    )}
                   </div>
                 </ErrorBoundary>
               ) : (
@@ -191,11 +168,15 @@ export const EditorStories: React.FC = () => {
                   <ErrorBoundary FallbackComponent={StoryRenderingFallback}>
                     <StoryPreview story={story} />
                   </ErrorBoundary>
+
+                  {!story.storyData[currentLocale].active && !onDefaultLocale && (
+                    <StoryHiddenMessage />
+                  )}
                 </button>
               )}
             </div>
           ))}
-        <li className={b('carousel-item')}>
+        <div className={b('carousel-item')}>
           <div
             className={b('card')}
             style={{
@@ -203,9 +184,13 @@ export const EditorStories: React.FC = () => {
               height: cardSize.height
             }}
           >
-            <AddStory editorVariant />
+            {onDefaultLocale ? (
+              <AddStory editorVariant />
+            ) : (
+              <StoryCardMessage text={t('editor.noCreateStories')} />
+            )}
           </div>
-        </li>
+        </div>
       </SimpleBar>
     </section>
   );

@@ -31,7 +31,9 @@ const StoryPreview: React.FC<Props> = (props) => {
 
   return (
     <div
-      className={`${b({ dashboardVariant })} ${className || ''}`}
+      className={`${b({
+        dashboardVariant
+      })} ${className || ''}`}
       style={{
         background: renderBackgroundStyles(story.background),
         transform: !dashboardVariant ? `scale(${scale})` : undefined,

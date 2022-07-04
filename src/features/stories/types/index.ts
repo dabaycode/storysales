@@ -190,7 +190,6 @@ export interface Story {
   storyData?: any;
   type: 'new' | 'exist';
   widgets: WidgetType[];
-  // status: StoryStatus;
   background: BackgroundType;
   position: number;
   statistic?: StoryStatistic;

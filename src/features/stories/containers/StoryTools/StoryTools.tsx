@@ -8,13 +8,16 @@ import {
   fetchRemoveStory,
   storiesSlice,
   fetchSaveStories,
-  fetchUpdateStoryBackground
+  fetchUpdateStoryBackground,
+  fetchChangeStoryVisibility,
+  fetchUpdateStoryStatus
 } from '@features/stories/storiesSlice';
 import { nanoid } from 'nanoid';
-import { Story, BackgroundBlob, BackgroundType } from '@features/stories/types';
+import { Story, BackgroundBlob, BackgroundType, StoryStatus } from '@features/stories/types';
 import { informSlice } from '@features/inform';
 import { onUploadProgress } from '@features/inform/utils';
 import { useTranslation } from 'react-i18next';
+import { useIsDefaultLanguageChoosen } from '@features/stories/hooks';
 import { Icon } from '@components';
 import './StoryTools.scss';
 import { SettingsButton } from '../../editorSettings/components/SettingsButton/SettingsButton';
@@ -28,6 +31,11 @@ const StoryTools: React.FunctionComponent = () => {
   const stories = useSelector((store: RootState) => store.stories.stories);
   const selectedStoryId = useSelector((store: RootState) => store.stories.editor.selectedStory);
   const story = useSelector((store: RootState) => store.stories.stories[selectedStoryId]);
+  const onDefaultLocale = useIsDefaultLanguageChoosen();
+  const app = useSelector((store: RootState) => store.appManager);
+  const isActive = app.currentLocale && story.storyData[app.currentLocale].active;
+  const isPublished =
+    app.currentLocale && story.storyData[app.currentLocale].status === StoryStatus.ACTIVE;
 
   const positionsValues = Object.values(stories).map(({ id }: Story, index) => ({
     value: index + 1,
@@ -111,6 +119,21 @@ const StoryTools: React.FunctionComponent = () => {
     );
   };
 
+  const handleChangeVisibility = (active: boolean) => {
+    dispatch(
+      fetchChangeStoryVisibility({
+        appId,
+        groupId,
+        storyId: selectedStoryId,
+        active
+      })
+    );
+  };
+
+  const handleChangeSatus = (status: StoryStatus) => {
+    dispatch(fetchUpdateStoryStatus({ appId, groupId, storyId: selectedStoryId, status }));
+  };
+
   return (
     <SettingsBox>
       <SettingsBox.Title>{t('editor.storySettings')}</SettingsBox.Title>
@@ -132,15 +155,35 @@ const StoryTools: React.FunctionComponent = () => {
         <ColorPicker value={story.background} withVideo onChange={handleChangeBackground} />
       </SettingsBox.Group>
       <SettingsBox.Group>
+        {onDefaultLocale && (
+          <SettingsBox.Field>
+            <SettingsButton icon={<Icon name="copy" />} onClick={handleCopyStory}>
+              {t('editor.duplicate')}
+            </SettingsButton>
+          </SettingsBox.Field>
+        )}
         <SettingsBox.Field>
-          <SettingsButton icon={<Icon name="copy" />} onClick={handleCopyStory}>
-            {t('editor.duplicate')}
+          <SettingsButton
+            icon={<Icon name={isPublished ? 'archive' : 'publish'} />}
+            onClick={() => handleChangeSatus(isPublished ? StoryStatus.DRAFT : StoryStatus.ACTIVE)}
+          >
+            {isPublished ? t('dashboard.stories.removeToDraft') : t('dashboard.stories.publish')}
           </SettingsButton>
         </SettingsBox.Field>
+
         <SettingsBox.Field>
-          <SettingsButton icon={<Icon name="delete" />} onClick={handleRemoveStory}>
-            {t('editor.delete')}
-          </SettingsButton>
+          {onDefaultLocale ? (
+            <SettingsButton icon={<Icon name="delete" />} onClick={handleRemoveStory}>
+              {t('editor.delete')}
+            </SettingsButton>
+          ) : (
+            <SettingsButton
+              icon={<Icon name={isActive ? 'hide' : 'show'} />}
+              onClick={() => handleChangeVisibility(!isActive)}
+            >
+              {isActive ? t('editor.hide') : t('editor.show')}
+            </SettingsButton>
+          )}
         </SettingsBox.Field>
       </SettingsBox.Group>
     </SettingsBox>

@@ -178,6 +178,7 @@ export const API = {
         // @ts-ignore
         data.story_data[locale] = {
           status: 'draft',
+          active: true,
           background: params.story?.background || '',
           widgets: params.story?.widgets || []
         };
@@ -232,7 +233,6 @@ export const API = {
         background: 'null',
         position: story.position,
         statistic: {},
-        // status: story.status,
         story_data: {} as any
       };
 

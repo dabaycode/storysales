@@ -8,6 +8,8 @@ import { DateTime } from 'luxon';
 import Skeleton from 'react-loading-skeleton';
 import { Story, StoryStatus } from '@features/stories/types';
 import { useTranslation } from 'react-i18next';
+import { useIsDefaultLanguageChoosen } from '@features/stories/hooks';
+import { StoryCardMessage } from '@features/stories/components';
 import { Icon } from '@components';
 import AddStory from '../AddStory/AddStory';
 import StoryPreview from '../../components/StoryPreview/StoryPreview';
@@ -21,6 +23,12 @@ type PropsType = {
   isLoading?: boolean;
 };
 
+const MOCK_STYLE = {
+  width: 234,
+  height: 416,
+  borderRadius: 12
+};
+
 export const DashboardStories: React.FunctionComponent<PropsType> = ({ isLoading }) => {
   const { appId, groupId } = useParams<{ appId: string; groupId: string }>();
 
@@ -28,6 +36,7 @@ export const DashboardStories: React.FunctionComponent<PropsType> = ({ isLoading
   const app = useSelector((store: RootState) => store.appManager);
   const stories = useSelector((store: RootState) => store.stories.stories);
   const filter = useSelector((state: RootState) => state.stories.filter);
+  const onDefaultLocale = useIsDefaultLanguageChoosen();
 
   const positionsValues = Object.values(stories).map((story: Story, index) => ({
     value: index + 1,
@@ -66,21 +75,15 @@ export const DashboardStories: React.FunctionComponent<PropsType> = ({ isLoading
   if (isLoading) {
     return (
       <div className={b()}>
-        <div className={b('storyItem')}>
-          <Skeleton height={416} style={{ borderRadius: 12 }} width={234} />
-        </div>
-
-        <div className={b('storyItem')}>
-          <Skeleton height={416} style={{ borderRadius: 12 }} width={234} />
-        </div>
-
-        <div className={b('storyItem')}>
-          <Skeleton height={416} style={{ borderRadius: 12 }} width={234} />
-        </div>
-
-        <div className={b('storyItem')}>
-          <Skeleton height={416} style={{ borderRadius: 12 }} width={234} />
-        </div>
+        {Array.from(Array(4)).map(() => (
+          <div className={b('storyItem')}>
+            <Skeleton
+              height={MOCK_STYLE.height}
+              style={{ borderRadius: MOCK_STYLE.borderRadius }}
+              width={MOCK_STYLE.width}
+            />
+          </div>
+        ))}
       </div>
     );
   }
@@ -88,8 +91,12 @@ export const DashboardStories: React.FunctionComponent<PropsType> = ({ isLoading
   return (
     <div className={b()}>
       <div className={b('storyItem')}>
-        <div className={b('story', { add: true })}>
-          <AddStory />
+        <div className={b('story', { add: onDefaultLocale })}>
+          {onDefaultLocale ? (
+            <AddStory />
+          ) : (
+            <StoryCardMessage text={t('editor.noCreateStories')} theme="light" />
+          )}
         </div>
       </div>
 
@@ -131,20 +138,24 @@ export const DashboardStories: React.FunctionComponent<PropsType> = ({ isLoading
                       </button>
                     )}
 
-                    <button className={b('btn')} onClick={handleCopyStory(story.id)}>
-                      <Icon className={b('btn-icon').toString()} name="copy" />
-                      {t('editor.duplicate')}
-                    </button>
+                    {onDefaultLocale && (
+                      <button className={b('btn')} onClick={handleCopyStory(story.id)}>
+                        <Icon className={b('btn-icon').toString()} name="copy" />
+                        {t('editor.duplicate')}
+                      </button>
+                    )}
                   </div>
 
-                  <div className={b('toolBar')}>
-                    <button className={b('removeBtn')} onClick={handleRemove(story.id)}>
-                      <Icon
-                        className={b('removeBtnIcon', { single: true }).toString()}
-                        name="delete-fresh"
-                      />
-                    </button>
-                  </div>
+                  {onDefaultLocale && (
+                    <div className={b('toolBar')}>
+                      <button className={b('removeBtn')} onClick={handleRemove(story.id)}>
+                        <Icon
+                          className={b('removeBtnIcon', { single: true }).toString()}
+                          name="delete-fresh"
+                        />
+                      </button>
+                    </div>
+                  )}
                 </div>
               </div>
 
