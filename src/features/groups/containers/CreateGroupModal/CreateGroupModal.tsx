@@ -3,7 +3,8 @@ import block from 'bem-cn';
 import { useParams } from 'react-router-dom';
 import { DateTime } from 'luxon';
 import { useTranslation } from 'react-i18next';
-import { CropProps } from '@features';
+import { CropProps, informSlice, KB_IN_MB, MAX_GROUP_AVATAR_SIZE_KB } from '@features';
+import { MAX_GROUP_AVATAR_SIZE_MB } from '@features/consts';
 import { FormGroup, FormLabel } from '@components';
 import {
   FreshModal,
@@ -23,12 +24,12 @@ interface Props {
   onClose(): void;
   currentImage: CropProps;
   clearCurrentImage(): void;
-  onImageLoaded(image: string | ArrayBuffer | null): void;
+  onImageLoaded(params: CropProps): void;
 }
 
 interface State {
   name: string;
-  image: string | ArrayBuffer | null;
+  image: string | null;
 }
 
 const initialState: State = {
@@ -44,14 +45,12 @@ export const CreateGroupModal: React.FunctionComponent<Props> = (props) => {
 
   const { t } = useTranslation();
 
-  // region form
-
   const [isInvalid, setInvalid] = useState(false);
   const [buttonDisabled, setButtonDisabled] = useState(true);
   const [groupForm, setGroupForm] = useState(initialState);
 
   useEffect(() => {
-    if (groupForm.name.trim().length !== 0 && currentImage.dataUrl) {
+    if (groupForm.name.trim().length !== 0) {
       setButtonDisabled(false);
     } else {
       setButtonDisabled(true);
@@ -87,15 +86,23 @@ export const CreateGroupModal: React.FunctionComponent<Props> = (props) => {
   const handleFileChange = (files: File[]) => {
     imageFiles.current = files;
 
-    const reader = new FileReader();
+    if (files[0] && files[0].size / KB_IN_MB > MAX_GROUP_AVATAR_SIZE_KB) {
+      dispatch(
+        informSlice.actions.addMessage({
+          type: 'warn',
+          text: `${t('errors.fileSize')} ${MAX_GROUP_AVATAR_SIZE_MB}MB.`
+        })
+      );
+    } else {
+      const file = files[0];
+      const reader = new FileReader();
+      reader.readAsDataURL(files[0]);
 
-    reader.readAsDataURL(files[0]);
-
-    reader.onload = () => {
-      onImageLoaded(reader.result);
-    };
+      reader.onload = () => {
+        onImageLoaded({ dataUrl: reader.result as string, blob: file });
+      };
+    }
   };
-  // endregion
 
   return (
     <>

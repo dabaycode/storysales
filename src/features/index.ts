@@ -7,3 +7,4 @@ export * from './user';
 export * from './inform';
 export * from './stories';
 export * from './fonts';
+export * from './consts';

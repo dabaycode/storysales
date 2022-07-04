@@ -3,9 +3,16 @@ import block from 'bem-cn';
 import './SettingsTab.scss';
 import { useSelector } from 'react-redux';
 import { useHistory, useParams } from 'react-router-dom';
-import { CropGroupImageModal } from '@features/groups/containers/CropGroupImageModal/CropGroupImageModal';
 import { DeleteGroupModal } from '@features/groups/containers/DeleteGroupModal/DeleteGroupModal';
-import { CropProps, fetchUpdateGroup, fetchDeleteGroup } from '@features';
+import {
+  CropProps,
+  fetchUpdateGroup,
+  fetchDeleteGroup,
+  KB_IN_MB,
+  informSlice,
+  MAX_GROUP_AVATAR_SIZE_KB,
+  MAX_GROUP_AVATAR_SIZE_MB
+} from '@features';
 import { DateTime } from 'luxon';
 import { RootState, useAppDispatch } from '@store';
 import { useTranslation } from 'react-i18next';
@@ -46,21 +53,14 @@ export const SettingsTab: React.FunctionComponent = () => {
   const dispatch = useAppDispatch();
   const history = useHistory();
 
-  const [isCropOpen, setCropOpen] = useState<boolean>(false);
   const [isDeleteOpen, setDeleteOpen] = useState<boolean>(false);
-  const [originalImage, setOriginalImage] = useState<string | ArrayBuffer | null>(null);
   const [croppedImage, setCroppedImage] = useState<CropProps>(initialCroppedState);
   const [formData, setFormData] = useState<FormProps>(initialFormData);
-
   const imageFiles = React.useRef<File[] | null>(null);
-
   const appState = useSelector((state: RootState) => state);
   const { groupId } = useParams<{ groupId: string }>();
-
   const storiesGroup = useGroup(groupId);
-
   const app = appState.appManager;
-
   const { t } = useTranslation();
 
   useEffect(() => {
@@ -83,29 +83,31 @@ export const SettingsTab: React.FunctionComponent = () => {
     return null;
   }
 
-  const onCrop = (params: CropProps) => {
-    setCroppedImage({
-      dataUrl: params.dataUrl,
-      blob: params.blob
-    });
-    setCropOpen(false);
-  };
-
   const handleChangeName = ({ value }: { value: string }) => {
     setFormData((prevState) => ({ ...prevState, name: value }));
   };
 
   const handleFileChange = (files: File[]) => {
-    imageFiles.current = files;
+    if (files[0] && files[0].size / KB_IN_MB > MAX_GROUP_AVATAR_SIZE_KB) {
+      dispatch(
+        informSlice.actions.addMessage({
+          type: 'warn',
+          text: `${t('errors.fileSize')} ${MAX_GROUP_AVATAR_SIZE_MB}MB.`
+        })
+      );
+    } else {
+      imageFiles.current = files;
+      const file = files[0];
+      const reader = new FileReader();
+      reader.readAsDataURL(files[0]);
 
-    const reader = new FileReader();
-
-    reader.readAsDataURL(files[0]);
-
-    reader.onload = () => {
-      setOriginalImage(reader.result);
-      setCropOpen(true);
-    };
+      reader.onload = () => {
+        setCroppedImage({
+          dataUrl: reader.result as string,
+          blob: file
+        });
+      };
+    }
   };
 
   const handleActiveToggle = () => {
@@ -248,13 +250,6 @@ export const SettingsTab: React.FunctionComponent = () => {
           </a>
         </div>
       </form>
-
-      <CropGroupImageModal
-        image={originalImage}
-        isOpen={isCropOpen}
-        onClose={() => setCropOpen(false)}
-        onCrop={onCrop}
-      />
 
       <DeleteGroupModal
         handleDeleteGroup={handleDeleteGroup}

@@ -2,7 +2,8 @@ import React, { useEffect } from 'react';
 import block from 'bem-cn';
 import { FileDrop } from 'react-file-drop';
 import { useAppDispatch } from '@store';
-import { informSlice } from '@features';
+import { useTranslation } from 'react-i18next';
+import { informSlice, KB_IN_MB, MAX_FILE_SIZE_KB, MAX_FILE_SIZE_MB } from '@features';
 import { Icon } from '@components';
 import './ImageLoader.scss';
 
@@ -14,15 +15,14 @@ interface Props {
   onLoad(type: 'image' | 'video', file: Blob | string): void;
 }
 
-const MAX_FILE_SIZE_KB = 50000;
-const KB_IN_MB = 1024;
-
 const ImageLoader: React.FunctionComponent<Props> = (props) => {
   const dispatch = useAppDispatch();
 
   const { onLoad, value, withVideo } = props;
   const fileInputRef = React.useRef<HTMLInputElement>(null);
   const [image, setImage] = React.useState<string | null>(value);
+
+  const { t } = useTranslation();
 
   useEffect(() => {
     setImage(value);
@@ -37,7 +37,7 @@ const ImageLoader: React.FunctionComponent<Props> = (props) => {
           dispatch(
             informSlice.actions.addMessage({
               type: 'warn',
-              text: 'File size must not exceed 50MB.'
+              text: `${t('errors.fileSize')} ${MAX_FILE_SIZE_MB}MB.`
             })
           );
         } else if (files[0].type.includes('image')) {
