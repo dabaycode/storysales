@@ -178,7 +178,7 @@ export const EditorHeader = () => {
                 title: currentGroup?.title,
                 // @ts-ignore
                 stories: Object.values(state.stories)
-                  .filter((item) => currentLocale && item.storyData[currentLocale].active)
+                  .filter((item) => currentLocale && !item.storyData[currentLocale].is_hidden)
                   .sort((storyA, storyB) => (storyA.position < storyB.position ? -1 : 1))
                   .map((item) => ({
                     ...item,

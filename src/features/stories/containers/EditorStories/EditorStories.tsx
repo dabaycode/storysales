@@ -143,7 +143,11 @@ export const EditorStories: React.FC = () => {
               {story.id === selectedStory ? (
                 <ErrorBoundary FallbackComponent={StoryRenderingFallback}>
                   <div
-                    className={b('card', { selected: story.id === selectedStory })}
+                    className={b('card', {
+                      noBorderRadius: story.id === selectedStory,
+                      selected:
+                        story.id === selectedStory && !story.storyData[currentLocale].is_hidden
+                    })}
                     style={{
                       width: cardSize.width,
                       height: cardSize.height
@@ -151,8 +155,8 @@ export const EditorStories: React.FC = () => {
                   >
                     <StoryEditor />
 
-                    {!story.storyData[currentLocale].active && !onDefaultLocale && (
-                      <StoryHiddenMessage />
+                    {story.storyData[currentLocale].is_hidden && !onDefaultLocale && (
+                      <StoryHiddenMessage selected={story.id === selectedStory} />
                     )}
                   </div>
                 </ErrorBoundary>
@@ -169,7 +173,7 @@ export const EditorStories: React.FC = () => {
                     <StoryPreview story={story} />
                   </ErrorBoundary>
 
-                  {!story.storyData[currentLocale].active && !onDefaultLocale && (
+                  {story.storyData[currentLocale].is_hidden && !onDefaultLocale && (
                     <StoryHiddenMessage />
                   )}
                 </button>

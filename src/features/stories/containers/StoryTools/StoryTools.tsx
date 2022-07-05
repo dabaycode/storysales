@@ -33,7 +33,7 @@ const StoryTools: React.FunctionComponent = () => {
   const story = useSelector((store: RootState) => store.stories.stories[selectedStoryId]);
   const onDefaultLocale = useIsDefaultLanguageChoosen();
   const app = useSelector((store: RootState) => store.appManager);
-  const isActive = app.currentLocale && story.storyData[app.currentLocale].active;
+  const isActive = app.currentLocale && !story.storyData[app.currentLocale].is_hidden;
   const isPublished =
     app.currentLocale && story.storyData[app.currentLocale].status === StoryStatus.ACTIVE;
 
@@ -119,13 +119,13 @@ const StoryTools: React.FunctionComponent = () => {
     );
   };
 
-  const handleChangeVisibility = (active: boolean) => {
+  const handleChangeVisibility = (isHidden: boolean) => {
     dispatch(
       fetchChangeStoryVisibility({
         appId,
         groupId,
         storyId: selectedStoryId,
-        active
+        isHidden
       })
     );
   };
@@ -179,7 +179,7 @@ const StoryTools: React.FunctionComponent = () => {
           ) : (
             <SettingsButton
               icon={<Icon name={isActive ? 'hide' : 'show'} />}
-              onClick={() => handleChangeVisibility(!isActive)}
+              onClick={() => handleChangeVisibility(!!isActive)}
             >
               {isActive ? t('editor.hide') : t('editor.show')}
             </SettingsButton>

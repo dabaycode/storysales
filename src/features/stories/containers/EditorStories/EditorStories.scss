@@ -111,11 +111,12 @@
 
     &_selected {
       border: 1px solid #FF00D0;
-      box-sizing: border-box;
-      border-radius: 0;
-      
       box-shadow: 0px 0px 0px 4px rgba(253, 25, 204, 0.15);
-          }
+    }
+
+    &_noBorderRadius {
+      border-radius: 0;
+    }
 
     &_skeleton {
       line-height: 0;

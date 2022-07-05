@@ -6,11 +6,15 @@ import { Icon } from '@components';
 
 const b = block('StoryHiddenMessage');
 
-export const StoryHiddenMessage: React.FC = () => {
+interface StoryHiddenMessageProps {
+  selected?: boolean;
+}
+
+export const StoryHiddenMessage: React.FC<StoryHiddenMessageProps> = ({ selected }) => {
   const { t } = useTranslation();
 
   return (
-    <div className={b()}>
+    <div className={b({ selected })}>
       <div className={b('circle')}>
         <Icon className={b('icon').toString()} name="hide" />
       </div>
