@@ -14,6 +14,10 @@
   flex-direction: column;
   padding: 10px;
 
+  &_selected {
+    border: 1px solid #FF00D0;
+  }
+
   &__icon {
     stroke: #fff;
   }

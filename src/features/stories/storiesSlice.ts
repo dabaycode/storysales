@@ -100,10 +100,10 @@ export const storiesSlice = createSlice({
     },
     setVisibility(
       state,
-      action: PayloadAction<{ id: string; active: boolean; currentLocale: string }>
+      action: PayloadAction<{ id: string; isHidden: boolean; currentLocale: string }>
     ) {
-      state.stories[action.payload.id].storyData[action.payload.currentLocale].active =
-        action.payload.active;
+      state.stories[action.payload.id].storyData[action.payload.currentLocale].is_hidden =
+        action.payload.isHidden;
     },
     setStatus(
       state,
@@ -296,7 +296,7 @@ export const fetchUpdateStoryBackground = createAsyncThunk(
 
 export const fetchChangeStoryVisibility = createAsyncThunk<
   void,
-  { appId: string; groupId: string; storyId: string; active: boolean },
+  { appId: string; groupId: string; storyId: string; isHidden: boolean },
   { state: RootState }
 >('stories/fetchChangeStoryVisibility', async (params, { dispatch, getState }) => {
   const { stories, appManager } = getState();
@@ -311,7 +311,7 @@ export const fetchChangeStoryVisibility = createAsyncThunk<
       ...story.storyData,
       [currentLocale]: {
         ...story.storyData[currentLocale],
-        active: params.active
+        is_hidden: params.isHidden
       }
     }
   };
@@ -326,12 +326,12 @@ export const fetchChangeStoryVisibility = createAsyncThunk<
     dispatch(
       storiesSlice.actions.setVisibility({
         id: params.storyId,
-        active: params.active,
+        isHidden: params.isHidden,
         currentLocale
       })
     );
 
-    if (params.active) {
+    if (!params.isHidden) {
       dispatch(
         informSlice.actions.addMessage({
           type: 'success',
