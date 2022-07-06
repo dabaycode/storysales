@@ -15,7 +15,7 @@ const b = block('StoriesTab');
 
 export const StoriesTab: React.FunctionComponent = () => {
   const { appId, groupId } = useParams<{ appId: string; groupId: string }>();
-  useFetchStories(appId);
+  useFetchStories(appId, groupId);
 
   const groupsList = useSelector((store: RootState) => store.groups);
   const storiesGroup = useGroup(groupId);

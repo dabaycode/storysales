@@ -34,7 +34,7 @@ export const EditorStories: React.FC = () => {
 
   const [isBlockFetchStories, setIsBlockFetchStories] = useState(!!Object.values(stories).length);
 
-  useFetchStories(appId, isBlockFetchStories);
+  useFetchStories(appId, groupId, isBlockFetchStories);
 
   useEffect(() => {
     setTimeout(() => {

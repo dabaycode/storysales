@@ -1,2 +1,3 @@
 const SCALE_INDEX = 2.76;
-export const getScalableValue = (value: number): number => Math.round(value * SCALE_INDEX);
+export const getScalableValue = (value: number, index?: number): number =>
+  Math.round(value * (index || SCALE_INDEX));

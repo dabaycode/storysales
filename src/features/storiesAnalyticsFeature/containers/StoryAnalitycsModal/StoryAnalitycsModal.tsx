@@ -8,7 +8,6 @@ import SwiperCore, { Navigation } from 'swiper';
 import { WidgetType } from '@features';
 import { WidgetInitSize } from '@features/stories/consts';
 import { StoryObjectType } from '@features/stories';
-import { Duration } from 'luxon';
 import { useTranslation } from 'react-i18next';
 import { IconSliderArrow } from '@components';
 import { FreshModal } from '@components/fresh';
