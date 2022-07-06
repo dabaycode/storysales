@@ -106,52 +106,52 @@ export const WidgetPositionLimits = {
 
 export const WidgetInitSize = {
   [StoryObjectType.CHOOSE_ANSWER]: {
-    width: getScalableValue(196),
+    width: 196,
     height: 'auto'
   },
   [StoryObjectType.CLICK_ME]: {
-    width: getScalableValue(196),
+    width: 196,
     height: 'auto'
   },
   [StoryObjectType.ELLIPSE]: {
-    width: getScalableValue(90),
-    height: getScalableValue(27)
+    width: 90,
+    height: 27
   },
   [StoryObjectType.EMOJI_REACTION]: {
     width: 'auto',
-    maxWidth: 'getScalableValue(100)%',
-    height: getScalableValue(70)
+    maxWidth: '100%',
+    height: 70
   },
   [StoryObjectType.QUESTION]: {
-    width: getScalableValue(196),
-    height: getScalableValue(90)
+    width: 196,
+    height: 90
   },
   [StoryObjectType.RECTANGLE]: {
-    width: getScalableValue(90),
-    height: getScalableValue(27)
+    width: 90,
+    height: 27
   },
   [StoryObjectType.SLIDER]: {
-    width: getScalableValue(196),
-    height: getScalableValue(100)
+    width: 196,
+    height: 100
   },
   [StoryObjectType.SWIPE_UP]: {
-    width: getScalableValue(100),
+    width: 100,
     height: 'auto'
   },
   [StoryObjectType.TALK_ABOUT]: {
-    width: getScalableValue(196),
+    width: 196,
     height: 'auto'
   },
   [StoryObjectType.TEXT]: {
-    width: getScalableValue(90),
+    width: 90,
     height: 'auto'
   },
   [StoryObjectType.TIMER]: {
-    width: getScalableValue(196),
+    width: 196,
     height: 'auto'
   },
   [StoryObjectType.GIPHY]: {
-    width: getScalableValue(100),
-    height: getScalableValue(100)
+    width: 100,
+    height: 100
   }
 };
