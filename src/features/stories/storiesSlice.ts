@@ -511,6 +511,7 @@ export const fetchUpdateStoryStatus = createAsyncThunk<
             text: i18n.t('notification.stories.published')
           })
         );
+
         break;
       case StoryStatus.DRAFT:
         dispatch(

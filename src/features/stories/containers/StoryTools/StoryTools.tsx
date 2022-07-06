@@ -18,6 +18,7 @@ import { informSlice } from '@features/inform';
 import { onUploadProgress } from '@features/inform/utils';
 import { useTranslation } from 'react-i18next';
 import { useIsDefaultLanguageChoosen } from '@features/stories/hooks';
+import { useGroupPublish } from '@features/groups/hooks';
 import { Icon } from '@components';
 import './StoryTools.scss';
 import { SettingsButton } from '../../editorSettings/components/SettingsButton/SettingsButton';
@@ -43,6 +44,8 @@ const StoryTools: React.FunctionComponent = () => {
   }));
 
   const { t } = useTranslation();
+
+  useGroupPublish(appId, groupId);
 
   const handleChangeBackground = (background: BackgroundBlob | BackgroundType): void => {
     if (background.type === 'video' || background.type === 'image') {

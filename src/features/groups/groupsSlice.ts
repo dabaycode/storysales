@@ -101,7 +101,7 @@ export const fetchCreateGroup = createAsyncThunk(
           fileId: data.data.file_id,
           startDate: data.data.start_time,
           endDate: data.data.end_time,
-          active: true,
+          active: false,
           groupData: {
             title: data.data.title,
             image: data.data.image
@@ -132,6 +132,54 @@ export const fetchDeleteGroup = createAsyncThunk(
           text: i18n.t('notification.groups.deleteError')
         })
       );
+    }
+  }
+);
+
+export const fetchChangeGroupActivity = createAsyncThunk(
+  'groups/fetchChangeGroupActivity',
+  async (params: { groupId: string; appId: string; active: boolean }, { dispatch, getState }) => {
+    const state = getState() as any;
+    const currentLocale = state.appManager.currentLocale;
+    const currentGroup = state.groups.groups.find(
+      (item: StoriesGroup) => item.id === params.groupId
+    );
+
+    if (currentGroup) {
+      const reqParams = { ...currentGroup, active: params.active };
+
+      reqParams.title = currentGroup.groupData.title;
+      reqParams.image = currentGroup.groupData.image;
+      reqParams.groupId = currentGroup.id;
+      reqParams.startTime = currentGroup.startDate;
+      reqParams.endTime = currentGroup.endDate;
+      reqParams.appId = params.appId;
+
+      const { data } = await API.groups.update(reqParams);
+
+      if (data.data && !data.error) {
+        dispatch(
+          groupsSlice.actions.update({
+            id: data.data.id,
+            title: data.data.title[currentLocale],
+            image: data.data.image_url[currentLocale],
+            startDate: data.data.start_time,
+            endDate: data.data.end_time,
+            active: data.data.active,
+            groupData: {
+              title: data.data.title,
+              image: data.data.image_url
+            }
+          })
+        );
+      } else {
+        dispatch(
+          informSlice.actions.addMessage({
+            type: 'error',
+            text: i18n.t('notification.groups.updateError')
+          })
+        );
+      }
     }
   }
 );
