@@ -9,6 +9,7 @@ import Skeleton from 'react-loading-skeleton';
 import { Story, StoryStatus } from '@features/stories/types';
 import { useTranslation } from 'react-i18next';
 import { useIsDefaultLanguageChoosen } from '@features/stories/hooks';
+import { useGroupPublish } from '@features/groups/hooks';
 import { StoryCardMessage } from '@features/stories/components';
 import { Icon } from '@components';
 import AddStory from '../AddStory/AddStory';
@@ -32,13 +33,16 @@ const MOCK_STYLE = {
 export const DashboardStories: React.FunctionComponent<PropsType> = ({ isLoading }) => {
   const { appId, groupId } = useParams<{ appId: string; groupId: string }>();
 
+  useGroupPublish(appId, groupId);
+
   const dispatch = useAppDispatch();
   const app = useSelector((store: RootState) => store.appManager);
   const stories = useSelector((store: RootState) => store.stories.stories);
   const filter = useSelector((state: RootState) => state.stories.filter);
   const onDefaultLocale = useIsDefaultLanguageChoosen();
+  const storiesArray = Object.values(stories);
 
-  const positionsValues = Object.values(stories).map((story: Story, index) => ({
+  const positionsValues = storiesArray.map((story: Story, index) => ({
     value: index + 1,
     title: `#${index + 1}`
   }));
