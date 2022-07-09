@@ -1,4 +1,4 @@
-const fontFamilies = ['Roboto', 'Arial', 'Calibri', 'Impact', 'Lobster'].map((i) => ({
+const fontFamilies = ['Roboto'].map((i) => ({
   id: i,
   label: i
 }));

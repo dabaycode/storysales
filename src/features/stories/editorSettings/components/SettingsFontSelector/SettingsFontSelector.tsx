@@ -1,8 +1,8 @@
-import React, { useEffect, useMemo, useRef } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import block from 'bem-cn';
 import SimpleBar from 'simplebar-react';
 import './SettingsFontSelector.scss';
-import { fetchInstallFont, storiesSlice } from '@features';
+import { fetchInstallFont, storiesSlice, fontsSlice } from '@features';
 import { RootState, useAppDispatch } from '@store';
 import { useSelector } from 'react-redux';
 import { FONT_FAMILIES } from '@features/stories/editorSettings/constants';
@@ -78,6 +78,7 @@ export const SettingsFontSelector: React.FC<Props> = (props) => {
 
   const handleSelect = (newValue: string) => () => {
     onChange(newValue);
+    dispatch(fontsSlice.actions.setRecentFont(newValue));
   };
 
   const handleInstallFont = (font: GoogleFont) => () => {
@@ -85,6 +86,7 @@ export const SettingsFontSelector: React.FC<Props> = (props) => {
       dispatch(fetchInstallFont(font));
     }
     onChange(font.family);
+    dispatch(fontsSlice.actions.setRecentFont(font.family));
   };
 
   const handleFocus = () => {
@@ -98,16 +100,17 @@ export const SettingsFontSelector: React.FC<Props> = (props) => {
   const { t } = useTranslation();
 
   const menuRef = useRef<HTMLDivElement>(null);
+  const menuBounding = menuRef.current ? menuRef.current.getBoundingClientRect() : undefined;
 
-  const getMenuOffsetTop = () => {
+  const [offsetTop, setOffsetTop] = useState(0);
+
+  useEffect(() => {
     const HEADER_SIZE_PX = 80;
 
-    if (menuRef.current) {
-      return menuRef.current.getBoundingClientRect().y - HEADER_SIZE_PX;
+    if (menuRef.current && menuBounding && menuBounding.y && !offsetTop) {
+      setOffsetTop(menuRef.current.getBoundingClientRect().y - HEADER_SIZE_PX);
     }
-
-    return 0;
-  };
+  }, [menuBounding]);
 
   return (
     <div className={b()} ref={ref}>
@@ -118,7 +121,9 @@ export const SettingsFontSelector: React.FC<Props> = (props) => {
       <div
         className={b('menu', { open: isVisible })}
         ref={menuRef}
-        style={{ top: `-${getMenuOffsetTop()}px` }}
+        style={{
+          top: `-${offsetTop}px`
+        }}
       >
         <input
           className={b('input')}
@@ -133,6 +138,19 @@ export const SettingsFontSelector: React.FC<Props> = (props) => {
           <div className={b('list')}>
             <SimpleBar style={{ maxHeight: 130 }}>
               <div className={b('scrollList')}>
+                {installedFonts
+                  .map((font, index) => (
+                    <button
+                      className={b('option', { current: font.family === value })}
+                      key={font.family}
+                      style={{ fontFamily: font.family }}
+                      onClick={handleSelect(font.family)}
+                    >
+                      {font.family}
+                      {font.family === value && <CheckIcon />}
+                    </button>
+                  ))
+                  .reverse()}
                 {FONT_FAMILIES.map((font) => (
                   <button
                     className={b('option', { current: font.value === value })}
@@ -142,17 +160,6 @@ export const SettingsFontSelector: React.FC<Props> = (props) => {
                   >
                     {font.value}
                     {font.value === value && <CheckIcon />}
-                  </button>
-                ))}
-                {installedFonts.map((font, index) => (
-                  <button
-                    className={b('option', { current: font.family === value })}
-                    key={font.family}
-                    style={{ fontFamily: font.family }}
-                    onClick={handleSelect(font.family)}
-                  >
-                    {font.family}
-                    {font.family === value && <CheckIcon />}
                   </button>
                 ))}
               </div>

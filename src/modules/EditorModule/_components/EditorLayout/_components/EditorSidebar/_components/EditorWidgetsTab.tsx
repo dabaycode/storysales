@@ -8,10 +8,11 @@ import {
   TalkAboutWidgetControl,
   ChooseAnswerControl
 } from '@modules';
-import { useAppDispatch } from '@store';
+import { RootState, useAppDispatch } from '@store';
 import { storiesSlice, StoryObjectType, WidgetType, getScalableValue } from '@features';
 import StoryWidgetFactory from '@features/stories/utils/StoryWidgetFactory';
 import { useTranslation } from 'react-i18next';
+import { useSelector } from 'react-redux';
 import { EmojiReactionWidgetControl } from '../../../../../widgets/EmojiReactionWidget';
 import { WidgetItem, WidgetList } from './WidgetList/WidgetList';
 
@@ -21,26 +22,31 @@ export const EditorWidgetsTab = () => {
   const dispatch = useAppDispatch();
 
   const { t } = useTranslation();
+  const recentFont = useSelector((store: RootState) => store.fonts).recentFont;
 
   const createObject = (type: StoryObjectType, position: Partial<WidgetType['position']>) => (
     e: React.MouseEvent<HTMLButtonElement>
   ) => {
     dispatch(
       storiesSlice.actions.addStoryWidget(
-        storyWidgetFactory.makeWithPosition(type, {
-          rotate: 0,
-          x: getScalableValue(100),
-          y: getScalableValue(100),
-          center: {
-            x: getScalableValue(150),
-            y: getScalableValue(150)
+        storyWidgetFactory.makeWithPosition(
+          type,
+          {
+            rotate: 0,
+            x: getScalableValue(100),
+            y: getScalableValue(100),
+            center: {
+              x: getScalableValue(150),
+              y: getScalableValue(150)
+            },
+            width: getScalableValue(100),
+            height: getScalableValue(100),
+            realWidth: getScalableValue(100),
+            realHeight: getScalableValue(100),
+            ...position
           },
-          width: getScalableValue(100),
-          height: getScalableValue(100),
-          realWidth: getScalableValue(100),
-          realHeight: getScalableValue(100),
-          ...position
-        })
+          recentFont
+        )
       )
     );
     e.currentTarget.blur();

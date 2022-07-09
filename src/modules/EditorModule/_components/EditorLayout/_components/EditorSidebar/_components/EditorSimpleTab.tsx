@@ -1,6 +1,6 @@
 import React from 'react';
 import { EllipseIcon, ImageIcon, ReadOnlyWidgetControl, RectangleIcon, TextIcon } from '@modules';
-import { useAppDispatch } from '@store';
+import { RootState, useAppDispatch } from '@store';
 import {
   BackgroundBlob,
   fetchUpdateStoryWidgetBackground,
@@ -13,6 +13,7 @@ import { useTranslation } from 'react-i18next';
 import { ImageLoaderWrapper } from '@modules/EditorModule/widgets';
 import { nanoid } from 'nanoid';
 import { onUploadProgress } from '@features/inform/utils';
+import { useSelector } from 'react-redux';
 import StoryWidgetFactory from '../../../../../../../features/stories/utils/StoryWidgetFactory';
 import { WidgetItem, WidgetList } from './WidgetList/WidgetList';
 
@@ -22,6 +23,7 @@ export const EditorSimpleTab = () => {
   const dispatch = useAppDispatch();
 
   const { t } = useTranslation();
+  const recentFont = useSelector((store: RootState) => store.fonts).recentFont;
 
   const createObject = (type: StoryObjectType) => (e: React.MouseEvent<HTMLButtonElement>) => {
     dispatch(storiesSlice.actions.addStoryWidget(storyWidgetFactory.make(type)));
@@ -29,23 +31,25 @@ export const EditorSimpleTab = () => {
   };
 
   const createText = (e: React.MouseEvent<HTMLButtonElement>) => {
-    dispatch(
-      storiesSlice.actions.addStoryWidget(
-        storyWidgetFactory.makeWithPosition(StoryObjectType.TEXT, {
-          x: getScalableValue(140),
-          y: getScalableValue(85),
-          width: getScalableValue(90),
-          height: getScalableValue(27),
-          center: {
-            x: getScalableValue(185),
-            y: getScalableValue(98.5)
-          },
-          realWidth: getScalableValue(90),
-          realHeight: getScalableValue(27),
-          rotate: 0
-        })
-      )
+    const textParams = storyWidgetFactory.makeWithPosition(
+      StoryObjectType.TEXT,
+      {
+        x: getScalableValue(140),
+        y: getScalableValue(85),
+        width: getScalableValue(90),
+        height: getScalableValue(27),
+        center: {
+          x: getScalableValue(185),
+          y: getScalableValue(98.5)
+        },
+        realWidth: getScalableValue(90),
+        realHeight: getScalableValue(27),
+        rotate: 0
+      },
+      recentFont
     );
+
+    dispatch(storiesSlice.actions.addStoryWidget(textParams));
     e.currentTarget.blur();
   };
 

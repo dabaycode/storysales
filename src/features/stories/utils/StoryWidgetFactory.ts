@@ -30,9 +30,9 @@ class StoryWidgetFactory {
     correct: 'A'
   });
 
-  protected [StoryObjectType.CLICK_ME] = (): ClickMeWidgetParamsType => ({
+  protected [StoryObjectType.CLICK_ME] = (font?: string): ClickMeWidgetParamsType => ({
     text: i18n.t('editor.widgets.clickMe'),
-    fontFamily: 'Roboto',
+    fontFamily: font ?? 'Roboto',
     fontSize: getScalableValue(16),
     iconSize: getScalableValue(18),
     color: { type: 'color', value: '#ffffff' },
@@ -95,9 +95,9 @@ class StoryWidgetFactory {
     color: 'white'
   });
 
-  protected [StoryObjectType.SWIPE_UP] = (): SwipeUpWidgetParamsType => ({
+  protected [StoryObjectType.SWIPE_UP] = (font?: string): SwipeUpWidgetParamsType => ({
     text: i18n.t('editor.widgets.swipeUp'),
-    fontFamily: 'Roboto',
+    fontFamily: font ?? 'Roboto',
     fontSize: getScalableValue(14),
     iconSize: getScalableValue(18),
     color: { type: 'color', value: '#000000' },
@@ -115,9 +115,9 @@ class StoryWidgetFactory {
     color: 'white'
   });
 
-  protected [StoryObjectType.TEXT] = (): TextWidgetParamsType => ({
+  protected [StoryObjectType.TEXT] = (font?: string): TextWidgetParamsType => ({
     text: i18n.t('editor.widgets.yourText'),
-    fontFamily: 'Roboto',
+    fontFamily: font ?? 'Roboto',
     fontSize: getScalableValue(16),
     fontParams: { style: 'normal', weight: 400 },
     align: 'left',
@@ -141,19 +141,19 @@ class StoryWidgetFactory {
     borderRadius: 0
   });
 
-  public getDefaultParams(type: StoryObjectType): WidgetType['content'] {
+  public getDefaultParams(type: StoryObjectType, font?: string): WidgetType['content'] {
     switch (type) {
       case StoryObjectType.TIMER:
         return { type: StoryObjectType.TIMER, params: this[StoryObjectType.TIMER]() };
       case StoryObjectType.TEXT:
-        return { type: StoryObjectType.TEXT, params: this[StoryObjectType.TEXT]() };
+        return { type: StoryObjectType.TEXT, params: this[StoryObjectType.TEXT](font) };
       case StoryObjectType.TALK_ABOUT:
         return {
           type: StoryObjectType.TALK_ABOUT,
           params: this[StoryObjectType.TALK_ABOUT]()
         };
       case StoryObjectType.SWIPE_UP:
-        return { type: StoryObjectType.SWIPE_UP, params: this[StoryObjectType.SWIPE_UP]() };
+        return { type: StoryObjectType.SWIPE_UP, params: this[StoryObjectType.SWIPE_UP](font) };
       case StoryObjectType.SLIDER:
         return { type: StoryObjectType.SLIDER, params: this[StoryObjectType.SLIDER]() };
       case StoryObjectType.RECTANGLE:
@@ -170,7 +170,7 @@ class StoryWidgetFactory {
       case StoryObjectType.ELLIPSE:
         return { type: StoryObjectType.ELLIPSE, params: this[StoryObjectType.ELLIPSE]() };
       case StoryObjectType.CLICK_ME:
-        return { type: StoryObjectType.CLICK_ME, params: this[StoryObjectType.CLICK_ME]() };
+        return { type: StoryObjectType.CLICK_ME, params: this[StoryObjectType.CLICK_ME](font) };
       case StoryObjectType.CHOOSE_ANSWER:
         return {
           type: StoryObjectType.CHOOSE_ANSWER,
@@ -197,12 +197,16 @@ class StoryWidgetFactory {
     });
   }
 
-  public makeWithPosition(type: StoryObjectType, position: WidgetType['position']): WidgetType {
+  public makeWithPosition(
+    type: StoryObjectType,
+    position: WidgetType['position'],
+    font?: string
+  ): WidgetType {
     return {
       id: `W${nanoid()}`,
       position,
       positionLimits: WidgetPositionLimits[type],
-      content: this.getDefaultParams(type)
+      content: this.getDefaultParams(type, font)
     };
   }
 }
