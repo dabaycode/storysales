@@ -8,13 +8,15 @@ interface State {
   googleFonts: GoogleFont[];
   status: string;
   appId: string | null;
+  recentFont?: string;
 }
 
 const initialState: State = {
   fonts: [],
   googleFonts: [],
   appId: null,
-  status: 'idle'
+  status: 'idle',
+  recentFont: undefined
 };
 
 export const fontsSlice = createSlice({
@@ -36,6 +38,9 @@ export const fontsSlice = createSlice({
     },
     installFont(state, action: PayloadAction<GoogleFont>) {
       state.fonts.push(action.payload);
+    },
+    setRecentFont(state, action: PayloadAction<string>) {
+      state.recentFont = action.payload;
     }
   }
 });
