@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React, { useCallback, useEffect, useState } from 'react';
 import block from 'bem-cn';
 import hexOpacity from 'hex-opacity';
 import './GradientPicker.scss';
@@ -8,19 +8,30 @@ const b = block('GradientPicker');
 
 interface Props {
   gradient: string[];
+  isOpen?: boolean;
   onChange(gradient: string[]): void;
 }
 
-const GradientPicker: React.FunctionComponent<Props> = (props) => {
-  const { gradient, onChange } = props;
-  const [currentColor, setCurrentColor] = React.useState<'first' | 'second'>('first');
-  const [gradientState, setGradient] = React.useState({
+const GradientPicker: React.FC<Props> = (props) => {
+  const { gradient, isOpen, onChange } = props;
+  const [currentColor, setCurrentColor] = useState<'first' | 'second'>('first');
+  const [gradientState, setGradient] = useState({
     first: gradient[0],
     second: gradient[1],
     changed: false
   });
 
-  const handleChangeColor = React.useCallback(
+  useEffect(() => {
+    if (isOpen) {
+      setGradient({
+        first: gradient[0],
+        second: gradient[1],
+        changed: false
+      });
+    }
+  }, [isOpen]);
+
+  const handleChangeColor = useCallback(
     (colorParams) => {
       setGradient({
         ...gradientState,
@@ -31,7 +42,7 @@ const GradientPicker: React.FunctionComponent<Props> = (props) => {
     [gradientState, currentColor]
   );
 
-  const handleChangeTwoColors = React.useCallback((colorParams: Array<string>) => {
+  const handleChangeTwoColors = useCallback((colorParams: Array<string>) => {
     setGradient({
       first: colorParams[0],
       second: colorParams[1],
@@ -43,8 +54,7 @@ const GradientPicker: React.FunctionComponent<Props> = (props) => {
     if (gradientState.changed) {
       onChange([gradientState.first, gradientState.second]);
     }
-    /* eslint-disable-next-line react-hooks/exhaustive-deps */
-  }, [gradientState]);
+  }, [gradientState, onChange]);
 
   return (
     <div className={b()}>

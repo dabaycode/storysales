@@ -5,6 +5,7 @@ import { Color, ColorChangeHandler, ColorResult, CustomPicker } from 'react-colo
 import { roundToPercent } from '@modules/EditorModule/utils';
 import SimpleBar from 'simplebar-react';
 import _ from 'lodash';
+import { useTranslation } from 'react-i18next';
 import { Icon } from '@components';
 import { ColorExample } from '../ColorExample/ColorExample';
 import { ColorExampleGradient } from '../ColorExampleGradient/ColorExampleGradient';
@@ -111,6 +112,8 @@ export const Picker = CustomPicker<Props>((props) => {
     mode: 'hex',
     index: 0
   });
+
+  const { t } = useTranslation();
 
   const [colorsState, setColorsState] = useState({
     hsl: props.hsl,
@@ -238,7 +241,7 @@ export const Picker = CustomPicker<Props>((props) => {
       </div>
 
       <div className={b('colors')}>
-        <p className={b('colorsTitle')}>Colors</p>
+        <p className={b('colorsTitle')}> {t('editor.colors')}</p>
         <div className={b('colorsWrapper')}>
           <SimpleBar
             classNames={{
