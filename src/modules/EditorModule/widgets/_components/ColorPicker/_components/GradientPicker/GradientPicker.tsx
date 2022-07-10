@@ -54,7 +54,7 @@ const GradientPicker: React.FC<Props> = (props) => {
     if (gradientState.changed) {
       onChange([gradientState.first, gradientState.second]);
     }
-  }, [gradientState, onChange]);
+  }, [gradientState]);
 
   return (
     <div className={b()}>
