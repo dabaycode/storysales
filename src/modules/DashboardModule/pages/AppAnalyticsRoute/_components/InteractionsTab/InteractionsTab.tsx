@@ -75,13 +75,9 @@ export const InteractionsTab = () => {
     <div className={b()}>
       {appLoadStatus === 'pending' || groupStatus === 'pending' ? (
         <div className={b('controls')}>
-          <Skeleton height={48} style={{ borderRadius: 12, marginRight: 12 }} width={133} />
-
-          <Skeleton height={48} style={{ borderRadius: 12, marginRight: 12 }} width={133} />
-
-          <Skeleton height={48} style={{ borderRadius: 12, marginRight: 12 }} width={133} />
-
-          <Skeleton height={48} style={{ borderRadius: 12, marginRight: 12 }} width={133} />
+          {Array.from(Array(4)).map(() => (
+            <Skeleton height={48} style={{ borderRadius: 12, marginRight: 12 }} width={133} />
+          ))}
         </div>
       ) : (
         <>
@@ -108,21 +104,11 @@ export const InteractionsTab = () => {
 
       {loadStatus === 'pending' ? (
         <div className={b('stories')}>
-          <div className={cn(d('storyItem').toString(), b('storyItem').toString())}>
-            <Skeleton height={416} style={{ borderRadius: 12 }} width={234} />
-          </div>
-
-          <div className={cn(d('storyItem').toString(), b('storyItem').toString())}>
-            <Skeleton height={416} style={{ borderRadius: 12 }} width={234} />
-          </div>
-
-          <div className={cn(d('storyItem').toString(), b('storyItem').toString())}>
-            <Skeleton height={416} style={{ borderRadius: 12 }} width={234} />
-          </div>
-
-          <div className={cn(d('storyItem').toString(), b('storyItem').toString())}>
-            <Skeleton height={416} style={{ borderRadius: 12 }} width={234} />
-          </div>
+          {Array.from(Array(4)).map(() => (
+            <div className={cn(d('storyItem').toString(), b('storyItem').toString())}>
+              <Skeleton height={416} style={{ borderRadius: 12 }} width={234} />
+            </div>
+          ))}
         </div>
       ) : (
         <>
