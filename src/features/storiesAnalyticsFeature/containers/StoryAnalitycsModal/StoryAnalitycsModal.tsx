@@ -36,7 +36,7 @@ const STAT_WIGETS_TYPES = [
 ];
 
 export const StoryAnalitycsModal: React.FunctionComponent<Props> = (props) => {
-  const { isOpen, loadStatus, onClose } = props;
+  const { isOpen, onClose } = props;
 
   const storyData = useSelector((store: RootState) => store.storiesAnalyticsGroup.currentStory);
 
