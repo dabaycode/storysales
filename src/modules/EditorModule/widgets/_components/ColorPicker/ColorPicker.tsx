@@ -1,4 +1,4 @@
-import React, { memo, useEffect, useCallback } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import block from 'bem-cn';
 import { ColorChangeHandler } from 'react-color';
 import hexOpacity from 'hex-opacity';
@@ -45,130 +45,140 @@ export const ImageIcon = ({ color }: { color?: string }) => (
   </svg>
 );
 
-export const ColorPicker = memo(
-  ({ onChange, value, onlyColor, light, withoutImage, withVideo }: PropsType) => {
-    const dispatch = useAppDispatch();
-    const [currentTab, setTab] = React.useState(value.type);
+export const ColorPicker = ({
+  onChange,
+  value,
+  onlyColor,
+  light,
+  withoutImage,
+  withVideo
+}: PropsType) => {
+  const dispatch = useAppDispatch();
+  const [currentTab, setTab] = useState(value.type);
 
-    const { ref, isVisible, setIsVisible } = useVisible(false);
+  const { ref, isVisible, setIsVisible } = useVisible(false);
 
-    const handleToggle = () => {
-      setIsVisible(!isVisible);
-    };
+  useEffect(() => {
+    setTab(value.type);
+  }, [value.type]);
 
-    useEffect(() => {
-      dispatch(storiesSlice.actions.setIsPickerOpen(isVisible));
-    }, [isVisible, dispatch]);
+  const handleToggle = () => {
+    setIsVisible(!isVisible);
+  };
 
-    const handleChangeColor: ColorChangeHandler = (params) => {
-      onChange({
-        type: 'color',
-        value: hexOpacity.create(params.hex, params.rgb.a)
-      });
-    };
+  useEffect(() => {
+    dispatch(storiesSlice.actions.setIsPickerOpen(isVisible));
+  }, [isVisible, dispatch]);
 
-    const handleChangeGradient = (gradient: GradientValue['value']) => {
-      onChange({ type: 'gradient', value: gradient });
-    };
+  const handleChangeColor: ColorChangeHandler = (params) => {
+    onChange({
+      type: 'color',
+      value: hexOpacity.create(params.hex, params.rgb.a)
+    });
+  };
 
-    const handleChangeImage = (image: BackgroundBlob['value']) => {
-      onChange({ type: 'image', value: image });
-    };
+  const handleChangeGradient = (gradient: GradientValue['value']) => {
+    onChange({ type: 'gradient', value: gradient });
+  };
 
-    const handleChangeVideo = (video: BackgroundBlob['value']) => {
-      onChange({ type: 'video', value: video });
-    };
+  const handleChangeImage = (image: BackgroundBlob['value']) => {
+    onChange({ type: 'image', value: image });
+  };
 
-    const handleChangeFile = (type: 'image' | 'video', file: any) => {
-      switch (type) {
-        case 'image':
-          handleChangeImage(file);
-          break;
-        case 'video':
-          handleChangeVideo(file);
-          break;
-      }
-    };
+  const handleChangeVideo = (video: BackgroundBlob['value']) => {
+    onChange({ type: 'video', value: video });
+  };
 
-    const renderBackgroundMiniature = useCallback(() => {
-      switch (value.type) {
-        case 'image':
-          return 'Image';
-        case 'gradient':
-          return 'Gradient';
-        case 'video':
-          return 'Video';
-        default:
-          return renderColorFromRgba(value.value).toUpperCase();
-      }
-    }, [value]);
+  const handleChangeFile = (type: 'image' | 'video', file: any) => {
+    switch (type) {
+      case 'image':
+        handleChangeImage(file);
+        break;
+      case 'video':
+        handleChangeVideo(file);
+        break;
+    }
+  };
 
-    return (
-      <div className={b()}>
-        <button className={b('button', { light })} onClick={handleToggle}>
-          <span
-            className={b('color')}
-            style={{
-              background: renderBackgroundStyles(value)
-            }}
-          />
-          {renderBackgroundMiniature()}
-        </button>
-        <div className={b('dropdown', { open: isVisible })} ref={ref}>
-          {!onlyColor && (
-            <div className={b('header')}>
+  const renderBackgroundMiniature = useCallback(() => {
+    switch (value.type) {
+      case 'image':
+        return 'Image';
+      case 'gradient':
+        return 'Gradient';
+      case 'video':
+        return 'Video';
+      default:
+        return renderColorFromRgba(value.value).toUpperCase();
+    }
+  }, [value]);
+
+  return (
+    <div className={b()}>
+      <button className={b('button', { light })} onClick={handleToggle}>
+        <span
+          className={b('color')}
+          style={{
+            background: renderBackgroundStyles(value)
+          }}
+        />
+        {renderBackgroundMiniature()}
+      </button>
+      <div className={b('dropdown', { open: isVisible })} ref={ref}>
+        {!onlyColor && (
+          <div className={b('header')}>
+            <button
+              className={b('tabControl', {
+                current: currentTab === 'color',
+                type: 'color'
+              })}
+              onClick={() => setTab('color')}
+            >
+              .
+            </button>
+            <button
+              className={b('tabControl', {
+                current: currentTab === 'gradient',
+                type: 'gradient'
+              })}
+              onClick={() => setTab('gradient')}
+            >
+              .
+            </button>
+            {!withoutImage && (
               <button
-                className={b('tabControl', {
-                  current: currentTab === 'color',
-                  type: 'color'
-                })}
-                onClick={() => setTab('color')}
+                className={b('tabControl', { current: currentTab === 'image', type: 'image' })}
+                onClick={() => setTab('image')}
               >
-                .
+                <ImageIcon color={currentTab === 'image' ? '#FF00D0' : '#474764'} />
               </button>
-              <button
-                className={b('tabControl', {
-                  current: currentTab === 'gradient',
-                  type: 'gradient'
-                })}
-                onClick={() => setTab('gradient')}
-              >
-                .
-              </button>
-              {!withoutImage && (
-                <button
-                  className={b('tabControl', { current: currentTab === 'image', type: 'image' })}
-                  onClick={() => setTab('image')}
-                >
-                  <ImageIcon color={currentTab === 'image' ? '#FF00D0' : '#474764'} />
-                </button>
-              )}
-            </div>
-          )}
-          <div className={b('tabs')}>
-            <div className={b('tab', { current: currentTab === 'color' })}>
-              <Picker
-                color={value.type === 'color' ? value.value : '#FFFFFF'}
-                type="color"
-                onChange={handleChangeColor}
-              />
-            </div>
-            <div className={b('tab', { current: currentTab === 'gradient' })}>
-              <GradientPicker
-                gradient={value.type === 'gradient' ? value.value : ['#FFFFFF', '#000000']}
-                onChange={handleChangeGradient}
-              />
-            </div>
-            <div className={b('tab', { current: currentTab === 'image' })}>
-              <ImageLoader
-                value={value.type === 'image' ? value.value : null}
-                withVideo={withVideo}
-                onLoad={handleChangeFile}
-              />
-            </div>
+            )}
+          </div>
+        )}
+        <div className={b('tabs')}>
+          <div className={b('tab', { current: currentTab === 'color' })}>
+            <Picker
+              color={value.type === 'color' ? value.value : '#FFFFFF'}
+              type="color"
+              onChange={handleChangeColor}
+            />
+          </div>
+          <div className={b('tab', { current: currentTab === 'gradient' })}>
+            <GradientPicker
+              gradient={value.type === 'gradient' ? value.value : ['#FFFFFF', '#000000']}
+              isOpen={currentTab === 'gradient'}
+              onChange={handleChangeGradient}
+            />
+          </div>
+          <div className={b('tab', { current: currentTab === 'image' })}>
+            <ImageLoader
+              value={value.type === 'image' ? value.value : null}
+              withVideo={withVideo}
+              onLoad={handleChangeFile}
+            />
           </div>
         </div>
       </div>
-    );
-  }
-);
+    </div>
+  );
+};

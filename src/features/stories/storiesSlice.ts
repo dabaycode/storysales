@@ -9,6 +9,7 @@ import { StoriesState, Story, BackgroundBlob } from './types';
 const initialState: StoriesState = {
   stories: {},
   editor: {
+    widgetBuffer: null,
     selectedWidget: null,
     changedStories: [],
     selectedStory: 'none',
@@ -31,6 +32,7 @@ export const storiesSlice = createSlice({
     initStories(state, action: PayloadAction<Story[]>) {
       state.stories = action.payload.reduce((a, story) => ({ ...a, [story.id]: story }), {});
       state.editor = {
+        widgetBuffer: null,
         selectedWidget: null,
         changedStories: [],
         selectedStory: action.payload.length ? action.payload[0].id : '',
@@ -123,6 +125,41 @@ export const storiesSlice = createSlice({
 
       state.savingStatus = 'notsaved';
       state.readyToSave = false;
+    },
+    updateWidgetBuffer(state, action: PayloadAction<any>) {
+      state.editor.widgetBuffer = action.payload;
+    },
+    copyWidget(state, action: PayloadAction<{ storyId: string; widgetId: string | null }>) {
+      const selectedStoryId = action.payload.storyId;
+      const selectedWidgetId = action.payload.widgetId;
+
+      if (!selectedWidgetId) {
+        return;
+      }
+
+      const currentWidget = state.stories[selectedStoryId].widgets.find(
+        (widget: any) => widget.id === selectedWidgetId
+      );
+
+      if (currentWidget) {
+        state.editor.widgetBuffer = currentWidget;
+      }
+    },
+    pasteWidgetFromBuffer(state, action: PayloadAction<string>) {
+      const selectedStoryId = action.payload;
+
+      if (state.editor.widgetBuffer) {
+        const newWidget = { ...state.editor.widgetBuffer, id: `W${nanoid()}` };
+
+        state.stories[selectedStoryId].widgets.push(newWidget);
+
+        if (!state.editor.changedStories.some((id) => id === selectedStoryId)) {
+          state.editor.changedStories = [...state.editor.changedStories, selectedStoryId];
+        }
+
+        state.savingStatus = 'notsaved';
+        state.readyToSave = false;
+      }
     },
     addStoryWidget(state, action: PayloadAction<any>) {
       state.stories[state.editor.selectedStory].widgets.push(action.payload);

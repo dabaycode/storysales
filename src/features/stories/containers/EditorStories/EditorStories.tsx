@@ -19,6 +19,9 @@ import './EditorStories.scss';
 
 const b = block('EditorStories');
 
+const CMD_KEY_CODE = 91;
+const CONTROL_KEY_CODE = 17;
+
 export const EditorStories: React.FC = () => {
   const dispatch = useAppDispatch();
   const { appId, groupId } = useParams<{ groupId: string; appId: string }>();
@@ -27,6 +30,7 @@ export const EditorStories: React.FC = () => {
 
   const state = useSelector((store: RootState) => store.stories);
   const stories = useSelector((store: RootState) => store.stories.stories);
+  const selectedWidget = useSelector((store: RootState) => store.stories.editor.selectedWidget);
   const selectedStory = useSelector((store: RootState) => store.stories.editor.selectedStory);
   const appState = useSelector((store: RootState) => store);
   const currentLocale = appState.appManager.currentLocale ?? 'en';
@@ -52,9 +56,29 @@ export const EditorStories: React.FC = () => {
 
   const cardSize = useCardSize();
 
-  const removeWidget = useCallback(
+  const [isControlDown, setIsControlDown] = useState(false);
+
+  const handleKeyDown = useCallback(
     (event: KeyboardEvent) => {
-      if (
+      if (event.keyCode === CMD_KEY_CODE || event.keyCode === CONTROL_KEY_CODE) {
+        setIsControlDown(true);
+      }
+
+      if (isControlDown) {
+        switch (event.code) {
+          case 'KeyC':
+            dispatch(
+              storiesSlice.actions.copyWidget({
+                storyId: selectedStory,
+                widgetId: selectedWidget
+              })
+            );
+            break;
+          case 'KeyV':
+            dispatch(storiesSlice.actions.pasteWidgetFromBuffer(selectedStory));
+            break;
+        }
+      } else if (
         (event.code === 'Backspace' || event.code === 'Delete') &&
         // @ts-ignore
         event.target.localName !== 'input' &&
@@ -64,15 +88,28 @@ export const EditorStories: React.FC = () => {
         dispatch(storiesSlice.actions.removeStoryWidget());
       }
     },
-    [dispatch]
+    [dispatch, isControlDown, selectedStory, selectedWidget]
   );
 
+  const handleKeyUp = useCallback((event: KeyboardEvent) => {
+    if (event.keyCode === CMD_KEY_CODE || event.keyCode === CONTROL_KEY_CODE) {
+      setIsControlDown(false);
+    }
+  }, []);
+
   useEffect(() => {
-    document.addEventListener('keydown', removeWidget);
+    document.addEventListener('keydown', handleKeyDown);
     return () => {
-      document.removeEventListener('keydown', removeWidget);
+      document.removeEventListener('keydown', handleKeyDown);
     };
-  }, [removeWidget]);
+  }, [handleKeyDown]);
+
+  useEffect(() => {
+    document.addEventListener('keyup', handleKeyUp);
+    return () => {
+      document.removeEventListener('keyup', handleKeyUp);
+    };
+  }, [handleKeyUp]);
 
   const handleEditorClick = useCallback(
     (e: any) => {
