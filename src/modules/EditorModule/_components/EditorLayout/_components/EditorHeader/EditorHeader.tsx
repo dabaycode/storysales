@@ -1,4 +1,4 @@
-import React, { useState, useMemo, useEffect } from 'react';
+import React, { useState, useMemo, useEffect, useCallback } from 'react';
 import { useHistory, useParams } from 'react-router-dom';
 import { useSelector } from 'react-redux';
 import block from 'bem-cn';
@@ -43,6 +43,7 @@ export const EditorHeader = () => {
       ),
     [state.editor.changedStories, state.stories]
   );
+  const [redirectToDashboard, setRedirectToDashboard] = useState(false);
 
   const { t } = useTranslation();
 
@@ -52,12 +53,6 @@ export const EditorHeader = () => {
     } else {
       setIsSaveOpen(true);
     }
-  };
-
-  const handleSaveChanges = () => {
-    setIsSaveOpen(false);
-    handleSave();
-    history.push(dashboardURL);
   };
 
   const handlRejectChanges = () => {
@@ -136,6 +131,16 @@ export const EditorHeader = () => {
     preSave();
   };
 
+  const handleSaveChanges = (saveStatus: string) => {
+    setIsSaveOpen(false);
+
+    if (saveStatus === 'notsaved') {
+      handleSave();
+    }
+
+    setRedirectToDashboard(true);
+  };
+
   const handleClosePreviewModal = () => {
     setIsPreviewOpen(false);
   };
@@ -149,8 +154,20 @@ export const EditorHeader = () => {
           stories: changedStories
         })
       );
+
+      if (redirectToDashboard) {
+        history.push(dashboardURL);
+      }
     }
-  }, [appId, dispatch, groupId, state.readyToSave, state.stories, changedStories]);
+  }, [
+    appId,
+    dispatch,
+    groupId,
+    state.readyToSave,
+    state.stories,
+    changedStories,
+    redirectToDashboard
+  ]);
 
   return (
     <>
@@ -215,7 +232,7 @@ export const EditorHeader = () => {
       </div>
       <SaveChangesModal
         handlRejectChanges={handlRejectChanges}
-        handleSaveChanges={handleSaveChanges}
+        handleSaveChanges={() => handleSaveChanges(state.savingStatus)}
         isOpen={isSaveOpen}
         onClose={handleCloseSaveModal}
       />

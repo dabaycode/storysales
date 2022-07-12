@@ -64,7 +64,9 @@ export const EditorStories: React.FC = () => {
         setIsControlDown(true);
       }
 
-      if (isControlDown) {
+      const activeElement = document.activeElement?.tagName;
+
+      if (isControlDown && (activeElement === 'BODY' || activeElement === 'DIV')) {
         switch (event.code) {
           case 'KeyC':
             dispatch(
