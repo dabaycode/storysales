@@ -201,7 +201,10 @@ export const storiesSlice = createSlice({
         state.editor.changedStories = [...state.editor.changedStories, state.editor.selectedStory];
       }
 
-      state.savingStatus = 'notsaved';
+      if (state.savingStatus !== 'saving') {
+        state.savingStatus = 'notsaved';
+      }
+
       state.readyToSave = false;
     },
     updateStoryWidgetContentParams(

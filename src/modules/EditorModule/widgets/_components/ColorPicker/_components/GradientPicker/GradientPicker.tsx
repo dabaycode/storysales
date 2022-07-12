@@ -2,6 +2,8 @@ import React, { useCallback, useEffect, useState } from 'react';
 import block from 'bem-cn';
 import hexOpacity from 'hex-opacity';
 import './GradientPicker.scss';
+import { useSelector } from 'react-redux';
+import { RootState } from '@store';
 import { Picker } from '../Picker/Picker';
 
 const b = block('GradientPicker');
@@ -20,6 +22,7 @@ const GradientPicker: React.FC<Props> = (props) => {
     second: gradient[1],
     changed: false
   });
+  const selectedStoryId = useSelector((store: RootState) => store.stories.editor.selectedStory);
 
   useEffect(() => {
     if (isOpen) {
@@ -29,7 +32,7 @@ const GradientPicker: React.FC<Props> = (props) => {
         changed: false
       });
     }
-  }, [isOpen]);
+  }, [isOpen, selectedStoryId]);
 
   const handleChangeColor = useCallback(
     (colorParams) => {

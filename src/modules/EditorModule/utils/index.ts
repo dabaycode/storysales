@@ -174,6 +174,9 @@ export const getFontLink = (fonts: GoogleFont[]) => {
   return null;
 };
 
+export const utf2Html = (str: any) =>
+  [...str].map((char) => (char.codePointAt() > 127 ? `&#${char.codePointAt()};` : char)).join('');
+
 export const getTextWidgetLayout = (
   widgetType: string,
   position: any,
