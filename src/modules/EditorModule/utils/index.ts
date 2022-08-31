@@ -43,7 +43,7 @@ export const renderBackgroundStyles = (background: BackgroundType, opacity?: num
     case 'gradient':
       return `linear-gradient(180deg, ${background.value[0]} 0%, ${background.value[1]} 100%)`;
     case 'image':
-      return `url('${background.value}') center / cover`;
+      return `url('${background.value}') center / cover no-repeat`;
     default:
       return 'transparent';
   }
