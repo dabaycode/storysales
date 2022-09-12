@@ -1,7 +1,7 @@
-import React, { useCallback, useEffect, useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import block from 'bem-cn';
-import { Alpha, Hue, Saturation, EditableInput } from 'react-color/lib/components/common';
-import { Color, ColorChangeHandler, ColorResult, CustomPicker } from 'react-color';
+import { Alpha, Hue, Saturation } from 'react-color/lib/components/common';
+import { ColorResult, CustomPicker } from 'react-color';
 import { roundToPercent } from '@modules/EditorModule/utils';
 import SimpleBar from 'simplebar-react';
 import _ from 'lodash';
