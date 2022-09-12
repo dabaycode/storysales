@@ -12,7 +12,6 @@ interface Props extends WidgetType {
   isSelected: boolean;
 }
 
-const PADDING = { left: 16, top: 16, right: 16, bottom: 16 };
 const RENDER_DIRECTIONS = ['nw', 'n', 'ne', 'w', 'e', 'sw', 's', 'se'];
 
 const WidgetFactory = (props: Props) => {
