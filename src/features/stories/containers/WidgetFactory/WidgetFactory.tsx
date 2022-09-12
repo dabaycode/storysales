@@ -172,7 +172,7 @@ const WidgetFactory = (props: Props) => {
         draggable
         keepRatio={positionLimits.keepRatio}
         origin={false}
-        padding={PADDING}
+        padding={undefined}
         ref={moveableRef}
         renderDirections={RENDER_DIRECTIONS}
         resizable
