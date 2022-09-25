@@ -11,7 +11,7 @@ import { StoryObjectType } from '@features/stories';
 import { useTranslation } from 'react-i18next';
 import { IconSliderArrow } from '@components';
 import { FreshModal } from '@components/fresh';
-import { shortEnglishHumanizer } from '@utils';
+import { makeWidgetsUsual, shortEnglishHumanizer } from '@utils';
 import './StoryAnalitycsModal.scss';
 import 'swiper/swiper.scss';
 
@@ -54,7 +54,7 @@ export const StoryAnalitycsModal: React.FunctionComponent<Props> = (props) => {
         STAT_WIGETS_TYPES.find((type) => type === widget.content.type)
       );
 
-      setWidgets(widgetsFiltered);
+      setWidgets(makeWidgetsUsual(widgetsFiltered));
 
       if (widgetsFiltered.length && storyData.statistic) {
         setAciveWidget({
