@@ -8,3 +8,4 @@ export * from './humanizeDuration';
 export * from './asyncForEach';
 export * from './LocaleWeapper';
 export * from './logout';
+export * from './transformWidgetParams';
