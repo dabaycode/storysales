@@ -5,8 +5,12 @@
 		}
 	],
 	"settings": {
+		"[typescript]": {
+			"editor.formatOnPaste": false,
+			"editor.formatOnSave": false,
+		},
 		"eslint.alwaysShowStatus": true,
 		"editor.formatOnSave": true,
-		"eslint.format.enable": true
+		// "eslint.format.enable": true,
 	}
 }
