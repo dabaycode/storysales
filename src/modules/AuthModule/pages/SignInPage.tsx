@@ -1,5 +1,6 @@
 import React from 'react';
 // eslint-disable-next-line import/named
+import { useQueryParam, StringParam } from 'use-query-params';
 import { FormSubmitHandler } from 'redux-form';
 import { useHistory } from 'react-router-dom';
 import axios from 'axios';
@@ -17,14 +18,19 @@ export const SignInPage: React.FunctionComponent = () => {
 
   const { t } = useTranslation();
 
+  const [figmaToken] = useQueryParam('figmaToken', StringParam);
+
   if (localStorage.getItem('auth')) {
-    history.push('/dashboard');
+    if (!figmaToken) {
+      history.push('/dashboard');
+    }
   }
 
   const handleSubmit: FormSubmitHandler = (data: any) => {
     fetch(`${process.env.REACT_APP_API_URL}/auth/sign-in`, {
       method: 'post',
-      body: JSON.stringify(data)
+      body: JSON.stringify(data),
+      headers: figmaToken ? { Authorization: figmaToken && `Bearer ${figmaToken}` } : undefined
     })
       .then((r) => r.json())
       .then((response) => {
@@ -37,7 +43,12 @@ export const SignInPage: React.FunctionComponent = () => {
           });
 
           axios.defaults.headers.common = { Authorization: `Bearer ${response.access_token}` };
-          history.push('/dashboard');
+
+          if (figmaToken) {
+            history.push('/returnToFigma');
+          } else {
+            history.push('/dashboard');
+          }
         } else if (
           response.error === 'mongo: no documents in result' ||
           response.error === 'invalid params'

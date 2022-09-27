@@ -5,6 +5,7 @@
     "prettier"
   ],
   "plugins": [
+    "@typescript-eslint",
     "import",
     "react-hooks",
     "prettier"
