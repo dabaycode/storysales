@@ -59,18 +59,13 @@ const StoryEditor: React.FC = () => {
   };
 
   const storyChanged = useDebounce(storyState, 300);
-  const selectedStoryChanged = useDebounce(selectedStory, 10);
 
   useEffect(() => {
-    setStoryState(selectedStoryChanged);
-  }, [selectedStoryChanged]);
+    setStoryState(selectedStory);
+  }, [selectedStory]);
 
   useEffect(() => {
-    if (
-      storyChanged &&
-      isChanged &&
-      JSON.stringify(storyState) !== JSON.stringify(selectedStoryChanged)
-    ) {
+    if (storyChanged && isChanged && JSON.stringify(storyState) !== JSON.stringify(selectedStory)) {
       dispatch(storiesSlice.actions.updateStory(storyChanged));
     }
   }, [storyChanged, isChanged]);

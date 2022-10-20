@@ -12,9 +12,7 @@ import {
   storiesSlice,
   StoryObjectType,
   WidgetPositionType,
-  WidgetPositionLimitsType,
-  WidgetContentType,
-  WidgetParamsType
+  WidgetPositionLimitsType
 } from '@features';
 import { SwipeUpWidgetSettings } from '@modules/EditorModule/widgets/SwipeUpWidget/_components';
 import { ReactangleWidgetSettings } from '@modules/EditorModule/widgets/RectangleWidget/_components';
