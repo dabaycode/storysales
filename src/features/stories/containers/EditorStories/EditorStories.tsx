@@ -1,4 +1,4 @@
-import React, { useEffect, useCallback, useState } from 'react';
+import React, { useEffect, useCallback, useState, useMemo } from 'react';
 import block from 'bem-cn';
 import Skeleton, { SkeletonTheme } from 'react-loading-skeleton';
 import { ErrorBoundary } from 'react-error-boundary';
@@ -9,6 +9,7 @@ import SimpleBar from 'simplebar-react';
 import { useTranslation } from 'react-i18next';
 import { StoryCardMessage, StoryHiddenMessage } from '@features/stories/components';
 import { useFetchStories, useIsDefaultLanguageChoosen } from '@features/stories/hooks';
+import { Story } from '@features/stories/types';
 import { useCardSize } from '@hooks';
 import { StoryRenderingFallback } from '../../components/StoryRenderingFallback/StoryRenderingFallback';
 import { storiesSlice } from '../../storiesSlice';
@@ -28,12 +29,11 @@ export const EditorStories: React.FC = () => {
 
   const { t } = useTranslation();
 
-  const state = useSelector((store: RootState) => store.stories);
+  const status = useSelector((store: RootState) => store.stories.status);
   const stories = useSelector((store: RootState) => store.stories.stories);
-  const selectedWidget = useSelector((store: RootState) => store.stories.editor.selectedWidget);
-  const selectedStory = useSelector((store: RootState) => store.stories.editor.selectedStory);
-  const appState = useSelector((store: RootState) => store);
-  const currentLocale = appState.appManager.currentLocale ?? 'en';
+  const selectedWidgetId = useSelector((store: RootState) => store.stories.editor.selectedWidgetId);
+  const selectedStoryId = useSelector((store: RootState) => store.stories.editor.selectedStoryId);
+  const currentLocale = useSelector((store: RootState) => store.appManager.currentLocale) ?? 'en';
   const onDefaultLocale = useIsDefaultLanguageChoosen();
 
   const [isBlockFetchStories, setIsBlockFetchStories] = useState(!!Object.values(stories).length);
@@ -49,10 +49,13 @@ export const EditorStories: React.FC = () => {
   const groups = useSelector((store: RootState) => store.groups.groups);
   const currentGroup = groups.find((group) => group.id === groupId);
 
-  const handleToggleStory = (id: string) => () => {
-    dispatch(storiesSlice.actions.selectStory(id));
-    dispatch(storiesSlice.actions.selectStoryWidget(''));
-  };
+  const handleToggleStory = useCallback(
+    (story: Story) => () => {
+      dispatch(storiesSlice.actions.setSelectedStoryId(story.id));
+      dispatch(storiesSlice.actions.setSelectedStoryWidgetId(null));
+    },
+    []
+  );
 
   const cardSize = useCardSize();
 
@@ -69,15 +72,20 @@ export const EditorStories: React.FC = () => {
       if (isControlDown && (activeElement === 'BODY' || activeElement === 'DIV')) {
         switch (event.code) {
           case 'KeyC':
-            dispatch(
-              storiesSlice.actions.copyWidget({
-                storyId: selectedStory,
-                widgetId: selectedWidget
-              })
-            );
+            if (selectedStoryId && selectedWidgetId) {
+              dispatch(
+                storiesSlice.actions.copyWidget({
+                  storyId: selectedStoryId,
+                  widgetId: selectedWidgetId
+                })
+              );
+            }
+
             break;
           case 'KeyV':
-            dispatch(storiesSlice.actions.pasteWidgetFromBuffer(selectedStory));
+            if (selectedStoryId) {
+              dispatch(storiesSlice.actions.pasteWidgetFromBuffer(selectedStoryId));
+            }
             break;
         }
       } else if (
@@ -90,7 +98,7 @@ export const EditorStories: React.FC = () => {
         dispatch(storiesSlice.actions.removeStoryWidget());
       }
     },
-    [dispatch, isControlDown, selectedStory, selectedWidget]
+    [dispatch, isControlDown, selectedStoryId, selectedWidgetId]
   );
 
   const handleKeyUp = useCallback((event: KeyboardEvent) => {
@@ -120,16 +128,65 @@ export const EditorStories: React.FC = () => {
           (item: any) => item.classList && item.classList.contains('StoryPreview')
         )
       ) {
-        dispatch(storiesSlice.actions.selectStoryWidget(''));
+        dispatch(storiesSlice.actions.setSelectedStoryWidgetId(null));
       }
     },
     [dispatch]
   );
 
-  if (
-    Object.values(stories).length === 0 &&
-    (state.status === 'pending' || state.status === 'idle')
-  ) {
+  const renderStory = useCallback(
+    (story: Story) => {
+      const isSelected = story.id === selectedStoryId;
+
+      if (isSelected) {
+        return (
+          <ErrorBoundary FallbackComponent={StoryRenderingFallback}>
+            <div
+              className={b('card', {
+                noBorderRadius: true,
+                selected: !story.storyData[currentLocale].is_hidden
+              })}
+              style={{
+                width: cardSize.width,
+                height: cardSize.height
+              }}
+            >
+              <StoryEditor />
+
+              {story.storyData[currentLocale].is_hidden && !onDefaultLocale && (
+                <StoryHiddenMessage selected />
+              )}
+            </div>
+          </ErrorBoundary>
+        );
+      }
+
+      return (
+        <button
+          className={b('card')}
+          style={{
+            width: cardSize.width,
+            height: cardSize.height
+          }}
+          onClick={handleToggleStory(story)}
+        >
+          <ErrorBoundary FallbackComponent={StoryRenderingFallback}>
+            <StoryPreview story={story} />
+          </ErrorBoundary>
+
+          {story.storyData[currentLocale].is_hidden && !onDefaultLocale && <StoryHiddenMessage />}
+        </button>
+      );
+    },
+    [cardSize.height, cardSize.width, currentLocale, onDefaultLocale, selectedStoryId]
+  );
+
+  const storiesArr = Object.values(stories).sort((storyA, storyB) =>
+    storyA.position < storyB.position ? -1 : 1
+  );
+  const storiesCount = useMemo(() => storiesArr.length, [storiesArr.length]);
+
+  if (storiesCount === 0 && (status === 'pending' || status === 'idle')) {
     return (
       <SkeletonTheme baseColor="#18182E" highlightColor="#0e0e2a">
         <section className={b({ skeleton: true })}>
@@ -164,61 +221,21 @@ export const EditorStories: React.FC = () => {
       <div className={b('titleContainer')}>
         <p className={b('title')}>{currentGroup?.title}</p>
         <span className={b('counter')}>
-          {Object.values(stories).length} {t('editor.stories')}
+          {storiesCount} {t('editor.stories')}
         </span>
       </div>
 
       <SimpleBar
         className={b('storiesContainer')}
         scrollableNodeProps={{
-          className: b('stories-carousel', { pending: stories && state.status === 'pending' })
+          className: b('stories-carousel', { pending: stories && status === 'pending' })
         }}
       >
-        {' '}
-        {Object.values(stories)
-          .sort((storyA, storyB) => (storyA.position < storyB.position ? -1 : 1))
-          .map((story) => (
-            <div className={b('carousel-item')} key={story.id}>
-              {story.id === selectedStory ? (
-                <ErrorBoundary FallbackComponent={StoryRenderingFallback}>
-                  <div
-                    className={b('card', {
-                      noBorderRadius: story.id === selectedStory,
-                      selected:
-                        story.id === selectedStory && !story.storyData[currentLocale].is_hidden
-                    })}
-                    style={{
-                      width: cardSize.width,
-                      height: cardSize.height
-                    }}
-                  >
-                    <StoryEditor />
-
-                    {story.storyData[currentLocale].is_hidden && !onDefaultLocale && (
-                      <StoryHiddenMessage selected={story.id === selectedStory} />
-                    )}
-                  </div>
-                </ErrorBoundary>
-              ) : (
-                <button
-                  className={b('card')}
-                  style={{
-                    width: cardSize.width,
-                    height: cardSize.height
-                  }}
-                  onClick={handleToggleStory(story.id)}
-                >
-                  <ErrorBoundary FallbackComponent={StoryRenderingFallback}>
-                    <StoryPreview story={story} />
-                  </ErrorBoundary>
-
-                  {story.storyData[currentLocale].is_hidden && !onDefaultLocale && (
-                    <StoryHiddenMessage />
-                  )}
-                </button>
-              )}
-            </div>
-          ))}
+        {storiesArr.map((story) => (
+          <div className={b('carousel-item')} key={story.id}>
+            {renderStory(story)}
+          </div>
+        ))}
         <div className={b('carousel-item')}>
           <div
             className={b('card')}

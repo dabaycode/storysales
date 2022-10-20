@@ -28,10 +28,10 @@ function renderGradient(colors: string[], opacity?: number) {
   return `linear-gradient(180deg, ${first} 0%, ${second} 100%)`;
 }
 
-export const renderBackgroundStyles = (background: BackgroundType, opacity?: number): string => {
-  let color = background.value;
+export const renderBackgroundStyles = (background?: BackgroundType, opacity?: number): string => {
+  let color = background?.value ?? '#FFFFFF';
 
-  switch (background.type) {
+  switch (background?.type) {
     case 'color':
       if (color.includes('#') && opacity !== undefined) {
         color = hexOpacity.create(background.value, opacity / 100);
@@ -62,9 +62,8 @@ export const roundToPercent = (value?: number) => (value ? Math.round(value * 10
 export const getChangedOpacityColor = (color: string, opacity: number) => {
   const parsedColor = parseColor(color);
 
-  const newColor = `rgba(${parsedColor.rgba[0]}, ${parsedColor.rgba[1]}, ${parsedColor.rgba[2]}, ${
-    opacity / 100 > 1 ? 1 : opacity / 100
-  })`;
+  const newColor = `rgba(${parsedColor.rgba[0]}, ${parsedColor.rgba[1]}, ${parsedColor.rgba[2]}, ${opacity / 100 > 1 ? 1 : opacity / 100
+    })`;
 
   const hex = rgb2hex(newColor);
 
@@ -192,24 +191,20 @@ export const getTextWidgetLayout = (
         width: Math.round(position.realWidth * IMAGE_QUALITY_INDEX),
         height: Math.round(position.realHeight * IMAGE_QUALITY_INDEX),
         head: fontLink || '',
-        body: `<div class="TextWidgetControl" style="opacity: ${
-          params.widgetOpacity ? +params.widgetOpacity / 100 : 1
-        };" ><div class="TextWidgetControl__container ${
-          params.color.type === 'gradient' ? 'TextWidgetControl__container_gradient' : ''
-        }" style="font-style: ${params.fontParams.style}; font-weight: ${
-          params.fontParams.weight
-        }; font-family: ${params.fontFamily}; font-size: ${Math.round(
-          params.fontSize * IMAGE_QUALITY_INDEX
-        )}px; text-align: ${params.align}; ${renderTextBackgroundStyles({
-          color: params.color,
-          returnType: 'string'
-        })}"><span class="TextWidgetControl__span">${params.text}</span></div>${
-          params.withFill
+        body: `<div class="TextWidgetControl" style="opacity: ${params.widgetOpacity ? +params.widgetOpacity / 100 : 1
+          };" ><div class="TextWidgetControl__container ${params.color.type === 'gradient' ? 'TextWidgetControl__container_gradient' : ''
+          }" style="font-style: ${params.fontParams.style}; font-weight: ${params.fontParams.weight
+          }; font-family: ${params.fontFamily}; font-size: ${Math.round(
+            params.fontSize * IMAGE_QUALITY_INDEX
+          )}px; text-align: ${params.align}; ${renderTextBackgroundStyles({
+            color: params.color,
+            returnType: 'string'
+          })}"><span class="TextWidgetControl__span">${params.text}</span></div>${params.withFill
             ? `<div class="TextWidgetControl__background" style="background: ${renderBackgroundStyles(
-                params.backgroundColor
-              )}"></div>`
+              params.backgroundColor
+            )}"></div>`
             : ''
-        }</div>`,
+          }</div>`,
         css: `
         html, body {
           margin: 0;
@@ -299,34 +294,27 @@ export const getTextWidgetLayout = (
         head: fontLink || '',
         body: `<div class="ClickMeWidgetControl" style="height: ${Math.round(
           position.realHeight * IMAGE_QUALITY_INDEX
-        )}px; border-radius: ${
-          params.borderRadius * IMAGE_QUALITY_INDEX
-        }px; border-style: solid; border-width: ${
-          params.hasBorder ? params.borderWidth : 0
-        }px; border-color: ${
-          params.borderColor.value
-        }"><div class="ClickMeWidgetControl__container ${
-          params.color.type === 'gradient' ? 'ClickMeWidgetControl__container_gradient' : ''
-        }" style="font-style: ${params.fontParams.style}; font-weight: ${
-          params.fontParams.weight
-        }; font-family: ${params.fontFamily}; font-size: ${Math.round(
-          params.fontSize * IMAGE_QUALITY_INDEX
-        )}px; ${renderTextBackgroundStyles({
-          color: params.color,
-          returnType: 'string'
-        })}">${MaterialIconToString({
-          name: params.icon.name,
-          className: 'ClickMeWidgetControl__icon',
-          color: renderBackgroundStyles(params.color),
-          background: params.color,
-          size: params.iconSize * IMAGE_QUALITY_INDEX
-        })}<span class="ClickMeWidgetControl__text" style="opacity: ${
-          params.opacity ? +params.opacity / 100 : 1
-        };">${
-          params.text
-        }</span></div><div class="ClickMeWidgetControl__background" style="background: ${renderBackgroundStyles(
-          params.backgroundColor
-        )};"></div></div>`
+        )}px; border-radius: ${params.borderRadius * IMAGE_QUALITY_INDEX
+          }px; border-style: solid; border-width: ${params.hasBorder ? params.borderWidth : 0
+          }px; border-color: ${params.borderColor.value
+          }"><div class="ClickMeWidgetControl__container ${params.color.type === 'gradient' ? 'ClickMeWidgetControl__container_gradient' : ''
+          }" style="font-style: ${params.fontParams.style}; font-weight: ${params.fontParams.weight
+          }; font-family: ${params.fontFamily}; font-size: ${Math.round(
+            params.fontSize * IMAGE_QUALITY_INDEX
+          )}px; ${renderTextBackgroundStyles({
+            color: params.color,
+            returnType: 'string'
+          })}">${MaterialIconToString({
+            name: params.icon.name,
+            className: 'ClickMeWidgetControl__icon',
+            color: renderBackgroundStyles(params.color),
+            background: params.color,
+            size: params.iconSize * IMAGE_QUALITY_INDEX
+          })}<span class="ClickMeWidgetControl__text" style="opacity: ${params.opacity ? +params.opacity / 100 : 1
+          };">${params.text
+          }</span></div><div class="ClickMeWidgetControl__background" style="background: ${renderBackgroundStyles(
+            params.backgroundColor
+          )};"></div></div>`
       };
 
     case 'swipe_up':
@@ -366,20 +354,18 @@ export const getTextWidgetLayout = (
         }
         `,
         head: fontLink || '',
-        body: `<div class="SwipeUpWidgetControl" style="font-family: ${
-          params.fontFamily
-        }; font-size: ${Math.round(params.fontSize * IMAGE_QUALITY_INDEX)}px; font-style: ${
-          params.fontParams.style
-        }; font-weight: ${params.fontParams.weight}; ${renderTextBackgroundStyles({
-          color: params.color,
-          returnType: 'string'
-        })};"><div class="SwipeUpWidgetControl__icon">
+        body: `<div class="SwipeUpWidgetControl" style="font-family: ${params.fontFamily
+          }; font-size: ${Math.round(params.fontSize * IMAGE_QUALITY_INDEX)}px; font-style: ${params.fontParams.style
+          }; font-weight: ${params.fontParams.weight}; ${renderTextBackgroundStyles({
+            color: params.color,
+            returnType: 'string'
+          })};"><div class="SwipeUpWidgetControl__icon">
         ${MaterialIconToString({
-          name: params.icon.name,
-          color: renderBackgroundStyles(params.color),
-          background: params.color,
-          size: params.iconSize * IMAGE_QUALITY_INDEX
-        })}</div><span class="SwipeUpWidgetControl__text">${params.text}</span></div>`
+            name: params.icon.name,
+            color: renderBackgroundStyles(params.color),
+            background: params.color,
+            size: params.iconSize * IMAGE_QUALITY_INDEX
+          })}</div><span class="SwipeUpWidgetControl__text">${params.text}</span></div>`
       };
     case 'rectangle':
       return {
@@ -390,17 +376,13 @@ export const getTextWidgetLayout = (
           position.realWidth * IMAGE_QUALITY_INDEX
         )}px; height: ${Math.round(
           position.realHeight * IMAGE_QUALITY_INDEX
-        )}px"><div class="RectangleWidgetControl" style="border-radius: ${
-          params.fillBorderRadius * IMAGE_QUALITY_INDEX
-        }px; border-style: solid; border-width: ${
-          params.hasBorder ? params.strokeThickness : 0
-        }px; border-color: ${renderBackgroundStyles(params.strokeColor)}; opacity: ${
-          params.widgetOpacity ? +params.widgetOpacity / 100 : 1
-        };"><div class="RectangleWidgetControl__background" style="background: ${renderBackgroundStyles(
-          params.fillColor
-        )}; border-radius: ${
-          params.fillBorderRadius - params.strokeThickness
-        }px;"></div></div></div>`,
+        )}px"><div class="RectangleWidgetControl" style="border-radius: ${params.fillBorderRadius * IMAGE_QUALITY_INDEX
+          }px; border-style: solid; border-width: ${params.hasBorder ? params.strokeThickness : 0
+          }px; border-color: ${renderBackgroundStyles(params.strokeColor)}; opacity: ${params.widgetOpacity ? +params.widgetOpacity / 100 : 1
+          };"><div class="RectangleWidgetControl__background" style="background: ${renderBackgroundStyles(
+            params.fillColor
+          )}; border-radius: ${params.fillBorderRadius - params.strokeThickness
+          }px;"></div></div></div>`,
         css: `
         html, body {
           margin: 0;
@@ -430,13 +412,11 @@ export const getTextWidgetLayout = (
           position.realWidth * IMAGE_QUALITY_INDEX
         )}px; height: ${Math.round(
           position.realHeight * IMAGE_QUALITY_INDEX
-        )}px"><div class="EllipseWidgetControl" style="border-style: solid; border-width: ${
-          params.hasBorder ? params.strokeThickness : 0
-        }px; border-color: ${renderBackgroundStyles(params.strokeColor)}; opacity: ${
-          params.widgetOpacity ? +params.widgetOpacity / 100 : 1
-        };"><div class="EllipseWidgetControl__background" style="background: ${renderBackgroundStyles(
-          params.fillColor
-        )};"></div></div></div>`,
+        )}px"><div class="EllipseWidgetControl" style="border-style: solid; border-width: ${params.hasBorder ? params.strokeThickness : 0
+          }px; border-color: ${renderBackgroundStyles(params.strokeColor)}; opacity: ${params.widgetOpacity ? +params.widgetOpacity / 100 : 1
+          };"><div class="EllipseWidgetControl__background" style="background: ${renderBackgroundStyles(
+            params.fillColor
+          )};"></div></div></div>`,
         css: `
         html, body {
           margin: 0;

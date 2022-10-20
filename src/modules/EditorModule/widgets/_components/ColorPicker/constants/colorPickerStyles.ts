@@ -1,3 +1,5 @@
+import { BackgroundType } from '../ColorPicker';
+
 export const colorPickerStyles = {
   default: {
     picker: {
@@ -37,3 +39,8 @@ export const colorPickerStyles = {
     }
   }
 };
+
+export const COLOR_DEFAULT = {
+  type: 'color',
+  value: '#FFFFFF'
+} as BackgroundType;

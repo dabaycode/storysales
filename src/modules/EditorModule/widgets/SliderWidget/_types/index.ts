@@ -1,4 +1,4 @@
-type EmojiType = {
+export type EmojiType = {
   name: string;
   unicode: string;
 };

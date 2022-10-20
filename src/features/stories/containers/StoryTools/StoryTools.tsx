@@ -19,6 +19,7 @@ import { onUploadProgress } from '@features/inform/utils';
 import { useTranslation } from 'react-i18next';
 import { useIsDefaultLanguageChoosen } from '@features/stories/hooks';
 import { useGroupPublish } from '@features/groups/hooks';
+import { COLOR_DEFAULT } from '@modules/EditorModule/widgets/_components/ColorPicker/constants/colorPickerStyles';
 import { Icon } from '@components';
 import './StoryTools.scss';
 import { SettingsButton } from '../../editorSettings/components/SettingsButton/SettingsButton';
@@ -30,13 +31,14 @@ const StoryTools: React.FunctionComponent = () => {
   const { appId, groupId } = useParams<{ appId: string; groupId: string }>();
   const dispatch = useAppDispatch();
   const stories = useSelector((store: RootState) => store.stories.stories);
-  const selectedStoryId = useSelector((store: RootState) => store.stories.editor.selectedStory);
-  const story = useSelector((store: RootState) => store.stories.stories[selectedStoryId]);
+  const selectedStoryId =
+    useSelector((store: RootState) => store.stories.editor.selectedStoryId) ?? '';
+  const selectedStory = useSelector((store: RootState) => store.stories.stories[selectedStoryId]);
   const onDefaultLocale = useIsDefaultLanguageChoosen();
   const app = useSelector((store: RootState) => store.appManager);
-  const isActive = app.currentLocale && !story.storyData[app.currentLocale].is_hidden;
+  const isActive = app.currentLocale && !selectedStory?.storyData[app.currentLocale].is_hidden;
   const isPublished =
-    app.currentLocale && story.storyData[app.currentLocale].status === StoryStatus.ACTIVE;
+    app.currentLocale && selectedStory?.storyData[app.currentLocale].status === StoryStatus.ACTIVE;
 
   const positionsValues = Object.values(stories).map(({ id }: Story, index) => ({
     value: index + 1,
@@ -96,9 +98,9 @@ const StoryTools: React.FunctionComponent = () => {
 
       dispatch(storiesSlice.actions.updateStories(newStories));
       if (newStories[newStories.length - 1]) {
-        dispatch(storiesSlice.actions.selectStory(newStories[newStories.length - 1].id));
+        dispatch(storiesSlice.actions.setSelectedStoryId(newStories[newStories.length - 1].id));
       } else {
-        dispatch(storiesSlice.actions.selectStory(''));
+        dispatch(storiesSlice.actions.setSelectedStoryId(null));
       }
       dispatch(fetchSaveStories({ appId, groupId, stories: newStories, noNotification: true }));
     });
@@ -150,12 +152,16 @@ const StoryTools: React.FunctionComponent = () => {
       <SettingsBox.Group title={t('editor.storyPosition')}>
         <SettingsSelect
           options={positionsValues}
-          value={story.position}
+          value={selectedStory?.position}
           onChange={handleChangePosition}
         />
       </SettingsBox.Group>
       <SettingsBox.Group title={t('editor.background')}>
-        <ColorPicker value={story.background} withVideo onChange={handleChangeBackground} />
+        <ColorPicker
+          value={selectedStory?.background ?? COLOR_DEFAULT}
+          withVideo
+          onChange={handleChangeBackground}
+        />
       </SettingsBox.Group>
       <SettingsBox.Group>
         {onDefaultLocale && (

@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo } from 'react';
+import React, { memo, useEffect, useMemo } from 'react';
 import block from 'bem-cn';
 import './LocaleSelector.scss';
 import { useSelector } from 'react-redux';
@@ -16,7 +16,7 @@ interface Props {
   theme?: 'light' | 'dark';
 }
 
-export const LocaleSelector: React.FC<Props> = ({ theme = 'dark' }) => {
+export const LocaleSelector: React.FC<Props> = memo(({ theme = 'dark' }) => {
   const dispatch = useAppDispatch();
   const { appId } = useParams<{ groupId: string; appId: string }>();
   const app = useSelector((store: RootState) => store.appManager);
@@ -90,4 +90,4 @@ export const LocaleSelector: React.FC<Props> = ({ theme = 'dark' }) => {
   }
 
   return null;
-};
+});

@@ -2,7 +2,7 @@ import { BorderType, BackgroundType } from '@features';
 
 export interface RectangleWidgetParamsType {
   fillColor: BackgroundType;
-  fillBorderRadius: number;
+  fillBorderRadius?: number;
   fillOpacity: number;
   widgetOpacity: number;
   strokeThickness: number;

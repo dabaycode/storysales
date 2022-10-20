@@ -1,13 +1,12 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, memo } from 'react';
 import block from 'bem-cn';
 import './StoryPreview.scss';
 import { Story } from '@features';
 import { renderBackgroundStyles } from '@modules/EditorModule/utils';
 import { StoryVideoBackground } from '@features/stories/components';
-import { WidgetPositionLimits } from '@features/stories/consts';
+import { getWidgetPositionLimits } from '@features/stories/consts';
 import { useCardScale } from '@hooks';
 import { renderWidgetControl } from '../../utils';
-import { WidgetPositionLimitsType } from '../../types';
 
 const b = block('StoryPreview');
 
@@ -17,7 +16,7 @@ interface Props {
   className?: string;
 }
 
-const StoryPreview: React.FC<Props> = (props) => {
+const StoryPreview: React.FC<Props> = memo((props) => {
   const { story, dashboardVariant, className } = props;
   const [isVideoLoading, setVideoLoading] = useState(false);
 
@@ -41,9 +40,8 @@ const StoryPreview: React.FC<Props> = (props) => {
       }}
     >
       {story.widgets.map((widget, index) => {
-        const positionLimits = WidgetPositionLimits[
-          widget.content.type
-        ] as WidgetPositionLimitsType;
+        const positionLimits = getWidgetPositionLimits(widget.content.type);
+
         return (
           <div
             className={b('widget')}
@@ -73,6 +71,6 @@ const StoryPreview: React.FC<Props> = (props) => {
       )}
     </div>
   );
-};
+});
 
 export default StoryPreview;

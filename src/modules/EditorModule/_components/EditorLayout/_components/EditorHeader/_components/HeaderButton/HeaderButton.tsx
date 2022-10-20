@@ -1,4 +1,4 @@
-import React, { FunctionComponent } from 'react';
+import React, { FunctionComponent, memo } from 'react';
 import block from 'bem-cn';
 import './HeaderButton.scss';
 import { Icon } from '@components';
@@ -13,7 +13,7 @@ interface Props {
   disabled?: boolean;
 }
 
-const HeaderButton: FunctionComponent<Props> = (props) => {
+const HeaderButton: FunctionComponent<Props> = memo((props) => {
   const { children, color, onClick, icon, iconVariant, disabled } = props;
 
   return (
@@ -22,6 +22,6 @@ const HeaderButton: FunctionComponent<Props> = (props) => {
       {children}
     </button>
   );
-};
+});
 
 export default HeaderButton;

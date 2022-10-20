@@ -2,18 +2,18 @@ import { nanoid } from 'nanoid';
 import {
   EllipseWidgetParamsType,
   RectangleWidgetParamsType,
-  ChooseAnswerParamsType
+  ChooseAnswerParamsType,
+  ClickMeWidgetParamsType,
+  TextWidgetParamsType,
+  EmojiReactionWidgetParamsType,
+  QuestionWidgetParamsType,
+  SliderWidgetParamsType,
+  SwipeUpWidgetParamsType,
+  TalkAboutWidgetParamsType,
+  TimerWidgetParamsType,
+  GiphyWidgetParamsType
 } from '@modules';
-import { ClickMeWidgetParamsType } from '@modules/EditorModule/widgets/ClickMeWidget/_types';
-import { TextWidgetParamsType } from '@modules/EditorModule/widgets/TextWidget/_types';
-import { EmojiReactionWidgetParamsType } from '@modules/EditorModule/widgets/EmojiReactionWidget/_types';
-import { QuestionWidgetParamsType } from '@modules/EditorModule/widgets/QuestionWidget/_types';
-import { SliderWidgetParamsType } from '@modules/EditorModule/widgets/SliderWidget/_types';
-import { SwipeUpWidgetParamsType } from '@modules/EditorModule/widgets/SwipeUpWidget/_types';
-import { TalkAboutWidgetParamsType } from '@modules/EditorModule/widgets/TalkAboutWidget/_types';
-import { TimerWidgetParamsType } from '@modules/EditorModule/widgets/TimerWidget/_types';
-import { GiphyWidgetParamsType } from '@modules/EditorModule/widgets/GiphyWidget/_types';
-import { WidgetPositionLimits } from '@features/stories/consts';
+import { getWidgetPositionLimits } from '@features/stories/consts';
 import i18n from '../../../i18n/i18n';
 import { StoryObjectType, WidgetType } from '../types';
 import { getScalableValue } from './calculateWidgetsValues';
@@ -205,7 +205,7 @@ class StoryWidgetFactory {
     return {
       id: `W${nanoid()}`,
       position,
-      positionLimits: WidgetPositionLimits[type],
+      positionLimits: getWidgetPositionLimits(type),
       content: this.getDefaultParams(type, font)
     };
   }
