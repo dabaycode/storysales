@@ -5,13 +5,13 @@ import { IGif } from '@giphy/js-types';
 import './GiphyWidgetList.scss';
 import { useAppDispatch } from '@store';
 import { getScalableValue, storiesSlice, StoryObjectType } from '@features';
-import { WidgetPositionLimits } from '@features/stories/consts';
 import { nanoid } from 'nanoid';
 import { useTranslation } from 'react-i18next';
+import { getWidgetPositionLimits } from '@features/stories/consts';
 
 const b = block('GiphyWidgetList');
 
-interface Props {}
+interface Props { }
 
 const GiphyWidgetListComponent: React.FunctionComponent<Props> = (props) => {
   const dispatch = useAppDispatch();
@@ -32,7 +32,7 @@ const GiphyWidgetListComponent: React.FunctionComponent<Props> = (props) => {
           realHeight: getScalableValue(100),
           rotate: 0
         },
-        positionLimits: WidgetPositionLimits[StoryObjectType.GIPHY],
+        positionLimits: getWidgetPositionLimits(StoryObjectType.GIPHY),
         content: {
           type: StoryObjectType.GIPHY,
           params: {

@@ -1,6 +1,7 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import block from 'bem-cn';
 import './SettingsTextarea.scss';
+import { useDebounce } from '@hooks';
 
 const b = block('SettingsTextarea');
 
@@ -9,10 +10,14 @@ interface Props {
   onChange(value: string): void;
 }
 
-export const SettingsTextarea: React.FC<Props> = ({ onChange, value }) => {
-  const handleChange: React.ChangeEventHandler<HTMLTextAreaElement> = (event) => {
-    onChange(event.target.value);
-  };
+export const SettingsTextarea: React.FC<Props> = ({ value, onChange }) => {
+  const [state, setState] = useState(value);
 
-  return <textarea className={b()} value={value} onChange={handleChange} />;
+  const stateChanged = useDebounce(state);
+
+  useEffect(() => {
+    onChange(state);
+  }, [stateChanged]);
+
+  return <textarea className={b()} value={state} onChange={(e) => setState(e.target.value)} />;
 };

@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React, { memo, useEffect } from 'react';
 import block from 'bem-cn';
 import './GroupSelector.scss';
 import { useSelector } from 'react-redux';
@@ -14,7 +14,7 @@ interface Props {
   onChange(groupId: string): void;
 }
 
-export const GroupSelector: React.FC<Props> = ({ onChange }) => {
+export const GroupSelector: React.FC<Props> = memo(({ onChange }) => {
   const dispatch = useAppDispatch();
   const { groupId, appId } = useParams<{ groupId: string; appId: string }>();
 
@@ -62,4 +62,4 @@ export const GroupSelector: React.FC<Props> = ({ onChange }) => {
       </Drop>
     </div>
   );
-};
+});

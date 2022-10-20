@@ -1,11 +1,9 @@
 import React, { useCallback, useMemo } from 'react';
 import block from 'bem-cn';
 import './EmojiReactionWidgetControl.scss';
-import { Emoji, getEmojiDataFromNative } from 'emoji-mart';
+import { Emoji } from 'emoji-mart';
 import { WidgetPositionType, WidgetPositionLimitsType } from '@features';
 import { calculateElementSizeByHeight } from '@modules/EditorModule/utils';
-// eslint-disable-next-line
-import data from 'emoji-mart/data/all.json';
 import { nanoid } from 'nanoid';
 import { EmojiReactionWidgetParamsType } from '../../_types';
 

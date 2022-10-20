@@ -1,10 +1,9 @@
-import React from 'react';
+import React, { memo } from 'react';
 import block from 'bem-cn';
 import { useSelector } from 'react-redux';
 import {
   ChooseAnswerSettings,
   SettingsBox,
-  ShapeWidgetParamsType,
   TalkAboutWidgetSettings,
   TimerWidgetSettings
 } from '@modules';
@@ -183,28 +182,33 @@ const renderWidget = (
   }
 };
 
-const WidgetSettingsFactory: React.FunctionComponent = () => {
+const WidgetSettingsFactory: React.FC = memo(() => {
   const dispatch = useAppDispatch();
-  const state = useSelector((store: RootState) => store.stories);
+  const selectedWidgetId = useSelector((store: RootState) => store.stories.editor.selectedWidgetId);
+  const selectedStoryId =
+    useSelector((store: RootState) => store.stories.editor.selectedStoryId) ?? '';
+  const selectedStory = useSelector((store: RootState) => store.stories.stories[selectedStoryId]);
+  const storyWidgets = selectedStory?.widgets.filter((item) => item.id === selectedWidgetId);
+  const selectedStoryWidget = storyWidgets?.length ? storyWidgets[0] : null;
 
-  const story = state.stories[state.editor.selectedStory];
-  if (state.status === 'pending') {
+  const status = useSelector((store: RootState) => store.stories.status);
+
+  if (status === 'pending') {
     return <SkeletonSettings />;
   }
 
-  const selectedObject = story.widgets.find(({ id }) => id === state.editor.selectedWidget);
-  if (!selectedObject) {
+  if (!selectedStoryWidget) {
     return <StoryTools />;
   }
 
-  const handleChangeParams = (params: ShapeWidgetParamsType) => {
+  const handleChangeParams = (params: any) => {
     dispatch(
       storiesSlice.actions.updateStoryWidget({
-        widgetId: selectedObject.id,
+        widgetId: selectedStoryWidget.id,
         widget: {
-          ...selectedObject,
+          ...selectedStoryWidget,
           content: {
-            ...selectedObject.content,
+            ...selectedStoryWidget.content,
             params
           }
         }
@@ -215,9 +219,9 @@ const WidgetSettingsFactory: React.FunctionComponent = () => {
   const handleChangePosition = (params: WidgetPositionType) => {
     dispatch(
       storiesSlice.actions.updateStoryWidget({
-        widgetId: selectedObject.id,
+        widgetId: selectedStoryWidget.id,
         widget: {
-          ...selectedObject,
+          ...selectedStoryWidget,
           position: params
         }
       })
@@ -228,17 +232,17 @@ const WidgetSettingsFactory: React.FunctionComponent = () => {
     <div className={b()}>
       <SettingsBox>
         {renderWidget(
-          selectedObject.content.type,
-          selectedObject.content.params,
-          selectedObject.position,
+          selectedStoryWidget.content.type,
+          selectedStoryWidget.content.params,
+          selectedStoryWidget.position,
           handleChangeParams,
           handleChangePosition,
-          selectedObject.id,
-          selectedObject.positionLimits
+          selectedStoryWidget.id,
+          selectedStoryWidget.positionLimits
         )}
       </SettingsBox>
     </div>
   );
-};
+});
 
 export default WidgetSettingsFactory;

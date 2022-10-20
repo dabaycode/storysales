@@ -1,4 +1,4 @@
-import React, { useState, useMemo, useEffect, useCallback } from 'react';
+import React, { useState, useMemo, useEffect, memo, useCallback } from 'react';
 import { useHistory, useParams } from 'react-router-dom';
 import { useSelector } from 'react-redux';
 import block from 'bem-cn';
@@ -24,36 +24,41 @@ import '@storysdk/react/dist/bundle.css';
 
 const b = block('EditorHeader');
 
-export const EditorHeader = () => {
+export const EditorHeader = memo(() => {
   const history = useHistory();
   const { appId, groupId } = useParams<{ appId: string; groupId: string }>();
   const dispatch = useAppDispatch();
   const fontsState = useSelector((store: RootState) => store.fonts);
-  const state = useSelector((store: RootState) => store.stories);
+  const stories = useSelector((store: RootState) => store.stories.stories);
+  const storiesSavingStatus = useSelector((store: RootState) => store.stories.storiesSavingStatus);
+  const readyToSave = useSelector((store: RootState) => store.stories.readyToSave);
+  const savingStatus = useSelector((store: RootState) => store.stories.savingStatus);
+  const changedStoriesList = useSelector((store: RootState) => store.stories.editor.changedStories);
   const groups = useSelector((store: RootState) => store.groups.groups);
   const currentGroup = groups.find((group) => group.id === groupId);
   const [isSaveOpen, setIsSaveOpen] = useState<boolean>(false);
   const [isPreviewOpen, setIsPreviewOpen] = useState<boolean>(false);
   const dashboardURL = useMemo(() => `/dashboard/${appId}/stories/${groupId}`, [appId, groupId]);
   const currentLocale = useSelector((store: RootState) => store.appManager.currentLocale);
+
   const changedStories = useMemo(
     () =>
-      Object.values(state.stories).filter((story: Story) =>
-        state.editor.changedStories.some((id) => id === story.id)
+      Object.values(stories).filter((story: Story) =>
+        changedStoriesList.some((id) => id === story.id)
       ),
-    [state.editor.changedStories, state.stories]
+    [changedStoriesList, stories]
   );
   const [redirectToDashboard, setRedirectToDashboard] = useState(false);
 
   const { t } = useTranslation();
 
-  const handleGoBack = () => {
-    if (state.savingStatus === 'saved') {
+  const handleGoBack = useCallback(() => {
+    if (savingStatus === 'saved') {
       history.push(dashboardURL);
     } else {
       setIsSaveOpen(true);
     }
-  };
+  }, [savingStatus, dashboardURL]);
 
   const handlRejectChanges = () => {
     setIsSaveOpen(false);
@@ -64,10 +69,13 @@ export const EditorHeader = () => {
     setIsSaveOpen(false);
   };
 
-  const handleSelectGroup = (newGroupId: string) => {
-    history.push(`/editor/${appId}/${newGroupId}`);
-    dispatch(groupsSlice.actions.select(newGroupId));
-  };
+  const handleSelectGroup = useCallback(
+    (newGroupId: string) => {
+      history.push(`/editor/${appId}/${newGroupId}`);
+      dispatch(groupsSlice.actions.select(newGroupId));
+    },
+    [appId]
+  );
 
   const preSave = () => {
     dispatch(storiesSlice.actions.setSavingStatus('saving'));
@@ -146,7 +154,7 @@ export const EditorHeader = () => {
   };
 
   useEffect(() => {
-    if (state.readyToSave) {
+    if (readyToSave) {
       dispatch(
         fetchSaveStories({
           appId,
@@ -159,15 +167,7 @@ export const EditorHeader = () => {
         history.push(dashboardURL);
       }
     }
-  }, [
-    appId,
-    dispatch,
-    groupId,
-    state.readyToSave,
-    state.stories,
-    changedStories,
-    redirectToDashboard
-  ]);
+  }, [appId, groupId, readyToSave, stories, changedStories, redirectToDashboard]);
 
   return (
     <>
@@ -187,14 +187,14 @@ export const EditorHeader = () => {
           <GroupSelector onChange={handleSelectGroup} />
         </div>
         <div className={b('column', { right: true })}>
-          {Object.values(state.stories).length && currentGroup ? (
+          {Object.values(stories).length && currentGroup ? (
             <CustomGroupControl
               group={{
                 id: currentGroup?.id,
                 imageUrl: currentGroup?.image,
                 title: currentGroup?.title,
                 // @ts-ignore
-                stories: Object.values(state.stories)
+                stories: Object.values(stories)
                   .filter((item) => currentLocale && !item.storyData[currentLocale].is_hidden)
                   .sort((storyA, storyB) => (storyA.position < storyB.position ? -1 : 1))
                   .map((item) => ({
@@ -204,8 +204,8 @@ export const EditorHeader = () => {
                   }))
               }}
               handleCloseModal={handleClosePreviewModal}
-              handleNextGroup={() => {}}
-              handlePrevGroup={() => {}}
+              handleNextGroup={() => undefined}
+              handlePrevGroup={() => undefined}
               isFirstGroup
               isLastGroup
               isShowing={isPreviewOpen}
@@ -219,23 +219,22 @@ export const EditorHeader = () => {
           <HeaderButton
             color="accent"
             disabled={
-              ['saving', 'saved'].includes(state.savingStatus) ||
-              ['saving'].includes(state.storiesSavingStatus)
+              ['saving', 'saved'].includes(savingStatus) || ['saving'].includes(storiesSavingStatus)
             }
             icon="save-fresh"
             iconVariant="icons"
             onClick={handleSave}
           >
-            {state.storiesSavingStatus === 'saving' ? t('form.saving') : t('form.save')}
+            {storiesSavingStatus === 'saving' ? t('form.saving') : t('form.save')}
           </HeaderButton>
         </div>
       </div>
       <SaveChangesModal
         handlRejectChanges={handlRejectChanges}
-        handleSaveChanges={() => handleSaveChanges(state.savingStatus)}
+        handleSaveChanges={() => handleSaveChanges(savingStatus)}
         isOpen={isSaveOpen}
         onClose={handleCloseSaveModal}
       />
     </>
   );
-};
+});

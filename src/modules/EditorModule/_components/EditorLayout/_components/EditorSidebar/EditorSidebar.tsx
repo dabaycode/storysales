@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { memo } from 'react';
 import block from 'bem-cn';
 import { Icon } from '@components';
 import { EditorEmojiTab, EditorSimpleTab, EditorWidgetsTab } from './_components';
@@ -7,7 +7,7 @@ import './EditorSidebar.scss';
 
 const b = block('EditorSidebar');
 
-export const EditorSidebar: React.FunctionComponent = () => {
+export const EditorSidebar: React.FC = memo(() => {
   const [tab, setTab] = React.useState(0);
   const [showMain, setShowMain] = React.useState(true);
 
@@ -49,4 +49,4 @@ export const EditorSidebar: React.FunctionComponent = () => {
       </div>
     </div>
   );
-};
+});

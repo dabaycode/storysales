@@ -4,14 +4,14 @@ import {
   GiphyWidgetParamsType,
   RectangleWidgetParamsType,
   TalkAboutWidgetParamsType,
-  TimerWidgetParamsType
+  TimerWidgetParamsType,
+  TextWidgetParamsType,
+  SwipeUpWidgetParamsType,
+  SliderWidgetParamsType,
+  QuestionWidgetParamsType,
+  ClickMeWidgetParamsType,
+  EmojiReactionWidgetParamsType
 } from '@modules';
-import { TextWidgetParamsType } from '@modules/EditorModule/widgets/TextWidget/_types';
-import { SwipeUpWidgetParamsType } from '@modules/EditorModule/widgets/SwipeUpWidget/_types';
-import { SliderWidgetParamsType } from '@modules/EditorModule/widgets/SliderWidget/_types';
-import { QuestionWidgetParamsType } from '@modules/EditorModule/widgets/QuestionWidget/_types';
-import { ClickMeWidgetParamsType } from '@modules/EditorModule/widgets/ClickMeWidget/_types';
-import { EmojiReactionWidgetParamsType } from '@modules/EditorModule/widgets/EmojiReactionWidget';
 
 export * from './StoriesState';
 
@@ -160,18 +160,18 @@ export interface WidgetType {
   position: WidgetPositionType;
   positionLimits: WidgetPositionLimitsType;
   content:
-    | RectangleState
-    | EllipseState
-    | TextState
-    | SwipeUpState
-    | SliderState
-    | QuestionState
-    | ClickMeState
-    | TalkAboutState
-    | EmojiReactionState
-    | TimerState
-    | ChooseAnswerState
-    | GiphyState;
+  | RectangleState
+  | EllipseState
+  | TextState
+  | SwipeUpState
+  | SliderState
+  | QuestionState
+  | ClickMeState
+  | TalkAboutState
+  | EmojiReactionState
+  | TimerState
+  | ChooseAnswerState
+  | GiphyState;
 }
 
 export interface StoryStatistic {
@@ -193,12 +193,6 @@ export interface Story {
   background: BackgroundType;
   position: number;
   statistic?: StoryStatistic;
-}
-
-export interface StoryState extends Story {
-  lastIndex: number;
-  selectedWidget: number | null;
-  isViewSettings: boolean;
 }
 
 export interface FontParamsType {

@@ -1,12 +1,11 @@
-import { Story } from '.';
+import { Story, WidgetType } from '.';
 
 export interface StoriesState {
   stories: { [storyId: string]: Story };
   editor: {
-    widgetBuffer: any;
-    selectedWidget: string | null;
-    selectedStory: string;
-    viewSettings: boolean;
+    widgetBuffer: WidgetType | null;
+    selectedStoryId: string | null;
+    selectedWidgetId: string | null;
     isPickerOpen: boolean;
     changedStories: string[];
   };

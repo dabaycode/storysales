@@ -16,9 +16,8 @@ const b = block('EditorLayout');
 
 export const EditorLayout: React.FC = ({ children }) => {
   const isPickerOpen = useSelector((store: RootState) => store.stories.editor.isPickerOpen);
-  const state = useSelector((store: RootState) => store.stories);
-  const stories = state.stories;
-  const story = state.stories[state.editor.selectedStory];
+  const storyId = useSelector((store: RootState) => store.stories.editor.selectedStoryId);
+
   const { appId } = useParams<{ appId: string }>();
 
   useAuth();
@@ -30,18 +29,18 @@ export const EditorLayout: React.FC = ({ children }) => {
       <div className={b('header')}>
         <EditorHeader />
       </div>
-      <main className={b('main', { noStories: !Object.keys(stories).length || !story })}>
-        <div className={b('sidebar', { noStories: !Object.keys(stories).length || !story })}>
+      <main className={b('main', { noStories: !storyId })}>
+        <div className={b('sidebar', { noStories: !storyId })}>
           <EditorSidebar />
         </div>
 
         <div className={b('content')}>{children}</div>
 
-        {story && (
+        {storyId && (
           <SimpleBar
             className={b('settingsContainer', {
               pickerOpen: isPickerOpen,
-              noStories: !Object.keys(stories).length || !story
+              noStories: !storyId
             })}
             scrollableNodeProps={{ className: b('settingsContentWrapper') }}
           >

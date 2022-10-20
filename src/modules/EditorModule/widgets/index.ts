@@ -10,3 +10,4 @@ export * from './TalkAboutWidget';
 export * from './TextWidget';
 export * from './TimerWidget';
 export * from './GiphyWidget';
+export * from './EmojiReactionWidget';

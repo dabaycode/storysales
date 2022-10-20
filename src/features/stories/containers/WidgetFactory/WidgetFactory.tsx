@@ -3,24 +3,30 @@ import cn from 'classnames';
 import Moveable from 'react-moveable';
 import './WidgetFactory.scss';
 import { useAppDispatch } from '@store';
-import { WidgetType } from '@features';
+import { WidgetPositionLimitsType, WidgetType } from '@features';
+import { getWidgetPositionLimits } from '@features/stories/consts';
 import { storiesSlice } from '../../storiesSlice';
 import { renderWidgetControl } from '../../utils';
 
-interface Props extends WidgetType {
+interface Props {
+  widget: WidgetType;
   zIndex: number;
   isSelected: boolean;
+  onChange(payload: WidgetType): void;
 }
 
 const RENDER_DIRECTIONS = ['nw', 'n', 'ne', 'w', 'e', 'sw', 's', 'se'];
 
-const WidgetFactory = (props: Props) => {
+const WidgetFactory: React.FC<Props> = (props) => {
+  const { widget, isSelected, zIndex, onChange } = props;
+  const { id, position, content } = widget;
+
+  const positionLimits = getWidgetPositionLimits(widget.content.type);
+
   const dispatch = useAppDispatch();
 
   const targetRef = React.useRef(null);
   const moveableRef = React.useRef<Moveable>(null);
-
-  const { position, id, positionLimits, isSelected, zIndex, content } = props;
 
   const getWidgetWidth = useCallback(
     (width?: number): any => {
@@ -45,18 +51,19 @@ const WidgetFactory = (props: Props) => {
   );
 
   const updateState = (newPosition: WidgetType['position']) => {
-    dispatch(
-      storiesSlice.actions.updateStoryWidget({
-        widgetId: id,
-        widget: { position: newPosition }
-      })
-    );
+    onChange({ ...widget, position: newPosition });
   };
 
-  const handleSelectObject = (e: any) => {
-    e.stopPropagation();
-    dispatch(storiesSlice.actions.selectStoryWidget(id));
-  };
+  const handleSelectObject = useCallback(
+    (e: any) => {
+      e.stopPropagation();
+
+      if (!isSelected) {
+        dispatch(storiesSlice.actions.setSelectedStoryWidgetId(widget.id));
+      }
+    },
+    [isSelected]
+  );
 
   const handleDrag = (e: any) => {
     updateState({
@@ -70,13 +77,8 @@ const WidgetFactory = (props: Props) => {
     });
   };
 
-  const handleDragEnd = () => {
-    dispatch(storiesSlice.actions.viewWidgetSettings(true));
-  };
-
   const handleDragStart = (e: any) => {
     e.set([position.x, position.y]);
-    dispatch(storiesSlice.actions.viewWidgetSettings(false));
   };
 
   const handleResize = (e: any) => {
@@ -162,7 +164,7 @@ const WidgetFactory = (props: Props) => {
         }}
         onClick={handleSelectObject}
       >
-        {renderWidgetControl(props.content, position, positionLimits)}
+        {renderWidgetControl(content, position, positionLimits)}
       </div>
       <Moveable
         className={cn('storyObjectComponent__moveable', {
@@ -182,7 +184,7 @@ const WidgetFactory = (props: Props) => {
         warpable
         zoom={2.7}
         onDrag={handleDrag}
-        onDragEnd={handleDragEnd}
+        // onDragEnd={handleDragEnd}
         // onDragOrigin={handleDragOrigin}
         // onDragOriginStart={handleDragOriginStart}
         onDragStart={handleDragStart}
@@ -190,7 +192,6 @@ const WidgetFactory = (props: Props) => {
         onResize={handleResize}
         onResizeStart={handleResizeStart}
         onRotate={handleRotate}
-        // onRotateStart={handleRotateStart}
       />
     </>
   );

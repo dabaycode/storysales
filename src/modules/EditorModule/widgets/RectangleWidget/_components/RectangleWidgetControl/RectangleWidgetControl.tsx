@@ -27,7 +27,7 @@ export const RectangleWidgetControl = memo((props: PropsType) => {
 
   const backgroundStyles = {
     background: renderBackgroundStyles(fillColor),
-    borderRadius: `${fillBorderRadius - strokeThickness}px`
+    borderRadius: fillBorderRadius ? `${fillBorderRadius - strokeThickness}px` : '0px'
   };
 
   return (

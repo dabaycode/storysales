@@ -22,7 +22,7 @@ const GradientPicker: React.FC<Props> = (props) => {
     second: gradient[1],
     changed: false
   });
-  const selectedStoryId = useSelector((store: RootState) => store.stories.editor.selectedStory);
+  const selectedStoryId = useSelector((store: RootState) => store.stories.editor.selectedStoryId);
 
   useEffect(() => {
     if (isOpen) {
