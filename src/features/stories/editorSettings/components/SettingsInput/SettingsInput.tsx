@@ -50,10 +50,8 @@ export const SettingsInput: React.FC<Props> = (props) => {
     if (valuePostfix && type === 'text') {
       const newValue = event.target.value.replace(valuePostfix, '');
 
-      if (onChange) {
-        if (newValue) {
-          onChange(+newValue || 0);
-        }
+      if (onChange && newValue) {
+        onChange(+newValue || 0);
       }
 
       return;
@@ -80,7 +78,7 @@ export const SettingsInput: React.FC<Props> = (props) => {
           steps={1}
           value={Number(value)}
           onChange={handleChangeScrub}
-          onScrubEnd={() => {}}
+          onScrubEnd={() => { }}
         >
           {content}
         </Scrubber>
