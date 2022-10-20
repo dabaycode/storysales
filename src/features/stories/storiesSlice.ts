@@ -4,7 +4,7 @@ import { StoryStatus, informSlice } from '@features';
 import { BackgroundType } from '@modules';
 import { RootState } from '@store';
 import i18n from '../../i18n/i18n';
-import { StoriesState, Story, BackgroundBlob } from './types';
+import { StoriesState, Story, BackgroundBlob, WidgetType } from './types';
 
 const COPY_WIDGET_DEVIATION = 50;
 
@@ -235,7 +235,7 @@ export const storiesSlice = createSlice({
         state.readyToSave = false;
       }
     },
-    updateStoryWidget(state, action: PayloadAction<{ widgetId: string; widget: any }>) {
+    updateStoryWidget(state, action: PayloadAction<{ widgetId: string; widget: WidgetType }>) {
       const selectedStoryId = state.editor.selectedStoryId;
 
       if (selectedStoryId) {

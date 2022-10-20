@@ -155,11 +155,7 @@ export interface WidgetPositionLimitsType {
   isRotatable: boolean;
 }
 
-export interface WidgetType {
-  id: string;
-  position: WidgetPositionType;
-  positionLimits: WidgetPositionLimitsType;
-  content:
+export type WidgetContentType =
   | RectangleState
   | EllipseState
   | TextState
@@ -172,6 +168,25 @@ export interface WidgetType {
   | TimerState
   | ChooseAnswerState
   | GiphyState;
+
+export type WidgetParamsType =
+  | ChooseAnswerParamsType
+  | EllipseWidgetParamsType
+  | GiphyWidgetParamsType
+  | RectangleWidgetParamsType
+  | TalkAboutWidgetParamsType
+  | TimerWidgetParamsType
+  | TextWidgetParamsType
+  | SwipeUpWidgetParamsType
+  | SliderWidgetParamsType
+  | QuestionWidgetParamsType
+  | ClickMeWidgetParamsType
+  | EmojiReactionWidgetParamsType;
+export interface WidgetType {
+  id: string;
+  position: WidgetPositionType;
+  positionLimits: WidgetPositionLimitsType;
+  content: WidgetContentType;
 }
 
 export interface StoryStatistic {
