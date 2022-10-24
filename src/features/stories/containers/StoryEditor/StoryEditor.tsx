@@ -89,12 +89,16 @@ const StoryEditor: React.FC<StoryEditorProps> = ({ isAltPressed }) => {
       onClick={handleDiscardSelect}
     >
       {storyState?.widgets.map((widget, index) => {
+        const hasSelected = !!selectedWidgetId;
         const isSelected = widget.id === selectedWidgetId;
+        const isHovered = widget.id === hoveredWidgetId;
 
         return (
           <StoryObjectComponent
+            hasSelected={hasSelected}
             hoveredWidget={hoveredWidget}
             isAltPressed={isAltPressed}
+            isHovered={isHovered}
             isSelected={isSelected}
             key={widget.id}
             widget={widget}

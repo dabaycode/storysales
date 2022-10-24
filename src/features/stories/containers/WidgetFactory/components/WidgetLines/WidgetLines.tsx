@@ -1,128 +1,125 @@
 import React, { useEffect, useState } from 'react';
-import { getScalableValue, STORY_HEIGHT, STORY_WIDTH, WidgetPositionType } from '@features';
-import block from 'bem-cn';
+import { STORY_HEIGHT, STORY_WIDTH, WidgetPositionType } from '@features';
 import { WidgetLine } from './WidgetLine';
-import './WidgetLines.scss';
-
-const b = block('WidgetLines');
+import { WidgetOutline } from './WidgetOutline';
 
 interface WidgetLinesProps {
   selectedPosition: WidgetPositionType;
   hoveredPosition?: WidgetPositionType;
 }
 
-export const WidgetLines: React.FC<WidgetLinesProps> = ({ selectedPosition, hoveredPosition }) => {
-  const lineWidth = getScalableValue(1);
+const getX = (position: WidgetPositionType) => position.origin?.x ?? position.x;
+const getY = (position: WidgetPositionType) => position.origin?.y ?? position.y;
+const getWidth = (position: WidgetPositionType) =>
+  position.origin?.width ?? position.realWidth ?? 0;
+const getHeight = (position: WidgetPositionType) =>
+  position.origin?.height ?? position.realHeight ?? 0;
 
+export const WidgetLines: React.FC<WidgetLinesProps> = ({ selectedPosition, hoveredPosition }) => {
   const defaultState = {
     top: {
-      top: selectedPosition.origin?.y ? -selectedPosition.origin?.y : -selectedPosition.y,
-      height: selectedPosition.origin?.y ?? selectedPosition.y
+      top: 0,
+      height: 0
     },
     right: {
-      left: selectedPosition.origin?.width ?? selectedPosition.realWidth,
-      width: selectedPosition.origin?.x
-        ? STORY_WIDTH - (selectedPosition.origin.x + selectedPosition.origin.width)
-        : STORY_WIDTH - (selectedPosition.x + (selectedPosition.realWidth ?? 0))
+      left: 0,
+      width: 0
     },
     bottom: {
-      top: selectedPosition.origin
-        ? selectedPosition.origin?.height
-        : selectedPosition.realHeight ?? 0,
-      height: selectedPosition.origin?.y
-        ? STORY_HEIGHT - selectedPosition.origin?.y - selectedPosition.origin?.height
-        : STORY_HEIGHT - selectedPosition.y - (selectedPosition.realHeight ?? 0)
+      top: 0,
+      height: 0
     },
     left: {
-      left: selectedPosition.origin?.x ? -selectedPosition.origin?.x : -selectedPosition.x,
-      width: selectedPosition.origin?.x ?? selectedPosition.x
+      left: 0,
+      width: 0
     }
   };
 
   const [state, setState] = useState(defaultState);
 
   useEffect(() => {
-    console.log(hoveredPosition);
+    const commonDistances = {
+      top: {
+        top: -getY(selectedPosition),
+        height: getY(selectedPosition)
+      },
+      right: {
+        left: getWidth(selectedPosition),
+        width: STORY_WIDTH - (getX(selectedPosition) + getWidth(selectedPosition))
+      },
+      bottom: {
+        top: getHeight(selectedPosition),
+        height: STORY_HEIGHT - getY(selectedPosition) - getHeight(selectedPosition)
+      },
+      left: {
+        left: -getX(selectedPosition),
+        width: getX(selectedPosition)
+      }
+    };
+    // above selected
+    if (hoveredPosition && hoveredPosition.y < selectedPosition.y) {
+      const topHeight =
+        getY(selectedPosition) - (getY(hoveredPosition) + getHeight(hoveredPosition));
 
-    if (selectedPosition && !hoveredPosition) {
       setState({
+        ...commonDistances,
         top: {
-          top: selectedPosition.origin?.y ? -selectedPosition.origin?.y : -selectedPosition.y,
-          height: selectedPosition.origin?.y ?? selectedPosition.y
-        },
-        right: {
-          left: selectedPosition.origin?.width ?? selectedPosition.realWidth,
-          width: selectedPosition.origin?.x
-            ? STORY_WIDTH - (selectedPosition.origin.x + selectedPosition.origin.width)
-            : STORY_WIDTH - (selectedPosition.x + (selectedPosition.realWidth ?? 0))
-        },
-        bottom: {
-          top: selectedPosition.origin
-            ? selectedPosition.origin?.height
-            : selectedPosition.realHeight ?? 0,
-          height: selectedPosition.origin?.y
-            ? STORY_HEIGHT - selectedPosition.origin?.y - selectedPosition.origin?.height
-            : STORY_HEIGHT - selectedPosition.y - (selectedPosition.realHeight ?? 0)
-        },
-        left: {
-          left: selectedPosition.origin?.x ? -selectedPosition.origin?.x : -selectedPosition.x,
-          width: selectedPosition.origin?.x ?? selectedPosition.x
+          top: -topHeight,
+          height: topHeight
         }
       });
+
+      console.log('hovered', hoveredPosition);
+      console.log('selected', selectedPosition);
+
+      // in selected
+      // } else if (
+      //   hoveredPosition.y > selectedPosition.y &&
+      //   hoveredPosition.y < selectedPosition.y + selectedPosition.height
+      // ) {
+
+      // // below selected
+      // } else if (hoveredPosition.y > selectedPosition.y + selectedPosition.height) {
+      // }
+    } else {
+      setState(commonDistances);
     }
   }, [selectedPosition, hoveredPosition]);
 
   return (
-    <div
-      className={b()}
-      style={{
-        borderWidth: lineWidth
-      }}
-    >
-      <div
-        className={b('outline')}
-        style={{
-          width: selectedPosition.origin?.width,
-          height: selectedPosition.origin?.height,
-          top: selectedPosition.origin?.y ? selectedPosition.origin?.y - selectedPosition.y : 0,
-          left: selectedPosition.origin?.x ? selectedPosition.origin?.x - selectedPosition.x : 0,
-          borderWidth: selectedPosition.rotate !== 0 ? lineWidth : undefined,
-          transform: `rotate(${-selectedPosition.rotate}deg)`
-        }}
-      >
-        {/* top */}
-        <WidgetLine
-          height={state.top.height}
-          left="50%"
-          top={state.top.top}
-          transform="translateX(-50%)"
-          value={state.top.height}
-        />
-        {/* right */}
-        <WidgetLine
-          left={state.right.left}
-          top="50%"
-          transform="translateY(-50%)"
-          value={state.right.width}
-          width={state.right.width}
-        />
-        {/* bottom */}
-        <WidgetLine
-          height={state.bottom.height}
-          left="50%"
-          top={state.bottom.top}
-          transform="translateX(-50%)"
-          value={state.bottom.height}
-        />
-        {/* left */}
-        <WidgetLine
-          left={state.left.left}
-          top="50%"
-          transform="translateY(-50%)"
-          value={state.left.width}
-          width={state.left.width}
-        />
-      </div>
-    </div>
+    <WidgetOutline position={selectedPosition}>
+      {/* top */}
+      <WidgetLine
+        height={state.top.height}
+        left="50%"
+        top={state.top.top}
+        transform="translateX(-50%)"
+        value={state.top.height}
+      />
+      {/* right */}
+      <WidgetLine
+        left={state.right.left}
+        top="50%"
+        transform="translateY(-50%)"
+        value={state.right.width}
+        width={state.right.width}
+      />
+      {/* bottom */}
+      <WidgetLine
+        height={state.bottom.height}
+        left="50%"
+        top={state.bottom.top}
+        transform="translateX(-50%)"
+        value={state.bottom.height}
+      />
+      {/* left */}
+      <WidgetLine
+        left={state.left.left}
+        top="50%"
+        transform="translateY(-50%)"
+        value={state.left.width}
+        width={state.left.width}
+      />
+    </WidgetOutline>
   );
 };

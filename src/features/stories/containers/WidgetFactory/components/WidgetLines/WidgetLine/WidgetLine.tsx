@@ -45,16 +45,18 @@ export const WidgetLine: React.FC<WidgetLineProps> = (props) => {
         transform: `rotate(${rotate}deg); ${transform}`
       }}
     >
-      <span
-        className={b('value')}
-        style={{
-          fontSize: getScalableValue(14),
-          padding: `${getScalableValue(2)}px ${getScalableValue(4)}px`,
-          borderRadius: `${getScalableValue(2)}px`
-        }}
-      >
-        {value}
-      </span>
+      {value > 0 && (
+        <span
+          className={b('value')}
+          style={{
+            fontSize: getScalableValue(14),
+            padding: `${getScalableValue(2)}px ${getScalableValue(4)}px`,
+            borderRadius: `${getScalableValue(2)}px`
+          }}
+        >
+          {value}
+        </span>
+      )}
     </div>
   );
 };

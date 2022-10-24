@@ -8,20 +8,32 @@ import { getWidgetPositionLimits } from '@features/stories/consts';
 import { storiesSlice } from '../../storiesSlice';
 import { renderWidgetControl } from '../../utils';
 import { WidgetLines } from './components/WidgetLines';
+import { WidgetOutline } from './components/WidgetLines/WidgetOutline';
 
 interface Props {
   widget: WidgetType;
   hoveredWidget?: WidgetType;
   zIndex: number;
   isSelected: boolean;
+  isHovered: boolean;
   isAltPressed?: boolean;
+  hasSelected?: boolean;
   onChange(payload: WidgetType): void;
 }
 
 const RENDER_DIRECTIONS = ['nw', 'n', 'ne', 'w', 'e', 'sw', 's', 'se'];
 
 const WidgetFactory: React.FC<Props> = (props) => {
-  const { widget, hoveredWidget, isSelected, zIndex, isAltPressed, onChange } = props;
+  const {
+    widget,
+    hoveredWidget,
+    isSelected,
+    isHovered,
+    hasSelected,
+    zIndex,
+    isAltPressed,
+    onChange
+  } = props;
   const { id, position, content } = widget;
 
   const positionLimits = getWidgetPositionLimits(widget.content.type);
@@ -172,9 +184,7 @@ const WidgetFactory: React.FC<Props> = (props) => {
   }, [position, content.params]);
 
   const handleHoverObject = () => {
-    if (isAltPressed) {
-      dispatch(storiesSlice.actions.setHoveredWidgetId(widget.id));
-    }
+    dispatch(storiesSlice.actions.setHoveredWidgetId(widget.id));
   };
 
   const handleUnhoverObject = () => {
@@ -204,11 +214,19 @@ const WidgetFactory: React.FC<Props> = (props) => {
         onMouseLeave={handleUnhoverObject}
       >
         {renderWidgetControl(content, position, positionLimits)}
-        {isAltPressed && isSelected && (
-          <WidgetLines
-            hoveredPosition={hoveredWidget?.id !== widget.id ? hoveredWidget?.position : undefined}
-            selectedPosition={position}
-          />
+        {isAltPressed && (
+          <>
+            {isSelected ? (
+              <WidgetLines
+                hoveredPosition={
+                  hoveredWidget?.id !== widget.id ? hoveredWidget?.position : undefined
+                }
+                selectedPosition={position}
+              />
+            ) : (
+              isHovered && hasSelected && <WidgetOutline position={widget.position} />
+            )}
+          </>
         )}
       </div>
       <Moveable
