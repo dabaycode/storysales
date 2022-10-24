@@ -12,11 +12,16 @@ import { storiesSlice } from '../../storiesSlice';
 
 const b = block('StoryEditor');
 
-const StoryEditor: React.FC = () => {
+interface StoryEditorProps {
+  isAltPressed?: boolean;
+}
+
+const StoryEditor: React.FC<StoryEditorProps> = ({ isAltPressed }) => {
   const selectedStoryId =
     useSelector(({ stories }: RootState) => stories.editor.selectedStoryId) ?? '';
   const selectedWidgetId = useSelector(({ stories }: RootState) => stories.editor.selectedWidgetId);
   const selectedStory = useSelector(({ stories }: RootState) => stories.stories[selectedStoryId]);
+  const hoveredWidgetId = useSelector((store: RootState) => store.stories.editor.hoveredWidgetId);
   const dispatch = useAppDispatch();
   const [isVideoLoading, setVideoLoading] = useState(false);
   const [storyState, setStoryState] = useState<Story | null>(selectedStory);
@@ -58,6 +63,9 @@ const StoryEditor: React.FC = () => {
     });
   };
 
+  const hoveredWidgets = storyState?.widgets.filter((widget) => widget.id === hoveredWidgetId);
+  const hoveredWidget = hoveredWidgets?.length ? hoveredWidgets[0] : undefined;
+
   const storyChanged = useDebounce(storyState, 300);
 
   useEffect(() => {
@@ -85,6 +93,8 @@ const StoryEditor: React.FC = () => {
 
         return (
           <StoryObjectComponent
+            hoveredWidget={hoveredWidget}
+            isAltPressed={isAltPressed}
             isSelected={isSelected}
             key={widget.id}
             widget={widget}

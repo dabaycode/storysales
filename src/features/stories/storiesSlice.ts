@@ -13,6 +13,7 @@ const initialState: StoriesState = {
   editor: {
     widgetBuffer: null,
     selectedStoryId: null,
+    hoveredWidgetId: null,
     selectedWidgetId: null,
     changedStories: [],
     isPickerOpen: false
@@ -36,6 +37,7 @@ export const storiesSlice = createSlice({
         widgetBuffer: null,
         selectedStoryId: action.payload.length ? action.payload[0].id : null,
         selectedWidgetId: null,
+        hoveredWidgetId: null,
         changedStories: [],
         isPickerOpen: false
       };
@@ -97,6 +99,9 @@ export const storiesSlice = createSlice({
     },
     removeStory(state, action: PayloadAction<Story['id']>) {
       delete state.stories[action.payload];
+    },
+    setHoveredWidgetId(state, action: PayloadAction<string | null>) {
+      state.editor.hoveredWidgetId = action.payload;
     },
     setSelectedStoryId(state, action: PayloadAction<string | null>) {
       state.editor.selectedStoryId = action.payload;

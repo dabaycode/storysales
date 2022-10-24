@@ -1,3 +1,4 @@
+import { STORY_HEIGHT, STORY_WIDTH } from '@features';
 import { useWindowSize } from '@react-hook/window-size';
 import { useEffect, useState } from 'react';
 
@@ -10,8 +11,8 @@ export const useCardSize = () => {
   };
 
   const [cardSize, setCardSize] = useState({
-    width: 1080,
-    height: 1920
+    width: STORY_WIDTH,
+    height: STORY_HEIGHT
   });
 
   useEffect(() => {

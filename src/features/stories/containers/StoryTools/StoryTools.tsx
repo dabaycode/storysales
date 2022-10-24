@@ -1,6 +1,7 @@
 import React from 'react';
 import { useParams } from 'react-router-dom';
 import { useSelector } from 'react-redux';
+import { STORY_HEIGHT, STORY_WIDTH } from '@features';
 import { RootState, useAppDispatch } from '@store';
 import { ColorPicker, SettingsBox } from '@modules';
 import {
@@ -145,8 +146,8 @@ const StoryTools: React.FunctionComponent = () => {
 
       <SettingsBox.Group title={t('editor.storySize')}>
         <ControlGroup lock>
-          <SettingsInput disabled postfix="px" prefix="W" type="number" value={1080} />
-          <SettingsInput disabled postfix="px" prefix="H" type="number" value={1920} />
+          <SettingsInput disabled postfix="px" prefix="W" type="number" value={STORY_WIDTH} />
+          <SettingsInput disabled postfix="px" prefix="H" type="number" value={STORY_HEIGHT} />
         </ControlGroup>
       </SettingsBox.Group>
       <SettingsBox.Group title={t('editor.storyPosition')}>

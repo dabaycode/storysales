@@ -4,3 +4,11 @@ export const MAX_GROUP_AVATAR_SIZE_MB = 5;
 export const MAX_GROUP_AVATAR_SIZE_KB = MAX_GROUP_AVATAR_SIZE_MB * KB_IN_MB;
 export const MAX_FILE_SIZE_KB = MAX_FILE_SIZE_MB * KB_IN_MB;
 export const SCALE_INDEX = 2.76;
+export const STORY_WIDTH = 1080;
+export const STORY_HEIGHT = 1920;
+export const DEFAULT_WIDGET_PARAMS = {
+  width: 100,
+  height: 100,
+  x: 100,
+  y: 100
+};
