@@ -214,6 +214,7 @@ const WidgetFactory: React.FC<Props> = (props) => {
         onMouseLeave={handleUnhoverObject}
       >
         {renderWidgetControl(content, position, positionLimits)}
+
         {isAltPressed && (
           <>
             {isSelected ? (
