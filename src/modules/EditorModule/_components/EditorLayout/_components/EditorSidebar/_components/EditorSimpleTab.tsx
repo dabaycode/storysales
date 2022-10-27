@@ -40,8 +40,12 @@ export const EditorSimpleTab = () => {
         width: getScalableValue(WIDGET_PARAMS[StoryObjectType.TEXT].width),
         height: getScalableValue(WIDGET_PARAMS[StoryObjectType.TEXT].height),
         center: {
-          x: getScalableValue(WIDGET_PARAMS[StoryObjectType.TEXT].width / 2),
-          y: getScalableValue(WIDGET_PARAMS[StoryObjectType.TEXT].height / 2)
+          x: getScalableValue(
+            (WIDGET_PARAMS[StoryObjectType.TEXT].x + WIDGET_PARAMS[StoryObjectType.TEXT].width) / 2
+          ),
+          y: getScalableValue(
+            (WIDGET_PARAMS[StoryObjectType.TEXT].y + WIDGET_PARAMS[StoryObjectType.TEXT].height) / 2
+          )
         },
         realWidth: getScalableValue(WIDGET_PARAMS[StoryObjectType.TEXT].width),
         realHeight: getScalableValue(WIDGET_PARAMS[StoryObjectType.TEXT].height),

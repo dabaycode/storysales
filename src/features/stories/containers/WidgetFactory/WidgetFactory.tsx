@@ -185,8 +185,6 @@ const WidgetFactory: React.FC<Props> = (props) => {
     }
   }, [isAltPressed, position.x, position.y, position.width, position.height, position.rotate]);
 
-  console.log(position);
-
   return (
     <>
       {/* eslint-disable-next-line jsx-a11y/no-static-element-interactions,jsx-a11y/click-events-have-key-events */}

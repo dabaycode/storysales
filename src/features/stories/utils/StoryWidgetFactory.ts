@@ -191,8 +191,8 @@ class StoryWidgetFactory {
       realWidth: getScalableValue(DEFAULT_WIDGET_PARAMS.width),
       realHeight: getScalableValue(DEFAULT_WIDGET_PARAMS.height),
       center: {
-        x: getScalableValue(DEFAULT_WIDGET_PARAMS.width / 2),
-        y: getScalableValue(DEFAULT_WIDGET_PARAMS.height / 2)
+        x: getScalableValue((DEFAULT_WIDGET_PARAMS.x + DEFAULT_WIDGET_PARAMS.width) / 2),
+        y: getScalableValue((DEFAULT_WIDGET_PARAMS.y + DEFAULT_WIDGET_PARAMS.height) / 2)
       },
       origin: {
         width: getScalableValue(DEFAULT_WIDGET_PARAMS.width),

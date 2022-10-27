@@ -28,8 +28,8 @@ const GiphyWidgetListComponent: React.FunctionComponent<Props> = (props) => {
           x: getScalableValue(DEFAULT_WIDGET_PARAMS.x),
           y: getScalableValue(DEFAULT_WIDGET_PARAMS.y),
           center: {
-            x: getScalableValue(DEFAULT_WIDGET_PARAMS.x / 2),
-            y: getScalableValue(DEFAULT_WIDGET_PARAMS.y / 2)
+            x: getScalableValue((DEFAULT_WIDGET_PARAMS.x + DEFAULT_WIDGET_PARAMS.width) / 2),
+            y: getScalableValue((DEFAULT_WIDGET_PARAMS.y + DEFAULT_WIDGET_PARAMS.height) / 2)
           },
           width: getScalableValue(DEFAULT_WIDGET_PARAMS.width),
           height: getScalableValue(DEFAULT_WIDGET_PARAMS.height),
