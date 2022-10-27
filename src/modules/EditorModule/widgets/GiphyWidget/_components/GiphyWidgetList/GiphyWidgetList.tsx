@@ -4,7 +4,7 @@ import { Grid, SearchBar, SearchContextManager, SearchContext } from '@giphy/rea
 import { IGif } from '@giphy/js-types';
 import './GiphyWidgetList.scss';
 import { useAppDispatch } from '@store';
-import { getScalableValue, storiesSlice, StoryObjectType } from '@features';
+import { DEFAULT_WIDGET_PARAMS, getScalableValue, storiesSlice, StoryObjectType } from '@features';
 import { nanoid } from 'nanoid';
 import { useTranslation } from 'react-i18next';
 import { getWidgetPositionLimits } from '@features/stories/consts';
@@ -24,13 +24,17 @@ const GiphyWidgetListComponent: React.FunctionComponent<Props> = (props) => {
       storiesSlice.actions.addStoryWidget({
         id: `WG${nanoid()}`,
         position: {
-          x: getScalableValue(100),
-          y: getScalableValue(100),
-          width: getScalableValue(100),
-          height: getScalableValue(100),
-          realWidth: getScalableValue(100),
-          realHeight: getScalableValue(100),
-          rotate: 0
+          rotate: 0,
+          x: getScalableValue(DEFAULT_WIDGET_PARAMS.x),
+          y: getScalableValue(DEFAULT_WIDGET_PARAMS.y),
+          center: {
+            x: getScalableValue((DEFAULT_WIDGET_PARAMS.x + DEFAULT_WIDGET_PARAMS.width) / 2),
+            y: getScalableValue((DEFAULT_WIDGET_PARAMS.y + DEFAULT_WIDGET_PARAMS.height) / 2)
+          },
+          width: getScalableValue(DEFAULT_WIDGET_PARAMS.width),
+          height: getScalableValue(DEFAULT_WIDGET_PARAMS.height),
+          realWidth: getScalableValue(DEFAULT_WIDGET_PARAMS.width),
+          realHeight: getScalableValue(DEFAULT_WIDGET_PARAMS.height)
         },
         positionLimits: getWidgetPositionLimits(StoryObjectType.GIPHY),
         content: {

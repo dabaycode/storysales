@@ -130,6 +130,12 @@ export interface WidgetPositionType {
     x: number;
     y: number;
   };
+  origin?: {
+    x: number;
+    y: number;
+    width: number;
+    height: number;
+  };
   width: number | string;
   height: number;
   rotate: number;

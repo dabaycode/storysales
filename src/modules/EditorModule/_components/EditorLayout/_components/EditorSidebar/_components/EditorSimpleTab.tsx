@@ -16,6 +16,7 @@ import { onUploadProgress } from '@features/inform/utils';
 import { useSelector } from 'react-redux';
 import StoryWidgetFactory from '../../../../../../../features/stories/utils/StoryWidgetFactory';
 import { WidgetItem, WidgetList } from './WidgetList/WidgetList';
+import { WIDGET_PARAMS } from './consts';
 
 const storyWidgetFactory = new StoryWidgetFactory();
 
@@ -34,16 +35,20 @@ export const EditorSimpleTab = () => {
     const textParams = storyWidgetFactory.makeWithPosition(
       StoryObjectType.TEXT,
       {
-        x: getScalableValue(140),
-        y: getScalableValue(85),
-        width: getScalableValue(90),
-        height: getScalableValue(27),
+        x: getScalableValue(WIDGET_PARAMS[StoryObjectType.TEXT].x),
+        y: getScalableValue(WIDGET_PARAMS[StoryObjectType.TEXT].y),
+        width: getScalableValue(WIDGET_PARAMS[StoryObjectType.TEXT].width),
+        height: getScalableValue(WIDGET_PARAMS[StoryObjectType.TEXT].height),
         center: {
-          x: getScalableValue(185),
-          y: getScalableValue(98.5)
+          x: getScalableValue(
+            (WIDGET_PARAMS[StoryObjectType.TEXT].x + WIDGET_PARAMS[StoryObjectType.TEXT].width) / 2
+          ),
+          y: getScalableValue(
+            (WIDGET_PARAMS[StoryObjectType.TEXT].y + WIDGET_PARAMS[StoryObjectType.TEXT].height) / 2
+          )
         },
-        realWidth: getScalableValue(90),
-        realHeight: getScalableValue(27),
+        realWidth: getScalableValue(WIDGET_PARAMS[StoryObjectType.TEXT].width),
+        realHeight: getScalableValue(WIDGET_PARAMS[StoryObjectType.TEXT].height),
         rotate: 0
       },
       recentFont

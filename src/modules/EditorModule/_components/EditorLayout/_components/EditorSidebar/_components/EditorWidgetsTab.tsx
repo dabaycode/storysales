@@ -9,12 +9,19 @@ import {
   ChooseAnswerControl
 } from '@modules';
 import { RootState, useAppDispatch } from '@store';
-import { storiesSlice, StoryObjectType, WidgetType, getScalableValue } from '@features';
+import {
+  storiesSlice,
+  StoryObjectType,
+  WidgetType,
+  getScalableValue,
+  DEFAULT_WIDGET_PARAMS
+} from '@features';
 import StoryWidgetFactory from '@features/stories/utils/StoryWidgetFactory';
 import { useTranslation } from 'react-i18next';
 import { useSelector } from 'react-redux';
 import { EmojiReactionWidgetControl } from '../../../../../widgets/EmojiReactionWidget';
 import { WidgetItem, WidgetList } from './WidgetList/WidgetList';
+import { WIDGET_PARAMS } from './consts';
 
 const storyWidgetFactory = new StoryWidgetFactory();
 
@@ -33,16 +40,24 @@ export const EditorWidgetsTab = () => {
           type,
           {
             rotate: 0,
-            x: getScalableValue(100),
-            y: getScalableValue(100),
+            x: getScalableValue(DEFAULT_WIDGET_PARAMS.x),
+            y: getScalableValue(DEFAULT_WIDGET_PARAMS.y),
             center: {
-              x: getScalableValue(150),
-              y: getScalableValue(150)
+              x: getScalableValue(
+                position.x
+                  ? (position.x + (position.realWidth ?? 0)) / 2
+                  : (DEFAULT_WIDGET_PARAMS.x + DEFAULT_WIDGET_PARAMS.width) / 2
+              ),
+              y: getScalableValue(
+                position.y
+                  ? (position.y + (position.realHeight ?? 0)) / 2
+                  : (DEFAULT_WIDGET_PARAMS.y + DEFAULT_WIDGET_PARAMS.height) / 2
+              )
             },
-            width: getScalableValue(100),
-            height: getScalableValue(100),
-            realWidth: getScalableValue(100),
-            realHeight: getScalableValue(100),
+            width: getScalableValue(DEFAULT_WIDGET_PARAMS.width),
+            height: getScalableValue(DEFAULT_WIDGET_PARAMS.height),
+            realWidth: getScalableValue(DEFAULT_WIDGET_PARAMS.width),
+            realHeight: getScalableValue(DEFAULT_WIDGET_PARAMS.height),
             ...position
           },
           recentFont
@@ -56,20 +71,20 @@ export const EditorWidgetsTab = () => {
     <WidgetList>
       <WidgetItem
         onClick={createObject(StoryObjectType.SWIPE_UP, {
-          width: getScalableValue(100),
-          height: getScalableValue(37),
-          realWidth: getScalableValue(100),
-          realHeight: getScalableValue(37)
+          width: getScalableValue(WIDGET_PARAMS[StoryObjectType.SWIPE_UP].width),
+          height: getScalableValue(WIDGET_PARAMS[StoryObjectType.SWIPE_UP].height),
+          realWidth: getScalableValue(WIDGET_PARAMS[StoryObjectType.SWIPE_UP].width),
+          realHeight: getScalableValue(WIDGET_PARAMS[StoryObjectType.SWIPE_UP].height)
         })}
       >
         <ReadOnlyWidgetControl icon={SwipeUpIcon} isVertical text={t('editor.widgets.swipeUp')} />
       </WidgetItem>
       <WidgetItem
         onClick={createObject(StoryObjectType.SLIDER, {
-          width: getScalableValue(196),
-          height: getScalableValue(100),
-          realWidth: getScalableValue(196),
-          realHeight: getScalableValue(95)
+          width: getScalableValue(WIDGET_PARAMS[StoryObjectType.SLIDER].width),
+          height: getScalableValue(WIDGET_PARAMS[StoryObjectType.SLIDER].height),
+          realWidth: getScalableValue(WIDGET_PARAMS[StoryObjectType.SLIDER].width),
+          realHeight: getScalableValue(WIDGET_PARAMS[StoryObjectType.SLIDER].height - 5)
         })}
       >
         <SliderWidget
@@ -79,16 +94,16 @@ export const EditorWidgetsTab = () => {
             value: 50,
             text: t('editor.widgets.howAreYou')
           }}
-          onChange={() => {}}
-          onChangeParams={() => {}}
+          onChange={() => undefined}
+          onChangeParams={() => undefined}
         />
       </WidgetItem>
       <WidgetItem
         onClick={createObject(StoryObjectType.QUESTION, {
-          width: getScalableValue(196),
-          height: getScalableValue(90),
-          realWidth: getScalableValue(196),
-          realHeight: getScalableValue(90)
+          width: getScalableValue(WIDGET_PARAMS[StoryObjectType.QUESTION].width),
+          height: getScalableValue(WIDGET_PARAMS[StoryObjectType.QUESTION].height),
+          realWidth: getScalableValue(WIDGET_PARAMS[StoryObjectType.QUESTION].width),
+          realHeight: getScalableValue(WIDGET_PARAMS[StoryObjectType.QUESTION].height)
         })}
       >
         <QuestionWidget
@@ -99,16 +114,16 @@ export const EditorWidgetsTab = () => {
             decline: t('form.no'),
             color: '#ffffff'
           }}
-          onChange={() => {}}
-          onChangeParams={() => {}}
+          onChange={() => undefined}
+          onChangeParams={() => undefined}
         />
       </WidgetItem>
       <WidgetItem
         onClick={createObject(StoryObjectType.CLICK_ME, {
-          width: getScalableValue(196),
-          height: getScalableValue(50),
-          realWidth: getScalableValue(196),
-          realHeight: getScalableValue(50)
+          width: getScalableValue(WIDGET_PARAMS[StoryObjectType.CLICK_ME].width),
+          height: getScalableValue(WIDGET_PARAMS[StoryObjectType.CLICK_ME].height),
+          realWidth: getScalableValue(WIDGET_PARAMS[StoryObjectType.CLICK_ME].width),
+          realHeight: getScalableValue(WIDGET_PARAMS[StoryObjectType.CLICK_ME].height)
         })}
       >
         <ClickMeWidgetControl
@@ -136,10 +151,10 @@ export const EditorWidgetsTab = () => {
       </WidgetItem>
       <WidgetItem
         onClick={createObject(StoryObjectType.TALK_ABOUT, {
-          width: getScalableValue(196),
-          height: getScalableValue(126),
-          realWidth: getScalableValue(196),
-          realHeight: getScalableValue(126)
+          width: getScalableValue(WIDGET_PARAMS[StoryObjectType.TALK_ABOUT].width),
+          height: getScalableValue(WIDGET_PARAMS[StoryObjectType.TALK_ABOUT].height),
+          realWidth: getScalableValue(WIDGET_PARAMS[StoryObjectType.TALK_ABOUT].width),
+          realHeight: getScalableValue(WIDGET_PARAMS[StoryObjectType.TALK_ABOUT].height)
         })}
       >
         <TalkAboutWidgetControl
@@ -152,10 +167,10 @@ export const EditorWidgetsTab = () => {
       </WidgetItem>
       <WidgetItem
         onClick={createObject(StoryObjectType.EMOJI_REACTION, {
-          width: '100%',
-          height: getScalableValue(70),
-          realWidth: getScalableValue(190),
-          realHeight: getScalableValue(70)
+          width: 'auto',
+          height: getScalableValue(WIDGET_PARAMS[StoryObjectType.EMOJI_REACTION].height),
+          realWidth: getScalableValue(WIDGET_PARAMS[StoryObjectType.EMOJI_REACTION].width),
+          realHeight: getScalableValue(WIDGET_PARAMS[StoryObjectType.EMOJI_REACTION].height)
         })}
       >
         <EmojiReactionWidgetControl
@@ -187,10 +202,10 @@ export const EditorWidgetsTab = () => {
       </WidgetItem> */}
       <WidgetItem
         onClick={createObject(StoryObjectType.CHOOSE_ANSWER, {
-          width: getScalableValue(196),
-          height: getScalableValue(143),
-          realWidth: getScalableValue(196),
-          realHeight: getScalableValue(143)
+          width: getScalableValue(WIDGET_PARAMS[StoryObjectType.CHOOSE_ANSWER].width),
+          height: getScalableValue(WIDGET_PARAMS[StoryObjectType.CHOOSE_ANSWER].height),
+          realWidth: getScalableValue(WIDGET_PARAMS[StoryObjectType.CHOOSE_ANSWER].width),
+          realHeight: getScalableValue(WIDGET_PARAMS[StoryObjectType.CHOOSE_ANSWER].height)
         })}
       >
         <ChooseAnswerControl

@@ -59,17 +59,19 @@ export const EditorStories: React.FC = () => {
 
   const cardSize = useCardSize();
 
-  const [isControlDown, setIsControlDown] = useState(false);
+  const [keyPressed, setKeyPressed] = useState<string | null>(null);
 
   const handleKeyDown = useCallback(
     (event: KeyboardEvent) => {
       if (event.keyCode === CMD_KEY_CODE || event.keyCode === CONTROL_KEY_CODE) {
-        setIsControlDown(true);
+        setKeyPressed('CONTROL');
+      } else if (event.code.includes('Alt')) {
+        setKeyPressed('ALT');
       }
 
       const activeElement = document.activeElement?.tagName;
 
-      if (isControlDown && (activeElement === 'BODY' || activeElement === 'DIV')) {
+      if (keyPressed === 'CONTROL' && (activeElement === 'BODY' || activeElement === 'DIV')) {
         switch (event.code) {
           case 'KeyC':
             if (selectedStoryId && selectedWidgetId) {
@@ -98,12 +100,16 @@ export const EditorStories: React.FC = () => {
         dispatch(storiesSlice.actions.removeStoryWidget());
       }
     },
-    [dispatch, isControlDown, selectedStoryId, selectedWidgetId]
+    [dispatch, keyPressed, selectedStoryId, selectedWidgetId]
   );
 
   const handleKeyUp = useCallback((event: KeyboardEvent) => {
-    if (event.keyCode === CMD_KEY_CODE || event.keyCode === CONTROL_KEY_CODE) {
-      setIsControlDown(false);
+    if (
+      event.keyCode === CMD_KEY_CODE ||
+      event.keyCode === CONTROL_KEY_CODE ||
+      event.code.includes('Alt')
+    ) {
+      setKeyPressed(null);
     }
   }, []);
 
@@ -151,7 +157,7 @@ export const EditorStories: React.FC = () => {
                 height: cardSize.height
               }}
             >
-              <StoryEditor />
+              <StoryEditor isAltPressed={keyPressed === 'ALT'} />
 
               {story.storyData[currentLocale].is_hidden && !onDefaultLocale && (
                 <StoryHiddenMessage selected />
@@ -178,7 +184,7 @@ export const EditorStories: React.FC = () => {
         </button>
       );
     },
-    [cardSize.height, cardSize.width, currentLocale, onDefaultLocale, selectedStoryId]
+    [cardSize.height, cardSize.width, currentLocale, onDefaultLocale, selectedStoryId, keyPressed]
   );
 
   const storiesArr = Object.values(stories).sort((storyA, storyB) =>

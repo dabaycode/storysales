@@ -12,11 +12,16 @@ import { storiesSlice } from '../../storiesSlice';
 
 const b = block('StoryEditor');
 
-const StoryEditor: React.FC = () => {
+interface StoryEditorProps {
+  isAltPressed?: boolean;
+}
+
+const StoryEditor: React.FC<StoryEditorProps> = ({ isAltPressed }) => {
   const selectedStoryId =
     useSelector(({ stories }: RootState) => stories.editor.selectedStoryId) ?? '';
   const selectedWidgetId = useSelector(({ stories }: RootState) => stories.editor.selectedWidgetId);
   const selectedStory = useSelector(({ stories }: RootState) => stories.stories[selectedStoryId]);
+  const hoveredWidgetId = useSelector((store: RootState) => store.stories.editor.hoveredWidgetId);
   const dispatch = useAppDispatch();
   const [isVideoLoading, setVideoLoading] = useState(false);
   const [storyState, setStoryState] = useState<Story | null>(selectedStory);
@@ -34,8 +39,8 @@ const StoryEditor: React.FC = () => {
     }
   }, [selectedStory?.background.type]);
 
-  const handleWidgetChange = (payload: WidgetType) => {
-    if (!isChanged) {
+  const handleWidgetChange = (payload: WidgetType, isFirst: boolean) => {
+    if (!isChanged && !isFirst) {
       setIsChanged(true);
     }
 
@@ -57,6 +62,9 @@ const StoryEditor: React.FC = () => {
       return null;
     });
   };
+
+  const hoveredWidgets = storyState?.widgets.filter((widget) => widget.id === hoveredWidgetId);
+  const hoveredWidget = hoveredWidgets?.length ? hoveredWidgets[0] : undefined;
 
   const storyChanged = useDebounce(storyState, 300);
 
@@ -81,10 +89,16 @@ const StoryEditor: React.FC = () => {
       onClick={handleDiscardSelect}
     >
       {storyState?.widgets.map((widget, index) => {
+        const hasSelected = !!selectedWidgetId;
         const isSelected = widget.id === selectedWidgetId;
+        const isHovered = widget.id === hoveredWidgetId;
 
         return (
           <StoryObjectComponent
+            hasSelected={hasSelected}
+            hoveredWidget={hoveredWidget}
+            isAltPressed={isAltPressed}
+            isHovered={isHovered}
             isSelected={isSelected}
             key={widget.id}
             widget={widget}

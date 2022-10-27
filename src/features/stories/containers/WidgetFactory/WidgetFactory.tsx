@@ -1,24 +1,39 @@
 import React, { useCallback, useEffect } from 'react';
 import cn from 'classnames';
-import Moveable from 'react-moveable';
+import Moveable, { OnDrag, OnResize, OnResizeStart, OnRotate } from 'react-moveable';
 import './WidgetFactory.scss';
 import { useAppDispatch } from '@store';
-import { WidgetPositionLimitsType, WidgetType } from '@features';
+import { SCALE_INDEX, WidgetType } from '@features';
 import { getWidgetPositionLimits } from '@features/stories/consts';
 import { storiesSlice } from '../../storiesSlice';
 import { renderWidgetControl } from '../../utils';
+import { WidgetLines } from './components/WidgetLines';
+import { WidgetOutline } from './components/WidgetLines/WidgetOutline';
 
 interface Props {
   widget: WidgetType;
+  hoveredWidget?: WidgetType;
   zIndex: number;
   isSelected: boolean;
-  onChange(payload: WidgetType): void;
+  isHovered: boolean;
+  isAltPressed?: boolean;
+  hasSelected?: boolean;
+  onChange(payload: WidgetType, isFirst?: boolean): void;
 }
 
 const RENDER_DIRECTIONS = ['nw', 'n', 'ne', 'w', 'e', 'sw', 's', 'se'];
 
 const WidgetFactory: React.FC<Props> = (props) => {
-  const { widget, isSelected, zIndex, onChange } = props;
+  const {
+    widget,
+    hoveredWidget,
+    isSelected,
+    isHovered,
+    hasSelected,
+    zIndex,
+    isAltPressed,
+    onChange
+  } = props;
   const { id, position, content } = widget;
 
   const positionLimits = getWidgetPositionLimits(widget.content.type);
@@ -65,14 +80,14 @@ const WidgetFactory: React.FC<Props> = (props) => {
     [isSelected]
   );
 
-  const handleDrag = (e: any) => {
+  const handleDrag = (e: OnDrag) => {
     updateState({
       ...position,
-      x: Math.round(e.beforeTranslate[0]),
-      y: Math.round(e.beforeTranslate[1]),
+      x: Math.ceil(e.beforeTranslate[0]),
+      y: Math.ceil(e.beforeTranslate[1]),
       center: {
-        x: Math.round(e.beforeTranslate[0] + (position.realWidth as number) / 2),
-        y: Math.round(e.beforeTranslate[1] + (position.realHeight as number) / 2)
+        x: Math.ceil(e.beforeTranslate[0] + (position.realWidth as number) / 2),
+        y: Math.ceil(e.beforeTranslate[1] + (position.realHeight as number) / 2)
       }
     });
   };
@@ -81,7 +96,7 @@ const WidgetFactory: React.FC<Props> = (props) => {
     e.set([position.x, position.y]);
   };
 
-  const handleResize = (e: any) => {
+  const handleResize = (e: OnResize) => {
     let width = e.width;
     let height = e.height;
 
@@ -115,23 +130,23 @@ const WidgetFactory: React.FC<Props> = (props) => {
 
     updateState({
       ...position,
-      x: Math.round(e.drag.beforeTranslate[0]),
-      y: Math.round(e.drag.beforeTranslate[1]),
+      x: Math.ceil(e.drag.beforeTranslate[0]),
+      y: Math.ceil(e.drag.beforeTranslate[1]),
       center: {
-        x: Math.round(e.drag.beforeTranslate[0] + (position.realWidth as number) / 2),
-        y: Math.round(e.drag.beforeTranslate[1] + (position.realHeight as number) / 2)
+        x: Math.ceil(e.drag.beforeTranslate[0] + (position.realWidth as number) / 2),
+        y: Math.ceil(e.drag.beforeTranslate[1] + (position.realHeight as number) / 2)
       },
       width: getWidgetWidth(width),
       height: getWidgetHeight(height)
     });
   };
 
-  const handleResizeStart = (e: any) => {
+  const handleResizeStart = (e: OnResizeStart) => {
     e.setOrigin(['%', '%']);
     e.dragStart && e.dragStart.set([position.x, position.y]);
   };
 
-  const handleRotate = (e: any) => {
+  const handleRotate = (e: OnRotate) => {
     updateState({
       ...position,
       rotate: e.rotate
@@ -144,33 +159,80 @@ const WidgetFactory: React.FC<Props> = (props) => {
     }
   }, [position, content.params]);
 
+  const handleHoverObject = () => {
+    dispatch(storiesSlice.actions.setHoveredWidgetId(widget.id));
+  };
+
+  const handleUnhoverObject = () => {
+    dispatch(storiesSlice.actions.setHoveredWidgetId(null));
+  };
+
+  useEffect(() => {
+    if (moveableRef.current) {
+      const rect = moveableRef.current.moveable.getRect();
+
+      const newPosition = {
+        ...position,
+        origin: {
+          width: Math.floor(rect.width),
+          height: Math.floor(rect.height),
+          x: Math.floor(rect.left),
+          y: Math.floor(rect.top)
+        }
+      };
+
+      onChange({ ...widget, position: newPosition }, true);
+    }
+  }, [isAltPressed, position.x, position.y, position.width, position.height, position.rotate]);
+
   return (
     <>
       {/* eslint-disable-next-line jsx-a11y/no-static-element-interactions,jsx-a11y/click-events-have-key-events */}
       <div
         className={cn('storyObjectComponent', {
-          storyObjectComponent_isSelected: isSelected
+          storyObjectComponent_isSelected: isSelected,
+          storyObjectComponent_isSelectedTop: isSelected && isAltPressed,
+          storyObjectComponent_isHoveredTop: isHovered && isAltPressed
         })}
         id={id}
         ref={targetRef}
         style={{
           zIndex,
-          width: positionLimits.isAutoWidth ? 'auto' : `${position.width}px`,
-          minWidth: positionLimits.minWidth ? `${positionLimits.minWidth}px` : 0,
-          height: positionLimits.isAutoHeight ? 'auto' : `${position.height}px`,
-          left: `${position.x}px`,
-          top: `${position.y}px`,
+          width: positionLimits.isAutoWidth ? 'auto' : position.width,
+          minWidth: positionLimits.minWidth ? positionLimits.minWidth : 0,
+          height: positionLimits.isAutoHeight ? 'auto' : position.height,
+          left: position.x,
+          top: position.y,
           transform: `rotate(${position.rotate}deg)`
         }}
         onClick={handleSelectObject}
+        onMouseEnter={handleHoverObject}
+        onMouseLeave={handleUnhoverObject}
       >
         {renderWidgetControl(content, position, positionLimits)}
+
+        {isAltPressed && (
+          <>
+            {isSelected ? (
+              <WidgetLines
+                hoveredPosition={
+                  hoveredWidget?.id !== widget.id ? hoveredWidget?.position : undefined
+                }
+                selectedPosition={position}
+              />
+            ) : (
+              isHovered && hasSelected && <WidgetOutline position={widget.position} />
+            )}
+          </>
+        )}
       </div>
+
       <Moveable
         className={cn('storyObjectComponent__moveable', {
-          storyObjectComponent__moveable_isSelected: isSelected
+          storyObjectComponent__moveable_isSelected: isSelected,
+          storyObjectComponent_isSelected: isSelected
         })}
-        draggable
+        draggable={isSelected}
         keepRatio={positionLimits.keepRatio}
         origin={false}
         padding={undefined}
@@ -180,15 +242,10 @@ const WidgetFactory: React.FC<Props> = (props) => {
         rotatable={positionLimits.isRotatable}
         rotationPosition="top"
         target={targetRef}
-        throttleResize={5}
         warpable
-        zoom={2.7}
+        zoom={SCALE_INDEX}
         onDrag={handleDrag}
-        // onDragEnd={handleDragEnd}
-        // onDragOrigin={handleDragOrigin}
-        // onDragOriginStart={handleDragOriginStart}
         onDragStart={handleDragStart}
-        // onRender={handleRender}
         onResize={handleResize}
         onResizeStart={handleResizeStart}
         onRotate={handleRotate}

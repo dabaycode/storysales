@@ -14,6 +14,7 @@ import {
   GiphyWidgetParamsType
 } from '@modules';
 import { getWidgetPositionLimits } from '@features/stories/consts';
+import { DEFAULT_WIDGET_PARAMS } from '@features/consts';
 import i18n from '../../../i18n/i18n';
 import { StoryObjectType, WidgetType } from '../types';
 import { getScalableValue } from './calculateWidgetsValues';
@@ -183,15 +184,21 @@ class StoryWidgetFactory {
 
   public make(type: StoryObjectType): WidgetType {
     return this.makeWithPosition(type, {
-      x: getScalableValue(100),
-      y: getScalableValue(100),
-      width: getScalableValue(100),
-      height: getScalableValue(100),
-      realWidth: getScalableValue(100),
-      realHeight: getScalableValue(100),
+      x: getScalableValue(DEFAULT_WIDGET_PARAMS.x),
+      y: getScalableValue(DEFAULT_WIDGET_PARAMS.y),
+      width: getScalableValue(DEFAULT_WIDGET_PARAMS.width),
+      height: getScalableValue(DEFAULT_WIDGET_PARAMS.height),
+      realWidth: getScalableValue(DEFAULT_WIDGET_PARAMS.width),
+      realHeight: getScalableValue(DEFAULT_WIDGET_PARAMS.height),
       center: {
-        x: getScalableValue(150),
-        y: getScalableValue(150)
+        x: getScalableValue((DEFAULT_WIDGET_PARAMS.x + DEFAULT_WIDGET_PARAMS.width) / 2),
+        y: getScalableValue((DEFAULT_WIDGET_PARAMS.y + DEFAULT_WIDGET_PARAMS.height) / 2)
+      },
+      origin: {
+        width: getScalableValue(DEFAULT_WIDGET_PARAMS.width),
+        height: getScalableValue(DEFAULT_WIDGET_PARAMS.height),
+        x: getScalableValue(DEFAULT_WIDGET_PARAMS.x),
+        y: getScalableValue(DEFAULT_WIDGET_PARAMS.y)
       },
       rotate: 0
     });

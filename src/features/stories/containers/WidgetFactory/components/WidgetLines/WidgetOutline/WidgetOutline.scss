@@ -1,0 +1,15 @@
+.WidgetOutline {
+  width: 100%;
+  height: 100%;
+
+  &__outline {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    border-style: solid;
+    border-color: #EB5757;
+    z-index: 9999;
+  }
+}

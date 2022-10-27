@@ -4,6 +4,7 @@ export interface StoriesState {
   stories: { [storyId: string]: Story };
   editor: {
     widgetBuffer: WidgetType | null;
+    hoveredWidgetId: string | null;
     selectedStoryId: string | null;
     selectedWidgetId: string | null;
     isPickerOpen: boolean;

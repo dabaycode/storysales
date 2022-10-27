@@ -36,6 +36,7 @@ export const getWidgetPositionLimits = (type: StoryObjectType): WidgetPositionLi
         minHeight: getScalableValue(70),
         minWidth: getScalableValue(70),
         maxHeight: getScalableValue(130),
+        isAutoWidth: true,
         isResizableX: false,
         isResizableY: true,
         isRotatable: true
