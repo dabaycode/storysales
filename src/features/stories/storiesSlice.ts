@@ -189,6 +189,12 @@ export const storiesSlice = createSlice({
           ...state.editor.widgetBuffer,
           position: {
             ...state.editor.widgetBuffer.position,
+            origin: {
+              width: state.editor.widgetBuffer.position.origin?.width ?? 0,
+              height: state.editor.widgetBuffer.position.origin?.height ?? 0,
+              x: state.editor.widgetBuffer.position.x + COPY_WIDGET_DEVIATION,
+              y: state.editor.widgetBuffer.position.y + COPY_WIDGET_DEVIATION
+            },
             center: {
               x: state.editor.widgetBuffer.position.center.x + COPY_WIDGET_DEVIATION,
               y: state.editor.widgetBuffer.position.center.y + COPY_WIDGET_DEVIATION

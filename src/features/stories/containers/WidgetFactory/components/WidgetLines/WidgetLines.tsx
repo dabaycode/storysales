@@ -142,7 +142,10 @@ export const WidgetLines: React.FC<WidgetLinesProps> = ({ selectedPosition, hove
       const topHeight =
         getY(selectedPosition) - (getY(hoveredPosition) + getHeight(hoveredPosition));
 
-      newPositions = { ...newPositions, top: { top: -topHeight, height: topHeight } };
+      newPositions = {
+        ...newPositions,
+        top: { top: -topHeight, height: topHeight }
+      };
     }
 
     if (hoveredPosition && isBelowSelected) {

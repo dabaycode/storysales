@@ -2,19 +2,31 @@
 
 .storyObjectComponent {
   position: absolute;
-  cursor: move;
 
   &_dragging {
     cursor: move;
   }
-  
+
+  &_isSelected {
+
+    cursor: move;
+  }
+
+  &_isSelectedTop {
+    z-index: 3600 !important;
+  }
+
+  &_isHoveredTop {
+    z-index: 3500 !important;
+  }
+
   &__moveable {
     display: none!important;
 
     --moveable-color: #ff00d0 !important;
 
     &_isSelected {
-      display: block!important;
+      display: block !important;
     }
 
     .moveable-control {
@@ -24,7 +36,7 @@
       margin-left: -3.5px !important;
       border-radius: 2px !important;
       background: #fff !important;
-      border: 1px solid #ff00d0 !important;  
+      border: 1px solid #ff00d0 !important; 
     }
   }
 

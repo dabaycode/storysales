@@ -12,6 +12,22 @@ interface WidgetOutlineProps {
 
 export const WidgetOutline: React.FC<WidgetOutlineProps> = ({ children, position }) => {
   const lineWidth = getScalableValue(1);
+
+  const getTop = () => {
+    if (position.origin?.y) {
+      return position.origin?.y - position.y;
+    }
+
+    return 0;
+  };
+
+  const getLeft = () => {
+    if (position.origin?.x) {
+      return position.origin?.x - position.x;
+    }
+
+    return 0;
+  };
   return (
     <div
       className={b()}
@@ -24,9 +40,9 @@ export const WidgetOutline: React.FC<WidgetOutlineProps> = ({ children, position
         style={{
           width: position.origin?.width,
           height: position.origin?.height,
-          top: position.origin?.y ? position.origin?.y - position.y : 0,
-          left: position.origin?.x ? position.origin?.x - position.x : 0,
-          borderWidth: position.rotate !== 0 ? lineWidth : undefined,
+          top: getTop(),
+          left: getLeft(),
+          borderWidth: lineWidth,
           transform: `rotate(${-position.rotate}deg)`
         }}
       >

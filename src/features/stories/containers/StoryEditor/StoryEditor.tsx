@@ -39,8 +39,8 @@ const StoryEditor: React.FC<StoryEditorProps> = ({ isAltPressed }) => {
     }
   }, [selectedStory?.background.type]);
 
-  const handleWidgetChange = (payload: WidgetType) => {
-    if (!isChanged) {
+  const handleWidgetChange = (payload: WidgetType, isFirst: boolean) => {
+    if (!isChanged && !isFirst) {
       setIsChanged(true);
     }
 

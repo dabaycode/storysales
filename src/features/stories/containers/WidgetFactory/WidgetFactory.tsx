@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect } from 'react';
 import cn from 'classnames';
-import Moveable, { OnDrag, OnResize, OnRotate } from 'react-moveable';
+import Moveable, { OnDrag, OnResize, OnResizeStart, OnRotate } from 'react-moveable';
 import './WidgetFactory.scss';
 import { useAppDispatch } from '@store';
 import { SCALE_INDEX, WidgetType } from '@features';
@@ -18,7 +18,7 @@ interface Props {
   isHovered: boolean;
   isAltPressed?: boolean;
   hasSelected?: boolean;
-  onChange(payload: WidgetType): void;
+  onChange(payload: WidgetType, isFirst?: boolean): void;
 }
 
 const RENDER_DIRECTIONS = ['nw', 'n', 'ne', 'w', 'e', 'sw', 's', 'se'];
@@ -81,21 +81,13 @@ const WidgetFactory: React.FC<Props> = (props) => {
   );
 
   const handleDrag = (e: OnDrag) => {
-    const rect = e.moveable.getRect();
-
     updateState({
       ...position,
-      x: Math.round(e.beforeTranslate[0]),
-      y: Math.round(e.beforeTranslate[1]),
-      origin: {
-        width: Math.round(rect.width),
-        height: Math.round(rect.height),
-        x: Math.round(rect.left),
-        y: Math.round(rect.top)
-      },
+      x: Math.ceil(e.beforeTranslate[0]),
+      y: Math.ceil(e.beforeTranslate[1]),
       center: {
-        x: Math.round(e.beforeTranslate[0] + (position.realWidth as number) / 2),
-        y: Math.round(e.beforeTranslate[1] + (position.realHeight as number) / 2)
+        x: Math.ceil(e.beforeTranslate[0] + (position.realWidth as number) / 2),
+        y: Math.ceil(e.beforeTranslate[1] + (position.realHeight as number) / 2)
       }
     });
   };
@@ -136,43 +128,27 @@ const WidgetFactory: React.FC<Props> = (props) => {
       height = Math.round(width / positionLimits.ratioIndex);
     }
 
-    const rect = e.moveable.getRect();
-
     updateState({
       ...position,
-      x: Math.round(e.drag.beforeTranslate[0]),
-      y: Math.round(e.drag.beforeTranslate[1]),
-      origin: {
-        width: Math.round(rect.width),
-        height: Math.round(rect.height),
-        x: Math.round(rect.left),
-        y: Math.round(rect.top)
-      },
+      x: Math.ceil(e.drag.beforeTranslate[0]),
+      y: Math.ceil(e.drag.beforeTranslate[1]),
       center: {
-        x: Math.round(e.drag.beforeTranslate[0] + (position.realWidth as number) / 2),
-        y: Math.round(e.drag.beforeTranslate[1] + (position.realHeight as number) / 2)
+        x: Math.ceil(e.drag.beforeTranslate[0] + (position.realWidth as number) / 2),
+        y: Math.ceil(e.drag.beforeTranslate[1] + (position.realHeight as number) / 2)
       },
       width: getWidgetWidth(width),
       height: getWidgetHeight(height)
     });
   };
 
-  const handleResizeStart = (e: any) => {
+  const handleResizeStart = (e: OnResizeStart) => {
     e.setOrigin(['%', '%']);
     e.dragStart && e.dragStart.set([position.x, position.y]);
   };
 
   const handleRotate = (e: OnRotate) => {
-    const rect = e.moveable.getRect();
-
     updateState({
       ...position,
-      origin: {
-        width: Math.round(rect.width),
-        height: Math.round(rect.height),
-        x: Math.round(rect.left),
-        y: Math.round(rect.top)
-      },
       rotate: e.rotate
     });
   };
@@ -191,22 +167,44 @@ const WidgetFactory: React.FC<Props> = (props) => {
     dispatch(storiesSlice.actions.setHoveredWidgetId(null));
   };
 
+  useEffect(() => {
+    if (moveableRef.current) {
+      const rect = moveableRef.current.moveable.getRect();
+
+      const newPosition = {
+        ...position,
+        origin: {
+          width: Math.floor(rect.width),
+          height: Math.floor(rect.height),
+          x: Math.floor(rect.left),
+          y: Math.floor(rect.top)
+        }
+      };
+
+      onChange({ ...widget, position: newPosition }, true);
+    }
+  }, [isAltPressed, position.x, position.y, position.width, position.height, position.rotate]);
+
+  console.log(position);
+
   return (
     <>
       {/* eslint-disable-next-line jsx-a11y/no-static-element-interactions,jsx-a11y/click-events-have-key-events */}
       <div
         className={cn('storyObjectComponent', {
-          storyObjectComponent_isSelected: isSelected
+          storyObjectComponent_isSelected: isSelected,
+          storyObjectComponent_isSelectedTop: isSelected && isAltPressed,
+          storyObjectComponent_isHoveredTop: isHovered && isAltPressed
         })}
         id={id}
         ref={targetRef}
         style={{
           zIndex,
-          width: positionLimits.isAutoWidth ? 'auto' : `${position.width}px`,
-          minWidth: positionLimits.minWidth ? `${positionLimits.minWidth}px` : 0,
-          height: positionLimits.isAutoHeight ? 'auto' : `${position.height}px`,
-          left: `${position.x}px`,
-          top: `${position.y}px`,
+          width: positionLimits.isAutoWidth ? 'auto' : position.width,
+          minWidth: positionLimits.minWidth ? positionLimits.minWidth : 0,
+          height: positionLimits.isAutoHeight ? 'auto' : position.height,
+          left: position.x,
+          top: position.y,
           transform: `rotate(${position.rotate}deg)`
         }}
         onClick={handleSelectObject}
@@ -230,11 +228,13 @@ const WidgetFactory: React.FC<Props> = (props) => {
           </>
         )}
       </div>
+
       <Moveable
         className={cn('storyObjectComponent__moveable', {
-          storyObjectComponent__moveable_isSelected: isSelected
+          storyObjectComponent__moveable_isSelected: isSelected,
+          storyObjectComponent_isSelected: isSelected
         })}
-        draggable
+        draggable={isSelected}
         keepRatio={positionLimits.keepRatio}
         origin={false}
         padding={undefined}
@@ -244,15 +244,10 @@ const WidgetFactory: React.FC<Props> = (props) => {
         rotatable={positionLimits.isRotatable}
         rotationPosition="top"
         target={targetRef}
-        throttleResize={5}
         warpable
         zoom={SCALE_INDEX}
         onDrag={handleDrag}
-        // onDragEnd={handleDragEnd}
-        // onDragOrigin={handleDragOrigin}
-        // onDragOriginStart={handleDragOriginStart}
         onDragStart={handleDragStart}
-        // onRender={handleRender}
         onResize={handleResize}
         onResizeStart={handleResizeStart}
         onRotate={handleRotate}

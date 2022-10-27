@@ -159,7 +159,7 @@ export const EditorWidgetsTab = () => {
       </WidgetItem>
       <WidgetItem
         onClick={createObject(StoryObjectType.EMOJI_REACTION, {
-          width: '100%',
+          width: 'auto',
           height: getScalableValue(WIDGET_PARAMS[StoryObjectType.EMOJI_REACTION].height),
           realWidth: getScalableValue(WIDGET_PARAMS[StoryObjectType.EMOJI_REACTION].width),
           realHeight: getScalableValue(WIDGET_PARAMS[StoryObjectType.EMOJI_REACTION].height)
