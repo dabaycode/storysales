@@ -9,12 +9,53 @@ interface WidgetLinesProps {
   hoveredPosition?: WidgetPositionType;
 }
 
-const getX = (position: WidgetPositionType) => position.origin?.x ?? position.x;
-const getY = (position: WidgetPositionType) => position.origin?.y ?? position.y;
-const getWidth = (position: WidgetPositionType) =>
-  position.origin?.width ?? position.realWidth ?? 0;
-const getHeight = (position: WidgetPositionType) =>
-  position.origin?.height ?? position.realHeight ?? 0;
+const getX = (position?: WidgetPositionType) => {
+  if (position?.origin?.x) {
+    return position.origin?.x;
+  }
+
+  if (position?.x) {
+    return position.x;
+  }
+
+  return 0;
+};
+
+const getY = (position?: WidgetPositionType) => {
+  if (position?.origin?.y) {
+    return position.origin?.y;
+  }
+
+  if (position?.y) {
+    return position.y;
+  }
+
+  return 0;
+};
+
+const getWidth = (position?: WidgetPositionType) => {
+  if (position?.origin?.width) {
+    return position.origin?.width;
+  }
+
+  if (position?.realWidth) {
+    return position.realWidth;
+  }
+
+  return 0;
+};
+
+const getHeight = (position?: WidgetPositionType) => {
+  if (position?.origin?.height) {
+    return position.origin?.height;
+  }
+
+  if (position?.realHeight) {
+    return position.realHeight;
+  }
+
+  return 0;
+};
 
 export const WidgetLines: React.FC<WidgetLinesProps> = ({ selectedPosition, hoveredPosition }) => {
   const defaultState = {
@@ -54,10 +95,10 @@ export const WidgetLines: React.FC<WidgetLinesProps> = ({ selectedPosition, hove
   const [dottedState, setDottedState] = useState(defaultDottedState);
 
   const relativePositionState = {
-    isAboveSelected: false,
-    isBelowSelected: false,
-    isLeftSelected: false,
-    isRightSelected: false,
+    isAboveOutside: false,
+    isBelowOutside: false,
+    isLeftOutside: false,
+    isRightOutside: false,
     isIntersectedTop: false,
     isIntersectedBottom: false,
     isIntersectedLeft: false,
@@ -87,21 +128,59 @@ export const WidgetLines: React.FC<WidgetLinesProps> = ({ selectedPosition, hove
       }
     };
 
-    const isAboveSelected =
+    const isAboveOutside =
       hoveredPosition &&
       getY(hoveredPosition) + getHeight(hoveredPosition) <= getY(selectedPosition);
 
-    const isBelowSelected =
+    const isBelowOutside =
       hoveredPosition &&
       getY(hoveredPosition) >= getY(selectedPosition) + getHeight(selectedPosition);
 
-    const isLeftSelected =
+    const isLeftOutside =
       hoveredPosition &&
       getX(hoveredPosition) + getWidth(hoveredPosition) <= getX(selectedPosition);
 
-    const isRightSelected =
+    const isRightOutside =
       hoveredPosition &&
       getX(selectedPosition) + getWidth(selectedPosition) <= getX(hoveredPosition);
+
+    const isInsideHorizontal =
+      hoveredPosition &&
+      getX(selectedPosition) + getWidth(selectedPosition) / 2 > getX(hoveredPosition) &&
+      getX(selectedPosition) + getWidth(selectedPosition) / 2 <
+      getX(hoveredPosition) + getWidth(hoveredPosition);
+
+    const isInsideVertical =
+      hoveredPosition &&
+      getY(selectedPosition) + getHeight(selectedPosition) / 2 > getY(hoveredPosition) &&
+      getY(selectedPosition) + getHeight(selectedPosition) / 2 <
+      getY(hoveredPosition) + getHeight(hoveredPosition);
+
+    const isAboveInside =
+      hoveredPosition &&
+      isInsideHorizontal &&
+      getY(selectedPosition) > getY(hoveredPosition) &&
+      getY(selectedPosition) < getY(hoveredPosition) + getHeight(hoveredPosition);
+
+    const isBelowInside =
+      hoveredPosition &&
+      isInsideHorizontal &&
+      getY(selectedPosition) + getHeight(selectedPosition) > getY(hoveredPosition) &&
+      getY(selectedPosition) + getHeight(selectedPosition) <
+      getY(hoveredPosition) + getHeight(hoveredPosition);
+
+    const isLeftInside =
+      hoveredPosition &&
+      isInsideVertical &&
+      getX(selectedPosition) > getX(hoveredPosition) &&
+      getX(selectedPosition) < getX(hoveredPosition) + getWidth(hoveredPosition);
+
+    const isRightInside =
+      hoveredPosition &&
+      isInsideVertical &&
+      getX(selectedPosition) + getWidth(selectedPosition) > getX(hoveredPosition) &&
+      getX(selectedPosition) + getWidth(selectedPosition) <
+      getX(hoveredPosition) + getWidth(hoveredPosition);
 
     const isIntersectedTop =
       hoveredPosition &&
@@ -126,10 +205,10 @@ export const WidgetLines: React.FC<WidgetLinesProps> = ({ selectedPosition, hove
       getX(hoveredPosition) <= getX(selectedPosition) + getWidth(selectedPosition);
 
     setRelativePosition({
-      isAboveSelected: !!isAboveSelected,
-      isBelowSelected: !!isBelowSelected,
-      isLeftSelected: !!isLeftSelected,
-      isRightSelected: !!isRightSelected,
+      isAboveOutside: !!isAboveOutside,
+      isBelowOutside: !!isBelowOutside,
+      isLeftOutside: !!isLeftOutside,
+      isRightOutside: !!isRightOutside,
       isIntersectedTop: !!isIntersectedTop,
       isIntersectedLeft: !!isIntersectedLeft,
       isIntersectedBottom: !!isIntersectedBottom,
@@ -138,7 +217,7 @@ export const WidgetLines: React.FC<WidgetLinesProps> = ({ selectedPosition, hove
 
     let newPositions = { ...commonPositions };
 
-    if (hoveredPosition && isAboveSelected) {
+    if (isAboveOutside) {
       const topHeight =
         getY(selectedPosition) - (getY(hoveredPosition) + getHeight(hoveredPosition));
 
@@ -148,7 +227,7 @@ export const WidgetLines: React.FC<WidgetLinesProps> = ({ selectedPosition, hove
       };
     }
 
-    if (hoveredPosition && isBelowSelected) {
+    if (isBelowOutside) {
       const bottomHeight =
         getY(hoveredPosition) - (getY(selectedPosition) + getHeight(selectedPosition));
 
@@ -161,7 +240,7 @@ export const WidgetLines: React.FC<WidgetLinesProps> = ({ selectedPosition, hove
       };
     }
 
-    if (hoveredPosition && isRightSelected) {
+    if (isRightOutside) {
       const rightWidth =
         getX(hoveredPosition) - (getX(selectedPosition) + getWidth(selectedPosition));
 
@@ -174,9 +253,60 @@ export const WidgetLines: React.FC<WidgetLinesProps> = ({ selectedPosition, hove
       };
     }
 
-    if (hoveredPosition && isLeftSelected) {
+    if (isLeftOutside) {
       const leftWidth =
         getX(selectedPosition) - (getX(hoveredPosition) + getWidth(hoveredPosition));
+
+      newPositions = {
+        ...newPositions,
+        left: {
+          left: -leftWidth,
+          width: leftWidth
+        }
+      };
+    }
+
+    if (isAboveInside) {
+      const topHeight = getY(selectedPosition) - getY(hoveredPosition);
+
+      newPositions = {
+        ...newPositions,
+        top: { top: -topHeight, height: topHeight }
+      };
+    }
+
+    if (isBelowInside) {
+      const bottomHeight =
+        getY(hoveredPosition) +
+        getHeight(hoveredPosition) -
+        (getY(selectedPosition) + getHeight(selectedPosition));
+
+      newPositions = {
+        ...newPositions,
+        bottom: {
+          top: getHeight(selectedPosition),
+          height: bottomHeight
+        }
+      };
+    }
+
+    if (isRightInside) {
+      const rightWidth =
+        getX(hoveredPosition) +
+        getWidth(hoveredPosition) -
+        (getX(selectedPosition) + getWidth(selectedPosition));
+
+      newPositions = {
+        ...newPositions,
+        right: {
+          left: getWidth(selectedPosition),
+          width: rightWidth
+        }
+      };
+    }
+
+    if (isLeftInside) {
+      const leftWidth = getX(selectedPosition) - getX(hoveredPosition);
 
       newPositions = {
         ...newPositions,
@@ -193,10 +323,10 @@ export const WidgetLines: React.FC<WidgetLinesProps> = ({ selectedPosition, hove
   useEffect(() => {
     const isTwoDirectionSelected =
       [
-        relativePosition.isAboveSelected,
-        relativePosition.isBelowSelected,
-        relativePosition.isLeftSelected,
-        relativePosition.isRightSelected
+        relativePosition.isAboveOutside,
+        relativePosition.isBelowOutside,
+        relativePosition.isLeftOutside,
+        relativePosition.isRightOutside
       ].filter((item) => item).length === 2;
 
     const isIntersected = [
@@ -215,7 +345,7 @@ export const WidgetLines: React.FC<WidgetLinesProps> = ({ selectedPosition, hove
     const halfSelectedWidth = getWidth(selectedPosition) / 2;
     const halfSelectedHeight = getHeight(selectedPosition) / 2;
 
-    if (relativePosition.isAboveSelected && relativePosition.isLeftSelected) {
+    if (relativePosition.isAboveOutside && relativePosition.isLeftOutside) {
       setDottedState({
         horizontal: {
           top: -state.top.height,
@@ -228,7 +358,7 @@ export const WidgetLines: React.FC<WidgetLinesProps> = ({ selectedPosition, hove
           height: state.top.height + halfSelectedHeight
         }
       });
-    } else if (relativePosition.isAboveSelected && relativePosition.isRightSelected) {
+    } else if (relativePosition.isAboveOutside && relativePosition.isRightOutside) {
       setDottedState({
         horizontal: {
           top: -state.top.height,
@@ -241,7 +371,7 @@ export const WidgetLines: React.FC<WidgetLinesProps> = ({ selectedPosition, hove
           height: state.top.height + halfSelectedHeight
         }
       });
-    } else if (relativePosition.isBelowSelected && relativePosition.isRightSelected) {
+    } else if (relativePosition.isBelowOutside && relativePosition.isRightOutside) {
       setDottedState({
         horizontal: {
           top: state.bottom.height + getHeight(selectedPosition),
@@ -254,7 +384,7 @@ export const WidgetLines: React.FC<WidgetLinesProps> = ({ selectedPosition, hove
           height: state.bottom.height + halfSelectedHeight
         }
       });
-    } else if (relativePosition.isBelowSelected && relativePosition.isLeftSelected) {
+    } else if (relativePosition.isBelowOutside && relativePosition.isLeftOutside) {
       setDottedState({
         horizontal: {
           top: state.bottom.height + getHeight(selectedPosition),
@@ -268,7 +398,7 @@ export const WidgetLines: React.FC<WidgetLinesProps> = ({ selectedPosition, hove
         }
       });
     } else if (
-      relativePosition.isAboveSelected &&
+      relativePosition.isAboveOutside &&
       relativePosition.isIntersectedLeft &&
       hoveredPosition
     ) {
@@ -284,7 +414,7 @@ export const WidgetLines: React.FC<WidgetLinesProps> = ({ selectedPosition, hove
         }
       });
     } else if (
-      relativePosition.isAboveSelected &&
+      relativePosition.isAboveOutside &&
       relativePosition.isIntersectedRight &&
       hoveredPosition
     ) {
@@ -297,7 +427,7 @@ export const WidgetLines: React.FC<WidgetLinesProps> = ({ selectedPosition, hove
         }
       });
     } else if (
-      relativePosition.isRightSelected &&
+      relativePosition.isRightOutside &&
       relativePosition.isIntersectedTop &&
       hoveredPosition
     ) {
@@ -313,7 +443,7 @@ export const WidgetLines: React.FC<WidgetLinesProps> = ({ selectedPosition, hove
         }
       });
     } else if (
-      relativePosition.isRightSelected &&
+      relativePosition.isRightOutside &&
       relativePosition.isIntersectedBottom &&
       hoveredPosition
     ) {
@@ -326,7 +456,7 @@ export const WidgetLines: React.FC<WidgetLinesProps> = ({ selectedPosition, hove
         }
       });
     } else if (
-      relativePosition.isBelowSelected &&
+      relativePosition.isBelowOutside &&
       relativePosition.isIntersectedRight &&
       hoveredPosition
     ) {
@@ -339,7 +469,7 @@ export const WidgetLines: React.FC<WidgetLinesProps> = ({ selectedPosition, hove
         }
       });
     } else if (
-      relativePosition.isBelowSelected &&
+      relativePosition.isBelowOutside &&
       relativePosition.isIntersectedLeft &&
       hoveredPosition
     ) {
@@ -355,7 +485,7 @@ export const WidgetLines: React.FC<WidgetLinesProps> = ({ selectedPosition, hove
         }
       });
     } else if (
-      relativePosition.isLeftSelected &&
+      relativePosition.isLeftOutside &&
       relativePosition.isIntersectedBottom &&
       hoveredPosition
     ) {
@@ -368,7 +498,7 @@ export const WidgetLines: React.FC<WidgetLinesProps> = ({ selectedPosition, hove
         }
       });
     } else if (
-      relativePosition.isLeftSelected &&
+      relativePosition.isLeftOutside &&
       relativePosition.isIntersectedTop &&
       hoveredPosition
     ) {

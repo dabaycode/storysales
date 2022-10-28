@@ -35,9 +35,9 @@ export const EditorSimpleTab = () => {
     const textParams = storyWidgetFactory.makeWithPosition(
       StoryObjectType.TEXT,
       {
-        x: getScalableValue(WIDGET_PARAMS[StoryObjectType.TEXT].x),
-        y: getScalableValue(WIDGET_PARAMS[StoryObjectType.TEXT].y),
-        width: getScalableValue(WIDGET_PARAMS[StoryObjectType.TEXT].width),
+        x: WIDGET_PARAMS[StoryObjectType.TEXT].x,
+        y: WIDGET_PARAMS[StoryObjectType.TEXT].y,
+        width: WIDGET_PARAMS[StoryObjectType.TEXT].width,
         height: getScalableValue(WIDGET_PARAMS[StoryObjectType.TEXT].height),
         center: {
           x: getScalableValue(

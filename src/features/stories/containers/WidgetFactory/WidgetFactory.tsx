@@ -19,6 +19,7 @@ interface Props {
   isAltPressed?: boolean;
   hasSelected?: boolean;
   onChange(payload: WidgetType, isFirst?: boolean): void;
+  onDrag(isMoving: boolean): void;
 }
 
 const RENDER_DIRECTIONS = ['nw', 'n', 'ne', 'w', 'e', 'sw', 's', 'se'];
@@ -32,7 +33,8 @@ const WidgetFactory: React.FC<Props> = (props) => {
     hasSelected,
     zIndex,
     isAltPressed,
-    onChange
+    onChange,
+    onDrag
   } = props;
   const { id, position, content } = widget;
 
@@ -94,6 +96,11 @@ const WidgetFactory: React.FC<Props> = (props) => {
 
   const handleDragStart = (e: any) => {
     e.set([position.x, position.y]);
+    onDrag(true);
+  };
+
+  const handleDragEnd = () => {
+    onDrag(false);
   };
 
   const handleResize = (e: OnResize) => {
@@ -245,6 +252,7 @@ const WidgetFactory: React.FC<Props> = (props) => {
         warpable
         zoom={SCALE_INDEX}
         onDrag={handleDrag}
+        onDragEnd={handleDragEnd}
         onDragStart={handleDragStart}
         onResize={handleResize}
         onResizeStart={handleResizeStart}
