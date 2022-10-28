@@ -83,7 +83,7 @@ const StoryEditor: React.FC<StoryEditorProps> = ({ isAltPressed }) => {
 
   useEffect(() => {
     if (selectedWidget && isWidgetMoving) {
-      if (selectedWidget.position.center.x < STORY_WIDTH / 2) {
+      if (selectedWidget.position.center.x === STORY_WIDTH / 2) {
         setShowLine((prevState) => ({ ...prevState, horizontal: true }));
       } else {
         setShowLine((prevState) => ({ ...prevState, horizontal: false }));
