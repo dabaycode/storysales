@@ -5,10 +5,11 @@ import { useSelector } from 'react-redux';
 import { RootState, useAppDispatch } from '@store';
 import { renderBackgroundStyles } from '@modules/EditorModule/utils';
 import { StoryVideoBackground } from '@features/stories/components';
-import { Story, WidgetType } from '@features';
+import { Story, STORY_HEIGHT, STORY_WIDTH, WidgetType } from '@features';
 import { useCardScale, useDebounce } from '@hooks';
 import StoryObjectComponent from '../WidgetFactory/WidgetFactory';
 import { storiesSlice } from '../../storiesSlice';
+import { StoryEditorLines } from './components/StoryEditorLines';
 
 const b = block('StoryEditor');
 
@@ -66,6 +67,36 @@ const StoryEditor: React.FC<StoryEditorProps> = ({ isAltPressed }) => {
   const hoveredWidgets = storyState?.widgets.filter((widget) => widget.id === hoveredWidgetId);
   const hoveredWidget = hoveredWidgets?.length ? hoveredWidgets[0] : undefined;
 
+  const selectedWidgets = storyState?.widgets.filter((widget) => widget.id === selectedWidgetId);
+  const selectedWidget = selectedWidgets?.length ? selectedWidgets[0] : undefined;
+
+  const [showLine, setShowLine] = useState({
+    horizontal: false,
+    vertical: false
+  });
+
+  const [isWidgetMoving, setIsWidgetMoving] = useState(false);
+
+  const handleDrag = (isMoving: boolean) => {
+    setIsWidgetMoving(isMoving);
+  };
+
+  useEffect(() => {
+    if (selectedWidget && isWidgetMoving) {
+      if (selectedWidget.position.center.x < STORY_WIDTH / 2) {
+        setShowLine((prevState) => ({ ...prevState, horizontal: true }));
+      } else {
+        setShowLine((prevState) => ({ ...prevState, horizontal: false }));
+      }
+
+      if (selectedWidget.position.center.y === STORY_HEIGHT / 2) {
+        setShowLine((prevState) => ({ ...prevState, vertical: true }));
+      } else {
+        setShowLine((prevState) => ({ ...prevState, vertical: false }));
+      }
+    }
+  }, [selectedWidget, isWidgetMoving]);
+
   const storyChanged = useDebounce(storyState, 300);
 
   useEffect(() => {
@@ -104,6 +135,7 @@ const StoryEditor: React.FC<StoryEditorProps> = ({ isAltPressed }) => {
             widget={widget}
             zIndex={index + 3}
             onChange={handleWidgetChange}
+            onDrag={handleDrag}
           />
         );
       })}
@@ -117,6 +149,10 @@ const StoryEditor: React.FC<StoryEditorProps> = ({ isAltPressed }) => {
             setVideoLoading(false);
           }}
         />
+      )}
+
+      {isWidgetMoving && (
+        <StoryEditorLines showHorizontal={showLine.horizontal} showVertical={showLine.vertical} />
       )}
     </div>
   );

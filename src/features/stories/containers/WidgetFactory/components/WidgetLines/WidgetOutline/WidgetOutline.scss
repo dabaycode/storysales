@@ -1,11 +1,14 @@
 .WidgetOutline {
-  width: 100%;
-  height: 100%;
+  position: absolute;
+  width: 0;
+  height: 0;
+  top: 0;
+  left: 0;
 
   &__outline {
     position: absolute;
-    width: 100%;
-    height: 100%;
+    width: 0;
+    height: 0;
     top: 0;
     left: 0;
     border-style: solid;

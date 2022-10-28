@@ -8,17 +8,16 @@
   }
 
   &_isSelected {
-
     cursor: move;
   }
 
   &_isSelectedTop {
-    z-index: 3600 !important;
+    z-index: 3700 !important;
   }
 
-  &_isHoveredTop {
-    z-index: 3500 !important;
-  }
+  // &_isHoveredTop {
+  //   z-index: 3500 !important;
+  // }
 
   &__moveable {
     display: none!important;

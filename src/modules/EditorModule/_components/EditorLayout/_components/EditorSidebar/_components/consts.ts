@@ -2,10 +2,10 @@ import { StoryObjectType } from '@features/stories/types';
 
 export const WIDGET_PARAMS = {
   [StoryObjectType.TEXT]: {
-    width: 90,
+    width: 900,
     height: 27,
-    x: 140,
-    y: 85
+    x: 90,
+    y: 90
   },
   [StoryObjectType.SWIPE_UP]: {
     width: 100,
