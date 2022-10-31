@@ -40,7 +40,7 @@ export const EllipseWidgetSettings: React.FC<Props> = (props) => {
         informSlice.actions.addMessage({
           id: newModalId,
           type: 'progress',
-          // @ts-ignoresss
+          // @ts-ignore
           text: background.value.name
         })
       );

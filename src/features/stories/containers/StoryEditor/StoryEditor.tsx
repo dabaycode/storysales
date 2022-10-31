@@ -5,7 +5,7 @@ import { useSelector } from 'react-redux';
 import { RootState, useAppDispatch } from '@store';
 import { renderBackgroundStyles } from '@modules/EditorModule/utils';
 import { StoryVideoBackground } from '@features/stories/components';
-import { Story, STORY_HEIGHT, STORY_WIDTH, WidgetType } from '@features';
+import { Story, STORY_CENTER, WidgetType } from '@features';
 import { useCardScale, useDebounce } from '@hooks';
 import StoryObjectComponent from '../WidgetFactory/WidgetFactory';
 import { storiesSlice } from '../../storiesSlice';
@@ -40,7 +40,7 @@ const StoryEditor: React.FC<StoryEditorProps> = ({ isAltPressed }) => {
     }
   }, [selectedStory?.background.type]);
 
-  const handleWidgetChange = (payload: WidgetType, isFirst: boolean) => {
+  const handleWidgetChange = (payload: WidgetType, isFirst?: boolean) => {
     if (!isChanged && !isFirst) {
       setIsChanged(true);
     }
@@ -83,16 +83,19 @@ const StoryEditor: React.FC<StoryEditorProps> = ({ isAltPressed }) => {
 
   useEffect(() => {
     if (selectedWidget && isWidgetMoving) {
-      if (selectedWidget.position.center.x === STORY_WIDTH / 2) {
-        setShowLine((prevState) => ({ ...prevState, horizontal: true }));
-      } else {
-        setShowLine((prevState) => ({ ...prevState, horizontal: false }));
-      }
+      const centerX = selectedWidget.position.center.x;
+      const centerY = selectedWidget.position.center.y;
 
-      if (selectedWidget.position.center.y === STORY_HEIGHT / 2) {
+      if (centerX === STORY_CENTER.x) {
         setShowLine((prevState) => ({ ...prevState, vertical: true }));
       } else {
         setShowLine((prevState) => ({ ...prevState, vertical: false }));
+      }
+
+      if (centerY === STORY_CENTER.y) {
+        setShowLine((prevState) => ({ ...prevState, horizontal: true }));
+      } else {
+        setShowLine((prevState) => ({ ...prevState, horizontal: false }));
       }
     }
   }, [selectedWidget, isWidgetMoving]);
