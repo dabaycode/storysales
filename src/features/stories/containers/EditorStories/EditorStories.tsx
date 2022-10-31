@@ -1,4 +1,4 @@
-import React, { useEffect, useCallback, useState, useMemo } from 'react';
+import React, { useEffect, useCallback, useState, useMemo, useRef } from 'react';
 import block from 'bem-cn';
 import Skeleton, { SkeletonTheme } from 'react-loading-skeleton';
 import { ErrorBoundary } from 'react-error-boundary';
@@ -10,7 +10,7 @@ import { useTranslation } from 'react-i18next';
 import { StoryCardMessage, StoryHiddenMessage } from '@features/stories/components';
 import { useFetchStories, useIsDefaultLanguageChoosen } from '@features/stories/hooks';
 import { Story } from '@features/stories/types';
-import { useCardSize } from '@hooks';
+import { useCardSize, useForceUpdate } from '@hooks';
 import { StoryRenderingFallback } from '../../components/StoryRenderingFallback/StoryRenderingFallback';
 import { storiesSlice } from '../../storiesSlice';
 import AddStory from '../AddStory/AddStory';
@@ -157,7 +157,10 @@ export const EditorStories: React.FC = () => {
                 height: cardSize.height
               }}
             >
-              <StoryEditor isAltPressed={keyPressed === 'ALT'} />
+              <StoryEditor
+                // handleWidgetMoving={handleWidgetMoving}
+                isAltPressed={keyPressed === 'ALT'}
+              />
 
               {story.storyData[currentLocale].is_hidden && !onDefaultLocale && (
                 <StoryHiddenMessage selected />
@@ -234,7 +237,9 @@ export const EditorStories: React.FC = () => {
       <SimpleBar
         className={b('storiesContainer')}
         scrollableNodeProps={{
-          className: b('stories-carousel', { pending: stories && status === 'pending' })
+          className: b('stories-carousel', {
+            pending: stories && status === 'pending'
+          })
         }}
       >
         {storiesArr.map((story) => (

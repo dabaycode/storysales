@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useState } from 'react';
 import block from 'bem-cn';
 import './StoryEditor.scss';
 import { useSelector } from 'react-redux';
@@ -16,6 +16,8 @@ const b = block('StoryEditor');
 interface StoryEditorProps {
   isAltPressed?: boolean;
 }
+
+const ARROW_BUTTONS = ['ArrowUp', 'ArrowDown', 'ArrowRight', 'ArrowLeft'];
 
 const StoryEditor: React.FC<StoryEditorProps> = ({ isAltPressed }) => {
   const selectedStoryId =
@@ -111,6 +113,100 @@ const StoryEditor: React.FC<StoryEditorProps> = ({ isAltPressed }) => {
       dispatch(storiesSlice.actions.updateStory(storyChanged));
     }
   }, [storyChanged, isChanged]);
+
+  const handleKeyDown = useCallback(
+    (event: KeyboardEvent) => {
+      if (selectedWidget && ARROW_BUTTONS.includes(event.key)) {
+        let selectedWidgetPosition = selectedWidget.position;
+        event.preventDefault();
+        switch (event.key) {
+          case 'ArrowUp':
+            selectedWidgetPosition = {
+              ...selectedWidgetPosition,
+              y: selectedWidgetPosition.y - 1,
+              center: {
+                ...selectedWidgetPosition.center,
+                y: selectedWidgetPosition.center.y - 1
+              }
+            };
+            setIsWidgetMoving(true);
+            break;
+          case 'ArrowDown':
+            selectedWidgetPosition = {
+              ...selectedWidgetPosition,
+              y: selectedWidgetPosition.y + 1,
+              center: {
+                ...selectedWidgetPosition.center,
+                y: selectedWidgetPosition.center.y + 1
+              }
+            };
+            setIsWidgetMoving(true);
+            break;
+          case 'ArrowLeft':
+            selectedWidgetPosition = {
+              ...selectedWidgetPosition,
+              x: selectedWidgetPosition.x - 1,
+              center: {
+                ...selectedWidgetPosition.center,
+                x: selectedWidgetPosition.center.x - 1
+              }
+            };
+            setIsWidgetMoving(true);
+            break;
+          case 'ArrowRight':
+            selectedWidgetPosition = {
+              ...selectedWidgetPosition,
+              x: selectedWidgetPosition.x + 1,
+              center: {
+                ...selectedWidgetPosition.center,
+                x: selectedWidgetPosition.center.x + 1
+              }
+            };
+            setIsWidgetMoving(true);
+            break;
+        }
+
+        const newWidget = {
+          ...selectedWidget,
+          position: selectedWidgetPosition
+        };
+
+        const newStory = {
+          ...selectedStory,
+          widgets: selectedStory.widgets.map((item) => {
+            if (item.id === newWidget.id) {
+              return newWidget;
+            }
+
+            return item;
+          })
+        };
+
+        dispatch(storiesSlice.actions.updateStory(newStory));
+      }
+    },
+    [selectedWidget]
+  );
+
+  const handleKeyUp = useCallback((event: KeyboardEvent) => {
+    if (ARROW_BUTTONS.includes(event.key)) {
+      setIsWidgetMoving(false);
+    }
+  }, []);
+
+  useEffect(() => {
+    document.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [handleKeyDown]);
+
+  useEffect(() => {
+    document.addEventListener('keyup', handleKeyUp);
+    return () => {
+      document.removeEventListener('keyup', handleKeyUp);
+    };
+  }, [handleKeyUp]);
 
   return (
     // eslint-disable-next-line jsx-a11y/click-events-have-key-events,jsx-a11y/no-static-element-interactions

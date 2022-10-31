@@ -4,13 +4,17 @@
   display: flex;
   flex-direction: column;
   height: 100%;
-
+  
   &_skeleton {
     overflow-x: hidden;
   }
 
   &__storiesContainer {
     flex-grow: 1;
+
+    &_noScroll {
+      overflow: hidden;
+    }
   }
 
   &__title {
@@ -52,7 +56,6 @@
   }
 
   &__stories-carousel {
-
     .simplebar-content {
       display: flex;
       margin: 0;
