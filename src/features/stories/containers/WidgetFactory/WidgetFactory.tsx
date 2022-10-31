@@ -3,7 +3,8 @@ import cn from 'classnames';
 import Moveable, { OnDrag, OnResize, OnResizeStart, OnRotate } from 'react-moveable';
 import './WidgetFactory.scss';
 import { useAppDispatch } from '@store';
-import { SCALE_INDEX, WidgetType } from '@features';
+import { WidgetType } from '@features';
+import { SCALE_INDEX, STORY_CENTER } from '@features/consts';
 import { getWidgetPositionLimits } from '@features/stories/consts';
 import { storiesSlice } from '../../storiesSlice';
 import { renderWidgetControl } from '../../utils';
@@ -22,7 +23,31 @@ interface Props {
   onDrag(isMoving: boolean): void;
 }
 
+// eslint-disable-next-line no-shadow
+enum CenterInside {
+  HORIZONTAL = 'horizontal',
+  VERTICAL = 'vertical'
+}
+
 const RENDER_DIRECTIONS = ['nw', 'n', 'ne', 'w', 'e', 'sw', 's', 'se'];
+const CENTER_AREA_GAP = 50;
+
+const horizontalCenterArea = [STORY_CENTER.y - CENTER_AREA_GAP, STORY_CENTER.y + CENTER_AREA_GAP];
+const verticalCenterArea = [STORY_CENTER.x - CENTER_AREA_GAP, STORY_CENTER.x + CENTER_AREA_GAP];
+
+const getInCenterArea = (position: WidgetType['position']) => {
+  const result = [];
+
+  if (position.center.x > verticalCenterArea[0] && position.center.x < verticalCenterArea[1]) {
+    result.push(CenterInside.VERTICAL);
+  }
+
+  if (position.center.y > horizontalCenterArea[0] && position.center.y < horizontalCenterArea[1]) {
+    result.push(CenterInside.HORIZONTAL);
+  }
+
+  return result;
+};
 
 const WidgetFactory: React.FC<Props> = (props) => {
   const {
@@ -45,6 +70,63 @@ const WidgetFactory: React.FC<Props> = (props) => {
   const targetRef = React.useRef(null);
   const moveableRef = React.useRef<Moveable>(null);
 
+  const updateState = (newPosition: WidgetType['position']) => {
+    const centerPositions = getInCenterArea(newPosition);
+
+    let changedPosition = newPosition;
+
+    const isInsideVerticalCenterArea = centerPositions.includes(CenterInside.VERTICAL);
+    const isInsideHorizontalCenterArea = centerPositions.includes(CenterInside.HORIZONTAL);
+
+    if (isInsideVerticalCenterArea && changedPosition.origin && changedPosition.realWidth) {
+      changedPosition = {
+        ...changedPosition,
+        x: Math.ceil(
+          changedPosition.x +
+          (STORY_CENTER.x - (changedPosition.x + changedPosition.realWidth)) +
+          changedPosition.realWidth / 2
+        ),
+        center: {
+          ...changedPosition.center,
+          x: STORY_CENTER.x
+        },
+        origin: {
+          ...changedPosition.origin,
+          x: Math.ceil(
+            changedPosition.origin.x +
+            (STORY_CENTER.x - (changedPosition.origin.x + changedPosition.origin.width)) +
+            changedPosition.origin.width / 2
+          )
+        }
+      };
+    }
+
+    if (isInsideHorizontalCenterArea && changedPosition.origin && changedPosition.realHeight) {
+      changedPosition = {
+        ...changedPosition,
+        y: Math.ceil(
+          changedPosition.y +
+          (STORY_CENTER.y - (changedPosition.y + changedPosition.realHeight)) +
+          changedPosition.realHeight / 2
+        ),
+        center: {
+          ...changedPosition.center,
+          y: STORY_CENTER.y
+        },
+        origin: {
+          ...changedPosition.origin,
+          y: Math.ceil(
+            changedPosition.origin.y +
+            (STORY_CENTER.y - (changedPosition.origin.y + changedPosition.origin.height)) +
+            changedPosition.origin.height / 2
+          )
+        }
+      };
+    }
+
+    onChange({ ...widget, position: changedPosition });
+  };
+
   const getWidgetWidth = useCallback(
     (width?: number): any => {
       if (width && positionLimits.isResizableX) {
@@ -66,10 +148,6 @@ const WidgetFactory: React.FC<Props> = (props) => {
     },
     [position.height, positionLimits.isResizableY]
   );
-
-  const updateState = (newPosition: WidgetType['position']) => {
-    onChange({ ...widget, position: newPosition });
-  };
 
   const handleSelectObject = useCallback(
     (e: any) => {
