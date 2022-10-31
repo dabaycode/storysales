@@ -5,7 +5,7 @@ import { useSelector } from 'react-redux';
 import { RootState, useAppDispatch } from '@store';
 import { renderBackgroundStyles } from '@modules/EditorModule/utils';
 import { StoryVideoBackground } from '@features/stories/components';
-import { Story, STORY_CENTER, WidgetType } from '@features';
+import { checkIsNotInput, Story, STORY_CENTER, WidgetType } from '@features';
 import { useCardScale, useDebounce } from '@hooks';
 import StoryObjectComponent from '../WidgetFactory/WidgetFactory';
 import { storiesSlice } from '../../storiesSlice';
@@ -116,9 +116,7 @@ const StoryEditor: React.FC<StoryEditorProps> = ({ isAltPressed }) => {
 
   const handleKeyDown = useCallback(
     (event: KeyboardEvent) => {
-      const isNotInput =
-        // @ts-ignore
-        event.target?.localName !== 'input' && event.target?.localName !== 'textarea';
+      const isNotInput = checkIsNotInput(event);
 
       if (selectedWidget && isNotInput && ARROW_BUTTONS.includes(event.key)) {
         let selectedWidgetPosition = selectedWidget.position;
@@ -133,7 +131,6 @@ const StoryEditor: React.FC<StoryEditorProps> = ({ isAltPressed }) => {
                 y: selectedWidgetPosition.center.y - 1
               }
             };
-            setIsWidgetMoving(true);
             break;
           case 'ArrowDown':
             selectedWidgetPosition = {
@@ -144,7 +141,6 @@ const StoryEditor: React.FC<StoryEditorProps> = ({ isAltPressed }) => {
                 y: selectedWidgetPosition.center.y + 1
               }
             };
-            setIsWidgetMoving(true);
             break;
           case 'ArrowLeft':
             selectedWidgetPosition = {
@@ -155,7 +151,6 @@ const StoryEditor: React.FC<StoryEditorProps> = ({ isAltPressed }) => {
                 x: selectedWidgetPosition.center.x - 1
               }
             };
-            setIsWidgetMoving(true);
             break;
           case 'ArrowRight':
             selectedWidgetPosition = {
@@ -166,7 +161,6 @@ const StoryEditor: React.FC<StoryEditorProps> = ({ isAltPressed }) => {
                 x: selectedWidgetPosition.center.x + 1
               }
             };
-            setIsWidgetMoving(true);
             break;
         }
 
@@ -186,6 +180,7 @@ const StoryEditor: React.FC<StoryEditorProps> = ({ isAltPressed }) => {
           })
         };
 
+        setIsWidgetMoving(true);
         dispatch(storiesSlice.actions.updateStory(newStory));
       }
     },

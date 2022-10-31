@@ -1,4 +1,4 @@
-import React, { useEffect, useCallback, useState, useMemo, useRef } from 'react';
+import React, { useEffect, useCallback, useState, useMemo } from 'react';
 import block from 'bem-cn';
 import Skeleton, { SkeletonTheme } from 'react-loading-skeleton';
 import { ErrorBoundary } from 'react-error-boundary';
@@ -9,8 +9,9 @@ import SimpleBar from 'simplebar-react';
 import { useTranslation } from 'react-i18next';
 import { StoryCardMessage, StoryHiddenMessage } from '@features/stories/components';
 import { useFetchStories, useIsDefaultLanguageChoosen } from '@features/stories/hooks';
+import { checkIsNotInput } from '@features';
 import { Story } from '@features/stories/types';
-import { useCardSize, useForceUpdate } from '@hooks';
+import { useCardSize } from '@hooks';
 import { StoryRenderingFallback } from '../../components/StoryRenderingFallback/StoryRenderingFallback';
 import { storiesSlice } from '../../storiesSlice';
 import AddStory from '../AddStory/AddStory';
@@ -92,10 +93,7 @@ export const EditorStories: React.FC = () => {
         }
       } else if (
         (event.code === 'Backspace' || event.code === 'Delete') &&
-        // @ts-ignore
-        event.target.localName !== 'input' &&
-        // @ts-ignore
-        event.target.localName !== 'textarea'
+        checkIsNotInput(event)
       ) {
         dispatch(storiesSlice.actions.removeStoryWidget());
       }
