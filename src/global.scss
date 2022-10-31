@@ -1,11 +1,13 @@
 body,
 #root {
     width: 100%;
-    // max-width: 100%;
-    // overflow-x: hidden;
-
     height: 100vh;
     font-family: 'Inter', Helvetica, sans-serif;
+}
+
+*:focus {
+  outline: 0;
+  outline: none;
 }
 
 body {

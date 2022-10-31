@@ -116,7 +116,11 @@ const StoryEditor: React.FC<StoryEditorProps> = ({ isAltPressed }) => {
 
   const handleKeyDown = useCallback(
     (event: KeyboardEvent) => {
-      if (selectedWidget && ARROW_BUTTONS.includes(event.key)) {
+      const isNotInput =
+        // @ts-ignore
+        event.target?.localName !== 'input' && event.target?.localName !== 'textarea';
+
+      if (selectedWidget && isNotInput && ARROW_BUTTONS.includes(event.key)) {
         let selectedWidgetPosition = selectedWidget.position;
         event.preventDefault();
         switch (event.key) {
