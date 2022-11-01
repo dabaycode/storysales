@@ -1,6 +1,5 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import block from 'bem-cn';
-import './StoryEditor.scss';
 import { useSelector } from 'react-redux';
 import { RootState, useAppDispatch } from '@store';
 import { renderBackgroundStyles } from '@modules/EditorModule/utils';
@@ -10,9 +9,10 @@ import { useCardScale, useDebounce } from '@hooks';
 import StoryObjectComponent from '../WidgetFactory/WidgetFactory';
 import { storiesSlice } from '../../storiesSlice';
 import { StoryEditorLines } from './components/StoryEditorLines';
+import './StoryEditor.scss';
+import { StoryEditorMoveable } from './components/StoryEditorMoveable';
 
 const b = block('StoryEditor');
-
 interface StoryEditorProps {
   isAltPressed?: boolean;
 }
@@ -32,8 +32,13 @@ const StoryEditor: React.FC<StoryEditorProps> = ({ isAltPressed }) => {
 
   const scale = useCardScale();
 
-  const handleDiscardSelect = () => {
+  const [targets, setTargets] = useState<any[]>([]);
+  const [target, setTarget] = useState<any>();
+
+  const handleDiscardSelect = (e: any) => {
     dispatch(storiesSlice.actions.setSelectedStoryWidgetId(null));
+    setTargets([]);
+    setTarget(undefined);
   };
 
   useEffect(() => {
@@ -207,6 +212,13 @@ const StoryEditor: React.FC<StoryEditorProps> = ({ isAltPressed }) => {
     };
   }, [handleKeyUp]);
 
+  const handleMouseDown = (e: any) => {
+    if (e.target.offsetParent.className.includes('storyObjectComponent')) {
+      setTarget(e.target.offsetParent);
+      // setTargets((prevState) => [...prevState, e.target.offsetParent]);
+    }
+  };
+
   return (
     // eslint-disable-next-line jsx-a11y/click-events-have-key-events,jsx-a11y/no-static-element-interactions
     <div
@@ -216,6 +228,7 @@ const StoryEditor: React.FC<StoryEditorProps> = ({ isAltPressed }) => {
         transform: `scale(${scale})`
       }}
       onClick={handleDiscardSelect}
+      onMouseDown={handleMouseDown}
     >
       {storyState?.widgets.map((widget, index) => {
         const hasSelected = !!selectedWidgetId;
@@ -237,6 +250,15 @@ const StoryEditor: React.FC<StoryEditorProps> = ({ isAltPressed }) => {
           />
         );
       })}
+
+      {selectedWidget && (
+        <StoryEditorMoveable
+          targetRef={target}
+          widget={selectedWidget}
+          onChange={handleWidgetChange}
+          onDrag={handleDrag}
+        />
+      )}
 
       {storyState?.background.type === 'video' && (
         <StoryVideoBackground
