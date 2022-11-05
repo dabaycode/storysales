@@ -13,8 +13,7 @@ const initialState: StoriesState = {
   editor: {
     widgetBuffer: null,
     selectedStoryId: null,
-    hoveredWidgetId: null,
-    selectedWidgetId: null,
+    selectedWidgetIds: [],
     changedStories: [],
     isPickerOpen: false
   },
@@ -36,8 +35,7 @@ export const storiesSlice = createSlice({
       state.editor = {
         widgetBuffer: null,
         selectedStoryId: action.payload.length ? action.payload[0].id : null,
-        selectedWidgetId: null,
-        hoveredWidgetId: null,
+        selectedWidgetIds: [],
         changedStories: [],
         isPickerOpen: false
       };
@@ -99,9 +97,6 @@ export const storiesSlice = createSlice({
     },
     removeStory(state, action: PayloadAction<Story['id']>) {
       delete state.stories[action.payload];
-    },
-    setHoveredWidgetId(state, action: PayloadAction<string | null>) {
-      state.editor.hoveredWidgetId = action.payload;
     },
     setSelectedStoryId(state, action: PayloadAction<string | null>) {
       state.editor.selectedStoryId = action.payload;
@@ -231,7 +226,7 @@ export const storiesSlice = createSlice({
     },
     removeStoryWidget(state) {
       const selectedStoryId = state.editor.selectedStoryId;
-      const selectedWidgetId = state.editor.selectedWidgetId;
+      const selectedWidgetId = state.editor.selectedWidgetIds[0];
 
       if (selectedStoryId && selectedWidgetId) {
         state.stories[selectedStoryId].widgets = state.stories[selectedStoryId].widgets.filter(
@@ -308,8 +303,8 @@ export const storiesSlice = createSlice({
         state.readyToSave = false;
       }
     },
-    setSelectedStoryWidgetId(state, action: PayloadAction<string | null>) {
-      state.editor.selectedWidgetId = action.payload;
+    setSelectedStoryWidgetIds(state, action: PayloadAction<string[]>) {
+      state.editor.selectedWidgetIds = action.payload;
     },
     setIsPickerOpen(state, action: PayloadAction<boolean>) {
       state.editor.isPickerOpen = action.payload;

@@ -16,13 +16,13 @@ import './StoryEditorMoveable.scss';
 const b = block('StoryEditorMoveable');
 
 interface StoryEditorMoveableProps {
-  widget: WidgetType;
+  widgets: WidgetType[];
   isAltPressed?: boolean;
   targetRef:
   | MoveableRefType<SVGElement | HTMLElement>
   | ArrayFormat<MoveableRefType<SVGElement | HTMLElement>>;
   onChange(payload: WidgetType, isFirst?: boolean): void;
-  onDrag(isMoving: boolean): void;
+  onMove(isMoving: boolean): void;
 }
 
 // eslint-disable-next-line no-shadow
@@ -52,10 +52,13 @@ const getInCenterArea = (position: WidgetType['position']) => {
 };
 
 export const StoryEditorMoveable: React.FC<StoryEditorMoveableProps> = (props) => {
-  const { widget, isAltPressed, targetRef, onChange, onDrag } = props;
-  const { position, content } = widget;
+  const { widgets, isAltPressed, targetRef, onChange, onMove } = props;
 
-  const positionLimits = getWidgetPositionLimits(widget.content.type);
+  const isGroupMode = widgets.length > 1;
+
+  const { position, content } = widgets[0];
+
+  const positionLimits = getWidgetPositionLimits(content.type);
 
   const moveableRef = React.useRef<Moveable>(null);
 
@@ -113,7 +116,7 @@ export const StoryEditorMoveable: React.FC<StoryEditorMoveableProps> = (props) =
       };
     }
 
-    onChange({ ...widget, position: changedPosition });
+    onChange({ ...widgets[0], position: changedPosition });
   };
 
   const getWidgetWidth = useCallback(
@@ -152,11 +155,11 @@ export const StoryEditorMoveable: React.FC<StoryEditorMoveableProps> = (props) =
 
   const handleDragStart = (e: any) => {
     e.set([position.x, position.y]);
-    onDrag(true);
+    onMove(true);
   };
 
   const handleDragEnd = () => {
-    onDrag(false);
+    onMove(false);
   };
 
   const handleResize = (e: OnResize) => {
@@ -205,8 +208,21 @@ export const StoryEditorMoveable: React.FC<StoryEditorMoveableProps> = (props) =
   };
 
   const handleResizeStart = (e: OnResizeStart) => {
+    onMove(true);
     e.setOrigin(['%', '%']);
     e.dragStart && e.dragStart.set([position.x, position.y]);
+  };
+
+  const handleResizeEnd = () => {
+    onMove(false);
+  };
+
+  const handleRotateStart = () => {
+    onMove(true);
+  };
+
+  const handleRotateEnd = () => {
+    onMove(false);
   };
 
   const handleRotate = (e: OnRotate) => {
@@ -236,7 +252,7 @@ export const StoryEditorMoveable: React.FC<StoryEditorMoveableProps> = (props) =
         }
       };
 
-      onChange({ ...widget, position: newPosition }, true);
+      onChange({ ...widgets[0], position: newPosition }, true);
     }
   }, [isAltPressed, position.x, position.y, position.width, position.height, position.rotate]);
 
@@ -249,8 +265,8 @@ export const StoryEditorMoveable: React.FC<StoryEditorMoveableProps> = (props) =
       padding={undefined}
       ref={moveableRef}
       renderDirections={RENDER_DIRECTIONS}
-      resizable
-      rotatable={positionLimits.isRotatable}
+      resizable={!isGroupMode}
+      rotatable={!isGroupMode && positionLimits.isRotatable}
       rotationPosition="top"
       target={targetRef}
       warpable
@@ -259,8 +275,11 @@ export const StoryEditorMoveable: React.FC<StoryEditorMoveableProps> = (props) =
       onDragEnd={handleDragEnd}
       onDragStart={handleDragStart}
       onResize={handleResize}
+      onResizeEnd={handleResizeEnd}
       onResizeStart={handleResizeStart}
       onRotate={handleRotate}
+      onRotateEnd={handleRotateEnd}
+      onRotateStart={handleRotateStart}
     />
   );
 };

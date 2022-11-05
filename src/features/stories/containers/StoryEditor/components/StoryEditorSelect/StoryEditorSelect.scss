@@ -1,0 +1,14 @@
+.StoryEditorSelect {
+  position: fixed;
+  border: 2px solid #EB5757;
+  background-color: rgba($color: #EB5757, $alpha: 0.4);
+  z-index: 9999;
+
+  &_hidden {
+    visibility: hidden;
+  }
+}
+
+.red-test {
+  border: 10px solid red;
+}

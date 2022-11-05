@@ -17,12 +17,20 @@ interface Props {
   isHovered: boolean;
   isAltPressed?: boolean;
   hasSelected?: boolean;
-  onChange(payload: WidgetType, isFirst?: boolean): void;
-  onDrag(isMoving: boolean): void;
+  onHover(id: string | null): void;
 }
 
 const WidgetFactory: React.FC<Props> = (props) => {
-  const { widget, hoveredWidget, isSelected, isHovered, hasSelected, zIndex, isAltPressed } = props;
+  const {
+    widget,
+    hoveredWidget,
+    isSelected,
+    isHovered,
+    hasSelected,
+    zIndex,
+    isAltPressed,
+    onHover
+  } = props;
   const { id, position, content } = widget;
 
   const positionLimits = getWidgetPositionLimits(widget.content.type);
@@ -31,23 +39,25 @@ const WidgetFactory: React.FC<Props> = (props) => {
 
   const targetRef = React.useRef(null);
 
-  const handleSelectObject = useCallback(
-    (e: any) => {
-      e.stopPropagation();
+  // const handleSelectObject = useCallback(
+  //   (e: React.SyntheticEvent) => {
+  //     e.stopPropagation();
 
-      if (!isSelected) {
-        dispatch(storiesSlice.actions.setSelectedStoryWidgetId(widget.id));
-      }
-    },
-    [isSelected]
-  );
+  //     // if (!isSelected) {
+  //     dispatch(storiesSlice.actions.setSelectedStoryWidgetId(widget.id));
+  //     // }
+  //   },
+  //   [isSelected]
+  // );
 
   const handleHoverObject = () => {
-    dispatch(storiesSlice.actions.setHoveredWidgetId(widget.id));
+    if (isAltPressed) {
+      onHover(widget.id);
+    }
   };
 
   const handleUnhoverObject = () => {
-    dispatch(storiesSlice.actions.setHoveredWidgetId(null));
+    onHover(null);
   };
 
   return (
@@ -70,7 +80,7 @@ const WidgetFactory: React.FC<Props> = (props) => {
           top: position.y,
           transform: `rotate(${position.rotate}deg)`
         }}
-        onClick={handleSelectObject}
+        // onClick={handleSelectObject}
         onMouseEnter={handleHoverObject}
         onMouseLeave={handleUnhoverObject}
       >

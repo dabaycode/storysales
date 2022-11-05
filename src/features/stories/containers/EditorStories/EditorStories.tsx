@@ -32,7 +32,9 @@ export const EditorStories: React.FC = () => {
 
   const status = useSelector((store: RootState) => store.stories.status);
   const stories = useSelector((store: RootState) => store.stories.stories);
-  const selectedWidgetId = useSelector((store: RootState) => store.stories.editor.selectedWidgetId);
+  const selectedWidgetIds = useSelector(
+    (store: RootState) => store.stories.editor.selectedWidgetIds
+  );
   const selectedStoryId = useSelector((store: RootState) => store.stories.editor.selectedStoryId);
   const currentLocale = useSelector((store: RootState) => store.appManager.currentLocale) ?? 'en';
   const onDefaultLocale = useIsDefaultLanguageChoosen();
@@ -53,7 +55,7 @@ export const EditorStories: React.FC = () => {
   const handleToggleStory = useCallback(
     (story: Story) => () => {
       dispatch(storiesSlice.actions.setSelectedStoryId(story.id));
-      dispatch(storiesSlice.actions.setSelectedStoryWidgetId(null));
+      dispatch(storiesSlice.actions.setSelectedStoryWidgetIds([]));
     },
     []
   );
@@ -75,11 +77,11 @@ export const EditorStories: React.FC = () => {
       if (keyPressed === 'CONTROL' && (activeElement === 'BODY' || activeElement === 'DIV')) {
         switch (event.code) {
           case 'KeyC':
-            if (selectedStoryId && selectedWidgetId) {
+            if (selectedStoryId && selectedWidgetIds.length) {
               dispatch(
                 storiesSlice.actions.copyWidget({
                   storyId: selectedStoryId,
-                  widgetId: selectedWidgetId
+                  widgetId: selectedWidgetIds[0]
                 })
               );
             }
@@ -98,7 +100,7 @@ export const EditorStories: React.FC = () => {
         dispatch(storiesSlice.actions.removeStoryWidget());
       }
     },
-    [dispatch, keyPressed, selectedStoryId, selectedWidgetId]
+    [dispatch, keyPressed, selectedStoryId, selectedWidgetIds]
   );
 
   const handleKeyUp = useCallback((event: KeyboardEvent) => {
@@ -132,7 +134,7 @@ export const EditorStories: React.FC = () => {
           (item: any) => item.classList && item.classList.contains('StoryPreview')
         )
       ) {
-        dispatch(storiesSlice.actions.setSelectedStoryWidgetId(null));
+        dispatch(storiesSlice.actions.setSelectedStoryWidgetIds([]));
       }
     },
     [dispatch]

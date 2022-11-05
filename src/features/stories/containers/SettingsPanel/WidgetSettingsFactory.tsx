@@ -184,11 +184,13 @@ const renderWidget = (
 
 const WidgetSettingsFactory: React.FC = memo(() => {
   const dispatch = useAppDispatch();
-  const selectedWidgetId = useSelector((store: RootState) => store.stories.editor.selectedWidgetId);
+  const selectedWidgetIds = useSelector(
+    (store: RootState) => store.stories.editor.selectedWidgetIds
+  );
   const selectedStoryId =
     useSelector((store: RootState) => store.stories.editor.selectedStoryId) ?? '';
   const selectedStory = useSelector((store: RootState) => store.stories.stories[selectedStoryId]);
-  const storyWidgets = selectedStory?.widgets.filter((item) => item.id === selectedWidgetId);
+  const storyWidgets = selectedStory?.widgets.filter((item) => item.id === selectedWidgetIds[0]);
   const selectedStoryWidget = storyWidgets?.length ? storyWidgets[0] : null;
 
   const status = useSelector((store: RootState) => store.stories.status);

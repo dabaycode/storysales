@@ -1,16 +1,17 @@
-import React, { useCallback, useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import block from 'bem-cn';
 import { useSelector } from 'react-redux';
 import { RootState, useAppDispatch } from '@store';
 import { renderBackgroundStyles } from '@modules/EditorModule/utils';
 import { StoryVideoBackground } from '@features/stories/components';
 import { checkIsNotInput, Story, STORY_CENTER, WidgetType } from '@features';
-import { useCardScale, useDebounce } from '@hooks';
+import { useCardScale, useDebounce, useSetState } from '@hooks';
 import StoryObjectComponent from '../WidgetFactory/WidgetFactory';
 import { storiesSlice } from '../../storiesSlice';
 import { StoryEditorLines } from './components/StoryEditorLines';
-import './StoryEditor.scss';
 import { StoryEditorMoveable } from './components/StoryEditorMoveable';
+import './StoryEditor.scss';
+import { StoryEditorSelect } from './components/StoryEditorSelect';
 
 const b = block('StoryEditor');
 interface StoryEditorProps {
@@ -20,25 +21,25 @@ interface StoryEditorProps {
 const ARROW_BUTTONS = ['ArrowUp', 'ArrowDown', 'ArrowRight', 'ArrowLeft'];
 
 const StoryEditor: React.FC<StoryEditorProps> = ({ isAltPressed }) => {
+  const dispatch = useAppDispatch();
   const selectedStoryId =
     useSelector(({ stories }: RootState) => stories.editor.selectedStoryId) ?? '';
-  const selectedWidgetId = useSelector(({ stories }: RootState) => stories.editor.selectedWidgetId);
+  const selectedWidgetIds = useSelector(
+    ({ stories }: RootState) => stories.editor.selectedWidgetIds
+  );
   const selectedStory = useSelector(({ stories }: RootState) => stories.stories[selectedStoryId]);
-  const hoveredWidgetId = useSelector((store: RootState) => store.stories.editor.hoveredWidgetId);
-  const dispatch = useAppDispatch();
+  const [hoveredWidgetId, setHoveredWidgetId] = useState<string | null>(null);
   const [isVideoLoading, setVideoLoading] = useState(false);
   const [storyState, setStoryState] = useState<Story | null>(selectedStory);
   const [isChanged, setIsChanged] = useState(false);
 
   const scale = useCardScale();
 
-  const [targets, setTargets] = useState<any[]>([]);
-  const [target, setTarget] = useState<any>();
+  const targets = useSetState([]);
 
   const handleDiscardSelect = (e: any) => {
-    dispatch(storiesSlice.actions.setSelectedStoryWidgetId(null));
-    setTargets([]);
-    setTarget(undefined);
+    // dispatch(storiesSlice.actions.setSelectedStoryWidgetId(null));
+    // targets.clear();
   };
 
   useEffect(() => {
@@ -74,8 +75,10 @@ const StoryEditor: React.FC<StoryEditorProps> = ({ isAltPressed }) => {
   const hoveredWidgets = storyState?.widgets.filter((widget) => widget.id === hoveredWidgetId);
   const hoveredWidget = hoveredWidgets?.length ? hoveredWidgets[0] : undefined;
 
-  const selectedWidgets = storyState?.widgets.filter((widget) => widget.id === selectedWidgetId);
-  const selectedWidget = selectedWidgets?.length ? selectedWidgets[0] : undefined;
+  const selectedWidgets = storyState?.widgets.filter((widget) =>
+    selectedWidgetIds.includes(widget.id)
+  );
+  const selectedWidget = selectedWidgets?.length === 1 ? selectedWidgets[0] : undefined;
 
   const [showLine, setShowLine] = useState({
     horizontal: false,
@@ -84,7 +87,7 @@ const StoryEditor: React.FC<StoryEditorProps> = ({ isAltPressed }) => {
 
   const [isWidgetMoving, setIsWidgetMoving] = useState(false);
 
-  const handleDrag = (isMoving: boolean) => {
+  const handleWidgetMove = (isMoving: boolean) => {
     setIsWidgetMoving(isMoving);
   };
 
@@ -214,67 +217,112 @@ const StoryEditor: React.FC<StoryEditorProps> = ({ isAltPressed }) => {
 
   const handleMouseDown = (e: any) => {
     if (e.target.offsetParent.className.includes('storyObjectComponent')) {
-      setTarget(e.target.offsetParent);
-      // setTargets((prevState) => [...prevState, e.target.offsetParent]);
+      const element = e.target.offsetParent;
+      if (element) {
+        targets.clear();
+        targets.add(element);
+      }
     }
   };
 
+  const targetWidgets = useMemo(() => Array.from(targets.values()) as any, [targets]);
+  const targetWidgetsIds = useMemo(() => targetWidgets.map((item: any) => item.id), [
+    targetWidgets
+  ]);
+
+  const handleAdd = (item: any) => {
+    targets.add(item);
+  };
+
+  console.log(targetWidgetsIds);
+
+  const handleDelete = (item: any) => {
+    targets.delete(item);
+  };
+
+  // useEffect(() => {
+  //   console.log(targetWidgetsIds);
+
+  //   if (targetWidgetsIds.length) {
+  //     dispatch(storiesSlice.actions.setSelectedStoryWidgetIds(targetWidgetsIds));
+  //   } else {
+  //     dispatch(storiesSlice.actions.setSelectedStoryWidgetIds([]));
+  //   }
+  // }, [targetWidgetsIds]);
+
+  const storyEditorRef = useRef<HTMLDivElement>(null);
+
   return (
-    // eslint-disable-next-line jsx-a11y/click-events-have-key-events,jsx-a11y/no-static-element-interactions
-    <div
-      className={b()}
-      style={{
-        background: renderBackgroundStyles(storyState?.background),
-        transform: `scale(${scale})`
-      }}
-      onClick={handleDiscardSelect}
-      onMouseDown={handleMouseDown}
-    >
-      {storyState?.widgets.map((widget, index) => {
-        const hasSelected = !!selectedWidgetId;
-        const isSelected = widget.id === selectedWidgetId;
-        const isHovered = widget.id === hoveredWidgetId;
+    <>
+      <div
+        className={b()}
+        ref={storyEditorRef}
+        style={{
+          background: renderBackgroundStyles(storyState?.background),
+          transform: `scale(${scale})`
+        }}
+        // onClick={handleDiscardSelect}
+        onMouseDown={handleMouseDown}
+      >
+        <div className={b('selectionContainer')}>
+          {storyState?.widgets.map((widget, index) => {
+            const hasSelected = !!selectedWidgetIds.length;
+            const isSelected = selectedWidgetIds.includes(widget.id);
+            const isHovered = widget.id === hoveredWidgetId;
 
-        return (
-          <StoryObjectComponent
-            hasSelected={hasSelected}
-            hoveredWidget={hoveredWidget}
-            isAltPressed={isAltPressed}
-            isHovered={isHovered}
-            isSelected={isSelected}
-            key={widget.id}
-            widget={widget}
-            zIndex={index + 3}
-            onChange={handleWidgetChange}
-            onDrag={handleDrag}
-          />
-        );
-      })}
+            return (
+              <StoryObjectComponent
+                hasSelected={hasSelected}
+                hoveredWidget={hoveredWidget}
+                isAltPressed={isAltPressed}
+                isHovered={isHovered}
+                isSelected={isSelected}
+                key={widget.id}
+                widget={widget}
+                zIndex={index + 3}
+                onHover={setHoveredWidgetId}
+              />
+            );
+          })}
 
-      {selectedWidget && (
-        <StoryEditorMoveable
-          targetRef={target}
-          widget={selectedWidget}
-          onChange={handleWidgetChange}
-          onDrag={handleDrag}
+          {!!selectedWidgetIds.length && selectedWidgets && (
+            <StoryEditorMoveable
+              targetRef={targetWidgets}
+              widgets={selectedWidgets}
+              onChange={handleWidgetChange}
+              onMove={handleWidgetMove}
+            />
+          )}
+
+          {storyState?.background.type === 'video' && (
+            <StoryVideoBackground
+              autoplay
+              isLoading={isVideoLoading}
+              src={storyState.background.value}
+              onLoadEnd={() => {
+                setVideoLoading(false);
+              }}
+            />
+          )}
+
+          {isWidgetMoving && (
+            <StoryEditorLines
+              showHorizontal={showLine.horizontal}
+              showVertical={showLine.vertical}
+            />
+          )}
+        </div>
+      </div>
+
+      {!isAltPressed && !isWidgetMoving && (
+        <StoryEditorSelect
+          container={storyEditorRef.current}
+          selectale=".storyObjectComponent"
+          onAdd={handleAdd}
+          onDelete={handleDelete}
         />
       )}
-
-      {storyState?.background.type === 'video' && (
-        <StoryVideoBackground
-          autoplay
-          isLoading={isVideoLoading}
-          src={storyState.background.value}
-          onLoadEnd={() => {
-            setVideoLoading(false);
-          }}
-        />
-      )}
-
-      {isWidgetMoving && (
-        <StoryEditorLines showHorizontal={showLine.horizontal} showVertical={showLine.vertical} />
-      )}
-    </div>
+    </>
   );
 };
 
