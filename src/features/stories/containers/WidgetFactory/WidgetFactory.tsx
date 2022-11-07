@@ -18,6 +18,7 @@ interface Props {
   isAltPressed?: boolean;
   hasSelected?: boolean;
   onHover(id: string | null): void;
+  onSelect(element: any): void;
 }
 
 const WidgetFactory: React.FC<Props> = (props) => {
@@ -29,7 +30,8 @@ const WidgetFactory: React.FC<Props> = (props) => {
     hasSelected,
     zIndex,
     isAltPressed,
-    onHover
+    onHover,
+    onSelect
   } = props;
   const { id, position, content } = widget;
 
@@ -39,16 +41,17 @@ const WidgetFactory: React.FC<Props> = (props) => {
 
   const targetRef = React.useRef(null);
 
-  // const handleSelectObject = useCallback(
-  //   (e: React.SyntheticEvent) => {
-  //     e.stopPropagation();
+  const handleSelectObject = useCallback(
+    (e: React.SyntheticEvent) => {
+      e.stopPropagation();
 
-  //     // if (!isSelected) {
-  //     dispatch(storiesSlice.actions.setSelectedStoryWidgetId(widget.id));
-  //     // }
-  //   },
-  //   [isSelected]
-  // );
+      if (!isSelected) {
+        onSelect(targetRef.current);
+        // dispatch(storiesSlice.actions.setSelectedStoryWidgetIds([widget.id]));
+      }
+    },
+    [isSelected]
+  );
 
   const handleHoverObject = () => {
     if (isAltPressed) {

@@ -123,7 +123,9 @@ export const StoryEditorSelect: React.FC<StoryEditorSelectProps> = memo(
           setElPosition((prevState) => ({
             ...prevState,
             x1: clientX,
-            y1: clientY
+            y1: clientY,
+            x2: clientX,
+            y2: clientY
           }));
 
           setIsMousePressed(true);
@@ -136,18 +138,18 @@ export const StoryEditorSelect: React.FC<StoryEditorSelectProps> = memo(
       (e: any) => {
         if (isMousePressed) {
           setIsHidden(false);
+
+          const clientX = e.clientX;
+          const clientY = e.clientY;
+
+          const newPos = getXY(clientX, clientY, containerPosition);
+
+          setElPosition((prevState) => ({
+            ...prevState,
+            x2: newPos.x,
+            y2: newPos.y
+          }));
         }
-
-        const clientX = e.clientX;
-        const clientY = e.clientY;
-
-        const newPos = getXY(clientX, clientY, containerPosition);
-
-        setElPosition((prevState) => ({
-          ...prevState,
-          x2: newPos.x,
-          y2: newPos.y
-        }));
       },
       [containerPosition, isMousePressed]
     );
@@ -249,6 +251,8 @@ export const StoryEditorSelect: React.FC<StoryEditorSelectProps> = memo(
         } else if (areaPosition.width && areaPosition.height) {
           onDelete(item);
         }
+
+        setElPosition(initElPosition);
       });
     }, [
       areaPosition.bottom,

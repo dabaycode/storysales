@@ -131,7 +131,9 @@ export const EditorStories: React.FC = () => {
     (e: any) => {
       if (
         !e.nativeEvent.path.some(
-          (item: any) => item.classList && item.classList.contains('StoryPreview')
+          (item: any) =>
+            item.classList &&
+            (item.classList.contains('StoryPreview') || item.classList.contains('StoryEditor'))
         )
       ) {
         dispatch(storiesSlice.actions.setSelectedStoryWidgetIds([]));
@@ -226,7 +228,7 @@ export const EditorStories: React.FC = () => {
 
   return (
     // eslint-disable-next-line
-    <section className={b()} onClick={handleEditorClick}>
+    <section className={b()} onMouseDown={handleEditorClick}>
       <div className={b('titleContainer')}>
         <p className={b('title')}>{currentGroup?.title}</p>
         <span className={b('counter')}>
