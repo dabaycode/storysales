@@ -1,16 +1,9 @@
-import React, { useCallback, useEffect } from 'react';
+import React, { useCallback, useEffect, useState } from 'react';
 import block from 'bem-cn';
 import { SCALE_INDEX, STORY_CENTER } from '@features/consts';
 import { WidgetType } from '@features';
 import { getWidgetPositionLimits } from '@features/stories/consts';
-import Moveable, {
-  ArrayFormat,
-  MoveableRefType,
-  OnDrag,
-  OnResize,
-  OnResizeStart,
-  OnRotate
-} from 'react-moveable';
+import Moveable, { OnDrag, OnResize, OnResizeStart, OnRotate } from 'react-moveable';
 import './StoryEditorMoveable.scss';
 
 const b = block('StoryEditorMoveable');
@@ -18,9 +11,6 @@ const b = block('StoryEditorMoveable');
 interface StoryEditorMoveableProps {
   widgets: WidgetType[];
   isAltPressed?: boolean;
-  targetRef:
-  | MoveableRefType<SVGElement | HTMLElement>
-  | ArrayFormat<MoveableRefType<SVGElement | HTMLElement>>;
   onChange(payload: WidgetType, isFirst?: boolean): void;
   onMove(isMoving: boolean): void;
 }
@@ -52,7 +42,7 @@ const getInCenterArea = (position: WidgetType['position']) => {
 };
 
 export const StoryEditorMoveable: React.FC<StoryEditorMoveableProps> = (props) => {
-  const { widgets, isAltPressed, targetRef, onChange, onMove } = props;
+  const { widgets, isAltPressed, onChange, onMove } = props;
 
   const isGroupMode = widgets.length > 1;
 
@@ -62,7 +52,7 @@ export const StoryEditorMoveable: React.FC<StoryEditorMoveableProps> = (props) =
 
   const moveableRef = React.useRef<Moveable>(null);
 
-  const updateState = (newPosition: WidgetType['position']) => {
+  const updateState = (newPosition: WidgetType['position'], setCenter?: boolean) => {
     const centerPositions = getInCenterArea(newPosition);
 
     let changedPosition = newPosition;
@@ -70,7 +60,12 @@ export const StoryEditorMoveable: React.FC<StoryEditorMoveableProps> = (props) =
     const isInsideVerticalCenterArea = centerPositions.includes(CenterInside.VERTICAL);
     const isInsideHorizontalCenterArea = centerPositions.includes(CenterInside.HORIZONTAL);
 
-    if (isInsideVerticalCenterArea && changedPosition.origin && changedPosition.realWidth) {
+    if (
+      setCenter &&
+      isInsideVerticalCenterArea &&
+      changedPosition.origin &&
+      changedPosition.realWidth
+    ) {
       changedPosition = {
         ...changedPosition,
         x: Math.ceil(
@@ -93,7 +88,12 @@ export const StoryEditorMoveable: React.FC<StoryEditorMoveableProps> = (props) =
       };
     }
 
-    if (isInsideHorizontalCenterArea && changedPosition.origin && changedPosition.realHeight) {
+    if (
+      setCenter &&
+      isInsideHorizontalCenterArea &&
+      changedPosition.origin &&
+      changedPosition.realHeight
+    ) {
       changedPosition = {
         ...changedPosition,
         y: Math.ceil(
@@ -142,15 +142,18 @@ export const StoryEditorMoveable: React.FC<StoryEditorMoveableProps> = (props) =
   );
 
   const handleDrag = (e: OnDrag) => {
-    updateState({
-      ...position,
-      x: Math.ceil(e.beforeTranslate[0]),
-      y: Math.ceil(e.beforeTranslate[1]),
-      center: {
-        x: Math.ceil(e.beforeTranslate[0] + (position.realWidth as number) / 2),
-        y: Math.ceil(e.beforeTranslate[1] + (position.realHeight as number) / 2)
-      }
-    });
+    updateState(
+      {
+        ...position,
+        x: Math.ceil(e.beforeTranslate[0]),
+        y: Math.ceil(e.beforeTranslate[1]),
+        center: {
+          x: Math.ceil(e.beforeTranslate[0] + (position.realWidth as number) / 2),
+          y: Math.ceil(e.beforeTranslate[1] + (position.realHeight as number) / 2)
+        }
+      },
+      true
+    );
   };
 
   const handleDragStart = (e: any) => {
@@ -199,8 +202,8 @@ export const StoryEditorMoveable: React.FC<StoryEditorMoveableProps> = (props) =
       x: Math.ceil(e.drag.beforeTranslate[0]),
       y: Math.ceil(e.drag.beforeTranslate[1]),
       center: {
-        x: Math.ceil(e.drag.beforeTranslate[0] + (position.realWidth as number) / 2),
-        y: Math.ceil(e.drag.beforeTranslate[1] + (position.realHeight as number) / 2)
+        x: Math.ceil(e.drag.beforeTranslate[0]) + (position.realWidth as number) / 2,
+        y: Math.ceil(e.drag.beforeTranslate[1]) + (position.realHeight as number) / 2
       },
       width: getWidgetWidth(width),
       height: getWidgetHeight(height)
@@ -256,6 +259,12 @@ export const StoryEditorMoveable: React.FC<StoryEditorMoveableProps> = (props) =
     }
   }, [isAltPressed, position.x, position.y, position.width, position.height, position.rotate]);
 
+  const [targets, setTargets] = useState<any>([]);
+
+  useEffect(() => {
+    setTargets(document.querySelectorAll(widgets.map((item) => `#${item.id}`).join(', ')));
+  }, [widgets]);
+
   return (
     <Moveable
       className={b()}
@@ -268,7 +277,7 @@ export const StoryEditorMoveable: React.FC<StoryEditorMoveableProps> = (props) =
       resizable={!isGroupMode}
       rotatable={!isGroupMode && positionLimits.isRotatable}
       rotationPosition="top"
-      target={targetRef}
+      target={targets}
       warpable
       zoom={SCALE_INDEX}
       onDrag={handleDrag}

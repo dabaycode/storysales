@@ -4,7 +4,6 @@ import './WidgetFactory.scss';
 import { useAppDispatch } from '@store';
 import { WidgetType } from '@features';
 import { getWidgetPositionLimits } from '@features/stories/consts';
-import { storiesSlice } from '../../storiesSlice';
 import { renderWidgetControl } from '../../utils';
 import { WidgetLines } from './components/WidgetLines';
 import { WidgetOutline } from './components/WidgetLines/WidgetOutline';

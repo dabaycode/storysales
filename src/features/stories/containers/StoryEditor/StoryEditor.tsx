@@ -1,12 +1,4 @@
-import React, {
-  memo,
-  SyntheticEvent,
-  useCallback,
-  useEffect,
-  useMemo,
-  useRef,
-  useState
-} from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import block from 'bem-cn';
 import { useSelector } from 'react-redux';
 import { RootState, useAppDispatch } from '@store';
@@ -14,7 +6,7 @@ import { renderBackgroundStyles } from '@modules/EditorModule/utils';
 import { StoryVideoBackground } from '@features/stories/components';
 import { checkIsNotInput, Story, STORY_CENTER, WidgetType } from '@features';
 import _ from 'lodash';
-import { useCardScale, useDebounce, useSetState } from '@hooks';
+import { useCardScale, useDebounce } from '@hooks';
 import StoryObjectComponent from '../WidgetFactory/WidgetFactory';
 import { storiesSlice } from '../../storiesSlice';
 import { StoryEditorLines } from './components/StoryEditorLines';
@@ -29,23 +21,20 @@ interface StoryEditorProps {
 
 const ARROW_BUTTONS = ['ArrowUp', 'ArrowDown', 'ArrowRight', 'ArrowLeft'];
 
-const StoryEditor: React.FC<StoryEditorProps> = memo(({ isAltPressed }) => {
+const StoryEditor: React.FC<StoryEditorProps> = ({ isAltPressed }) => {
   const dispatch = useAppDispatch();
   const selectedStoryId =
     useSelector(({ stories }: RootState) => stories.editor.selectedStoryId) ?? '';
-  // const selectedWidgetIds = useSelector(
-  //   ({ stories }: RootState) => stories.editor.selectedWidgetIds
-  // );
+  const selectedWidgetIds = useSelector(
+    ({ stories }: RootState) => stories.editor.selectedWidgetIds
+  );
   const selectedStory = useSelector(({ stories }: RootState) => stories.stories[selectedStoryId]);
   const [hoveredWidgetId, setHoveredWidgetId] = useState<string | null>(null);
   const [isVideoLoading, setVideoLoading] = useState(false);
   const [storyState, setStoryState] = useState<Story | null>(selectedStory);
   const [isChanged, setIsChanged] = useState(false);
-  const [isSelecting, setIsSelecting] = useState(false);
 
   const scale = useCardScale();
-
-  const targets = useSetState([]);
 
   useEffect(() => {
     if (selectedStory?.background.type === 'video') {
@@ -81,9 +70,7 @@ const StoryEditor: React.FC<StoryEditorProps> = memo(({ isAltPressed }) => {
   const hoveredWidget = hoveredWidgets?.length ? hoveredWidgets[0] : undefined;
 
   const selectedWidgets = storyState?.widgets.filter((widget) =>
-    Array.from(targets.values())
-      .map((item: any) => item.id)
-      .includes(widget.id)
+    selectedWidgetIds.includes(widget.id)
   );
 
   const selectedWidget = selectedWidgets?.length === 1 ? selectedWidgets[0] : undefined;
@@ -224,23 +211,11 @@ const StoryEditor: React.FC<StoryEditorProps> = memo(({ isAltPressed }) => {
   }, [handleKeyUp]);
 
   const addSelectedWidgetsId = (id: string) => {
-    const ids = Array.from(targets.values()).map((target: any) => target.id);
-
-    if (!ids.includes(id)) {
-      dispatch(storiesSlice.actions.setSelectedStoryWidgetIds([...ids, id]));
-    } else {
-      dispatch(storiesSlice.actions.setSelectedStoryWidgetIds(ids));
-    }
+    dispatch(storiesSlice.actions.addSelectedStoryWidgetId(id));
   };
 
   const removeSelectedWidgetsId = (id: string) => {
-    const ids = Array.from(targets.values()).map((target: any) => target.id);
-
-    if (ids.includes(id)) {
-      dispatch(storiesSlice.actions.setSelectedStoryWidgetIds(ids.filter((item) => item !== id)));
-    } else {
-      dispatch(storiesSlice.actions.setSelectedStoryWidgetIds(ids));
-    }
+    dispatch(storiesSlice.actions.deleteSelectedStoryWidgetId(id));
   };
 
   const handleMouseDown = (e: any) => {
@@ -248,45 +223,26 @@ const StoryEditor: React.FC<StoryEditorProps> = memo(({ isAltPressed }) => {
       const element = e.target.offsetParent;
 
       if (element) {
-        targets.clear();
-        targets.add(element);
+        dispatch(storiesSlice.actions.setSelectedStoryWidgetIds([element.id]));
       }
     }
   };
 
   const handleMouseUp = (e: any) => {
     if (!e.target.offsetParent.className.includes('storyObjectComponent')) {
-      targets.clear();
+      dispatch(storiesSlice.actions.setSelectedStoryWidgetIds([]));
     }
   };
 
-  const targetWidgets = useMemo(() => Array.from(targets.values()) as any, [targets]);
-  const targetWidgetIds = useMemo(() => targetWidgets.map((item: any) => item.id), [targetWidgets]);
-
-  useEffect(() => {
-    dispatch(storiesSlice.actions.setSelectedStoryWidgetIds(targetWidgetIds));
-  }, [targetWidgetIds]);
-
   const handleAdd = (item: any) => {
-    targets.add(item);
-
-    // addSelectedWidgetsId(item.id);
+    addSelectedWidgetsId(item.id);
   };
 
   const handleDelete = (item: any) => {
-    targets.delete(item);
-
-    // removeSelectedWidgetsId(item.id);
+    removeSelectedWidgetsId(item.id);
   };
 
   const storyEditorRef = useRef<HTMLDivElement>(null);
-
-  const handleSelectMode = (isOnSelecting: boolean) => {
-    setIsSelecting(isOnSelecting);
-  };
-
-  // console.log(targets.values());
-  // console.log(targetWidgetIds);
 
   return (
     <>
@@ -302,8 +258,8 @@ const StoryEditor: React.FC<StoryEditorProps> = memo(({ isAltPressed }) => {
       >
         <div className={b('selectionContainer')}>
           {storyState?.widgets.map((widget, index) => {
-            const hasSelected = !!targetWidgetIds.length;
-            const isSelected = targetWidgetIds.includes(widget.id);
+            const hasSelected = !!selectedWidgetIds.length;
+            const isSelected = selectedWidgetIds.includes(widget.id);
             const isHovered = widget.id === hoveredWidgetId;
 
             return (
@@ -324,7 +280,7 @@ const StoryEditor: React.FC<StoryEditorProps> = memo(({ isAltPressed }) => {
 
           {!!selectedWidgets?.length && (
             <StoryEditorMoveable
-              targetRef={targetWidgets}
+              // targetRef={targetWidgets}
               widgets={selectedWidgets}
               onChange={handleWidgetChange}
               onMove={handleWidgetMove}
@@ -361,6 +317,6 @@ const StoryEditor: React.FC<StoryEditorProps> = memo(({ isAltPressed }) => {
       )}
     </>
   );
-});
+};
 
 export default StoryEditor;

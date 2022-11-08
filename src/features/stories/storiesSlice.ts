@@ -306,6 +306,14 @@ export const storiesSlice = createSlice({
     setSelectedStoryWidgetIds(state, action: PayloadAction<string[]>) {
       state.editor.selectedWidgetIds = action.payload;
     },
+    addSelectedStoryWidgetId(state, action: PayloadAction<string>) {
+      state.editor.selectedWidgetIds = [...state.editor.selectedWidgetIds, action.payload];
+    },
+    deleteSelectedStoryWidgetId(state, action: PayloadAction<string>) {
+      state.editor.selectedWidgetIds = state.editor.selectedWidgetIds.filter(
+        (id) => id !== action.payload
+      );
+    },
     setIsPickerOpen(state, action: PayloadAction<boolean>) {
       state.editor.isPickerOpen = action.payload;
     },
