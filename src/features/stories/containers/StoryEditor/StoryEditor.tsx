@@ -229,8 +229,12 @@ const StoryEditor: React.FC<StoryEditorProps> = ({ isAltPressed }) => {
   };
 
   const handleMouseUp = (e: any) => {
-    if (!e.target.offsetParent.className.includes('storyObjectComponent')) {
+    if (
+      !e.target.offsetParent.className.includes('storyObjectComponent') &&
+      !e.target.className.includes('moveable-area')
+    ) {
       dispatch(storiesSlice.actions.setSelectedStoryWidgetIds([]));
+      setIsWidgetMoving(false);
     }
   };
 
@@ -280,7 +284,6 @@ const StoryEditor: React.FC<StoryEditorProps> = ({ isAltPressed }) => {
 
           {!!selectedWidgets?.length && (
             <StoryEditorMoveable
-              // targetRef={targetWidgets}
               widgets={selectedWidgets}
               onChange={handleWidgetChange}
               onMove={handleWidgetMove}

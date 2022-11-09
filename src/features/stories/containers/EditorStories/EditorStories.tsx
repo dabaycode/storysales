@@ -79,9 +79,9 @@ export const EditorStories: React.FC = () => {
           case 'KeyC':
             if (selectedStoryId && selectedWidgetIds.length) {
               dispatch(
-                storiesSlice.actions.copyWidget({
+                storiesSlice.actions.copyWidgets({
                   storyId: selectedStoryId,
-                  widgetId: selectedWidgetIds[0]
+                  widgetIds: selectedWidgetIds
                 })
               );
             }
@@ -89,7 +89,7 @@ export const EditorStories: React.FC = () => {
             break;
           case 'KeyV':
             if (selectedStoryId) {
-              dispatch(storiesSlice.actions.pasteWidgetFromBuffer(selectedStoryId));
+              dispatch(storiesSlice.actions.pasteWidgetsFromBuffer(selectedStoryId));
             }
             break;
         }
@@ -97,7 +97,7 @@ export const EditorStories: React.FC = () => {
         (event.code === 'Backspace' || event.code === 'Delete') &&
         checkIsNotInput(event)
       ) {
-        dispatch(storiesSlice.actions.removeStoryWidget());
+        dispatch(storiesSlice.actions.removeStoryWidgets());
       }
     },
     [dispatch, keyPressed, selectedStoryId, selectedWidgetIds]

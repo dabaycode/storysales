@@ -3,7 +3,7 @@ import { Story, WidgetType } from '.';
 export interface StoriesState {
   stories: { [storyId: string]: Story };
   editor: {
-    widgetBuffer: WidgetType | null;
+    widgetsBuffer: { storyId: string | null; widgets: WidgetType[] };
     selectedStoryId: string | null;
     selectedWidgetIds: string[];
     isPickerOpen: boolean;
