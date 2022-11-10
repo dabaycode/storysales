@@ -224,7 +224,6 @@ export const EditorStories: React.FC = () => {
   }
 
   return (
-    // eslint-disable-next-line
     <section className={b()} onMouseDown={handleEditorClick}>
       <div className={b('titleContainer')}>
         <p className={b('title')}>{currentGroup?.title}</p>
