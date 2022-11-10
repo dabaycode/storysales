@@ -23,6 +23,7 @@ import { ClickMeWidgetSettings } from '@modules/EditorModule/widgets/ClickMeWidg
 import { EmojiReactionWidgetSettings } from '@modules/EditorModule/widgets/EmojiReactionWidget';
 import { TextWidgetSettings } from '@modules/EditorModule/widgets/TextWidget/_components';
 import { GiphyWidgetSettings } from '@modules/EditorModule/widgets/GiphyWidget/_components/GiphyWidgetSettings';
+import { StoryGroupTools } from '../StoryGroupTools';
 import StoryTools from '../StoryTools/StoryTools';
 import SkeletonSettings from './SkeletonSettings';
 
@@ -197,6 +198,10 @@ const WidgetSettingsFactory: React.FC = memo(() => {
 
   if (status === 'pending') {
     return <SkeletonSettings />;
+  }
+
+  if (selectedWidgetIds.length > 1) {
+    return <StoryGroupTools />;
   }
 
   if (!selectedStoryWidget) {

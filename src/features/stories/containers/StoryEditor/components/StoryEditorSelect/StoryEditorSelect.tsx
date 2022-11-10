@@ -1,12 +1,14 @@
 import React, { memo, useCallback, useEffect, useState } from 'react';
 import block from 'bem-cn';
 import './StoryEditorSelect.scss';
+import { Story } from '@features';
 
 const b = block('StoryEditorSelect');
 
 interface StoryEditorSelectProps {
   container: HTMLDivElement | null;
-  selectale: string;
+  selectable: string;
+  selectedStory?: Story;
   onAdd(item: any): void;
   onDelete(item: any): void;
 }
@@ -63,7 +65,7 @@ const getXY = (
 };
 
 export const StoryEditorSelect: React.FC<StoryEditorSelectProps> = memo(
-  ({ container, selectale, onAdd, onDelete }) => {
+  ({ container, selectable, selectedStory, onAdd, onDelete }) => {
     const [isHidden, setIsHidden] = useState(true);
     const [isMousePressed, setIsMousePressed] = useState(false);
 
@@ -158,7 +160,7 @@ export const StoryEditorSelect: React.FC<StoryEditorSelectProps> = memo(
       setIsHidden(true);
       setIsMousePressed(false);
 
-      const selectableItems = container?.querySelectorAll(selectale);
+      const selectableItems = container?.querySelectorAll(selectable);
 
       selectableItems?.forEach((item) => {
         const selectablePosition = item.getBoundingClientRect();
@@ -262,7 +264,7 @@ export const StoryEditorSelect: React.FC<StoryEditorSelectProps> = memo(
       container,
       onAdd,
       onDelete,
-      selectale
+      selectable
     ]);
 
     useEffect(() => {
@@ -276,7 +278,7 @@ export const StoryEditorSelect: React.FC<StoryEditorSelectProps> = memo(
           right
         });
       }
-    }, [container]);
+    }, [container, selectedStory]);
 
     useEffect(() => {
       document.addEventListener('mousedown', handleMouseDown);

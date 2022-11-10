@@ -4,7 +4,14 @@ import { useSelector } from 'react-redux';
 import { RootState, useAppDispatch } from '@store';
 import { renderBackgroundStyles } from '@modules/EditorModule/utils';
 import { StoryVideoBackground } from '@features/stories/components';
-import { checkIsNotInput, Story, STORY_CENTER, WidgetType } from '@features';
+import {
+  checkIsNotInput,
+  chekIsStoryObject,
+  getStoryObject,
+  Story,
+  STORY_CENTER,
+  WidgetType
+} from '@features';
 import _ from 'lodash';
 import { useCardScale, useDebounce } from '@hooks';
 import StoryObjectComponent from '../WidgetFactory/WidgetFactory';
@@ -33,6 +40,11 @@ const StoryEditor: React.FC<StoryEditorProps> = ({ isAltPressed }) => {
   const [isVideoLoading, setVideoLoading] = useState(false);
   const [storyState, setStoryState] = useState<Story | null>(selectedStory);
   const [isChanged, setIsChanged] = useState(false);
+  const [isWidgetMoving, setIsWidgetMoving] = useState(false);
+
+  const handleWidgetMove = (isMoving: boolean) => {
+    setIsWidgetMoving(isMoving);
+  };
 
   const scale = useCardScale();
 
@@ -80,12 +92,6 @@ const StoryEditor: React.FC<StoryEditorProps> = ({ isAltPressed }) => {
     vertical: false
   });
 
-  const [isWidgetMoving, setIsWidgetMoving] = useState(false);
-
-  const handleWidgetMove = (isMoving: boolean) => {
-    setIsWidgetMoving(isMoving);
-  };
-
   useEffect(() => {
     if (selectedWidget && isWidgetMoving) {
       const centerX = selectedWidget.position.center.x;
@@ -116,6 +122,76 @@ const StoryEditor: React.FC<StoryEditorProps> = ({ isAltPressed }) => {
       dispatch(storiesSlice.actions.updateStory(storyChanged));
     }
   }, [storyChanged, isChanged]);
+
+  // START SET GROUP POSITION
+  useEffect(() => {
+    const widgetsInGroup = storyState?.widgets.filter((widget) =>
+      selectedWidgetIds.includes(widget.id)
+    );
+
+    if (!widgetsInGroup || widgetsInGroup.length < 2) {
+      dispatch(storiesSlice.actions.setSelectedGroup(null));
+      return;
+    }
+
+    const groupPosition = {
+      x1: widgetsInGroup[0].position.x,
+      y1: widgetsInGroup[0].position.y,
+      x2: widgetsInGroup[0].position.x + widgetsInGroup[0].position.realWidth,
+      y2: widgetsInGroup[0].position.y + widgetsInGroup[0].position.realHeight,
+      width: 0,
+      height: 0,
+      rotate: 0,
+      center: {
+        x: 0,
+        y: 0
+      }
+    };
+
+    widgetsInGroup.forEach((widget) => {
+      const widgetPosition = widget.position;
+      const widgetPositionWidth = widgetPosition.x + widgetPosition.realWidth;
+      const widgetPositionHeight = widgetPosition.y + widgetPosition.realHeight;
+      const groupPositionWidth = groupPosition.x1 + groupPosition.x2;
+      const groupPositionHeight = groupPosition.y1 + groupPosition.y2;
+
+      if (widgetPosition.x < groupPosition.x1) {
+        groupPosition.x1 = widgetPosition.x;
+      }
+
+      if (widgetPosition.y < groupPosition.y1) {
+        groupPosition.y1 = widgetPosition.y;
+      }
+
+      if (groupPositionWidth < widgetPositionWidth) {
+        groupPosition.x2 = widgetPositionWidth;
+      }
+
+      if (groupPositionHeight < widgetPositionHeight) {
+        groupPosition.y2 = widgetPositionHeight;
+      }
+    });
+
+    groupPosition.width = groupPosition.x2 - groupPosition.x1;
+    groupPosition.height = groupPosition.y2 - groupPosition.y1;
+
+    groupPosition.center = {
+      x: Math.ceil(groupPosition.x2 - groupPosition.width / 2),
+      y: Math.ceil(groupPosition.y2 - groupPosition.height / 2)
+    };
+
+    dispatch(
+      storiesSlice.actions.setSelectedGroup({
+        x: groupPosition.x1,
+        y: groupPosition.y1,
+        width: groupPosition.width,
+        height: groupPosition.height,
+        rotate: groupPosition.rotate,
+        center: groupPosition.center
+      })
+    );
+  }, [selectedWidgetIds, storyState]);
+  // END SET GROUP POSITION
 
   const handleKeyDown = useCallback(
     (event: KeyboardEvent) => {
@@ -218,21 +294,20 @@ const StoryEditor: React.FC<StoryEditorProps> = ({ isAltPressed }) => {
     dispatch(storiesSlice.actions.deleteSelectedStoryWidgetId(id));
   };
 
-  const handleMouseDown = (e: any) => {
-    if (e.target.offsetParent.className.includes('storyObjectComponent')) {
-      const element = e.target.offsetParent;
+  const handleWidgetSelect = (id: string) => {
+    dispatch(storiesSlice.actions.setSelectedStoryWidgetIds([id]));
+  };
 
-      if (element) {
-        dispatch(storiesSlice.actions.setSelectedStoryWidgetIds([element.id]));
-      }
+  const handleMouseDown = (e: any) => {
+    const storyObject = getStoryObject(e.target);
+
+    if (storyObject) {
+      dispatch(storiesSlice.actions.setSelectedStoryWidgetIds([storyObject.id]));
     }
   };
 
   const handleMouseUp = (e: any) => {
-    if (
-      !e.target.offsetParent.className.includes('storyObjectComponent') &&
-      !e.target.className.includes('moveable-area')
-    ) {
+    if (!chekIsStoryObject(e.target) && !e.target.className.includes('moveable-area')) {
       dispatch(storiesSlice.actions.setSelectedStoryWidgetIds([]));
       setIsWidgetMoving(false);
     }
@@ -265,19 +340,20 @@ const StoryEditor: React.FC<StoryEditorProps> = ({ isAltPressed }) => {
             const hasSelected = !!selectedWidgetIds.length;
             const isSelected = selectedWidgetIds.includes(widget.id);
             const isHovered = widget.id === hoveredWidgetId;
+            const isGroupMode = selectedWidgetIds.length > 1;
 
             return (
               <StoryObjectComponent
                 hasSelected={hasSelected}
                 hoveredWidget={hoveredWidget}
                 isAltPressed={isAltPressed}
+                isGroupMode={isGroupMode}
                 isHovered={isHovered}
                 isSelected={isSelected}
                 key={widget.id}
                 widget={widget}
                 zIndex={index + 3}
                 onHover={setHoveredWidgetId}
-                onSelect={handleAdd}
               />
             );
           })}
@@ -313,7 +389,8 @@ const StoryEditor: React.FC<StoryEditorProps> = ({ isAltPressed }) => {
       {!isAltPressed && !isWidgetMoving && (
         <StoryEditorSelect
           container={storyEditorRef.current}
-          selectale=".storyObjectComponent"
+          selectable=".storyObjectComponent"
+          selectedStory={selectedStory}
           onAdd={handleAdd}
           onDelete={handleDelete}
         />

@@ -4,8 +4,19 @@ import { Emoji, EmojiData } from 'emoji-mart';
 import { SettingsBox, EmojiWidget, WidgetThemes, WidgetThemesColor } from '@modules';
 import { storiesSlice } from '@features/stories/storiesSlice';
 import { useAppDispatch } from '@store';
-import { ControlGroup, SettingsInput } from '@features/stories/editorSettings/components';
-import { WidgetPositionLimitsType, WidgetPositionType } from '@features';
+import {
+  ControlGroup,
+  SettingAlignOnChangeType,
+  SettingsAlign,
+  SettingsInput
+} from '@features/stories/editorSettings/components';
+import {
+  getAlignHorizontalPosition,
+  getAlignVerticalPosition,
+  STORY_POSITION,
+  WidgetPositionLimitsType,
+  WidgetPositionType
+} from '@features';
 import { useTranslation } from 'react-i18next';
 import { Drop } from '@custom';
 import { Icon } from '@components';
@@ -97,11 +108,25 @@ export const EmojiReactionWidgetSettings: React.FunctionComponent<Props> = (prop
       realWidth: elementSize.width,
       realHeight: elementSize.height
     });
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [elementSize]);
+
+  const handleAlignChange = (alignParams: SettingAlignOnChangeType) => {
+    if (alignParams.horizontal) {
+      onChangePosition(
+        getAlignHorizontalPosition(alignParams.horizontal, position, STORY_POSITION)
+      );
+    } else if (alignParams.vertical) {
+      onChangePosition(getAlignVerticalPosition(alignParams.vertical, position, STORY_POSITION));
+    }
+  };
 
   return (
     <>
+      <SettingsBox.Group>
+        <SettingsBox.Field>
+          <SettingsAlign onChange={handleAlignChange} />
+        </SettingsBox.Field>
+      </SettingsBox.Group>
       <SettingsBox.Group title={t('editor.position')}>
         <SettingsBox.Field>
           <ControlGroup>

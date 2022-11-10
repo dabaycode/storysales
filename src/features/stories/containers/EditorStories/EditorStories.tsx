@@ -159,10 +159,7 @@ export const EditorStories: React.FC = () => {
                 height: cardSize.height
               }}
             >
-              <StoryEditor
-                // handleWidgetMoving={handleWidgetMoving}
-                isAltPressed={keyPressed === 'ALT'}
-              />
+              <StoryEditor isAltPressed={keyPressed === 'ALT'} />
 
               {story.storyData[currentLocale].is_hidden && !onDefaultLocale && (
                 <StoryHiddenMessage selected />

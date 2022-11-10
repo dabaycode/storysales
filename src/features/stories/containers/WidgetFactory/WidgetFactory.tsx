@@ -1,7 +1,6 @@
-import React, { useCallback } from 'react';
+import React from 'react';
 import cn from 'classnames';
 import './WidgetFactory.scss';
-import { useAppDispatch } from '@store';
 import { WidgetType } from '@features';
 import { getWidgetPositionLimits } from '@features/stories/consts';
 import { renderWidgetControl } from '../../utils';
@@ -14,10 +13,10 @@ interface Props {
   zIndex: number;
   isSelected: boolean;
   isHovered: boolean;
+  isGroupMode?: boolean;
   isAltPressed?: boolean;
   hasSelected?: boolean;
   onHover(id: string | null): void;
-  onSelect(element: any): void;
 }
 
 const WidgetFactory: React.FC<Props> = (props) => {
@@ -29,33 +28,16 @@ const WidgetFactory: React.FC<Props> = (props) => {
     hasSelected,
     zIndex,
     isAltPressed,
-    onHover,
-    onSelect
+    isGroupMode,
+    onHover
   } = props;
   const { id, position, content } = widget;
 
   const positionLimits = getWidgetPositionLimits(widget.content.type);
-
-  const dispatch = useAppDispatch();
-
   const targetRef = React.useRef(null);
 
-  const handleSelectObject = useCallback(
-    (e: React.SyntheticEvent) => {
-      e.stopPropagation();
-
-      if (!isSelected) {
-        onSelect(targetRef.current);
-        // dispatch(storiesSlice.actions.setSelectedStoryWidgetIds([widget.id]));
-      }
-    },
-    [isSelected]
-  );
-
   const handleHoverObject = () => {
-    if (isAltPressed) {
-      onHover(widget.id);
-    }
+    onHover(widget.id);
   };
 
   const handleUnhoverObject = () => {
@@ -67,9 +49,9 @@ const WidgetFactory: React.FC<Props> = (props) => {
       {/* eslint-disable-next-line jsx-a11y/no-static-element-interactions,jsx-a11y/click-events-have-key-events */}
       <div
         className={cn('storyObjectComponent', {
-          storyObjectComponent_isSelected: isSelected,
-          storyObjectComponent_isSelectedTop: isSelected && isAltPressed,
-          storyObjectComponent_isHoveredTop: isHovered && isAltPressed
+          storyObjectComponent_isSelected: isSelected && !isGroupMode,
+          storyObjectComponent_isSelectedTop: !isGroupMode && isSelected && isAltPressed,
+          storyObjectComponent_isHoveredTop: !isGroupMode && isHovered && isAltPressed
         })}
         id={id}
         ref={targetRef}
@@ -82,13 +64,12 @@ const WidgetFactory: React.FC<Props> = (props) => {
           top: position.y,
           transform: `rotate(${position.rotate}deg)`
         }}
-        // onClick={handleSelectObject}
         onMouseEnter={handleHoverObject}
         onMouseLeave={handleUnhoverObject}
       >
         {renderWidgetControl(content, position, positionLimits)}
 
-        {isAltPressed && (
+        {isAltPressed && !isGroupMode && (
           <>
             {isSelected ? (
               <WidgetLines

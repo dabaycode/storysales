@@ -94,8 +94,20 @@ import IconSwitch from './icon-switch';
 import IconFlagEn from './flags/icon-flag-en';
 import IconFlagEs from './flags/icon-flag-es';
 import IconFlagRu from './flags/icon-flag-ru';
+import IconElementAlignBottom from './icon-element-align-bottom';
+import IconElementAlignTop from './icon-element-align-top';
+import IconElementAlignLeft from './icon-element-align-left';
+import IconElementAlignRight from './icon-element-align-right';
+import IconElementAlignCenterHorizontal from './icon-element-align-center-horizontal';
+import IconElementAlignCenterVertical from './icon-element-align-center-vertical';
 
 export {
+  IconElementAlignBottom,
+  IconElementAlignTop,
+  IconElementAlignLeft,
+  IconElementAlignRight,
+  IconElementAlignCenterHorizontal,
+  IconElementAlignCenterVertical,
   IconAngle,
   IconGoogle,
   IconView,

@@ -51,7 +51,6 @@ const getInCenterArea = (position: WidgetType['position']) => {
 
 export const StoryEditorMoveable: React.FC<StoryEditorMoveableProps> = (props) => {
   const { widgets, isAltPressed, onChange, onMove } = props;
-
   const { position, content } = widgets[0];
 
   const positionLimits = getWidgetPositionLimits(content.type);
@@ -328,12 +327,12 @@ export const StoryEditorMoveable: React.FC<StoryEditorMoveableProps> = (props) =
   return (
     <Moveable
       className={b()}
-      draggable
+      draggable={!isGroupMode}
       keepRatio={positionLimits.keepRatio}
       origin={false}
       padding={undefined}
       ref={moveableRef}
-      renderDirections={RENDER_DIRECTIONS}
+      renderDirections={!isGroupMode ? RENDER_DIRECTIONS : false}
       resizable={!isGroupMode}
       rotatable={!isGroupMode && positionLimits.isRotatable}
       rotationPosition="top"

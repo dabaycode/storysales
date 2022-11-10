@@ -4,7 +4,7 @@ import { StoryStatus, informSlice } from '@features';
 import { BackgroundType } from '@modules';
 import { RootState } from '@store';
 import i18n from '../../i18n/i18n';
-import { StoriesState, Story, BackgroundBlob, WidgetType } from './types';
+import { StoriesState, Story, BackgroundBlob, WidgetType, GroupPositionType } from './types';
 
 const COPY_WIDGET_DEVIATION = 50;
 
@@ -14,6 +14,7 @@ const initialState: StoriesState = {
     widgetsBuffer: { storyId: null, widgets: [] },
     selectedStoryId: null,
     selectedWidgetIds: [],
+    group: null,
     changedStories: [],
     isPickerOpen: false
   },
@@ -36,6 +37,7 @@ export const storiesSlice = createSlice({
         widgetsBuffer: { storyId: null, widgets: [] },
         selectedStoryId: action.payload.length ? action.payload[0].id : null,
         selectedWidgetIds: [],
+        group: null,
         changedStories: [],
         isPickerOpen: false
       };
@@ -246,6 +248,13 @@ export const storiesSlice = createSlice({
         state.readyToSave = false;
       }
     },
+    updateStoryWidgets(state, action: PayloadAction<WidgetType[]>) {
+      const selectedStoryId = state.editor.selectedStoryId;
+
+      if (selectedStoryId) {
+        state.stories[selectedStoryId].widgets = action.payload;
+      }
+    },
     updateStoryWidget(state, action: PayloadAction<{ widgetId: string; widget: WidgetType }>) {
       const selectedStoryId = state.editor.selectedStoryId;
 
@@ -310,6 +319,9 @@ export const storiesSlice = createSlice({
     },
     setSelectedStoryWidgetIds(state, action: PayloadAction<string[]>) {
       state.editor.selectedWidgetIds = action.payload;
+    },
+    setSelectedGroup(state, action: PayloadAction<GroupPositionType | null>) {
+      state.editor.group = action.payload;
     },
     addSelectedStoryWidgetId(state, action: PayloadAction<string>) {
       state.editor.selectedWidgetIds = [...state.editor.selectedWidgetIds, action.payload];

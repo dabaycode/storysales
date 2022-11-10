@@ -2,10 +2,15 @@
   display: block !important;
 
   --moveable-color: #ff00d0 !important;
+  --bounds-color: #ff00d0 !important;
 
-  // &_isSelected {
-  //   display: block !important;
-  // }
+  .moveable-line {
+    display: none;
+  }
+
+  .moveable-direction {
+    display: block;
+  }
 
   .moveable-control {
     width: 7px !important;
@@ -17,7 +22,16 @@
     border: 1px solid #ff00d0 !important; 
   }
 
+  .moveable-control-box {
+    --bounds-color: #ff00d0 !important;
+    --moveable-color: #ff00d0 !important;
+  }
+
+  .moveable-area-line {
+    display: none;
+  }
+
   .moveable-area {
-    cursor: move;
+    pointer-events: none;
   }
 }
