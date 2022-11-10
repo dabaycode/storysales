@@ -23,6 +23,7 @@ import { ClickMeWidgetSettings } from '@modules/EditorModule/widgets/ClickMeWidg
 import { EmojiReactionWidgetSettings } from '@modules/EditorModule/widgets/EmojiReactionWidget';
 import { TextWidgetSettings } from '@modules/EditorModule/widgets/TextWidget/_components';
 import { GiphyWidgetSettings } from '@modules/EditorModule/widgets/GiphyWidget/_components/GiphyWidgetSettings';
+import { StoryGroupTools } from '../StoryGroupTools';
 import StoryTools from '../StoryTools/StoryTools';
 import SkeletonSettings from './SkeletonSettings';
 
@@ -184,17 +185,23 @@ const renderWidget = (
 
 const WidgetSettingsFactory: React.FC = memo(() => {
   const dispatch = useAppDispatch();
-  const selectedWidgetId = useSelector((store: RootState) => store.stories.editor.selectedWidgetId);
+  const selectedWidgetIds = useSelector(
+    (store: RootState) => store.stories.editor.selectedWidgetIds
+  );
   const selectedStoryId =
     useSelector((store: RootState) => store.stories.editor.selectedStoryId) ?? '';
   const selectedStory = useSelector((store: RootState) => store.stories.stories[selectedStoryId]);
-  const storyWidgets = selectedStory?.widgets.filter((item) => item.id === selectedWidgetId);
+  const storyWidgets = selectedStory?.widgets.filter((item) => item.id === selectedWidgetIds[0]);
   const selectedStoryWidget = storyWidgets?.length ? storyWidgets[0] : null;
 
   const status = useSelector((store: RootState) => store.stories.status);
 
   if (status === 'pending') {
     return <SkeletonSettings />;
+  }
+
+  if (selectedWidgetIds.length > 1) {
+    return <StoryGroupTools />;
   }
 
   if (!selectedStoryWidget) {

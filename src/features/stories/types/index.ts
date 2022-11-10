@@ -123,6 +123,18 @@ export interface ElementSizeType {
   height: number | string;
 }
 
+export interface GroupPositionType {
+  x: number;
+  y: number;
+  width: number;
+  height: number;
+  center: {
+    x: number;
+    y: number;
+  };
+  rotate: number;
+}
+
 export interface WidgetPositionType {
   x: number;
   y: number;
@@ -139,8 +151,8 @@ export interface WidgetPositionType {
   width: number | string;
   height: number;
   rotate: number;
-  realWidth?: number;
-  realHeight?: number;
+  realWidth: number;
+  realHeight: number;
 }
 
 export interface WidgetPositionLimitsType {

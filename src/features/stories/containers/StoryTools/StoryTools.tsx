@@ -28,7 +28,7 @@ import { SettingsSelect } from '../../editorSettings/components/SettingsSelect/S
 import { ControlGroup } from '../../editorSettings/components/ControlGroup/ControlGroup';
 import { SettingsInput } from '../../editorSettings/components/SettingsInput/SettingsInput';
 
-const StoryTools: React.FunctionComponent = () => {
+const StoryTools: React.FC = () => {
   const { appId, groupId } = useParams<{ appId: string; groupId: string }>();
   const dispatch = useAppDispatch();
   const stories = useSelector((store: RootState) => store.stories.stories);

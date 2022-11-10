@@ -1,9 +1,16 @@
 import React, { useMemo, useEffect } from 'react';
 import { ShapeWidgetParamsType, SettingsBox, ColorPicker, DropIcon, ThicknessIcon } from '@modules';
 import { useAppDispatch } from '@store';
-import { WidgetPositionType } from '@features';
+import {
+  getAlignHorizontalPosition,
+  getAlignVerticalPosition,
+  STORY_POSITION,
+  WidgetPositionType
+} from '@features';
 import {
   ControlGroup,
+  SettingAlignOnChangeType,
+  SettingsAlign,
   SettingsInput,
   SettingsSlider
 } from '@features/stories/editorSettings/components';
@@ -118,8 +125,23 @@ export const ReactangleWidgetSettings: React.FC<Props> = (props) => {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [elementSize]);
 
+  const handleAlignChange = (alignParams: SettingAlignOnChangeType) => {
+    if (alignParams.horizontal) {
+      onChangePosition(
+        getAlignHorizontalPosition(alignParams.horizontal, position, STORY_POSITION)
+      );
+    } else if (alignParams.vertical) {
+      onChangePosition(getAlignVerticalPosition(alignParams.vertical, position, STORY_POSITION));
+    }
+  };
+
   return (
     <>
+      <SettingsBox.Group>
+        <SettingsBox.Field>
+          <SettingsAlign onChange={handleAlignChange} />
+        </SettingsBox.Field>
+      </SettingsBox.Group>
       <SettingsBox.Group title={t('editor.position')}>
         <SettingsBox.Field>
           <ControlGroup>

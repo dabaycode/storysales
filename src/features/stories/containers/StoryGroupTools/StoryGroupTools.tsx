@@ -1,0 +1,95 @@
+import React from 'react';
+import { SettingsBox } from '@modules';
+import { RootState, useAppDispatch } from '@store';
+import { useSelector } from 'react-redux';
+import { useTranslation } from 'react-i18next';
+import {
+  ControlGroup,
+  SettingAlignOnChangeType,
+  SettingsAlign,
+  SettingsInput
+} from '@features/stories/editorSettings/components';
+import { getAlignHorizontalWidgets, getAlignVerticalWidgets, storiesSlice } from '@features';
+
+export const StoryGroupTools: React.FC = () => {
+  const dispatch = useAppDispatch();
+
+  const selectedStoryId =
+    useSelector((store: RootState) => store.stories.editor.selectedStoryId) ?? '';
+  const selectedStory = useSelector((store: RootState) => store.stories.stories[selectedStoryId]);
+  const selectedWidgetIds = useSelector(
+    (store: RootState) => store.stories.editor.selectedWidgetIds
+  );
+  const groupPosition = useSelector((store: RootState) => store.stories.editor.group);
+
+  const { t } = useTranslation();
+
+  const handleAlignChange = (params: SettingAlignOnChangeType) => {
+    const widgets = selectedStory.widgets.filter((item) => selectedWidgetIds.includes(item.id));
+
+    if (params.horizontal && groupPosition) {
+      const newWidgets = getAlignHorizontalWidgets(params.horizontal, widgets, groupPosition);
+
+      newWidgets.forEach((widget) => {
+        dispatch(storiesSlice.actions.updateStoryWidget({ widgetId: widget.id, widget }));
+      });
+    } else if (params.vertical && groupPosition) {
+      const newWidgets = getAlignVerticalWidgets(params.vertical, widgets, groupPosition);
+
+      newWidgets.forEach((widget) => {
+        dispatch(storiesSlice.actions.updateStoryWidget({ widgetId: widget.id, widget }));
+      });
+    }
+  };
+
+  return (
+    <SettingsBox>
+      <SettingsBox.Title>{t('editor.groupSettings')}</SettingsBox.Title>
+      <SettingsBox.Group>
+        <SettingsBox.Field>
+          <SettingsAlign onChange={handleAlignChange} />
+        </SettingsBox.Field>
+      </SettingsBox.Group>
+      {groupPosition && (
+        <SettingsBox.Group title={t('editor.position')}>
+          <SettingsBox.Field>
+            <ControlGroup lock>
+              <SettingsInput
+                disabled
+                postfix="px"
+                prefix="X"
+                type="number"
+                value={groupPosition.x}
+              />
+              <SettingsInput
+                disabled
+                postfix="px"
+                prefix="Y"
+                type="number"
+                value={groupPosition.y}
+              />
+            </ControlGroup>
+          </SettingsBox.Field>
+          <SettingsBox.Field>
+            <ControlGroup lock>
+              <SettingsInput
+                disabled
+                postfix="px"
+                prefix="W"
+                type="number"
+                value={groupPosition.width}
+              />
+              <SettingsInput
+                disabled
+                postfix="px"
+                prefix="H"
+                type="number"
+                value={groupPosition.height}
+              />
+            </ControlGroup>
+          </SettingsBox.Field>
+        </SettingsBox.Group>
+      )}
+    </SettingsBox>
+  );
+};

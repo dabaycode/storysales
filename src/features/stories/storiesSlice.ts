@@ -4,17 +4,17 @@ import { StoryStatus, informSlice } from '@features';
 import { BackgroundType } from '@modules';
 import { RootState } from '@store';
 import i18n from '../../i18n/i18n';
-import { StoriesState, Story, BackgroundBlob, WidgetType } from './types';
+import { StoriesState, Story, BackgroundBlob, WidgetType, GroupPositionType } from './types';
 
 const COPY_WIDGET_DEVIATION = 50;
 
 const initialState: StoriesState = {
   stories: {},
   editor: {
-    widgetBuffer: null,
+    widgetsBuffer: { storyId: null, widgets: [] },
     selectedStoryId: null,
-    hoveredWidgetId: null,
-    selectedWidgetId: null,
+    selectedWidgetIds: [],
+    group: null,
     changedStories: [],
     isPickerOpen: false
   },
@@ -34,10 +34,10 @@ export const storiesSlice = createSlice({
     initStories(state, action: PayloadAction<Story[]>) {
       state.stories = action.payload.reduce((a, story) => ({ ...a, [story.id]: story }), {});
       state.editor = {
-        widgetBuffer: null,
+        widgetsBuffer: { storyId: null, widgets: [] },
         selectedStoryId: action.payload.length ? action.payload[0].id : null,
-        selectedWidgetId: null,
-        hoveredWidgetId: null,
+        selectedWidgetIds: [],
+        group: null,
         changedStories: [],
         isPickerOpen: false
       };
@@ -100,9 +100,6 @@ export const storiesSlice = createSlice({
     removeStory(state, action: PayloadAction<Story['id']>) {
       delete state.stories[action.payload];
     },
-    setHoveredWidgetId(state, action: PayloadAction<string | null>) {
-      state.editor.hoveredWidgetId = action.payload;
-    },
     setSelectedStoryId(state, action: PayloadAction<string | null>) {
       state.editor.selectedStoryId = action.payload;
     },
@@ -162,50 +159,55 @@ export const storiesSlice = createSlice({
       state.savingStatus = 'notsaved';
       state.readyToSave = false;
     },
-    updateWidgetBuffer(state, action: PayloadAction<any>) {
-      state.editor.widgetBuffer = action.payload;
+    updateWidgetsBuffer(state, action: PayloadAction<any>) {
+      state.editor.widgetsBuffer = action.payload;
     },
-    copyWidget(state, action: PayloadAction<{ storyId: string; widgetId: string | null }>) {
+    copyWidgets(state, action: PayloadAction<{ storyId: string; widgetIds: string[] }>) {
       const selectedStoryId = action.payload.storyId;
-      const selectedWidgetId = action.payload.widgetId;
+      const selectedWidgetIds = action.payload.widgetIds;
 
-      if (!selectedWidgetId) {
+      if (!selectedWidgetIds.length) {
         return;
       }
 
-      const currentWidget = state.stories[selectedStoryId].widgets.find(
-        (widget: any) => widget.id === selectedWidgetId
+      const currentWidgets = state.stories[selectedStoryId].widgets.filter((widget: any) =>
+        selectedWidgetIds.includes(widget.id)
       );
 
-      if (currentWidget) {
-        state.editor.widgetBuffer = currentWidget;
+      if (currentWidgets.length) {
+        state.editor.widgetsBuffer = { storyId: selectedStoryId, widgets: currentWidgets };
       }
     },
-    pasteWidgetFromBuffer(state, action: PayloadAction<string>) {
+    pasteWidgetsFromBuffer(state, action: PayloadAction<string>) {
       const selectedStoryId = action.payload;
 
-      if (state.editor.widgetBuffer) {
-        const newWidget = {
-          ...state.editor.widgetBuffer,
+      if (state.editor.widgetsBuffer.widgets.length) {
+        const copyDeviation =
+          selectedStoryId === state.editor.widgetsBuffer.storyId ? COPY_WIDGET_DEVIATION : 0;
+
+        const newWidgets = state.editor.widgetsBuffer.widgets.map((item) => ({
+          ...item,
           position: {
-            ...state.editor.widgetBuffer.position,
+            ...item.position,
             origin: {
-              width: state.editor.widgetBuffer.position.origin?.width ?? 0,
-              height: state.editor.widgetBuffer.position.origin?.height ?? 0,
-              x: state.editor.widgetBuffer.position.x + COPY_WIDGET_DEVIATION,
-              y: state.editor.widgetBuffer.position.y + COPY_WIDGET_DEVIATION
+              width: item.position.origin?.width ?? 0,
+              height: item.position.origin?.height ?? 0,
+              x: item.position.x + copyDeviation,
+              y: item.position.y + copyDeviation
             },
             center: {
-              x: state.editor.widgetBuffer.position.center.x + COPY_WIDGET_DEVIATION,
-              y: state.editor.widgetBuffer.position.center.y + COPY_WIDGET_DEVIATION
+              x: item.position.center.x + copyDeviation,
+              y: item.position.center.y + copyDeviation
             },
-            x: state.editor.widgetBuffer.position.x + COPY_WIDGET_DEVIATION,
-            y: state.editor.widgetBuffer.position.y + COPY_WIDGET_DEVIATION
+            x: item.position.x + copyDeviation,
+            y: item.position.y + copyDeviation
           },
           id: `W${nanoid()}`
-        };
+        }));
 
-        state.stories[selectedStoryId].widgets.push(newWidget);
+        state.stories[selectedStoryId].widgets = state.stories[selectedStoryId].widgets.concat(
+          newWidgets
+        );
 
         if (!state.editor.changedStories.some((id) => id === selectedStoryId)) {
           state.editor.changedStories = [...state.editor.changedStories, selectedStoryId];
@@ -229,13 +231,13 @@ export const storiesSlice = createSlice({
         state.readyToSave = false;
       }
     },
-    removeStoryWidget(state) {
+    removeStoryWidgets(state) {
       const selectedStoryId = state.editor.selectedStoryId;
-      const selectedWidgetId = state.editor.selectedWidgetId;
+      const selectedWidgetIds = state.editor.selectedWidgetIds;
 
-      if (selectedStoryId && selectedWidgetId) {
+      if (selectedStoryId && selectedWidgetIds.length) {
         state.stories[selectedStoryId].widgets = state.stories[selectedStoryId].widgets.filter(
-          ({ id }) => id !== selectedWidgetId
+          ({ id }) => !selectedWidgetIds.includes(id)
         );
 
         if (!state.editor.changedStories.some((id) => id === selectedStoryId)) {
@@ -244,6 +246,13 @@ export const storiesSlice = createSlice({
 
         state.savingStatus = 'notsaved';
         state.readyToSave = false;
+      }
+    },
+    updateStoryWidgets(state, action: PayloadAction<WidgetType[]>) {
+      const selectedStoryId = state.editor.selectedStoryId;
+
+      if (selectedStoryId) {
+        state.stories[selectedStoryId].widgets = action.payload;
       }
     },
     updateStoryWidget(state, action: PayloadAction<{ widgetId: string; widget: WidgetType }>) {
@@ -308,8 +317,19 @@ export const storiesSlice = createSlice({
         state.readyToSave = false;
       }
     },
-    setSelectedStoryWidgetId(state, action: PayloadAction<string | null>) {
-      state.editor.selectedWidgetId = action.payload;
+    setSelectedStoryWidgetIds(state, action: PayloadAction<string[]>) {
+      state.editor.selectedWidgetIds = action.payload;
+    },
+    setSelectedGroup(state, action: PayloadAction<GroupPositionType | null>) {
+      state.editor.group = action.payload;
+    },
+    addSelectedStoryWidgetId(state, action: PayloadAction<string>) {
+      state.editor.selectedWidgetIds = [...state.editor.selectedWidgetIds, action.payload];
+    },
+    deleteSelectedStoryWidgetId(state, action: PayloadAction<string>) {
+      state.editor.selectedWidgetIds = state.editor.selectedWidgetIds.filter(
+        (id) => id !== action.payload
+      );
     },
     setIsPickerOpen(state, action: PayloadAction<boolean>) {
       state.editor.isPickerOpen = action.payload;

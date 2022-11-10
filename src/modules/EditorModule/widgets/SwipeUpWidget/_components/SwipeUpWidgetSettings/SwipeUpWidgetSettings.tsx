@@ -4,9 +4,17 @@ import {
   ControlGroup,
   SettingsInputText,
   SettingsSelect,
-  SettingsInput
+  SettingsInput,
+  SettingAlignOnChangeType,
+  SettingsAlign
 } from '@features/stories/editorSettings/components';
-import { WidgetPositionType, WidgetPositionLimitsType } from '@features';
+import {
+  WidgetPositionType,
+  WidgetPositionLimitsType,
+  getAlignHorizontalPosition,
+  getAlignVerticalPosition,
+  STORY_POSITION
+} from '@features';
 import {
   FONT_FAMILIES,
   FONT_STYLES,
@@ -75,8 +83,23 @@ export const SwipeUpWidgetSettings = memo(
       // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [elementSize]);
 
+    const handleAlignChange = (alignParams: SettingAlignOnChangeType) => {
+      if (alignParams.horizontal) {
+        onChangePosition(
+          getAlignHorizontalPosition(alignParams.horizontal, position, STORY_POSITION)
+        );
+      } else if (alignParams.vertical) {
+        onChangePosition(getAlignVerticalPosition(alignParams.vertical, position, STORY_POSITION));
+      }
+    };
+
     return (
       <>
+        <SettingsBox.Group>
+          <SettingsBox.Field>
+            <SettingsAlign onChange={handleAlignChange} />
+          </SettingsBox.Field>
+        </SettingsBox.Group>
         <SettingsBox.Group title={t('editor.position')}>
           <SettingsBox.Field>
             <ControlGroup>

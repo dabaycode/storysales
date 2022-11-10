@@ -1,14 +1,21 @@
 import React, { useCallback, useMemo, useEffect } from 'react';
 import { SettingsBox, ColorPicker, DropIcon, FontSizeIcon } from '@modules';
 import { TextWidgetParamsType } from '@modules/EditorModule/widgets/TextWidget/_types';
-import { WidgetPositionType } from '@features';
+import {
+  getAlignHorizontalPosition,
+  getAlignVerticalPosition,
+  STORY_POSITION,
+  WidgetPositionType
+} from '@features';
 import {
   ControlGroup,
   SettingsInput,
   SettingsSelect,
   SettingsTextarea,
   SettingsSlider,
-  SettingsTextAlign
+  SettingsTextAlign,
+  SettingAlignOnChangeType,
+  SettingsAlign
 } from '@features/stories/editorSettings/components';
 import { FONT_STYLES, FONT_SIZE_LIMITS } from '@features/stories/editorSettings/constants';
 import { getChangedOpacityColor, getOpacityFromColor } from '@modules/EditorModule/utils';
@@ -86,8 +93,23 @@ export const TextWidgetSettings: React.FC<Props> = (props) => {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [elementSize]);
 
+  const handleAlignChange = (alignParams: SettingAlignOnChangeType) => {
+    if (alignParams.horizontal) {
+      onChangePosition(
+        getAlignHorizontalPosition(alignParams.horizontal, position, STORY_POSITION)
+      );
+    } else if (alignParams.vertical) {
+      onChangePosition(getAlignVerticalPosition(alignParams.vertical, position, STORY_POSITION));
+    }
+  };
+
   return (
     <>
+      <SettingsBox.Group>
+        <SettingsBox.Field>
+          <SettingsAlign onChange={handleAlignChange} />
+        </SettingsBox.Field>
+      </SettingsBox.Group>
       <SettingsBox.Group title={t('editor.position')}>
         <SettingsBox.Field>
           <ControlGroup>

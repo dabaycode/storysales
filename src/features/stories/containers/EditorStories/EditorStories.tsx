@@ -32,7 +32,9 @@ export const EditorStories: React.FC = () => {
 
   const status = useSelector((store: RootState) => store.stories.status);
   const stories = useSelector((store: RootState) => store.stories.stories);
-  const selectedWidgetId = useSelector((store: RootState) => store.stories.editor.selectedWidgetId);
+  const selectedWidgetIds = useSelector(
+    (store: RootState) => store.stories.editor.selectedWidgetIds
+  );
   const selectedStoryId = useSelector((store: RootState) => store.stories.editor.selectedStoryId);
   const currentLocale = useSelector((store: RootState) => store.appManager.currentLocale) ?? 'en';
   const onDefaultLocale = useIsDefaultLanguageChoosen();
@@ -53,7 +55,7 @@ export const EditorStories: React.FC = () => {
   const handleToggleStory = useCallback(
     (story: Story) => () => {
       dispatch(storiesSlice.actions.setSelectedStoryId(story.id));
-      dispatch(storiesSlice.actions.setSelectedStoryWidgetId(null));
+      dispatch(storiesSlice.actions.setSelectedStoryWidgetIds([]));
     },
     []
   );
@@ -75,11 +77,11 @@ export const EditorStories: React.FC = () => {
       if (keyPressed === 'CONTROL' && (activeElement === 'BODY' || activeElement === 'DIV')) {
         switch (event.code) {
           case 'KeyC':
-            if (selectedStoryId && selectedWidgetId) {
+            if (selectedStoryId && selectedWidgetIds.length) {
               dispatch(
-                storiesSlice.actions.copyWidget({
+                storiesSlice.actions.copyWidgets({
                   storyId: selectedStoryId,
-                  widgetId: selectedWidgetId
+                  widgetIds: selectedWidgetIds
                 })
               );
             }
@@ -87,7 +89,7 @@ export const EditorStories: React.FC = () => {
             break;
           case 'KeyV':
             if (selectedStoryId) {
-              dispatch(storiesSlice.actions.pasteWidgetFromBuffer(selectedStoryId));
+              dispatch(storiesSlice.actions.pasteWidgetsFromBuffer(selectedStoryId));
             }
             break;
         }
@@ -95,10 +97,10 @@ export const EditorStories: React.FC = () => {
         (event.code === 'Backspace' || event.code === 'Delete') &&
         checkIsNotInput(event)
       ) {
-        dispatch(storiesSlice.actions.removeStoryWidget());
+        dispatch(storiesSlice.actions.removeStoryWidgets());
       }
     },
-    [dispatch, keyPressed, selectedStoryId, selectedWidgetId]
+    [dispatch, keyPressed, selectedStoryId, selectedWidgetIds]
   );
 
   const handleKeyUp = useCallback((event: KeyboardEvent) => {
@@ -129,10 +131,12 @@ export const EditorStories: React.FC = () => {
     (e: any) => {
       if (
         !e.nativeEvent.path.some(
-          (item: any) => item.classList && item.classList.contains('StoryPreview')
+          (item: any) =>
+            item.classList &&
+            (item.classList.contains('StoryPreview') || item.classList.contains('StoryEditor'))
         )
       ) {
-        dispatch(storiesSlice.actions.setSelectedStoryWidgetId(null));
+        dispatch(storiesSlice.actions.setSelectedStoryWidgetIds([]));
       }
     },
     [dispatch]
@@ -155,10 +159,7 @@ export const EditorStories: React.FC = () => {
                 height: cardSize.height
               }}
             >
-              <StoryEditor
-                // handleWidgetMoving={handleWidgetMoving}
-                isAltPressed={keyPressed === 'ALT'}
-              />
+              <StoryEditor isAltPressed={keyPressed === 'ALT'} />
 
               {story.storyData[currentLocale].is_hidden && !onDefaultLocale && (
                 <StoryHiddenMessage selected />
@@ -224,7 +225,7 @@ export const EditorStories: React.FC = () => {
 
   return (
     // eslint-disable-next-line
-    <section className={b()} onClick={handleEditorClick}>
+    <section className={b()} onMouseDown={handleEditorClick}>
       <div className={b('titleContainer')}>
         <p className={b('title')}>{currentGroup?.title}</p>
         <span className={b('counter')}>

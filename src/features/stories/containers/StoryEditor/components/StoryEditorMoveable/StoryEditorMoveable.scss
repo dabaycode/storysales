@@ -1,0 +1,37 @@
+.StoryEditorMoveable {
+  display: block !important;
+
+  --moveable-color: #ff00d0 !important;
+  --bounds-color: #ff00d0 !important;
+
+  .moveable-line {
+    display: none;
+  }
+
+  .moveable-direction {
+    display: block;
+  }
+
+  .moveable-control {
+    width: 7px !important;
+    height: 7px !important;
+    margin-top: -3.5px !important;
+    margin-left: -3.5px !important;
+    border-radius: 2px !important;
+    background: #fff !important;
+    border: 1px solid #ff00d0 !important; 
+  }
+
+  .moveable-control-box {
+    --bounds-color: #ff00d0 !important;
+    --moveable-color: #ff00d0 !important;
+  }
+
+  .moveable-area-line {
+    display: none;
+  }
+
+  .moveable-area {
+    pointer-events: none;
+  }
+}
