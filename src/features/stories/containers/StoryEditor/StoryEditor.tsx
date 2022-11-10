@@ -1,18 +1,27 @@
-import React, { useCallback, useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import block from 'bem-cn';
-import './StoryEditor.scss';
 import { useSelector } from 'react-redux';
 import { RootState, useAppDispatch } from '@store';
 import { renderBackgroundStyles } from '@modules/EditorModule/utils';
 import { StoryVideoBackground } from '@features/stories/components';
-import { checkIsNotInput, Story, STORY_CENTER, WidgetType } from '@features';
+import {
+  checkIsNotInput,
+  chekIsStoryObject,
+  getStoryObject,
+  Story,
+  STORY_CENTER,
+  WidgetType
+} from '@features';
+import _ from 'lodash';
 import { useCardScale, useDebounce } from '@hooks';
 import StoryObjectComponent from '../WidgetFactory/WidgetFactory';
 import { storiesSlice } from '../../storiesSlice';
 import { StoryEditorLines } from './components/StoryEditorLines';
+import { StoryEditorMoveable } from './components/StoryEditorMoveable';
+import './StoryEditor.scss';
+import { StoryEditorSelect } from './components/StoryEditorSelect';
 
 const b = block('StoryEditor');
-
 interface StoryEditorProps {
   isAltPressed?: boolean;
 }
@@ -20,21 +29,24 @@ interface StoryEditorProps {
 const ARROW_BUTTONS = ['ArrowUp', 'ArrowDown', 'ArrowRight', 'ArrowLeft'];
 
 const StoryEditor: React.FC<StoryEditorProps> = ({ isAltPressed }) => {
+  const dispatch = useAppDispatch();
   const selectedStoryId =
     useSelector(({ stories }: RootState) => stories.editor.selectedStoryId) ?? '';
-  const selectedWidgetId = useSelector(({ stories }: RootState) => stories.editor.selectedWidgetId);
+  const selectedWidgetIds = useSelector(
+    ({ stories }: RootState) => stories.editor.selectedWidgetIds
+  );
   const selectedStory = useSelector(({ stories }: RootState) => stories.stories[selectedStoryId]);
-  const hoveredWidgetId = useSelector((store: RootState) => store.stories.editor.hoveredWidgetId);
-  const dispatch = useAppDispatch();
+  const [hoveredWidgetId, setHoveredWidgetId] = useState<string | null>(null);
   const [isVideoLoading, setVideoLoading] = useState(false);
   const [storyState, setStoryState] = useState<Story | null>(selectedStory);
   const [isChanged, setIsChanged] = useState(false);
+  const [isWidgetMoving, setIsWidgetMoving] = useState(false);
+
+  const handleWidgetMove = (isMoving: boolean) => {
+    setIsWidgetMoving(isMoving);
+  };
 
   const scale = useCardScale();
-
-  const handleDiscardSelect = () => {
-    dispatch(storiesSlice.actions.setSelectedStoryWidgetId(null));
-  };
 
   useEffect(() => {
     if (selectedStory?.background.type === 'video') {
@@ -69,19 +81,16 @@ const StoryEditor: React.FC<StoryEditorProps> = ({ isAltPressed }) => {
   const hoveredWidgets = storyState?.widgets.filter((widget) => widget.id === hoveredWidgetId);
   const hoveredWidget = hoveredWidgets?.length ? hoveredWidgets[0] : undefined;
 
-  const selectedWidgets = storyState?.widgets.filter((widget) => widget.id === selectedWidgetId);
-  const selectedWidget = selectedWidgets?.length ? selectedWidgets[0] : undefined;
+  const selectedWidgets = storyState?.widgets.filter((widget) =>
+    selectedWidgetIds.includes(widget.id)
+  );
+
+  const selectedWidget = selectedWidgets?.length === 1 ? selectedWidgets[0] : undefined;
 
   const [showLine, setShowLine] = useState({
     horizontal: false,
     vertical: false
   });
-
-  const [isWidgetMoving, setIsWidgetMoving] = useState(false);
-
-  const handleDrag = (isMoving: boolean) => {
-    setIsWidgetMoving(isMoving);
-  };
 
   useEffect(() => {
     if (selectedWidget && isWidgetMoving) {
@@ -113,6 +122,76 @@ const StoryEditor: React.FC<StoryEditorProps> = ({ isAltPressed }) => {
       dispatch(storiesSlice.actions.updateStory(storyChanged));
     }
   }, [storyChanged, isChanged]);
+
+  // START SET GROUP POSITION
+  useEffect(() => {
+    const widgetsInGroup = storyState?.widgets.filter((widget) =>
+      selectedWidgetIds.includes(widget.id)
+    );
+
+    if (!widgetsInGroup || widgetsInGroup.length < 2) {
+      dispatch(storiesSlice.actions.setSelectedGroup(null));
+      return;
+    }
+
+    const groupPosition = {
+      x1: widgetsInGroup[0].position.x,
+      y1: widgetsInGroup[0].position.y,
+      x2: widgetsInGroup[0].position.x + widgetsInGroup[0].position.realWidth,
+      y2: widgetsInGroup[0].position.y + widgetsInGroup[0].position.realHeight,
+      width: 0,
+      height: 0,
+      rotate: 0,
+      center: {
+        x: 0,
+        y: 0
+      }
+    };
+
+    widgetsInGroup.forEach((widget) => {
+      const widgetPosition = widget.position;
+      const widgetPositionWidth = widgetPosition.x + widgetPosition.realWidth;
+      const widgetPositionHeight = widgetPosition.y + widgetPosition.realHeight;
+      const groupPositionWidth = groupPosition.x1 + groupPosition.x2;
+      const groupPositionHeight = groupPosition.y1 + groupPosition.y2;
+
+      if (widgetPosition.x < groupPosition.x1) {
+        groupPosition.x1 = widgetPosition.x;
+      }
+
+      if (widgetPosition.y < groupPosition.y1) {
+        groupPosition.y1 = widgetPosition.y;
+      }
+
+      if (groupPositionWidth < widgetPositionWidth) {
+        groupPosition.x2 = widgetPositionWidth;
+      }
+
+      if (groupPositionHeight < widgetPositionHeight) {
+        groupPosition.y2 = widgetPositionHeight;
+      }
+    });
+
+    groupPosition.width = groupPosition.x2 - groupPosition.x1;
+    groupPosition.height = groupPosition.y2 - groupPosition.y1;
+
+    groupPosition.center = {
+      x: Math.ceil(groupPosition.x2 - groupPosition.width / 2),
+      y: Math.ceil(groupPosition.y2 - groupPosition.height / 2)
+    };
+
+    dispatch(
+      storiesSlice.actions.setSelectedGroup({
+        x: groupPosition.x1,
+        y: groupPosition.y1,
+        width: groupPosition.width,
+        height: groupPosition.height,
+        rotate: groupPosition.rotate,
+        center: groupPosition.center
+      })
+    );
+  }, [selectedWidgetIds, storyState]);
+  // END SET GROUP POSITION
 
   const handleKeyDown = useCallback(
     (event: KeyboardEvent) => {
@@ -207,52 +286,116 @@ const StoryEditor: React.FC<StoryEditorProps> = ({ isAltPressed }) => {
     };
   }, [handleKeyUp]);
 
+  const addSelectedWidgetsId = (id: string) => {
+    dispatch(storiesSlice.actions.addSelectedStoryWidgetId(id));
+  };
+
+  const removeSelectedWidgetsId = (id: string) => {
+    dispatch(storiesSlice.actions.deleteSelectedStoryWidgetId(id));
+  };
+
+  const handleWidgetSelect = (id: string) => {
+    dispatch(storiesSlice.actions.setSelectedStoryWidgetIds([id]));
+  };
+
+  const handleMouseDown = (e: any) => {
+    const storyObject = getStoryObject(e.target);
+
+    if (storyObject) {
+      dispatch(storiesSlice.actions.setSelectedStoryWidgetIds([storyObject.id]));
+    }
+  };
+
+  const handleMouseUp = (e: any) => {
+    if (!chekIsStoryObject(e.target) && !e.target.className.includes('moveable-area')) {
+      dispatch(storiesSlice.actions.setSelectedStoryWidgetIds([]));
+      setIsWidgetMoving(false);
+    }
+  };
+
+  const handleAdd = (item: any) => {
+    addSelectedWidgetsId(item.id);
+  };
+
+  const handleDelete = (item: any) => {
+    removeSelectedWidgetsId(item.id);
+  };
+
+  const storyEditorRef = useRef<HTMLDivElement>(null);
+
   return (
-    // eslint-disable-next-line jsx-a11y/click-events-have-key-events,jsx-a11y/no-static-element-interactions
-    <div
-      className={b()}
-      style={{
-        background: renderBackgroundStyles(storyState?.background),
-        transform: `scale(${scale})`
-      }}
-      onClick={handleDiscardSelect}
-    >
-      {storyState?.widgets.map((widget, index) => {
-        const hasSelected = !!selectedWidgetId;
-        const isSelected = widget.id === selectedWidgetId;
-        const isHovered = widget.id === hoveredWidgetId;
+    <>
+      <div
+        className={b()}
+        ref={storyEditorRef}
+        style={{
+          background: renderBackgroundStyles(storyState?.background),
+          transform: `scale(${scale})`
+        }}
+        onMouseDown={handleMouseDown}
+        onMouseUp={handleMouseUp}
+      >
+        <div className={b('selectionContainer')}>
+          {storyState?.widgets.map((widget, index) => {
+            const hasSelected = !!selectedWidgetIds.length;
+            const isSelected = selectedWidgetIds.includes(widget.id);
+            const isHovered = widget.id === hoveredWidgetId;
+            const isGroupMode = selectedWidgetIds.length > 1;
 
-        return (
-          <StoryObjectComponent
-            hasSelected={hasSelected}
-            hoveredWidget={hoveredWidget}
-            isAltPressed={isAltPressed}
-            isHovered={isHovered}
-            isSelected={isSelected}
-            key={widget.id}
-            widget={widget}
-            zIndex={index + 3}
-            onChange={handleWidgetChange}
-            onDrag={handleDrag}
-          />
-        );
-      })}
+            return (
+              <StoryObjectComponent
+                hasSelected={hasSelected}
+                hoveredWidget={hoveredWidget}
+                isAltPressed={isAltPressed}
+                isGroupMode={isGroupMode}
+                isHovered={isHovered}
+                isSelected={isSelected}
+                key={widget.id}
+                widget={widget}
+                zIndex={index + 3}
+                onHover={setHoveredWidgetId}
+              />
+            );
+          })}
 
-      {storyState?.background.type === 'video' && (
-        <StoryVideoBackground
-          autoplay
-          isLoading={isVideoLoading}
-          src={storyState.background.value}
-          onLoadEnd={() => {
-            setVideoLoading(false);
-          }}
+          {!!selectedWidgets?.length && (
+            <StoryEditorMoveable
+              widgets={selectedWidgets}
+              onChange={handleWidgetChange}
+              onMove={handleWidgetMove}
+            />
+          )}
+
+          {storyState?.background.type === 'video' && (
+            <StoryVideoBackground
+              autoplay
+              isLoading={isVideoLoading}
+              src={storyState.background.value}
+              onLoadEnd={() => {
+                setVideoLoading(false);
+              }}
+            />
+          )}
+
+          {isWidgetMoving && (
+            <StoryEditorLines
+              showHorizontal={showLine.horizontal}
+              showVertical={showLine.vertical}
+            />
+          )}
+        </div>
+      </div>
+
+      {!isAltPressed && !isWidgetMoving && (
+        <StoryEditorSelect
+          container={storyEditorRef.current}
+          selectable=".storyObjectComponent"
+          selectedStory={selectedStory}
+          onAdd={handleAdd}
+          onDelete={handleDelete}
         />
       )}
-
-      {isWidgetMoving && (
-        <StoryEditorLines showHorizontal={showLine.horizontal} showVertical={showLine.vertical} />
-      )}
-    </div>
+    </>
   );
 };
 

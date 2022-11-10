@@ -1,12 +1,12 @@
-import { Story, WidgetType } from '.';
+import { GroupPositionType, Story, WidgetType } from '.';
 
 export interface StoriesState {
   stories: { [storyId: string]: Story };
   editor: {
-    widgetBuffer: WidgetType | null;
-    hoveredWidgetId: string | null;
+    widgetsBuffer: { storyId: string | null; widgets: WidgetType[] };
     selectedStoryId: string | null;
-    selectedWidgetId: string | null;
+    selectedWidgetIds: string[];
+    group: GroupPositionType | null;
     isPickerOpen: boolean;
     changedStories: string[];
   };

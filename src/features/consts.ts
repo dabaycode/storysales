@@ -16,3 +16,11 @@ export const DEFAULT_WIDGET_PARAMS = {
   x: 100,
   y: 100
 };
+export const STORY_POSITION = {
+  x: 0,
+  y: 0,
+  rotate: 0,
+  width: STORY_WIDTH,
+  height: STORY_HEIGHT,
+  center: STORY_CENTER
+};

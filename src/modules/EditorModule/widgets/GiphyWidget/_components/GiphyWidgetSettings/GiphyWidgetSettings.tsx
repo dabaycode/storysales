@@ -1,8 +1,16 @@
 import React, { useEffect } from 'react';
 import { GiphyWidgetParamsType, SettingsBox } from '@modules';
-import { WidgetPositionType, WidgetPositionLimitsType } from '@features';
+import {
+  WidgetPositionType,
+  WidgetPositionLimitsType,
+  getAlignHorizontalPosition,
+  getAlignVerticalPosition,
+  STORY_POSITION
+} from '@features';
 import {
   ControlGroup,
+  SettingAlignOnChangeType,
+  SettingsAlign,
   SettingsInput,
   SettingsSlider
 } from '@features/stories/editorSettings/components';
@@ -46,11 +54,25 @@ export const GiphyWidgetSettings: React.FC<Props> = (props) => {
       realWidth: +position.width,
       realHeight: +position.height
     });
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [elementSize]);
+
+  const handleAlignChange = (alignParams: SettingAlignOnChangeType) => {
+    if (alignParams.horizontal) {
+      onChangePosition(
+        getAlignHorizontalPosition(alignParams.horizontal, position, STORY_POSITION)
+      );
+    } else if (alignParams.vertical) {
+      onChangePosition(getAlignVerticalPosition(alignParams.vertical, position, STORY_POSITION));
+    }
+  };
 
   return (
     <>
+      <SettingsBox.Group>
+        <SettingsBox.Field>
+          <SettingsAlign onChange={handleAlignChange} />
+        </SettingsBox.Field>
+      </SettingsBox.Group>
       <SettingsBox.Group title={t('editor.position')}>
         <SettingsBox.Field>
           <ControlGroup>

@@ -3,10 +3,18 @@ import block from 'bem-cn';
 import {
   SettingsTextarea,
   ControlGroup,
-  SettingsInput
+  SettingsInput,
+  SettingAlignOnChangeType,
+  SettingsAlign
 } from '@features/stories/editorSettings/components';
 import { SettingsBox, TimerWidgetParamsType, WidgetThemes, WidgetThemesColor } from '@modules';
-import { WidgetPositionType, WidgetPositionLimitsType } from '@features';
+import {
+  WidgetPositionType,
+  WidgetPositionLimitsType,
+  getAlignHorizontalPosition,
+  getAlignVerticalPosition,
+  STORY_POSITION
+} from '@features';
 import './TimerWidgetSettings.scss';
 import { useAppDispatch } from '@store';
 import { storiesSlice } from '@features/stories/storiesSlice';
@@ -87,8 +95,23 @@ export const TimerWidgetSettings: React.FunctionComponent<Props> = (props) => {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [elementSize]);
 
+  const handleAlignChange = (alignParams: SettingAlignOnChangeType) => {
+    if (alignParams.horizontal) {
+      onChangePosition(
+        getAlignHorizontalPosition(alignParams.horizontal, position, STORY_POSITION)
+      );
+    } else if (alignParams.vertical) {
+      onChangePosition(getAlignVerticalPosition(alignParams.vertical, position, STORY_POSITION));
+    }
+  };
+
   return (
     <>
+      <SettingsBox.Group>
+        <SettingsBox.Field>
+          <SettingsAlign onChange={handleAlignChange} />
+        </SettingsBox.Field>
+      </SettingsBox.Group>
       <SettingsBox.Group title={t('editor.position')}>
         <SettingsBox.Field>
           <ControlGroup>
