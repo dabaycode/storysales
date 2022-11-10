@@ -244,6 +244,7 @@ export const storiesSlice = createSlice({
           state.editor.changedStories = [...state.editor.changedStories, selectedStoryId];
         }
 
+        state.editor.selectedWidgetIds = [];
         state.savingStatus = 'notsaved';
         state.readyToSave = false;
       }
