@@ -133,7 +133,9 @@ export const EditorStories: React.FC = () => {
         !e.nativeEvent.path.some(
           (item: any) =>
             item.classList &&
-            (item.classList.contains('StoryPreview') || item.classList.contains('StoryEditor'))
+            (item.classList.contains('StoryPreview') ||
+              item.classList.contains('StoryEditor') ||
+              item.classList.contains('EditorStories__card'))
         )
       ) {
         dispatch(storiesSlice.actions.setSelectedStoryWidgetIds([]));
@@ -148,24 +150,23 @@ export const EditorStories: React.FC = () => {
 
       if (isSelected) {
         return (
-          <ErrorBoundary FallbackComponent={StoryRenderingFallback}>
-            <div
-              className={b('card', {
-                noBorderRadius: true,
-                selected: !story.storyData[currentLocale].is_hidden
-              })}
-              style={{
-                width: cardSize.width,
-                height: cardSize.height
-              }}
-            >
+          <div
+            className={b('card', {
+              noBorderRadius: true,
+              selected: !story.storyData[currentLocale].is_hidden
+            })}
+            style={{
+              width: cardSize.width,
+              height: cardSize.height
+            }}
+          >
+            <ErrorBoundary FallbackComponent={StoryRenderingFallback}>
               <StoryEditor isAltPressed={keyPressed === 'ALT'} />
-
-              {story.storyData[currentLocale].is_hidden && !onDefaultLocale && (
-                <StoryHiddenMessage selected />
-              )}
-            </div>
-          </ErrorBoundary>
+            </ErrorBoundary>
+            {story.storyData[currentLocale].is_hidden && !onDefaultLocale && (
+              <StoryHiddenMessage selected />
+            )}
+          </div>
         );
       }
 

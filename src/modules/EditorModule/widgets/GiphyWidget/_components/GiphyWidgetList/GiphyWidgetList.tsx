@@ -3,20 +3,41 @@ import block from 'bem-cn';
 import { Grid, SearchBar, SearchContextManager, SearchContext } from '@giphy/react-components';
 import { IGif } from '@giphy/js-types';
 import './GiphyWidgetList.scss';
-import { useAppDispatch } from '@store';
+import { RootState, useAppDispatch } from '@store';
 import { DEFAULT_WIDGET_PARAMS, getScalableValue, storiesSlice, StoryObjectType } from '@features';
 import { nanoid } from 'nanoid';
 import { useTranslation } from 'react-i18next';
 import { getWidgetPositionLimits } from '@features/stories/consts';
+import { useSelector } from 'react-redux';
+import { DEFAULT_WIDGET_ZINDEX } from '@modules/EditorModule/_components/EditorLayout/_components/EditorSidebar/_components/consts';
 
 const b = block('GiphyWidgetList');
 
-interface Props { }
-
-const GiphyWidgetListComponent: React.FunctionComponent<Props> = (props) => {
+const GiphyWidgetListComponent: React.FC = () => {
   const dispatch = useAppDispatch();
   const { fetchGifs, searchKey } = React.useContext(SearchContext);
 
+  const selectedStoryId = useSelector(
+    (store: RootState) => store.stories.editor.selectedStoryId ?? ''
+  );
+  const selectedStoryWidgets = useSelector(
+    (store: RootState) => store.stories.stories[selectedStoryId]?.widgets
+  );
+
+  const lastZIndex = +selectedStoryWidgets?.reduce(
+    (previousValue, currentValue) => {
+      if (previousValue.position.zIndex > currentValue.position.zIndex) {
+        return previousValue;
+      }
+
+      return currentValue;
+    },
+    {
+      position: {
+        zIndex: DEFAULT_WIDGET_ZINDEX
+      }
+    }
+  ).position.zIndex;
   const { t } = useTranslation();
 
   const handleGifClick = (gif: IGif) => {
@@ -24,6 +45,7 @@ const GiphyWidgetListComponent: React.FunctionComponent<Props> = (props) => {
       storiesSlice.actions.addStoryWidget({
         id: `WG${nanoid()}`,
         position: {
+          zIndex: lastZIndex + 1,
           rotate: 0,
           x: getScalableValue(DEFAULT_WIDGET_PARAMS.x),
           y: getScalableValue(DEFAULT_WIDGET_PARAMS.y),

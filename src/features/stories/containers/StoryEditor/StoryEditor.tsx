@@ -20,6 +20,7 @@ import { StoryEditorLines } from './components/StoryEditorLines';
 import { StoryEditorMoveable } from './components/StoryEditorMoveable';
 import './StoryEditor.scss';
 import { StoryEditorSelect } from './components/StoryEditorSelect';
+import { WidgetContextMenu } from './components/WidgetContextMenu';
 
 const b = block('StoryEditor');
 interface StoryEditorProps {
@@ -41,6 +42,10 @@ const StoryEditor: React.FC<StoryEditorProps> = ({ isAltPressed }) => {
   const [storyState, setStoryState] = useState<Story | null>(selectedStory);
   const [isChanged, setIsChanged] = useState(false);
   const [isWidgetMoving, setIsWidgetMoving] = useState(false);
+  const [contexWidgetId, setContextWidgetId] = useState<string | null>(null);
+
+  const storyEditorRef = useRef<HTMLDivElement>(null);
+  const contextMenuRef = useRef<any>(null);
 
   const handleWidgetMove = (isMoving: boolean) => {
     setIsWidgetMoving(isMoving);
@@ -80,6 +85,9 @@ const StoryEditor: React.FC<StoryEditorProps> = ({ isAltPressed }) => {
 
   const hoveredWidgets = storyState?.widgets.filter((widget) => widget.id === hoveredWidgetId);
   const hoveredWidget = hoveredWidgets?.length ? hoveredWidgets[0] : undefined;
+
+  const contextWidgets = storyState?.widgets.filter((widget) => widget.id === contexWidgetId);
+  const contextWidget = contextWidgets?.length ? contextWidgets[0] : undefined;
 
   const selectedWidgets = storyState?.widgets.filter((widget) =>
     selectedWidgetIds.includes(widget.id)
@@ -294,20 +302,24 @@ const StoryEditor: React.FC<StoryEditorProps> = ({ isAltPressed }) => {
     dispatch(storiesSlice.actions.deleteSelectedStoryWidgetId(id));
   };
 
-  const handleWidgetSelect = (id: string) => {
-    dispatch(storiesSlice.actions.setSelectedStoryWidgetIds([id]));
-  };
-
   const handleMouseDown = (e: any) => {
     const storyObject = getStoryObject(e.target);
 
     if (storyObject) {
       dispatch(storiesSlice.actions.setSelectedStoryWidgetIds([storyObject.id]));
     }
+
+    if (e.target !== contextMenuRef.current) {
+      setContextWidgetId(null);
+    }
   };
 
   const handleMouseUp = (e: any) => {
-    if (!chekIsStoryObject(e.target) && !e.target.className.includes('moveable-area')) {
+    if (
+      !chekIsStoryObject(e.target) &&
+      !e.target.className.includes('moveable-area') &&
+      e.target !== contextMenuRef.current
+    ) {
       dispatch(storiesSlice.actions.setSelectedStoryWidgetIds([]));
       setIsWidgetMoving(false);
     }
@@ -321,7 +333,13 @@ const StoryEditor: React.FC<StoryEditorProps> = ({ isAltPressed }) => {
     removeSelectedWidgetsId(item.id);
   };
 
-  const storyEditorRef = useRef<HTMLDivElement>(null);
+  const toggleContextMenu = (widgetId: string | null) => {
+    setContextWidgetId(widgetId);
+  };
+
+  const handleContextMenuRender = (menuElement: HTMLDivElement) => {
+    contextMenuRef.current = menuElement;
+  };
 
   return (
     <>
@@ -332,13 +350,14 @@ const StoryEditor: React.FC<StoryEditorProps> = ({ isAltPressed }) => {
           background: renderBackgroundStyles(storyState?.background),
           transform: `scale(${scale})`
         }}
+        onContextMenu={(e: any) => e.preventDefault()}
         onMouseDown={handleMouseDown}
         onMouseUp={handleMouseUp}
       >
         <div className={b('selectionContainer')}>
           {storyState?.widgets.map((widget, index) => {
             const hasSelected = !!selectedWidgetIds.length;
-            const isSelected = selectedWidgetIds.includes(widget.id);
+            const isSelected = selectedWidgetIds.length === 1 && selectedWidgetIds[0] === widget.id;
             const isHovered = widget.id === hoveredWidgetId;
             const isGroupMode = selectedWidgetIds.length > 1;
 
@@ -352,8 +371,8 @@ const StoryEditor: React.FC<StoryEditorProps> = ({ isAltPressed }) => {
                 isSelected={isSelected}
                 key={widget.id}
                 widget={widget}
-                zIndex={index + 3}
                 onHover={setHoveredWidgetId}
+                onRightClick={toggleContextMenu}
               />
             );
           })}
@@ -393,6 +412,16 @@ const StoryEditor: React.FC<StoryEditorProps> = ({ isAltPressed }) => {
           selectedStory={selectedStory}
           onAdd={handleAdd}
           onDelete={handleDelete}
+        />
+      )}
+
+      {contextWidget && selectedWidgetIds.length > 0 && (
+        <WidgetContextMenu
+          scaleIndex={scale}
+          widget={contextWidget}
+          widgets={selectedStory?.widgets}
+          onClose={() => setContextWidgetId(null)}
+          onRender={handleContextMenuRender}
         />
       )}
     </>

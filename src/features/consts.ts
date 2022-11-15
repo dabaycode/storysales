@@ -24,3 +24,4 @@ export const STORY_POSITION = {
   height: STORY_HEIGHT,
   center: STORY_CENTER
 };
+export const COPY_WIDGET_DEVIATION = 50;
