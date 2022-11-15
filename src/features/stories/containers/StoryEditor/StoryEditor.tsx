@@ -429,15 +429,3 @@ const StoryEditor: React.FC<StoryEditorProps> = ({ isAltPressed }) => {
 };
 
 export default StoryEditor;
-
-// lastZIndex={
-//   +selectedStory?.widgets.reduce(
-//     (previousValue: WidgetType, currentValue: WidgetType) => {
-//       if (previousValue.position.zIndex > currentValue.position.zIndex) {
-//         return previousValue;
-//       }
-
-//       return currentValue;
-//     }
-//   ).position.zIndex
-// }
