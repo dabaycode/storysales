@@ -122,7 +122,6 @@ export const ReactangleWidgetSettings: React.FC<Props> = (props) => {
       realWidth: +position.width,
       realHeight: +position.height
     });
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [elementSize]);
 
   const handleAlignChange = (alignParams: SettingAlignOnChangeType) => {

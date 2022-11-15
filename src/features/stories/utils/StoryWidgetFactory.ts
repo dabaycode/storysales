@@ -182,8 +182,9 @@ class StoryWidgetFactory {
     }
   }
 
-  public make(type: StoryObjectType): WidgetType {
+  public make(type: StoryObjectType, zIndex: number = 0): WidgetType {
     return this.makeWithPosition(type, {
+      zIndex,
       x: getScalableValue(DEFAULT_WIDGET_PARAMS.x),
       y: getScalableValue(DEFAULT_WIDGET_PARAMS.y),
       width: getScalableValue(DEFAULT_WIDGET_PARAMS.width),

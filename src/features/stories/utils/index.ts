@@ -9,3 +9,4 @@ export * from './getAlignVerticalPosition';
 export * from './getParents';
 export * from './chekIsStoryObject';
 export * from './getStoryObject';
+export * from './makeNewWidgetFromExist';

@@ -138,6 +138,7 @@ export interface GroupPositionType {
 export interface WidgetPositionType {
   x: number;
   y: number;
+  zIndex: number;
   center: {
     x: number;
     y: number;

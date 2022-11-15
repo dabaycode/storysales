@@ -1,12 +1,10 @@
 import { createAsyncThunk, createSlice, nanoid, PayloadAction } from '@reduxjs/toolkit';
 import { API } from '@services';
-import { StoryStatus, informSlice } from '@features';
+import { StoryStatus, informSlice, COPY_WIDGET_DEVIATION, makeNewWidgetFromExist } from '@features';
 import { BackgroundType } from '@modules';
 import { RootState } from '@store';
 import i18n from '../../i18n/i18n';
 import { StoriesState, Story, BackgroundBlob, WidgetType, GroupPositionType } from './types';
-
-const COPY_WIDGET_DEVIATION = 50;
 
 const initialState: StoriesState = {
   stories: {},
@@ -185,25 +183,9 @@ export const storiesSlice = createSlice({
         const copyDeviation =
           selectedStoryId === state.editor.widgetsBuffer.storyId ? COPY_WIDGET_DEVIATION : 0;
 
-        const newWidgets = state.editor.widgetsBuffer.widgets.map((item) => ({
-          ...item,
-          position: {
-            ...item.position,
-            origin: {
-              width: item.position.origin?.width ?? 0,
-              height: item.position.origin?.height ?? 0,
-              x: item.position.x + copyDeviation,
-              y: item.position.y + copyDeviation
-            },
-            center: {
-              x: item.position.center.x + copyDeviation,
-              y: item.position.center.y + copyDeviation
-            },
-            x: item.position.x + copyDeviation,
-            y: item.position.y + copyDeviation
-          },
-          id: `W${nanoid()}`
-        }));
+        const newWidgets = state.editor.widgetsBuffer.widgets.map((item) =>
+          makeNewWidgetFromExist(item, copyDeviation)
+        );
 
         state.stories[selectedStoryId].widgets = state.stories[selectedStoryId].widgets.concat(
           newWidgets

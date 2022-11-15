@@ -21,7 +21,7 @@ import { useTranslation } from 'react-i18next';
 import { useSelector } from 'react-redux';
 import { EmojiReactionWidgetControl } from '../../../../../widgets/EmojiReactionWidget';
 import { WidgetItem, WidgetList } from './WidgetList/WidgetList';
-import { WIDGET_PARAMS } from './consts';
+import { DEFAULT_WIDGET_ZINDEX, WIDGET_PARAMS } from './consts';
 
 const storyWidgetFactory = new StoryWidgetFactory();
 
@@ -29,7 +29,28 @@ export const EditorWidgetsTab = () => {
   const dispatch = useAppDispatch();
 
   const { t } = useTranslation();
-  const recentFont = useSelector((store: RootState) => store.fonts).recentFont;
+  const recentFont = useSelector((store: RootState) => store.fonts.recentFont);
+  const selectedStoryId = useSelector(
+    (store: RootState) => store.stories.editor.selectedStoryId ?? ''
+  );
+  const selectedStoryWidgets = useSelector(
+    (store: RootState) => store.stories.stories[selectedStoryId]?.widgets
+  );
+
+  const lastZIndex = +selectedStoryWidgets?.reduce(
+    (previousValue, currentValue) => {
+      if (previousValue.position.zIndex > currentValue.position.zIndex) {
+        return previousValue;
+      }
+
+      return currentValue;
+    },
+    {
+      position: {
+        zIndex: DEFAULT_WIDGET_ZINDEX
+      }
+    }
+  ).position.zIndex;
 
   const createObject = (type: StoryObjectType, position: Partial<WidgetType['position']>) => (
     e: React.MouseEvent<HTMLButtonElement>
@@ -39,6 +60,7 @@ export const EditorWidgetsTab = () => {
         storyWidgetFactory.makeWithPosition(
           type,
           {
+            zIndex: lastZIndex + 1,
             rotate: 0,
             x: getScalableValue(DEFAULT_WIDGET_PARAMS.x),
             y: getScalableValue(DEFAULT_WIDGET_PARAMS.y),
