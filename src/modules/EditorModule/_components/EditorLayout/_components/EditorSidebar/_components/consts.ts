@@ -36,3 +36,5 @@ export const WIDGET_PARAMS = {
     height: 143
   }
 };
+
+export const DEFAULT_WIDGET_ZINDEX = 3;

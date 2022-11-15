@@ -1,17 +1,18 @@
 import React, { useEffect, useRef, useState } from 'react';
 import block from 'bem-cn';
 import { WidgetType } from '@features/stories/types';
-import { COPY_WIDGET_DEVIATION, STORY_HEIGHT, STORY_WIDTH } from '@features/consts';
+import { STORY_HEIGHT, STORY_WIDTH } from '@features/consts';
 import { getReducedValue, getScalableValue, makeNewWidgetFromExist } from '@features/stories/utils';
 import './WidgetContextMenu.scss';
 import { storiesSlice } from '@features';
 import { useDispatch } from 'react-redux';
-import { nanoid } from 'nanoid';
+import { DEFAULT_WIDGET_ZINDEX } from '@modules/EditorModule/_components/EditorLayout/_components/EditorSidebar/_components/consts';
 
 const b = block('WidgetContextMenu');
 
 interface WidgetContextMenuProps {
   scaleIndex: number;
+  widgets: WidgetType[];
   widget: WidgetType;
   onClose?(): void;
   onRender?(element: HTMLDivElement): void;
@@ -29,6 +30,7 @@ const MENU_MARGIN = 5;
 export const WidgetContextMenu: React.FC<WidgetContextMenuProps> = ({
   scaleIndex,
   widget,
+  widgets,
   onClose,
   onRender
 }) => {
@@ -39,10 +41,77 @@ export const WidgetContextMenu: React.FC<WidgetContextMenuProps> = ({
 
   const handleLayerUp = (e: any) => {
     e.preventDefault();
+
+    const sortedWidgets = [...widgets].sort(
+      (prevItem, currentItem) => prevItem.position.zIndex - currentItem.position.zIndex
+    );
+
+    let currentIndex = 0;
+    let newZIndex = widget.position.zIndex + 1;
+
+    sortedWidgets.find((item, index) => {
+      if (item.id === widget.id) {
+        currentIndex = index;
+        return true;
+      }
+      return false;
+    });
+
+    const nextWidget = sortedWidgets[currentIndex + 1];
+
+    if (nextWidget) {
+      newZIndex = nextWidget.position.zIndex + 1;
+    }
+
+    const newWidget = {
+      ...widget,
+      position: {
+        ...widget.position,
+        zIndex: newZIndex
+      }
+    };
+
+    dispatch(storiesSlice.actions.updateStoryWidget({ widgetId: newWidget.id, widget: newWidget }));
   };
 
   const handleLayerDown = (e: any) => {
     e.preventDefault();
+
+    const sortedWidgets = [...widgets].sort(
+      (prevItem, currentItem) => prevItem.position.zIndex - currentItem.position.zIndex
+    );
+
+    let currentIndex = 0;
+    let newZIndex = widget.position.zIndex - 1;
+
+    sortedWidgets.find((item, index) => {
+      if (item.id === widget.id) {
+        currentIndex = index;
+        return true;
+      }
+      return false;
+    });
+
+    const prevWidget = sortedWidgets[currentIndex - 1];
+
+    if (prevWidget) {
+      newZIndex =
+        prevWidget.position.zIndex - 1 < DEFAULT_WIDGET_ZINDEX
+          ? DEFAULT_WIDGET_ZINDEX
+          : prevWidget.position.zIndex - 1;
+    } else if (newZIndex < DEFAULT_WIDGET_ZINDEX) {
+      newZIndex = DEFAULT_WIDGET_ZINDEX;
+    }
+
+    const newWidget = {
+      ...widget,
+      position: {
+        ...widget.position,
+        zIndex: newZIndex
+      }
+    };
+
+    dispatch(storiesSlice.actions.updateStoryWidget({ widgetId: newWidget.id, widget: newWidget }));
   };
 
   const handleDublicate = (e: any) => {
@@ -122,7 +191,7 @@ export const WidgetContextMenu: React.FC<WidgetContextMenuProps> = ({
         Layer Down
       </button>
       <button className={b('item')} onClick={handleDublicate}>
-        Dublicate
+        Duplicate
       </button>
       <button className={b('item')} onClick={handleDelete}>
         Delete

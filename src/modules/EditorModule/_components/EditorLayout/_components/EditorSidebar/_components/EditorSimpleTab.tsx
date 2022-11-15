@@ -14,9 +14,9 @@ import { ImageLoaderWrapper } from '@modules/EditorModule/widgets';
 import { nanoid } from 'nanoid';
 import { onUploadProgress } from '@features/inform/utils';
 import { useSelector } from 'react-redux';
-import StoryWidgetFactory from '../../../../../../../features/stories/utils/StoryWidgetFactory';
+import StoryWidgetFactory from '@features/stories/utils/StoryWidgetFactory';
 import { WidgetItem, WidgetList } from './WidgetList/WidgetList';
-import { WIDGET_PARAMS } from './consts';
+import { DEFAULT_WIDGET_ZINDEX, WIDGET_PARAMS } from './consts';
 
 const storyWidgetFactory = new StoryWidgetFactory();
 
@@ -24,10 +24,31 @@ export const EditorSimpleTab = () => {
   const dispatch = useAppDispatch();
 
   const { t } = useTranslation();
-  const recentFont = useSelector((store: RootState) => store.fonts).recentFont;
+  const recentFont = useSelector((store: RootState) => store.fonts.recentFont);
+  const selectedStoryId = useSelector(
+    (store: RootState) => store.stories.editor.selectedStoryId ?? ''
+  );
+  const selectedStoryWidgets = useSelector(
+    (store: RootState) => store.stories.stories[selectedStoryId]?.widgets
+  );
+
+  const lastZIndex = +selectedStoryWidgets?.reduce(
+    (previousValue, currentValue) => {
+      if (previousValue.position.zIndex > currentValue.position.zIndex) {
+        return previousValue;
+      }
+
+      return currentValue;
+    },
+    {
+      position: {
+        zIndex: DEFAULT_WIDGET_ZINDEX
+      }
+    }
+  ).position.zIndex;
 
   const createObject = (type: StoryObjectType) => (e: React.MouseEvent<HTMLButtonElement>) => {
-    dispatch(storiesSlice.actions.addStoryWidget(storyWidgetFactory.make(type)));
+    dispatch(storiesSlice.actions.addStoryWidget(storyWidgetFactory.make(type, lastZIndex + 1)));
     e.currentTarget.blur();
   };
 
@@ -35,6 +56,7 @@ export const EditorSimpleTab = () => {
     const textParams = storyWidgetFactory.makeWithPosition(
       StoryObjectType.TEXT,
       {
+        zIndex: lastZIndex + 1,
         x: WIDGET_PARAMS[StoryObjectType.TEXT].x,
         y: WIDGET_PARAMS[StoryObjectType.TEXT].y,
         width: WIDGET_PARAMS[StoryObjectType.TEXT].width,

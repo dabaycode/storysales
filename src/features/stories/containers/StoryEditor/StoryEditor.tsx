@@ -13,7 +13,6 @@ import {
   WidgetType
 } from '@features';
 import _ from 'lodash';
-import { element } from 'prop-types';
 import { useCardScale, useDebounce } from '@hooks';
 import StoryObjectComponent from '../WidgetFactory/WidgetFactory';
 import { storiesSlice } from '../../storiesSlice';
@@ -372,7 +371,6 @@ const StoryEditor: React.FC<StoryEditorProps> = ({ isAltPressed }) => {
                 isSelected={isSelected}
                 key={widget.id}
                 widget={widget}
-                zIndex={index + 3}
                 onHover={setHoveredWidgetId}
                 onRightClick={toggleContextMenu}
               />
@@ -421,6 +419,7 @@ const StoryEditor: React.FC<StoryEditorProps> = ({ isAltPressed }) => {
         <WidgetContextMenu
           scaleIndex={scale}
           widget={contextWidget}
+          widgets={selectedStory?.widgets}
           onClose={() => setContextWidgetId(null)}
           onRender={handleContextMenuRender}
         />
@@ -430,3 +429,15 @@ const StoryEditor: React.FC<StoryEditorProps> = ({ isAltPressed }) => {
 };
 
 export default StoryEditor;
+
+// lastZIndex={
+//   +selectedStory?.widgets.reduce(
+//     (previousValue: WidgetType, currentValue: WidgetType) => {
+//       if (previousValue.position.zIndex > currentValue.position.zIndex) {
+//         return previousValue;
+//       }
+
+//       return currentValue;
+//     }
+//   ).position.zIndex
+// }

@@ -10,7 +10,6 @@ import { WidgetOutline } from './components/WidgetLines/WidgetOutline';
 interface Props {
   widget: WidgetType;
   hoveredWidget?: WidgetType;
-  zIndex: number;
   isSelected: boolean;
   isHovered: boolean;
   isGroupMode?: boolean;
@@ -27,7 +26,6 @@ const WidgetFactory: React.FC<Props> = (props) => {
     isSelected,
     isHovered,
     hasSelected,
-    zIndex,
     isAltPressed,
     isGroupMode,
     onHover,
@@ -59,7 +57,7 @@ const WidgetFactory: React.FC<Props> = (props) => {
       })}
       id={id}
       style={{
-        zIndex,
+        zIndex: position.zIndex,
         width: positionLimits.isAutoWidth ? 'auto' : position.width,
         minWidth: positionLimits.minWidth ? positionLimits.minWidth : 0,
         height: positionLimits.isAutoHeight ? 'auto' : position.height,
