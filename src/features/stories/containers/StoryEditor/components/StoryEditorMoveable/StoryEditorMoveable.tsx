@@ -51,6 +51,7 @@ const getInCenterArea = (position: WidgetType['position']) => {
 
 export const StoryEditorMoveable: React.FC<StoryEditorMoveableProps> = (props) => {
   const { widgets, isAltPressed, onChange, onMove } = props;
+
   const { position, content } = widgets[0];
 
   const positionLimits = getWidgetPositionLimits(content.type);
@@ -298,8 +299,17 @@ export const StoryEditorMoveable: React.FC<StoryEditorMoveableProps> = (props) =
     }
   }, [position, content.params]);
 
+  const [targets, setTargets] = useState<any>([]);
+
+  const isGroupMode = targets.length > 1;
+
   useEffect(() => {
-    if (moveableRef.current) {
+    if (
+      moveableRef.current &&
+      !isGroupMode &&
+      // @ts-ignore
+      moveableRef.current.refTargets[0]?.id === widgets[0].id
+    ) {
       const rect = moveableRef.current.moveable.getRect();
 
       const newPosition = {
@@ -314,15 +324,19 @@ export const StoryEditorMoveable: React.FC<StoryEditorMoveableProps> = (props) =
 
       onChange({ ...widgets[0], position: newPosition }, true);
     }
-  }, [isAltPressed, position.x, position.y, position.width, position.height, position.rotate]);
-
-  const [targets, setTargets] = useState<any>([]);
+  }, [
+    isGroupMode,
+    isAltPressed,
+    position.x,
+    position.y,
+    position.width,
+    position.height,
+    position.rotate
+  ]);
 
   useEffect(() => {
     setTargets(document.querySelectorAll(widgets.map((item) => `#${item.id}`).join(', ')));
   }, [widgets]);
-
-  const isGroupMode = targets.length > 1;
 
   return (
     <Moveable

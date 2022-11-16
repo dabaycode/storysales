@@ -379,6 +379,7 @@ const StoryEditor: React.FC<StoryEditorProps> = ({ isAltPressed }) => {
 
           {!!selectedWidgets?.length && (
             <StoryEditorMoveable
+              isAltPressed={isAltPressed}
               widgets={selectedWidgets}
               onChange={handleWidgetChange}
               onMove={handleWidgetMove}
