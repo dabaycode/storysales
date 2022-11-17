@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import block from 'bem-cn';
-import { WidgetType } from '@features/stories/types';
+import { GroupPositionType, WidgetType } from '@features/stories/types';
 import { STORY_HEIGHT, STORY_WIDTH } from '@features/consts';
 import { getReducedValue, getScalableValue, makeNewWidgetFromExist } from '@features/stories/utils';
 import './WidgetContextMenu.scss';
@@ -12,8 +12,9 @@ const b = block('WidgetContextMenu');
 
 interface WidgetContextMenuProps {
   scaleIndex: number;
-  widgets: WidgetType[];
-  widget: WidgetType;
+  widgetGroupPosition?: GroupPositionType;
+  allWidgets: WidgetType[];
+  selectedWidgets: WidgetType[];
   onClose?(): void;
   onRender?(element: HTMLDivElement): void;
 }
@@ -25,99 +26,152 @@ type PositionType = {
   bottom: number | string;
 };
 
+type GroupElementsType = {
+  sortedAllWidgets: WidgetType[];
+  sortedSelectedWidgets: WidgetType[];
+  prevElement: WidgetType;
+  nextElement: WidgetType;
+};
+
 const MENU_MARGIN = 5;
+
+const convertWidgetPosition = (position: WidgetType['position']) => ({
+  x: position.x,
+  y: position.y,
+  width: position.realWidth,
+  height: position.realHeight
+});
 
 export const WidgetContextMenu: React.FC<WidgetContextMenuProps> = ({
   scaleIndex,
-  widget,
-  widgets,
+  widgetGroupPosition,
+  selectedWidgets,
+  allWidgets,
   onClose,
   onRender
 }) => {
   const ref = useRef<HTMLDivElement>(null);
   const [position, setPosition] = useState<PositionType | null>(null);
 
+  const layerPosition =
+    selectedWidgets.length === 1
+      ? convertWidgetPosition(selectedWidgets[0].position)
+      : widgetGroupPosition;
+
   const dispatch = useDispatch();
+
+  const [groupElements, setGroupElements] = useState<GroupElementsType>();
+
+  useEffect(() => {
+    let prevIndex = -1;
+    let nextIndex = -1;
+
+    const sortedAllWidgets = [...allWidgets].sort(
+      (prevItem, currentItem) => prevItem.position.zIndex - currentItem.position.zIndex
+    );
+
+    const sortedAllWidgetIds = sortedAllWidgets.map((item) => item.id);
+
+    const sortedSelectedWidgets = [...selectedWidgets].sort(
+      (prevItem, currentItem) => prevItem.position.zIndex - currentItem.position.zIndex
+    );
+
+    const sortedSelectedWidgetIds = sortedSelectedWidgets.map((item) => item.id);
+
+    const firstIndex = sortedAllWidgetIds.indexOf(sortedSelectedWidgetIds[0]);
+    const lastIndex = sortedAllWidgetIds.indexOf(
+      sortedSelectedWidgetIds[sortedSelectedWidgetIds.length - 1]
+    );
+
+    if (firstIndex > 0) {
+      prevIndex = firstIndex - 1;
+    }
+
+    if (lastIndex < sortedAllWidgetIds.length - 1) {
+      nextIndex = lastIndex + 1;
+    }
+
+    setGroupElements({
+      sortedAllWidgets,
+      sortedSelectedWidgets,
+      prevElement: sortedAllWidgets[prevIndex],
+      nextElement: sortedAllWidgets[nextIndex]
+    });
+  }, [allWidgets, selectedWidgets]);
 
   const handleLayerUp = (e: any) => {
     e.preventDefault();
 
-    const sortedWidgets = [...widgets].sort(
-      (prevItem, currentItem) => prevItem.position.zIndex - currentItem.position.zIndex
-    );
-
-    let currentIndex = 0;
-    let newZIndex = widget.position.zIndex + 1;
-
-    sortedWidgets.find((item, index) => {
-      if (item.id === widget.id) {
-        currentIndex = index;
-        return true;
-      }
-      return false;
-    });
-
-    const nextWidget = sortedWidgets[currentIndex + 1];
-
-    if (nextWidget) {
-      newZIndex = nextWidget.position.zIndex + 1;
+    if (!groupElements) {
+      return;
     }
 
-    const newWidget = {
-      ...widget,
-      position: {
-        ...widget.position,
-        zIndex: newZIndex
-      }
-    };
+    console.log(groupElements);
 
-    dispatch(storiesSlice.actions.updateStoryWidget({ widgetId: newWidget.id, widget: newWidget }));
+    let newZIndex =
+      groupElements.sortedSelectedWidgets[groupElements.sortedSelectedWidgets.length - 1].position
+        .zIndex;
+
+    if (groupElements.nextElement) {
+      newZIndex = groupElements.nextElement.position.zIndex + 1;
+    }
+
+    groupElements.sortedSelectedWidgets.forEach((widget, index) => {
+      const newWidget = {
+        ...widget,
+        position: {
+          ...widget.position,
+          zIndex: newZIndex + index
+        }
+      };
+
+      dispatch(
+        storiesSlice.actions.updateStoryWidget({ widgetId: newWidget.id, widget: newWidget })
+      );
+    });
   };
 
   const handleLayerDown = (e: any) => {
     e.preventDefault();
 
-    const sortedWidgets = [...widgets].sort(
-      (prevItem, currentItem) => prevItem.position.zIndex - currentItem.position.zIndex
-    );
-
-    let currentIndex = 0;
-    let newZIndex = widget.position.zIndex - 1;
-
-    sortedWidgets.find((item, index) => {
-      if (item.id === widget.id) {
-        currentIndex = index;
-        return true;
-      }
-      return false;
-    });
-
-    const prevWidget = sortedWidgets[currentIndex - 1];
-
-    if (prevWidget) {
-      newZIndex =
-        prevWidget.position.zIndex - 1 < DEFAULT_WIDGET_ZINDEX
-          ? DEFAULT_WIDGET_ZINDEX
-          : prevWidget.position.zIndex - 1;
-    } else if (newZIndex < DEFAULT_WIDGET_ZINDEX) {
-      newZIndex = DEFAULT_WIDGET_ZINDEX;
+    if (!groupElements) {
+      return;
     }
 
-    const newWidget = {
-      ...widget,
-      position: {
-        ...widget.position,
-        zIndex: newZIndex
-      }
-    };
+    let newZIndex =
+      groupElements.sortedSelectedWidgets[0].position.zIndex - 1 < DEFAULT_WIDGET_ZINDEX
+        ? DEFAULT_WIDGET_ZINDEX
+        : groupElements.sortedSelectedWidgets[0].position.zIndex - 1;
 
-    dispatch(storiesSlice.actions.updateStoryWidget({ widgetId: newWidget.id, widget: newWidget }));
+    if (groupElements.prevElement) {
+      newZIndex =
+        groupElements.prevElement.position.zIndex - 1 < DEFAULT_WIDGET_ZINDEX
+          ? DEFAULT_WIDGET_ZINDEX
+          : groupElements.prevElement.position.zIndex - 1;
+    }
+
+    groupElements.sortedSelectedWidgets.forEach((widget, index) => {
+      const newWidget = {
+        ...widget,
+        position: {
+          ...widget.position,
+          zIndex:
+            newZIndex - index < DEFAULT_WIDGET_ZINDEX ? DEFAULT_WIDGET_ZINDEX : newZIndex - index
+        }
+      };
+
+      dispatch(
+        storiesSlice.actions.updateStoryWidget({ widgetId: newWidget.id, widget: newWidget })
+      );
+    });
   };
 
   const handleDublicate = (e: any) => {
     e.preventDefault();
 
-    dispatch(storiesSlice.actions.addStoryWidget(makeNewWidgetFromExist(widget)));
+    selectedWidgets.forEach((widget) => {
+      dispatch(storiesSlice.actions.addStoryWidget(makeNewWidgetFromExist(widget)));
+    });
 
     if (onClose) {
       onClose();
@@ -145,36 +199,40 @@ export const WidgetContextMenu: React.FC<WidgetContextMenuProps> = ({
     const menuWidth = ref.current?.clientWidth ?? 0;
     const menuHeight = ref.current?.clientHeight ?? 0;
 
-    if (widget.position.x < 0) {
+    if (!layerPosition) {
+      return;
+    }
+
+    if (layerPosition.x < 0) {
       newPosition.left = MENU_MARGIN;
       newPosition.right = 'auto';
-    } else if (widget.position.x + getReducedValue(menuWidth, scaleIndex) > STORY_WIDTH) {
+    } else if (layerPosition.x + getReducedValue(menuWidth, scaleIndex) > STORY_WIDTH) {
       newPosition.right = MENU_MARGIN;
       newPosition.left = 'auto';
     } else {
-      newPosition.left = getScalableValue(widget.position.x, scaleIndex) + MENU_MARGIN;
+      newPosition.left = getScalableValue(layerPosition.x, scaleIndex) + MENU_MARGIN;
       newPosition.right = 'auto';
     }
 
-    if (getScalableValue(widget.position.y, scaleIndex) < 0) {
+    if (getScalableValue(layerPosition.y, scaleIndex) < 0) {
       newPosition.top = MENU_MARGIN;
       newPosition.bottom = 'auto';
     } else if (
-      widget.position.y + widget.position.realHeight + getReducedValue(menuHeight, scaleIndex) >
+      layerPosition.y + layerPosition.height + getReducedValue(menuHeight, scaleIndex) >
       STORY_HEIGHT
     ) {
       newPosition.top = 'auto';
       newPosition.bottom = MENU_MARGIN;
     } else {
       newPosition.top =
-        getScalableValue(widget.position.y, scaleIndex) +
-        getScalableValue(widget.position.realHeight, scaleIndex) +
+        getScalableValue(layerPosition.y, scaleIndex) +
+        getScalableValue(layerPosition.height, scaleIndex) +
         MENU_MARGIN;
       newPosition.bottom = 'auto';
     }
 
     setPosition(newPosition);
-  }, [widget, scaleIndex]);
+  }, [selectedWidgets, scaleIndex]);
 
   useEffect(() => {
     if (ref.current && onRender) {
@@ -183,11 +241,22 @@ export const WidgetContextMenu: React.FC<WidgetContextMenuProps> = ({
   }, [ref.current]);
 
   return (
-    <div className={b({ show: !!position })} ref={ref} style={position || undefined}>
-      <button className={b('item')} onClick={handleLayerUp}>
+    <div
+      className={b({ show: !!position })}
+      ref={ref}
+      style={position || undefined}
+      onContextMenu={(e: React.MouseEvent) => {
+        e.preventDefault();
+      }}
+    >
+      <button className={b('item')} disabled={!groupElements?.nextElement} onClick={handleLayerUp}>
         Layer Up
       </button>
-      <button className={b('item')} onClick={handleLayerDown}>
+      <button
+        className={b('item')}
+        disabled={!groupElements?.prevElement}
+        onClick={handleLayerDown}
+      >
         Layer Down
       </button>
       <button className={b('item')} onClick={handleDublicate}>

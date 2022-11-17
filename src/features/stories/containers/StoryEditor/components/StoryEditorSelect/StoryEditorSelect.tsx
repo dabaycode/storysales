@@ -303,6 +303,9 @@ export const StoryEditorSelect: React.FC<StoryEditorSelectProps> = memo(
           width,
           height
         }}
+        onContextMenu={(e: React.MouseEvent) => {
+          e.preventDefault();
+        }}
       />
     );
   }

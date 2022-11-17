@@ -27,6 +27,7 @@ interface StoryEditorProps {
   isAltPressed?: boolean;
 }
 
+const RIGHT_MOUSE_BUTTON_CODE = 2;
 const ARROW_BUTTONS = ['ArrowUp', 'ArrowDown', 'ArrowRight', 'ArrowLeft'];
 
 const StoryEditor: React.FC<StoryEditorProps> = ({ isAltPressed }) => {
@@ -36,13 +37,14 @@ const StoryEditor: React.FC<StoryEditorProps> = ({ isAltPressed }) => {
   const selectedWidgetIds = useSelector(
     ({ stories }: RootState) => stories.editor.selectedWidgetIds
   );
+  const widgetsGroupPosition = useSelector(({ stories }: RootState) => stories.editor.group);
   const selectedStory = useSelector(({ stories }: RootState) => stories.stories[selectedStoryId]);
   const [hoveredWidgetId, setHoveredWidgetId] = useState<string | null>(null);
   const [isVideoLoading, setVideoLoading] = useState(false);
   const [storyState, setStoryState] = useState<Story | null>(selectedStory);
   const [isChanged, setIsChanged] = useState(false);
   const [isWidgetMoving, setIsWidgetMoving] = useState(false);
-  const [contexWidgetId, setContextWidgetId] = useState<string | null>(null);
+  const [contexWidgetIds, setContextWidgetIds] = useState<string[]>([]);
 
   const storyEditorRef = useRef<HTMLDivElement>(null);
   const contextMenuRef = useRef<any>(null);
@@ -86,8 +88,9 @@ const StoryEditor: React.FC<StoryEditorProps> = ({ isAltPressed }) => {
   const hoveredWidgets = storyState?.widgets.filter((widget) => widget.id === hoveredWidgetId);
   const hoveredWidget = hoveredWidgets?.length ? hoveredWidgets[0] : undefined;
 
-  const contextWidgets = storyState?.widgets.filter((widget) => widget.id === contexWidgetId);
-  const contextWidget = contextWidgets?.length ? contextWidgets[0] : undefined;
+  const contextWidgets = storyState?.widgets.filter((widget) =>
+    contexWidgetIds.includes(widget.id)
+  );
 
   const selectedWidgets = storyState?.widgets.filter((widget) =>
     selectedWidgetIds.includes(widget.id)
@@ -305,17 +308,25 @@ const StoryEditor: React.FC<StoryEditorProps> = ({ isAltPressed }) => {
   const handleMouseDown = (e: any) => {
     const storyObject = getStoryObject(e.target);
 
-    if (storyObject) {
-      dispatch(storiesSlice.actions.setSelectedStoryWidgetIds([storyObject.id]));
-    }
+    if (e.button === RIGHT_MOUSE_BUTTON_CODE) {
+      if (storyObject) {
+        dispatch(storiesSlice.actions.setSelectedStoryWidgetIds([storyObject.id]));
+        setContextWidgetIds([storyObject.id]);
+      } else if (e.target?.className.includes('moveable-area')) {
+        setContextWidgetIds(selectedWidgetIds);
+      }
+    } else if (e.target !== contextMenuRef.current) {
+      if (storyObject) {
+        dispatch(storiesSlice.actions.setSelectedStoryWidgetIds([storyObject.id]));
+      }
 
-    if (e.target !== contextMenuRef.current) {
-      setContextWidgetId(null);
+      setContextWidgetIds([]);
     }
   };
 
   const handleMouseUp = (e: any) => {
     if (
+      e.button !== RIGHT_MOUSE_BUTTON_CODE &&
       !chekIsStoryObject(e.target) &&
       !e.target.className.includes('moveable-area') &&
       e.target !== contextMenuRef.current
@@ -334,7 +345,7 @@ const StoryEditor: React.FC<StoryEditorProps> = ({ isAltPressed }) => {
   };
 
   const toggleContextMenu = (widgetId: string | null) => {
-    setContextWidgetId(widgetId);
+    setContextWidgetIds(widgetId ? [widgetId] : []);
   };
 
   const handleContextMenuRender = (menuElement: HTMLDivElement) => {
@@ -350,7 +361,9 @@ const StoryEditor: React.FC<StoryEditorProps> = ({ isAltPressed }) => {
           background: renderBackgroundStyles(storyState?.background),
           transform: `scale(${scale})`
         }}
-        onContextMenu={(e: any) => e.preventDefault()}
+        onContextMenu={(e: React.MouseEvent) => {
+          e.preventDefault();
+        }}
         onMouseDown={handleMouseDown}
         onMouseUp={handleMouseUp}
       >
@@ -372,7 +385,7 @@ const StoryEditor: React.FC<StoryEditorProps> = ({ isAltPressed }) => {
                 key={widget.id}
                 widget={widget}
                 onHover={setHoveredWidgetId}
-                onRightClick={toggleContextMenu}
+              // onRightClick={toggleContextMenu}
               />
             );
           })}
@@ -416,12 +429,13 @@ const StoryEditor: React.FC<StoryEditorProps> = ({ isAltPressed }) => {
         />
       )}
 
-      {contextWidget && selectedWidgetIds.length > 0 && (
+      {contextWidgets?.length && selectedWidgetIds.length > 0 && (
         <WidgetContextMenu
+          allWidgets={selectedStory?.widgets}
           scaleIndex={scale}
-          widget={contextWidget}
-          widgets={selectedStory?.widgets}
-          onClose={() => setContextWidgetId(null)}
+          selectedWidgets={contextWidgets}
+          widgetGroupPosition={widgetsGroupPosition ?? undefined}
+          onClose={() => setContextWidgetIds([])}
           onRender={handleContextMenuRender}
         />
       )}

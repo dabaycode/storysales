@@ -36,9 +36,21 @@
     color: map-get($fresh-theme-colors, 'black');
     transition: .225s ease all;
 
+
     &:hover {
       background: map-get($fresh-theme-colors, 'pink');
       color: #FFFFFF;
     }
+
+    &:disabled {
+      color: map-get($fresh-theme-colors, 'grey');
+      cursor: auto;
+
+      &:hover {
+        background: #FFFFFF;
+        color: map-get($fresh-theme-colors, 'grey');
+      }
+    }
+
   }
 }

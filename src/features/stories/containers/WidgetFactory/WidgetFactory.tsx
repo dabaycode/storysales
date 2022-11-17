@@ -16,7 +16,7 @@ interface Props {
   isAltPressed?: boolean;
   hasSelected?: boolean;
   onHover(id: string | null): void;
-  onRightClick(id: string | null): void;
+  onRightClick?(id: string | null): void;
 }
 
 const WidgetFactory: React.FC<Props> = (props) => {
@@ -45,7 +45,10 @@ const WidgetFactory: React.FC<Props> = (props) => {
 
   const handleContextMenu = (e: any) => {
     e.preventDefault();
-    onRightClick(id);
+
+    if (onRightClick) {
+      onRightClick(id);
+    }
   };
 
   return (
