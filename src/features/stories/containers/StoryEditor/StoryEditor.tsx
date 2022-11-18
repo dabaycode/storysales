@@ -44,11 +44,7 @@ const StoryEditor: React.FC<StoryEditorProps> = ({ isAltPressed }) => {
   const [storyState, setStoryState] = useState<Story | null>(selectedStory);
   const [isChanged, setIsChanged] = useState(false);
   const [isWidgetMoving, setIsWidgetMoving] = useState(false);
-<<<<<<< HEAD
   const [contexWidgetIds, setContextWidgetIds] = useState<string[]>([]);
-=======
-  const [contexWidgetId, setContextWidgetId] = useState<string | null>(null);
->>>>>>> a040e5417ff7b0498ce678df3299cb8774d53e72
 
   const storyEditorRef = useRef<HTMLDivElement>(null);
   const contextMenuRef = useRef<any>(null);
@@ -92,14 +88,9 @@ const StoryEditor: React.FC<StoryEditorProps> = ({ isAltPressed }) => {
   const hoveredWidgets = storyState?.widgets.filter((widget) => widget.id === hoveredWidgetId);
   const hoveredWidget = hoveredWidgets?.length ? hoveredWidgets[0] : undefined;
 
-<<<<<<< HEAD
   const contextWidgets = storyState?.widgets.filter((widget) =>
     contexWidgetIds.includes(widget.id)
   );
-=======
-  const contextWidgets = storyState?.widgets.filter((widget) => widget.id === contexWidgetId);
-  const contextWidget = contextWidgets?.length ? contextWidgets[0] : undefined;
->>>>>>> a040e5417ff7b0498ce678df3299cb8774d53e72
 
   const selectedWidgets = storyState?.widgets.filter((widget) =>
     selectedWidgetIds.includes(widget.id)
@@ -331,18 +322,11 @@ const StoryEditor: React.FC<StoryEditorProps> = ({ isAltPressed }) => {
 
       setContextWidgetIds([]);
     }
-
-    if (e.target !== contextMenuRef.current) {
-      setContextWidgetId(null);
-    }
   };
 
   const handleMouseUp = (e: any) => {
     if (
-<<<<<<< HEAD
       e.button !== RIGHT_MOUSE_BUTTON_CODE &&
-=======
->>>>>>> a040e5417ff7b0498ce678df3299cb8774d53e72
       !chekIsStoryObject(e.target) &&
       !e.target.className.includes('moveable-area') &&
       e.target !== contextMenuRef.current
@@ -401,7 +385,6 @@ const StoryEditor: React.FC<StoryEditorProps> = ({ isAltPressed }) => {
                 key={widget.id}
                 widget={widget}
                 onHover={setHoveredWidgetId}
-                onRightClick={toggleContextMenu}
               />
             );
           })}
