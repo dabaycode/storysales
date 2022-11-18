@@ -351,7 +351,6 @@ export const StoryEditorMoveable: React.FC<StoryEditorMoveableProps> = (props) =
       rotatable={!isGroupMode && positionLimits.isRotatable}
       rotationPosition="top"
       target={targets}
-      warpable
       zoom={SCALE_INDEX}
       onDrag={handleDrag}
       onDragEnd={handleDragEnd}

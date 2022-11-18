@@ -106,8 +106,6 @@ export const WidgetContextMenu: React.FC<WidgetContextMenuProps> = ({
       return;
     }
 
-    console.log(groupElements);
-
     let newZIndex =
       groupElements.sortedSelectedWidgets[groupElements.sortedSelectedWidgets.length - 1].position
         .zIndex;

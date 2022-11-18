@@ -385,7 +385,6 @@ const StoryEditor: React.FC<StoryEditorProps> = ({ isAltPressed }) => {
                 key={widget.id}
                 widget={widget}
                 onHover={setHoveredWidgetId}
-              // onRightClick={toggleContextMenu}
               />
             );
           })}
