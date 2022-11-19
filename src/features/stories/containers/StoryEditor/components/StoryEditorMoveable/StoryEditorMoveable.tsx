@@ -1,11 +1,12 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import block from 'bem-cn';
 import { SCALE_INDEX, STORY_CENTER } from '@features/consts';
-import { WidgetType } from '@features';
+import { GroupPositionType, WidgetType } from '@features';
 import { getWidgetPositionLimits } from '@features/stories/consts';
 import Moveable, {
   OnDrag,
   OnDragGroup,
+  OnDragGroupEnd,
   OnDragGroupStart,
   OnDragStart,
   OnResize,
@@ -18,7 +19,9 @@ const b = block('StoryEditorMoveable');
 
 interface StoryEditorMoveableProps {
   widgets: WidgetType[];
+  groupPosition: GroupPositionType | null;
   isAltPressed?: boolean;
+  scaleIndex?: number;
   onChange(payload: WidgetType, isFirst?: boolean): void;
   onMove(isMoving: boolean): void;
 }
@@ -50,7 +53,7 @@ const getInCenterArea = (position: WidgetType['position']) => {
 };
 
 export const StoryEditorMoveable: React.FC<StoryEditorMoveableProps> = (props) => {
-  const { widgets, isAltPressed, onChange, onMove } = props;
+  const { widgets, isAltPressed, groupPosition, onChange, onMove } = props;
 
   const { position, content } = widgets[0];
 
@@ -201,6 +204,10 @@ export const StoryEditorMoveable: React.FC<StoryEditorMoveableProps> = (props) =
   };
 
   const handleDragGroupStart = (e: OnDragGroupStart) => {
+    if (groupPosition) {
+      e.set([groupPosition.x, groupPosition.y]);
+    }
+
     const events = e.events;
 
     events.forEach((event) => {
@@ -215,7 +222,7 @@ export const StoryEditorMoveable: React.FC<StoryEditorMoveableProps> = (props) =
     onMove(true);
   };
 
-  const handleDragGroupEnd = () => {
+  const handleDragGroupEnd = (e: OnDragGroupEnd) => {
     onMove(false);
   };
 
@@ -341,7 +348,7 @@ export const StoryEditorMoveable: React.FC<StoryEditorMoveableProps> = (props) =
   return (
     <Moveable
       className={b()}
-      draggable={!isGroupMode}
+      draggable
       keepRatio={positionLimits.keepRatio}
       origin={false}
       padding={undefined}

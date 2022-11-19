@@ -136,71 +136,61 @@ const StoryEditor: React.FC<StoryEditorProps> = ({ isAltPressed }) => {
 
   // START SET GROUP POSITION
   useEffect(() => {
-    const widgetsInGroup = storyState?.widgets.filter((widget) =>
-      selectedWidgetIds.includes(widget.id)
-    );
-
-    if (!widgetsInGroup || widgetsInGroup.length < 2) {
-      dispatch(storiesSlice.actions.setSelectedGroup(null));
-      return;
-    }
-
-    const groupPosition = {
-      x1: widgetsInGroup[0].position.x,
-      y1: widgetsInGroup[0].position.y,
-      x2: widgetsInGroup[0].position.x + widgetsInGroup[0].position.realWidth,
-      y2: widgetsInGroup[0].position.y + widgetsInGroup[0].position.realHeight,
-      width: 0,
-      height: 0,
-      rotate: 0,
-      center: {
-        x: 0,
-        y: 0
-      }
-    };
-
-    widgetsInGroup.forEach((widget) => {
-      const widgetPosition = widget.position;
-      const widgetPositionWidth = widgetPosition.x + widgetPosition.realWidth;
-      const widgetPositionHeight = widgetPosition.y + widgetPosition.realHeight;
-      const groupPositionWidth = groupPosition.x1 + groupPosition.x2;
-      const groupPositionHeight = groupPosition.y1 + groupPosition.y2;
-
-      if (widgetPosition.x < groupPosition.x1) {
-        groupPosition.x1 = widgetPosition.x;
-      }
-
-      if (widgetPosition.y < groupPosition.y1) {
-        groupPosition.y1 = widgetPosition.y;
-      }
-
-      if (groupPositionWidth < widgetPositionWidth) {
-        groupPosition.x2 = widgetPositionWidth;
-      }
-
-      if (groupPositionHeight < widgetPositionHeight) {
-        groupPosition.y2 = widgetPositionHeight;
-      }
-    });
-
-    groupPosition.width = groupPosition.x2 - groupPosition.x1;
-    groupPosition.height = groupPosition.y2 - groupPosition.y1;
-
-    groupPosition.center = {
-      x: Math.ceil(groupPosition.x2 - groupPosition.width / 2),
-      y: Math.ceil(groupPosition.y2 - groupPosition.height / 2)
-    };
-
-    dispatch(
-      storiesSlice.actions.setSelectedGroup({
-        x: groupPosition.x1,
-        y: groupPosition.y1,
-        width: groupPosition.width,
-        height: groupPosition.height,
-        rotate: groupPosition.rotate,
-        center: groupPosition.center
-      })
-    );
+    // const widgetsInGroup = storyState?.widgets.filter((widget) =>
+    //   selectedWidgetIds.includes(widget.id)
+    // );
+    // if (!widgetsInGroup || widgetsInGroup.length < 2) {
+    //   dispatch(storiesSlice.actions.setSelectedGroup(null));
+    //   return;
+    // }
+    // const groupPosition = {
+    //   x1: widgetsInGroup[0].position.x,
+    //   y1: widgetsInGroup[0].position.y,
+    //   x2: widgetsInGroup[0].position.x + widgetsInGroup[0].position.realWidth,
+    //   y2: widgetsInGroup[0].position.y + widgetsInGroup[0].position.realHeight,
+    //   width: 0,
+    //   height: 0,
+    //   rotate: 0,
+    //   center: {
+    //     x: 0,
+    //     y: 0
+    //   }
+    // };
+    // widgetsInGroup.forEach((widget) => {
+    //   const widgetPosition = widget.position;
+    //   const widgetPositionWidth = widgetPosition.x + widgetPosition.realWidth;
+    //   const widgetPositionHeight = widgetPosition.y + widgetPosition.realHeight;
+    //   const groupPositionWidth = groupPosition.x1 + groupPosition.x2;
+    //   const groupPositionHeight = groupPosition.y1 + groupPosition.y2;
+    //   if (widgetPosition.x < groupPosition.x1) {
+    //     groupPosition.x1 = widgetPosition.x;
+    //   }
+    //   if (widgetPosition.y < groupPosition.y1) {
+    //     groupPosition.y1 = widgetPosition.y;
+    //   }
+    //   if (groupPositionWidth < widgetPositionWidth) {
+    //     groupPosition.x2 = widgetPositionWidth;
+    //   }
+    //   if (groupPositionHeight < widgetPositionHeight) {
+    //     groupPosition.y2 = widgetPositionHeight;
+    //   }
+    // });
+    // groupPosition.width = groupPosition.x2 - groupPosition.x1;
+    // groupPosition.height = groupPosition.y2 - groupPosition.y1;
+    // groupPosition.center = {
+    //   x: Math.ceil(groupPosition.x2 - groupPosition.width / 2),
+    //   y: Math.ceil(groupPosition.y2 - groupPosition.height / 2)
+    // };
+    // dispatch(
+    //   storiesSlice.actions.setSelectedGroup({
+    //     x: groupPosition.x1,
+    //     y: groupPosition.y1,
+    //     width: groupPosition.width,
+    //     height: groupPosition.height,
+    //     rotate: groupPosition.rotate,
+    //     center: groupPosition.center
+    //   })
+    // );
   }, [selectedWidgetIds, storyState]);
   // END SET GROUP POSITION
 
@@ -344,10 +334,6 @@ const StoryEditor: React.FC<StoryEditorProps> = ({ isAltPressed }) => {
     removeSelectedWidgetsId(item.id);
   };
 
-  const toggleContextMenu = (widgetId: string | null) => {
-    setContextWidgetIds(widgetId ? [widgetId] : []);
-  };
-
   const handleContextMenuRender = (menuElement: HTMLDivElement) => {
     contextMenuRef.current = menuElement;
   };
@@ -391,7 +377,9 @@ const StoryEditor: React.FC<StoryEditorProps> = ({ isAltPressed }) => {
 
           {!!selectedWidgets?.length && (
             <StoryEditorMoveable
+              groupPosition={widgetsGroupPosition}
               isAltPressed={isAltPressed}
+              scaleIndex={scale}
               widgets={selectedWidgets}
               onChange={handleWidgetChange}
               onMove={handleWidgetMove}
