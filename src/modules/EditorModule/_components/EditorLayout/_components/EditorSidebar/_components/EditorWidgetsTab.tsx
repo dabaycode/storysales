@@ -116,7 +116,6 @@ export const EditorWidgetsTab = () => {
             value: 50,
             text: t('editor.widgets.howAreYou')
           }}
-          onChange={() => undefined}
           onChangeParams={() => undefined}
         />
       </WidgetItem>

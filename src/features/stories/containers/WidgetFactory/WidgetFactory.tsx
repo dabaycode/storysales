@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import cn from 'classnames';
 import './WidgetFactory.scss';
 import { WidgetType } from '@features';

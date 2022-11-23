@@ -4,8 +4,17 @@
   --moveable-color: #ff00d0 !important;
   --bounds-color: #ff00d0 !important;
 
-  .moveable-line {
-    display: none;
+  .moveable-guideline {
+    --moveable-color: #EB5757 !important;
+    --bounds-color: #EB5757 !important;
+  }
+
+  .moveable-line.moveable-vertical.moveable-bold{
+    width: 1px !important;
+  }
+
+  .moveable-line.moveable-horizontal.moveable-bold{
+    height: 1px !important;
   }
 
   .moveable-direction {

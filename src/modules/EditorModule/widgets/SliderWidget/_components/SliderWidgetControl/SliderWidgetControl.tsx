@@ -12,7 +12,6 @@ type PropsType = {
   params: SliderWidgetParamsType;
   position?: WidgetPositionType;
   positionLimits?: WidgetPositionLimitsType;
-  onChange?(params: SliderWidgetParamsType): void;
 };
 
 const INIT_ELEMENT_STYLES = {
@@ -40,8 +39,7 @@ const INIT_ELEMENT_STYLES = {
 export const SliderWidgetControl = ({
   params: { emoji, color, text },
   position,
-  positionLimits,
-  onChange
+  positionLimits
 }: PropsType) => {
   const calculate = useCallback(
     (size) => {
