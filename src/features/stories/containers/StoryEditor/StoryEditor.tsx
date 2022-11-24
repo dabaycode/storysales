@@ -92,7 +92,6 @@ const StoryEditor: React.FC<StoryEditorProps> = ({ isAltPressed, isShiftPressed 
     selectedWidgetIds.includes(widget.id)
   );
 
-  const selectedWidget = selectedWidgets?.length === 1 ? selectedWidgets[0] : undefined;
   const storyChanged = useDebounce(storyState, 100);
 
   useEffect(() => {
@@ -169,61 +168,62 @@ const StoryEditor: React.FC<StoryEditorProps> = ({ isAltPressed, isShiftPressed 
   const handleKeyDown = useCallback(
     (event: KeyboardEvent) => {
       const isNotInput = checkIsNotInput(event);
+      const changeValue = isShiftPressed ? 10 : 1;
 
-      if (selectedWidget && isNotInput && ARROW_BUTTONS.includes(event.key)) {
-        let selectedWidgetPosition = selectedWidget.position;
+      if (selectedWidgets && isNotInput && ARROW_BUTTONS.includes(event.key)) {
         event.preventDefault();
 
-        const changeValue = isShiftPressed ? 10 : 1;
+        const newSelectedWidgets = selectedWidgets.map((currentWidget) => {
+          let selectedWidgetPosition = currentWidget.position;
 
-        switch (event.key) {
-          case 'ArrowUp':
+          if (event.key === 'ArrowUp') {
             selectedWidgetPosition = {
               ...selectedWidgetPosition,
               y: selectedWidgetPosition.y - changeValue
             };
-            break;
-          case 'ArrowDown':
+          } else if (event.key === 'ArrowDown') {
             selectedWidgetPosition = {
               ...selectedWidgetPosition,
               y: selectedWidgetPosition.y + changeValue
             };
-            break;
-          case 'ArrowLeft':
+          } else if (event.key === 'ArrowLeft') {
             selectedWidgetPosition = {
               ...selectedWidgetPosition,
               x: selectedWidgetPosition.x - changeValue
             };
-            break;
-          case 'ArrowRight':
+          } else if (event.key === 'ArrowRight') {
             selectedWidgetPosition = {
               ...selectedWidgetPosition,
               x: selectedWidgetPosition.x + changeValue
             };
-            break;
+          }
+
+          return {
+            ...currentWidget,
+            position: selectedWidgetPosition
+          };
+        });
+
+        const newWidgets = storyState?.widgets.map((widget) => {
+          const newWidget = newSelectedWidgets.find((item) => widget.id === item.id);
+          return newWidget ?? widget;
+        });
+
+        setStoryState((prevState) => {
+          if (prevState && newWidgets) {
+            return { ...prevState, widgets: newWidgets };
+          }
+          return null;
+        });
+
+        if (!isChanged) {
+          setIsChanged(true);
         }
 
-        const newWidget = {
-          ...selectedWidget,
-          position: selectedWidgetPosition
-        };
-
-        const newStory = {
-          ...selectedStory,
-          widgets: selectedStory.widgets.map((item) => {
-            if (item.id === newWidget.id) {
-              return newWidget;
-            }
-
-            return item;
-          })
-        };
-
         setIsLayerMoving(true);
-        dispatch(storiesSlice.actions.updateStory(newStory));
       }
     },
-    [selectedWidget, isShiftPressed]
+    [selectedWidgets, isShiftPressed]
   );
 
   const handleKeyUp = useCallback((event: KeyboardEvent) => {
