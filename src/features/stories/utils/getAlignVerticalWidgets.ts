@@ -1,5 +1,4 @@
-import { ElementVerticalAlign } from '../editorSettings/components';
-import { GroupPositionType, WidgetType } from '../types';
+import { ElementVerticalAlign, GroupPositionType, WidgetType } from '../types';
 import { getAlignVerticalPosition } from './getAlignVerticalPosition';
 
 export const getAlignVerticalWidgets = (

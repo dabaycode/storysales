@@ -1,5 +1,4 @@
-import { ElementHorizontalAlign } from '../editorSettings/components';
-import { GroupPositionType, WidgetType } from '../types';
+import { ElementHorizontalAlign, GroupPositionType, WidgetType } from '../types';
 
 export const getAlignHorizontalPosition = (
   align: ElementHorizontalAlign,
@@ -12,31 +11,19 @@ export const getAlignHorizontalPosition = (
     case ElementHorizontalAlign.LEFT:
       newPosition = {
         ...newPosition,
-        x: container.x,
-        center: {
-          ...newPosition.center,
-          x: container.x + Math.ceil(newPosition.realWidth / 2)
-        }
+        x: container.x
       };
       break;
     case ElementHorizontalAlign.CENTER:
       newPosition = {
         ...newPosition,
-        x: container.x + Math.ceil(container.width / 2) - Math.ceil(newPosition.realWidth / 2),
-        center: {
-          ...newPosition.center,
-          x: container.x + Math.ceil(container.width / 2)
-        }
+        x: container.x + Math.ceil(container.width / 2) - Math.ceil(newPosition.realWidth / 2)
       };
       break;
     case ElementHorizontalAlign.RIGHT:
       newPosition = {
         ...newPosition,
-        x: container.x + container.width - Math.ceil(newPosition.realWidth),
-        center: {
-          ...newPosition.center,
-          x: container.x + container.width - Math.ceil(newPosition.realWidth / 2)
-        }
+        x: container.x + container.width - Math.ceil(newPosition.realWidth)
       };
       break;
   }

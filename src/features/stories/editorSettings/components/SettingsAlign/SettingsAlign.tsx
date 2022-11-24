@@ -2,6 +2,7 @@
 import React from 'react';
 import block from 'bem-cn';
 import './SettingsAlign.scss';
+import { ElementHorizontalAlign, ElementVerticalAlign } from '@features/stories/types';
 import {
   IconElementAlignBottom,
   IconElementAlignCenterHorizontal,
@@ -12,18 +13,6 @@ import {
 } from '@components';
 
 const b = block('SettingsAlign');
-
-export enum ElementHorizontalAlign {
-  LEFT = 'LEFT',
-  RIGHT = 'RIGHT',
-  CENTER = 'CENTER'
-}
-
-export enum ElementVerticalAlign {
-  TOP = 'LEFT',
-  CENTER = 'CENTER',
-  BOTTOM = 'BOTTOM'
-}
 
 export type SettingAlignOnChangeType = {
   horizontal: ElementHorizontalAlign | null;
@@ -78,7 +67,7 @@ export const SettingsAlign: React.FC<SettingsAlignProps> = ({ onChange }) => {
       </button>
       <button
         className={b('button')}
-        onClick={() => handleChangeVertical(ElementVerticalAlign.CENTER)}
+        onClick={() => handleChangeVertical(ElementVerticalAlign.MIDDLE)}
       >
         <IconElementAlignCenterVertical className={b('icon').toString()} />
       </button>

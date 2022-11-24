@@ -9,8 +9,7 @@ interface StoryEditorSelectProps {
   container: HTMLDivElement | null;
   selectable: string;
   selectedStory?: Story;
-  onAdd(item: any): void;
-  onDelete(item: any): void;
+  onChange(ids: string[]): void;
 }
 
 const checkIsInsideContainer = (
@@ -65,9 +64,12 @@ const getXY = (
 };
 
 export const StoryEditorSelect: React.FC<StoryEditorSelectProps> = memo(
-  ({ container, selectable, selectedStory, onAdd, onDelete }) => {
+  ({ container, selectable, selectedStory, onChange }) => {
+    const [selected, setSelected] = useState<string[]>([]);
+
     const [isHidden, setIsHidden] = useState(true);
     const [isMousePressed, setIsMousePressed] = useState(false);
+    const [isFirst, setIsFirst] = useState(true);
 
     const initElPosition = {
       x1: 0,
@@ -165,29 +167,23 @@ export const StoryEditorSelect: React.FC<StoryEditorSelectProps> = memo(
       selectableItems?.forEach((item) => {
         const selectablePosition = item.getBoundingClientRect();
 
-        const isX1Y1Inside =
-          areaPosition.top > selectablePosition.top &&
-          areaPosition.top < selectablePosition.bottom &&
-          areaPosition.left > selectablePosition.left &&
-          areaPosition.left < selectablePosition.right;
+        const isFullCover =
+          areaPosition.right > selectablePosition.right &&
+          areaPosition.left < selectablePosition.left &&
+          areaPosition.top < selectablePosition.top &&
+          areaPosition.bottom > selectablePosition.bottom;
 
-        const isX2Y1Inside =
-          areaPosition.top > selectablePosition.top &&
-          areaPosition.top < selectablePosition.bottom &&
-          areaPosition.right > selectablePosition.left &&
+        const isVerticalInside =
+          areaPosition.top < selectablePosition.top &&
+          areaPosition.bottom > selectablePosition.bottom &&
+          areaPosition.left > selectablePosition.left &&
           areaPosition.right < selectablePosition.right;
 
-        const isX1Y2Inside =
-          areaPosition.bottom > selectablePosition.top &&
-          areaPosition.bottom < selectablePosition.bottom &&
-          areaPosition.left > selectablePosition.left &&
-          areaPosition.left < selectablePosition.right;
-
-        const isX2Y2Inside =
-          areaPosition.bottom > selectablePosition.top &&
-          areaPosition.bottom < selectablePosition.bottom &&
-          areaPosition.right > selectablePosition.left &&
-          areaPosition.right < selectablePosition.right;
+        const isHorisontalInside =
+          areaPosition.left < selectablePosition.left &&
+          areaPosition.right > selectablePosition.right &&
+          areaPosition.top > selectablePosition.top &&
+          areaPosition.bottom < selectablePosition.bottom;
 
         const isLeftInside =
           areaPosition.left < selectablePosition.left &&
@@ -217,41 +213,49 @@ export const StoryEditorSelect: React.FC<StoryEditorSelectProps> = memo(
           areaPosition.top < selectablePosition.bottom &&
           areaPosition.bottom > selectablePosition.bottom;
 
-        const isVerticalInside =
-          areaPosition.top < selectablePosition.top &&
-          areaPosition.bottom > selectablePosition.bottom &&
+        const isX1Y1Inside =
+          areaPosition.top > selectablePosition.top &&
+          areaPosition.top < selectablePosition.bottom &&
           areaPosition.left > selectablePosition.left &&
+          areaPosition.left < selectablePosition.right;
+
+        const isX2Y1Inside =
+          areaPosition.top > selectablePosition.top &&
+          areaPosition.top < selectablePosition.bottom &&
+          areaPosition.right > selectablePosition.left &&
           areaPosition.right < selectablePosition.right;
 
-        const isHorisontalInside =
-          areaPosition.left < selectablePosition.left &&
-          areaPosition.right > selectablePosition.right &&
-          areaPosition.top > selectablePosition.top &&
-          areaPosition.bottom < selectablePosition.bottom;
+        const isX1Y2Inside =
+          areaPosition.bottom > selectablePosition.top &&
+          areaPosition.bottom < selectablePosition.bottom &&
+          areaPosition.left > selectablePosition.left &&
+          areaPosition.left < selectablePosition.right;
 
-        const isFullCover =
-          areaPosition.right > selectablePosition.right &&
-          areaPosition.left < selectablePosition.left &&
-          areaPosition.top < selectablePosition.top &&
-          areaPosition.bottom > selectablePosition.bottom;
+        const isX2Y2Inside =
+          areaPosition.bottom > selectablePosition.top &&
+          areaPosition.bottom < selectablePosition.bottom &&
+          areaPosition.right > selectablePosition.left &&
+          areaPosition.right < selectablePosition.right;
 
         if (
-          !(isX1Y1Inside && isX2Y1Inside && isX1Y2Inside && isX2Y2Inside) &&
-          (isLeftInside ||
+          (isFullCover ||
+            isVerticalInside ||
+            isHorisontalInside ||
+            isLeftInside ||
             isRightInside ||
             isTopInside ||
             isBottomInside ||
             isX1Y1Inside ||
             isX2Y1Inside ||
             isX1Y2Inside ||
-            isX2Y2Inside ||
-            isVerticalInside ||
-            isHorisontalInside ||
-            isFullCover)
+            isX2Y2Inside) &&
+          !(isX1Y1Inside && isX2Y1Inside && isX1Y2Inside && isX2Y2Inside)
         ) {
-          onAdd(item);
+          if (!selected.some((currentId) => currentId === item.id)) {
+            setSelected((prevState) => [item.id, ...prevState]);
+          }
         } else if (areaPosition.width && areaPosition.height) {
-          onDelete(item);
+          setSelected((prevState) => prevState.filter((currentId) => currentId !== item.id));
         }
 
         setElPosition(initElPosition);
@@ -262,10 +266,16 @@ export const StoryEditorSelect: React.FC<StoryEditorSelectProps> = memo(
       areaPosition.right,
       areaPosition.top,
       container,
-      onAdd,
-      onDelete,
       selectable
     ]);
+
+    useEffect(() => {
+      if (!isFirst) {
+        onChange(selected);
+      } else {
+        setIsFirst(false);
+      }
+    }, [selected]);
 
     useEffect(() => {
       if (container) {

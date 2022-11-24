@@ -4,7 +4,15 @@ import { StoryStatus, informSlice, COPY_WIDGET_DEVIATION, makeNewWidgetFromExist
 import { BackgroundType } from '@modules';
 import { RootState } from '@store';
 import i18n from '../../i18n/i18n';
-import { StoriesState, Story, BackgroundBlob, WidgetType, GroupPositionType } from './types';
+import {
+  StoriesState,
+  Story,
+  BackgroundBlob,
+  WidgetType,
+  GroupPositionType,
+  ElementHorizontalAlign,
+  ElementVerticalAlign
+} from './types';
 
 const initialState: StoriesState = {
   stories: {},
@@ -305,6 +313,17 @@ export const storiesSlice = createSlice({
     },
     setSelectedGroup(state, action: PayloadAction<GroupPositionType | null>) {
       state.editor.group = action.payload;
+    },
+    setSelectedGroupAlign(
+      state,
+      action: PayloadAction<ElementHorizontalAlign | ElementVerticalAlign | null>
+    ) {
+      if (state.editor.group) {
+        state.editor.group = {
+          ...state.editor.group,
+          lastAlign: action.payload
+        };
+      }
     },
     addSelectedStoryWidgetId(state, action: PayloadAction<string>) {
       state.editor.selectedWidgetIds = [...state.editor.selectedWidgetIds, action.payload];

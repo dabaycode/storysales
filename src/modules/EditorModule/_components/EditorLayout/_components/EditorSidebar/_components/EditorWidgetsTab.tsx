@@ -64,18 +64,6 @@ export const EditorWidgetsTab = () => {
             rotate: 0,
             x: getScalableValue(DEFAULT_WIDGET_PARAMS.x),
             y: getScalableValue(DEFAULT_WIDGET_PARAMS.y),
-            center: {
-              x: getScalableValue(
-                position.x
-                  ? (position.x + (position.realWidth ?? 0)) / 2
-                  : (DEFAULT_WIDGET_PARAMS.x + DEFAULT_WIDGET_PARAMS.width) / 2
-              ),
-              y: getScalableValue(
-                position.y
-                  ? (position.y + (position.realHeight ?? 0)) / 2
-                  : (DEFAULT_WIDGET_PARAMS.y + DEFAULT_WIDGET_PARAMS.height) / 2
-              )
-            },
             width: getScalableValue(DEFAULT_WIDGET_PARAMS.width),
             height: getScalableValue(DEFAULT_WIDGET_PARAMS.height),
             realWidth: getScalableValue(DEFAULT_WIDGET_PARAMS.width),
@@ -116,7 +104,6 @@ export const EditorWidgetsTab = () => {
             value: 50,
             text: t('editor.widgets.howAreYou')
           }}
-          onChange={() => undefined}
           onChangeParams={() => undefined}
         />
       </WidgetItem>

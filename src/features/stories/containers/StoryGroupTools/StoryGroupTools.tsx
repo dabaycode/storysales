@@ -33,12 +33,16 @@ export const StoryGroupTools: React.FC = () => {
       newWidgets.forEach((widget) => {
         dispatch(storiesSlice.actions.updateStoryWidget({ widgetId: widget.id, widget }));
       });
+
+      dispatch(storiesSlice.actions.setSelectedGroupAlign(params.horizontal));
     } else if (params.vertical && groupPosition) {
       const newWidgets = getAlignVerticalWidgets(params.vertical, widgets, groupPosition);
 
       newWidgets.forEach((widget) => {
         dispatch(storiesSlice.actions.updateStoryWidget({ widgetId: widget.id, widget }));
       });
+
+      dispatch(storiesSlice.actions.setSelectedGroupAlign(params.vertical));
     }
   };
 
