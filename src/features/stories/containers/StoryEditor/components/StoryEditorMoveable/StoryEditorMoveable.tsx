@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import block from 'bem-cn';
-import { SCALE_INDEX, STORY_CENTER, STORY_HEIGHT, STORY_WIDTH } from '@features/consts';
+import { SCALE_INDEX, STORY_HEIGHT, STORY_WIDTH } from '@features/consts';
 import { GroupPositionType, storiesSlice, WidgetType } from '@features';
 import { getWidgetPositionLimits } from '@features/stories/consts';
 import Moveable, {
@@ -9,8 +9,6 @@ import Moveable, {
   OnDragEnd,
   OnDragGroup,
   OnDragGroupEnd,
-  OnDragGroupStart,
-  OnDragStart,
   OnResize,
   OnResizeEnd,
   OnResizeStart,
@@ -37,7 +35,7 @@ const RENDER_DIRECTIONS = ['nw', 'n', 'ne', 'w', 'e', 'sw', 's', 'se'];
 const CENTER_AREA_GAP = 50;
 
 export const StoryEditorMoveable: React.FC<StoryEditorMoveableProps> = (props) => {
-  const { widgets, isAltPressed, container, onChangeWidget, onChangeGroup, onMove } = props;
+  const { widgets, groupPosition, container, onChangeWidget, onChangeGroup, onMove } = props;
 
   const { position, content } = widgets[0];
 
@@ -131,10 +129,7 @@ export const StoryEditorMoveable: React.FC<StoryEditorMoveableProps> = (props) =
       width: Math.ceil(e.moveable.state.width),
       height: Math.ceil(e.moveable.state.height),
       rotate: 0,
-      center: {
-        x: 0,
-        y: 0
-      }
+      lastAlign: groupPosition?.lastAlign
     });
 
     e.events.forEach((widgetEvent: OnDragEnd) => {
@@ -262,31 +257,13 @@ export const StoryEditorMoveable: React.FC<StoryEditorMoveableProps> = (props) =
 
   useEffect(() => {
     if (moveableRef.current) {
-      moveableRef.current.moveable.updateTarget();
+      moveableRef.current.moveable.updateRect();
     }
-  }, [position, content.params]);
+  }, [widgets]);
 
   const [targets, setTargets] = useState<any>([]);
 
   const isGroupMode = targets.length > 1;
-
-  useEffect(() => {
-    if (moveableRef.current && isGroupMode) {
-      const rect = moveableRef.current.moveable.getRect();
-
-      onChangeGroup({
-        x: Math.ceil(rect.left),
-        y: Math.ceil(rect.top),
-        width: Math.ceil(rect.width),
-        height: Math.ceil(rect.height),
-        rotate: 0,
-        center: {
-          x: 0,
-          y: 0
-        }
-      });
-    }
-  }, [isGroupMode]);
 
   useEffect(() => {
     setTargets(document.querySelectorAll(widgets.map((item) => `#${item.id}`).join(', ')));

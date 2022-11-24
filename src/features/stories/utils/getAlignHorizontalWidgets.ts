@@ -1,5 +1,4 @@
-import { ElementHorizontalAlign } from '../editorSettings/components';
-import { GroupPositionType, WidgetType } from '../types';
+import { ElementHorizontalAlign, GroupPositionType, WidgetType } from '../types';
 import { getAlignHorizontalPosition } from './getAlignHorizontalPosition';
 
 export const getAlignHorizontalWidgets = (

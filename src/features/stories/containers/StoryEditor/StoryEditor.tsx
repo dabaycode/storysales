@@ -4,15 +4,7 @@ import { useSelector } from 'react-redux';
 import { RootState, useAppDispatch } from '@store';
 import { renderBackgroundStyles } from '@modules/EditorModule/utils';
 import { StoryVideoBackground } from '@features/stories/components';
-import {
-  checkIsNotInput,
-  chekIsStoryObject,
-  getStoryObject,
-  GroupPositionType,
-  Story,
-  WidgetType
-} from '@features';
-import _ from 'lodash';
+import { checkIsNotInput, getStoryObject, GroupPositionType, Story, WidgetType } from '@features';
 import { useCardScale, useDebounce } from '@hooks';
 import StoryObjectComponent from '../WidgetFactory/WidgetFactory';
 import { storiesSlice } from '../../storiesSlice';
@@ -24,12 +16,12 @@ import { WidgetContextMenu } from './components/WidgetContextMenu';
 const b = block('StoryEditor');
 interface StoryEditorProps {
   isAltPressed?: boolean;
+  isShiftPressed?: boolean;
 }
 
-const RIGHT_MOUSE_BUTTON_CODE = 2;
 const ARROW_BUTTONS = ['ArrowUp', 'ArrowDown', 'ArrowRight', 'ArrowLeft'];
 
-const StoryEditor: React.FC<StoryEditorProps> = ({ isAltPressed }) => {
+const StoryEditor: React.FC<StoryEditorProps> = ({ isAltPressed, isShiftPressed }) => {
   const dispatch = useAppDispatch();
   const selectedStoryId =
     useSelector(({ stories }: RootState) => stories.editor.selectedStoryId) ?? '';
@@ -117,6 +109,63 @@ const StoryEditor: React.FC<StoryEditorProps> = ({ isAltPressed }) => {
     dispatch(storiesSlice.actions.setSelectedGroup(groupState));
   }, [groupState]);
 
+  // START SET GROUP POSITION
+  useEffect(() => {
+    const widgetsInGroup = storyState?.widgets.filter((widget) =>
+      selectedWidgetIds.includes(widget.id)
+    );
+
+    if (!widgetsInGroup || widgetsInGroup.length < 2) {
+      dispatch(storiesSlice.actions.setSelectedGroup(null));
+      return;
+    }
+
+    const groupPosition = {
+      x1: widgetsInGroup[0].position.x,
+      y1: widgetsInGroup[0].position.y,
+      x2: widgetsInGroup[0].position.x + widgetsInGroup[0].position.realWidth,
+      y2: widgetsInGroup[0].position.y + widgetsInGroup[0].position.realHeight,
+      width: 0,
+      height: 0,
+      rotate: 0,
+      center: {
+        x: 0,
+        y: 0
+      }
+    };
+    widgetsInGroup.forEach((widget) => {
+      const widgetPosition = widget.position;
+      const widgetPositionWidth = widgetPosition.x + widgetPosition.realWidth;
+      const widgetPositionHeight = widgetPosition.y + widgetPosition.realHeight;
+      const groupPositionWidth = groupPosition.x1 + (groupPosition.x2 - groupPosition.x1);
+      const groupPositionHeight = groupPosition.y1 + (groupPosition.y2 - groupPosition.y1);
+      if (widgetPosition.x < groupPosition.x1) {
+        groupPosition.x1 = widgetPosition.x;
+      }
+      if (widgetPosition.y < groupPosition.y1) {
+        groupPosition.y1 = widgetPosition.y;
+      }
+      if (groupPositionWidth < widgetPositionWidth) {
+        groupPosition.x2 = widgetPositionWidth;
+      }
+      if (groupPositionHeight < widgetPositionHeight) {
+        groupPosition.y2 = widgetPositionHeight;
+      }
+    });
+    groupPosition.width = groupPosition.x2 - groupPosition.x1;
+    groupPosition.height = groupPosition.y2 - groupPosition.y1;
+
+    setGroupState({
+      x: groupPosition.x1,
+      y: groupPosition.y1,
+      width: groupPosition.width,
+      height: groupPosition.height,
+      rotate: groupPosition.rotate,
+      lastAlign: widgetsGroupPosition?.lastAlign
+    });
+  }, [selectedWidgetIds, storyState?.widgets]);
+  // END SET GROUP POSITION
+
   const handleKeyDown = useCallback(
     (event: KeyboardEvent) => {
       const isNotInput = checkIsNotInput(event);
@@ -124,45 +173,32 @@ const StoryEditor: React.FC<StoryEditorProps> = ({ isAltPressed }) => {
       if (selectedWidget && isNotInput && ARROW_BUTTONS.includes(event.key)) {
         let selectedWidgetPosition = selectedWidget.position;
         event.preventDefault();
+
+        const changeValue = isShiftPressed ? 10 : 1;
+
         switch (event.key) {
           case 'ArrowUp':
             selectedWidgetPosition = {
               ...selectedWidgetPosition,
-              y: selectedWidgetPosition.y - 1,
-              center: {
-                ...selectedWidgetPosition.center,
-                y: selectedWidgetPosition.center.y - 1
-              }
+              y: selectedWidgetPosition.y - changeValue
             };
             break;
           case 'ArrowDown':
             selectedWidgetPosition = {
               ...selectedWidgetPosition,
-              y: selectedWidgetPosition.y + 1,
-              center: {
-                ...selectedWidgetPosition.center,
-                y: selectedWidgetPosition.center.y + 1
-              }
+              y: selectedWidgetPosition.y + changeValue
             };
             break;
           case 'ArrowLeft':
             selectedWidgetPosition = {
               ...selectedWidgetPosition,
-              x: selectedWidgetPosition.x - 1,
-              center: {
-                ...selectedWidgetPosition.center,
-                x: selectedWidgetPosition.center.x - 1
-              }
+              x: selectedWidgetPosition.x - changeValue
             };
             break;
           case 'ArrowRight':
             selectedWidgetPosition = {
               ...selectedWidgetPosition,
-              x: selectedWidgetPosition.x + 1,
-              center: {
-                ...selectedWidgetPosition.center,
-                x: selectedWidgetPosition.center.x + 1
-              }
+              x: selectedWidgetPosition.x + changeValue
             };
             break;
         }
@@ -187,7 +223,7 @@ const StoryEditor: React.FC<StoryEditorProps> = ({ isAltPressed }) => {
         dispatch(storiesSlice.actions.updateStory(newStory));
       }
     },
-    [selectedWidget]
+    [selectedWidget, isShiftPressed]
   );
 
   const handleKeyUp = useCallback((event: KeyboardEvent) => {
@@ -210,51 +246,43 @@ const StoryEditor: React.FC<StoryEditorProps> = ({ isAltPressed }) => {
     };
   }, [handleKeyUp]);
 
-  const addSelectedWidgetsId = (id: string) => {
-    dispatch(storiesSlice.actions.addSelectedStoryWidgetId(id));
-  };
-
-  const removeSelectedWidgetsId = (id: string) => {
-    dispatch(storiesSlice.actions.deleteSelectedStoryWidgetId(id));
-  };
-
   const handleMouseDown = (e: any) => {
     const storyObject = getStoryObject(e.target);
 
-    if (e.button === RIGHT_MOUSE_BUTTON_CODE) {
-      if (storyObject) {
-        dispatch(storiesSlice.actions.setSelectedStoryWidgetIds([storyObject.id]));
-        setContextWidgetIds([storyObject.id]);
-      } else if (e.target?.className.includes('moveable-area')) {
-        setContextWidgetIds(selectedWidgetIds);
-      }
-    } else if (e.target !== contextMenuRef.current) {
-      if (storyObject) {
+    if (storyObject) {
+      if (isShiftPressed) {
+        dispatch(storiesSlice.actions.addSelectedStoryWidgetId(storyObject.id));
+      } else {
         dispatch(storiesSlice.actions.setSelectedStoryWidgetIds([storyObject.id]));
       }
+    } else if (e.target?.className.includes('moveable-area')) {
+      setIsLayerMoving(true);
+    } else {
+      dispatch(storiesSlice.actions.setSelectedStoryWidgetIds([]));
+    }
 
+    if (e.target !== contextMenuRef.current) {
       setContextWidgetIds([]);
     }
   };
 
-  const handleMouseUp = (e: any) => {
-    if (
-      e.button !== RIGHT_MOUSE_BUTTON_CODE &&
-      !chekIsStoryObject(e.target) &&
-      !e.target.className.includes('moveable-area') &&
-      e.target !== contextMenuRef.current
-    ) {
-      // dispatch(storiesSlice.actions.setSelectedStoryWidgetIds([]));
-      setIsLayerMoving(false);
+  const handleOpenContextMenu = (e: any) => {
+    e.preventDefault();
+    const storyObject = getStoryObject(e.target);
+
+    if (storyObject) {
+      setContextWidgetIds([storyObject.id]);
+    } else if (e.target?.className.includes('moveable-area')) {
+      setContextWidgetIds(selectedWidgetIds);
     }
   };
 
-  const handleAdd = (item: any) => {
-    addSelectedWidgetsId(item.id);
+  const handleMouseUp = (e: any) => {
+    setIsLayerMoving(false);
   };
 
-  const handleDelete = (item: any) => {
-    removeSelectedWidgetsId(item.id);
+  const handleSelectChange = (ids: string[]) => {
+    dispatch(storiesSlice.actions.setSelectedStoryWidgetIds(ids));
   };
 
   const handleContextMenuRender = (menuElement: HTMLDivElement) => {
@@ -270,9 +298,7 @@ const StoryEditor: React.FC<StoryEditorProps> = ({ isAltPressed }) => {
           background: renderBackgroundStyles(storyState?.background),
           transform: `scale(${scale})`
         }}
-        onContextMenu={(e: React.MouseEvent) => {
-          e.preventDefault();
-        }}
+        onContextMenu={handleOpenContextMenu}
         onMouseDown={handleMouseDown}
         onMouseUp={handleMouseUp}
       >
@@ -301,7 +327,7 @@ const StoryEditor: React.FC<StoryEditorProps> = ({ isAltPressed }) => {
           {!!selectedWidgets?.length && (
             <StoryEditorMoveable
               container={storyEditorRef.current}
-              groupPosition={groupState}
+              groupPosition={widgetsGroupPosition}
               isAltPressed={isAltPressed}
               scaleIndex={scale}
               widgets={selectedWidgets}
@@ -329,8 +355,7 @@ const StoryEditor: React.FC<StoryEditorProps> = ({ isAltPressed }) => {
           container={storyEditorRef.current}
           selectable=".storyObjectComponent"
           selectedStory={selectedStory}
-          onAdd={handleAdd}
-          onDelete={handleDelete}
+          onChange={handleSelectChange}
         />
       )}
 

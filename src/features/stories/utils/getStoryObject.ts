@@ -3,7 +3,7 @@ export const getStoryObject = (elem: any) => {
   while (elem.parentNode && elem.parentNode.nodeName.toLowerCase() !== 'body') {
     elem = elem.parentNode;
 
-    if (elem?.className?.includes('storyObjectComponent')) {
+    if (elem?.className?.length && elem?.className?.includes('storyObjectComponent')) {
       objectElement = elem;
       break;
     }

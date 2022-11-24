@@ -1,3 +1,4 @@
+/* eslint-disable no-shadow */
 import {
   ChooseAnswerParamsType,
   EllipseWidgetParamsType,
@@ -23,7 +24,6 @@ export type BackgroundBlob = { type: 'image' | 'video'; value: Blob };
 export type BackgroundType = GradientValue | ColorValue | BackgrounValue;
 export type BorderType = GradientValue | ColorValue;
 
-// eslint-disable-next-line no-shadow
 export enum StoryObjectType {
   RECTANGLE = 'rectangle',
   ELLIPSE = 'ellipse',
@@ -38,12 +38,22 @@ export enum StoryObjectType {
   CHOOSE_ANSWER = 'choose_answer',
   GIPHY = 'giphy'
 }
-
-// eslint-disable-next-line no-shadow
 export enum StoryStatus {
   DRAFT = 'draft',
   ACTIVE = 'active',
   INACTIVE = 'inactive'
+}
+
+export enum ElementHorizontalAlign {
+  LEFT = 'LEFT',
+  RIGHT = 'RIGHT',
+  CENTER = 'CENTER'
+}
+
+export enum ElementVerticalAlign {
+  TOP = 'LEFT',
+  MIDDLE = 'MIDDLE',
+  BOTTOM = 'BOTTOM'
 }
 
 export interface RectangleState {
@@ -128,21 +138,14 @@ export interface GroupPositionType {
   y: number;
   width: number;
   height: number;
-  center: {
-    x: number;
-    y: number;
-  };
   rotate: number;
+  lastAlign?: ElementHorizontalAlign | ElementVerticalAlign | null;
 }
 
 export interface WidgetPositionType {
   x: number;
   y: number;
   zIndex: number;
-  center: {
-    x: number;
-    y: number;
-  };
   origin?: {
     x: number;
     y: number;

@@ -68,8 +68,10 @@ export const EditorStories: React.FC = () => {
     (event: KeyboardEvent) => {
       if (event.keyCode === CMD_KEY_CODE || event.keyCode === CONTROL_KEY_CODE) {
         setKeyPressed('CONTROL');
-      } else if (event.code.includes('Alt')) {
+      } else if (event.key === 'Alt') {
         setKeyPressed('ALT');
+      } else if (event.key === 'Shift') {
+        setKeyPressed('SHIFT');
       }
 
       const activeElement = document.activeElement?.tagName;
@@ -107,7 +109,8 @@ export const EditorStories: React.FC = () => {
     if (
       event.keyCode === CMD_KEY_CODE ||
       event.keyCode === CONTROL_KEY_CODE ||
-      event.code.includes('Alt')
+      event.key === 'Alt' ||
+      event.key === 'Shift'
     ) {
       setKeyPressed(null);
     }
@@ -161,7 +164,10 @@ export const EditorStories: React.FC = () => {
             }}
           >
             <ErrorBoundary FallbackComponent={StoryRenderingFallback}>
-              <StoryEditor isAltPressed={keyPressed === 'ALT'} />
+              <StoryEditor
+                isAltPressed={keyPressed === 'ALT'}
+                isShiftPressed={keyPressed === 'SHIFT'}
+              />
             </ErrorBoundary>
             {story.storyData[currentLocale].is_hidden && !onDefaultLocale && (
               <StoryHiddenMessage selected />

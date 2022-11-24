@@ -15,10 +15,6 @@ export const makeNewWidgetFromExist = (
       x: widget.position.x + copyDeviation,
       y: widget.position.y + copyDeviation
     },
-    center: {
-      x: widget.position.center.x + copyDeviation,
-      y: widget.position.center.y + copyDeviation
-    },
     x: widget.position.x + copyDeviation,
     y: widget.position.y + copyDeviation
   },
