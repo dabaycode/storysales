@@ -5,6 +5,8 @@ import { WidgetOutline } from './WidgetOutline';
 import { WidgetLineDotted } from './WidgetLineDotted';
 
 interface WidgetLinesProps {
+  hoveredWidgetId: string | undefined;
+  selectedWidgetId: string;
   selectedPosition: WidgetPositionType;
   hoveredPosition?: WidgetPositionType;
 }
@@ -57,7 +59,18 @@ const getHeight = (position?: WidgetPositionType) => {
   return 0;
 };
 
-export const WidgetLines: React.FC<WidgetLinesProps> = ({ selectedPosition, hoveredPosition }) => {
+export const WidgetLines: React.FC<WidgetLinesProps> = ({
+  selectedWidgetId,
+  hoveredWidgetId,
+  selectedPosition,
+  hoveredPosition
+}) => {
+  const selectedWidget = document.querySelector(`#${selectedWidgetId}`);
+  const hoveredWidget = hoveredWidgetId ? document.querySelector(`#${hoveredWidgetId}`) : undefined;
+
+  // console.log(selectedPosition);
+  // console.log(selectedWidget?.getBoundingClientRect());
+
   const defaultState = {
     top: {
       top: 0,

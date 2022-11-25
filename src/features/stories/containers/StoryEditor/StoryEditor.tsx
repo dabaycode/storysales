@@ -18,9 +18,6 @@ interface StoryEditorProps {
   isAltPressed?: boolean;
   isShiftPressed?: boolean;
 }
-
-const ARROW_BUTTONS = ['ArrowUp', 'ArrowDown', 'ArrowRight', 'ArrowLeft'];
-
 const StoryEditor: React.FC<StoryEditorProps> = ({ isAltPressed, isShiftPressed }) => {
   const dispatch = useAppDispatch();
   const selectedStoryId =
@@ -93,6 +90,7 @@ const StoryEditor: React.FC<StoryEditorProps> = ({ isAltPressed, isShiftPressed 
   );
 
   const storyChanged = useDebounce(storyState, 100);
+  const groupChanged = useDebounce(groupState, 100);
 
   useEffect(() => {
     setStoryState(selectedStory);
@@ -105,8 +103,8 @@ const StoryEditor: React.FC<StoryEditorProps> = ({ isAltPressed, isShiftPressed 
   }, [storyChanged, isChanged]);
 
   useEffect(() => {
-    dispatch(storiesSlice.actions.setSelectedGroup(groupState));
-  }, [groupState]);
+    dispatch(storiesSlice.actions.setSelectedGroup(groupChanged));
+  }, [groupChanged]);
 
   // START SET GROUP POSITION
   useEffect(() => {
@@ -164,87 +162,6 @@ const StoryEditor: React.FC<StoryEditorProps> = ({ isAltPressed, isShiftPressed 
     });
   }, [selectedWidgetIds, storyState?.widgets]);
   // END SET GROUP POSITION
-
-  const handleKeyDown = useCallback(
-    (event: KeyboardEvent) => {
-      const isNotInput = checkIsNotInput(event);
-      const changeValue = isShiftPressed ? 10 : 1;
-
-      if (selectedWidgets && isNotInput && ARROW_BUTTONS.includes(event.key)) {
-        event.preventDefault();
-
-        const newSelectedWidgets = selectedWidgets.map((currentWidget) => {
-          let selectedWidgetPosition = currentWidget.position;
-
-          if (event.key === 'ArrowUp') {
-            selectedWidgetPosition = {
-              ...selectedWidgetPosition,
-              y: selectedWidgetPosition.y - changeValue
-            };
-          } else if (event.key === 'ArrowDown') {
-            selectedWidgetPosition = {
-              ...selectedWidgetPosition,
-              y: selectedWidgetPosition.y + changeValue
-            };
-          } else if (event.key === 'ArrowLeft') {
-            selectedWidgetPosition = {
-              ...selectedWidgetPosition,
-              x: selectedWidgetPosition.x - changeValue
-            };
-          } else if (event.key === 'ArrowRight') {
-            selectedWidgetPosition = {
-              ...selectedWidgetPosition,
-              x: selectedWidgetPosition.x + changeValue
-            };
-          }
-
-          return {
-            ...currentWidget,
-            position: selectedWidgetPosition
-          };
-        });
-
-        const newWidgets = storyState?.widgets.map((widget) => {
-          const newWidget = newSelectedWidgets.find((item) => widget.id === item.id);
-          return newWidget ?? widget;
-        });
-
-        setStoryState((prevState) => {
-          if (prevState && newWidgets) {
-            return { ...prevState, widgets: newWidgets };
-          }
-          return null;
-        });
-
-        if (!isChanged) {
-          setIsChanged(true);
-        }
-
-        setIsLayerMoving(true);
-      }
-    },
-    [selectedWidgets, isShiftPressed]
-  );
-
-  const handleKeyUp = useCallback((event: KeyboardEvent) => {
-    if (ARROW_BUTTONS.includes(event.key)) {
-      setIsLayerMoving(false);
-    }
-  }, []);
-
-  useEffect(() => {
-    document.addEventListener('keydown', handleKeyDown);
-    return () => {
-      document.removeEventListener('keydown', handleKeyDown);
-    };
-  }, [handleKeyDown]);
-
-  useEffect(() => {
-    document.addEventListener('keyup', handleKeyUp);
-    return () => {
-      document.removeEventListener('keyup', handleKeyUp);
-    };
-  }, [handleKeyUp]);
 
   const handleMouseDown = (e: any) => {
     const storyObject = getStoryObject(e.target);
@@ -329,7 +246,9 @@ const StoryEditor: React.FC<StoryEditorProps> = ({ isAltPressed, isShiftPressed 
               container={storyEditorRef.current}
               groupPosition={widgetsGroupPosition}
               isAltPressed={isAltPressed}
+              isShiftPressed={isShiftPressed}
               scaleIndex={scale}
+              widgetIds={selectedWidgetIds}
               widgets={selectedWidgets}
               onChangeGroup={handleGroupChange}
               onChangeWidget={handleWidgetChange}

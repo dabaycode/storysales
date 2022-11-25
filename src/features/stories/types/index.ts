@@ -146,7 +146,7 @@ export interface WidgetPositionType {
   x: number;
   y: number;
   zIndex: number;
-  origin?: {
+  origin: {
     x: number;
     y: number;
     width: number;

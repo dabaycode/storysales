@@ -1,7 +1,7 @@
-import React, { useCallback, useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import block from 'bem-cn';
 import { SCALE_INDEX, STORY_HEIGHT, STORY_WIDTH } from '@features/consts';
-import { GroupPositionType, storiesSlice, WidgetType } from '@features';
+import { checkIsNotInput, GroupPositionType, storiesSlice, WidgetType } from '@features';
 import { getWidgetPositionLimits } from '@features/stories/consts';
 import Moveable, {
   OnClickGroup,
@@ -21,9 +21,11 @@ import { useAppDispatch } from '@store';
 const b = block('StoryEditorMoveable');
 
 interface StoryEditorMoveableProps {
+  widgetIds: string[];
   widgets: WidgetType[];
   groupPosition: GroupPositionType | null;
   isAltPressed?: boolean;
+  isShiftPressed?: boolean;
   scaleIndex?: number;
   container: HTMLDivElement | null;
   onChangeGroup(payload: GroupPositionType): void;
@@ -33,14 +35,24 @@ interface StoryEditorMoveableProps {
 
 const RENDER_DIRECTIONS = ['nw', 'n', 'ne', 'w', 'e', 'sw', 's', 'se'];
 const CENTER_AREA_GAP = 50;
+const ARROW_BUTTONS = ['ArrowUp', 'ArrowDown', 'ArrowRight', 'ArrowLeft'];
 
 export const StoryEditorMoveable: React.FC<StoryEditorMoveableProps> = (props) => {
-  const { widgets, groupPosition, container, onChangeWidget, onChangeGroup, onMove } = props;
+  const {
+    widgets,
+    widgetIds,
+    isShiftPressed,
+    groupPosition,
+    container,
+    onChangeWidget,
+    onChangeGroup,
+    onMove
+  } = props;
 
   const { position, content } = widgets[0];
 
   const positionLimits = getWidgetPositionLimits(content.type);
-  const moveableRef = React.useRef<Moveable>(null);
+  const moveableRef = useRef<Moveable>(null);
 
   const [isResizing, setIsResizing] = useState(false);
   const dispatch = useAppDispatch();
@@ -255,19 +267,99 @@ export const StoryEditorMoveable: React.FC<StoryEditorMoveableProps> = (props) =
     e.target.style.transform = e.transform;
   };
 
+  const [targets, setTargets] = useState<any>([]);
+
   useEffect(() => {
     if (moveableRef.current) {
       moveableRef.current.moveable.updateRect();
     }
   }, [widgets]);
 
-  const [targets, setTargets] = useState<any>([]);
-
   const isGroupMode = targets.length > 1;
 
   useEffect(() => {
-    setTargets(document.querySelectorAll(widgets.map((item) => `#${item.id}`).join(', ')));
-  }, [widgets]);
+    setTargets(document.querySelectorAll(widgetIds.map((item) => `#${item}`).join(', ')));
+  }, [widgetIds]);
+
+  const handleKeyDown = useCallback(
+    (event: KeyboardEvent) => {
+      const isNotInput = checkIsNotInput(event);
+      const changeValue = isShiftPressed ? 10 : 1;
+
+      if (widgets && isNotInput && ARROW_BUTTONS.includes(event.key)) {
+        event.preventDefault();
+        onMove(true);
+
+        widgets.forEach((currentWidget) => {
+          let selectedWidgetPosition = currentWidget.position;
+
+          if (event.key === 'ArrowUp') {
+            selectedWidgetPosition = {
+              ...selectedWidgetPosition,
+              y: selectedWidgetPosition.y - changeValue,
+              origin: {
+                ...selectedWidgetPosition.origin,
+                y: selectedWidgetPosition.origin.y - changeValue
+              }
+            };
+          } else if (event.key === 'ArrowDown') {
+            selectedWidgetPosition = {
+              ...selectedWidgetPosition,
+              y: selectedWidgetPosition.y + changeValue,
+              origin: {
+                ...selectedWidgetPosition.origin,
+                y: selectedWidgetPosition.origin.y + changeValue
+              }
+            };
+          } else if (event.key === 'ArrowLeft') {
+            selectedWidgetPosition = {
+              ...selectedWidgetPosition,
+              x: selectedWidgetPosition.x - changeValue,
+              origin: {
+                ...selectedWidgetPosition.origin,
+                x: selectedWidgetPosition.origin.x - changeValue
+              }
+            };
+          } else if (event.key === 'ArrowRight') {
+            selectedWidgetPosition = {
+              ...selectedWidgetPosition,
+              x: selectedWidgetPosition.x + changeValue,
+              origin: {
+                ...selectedWidgetPosition.origin,
+                x: selectedWidgetPosition.origin.x + changeValue
+              }
+            };
+          }
+
+          onChangeWidget({
+            ...currentWidget,
+            position: selectedWidgetPosition
+          });
+        });
+      }
+    },
+    [isShiftPressed, widgets]
+  );
+
+  const handleKeyUp = useCallback((event: KeyboardEvent) => {
+    if (ARROW_BUTTONS.includes(event.key)) {
+      onMove(false);
+    }
+  }, []);
+
+  useEffect(() => {
+    document.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [handleKeyDown]);
+
+  useEffect(() => {
+    document.addEventListener('keyup', handleKeyUp);
+    return () => {
+      document.removeEventListener('keyup', handleKeyUp);
+    };
+  }, [handleKeyUp]);
 
   return (
     <Moveable
@@ -293,6 +385,7 @@ export const StoryEditorMoveable: React.FC<StoryEditorMoveableProps> = (props) =
       snapThreshold={CENTER_AREA_GAP}
       snappable={!isResizing}
       target={targets}
+      useResizeObserver
       verticalGuidelines={[STORY_WIDTH / 2]}
       zoom={SCALE_INDEX}
       onClickGroup={handleClickGroup}
