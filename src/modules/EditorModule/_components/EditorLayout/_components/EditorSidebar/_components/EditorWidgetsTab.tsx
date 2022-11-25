@@ -68,6 +68,12 @@ export const EditorWidgetsTab = () => {
             height: getScalableValue(DEFAULT_WIDGET_PARAMS.height),
             realWidth: getScalableValue(DEFAULT_WIDGET_PARAMS.width),
             realHeight: getScalableValue(DEFAULT_WIDGET_PARAMS.height),
+            origin: {
+              x: getScalableValue(DEFAULT_WIDGET_PARAMS.x),
+              y: getScalableValue(DEFAULT_WIDGET_PARAMS.y),
+              width: getScalableValue(DEFAULT_WIDGET_PARAMS.width),
+              height: getScalableValue(DEFAULT_WIDGET_PARAMS.height)
+            },
             ...position
           },
           recentFont
