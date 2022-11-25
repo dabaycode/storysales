@@ -15,8 +15,9 @@ import Moveable, {
   OnRotate,
   OnRotateEnd
 } from 'react-moveable';
-import './StoryEditorMoveable.scss';
 import { useAppDispatch } from '@store';
+import { StoryObjectType } from '../../../../types';
+import './StoryEditorMoveable.scss';
 
 const b = block('StoryEditorMoveable');
 
@@ -36,6 +37,7 @@ interface StoryEditorMoveableProps {
 const RENDER_DIRECTIONS = ['nw', 'n', 'ne', 'w', 'e', 'sw', 's', 'se'];
 const CENTER_AREA_GAP = 50;
 const ARROW_BUTTONS = ['ArrowUp', 'ArrowDown', 'ArrowRight', 'ArrowLeft'];
+const NOT_KEEP_RATIO_WIDGETS = [StoryObjectType.TEXT, StoryObjectType.SWIPE_UP];
 
 export const StoryEditorMoveable: React.FC<StoryEditorMoveableProps> = (props) => {
   const {
@@ -44,6 +46,7 @@ export const StoryEditorMoveable: React.FC<StoryEditorMoveableProps> = (props) =
     isShiftPressed,
     groupPosition,
     container,
+    isAltPressed,
     onChangeWidget,
     onChangeGroup,
     onMove
@@ -61,7 +64,7 @@ export const StoryEditorMoveable: React.FC<StoryEditorMoveableProps> = (props) =
     const changedWidgets = widgets.filter((item) => item.id === widgetId);
 
     if (changedWidgets.length) {
-      onChangeWidget({ ...changedWidgets[0], position: newPosition }, false);
+      onChangeWidget({ ...changedWidgets[0], position: newPosition });
     }
   };
 
@@ -278,6 +281,25 @@ export const StoryEditorMoveable: React.FC<StoryEditorMoveableProps> = (props) =
   const isGroupMode = targets.length > 1;
 
   useEffect(() => {
+    if (moveableRef.current && !isGroupMode) {
+      const rect = moveableRef.current.moveable.getRect();
+
+      onChangeWidget({
+        ...widgets[0],
+        position: {
+          ...widgets[0].position,
+          origin: {
+            width: Math.floor(rect.width),
+            height: Math.floor(rect.height),
+            x: Math.floor(rect.left),
+            y: Math.floor(rect.top)
+          }
+        }
+      });
+    }
+  }, [content, isGroupMode, isAltPressed]);
+
+  useEffect(() => {
     setTargets(document.querySelectorAll(widgetIds.map((item) => `#${item}`).join(', ')));
   }, [widgetIds]);
 
@@ -366,8 +388,10 @@ export const StoryEditorMoveable: React.FC<StoryEditorMoveableProps> = (props) =
       className={b()}
       draggable
       horizontalGuidelines={[STORY_HEIGHT / 2]}
-      isDisplaySnapDigit
-      keepRatio={positionLimits.keepRatio}
+      keepRatio={
+        !NOT_KEEP_RATIO_WIDGETS.includes(content.type) &&
+        (positionLimits.keepRatio || isShiftPressed)
+      }
       origin={false}
       padding={undefined}
       ref={moveableRef}
