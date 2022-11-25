@@ -79,9 +79,7 @@ const WidgetFactory: React.FC<Props> = (props) => {
           {isSelected ? (
             <WidgetLines
               hoveredPosition={hoveredWidget?.id !== id ? hoveredWidget?.position : undefined}
-              hoveredWidgetId={hoveredWidget?.id}
               selectedPosition={position}
-              selectedWidgetId={id}
             />
           ) : (
             isHovered && hasSelected && <WidgetOutline position={position} />
