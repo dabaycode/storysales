@@ -8,6 +8,7 @@ export interface StoriesState {
     selectedWidgetIds: string[];
     group: GroupPositionType | null;
     isPickerOpen: boolean;
+    keepRatio: boolean;
     changedStories: string[];
   };
   filter: any;

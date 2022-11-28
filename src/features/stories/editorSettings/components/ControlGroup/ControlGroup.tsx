@@ -6,19 +6,34 @@ import { Icon } from '@components';
 const b = block('ControlGroup');
 
 interface Props {
-  unlock?: boolean;
-  lock?: boolean;
+  isLocked?: boolean;
   sub?: boolean;
+  onLockChange?(isLocked: boolean): void;
 }
 
 export const ControlGroup: React.FC<Props> = (props) => {
-  const { children, sub, lock, unlock } = props;
+  const { children, onLockChange, sub, isLocked } = props;
+
+  const handleLockChange = () => {
+    onLockChange && onLockChange(!isLocked);
+  };
 
   return (
     <div className={b()}>
       <div className={b('items', { sub })}>{children}</div>
-      {lock && <Icon className={b('lockIcon').toString()} name="lock" />}
-      {unlock && <Icon className={b('lockIcon').toString()} name="unlock" />}
+      {isLocked !== undefined && (
+        <>
+          {isLocked ? (
+            <button className={b('lockBtn')} disabled={!onLockChange} onClick={handleLockChange}>
+              <Icon className={b('lockIcon').toString()} name="lock" />
+            </button>
+          ) : (
+            <button className={b('lockBtn')} disabled={!onLockChange} onClick={handleLockChange}>
+              <Icon className={b('lockIcon').toString()} name="unlock" />
+            </button>
+          )}
+        </>
+      )}
     </div>
   );
 };

@@ -79,7 +79,7 @@ export const EditorSimpleTab = () => {
   };
 
   const handleLoadImage = async (type: 'image' | 'video', file: Blob) => {
-    const widget = storyWidgetFactory.make(StoryObjectType.RECTANGLE);
+    const widget = storyWidgetFactory.make(StoryObjectType.RECTANGLE, lastZIndex + 1);
     await dispatch(storiesSlice.actions.addStoryWidget(widget));
 
     const newModalId = nanoid(6);

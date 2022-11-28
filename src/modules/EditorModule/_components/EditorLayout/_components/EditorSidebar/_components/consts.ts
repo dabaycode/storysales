@@ -13,7 +13,7 @@ export const WIDGET_PARAMS = {
   },
   [StoryObjectType.SLIDER]: {
     width: 196,
-    height: 100
+    height: 95
   },
   [StoryObjectType.QUESTION]: {
     width: 196,

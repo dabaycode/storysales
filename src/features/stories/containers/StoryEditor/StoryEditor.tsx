@@ -25,6 +25,7 @@ const StoryEditor: React.FC<StoryEditorProps> = ({ isAltPressed, isShiftPressed 
   const selectedWidgetIds = useSelector(
     ({ stories }: RootState) => stories.editor.selectedWidgetIds
   );
+  const keepRatio = useSelector(({ stories }: RootState) => stories.editor.keepRatio);
   const widgetsGroupPosition = useSelector(({ stories }: RootState) => stories.editor.group);
   const selectedStory = useSelector(({ stories }: RootState) => stories.stories[selectedStoryId]);
   const [hoveredWidgetId, setHoveredWidgetId] = useState<string | null>(null);
@@ -106,6 +107,12 @@ const StoryEditor: React.FC<StoryEditorProps> = ({ isAltPressed, isShiftPressed 
     dispatch(storiesSlice.actions.setSelectedGroup(groupChanged));
   }, [groupChanged]);
 
+  useEffect(() => {
+    if (isShiftPressed !== undefined) {
+      dispatch(storiesSlice.actions.setKeepRatio(isShiftPressed));
+    }
+  }, [isShiftPressed]);
+
   // START SET GROUP POSITION
   useEffect(() => {
     const widgetsInGroup = storyState?.widgets.filter((widget) =>
@@ -170,12 +177,17 @@ const StoryEditor: React.FC<StoryEditorProps> = ({ isAltPressed, isShiftPressed 
       if (isShiftPressed) {
         dispatch(storiesSlice.actions.addSelectedStoryWidgetId(storyObject.id));
       } else {
+        if (selectedWidgetIds.length === 1 && selectedWidgetIds[0] !== storyObject.id) {
+          dispatch(storiesSlice.actions.setKeepRatio(false));
+        }
+
         dispatch(storiesSlice.actions.setSelectedStoryWidgetIds([storyObject.id]));
       }
     } else if (e.target?.className.includes('moveable-area')) {
       setIsLayerMoving(true);
     } else {
       dispatch(storiesSlice.actions.setSelectedStoryWidgetIds([]));
+      dispatch(storiesSlice.actions.setKeepRatio(false));
     }
 
     if (e.target !== contextMenuRef.current) {
@@ -247,6 +259,7 @@ const StoryEditor: React.FC<StoryEditorProps> = ({ isAltPressed, isShiftPressed 
               groupPosition={widgetsGroupPosition}
               isAltPressed={isAltPressed}
               isShiftPressed={isShiftPressed}
+              keepRatio={keepRatio}
               scaleIndex={scale}
               widgetIds={selectedWidgetIds}
               widgets={selectedWidgets}

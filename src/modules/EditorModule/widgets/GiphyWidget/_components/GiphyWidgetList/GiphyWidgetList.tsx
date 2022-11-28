@@ -49,14 +49,16 @@ const GiphyWidgetListComponent: React.FC = () => {
           rotate: 0,
           x: getScalableValue(DEFAULT_WIDGET_PARAMS.x),
           y: getScalableValue(DEFAULT_WIDGET_PARAMS.y),
-          center: {
-            x: getScalableValue((DEFAULT_WIDGET_PARAMS.x + DEFAULT_WIDGET_PARAMS.width) / 2),
-            y: getScalableValue((DEFAULT_WIDGET_PARAMS.y + DEFAULT_WIDGET_PARAMS.height) / 2)
-          },
           width: getScalableValue(DEFAULT_WIDGET_PARAMS.width),
           height: getScalableValue(DEFAULT_WIDGET_PARAMS.height),
           realWidth: getScalableValue(DEFAULT_WIDGET_PARAMS.width),
-          realHeight: getScalableValue(DEFAULT_WIDGET_PARAMS.height)
+          realHeight: getScalableValue(DEFAULT_WIDGET_PARAMS.height),
+          origin: {
+            x: getScalableValue(DEFAULT_WIDGET_PARAMS.x),
+            y: getScalableValue(DEFAULT_WIDGET_PARAMS.y),
+            width: getScalableValue(DEFAULT_WIDGET_PARAMS.width),
+            height: getScalableValue(DEFAULT_WIDGET_PARAMS.height)
+          }
         },
         positionLimits: getWidgetPositionLimits(StoryObjectType.GIPHY),
         content: {

@@ -15,6 +15,7 @@ import {
 } from '@modules';
 import { getWidgetPositionLimits } from '@features/stories/consts';
 import { DEFAULT_WIDGET_PARAMS } from '@features/consts';
+import { WIDGET_PARAMS } from '@modules/EditorModule/_components/EditorLayout/_components/EditorSidebar/_components/consts';
 import i18n from '../../../i18n/i18n';
 import { StoryObjectType, WidgetType } from '../types';
 import { getScalableValue } from './calculateWidgetsValues';
@@ -182,18 +183,90 @@ class StoryWidgetFactory {
     }
   }
 
+  static getDefaultSize(type: StoryObjectType): { width: number; height: number } {
+    switch (type) {
+      case StoryObjectType.TIMER:
+        return {
+          width: getScalableValue(DEFAULT_WIDGET_PARAMS.width),
+          height: getScalableValue(DEFAULT_WIDGET_PARAMS.height)
+        };
+      case StoryObjectType.TEXT:
+        return {
+          width: 900,
+          height: getScalableValue(WIDGET_PARAMS[StoryObjectType.TEXT].height)
+        };
+      case StoryObjectType.TALK_ABOUT:
+        return {
+          width: getScalableValue(WIDGET_PARAMS[StoryObjectType.TALK_ABOUT].width),
+          height: getScalableValue(WIDGET_PARAMS[StoryObjectType.TALK_ABOUT].height)
+        };
+      case StoryObjectType.SWIPE_UP:
+        return {
+          width: getScalableValue(WIDGET_PARAMS[StoryObjectType.SWIPE_UP].width),
+          height: getScalableValue(WIDGET_PARAMS[StoryObjectType.SWIPE_UP].height)
+        };
+      case StoryObjectType.SLIDER:
+        return {
+          width: getScalableValue(WIDGET_PARAMS[StoryObjectType.SLIDER].width),
+          height: getScalableValue(WIDGET_PARAMS[StoryObjectType.SLIDER].height)
+        };
+      case StoryObjectType.RECTANGLE:
+        return {
+          width: getScalableValue(DEFAULT_WIDGET_PARAMS.width),
+          height: getScalableValue(DEFAULT_WIDGET_PARAMS.height)
+        };
+      case StoryObjectType.QUESTION:
+        return {
+          width: getScalableValue(WIDGET_PARAMS[StoryObjectType.QUESTION].width),
+          height: getScalableValue(WIDGET_PARAMS[StoryObjectType.QUESTION].height)
+        };
+      case StoryObjectType.GIPHY:
+        return {
+          width: getScalableValue(DEFAULT_WIDGET_PARAMS.width),
+          height: getScalableValue(DEFAULT_WIDGET_PARAMS.height)
+        };
+      case StoryObjectType.EMOJI_REACTION:
+        return {
+          width: getScalableValue(WIDGET_PARAMS[StoryObjectType.EMOJI_REACTION].width),
+          height: getScalableValue(WIDGET_PARAMS[StoryObjectType.EMOJI_REACTION].height)
+        };
+      case StoryObjectType.ELLIPSE:
+        return {
+          width: getScalableValue(DEFAULT_WIDGET_PARAMS.width),
+          height: getScalableValue(DEFAULT_WIDGET_PARAMS.height)
+        };
+      case StoryObjectType.CLICK_ME:
+        return {
+          width: getScalableValue(WIDGET_PARAMS[StoryObjectType.CLICK_ME].width),
+          height: getScalableValue(WIDGET_PARAMS[StoryObjectType.CLICK_ME].height)
+        };
+      case StoryObjectType.CHOOSE_ANSWER:
+        return {
+          width: getScalableValue(WIDGET_PARAMS[StoryObjectType.CHOOSE_ANSWER].width),
+          height: getScalableValue(WIDGET_PARAMS[StoryObjectType.CHOOSE_ANSWER].height)
+        };
+      default:
+        return {
+          width: getScalableValue(DEFAULT_WIDGET_PARAMS.width),
+          height: getScalableValue(DEFAULT_WIDGET_PARAMS.height)
+        };
+    }
+  }
+
   public make(type: StoryObjectType, zIndex: number = 0): WidgetType {
+    const widgetSize = StoryWidgetFactory.getDefaultSize(type);
+
     return this.makeWithPosition(type, {
       zIndex,
       x: getScalableValue(DEFAULT_WIDGET_PARAMS.x),
       y: getScalableValue(DEFAULT_WIDGET_PARAMS.y),
-      width: getScalableValue(DEFAULT_WIDGET_PARAMS.width),
-      height: getScalableValue(DEFAULT_WIDGET_PARAMS.height),
-      realWidth: getScalableValue(DEFAULT_WIDGET_PARAMS.width),
-      realHeight: getScalableValue(DEFAULT_WIDGET_PARAMS.height),
+      width: widgetSize.width,
+      height: widgetSize.height,
+      realWidth: widgetSize.width,
+      realHeight: widgetSize.height,
       origin: {
-        width: getScalableValue(DEFAULT_WIDGET_PARAMS.width),
-        height: getScalableValue(DEFAULT_WIDGET_PARAMS.height),
+        width: widgetSize.width,
+        height: widgetSize.height,
         x: getScalableValue(DEFAULT_WIDGET_PARAMS.x),
         y: getScalableValue(DEFAULT_WIDGET_PARAMS.y)
       },

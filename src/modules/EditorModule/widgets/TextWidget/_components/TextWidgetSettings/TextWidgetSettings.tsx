@@ -130,7 +130,7 @@ export const TextWidgetSettings: React.FC<Props> = (props) => {
           </ControlGroup>
         </SettingsBox.Field>
         <SettingsBox.Field>
-          <ControlGroup lock>
+          <ControlGroup isLocked>
             <SettingsInput
               postfix="px"
               prefix="W"

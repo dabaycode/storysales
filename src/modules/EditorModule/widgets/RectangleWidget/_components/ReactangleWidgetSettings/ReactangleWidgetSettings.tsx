@@ -26,14 +26,16 @@ import { useElementSize } from '@hooks';
 
 type Props = {
   id: string;
-  onChange(params: ShapeWidgetParamsType): void;
-  onChangePosition(params: WidgetPositionType): void;
+  keepRatio: boolean;
   position: WidgetPositionType;
   params: ShapeWidgetParamsType;
+  onChange(params: ShapeWidgetParamsType): void;
+  onChangePosition(params: WidgetPositionType): void;
+  onChangeKeepRatio(isKeeping: boolean): void;
 };
 
 export const ReactangleWidgetSettings: React.FC<Props> = (props) => {
-  const { id, params, position, onChange, onChangePosition } = props;
+  const { id, params, position, keepRatio, onChange, onChangePosition, onChangeKeepRatio } = props;
 
   const handleChange = (field: string) => (value: any) => {
     onChange({
@@ -161,7 +163,7 @@ export const ReactangleWidgetSettings: React.FC<Props> = (props) => {
           </ControlGroup>
         </SettingsBox.Field>
         <SettingsBox.Field>
-          <ControlGroup unlock>
+          <ControlGroup isLocked={keepRatio} onLockChange={onChangeKeepRatio}>
             <SettingsInput
               postfix="px"
               prefix="W"

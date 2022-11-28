@@ -171,7 +171,7 @@ export const ChooseAnswerSettings: React.FunctionComponent<Props> = (props) => {
           </ControlGroup>
         </SettingsBox.Field>
         <SettingsBox.Field>
-          <ControlGroup lock>
+          <ControlGroup isLocked>
             <SettingsInput
               max={positionLimits.maxWidth}
               min={positionLimits.minWidth}

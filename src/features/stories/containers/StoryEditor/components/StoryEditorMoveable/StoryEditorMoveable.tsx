@@ -28,6 +28,7 @@ interface StoryEditorMoveableProps {
   isAltPressed?: boolean;
   isShiftPressed?: boolean;
   scaleIndex?: number;
+  keepRatio?: boolean;
   container: HTMLDivElement | null;
   onChangeGroup(payload: GroupPositionType): void;
   onChangeWidget(payload: WidgetType, isFirst?: boolean): void;
@@ -47,6 +48,7 @@ export const StoryEditorMoveable: React.FC<StoryEditorMoveableProps> = (props) =
     groupPosition,
     container,
     isAltPressed,
+    keepRatio,
     onChangeWidget,
     onChangeGroup,
     onMove
@@ -389,11 +391,11 @@ export const StoryEditorMoveable: React.FC<StoryEditorMoveableProps> = (props) =
       draggable
       horizontalGuidelines={[STORY_HEIGHT / 2]}
       keepRatio={
-        !NOT_KEEP_RATIO_WIDGETS.includes(content.type) &&
-        (positionLimits.keepRatio || isShiftPressed)
+        !NOT_KEEP_RATIO_WIDGETS.includes(content.type) && (keepRatio || positionLimits.keepRatio)
       }
       origin={false}
       padding={undefined}
+      preventClickEventOnDrag
       ref={moveableRef}
       renderDirections={!isGroupMode ? RENDER_DIRECTIONS : false}
       resizable={!isGroupMode}

@@ -147,7 +147,7 @@ export const EmojiReactionWidgetSettings: React.FunctionComponent<Props> = (prop
           </ControlGroup>
         </SettingsBox.Field>
         <SettingsBox.Field>
-          <ControlGroup lock>
+          <ControlGroup isLocked>
             <SettingsInput
               disabled
               postfix="px"

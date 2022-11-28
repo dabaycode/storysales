@@ -33,15 +33,26 @@ import './ClickMeWidgetSettings.scss';
 
 export interface ClickMeWidgetSettingsProps {
   id: string;
+  keepRatio: boolean;
   params: ClickMeWidgetParamsType;
   position: WidgetPositionType;
   positionLimits: WidgetPositionLimitsType;
   onChangePosition(params: WidgetPositionType): void;
   onChange(params: ClickMeWidgetParamsType): void;
+  onChangeKeepRatio(isKeeping: boolean): void;
 }
 
 export const ClickMeWidgetSettings = React.memo((props: ClickMeWidgetSettingsProps) => {
-  const { id, params, position, positionLimits, onChange, onChangePosition } = props;
+  const {
+    id,
+    params,
+    position,
+    keepRatio,
+    positionLimits,
+    onChange,
+    onChangePosition,
+    onChangeKeepRatio
+  } = props;
 
   const elementSize = useElementSize(id, position);
 
@@ -166,7 +177,7 @@ export const ClickMeWidgetSettings = React.memo((props: ClickMeWidgetSettingsPro
           </ControlGroup>
         </SettingsBox.Field>
         <SettingsBox.Field>
-          <ControlGroup>
+          <ControlGroup isLocked={keepRatio} onLockChange={onChangeKeepRatio}>
             <SettingsInput
               max={positionLimits.maxWidth}
               min={positionLimits.minWidth}
