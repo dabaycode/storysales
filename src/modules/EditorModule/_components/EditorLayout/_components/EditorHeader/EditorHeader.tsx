@@ -30,6 +30,7 @@ export const EditorHeader = memo(() => {
   const dispatch = useAppDispatch();
   const fontsState = useSelector((store: RootState) => store.fonts);
   const stories = useSelector((store: RootState) => store.stories.stories);
+  const selectedStoryId = useSelector((store: RootState) => store.stories.editor.selectedStoryId);
   const storiesSavingStatus = useSelector((store: RootState) => store.stories.storiesSavingStatus);
   const readyToSave = useSelector((store: RootState) => store.stories.readyToSave);
   const savingStatus = useSelector((store: RootState) => store.stories.savingStatus);
@@ -106,7 +107,6 @@ export const EditorHeader = memo(() => {
               fontsState.fonts
             );
 
-            // @ts-ignore
             const { data } = await API.stories.html2img({ js: '', ...layoutData });
 
             if (data && !data.error) {
@@ -209,6 +209,7 @@ export const EditorHeader = memo(() => {
               isFirstGroup
               isLastGroup
               isShowing={isPreviewOpen}
+              startStoryId={selectedStoryId ?? undefined}
             >
               <HeaderButton color="primary" icon="play" onClick={() => setIsPreviewOpen(true)}>
                 {t('editor.header.preview')}
