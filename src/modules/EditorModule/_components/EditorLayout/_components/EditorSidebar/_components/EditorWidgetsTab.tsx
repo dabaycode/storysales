@@ -52,9 +52,11 @@ export const EditorWidgetsTab = () => {
     }
   ).position.zIndex;
 
-  const createObject = (type: StoryObjectType, position: Partial<WidgetType['position']>) => (
-    e: React.MouseEvent<HTMLButtonElement>
-  ) => {
+  const createObject = (
+    type: StoryObjectType,
+    position: Partial<WidgetType['position']>,
+    originPosition?: Partial<WidgetType['position']['origin']>
+  ) => (e: React.MouseEvent<HTMLButtonElement>) => {
     dispatch(
       storiesSlice.actions.addStoryWidget(
         storyWidgetFactory.makeWithPosition(
@@ -72,7 +74,8 @@ export const EditorWidgetsTab = () => {
               x: getScalableValue(DEFAULT_WIDGET_PARAMS.x),
               y: getScalableValue(DEFAULT_WIDGET_PARAMS.y),
               width: getScalableValue(DEFAULT_WIDGET_PARAMS.width),
-              height: getScalableValue(DEFAULT_WIDGET_PARAMS.height)
+              height: getScalableValue(DEFAULT_WIDGET_PARAMS.height),
+              ...originPosition
             },
             ...position
           },
@@ -86,22 +89,36 @@ export const EditorWidgetsTab = () => {
   return (
     <WidgetList>
       <WidgetItem
-        onClick={createObject(StoryObjectType.SWIPE_UP, {
-          width: getScalableValue(WIDGET_PARAMS[StoryObjectType.SWIPE_UP].width),
-          height: getScalableValue(WIDGET_PARAMS[StoryObjectType.SWIPE_UP].height),
-          realWidth: getScalableValue(WIDGET_PARAMS[StoryObjectType.SWIPE_UP].width),
-          realHeight: getScalableValue(WIDGET_PARAMS[StoryObjectType.SWIPE_UP].height)
-        })}
+        onClick={createObject(
+          StoryObjectType.SWIPE_UP,
+          {
+            width: getScalableValue(WIDGET_PARAMS[StoryObjectType.SWIPE_UP].width),
+            height: getScalableValue(WIDGET_PARAMS[StoryObjectType.SWIPE_UP].height),
+            realWidth: getScalableValue(WIDGET_PARAMS[StoryObjectType.SWIPE_UP].width),
+            realHeight: getScalableValue(WIDGET_PARAMS[StoryObjectType.SWIPE_UP].height)
+          },
+          {
+            width: getScalableValue(WIDGET_PARAMS[StoryObjectType.SWIPE_UP].width),
+            height: getScalableValue(WIDGET_PARAMS[StoryObjectType.SWIPE_UP].height)
+          }
+        )}
       >
         <ReadOnlyWidgetControl icon={SwipeUpIcon} isVertical text={t('editor.widgets.swipeUp')} />
       </WidgetItem>
       <WidgetItem
-        onClick={createObject(StoryObjectType.SLIDER, {
-          width: getScalableValue(WIDGET_PARAMS[StoryObjectType.SLIDER].width),
-          height: getScalableValue(WIDGET_PARAMS[StoryObjectType.SLIDER].height),
-          realWidth: getScalableValue(WIDGET_PARAMS[StoryObjectType.SLIDER].width),
-          realHeight: getScalableValue(WIDGET_PARAMS[StoryObjectType.SLIDER].height - 5)
-        })}
+        onClick={createObject(
+          StoryObjectType.SLIDER,
+          {
+            width: getScalableValue(WIDGET_PARAMS[StoryObjectType.SLIDER].width),
+            height: getScalableValue(WIDGET_PARAMS[StoryObjectType.SLIDER].height),
+            realWidth: getScalableValue(WIDGET_PARAMS[StoryObjectType.SLIDER].width),
+            realHeight: getScalableValue(WIDGET_PARAMS[StoryObjectType.SLIDER].height - 5)
+          },
+          {
+            width: getScalableValue(WIDGET_PARAMS[StoryObjectType.SLIDER].width),
+            height: getScalableValue(WIDGET_PARAMS[StoryObjectType.SLIDER].height)
+          }
+        )}
       >
         <SliderWidget
           params={{
@@ -114,12 +131,19 @@ export const EditorWidgetsTab = () => {
         />
       </WidgetItem>
       <WidgetItem
-        onClick={createObject(StoryObjectType.QUESTION, {
-          width: getScalableValue(WIDGET_PARAMS[StoryObjectType.QUESTION].width),
-          height: getScalableValue(WIDGET_PARAMS[StoryObjectType.QUESTION].height),
-          realWidth: getScalableValue(WIDGET_PARAMS[StoryObjectType.QUESTION].width),
-          realHeight: getScalableValue(WIDGET_PARAMS[StoryObjectType.QUESTION].height)
-        })}
+        onClick={createObject(
+          StoryObjectType.QUESTION,
+          {
+            width: getScalableValue(WIDGET_PARAMS[StoryObjectType.QUESTION].width),
+            height: getScalableValue(WIDGET_PARAMS[StoryObjectType.QUESTION].height),
+            realWidth: getScalableValue(WIDGET_PARAMS[StoryObjectType.QUESTION].width),
+            realHeight: getScalableValue(WIDGET_PARAMS[StoryObjectType.QUESTION].height)
+          },
+          {
+            width: getScalableValue(WIDGET_PARAMS[StoryObjectType.QUESTION].width),
+            height: getScalableValue(WIDGET_PARAMS[StoryObjectType.QUESTION].height)
+          }
+        )}
       >
         <QuestionWidget
           isReadOnly
@@ -134,12 +158,19 @@ export const EditorWidgetsTab = () => {
         />
       </WidgetItem>
       <WidgetItem
-        onClick={createObject(StoryObjectType.CLICK_ME, {
-          width: getScalableValue(WIDGET_PARAMS[StoryObjectType.CLICK_ME].width),
-          height: getScalableValue(WIDGET_PARAMS[StoryObjectType.CLICK_ME].height),
-          realWidth: getScalableValue(WIDGET_PARAMS[StoryObjectType.CLICK_ME].width),
-          realHeight: getScalableValue(WIDGET_PARAMS[StoryObjectType.CLICK_ME].height)
-        })}
+        onClick={createObject(
+          StoryObjectType.CLICK_ME,
+          {
+            width: getScalableValue(WIDGET_PARAMS[StoryObjectType.CLICK_ME].width),
+            height: getScalableValue(WIDGET_PARAMS[StoryObjectType.CLICK_ME].height),
+            realWidth: getScalableValue(WIDGET_PARAMS[StoryObjectType.CLICK_ME].width),
+            realHeight: getScalableValue(WIDGET_PARAMS[StoryObjectType.CLICK_ME].height)
+          },
+          {
+            width: getScalableValue(WIDGET_PARAMS[StoryObjectType.CLICK_ME].width),
+            height: getScalableValue(WIDGET_PARAMS[StoryObjectType.CLICK_ME].height)
+          }
+        )}
       >
         <ClickMeWidgetControl
           params={{
@@ -165,12 +196,19 @@ export const EditorWidgetsTab = () => {
         />
       </WidgetItem>
       <WidgetItem
-        onClick={createObject(StoryObjectType.TALK_ABOUT, {
-          width: getScalableValue(WIDGET_PARAMS[StoryObjectType.TALK_ABOUT].width),
-          height: getScalableValue(WIDGET_PARAMS[StoryObjectType.TALK_ABOUT].height),
-          realWidth: getScalableValue(WIDGET_PARAMS[StoryObjectType.TALK_ABOUT].width),
-          realHeight: getScalableValue(WIDGET_PARAMS[StoryObjectType.TALK_ABOUT].height)
-        })}
+        onClick={createObject(
+          StoryObjectType.TALK_ABOUT,
+          {
+            width: getScalableValue(WIDGET_PARAMS[StoryObjectType.TALK_ABOUT].width),
+            height: getScalableValue(WIDGET_PARAMS[StoryObjectType.TALK_ABOUT].height),
+            realWidth: getScalableValue(WIDGET_PARAMS[StoryObjectType.TALK_ABOUT].width),
+            realHeight: getScalableValue(WIDGET_PARAMS[StoryObjectType.TALK_ABOUT].height)
+          },
+          {
+            width: getScalableValue(WIDGET_PARAMS[StoryObjectType.TALK_ABOUT].width),
+            height: getScalableValue(WIDGET_PARAMS[StoryObjectType.TALK_ABOUT].height)
+          }
+        )}
       >
         <TalkAboutWidgetControl
           params={{
@@ -181,12 +219,19 @@ export const EditorWidgetsTab = () => {
         />
       </WidgetItem>
       <WidgetItem
-        onClick={createObject(StoryObjectType.EMOJI_REACTION, {
-          width: 'auto',
-          height: getScalableValue(WIDGET_PARAMS[StoryObjectType.EMOJI_REACTION].height),
-          realWidth: getScalableValue(WIDGET_PARAMS[StoryObjectType.EMOJI_REACTION].width),
-          realHeight: getScalableValue(WIDGET_PARAMS[StoryObjectType.EMOJI_REACTION].height)
-        })}
+        onClick={createObject(
+          StoryObjectType.EMOJI_REACTION,
+          {
+            width: 'auto',
+            height: getScalableValue(WIDGET_PARAMS[StoryObjectType.EMOJI_REACTION].height),
+            realWidth: getScalableValue(WIDGET_PARAMS[StoryObjectType.EMOJI_REACTION].width),
+            realHeight: getScalableValue(WIDGET_PARAMS[StoryObjectType.EMOJI_REACTION].height)
+          },
+          {
+            width: getScalableValue(WIDGET_PARAMS[StoryObjectType.EMOJI_REACTION].width),
+            height: getScalableValue(WIDGET_PARAMS[StoryObjectType.EMOJI_REACTION].height)
+          }
+        )}
       >
         <EmojiReactionWidgetControl
           params={{
@@ -216,12 +261,20 @@ export const EditorWidgetsTab = () => {
         />
       </WidgetItem> */}
       <WidgetItem
-        onClick={createObject(StoryObjectType.CHOOSE_ANSWER, {
-          width: getScalableValue(WIDGET_PARAMS[StoryObjectType.CHOOSE_ANSWER].width),
-          height: getScalableValue(WIDGET_PARAMS[StoryObjectType.CHOOSE_ANSWER].height),
-          realWidth: getScalableValue(WIDGET_PARAMS[StoryObjectType.CHOOSE_ANSWER].width),
-          realHeight: getScalableValue(WIDGET_PARAMS[StoryObjectType.CHOOSE_ANSWER].height)
-        })}
+        onClick={createObject(
+          StoryObjectType.CHOOSE_ANSWER,
+          {
+            width: getScalableValue(WIDGET_PARAMS[StoryObjectType.CHOOSE_ANSWER].width),
+            height: getScalableValue(WIDGET_PARAMS[StoryObjectType.CHOOSE_ANSWER].height),
+            realWidth: getScalableValue(WIDGET_PARAMS[StoryObjectType.CHOOSE_ANSWER].width),
+            realHeight: getScalableValue(WIDGET_PARAMS[StoryObjectType.CHOOSE_ANSWER].height)
+          },
+
+          {
+            width: getScalableValue(WIDGET_PARAMS[StoryObjectType.CHOOSE_ANSWER].width),
+            height: getScalableValue(WIDGET_PARAMS[StoryObjectType.CHOOSE_ANSWER].height)
+          }
+        )}
       >
         <ChooseAnswerControl
           params={{
