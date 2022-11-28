@@ -57,7 +57,7 @@ export const StoryGroupTools: React.FC = () => {
       {groupPosition && (
         <SettingsBox.Group title={t('editor.position')}>
           <SettingsBox.Field>
-            <ControlGroup lock>
+            <ControlGroup isLocked>
               <SettingsInput
                 disabled
                 postfix="px"
@@ -75,7 +75,7 @@ export const StoryGroupTools: React.FC = () => {
             </ControlGroup>
           </SettingsBox.Field>
           <SettingsBox.Field>
-            <ControlGroup lock>
+            <ControlGroup isLocked>
               <SettingsInput
                 disabled
                 postfix="px"

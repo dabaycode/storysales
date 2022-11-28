@@ -35,19 +35,23 @@ const renderWidget = (
   type: StoryObjectType,
   params: any,
   position: WidgetPositionType,
+  id: string,
+  positionLimits: WidgetPositionLimitsType,
+  keepRatio: boolean,
   handleChangeParams: any,
   handleChangePosition: any,
-  id: string,
-  positionLimits: WidgetPositionLimitsType
+  handleKeepRationChange: (isKeeping: boolean) => void
 ) => {
   switch (type) {
     case StoryObjectType.RECTANGLE:
       return (
         <ReactangleWidgetSettings
           id={id}
+          keepRatio={keepRatio}
           params={params}
           position={position}
           onChange={handleChangeParams}
+          onChangeKeepRatio={handleKeepRationChange}
           onChangePosition={handleChangePosition}
         />
       );
@@ -55,9 +59,11 @@ const renderWidget = (
       return (
         <EllipseWidgetSettings
           id={id}
+          keepRatio={keepRatio}
           params={params}
           position={position}
           onChange={handleChangeParams}
+          onChangeKeepRatio={handleKeepRationChange}
           onChangePosition={handleChangePosition}
         />
       );
@@ -110,11 +116,13 @@ const renderWidget = (
       return (
         <ClickMeWidgetSettings
           id={id}
+          keepRatio={keepRatio}
           key={id}
           params={params}
           position={position}
           positionLimits={positionLimits}
           onChange={handleChangeParams}
+          onChangeKeepRatio={handleKeepRationChange}
           onChangePosition={handleChangePosition}
         />
       );
@@ -170,11 +178,13 @@ const renderWidget = (
       return (
         <GiphyWidgetSettings
           id={id}
+          keepRatio={keepRatio}
           key={id}
           params={params}
           position={position}
           positionLimits={positionLimits}
           onChange={handleChangeParams}
+          onChangeKeepRatio={handleKeepRationChange}
           onChangePosition={handleChangePosition}
         />
       );
@@ -193,6 +203,7 @@ const WidgetSettingsFactory: React.FC = memo(() => {
   const selectedStory = useSelector((store: RootState) => store.stories.stories[selectedStoryId]);
   const storyWidgets = selectedStory?.widgets.filter((item) => item.id === selectedWidgetIds[0]);
   const selectedStoryWidget = storyWidgets?.length ? storyWidgets[0] : null;
+  const keepRatio = useSelector((store: RootState) => store.stories.editor.keepRatio);
 
   const status = useSelector((store: RootState) => store.stories.status);
 
@@ -235,6 +246,10 @@ const WidgetSettingsFactory: React.FC = memo(() => {
     );
   };
 
+  const handleKeepRationChange = (isKeeping: boolean) => {
+    dispatch(storiesSlice.actions.setKeepRatio(isKeeping));
+  };
+
   return (
     <div className={b()}>
       <SettingsBox>
@@ -242,10 +257,12 @@ const WidgetSettingsFactory: React.FC = memo(() => {
           selectedStoryWidget.content.type,
           selectedStoryWidget.content.params,
           selectedStoryWidget.position,
+          selectedStoryWidget.id,
+          selectedStoryWidget.positionLimits,
+          keepRatio,
           handleChangeParams,
           handleChangePosition,
-          selectedStoryWidget.id,
-          selectedStoryWidget.positionLimits
+          handleKeepRationChange
         )}
       </SettingsBox>
     </div>

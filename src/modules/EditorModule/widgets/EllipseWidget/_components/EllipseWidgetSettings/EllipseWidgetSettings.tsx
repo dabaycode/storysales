@@ -26,14 +26,16 @@ import { useElementSize } from '@hooks';
 
 type Props = {
   id: string;
+  keepRatio: boolean;
   onChange(params: ShapeWidgetParamsType): void;
   onChangePosition(params: WidgetPositionType): void;
   position: WidgetPositionType;
   params: ShapeWidgetParamsType;
+  onChangeKeepRatio(isKeeping: boolean): void;
 };
 
 export const EllipseWidgetSettings: React.FC<Props> = (props) => {
-  const { id, params, position, onChange, onChangePosition } = props;
+  const { id, params, position, keepRatio, onChange, onChangePosition, onChangeKeepRatio } = props;
 
   const dispatch = useAppDispatch();
 
@@ -162,7 +164,7 @@ export const EllipseWidgetSettings: React.FC<Props> = (props) => {
           </ControlGroup>
         </SettingsBox.Field>
         <SettingsBox.Field>
-          <ControlGroup unlock>
+          <ControlGroup isLocked={keepRatio} onLockChange={onChangeKeepRatio}>
             <SettingsInput
               postfix="px"
               prefix="W"

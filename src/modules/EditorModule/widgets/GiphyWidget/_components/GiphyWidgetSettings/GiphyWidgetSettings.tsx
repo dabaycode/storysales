@@ -20,15 +20,26 @@ import { useElementSize } from '@hooks';
 
 type Props = {
   id: string;
+  keepRatio: boolean;
   onChange(params: GiphyWidgetParamsType): void;
   onChangePosition(params: WidgetPositionType): void;
   position: WidgetPositionType;
   positionLimits: WidgetPositionLimitsType;
   params: GiphyWidgetParamsType;
+  onChangeKeepRatio(isKeeping: boolean): void;
 };
 
 export const GiphyWidgetSettings: React.FC<Props> = (props) => {
-  const { id, params, position, positionLimits, onChange, onChangePosition } = props;
+  const {
+    id,
+    keepRatio,
+    params,
+    position,
+    positionLimits,
+    onChange,
+    onChangePosition,
+    onChangeKeepRatio
+  } = props;
 
   const { t } = useTranslation();
 
@@ -93,7 +104,7 @@ export const GiphyWidgetSettings: React.FC<Props> = (props) => {
           </ControlGroup>
         </SettingsBox.Field>
         <SettingsBox.Field>
-          <ControlGroup unlock>
+          <ControlGroup isLocked={keepRatio} onLockChange={onChangeKeepRatio}>
             <SettingsInput
               min={positionLimits.minWidth}
               postfix="px"

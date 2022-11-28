@@ -145,7 +145,7 @@ const StoryTools: React.FC = () => {
       <SettingsBox.Title>{t('editor.storySettings')}</SettingsBox.Title>
 
       <SettingsBox.Group title={t('editor.storySize')}>
-        <ControlGroup lock>
+        <ControlGroup isLocked>
           <SettingsInput disabled postfix="px" prefix="W" type="number" value={STORY_WIDTH} />
           <SettingsInput disabled postfix="px" prefix="H" type="number" value={STORY_HEIGHT} />
         </ControlGroup>

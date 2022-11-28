@@ -144,7 +144,7 @@ export const SliderWidgetSettings = memo(
             </ControlGroup>
           </SettingsBox.Field>
           <SettingsBox.Field>
-            <ControlGroup lock>
+            <ControlGroup isLocked>
               <SettingsInput
                 max={positionLimits.maxWidth}
                 min={positionLimits.minWidth}

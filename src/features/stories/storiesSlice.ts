@@ -22,7 +22,8 @@ const initialState: StoriesState = {
     selectedWidgetIds: [],
     group: null,
     changedStories: [],
-    isPickerOpen: false
+    isPickerOpen: false,
+    keepRatio: false
   },
   filter: 'draft',
   status: 'idle',
@@ -45,7 +46,8 @@ export const storiesSlice = createSlice({
         selectedWidgetIds: [],
         group: null,
         changedStories: [],
-        isPickerOpen: false
+        isPickerOpen: false,
+        keepRatio: false
       };
       state.status = 'loaded';
       state.savingStatus = 'saved';
@@ -338,6 +340,9 @@ export const storiesSlice = createSlice({
     },
     setReadyToSave(state, action: PayloadAction<boolean>) {
       state.readyToSave = action.payload;
+    },
+    setKeepRatio(state, action: PayloadAction<boolean>) {
+      state.editor.keepRatio = action.payload;
     }
   }
 });
@@ -347,9 +352,9 @@ const convertFromRaw = (raw: any, currentLocale: string, type: Story['type']): S
   createdAt: raw.created_at,
   widgets: raw.story_data[currentLocale]?.widgets
     ? [...raw.story_data[currentLocale].widgets].map((widget) => ({
-      ...widget,
-      id: `W${nanoid()}`
-    }))
+        ...widget,
+        id: `W${nanoid()}`
+      }))
     : [],
   background: raw.story_data[currentLocale]?.background || {
     type: 'color',
