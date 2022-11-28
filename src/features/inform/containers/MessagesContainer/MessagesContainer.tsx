@@ -7,7 +7,7 @@ import { nanoid } from 'nanoid';
 import { InformMessage } from '@features/inform/components/InformMessage/InformMessage';
 import { RootState, useAppDispatch } from '../../../../store';
 
-const contaner = block('MessagesContainer');
+const b = block('MessagesContainer');
 
 export const MessagesContainer: React.FunctionComponent = () => {
   const storeMessages = useSelector((store: RootState) => store.inform.messages);
@@ -43,7 +43,7 @@ export const MessagesContainer: React.FunctionComponent = () => {
   }
 
   return (
-    <section className={contaner()}>
+    <section className={b()}>
       {storeMessages.map((item) => (
         <InformMessage
           closeMessage={closeMessage}

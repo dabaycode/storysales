@@ -142,6 +142,7 @@ export const EditorStories: React.FC = () => {
         )
       ) {
         dispatch(storiesSlice.actions.setSelectedStoryWidgetIds([]));
+        dispatch(storiesSlice.actions.setKeepRatio(false));
       }
     },
     [dispatch]
