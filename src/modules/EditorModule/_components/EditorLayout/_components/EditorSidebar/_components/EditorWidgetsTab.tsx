@@ -112,7 +112,7 @@ export const EditorWidgetsTab = () => {
             width: getScalableValue(WIDGET_PARAMS[StoryObjectType.SLIDER].width),
             height: getScalableValue(WIDGET_PARAMS[StoryObjectType.SLIDER].height),
             realWidth: getScalableValue(WIDGET_PARAMS[StoryObjectType.SLIDER].width),
-            realHeight: getScalableValue(WIDGET_PARAMS[StoryObjectType.SLIDER].height - 5)
+            realHeight: getScalableValue(WIDGET_PARAMS[StoryObjectType.SLIDER].height)
           },
           {
             width: getScalableValue(WIDGET_PARAMS[StoryObjectType.SLIDER].width),
