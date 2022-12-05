@@ -90,7 +90,7 @@ const StoryEditor: React.FC<StoryEditorProps> = ({ isAltPressed, isShiftPressed 
     selectedWidgetIds.includes(widget.id)
   );
 
-  const storyChanged = useDebounce(storyState, 300);
+  const storyChanged = useDebounce(storyState, 100);
   const groupChanged = useDebounce(groupState, 100);
 
   useEffect(() => {
