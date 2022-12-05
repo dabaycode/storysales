@@ -61,7 +61,7 @@ export const EditorSimpleTab = () => {
         y: WIDGET_PARAMS[StoryObjectType.TEXT].y,
         width: WIDGET_PARAMS[StoryObjectType.TEXT].width,
         height: getScalableValue(WIDGET_PARAMS[StoryObjectType.TEXT].height),
-        realWidth: getScalableValue(WIDGET_PARAMS[StoryObjectType.TEXT].width),
+        realWidth: WIDGET_PARAMS[StoryObjectType.TEXT].width,
         realHeight: getScalableValue(WIDGET_PARAMS[StoryObjectType.TEXT].height),
         rotate: 0,
         origin: {

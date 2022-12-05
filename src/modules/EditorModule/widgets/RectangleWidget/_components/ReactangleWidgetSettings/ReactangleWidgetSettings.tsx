@@ -1,4 +1,4 @@
-import React, { useMemo, useEffect } from 'react';
+import React, { useMemo } from 'react';
 import { ShapeWidgetParamsType, SettingsBox, ColorPicker, DropIcon, ThicknessIcon } from '@modules';
 import { useAppDispatch } from '@store';
 import {
@@ -22,7 +22,6 @@ import { onUploadProgress } from '@features/inform/utils';
 import { nanoid } from 'nanoid';
 import { useTranslation } from 'react-i18next';
 import { Icon } from '@components';
-import { useElementSize } from '@hooks';
 
 type Props = {
   id: string;
@@ -30,7 +29,7 @@ type Props = {
   position: WidgetPositionType;
   params: ShapeWidgetParamsType;
   onChange(params: ShapeWidgetParamsType): void;
-  onChangePosition(params: WidgetPositionType): void;
+  onChangePosition(params: WidgetPositionType, stopSave?: boolean): void;
   onChangeKeepRatio(isKeeping: boolean): void;
 };
 
@@ -80,6 +79,8 @@ export const ReactangleWidgetSettings: React.FC<Props> = (props) => {
   const handleChangePosition = (field: string) => (value: any) => {
     onChangePosition({
       ...position,
+      realWidth: field === 'width' ? value : position.realWidth,
+      realHeight: field === 'height' ? value : position.realHeight,
       [field]: value
     });
   };
@@ -115,16 +116,6 @@ export const ReactangleWidgetSettings: React.FC<Props> = (props) => {
 
     return 100;
   }, [params.strokeColor]);
-
-  const elementSize = useElementSize(id, position);
-
-  useEffect(() => {
-    onChangePosition({
-      ...position,
-      realWidth: +position.width,
-      realHeight: +position.height
-    });
-  }, [elementSize]);
 
   const handleAlignChange = (alignParams: SettingAlignOnChangeType) => {
     if (alignParams.horizontal) {

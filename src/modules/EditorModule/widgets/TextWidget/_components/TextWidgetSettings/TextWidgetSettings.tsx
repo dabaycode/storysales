@@ -1,4 +1,4 @@
-import React, { useCallback, useMemo, useEffect } from 'react';
+import React, { useCallback, useMemo } from 'react';
 import { SettingsBox, ColorPicker, DropIcon, FontSizeIcon } from '@modules';
 import { TextWidgetParamsType } from '@modules/EditorModule/widgets/TextWidget/_types';
 import {
@@ -22,7 +22,6 @@ import { getChangedOpacityColor, getOpacityFromColor } from '@modules/EditorModu
 import { SettingsFontSelector } from '@features/stories/editorSettings/components/SettingsFontSelector/SettingsFontSelector';
 import { useTranslation } from 'react-i18next';
 import { Icon } from '@components';
-import { useElementSize } from '@hooks';
 
 type Props = {
   id: string;
@@ -33,9 +32,7 @@ type Props = {
 };
 
 export const TextWidgetSettings: React.FC<Props> = (props) => {
-  const { id, params, position, onChangePosition, onChange } = props;
-
-  const elementSize = useElementSize(id, position);
+  const { params, position, onChangePosition, onChange } = props;
 
   const { t } = useTranslation();
 
@@ -53,6 +50,7 @@ export const TextWidgetSettings: React.FC<Props> = (props) => {
   const handleChangePosition = (field: string) => (value: any) => {
     onChangePosition({
       ...position,
+      realWidth: field === 'width' ? value : position.realWidth,
       [field]: value
     });
   };
@@ -81,17 +79,6 @@ export const TextWidgetSettings: React.FC<Props> = (props) => {
 
     return 100;
   }, [params.color]);
-
-  useEffect(() => {
-    onChangePosition({
-      ...position,
-      width: +position.width,
-      height: elementSize.height,
-      realWidth: +position.width,
-      realHeight: elementSize.height
-    });
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [elementSize]);
 
   const handleAlignChange = (alignParams: SettingAlignOnChangeType) => {
     if (alignParams.horizontal) {
@@ -143,7 +130,7 @@ export const TextWidgetSettings: React.FC<Props> = (props) => {
               postfix="px"
               prefix="H"
               type="number"
-              value={elementSize.height}
+              value={position.realHeight}
               onChange={handleChangePosition('height')}
             />
           </ControlGroup>

@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React from 'react';
 import { GiphyWidgetParamsType, SettingsBox } from '@modules';
 import {
   WidgetPositionType,
@@ -16,7 +16,6 @@ import {
 } from '@features/stories/editorSettings/components';
 import { useTranslation } from 'react-i18next';
 import { Icon } from '@components';
-import { useElementSize } from '@hooks';
 
 type Props = {
   id: string;
@@ -31,7 +30,6 @@ type Props = {
 
 export const GiphyWidgetSettings: React.FC<Props> = (props) => {
   const {
-    id,
     keepRatio,
     params,
     position,
@@ -53,19 +51,11 @@ export const GiphyWidgetSettings: React.FC<Props> = (props) => {
   const handleChangePosition = (field: string) => (value: any) => {
     onChangePosition({
       ...position,
-      [field]: value
+      [field]: value,
+      realWidth: field === 'width' ? value : position.realWidth,
+      realHeight: field === 'height' ? value : position.realHeight
     });
   };
-
-  const elementSize = useElementSize(id, position);
-
-  useEffect(() => {
-    onChangePosition({
-      ...position,
-      realWidth: +position.width,
-      realHeight: +position.height
-    });
-  }, [elementSize]);
 
   const handleAlignChange = (alignParams: SettingAlignOnChangeType) => {
     if (alignParams.horizontal) {

@@ -36,9 +36,7 @@ interface Props {
 }
 
 export const EmojiReactionWidgetSettings: React.FunctionComponent<Props> = (props) => {
-  const { id, params, position, positionLimits, onChangePosition, onChange } = props;
-
-  const elementSize = useElementSize(id, position);
+  const { params, position, positionLimits, onChangePosition, onChange } = props;
 
   const { t } = useTranslation();
 
@@ -80,7 +78,8 @@ export const EmojiReactionWidgetSettings: React.FunctionComponent<Props> = (prop
   const handleChangePosition = (field: string) => (value: any) => {
     onChangePosition({
       ...position,
-      [field]: value
+      [field]: value,
+      realHeight: field === 'height' ? value : position.realHeight
     });
   };
   useEffect(() => {
@@ -101,14 +100,6 @@ export const EmojiReactionWidgetSettings: React.FunctionComponent<Props> = (prop
       )
     });
   };
-
-  useEffect(() => {
-    onChangePosition({
-      ...position,
-      realWidth: elementSize.width,
-      realHeight: elementSize.height
-    });
-  }, [elementSize]);
 
   const handleAlignChange = (alignParams: SettingAlignOnChangeType) => {
     if (alignParams.horizontal) {
@@ -153,7 +144,7 @@ export const EmojiReactionWidgetSettings: React.FunctionComponent<Props> = (prop
               postfix="px"
               prefix="W"
               type="number"
-              value={elementSize.width}
+              value={position.realWidth}
               onChange={handleChangePosition('width')}
             />
             <SettingsInput
@@ -162,7 +153,7 @@ export const EmojiReactionWidgetSettings: React.FunctionComponent<Props> = (prop
               postfix="px"
               prefix="H"
               type="number"
-              value={elementSize.height}
+              value={position.height}
               onChange={handleChangePosition('height')}
             />
           </ControlGroup>

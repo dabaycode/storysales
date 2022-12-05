@@ -1,5 +1,16 @@
-import { GroupPositionType, Story, WidgetType } from '.';
+import { GroupPositionType, SaveStatus, Story, WidgetType } from '.';
 
+type ChangedWidgetType = {
+  widgetId: string;
+  saveStatus: SaveStatus;
+};
+
+export type ChangedObjectsType = {
+  id: string;
+  storyId: string;
+  saveStatus: SaveStatus;
+  widgets?: ChangedWidgetType[];
+};
 export interface StoriesState {
   stories: { [storyId: string]: Story };
   editor: {
@@ -9,12 +20,9 @@ export interface StoriesState {
     group: GroupPositionType | null;
     isPickerOpen: boolean;
     keepRatio: boolean;
-    changedStories: string[];
+    changedObjects: ChangedObjectsType[];
   };
   filter: any;
   status: 'idle' | 'pending' | 'loaded';
-  savingStatus: 'notsaved' | 'saving' | 'saved';
   creatingStatus: 'notcreated' | 'creating' | 'created';
-  storiesSavingStatus: 'notsaved' | 'saving' | 'saved';
-  readyToSave: boolean;
 }

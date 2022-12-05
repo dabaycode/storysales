@@ -127,6 +127,8 @@ export const StoryEditorMoveable: React.FC<StoryEditorMoveableProps> = (props) =
         ...currentWidget.position,
         x: Math.ceil(e.lastEvent.left),
         y: Math.ceil(e.lastEvent.top),
+        realHeight: Math.round(rect.offsetHeight),
+        realWidth: Math.round(rect.offsetWidth),
         origin: {
           width: Math.floor(rect.width),
           height: Math.floor(rect.height),
@@ -222,6 +224,8 @@ export const StoryEditorMoveable: React.FC<StoryEditorMoveableProps> = (props) =
 
     updateState(e.target.id, {
       ...currentWidget.position,
+      realHeight: Math.round(rect.offsetHeight),
+      realWidth: Math.round(rect.offsetWidth),
       origin: {
         width: Math.floor(rect.width),
         height: Math.floor(rect.height),
@@ -291,6 +295,8 @@ export const StoryEditorMoveable: React.FC<StoryEditorMoveableProps> = (props) =
         ...widgets[0],
         position: {
           ...widgets[0].position,
+          realHeight: Math.round(rect.offsetHeight),
+          realWidth: Math.round(rect.offsetWidth),
           origin: {
             width: Math.floor(rect.width),
             height: Math.floor(rect.height),
@@ -300,7 +306,7 @@ export const StoryEditorMoveable: React.FC<StoryEditorMoveableProps> = (props) =
         }
       });
     }
-  }, [content, isGroupMode, isAltPressed]);
+  }, [moveableRef.current, content, isGroupMode, isAltPressed, position.width, position.height]);
 
   useEffect(() => {
     setTargets(document.querySelectorAll(widgetIds.map((item) => `#${item}`).join(', ')));

@@ -1,4 +1,4 @@
-import React, { useCallback, useMemo, useEffect } from 'react';
+import React, { useCallback, useMemo } from 'react';
 import {
   SettingsBox,
   ColorPicker,
@@ -27,7 +27,6 @@ import { getChangedOpacityColor, getOpacityFromColor } from '@modules/EditorModu
 import { SettingsFontSelector } from '@features/stories/editorSettings/components/SettingsFontSelector/SettingsFontSelector';
 import { useTranslation } from 'react-i18next';
 import { Icon, IconResize } from '@components';
-import { useElementSize } from '@hooks';
 import { ClickMeWidgetParamsType } from '../../_types';
 import './ClickMeWidgetSettings.scss';
 
@@ -44,7 +43,6 @@ export interface ClickMeWidgetSettingsProps {
 
 export const ClickMeWidgetSettings = React.memo((props: ClickMeWidgetSettingsProps) => {
   const {
-    id,
     params,
     position,
     keepRatio,
@@ -53,8 +51,6 @@ export const ClickMeWidgetSettings = React.memo((props: ClickMeWidgetSettingsPro
     onChangePosition,
     onChangeKeepRatio
   } = props;
-
-  const elementSize = useElementSize(id, position);
 
   const { t } = useTranslation();
 
@@ -79,13 +75,17 @@ export const ClickMeWidgetSettings = React.memo((props: ClickMeWidgetSettingsPro
         onChangePosition({
           ...position,
           width: value,
-          height: Math.round(value / positionLimits.ratioIndex)
+          height: Math.round(value / positionLimits.ratioIndex),
+          realWidth: value,
+          realHeight: Math.round(value / positionLimits.ratioIndex)
         });
       } else if (field === 'height') {
         onChangePosition({
           ...position,
           width: Math.round(value * positionLimits.ratioIndex),
-          height: value
+          height: value,
+          realHeight: value,
+          realWidth: Math.round(value * positionLimits.ratioIndex)
         });
       }
     } else {
@@ -130,15 +130,6 @@ export const ClickMeWidgetSettings = React.memo((props: ClickMeWidgetSettingsPro
 
     return 100;
   }, [params.borderColor]);
-
-  useEffect(() => {
-    onChangePosition({
-      ...position,
-      realWidth: +position.width,
-      realHeight: elementSize.height
-    });
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [elementSize]);
 
   const handleAlignChange = (alignParams: SettingAlignOnChangeType) => {
     if (alignParams.horizontal) {
@@ -192,7 +183,7 @@ export const ClickMeWidgetSettings = React.memo((props: ClickMeWidgetSettingsPro
               postfix="px"
               prefix="H"
               type="number"
-              value={elementSize.height}
+              value={position.realHeight}
               onChange={handleChangePosition('height')}
             />
           </ControlGroup>

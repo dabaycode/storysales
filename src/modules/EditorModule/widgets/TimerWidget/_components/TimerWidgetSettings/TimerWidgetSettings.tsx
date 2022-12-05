@@ -36,9 +36,7 @@ interface Props {
 }
 
 export const TimerWidgetSettings: React.FunctionComponent<Props> = (props) => {
-  const { id, params, position, positionLimits, onChange, onChangePosition } = props;
-
-  const elementSize = useElementSize(id, position);
+  const { params, position, positionLimits, onChange, onChangePosition } = props;
 
   const handleChangeColor = (color: string) => {
     onChange({ ...params, color });
@@ -58,13 +56,17 @@ export const TimerWidgetSettings: React.FunctionComponent<Props> = (props) => {
         onChangePosition({
           ...position,
           width: value,
-          height: Math.round(value / positionLimits.ratioIndex)
+          realWidth: value,
+          height: Math.round(value / positionLimits.ratioIndex),
+          realHeight: Math.round(value / positionLimits.ratioIndex)
         });
       } else if (field === 'height') {
         onChangePosition({
           ...position,
           width: Math.round(value * positionLimits.ratioIndex),
-          height: value
+          realWidth: Math.round(value * positionLimits.ratioIndex),
+          height: value,
+          realHeight: value
         });
       }
     } else {
@@ -85,15 +87,6 @@ export const TimerWidgetSettings: React.FunctionComponent<Props> = (props) => {
     },
     [dispatch]
   );
-
-  useEffect(() => {
-    onChangePosition({
-      ...position,
-      width: +position.width,
-      height: elementSize.height
-    });
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [elementSize]);
 
   const handleAlignChange = (alignParams: SettingAlignOnChangeType) => {
     if (alignParams.horizontal) {
@@ -147,7 +140,7 @@ export const TimerWidgetSettings: React.FunctionComponent<Props> = (props) => {
               postfix="px"
               prefix="H"
               type="number"
-              value={elementSize.height}
+              value={position.realHeight}
               onChange={handleChangePosition('height')}
             />
           </ControlGroup>
