@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import block from 'bem-cn';
-import { GroupsLine } from '@features';
+import { GroupsLine, LocaleSelector } from '@features';
 import { useTranslation } from 'react-i18next';
 import { useParams } from 'react-router-dom';
 import { useGroup } from '@features/groups/hooks';
@@ -48,7 +48,7 @@ export const AppStoriesRoute: React.FC = () => {
         <GroupsLine />
       </div>
       <div className={b('tabs')}>
-        <Tabs tabs={tabs} />
+        <Tabs tabs={tabs} tabsLineControl={<LocaleSelector isRight theme="light" />} />
       </div>
     </div>
   );

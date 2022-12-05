@@ -1,6 +1,5 @@
 import React, { useCallback } from 'react';
 import cn from 'classnames';
-import { useHistory } from 'react-router-dom';
 import { Button, Logo } from '@components';
 import './AuthLayout.scss';
 
@@ -23,8 +22,7 @@ export const AuthLayout = ({
   children,
   template
 }: PropsType) => {
-  const hadnleGoodle = useCallback(() => {}, []);
-  // const history = useHistory();
+  const hadnleGoodle = useCallback(() => { }, []);
 
   return (
     <div className={cn(`${CLASS_NAME}`)}>

@@ -51,10 +51,6 @@ export const Header: React.FC<Props> = (props) => {
         </div>
         <div className={b('col', { centered: true })}>{centerNav}</div>
         <div className={b('col', { right: true })}>
-          <LocaleSelector theme="light" />
-
-          <div className={b('separator')} />
-
           <Drop
             control={
               <div className={b('authControl')}>

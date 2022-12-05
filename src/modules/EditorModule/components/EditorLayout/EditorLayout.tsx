@@ -7,7 +7,7 @@ import { useParams } from 'react-router-dom';
 import { useFetchApps, useSelectApp } from '@features';
 import { useAuth } from '@hooks';
 import WidgetSettingsFactory from '../../../../features/stories/containers/SettingsPanel/WidgetSettingsFactory';
-import { EditorHeader, EditorSidebar } from './_components';
+import { EditorHeader, EditorSidebar } from './components';
 
 import 'simplebar-react/dist/simplebar.min.css';
 import './EditorLayout.scss';

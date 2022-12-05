@@ -86,7 +86,7 @@
     stroke: #FFFFFF;
   }
 
-  &__removeBtn {
+  &__toolbarBtn {
     width: 48px;
     height: 48px;
     display: flex;
@@ -97,9 +97,20 @@
     background: transparent;
     border-radius: 12px;
     transition: .225s all ease-in-out;
+    margin-right: 12px;
+
+    &:last-child {
+      margin-right: 0;
+    }
 
     &:hover {
       background: map-get($fresh-theme-colors, 'black');
+    }
+  }
+
+  &__toolbarBtnIcon {
+    &_white {
+      stroke: #FFFFFF;
     }
   }
 
@@ -132,8 +143,6 @@
     }
   }
   
-
-
   &__storyParams {
     display: flex;
     justify-content: center;

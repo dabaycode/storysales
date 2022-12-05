@@ -9,7 +9,7 @@ import { nanoid } from 'nanoid';
 import { useTranslation } from 'react-i18next';
 import { getWidgetPositionLimits } from '@features/stories/consts';
 import { useSelector } from 'react-redux';
-import { DEFAULT_WIDGET_ZINDEX } from '@modules/EditorModule/_components/EditorLayout/_components/EditorSidebar/_components/consts';
+import { DEFAULT_WIDGET_ZINDEX } from '@modules/EditorModule/components/EditorLayout/components/EditorSidebar/_components/consts';
 
 const b = block('GiphyWidgetList');
 
