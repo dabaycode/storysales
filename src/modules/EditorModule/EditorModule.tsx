@@ -1,7 +1,7 @@
 import React from 'react';
 import { Route, Switch } from 'react-router-dom';
 import { EditorStories } from '@features';
-import { EditorLayout } from './_components';
+import { EditorLayout } from './components';
 
 export const EditorModule: React.FC = () => (
   <Switch>

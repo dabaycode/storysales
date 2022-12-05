@@ -14,9 +14,10 @@ const b = block('LocaleSelector');
 
 interface Props {
   theme?: 'light' | 'dark';
+  isRight?: boolean;
 }
 
-export const LocaleSelector: React.FC<Props> = memo(({ theme = 'dark' }) => {
+export const LocaleSelector: React.FC<Props> = memo(({ theme = 'dark', isRight }) => {
   const dispatch = useAppDispatch();
   const { appId } = useParams<{ groupId: string; appId: string }>();
   const app = useSelector((store: RootState) => store.appManager);
@@ -54,7 +55,7 @@ export const LocaleSelector: React.FC<Props> = memo(({ theme = 'dark' }) => {
   if (currentLocale) {
     return (
       <div className={b()}>
-        <Drop control={control}>
+        <Drop control={control} isRight={isRight}>
           <div className={b('menu')}>
             <Link className={b('menuManage')} to={`/dashboard/${appId}/settings/Localization`}>
               <p className={b('menuExtLink')}>{t('dashboard.header.manageLocalization')}</p>

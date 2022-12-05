@@ -18,5 +18,11 @@
         border: none !important;
         border-radius: 0!important;
         z-index: 4000!important;
+
+    &_right {
+        right: 0 !important;
+        left: auto !important;
+        transform: translate(0, 38px) !important;
+    }
   }
 }

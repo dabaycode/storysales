@@ -1,23 +1,20 @@
 import React, { useEffect, useState } from 'react';
 import block from 'bem-cn';
-import './DashboardLayout.scss';
 import { useParams } from 'react-router-dom';
 import { useSelector } from 'react-redux';
 import { ConfirmEmailModal } from '@modules/AuthModule/_components';
 import { useTranslation } from 'react-i18next';
 import { AddAppPage } from '@modules';
-import { useFetchApps, useSelectApp } from '@features';
+import { useFetchApps, useSelectApp, ChooseAppContainer } from '@features';
 import { Header } from '@components';
 import { useAuth } from '@hooks';
 import { AppSideNav } from '../AppSideNav/AppSideNav';
-import { ChooseAppContainer } from '../../../../features/appsManagerSlice/containers/ChooseAppContainer/ChooseAppContainer';
 import { RootState } from '../../../../store';
+import './DashboardLayout.scss';
 
 const b = block('DashboardLayout');
 
-interface Props {}
-
-export const DashboardLayout: React.FunctionComponent<Props> = (props) => {
+export const DashboardLayout: React.FC = (props) => {
   const { children } = props;
   const { appId } = useParams<{ appId: string }>();
   const userState = useSelector((store: RootState) => store.user);

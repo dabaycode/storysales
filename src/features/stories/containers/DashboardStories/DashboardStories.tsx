@@ -141,22 +141,18 @@ export const DashboardStories: React.FunctionComponent<PropsType> = ({ isLoading
                         {t('dashboard.stories.removeToDraft')}
                       </button>
                     )}
-
-                    {onDefaultLocale && (
-                      <button className={b('btn')} onClick={handleCopyStory(story.id)}>
-                        <Icon className={b('btn-icon').toString()} name="copy" />
-                        {t('editor.duplicate')}
-                      </button>
-                    )}
                   </div>
 
                   {onDefaultLocale && (
                     <div className={b('toolBar')}>
-                      <button className={b('removeBtn')} onClick={handleRemove(story.id)}>
+                      <button className={b('toolbarBtn')} onClick={handleCopyStory(story.id)}>
                         <Icon
-                          className={b('removeBtnIcon', { single: true }).toString()}
-                          name="delete-fresh"
+                          className={b('toolbarBtnIcon', { white: true }).toString()}
+                          name="copy"
                         />
+                      </button>
+                      <button className={b('toolbarBtn')} onClick={handleRemove(story.id)}>
+                        <Icon className={b('toolbarBtnIcon').toString()} name="delete-fresh" />
                       </button>
                     </div>
                   )}

@@ -6,7 +6,7 @@ import { getReducedValue, getScalableValue, makeNewWidgetFromExist } from '@feat
 import './WidgetContextMenu.scss';
 import { storiesSlice } from '@features';
 import { useDispatch } from 'react-redux';
-import { DEFAULT_WIDGET_ZINDEX } from '@modules/EditorModule/_components/EditorLayout/_components/EditorSidebar/_components/consts';
+import { DEFAULT_WIDGET_ZINDEX } from '@modules/EditorModule/components/EditorLayout/components/EditorSidebar/_components/consts';
 
 const b = block('WidgetContextMenu');
 
