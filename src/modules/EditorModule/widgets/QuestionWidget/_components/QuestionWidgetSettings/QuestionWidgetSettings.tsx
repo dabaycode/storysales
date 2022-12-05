@@ -60,13 +60,17 @@ export const QuestionWidgetSettings = memo(
           onChangePosition({
             ...position,
             width: value,
-            height: Math.round(value / positionLimits.ratioIndex)
+            realWidth: value,
+            height: Math.round(value / positionLimits.ratioIndex),
+            realHeight: Math.round(value / positionLimits.ratioIndex)
           });
         } else if (field === 'height') {
           onChangePosition({
             ...position,
             width: Math.round(value * positionLimits.ratioIndex),
-            height: value
+            height: value,
+            realHeight: value,
+            realWidth: Math.round(value * positionLimits.ratioIndex)
           });
         }
       } else {
@@ -76,16 +80,6 @@ export const QuestionWidgetSettings = memo(
         });
       }
     };
-
-    const elementSize = useElementSize(id, position);
-
-    useEffect(() => {
-      onChangePosition({
-        ...position,
-        realWidth: +position.width,
-        realHeight: elementSize.height
-      });
-    }, [elementSize]);
 
     const { t } = useTranslation();
 
@@ -141,7 +135,7 @@ export const QuestionWidgetSettings = memo(
                 postfix="px"
                 prefix="H"
                 type="number"
-                value={elementSize.height}
+                value={position.realHeight}
                 onChange={handleChangePosition('height')}
               />
             </ControlGroup>

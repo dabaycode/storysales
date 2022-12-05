@@ -1,4 +1,4 @@
-import React, { memo, useCallback, useEffect } from 'react';
+import React, { memo, useCallback } from 'react';
 import { Emoji } from 'emoji-mart';
 import { SettingsBox, WidgetThemes, WidgetThemesColor, EmojiWidget } from '@modules';
 import { storiesSlice } from '@features/stories/storiesSlice';
@@ -20,7 +20,6 @@ import {
 import { useTranslation } from 'react-i18next';
 import { Button, Icon } from '@components';
 import { Drop } from '@custom';
-import { useElementSize } from '@hooks';
 import { SliderWidgetParamsType } from '../../_types';
 
 type PropsType = {
@@ -42,8 +41,6 @@ export const SliderWidgetSettings = memo(
     onChangePosition,
     onChange
   }: PropsType) => {
-    const elementSize = useElementSize(id, position);
-
     const { t } = useTranslation();
 
     const handleChangeText = useCallback(
@@ -73,13 +70,17 @@ export const SliderWidgetSettings = memo(
           onChangePosition({
             ...position,
             width: value,
-            height: Math.round(value / positionLimits.ratioIndex)
+            realWidth: value,
+            height: Math.round(value / positionLimits.ratioIndex),
+            realHeight: Math.round(value / positionLimits.ratioIndex)
           });
         } else if (field === 'height') {
           onChangePosition({
             ...position,
             width: Math.round(value * positionLimits.ratioIndex),
-            height: value
+            realWidth: Math.round(value * positionLimits.ratioIndex),
+            height: value,
+            realHeight: value
           });
         }
       } else {
@@ -98,14 +99,6 @@ export const SliderWidgetSettings = memo(
       },
       [dispatch]
     );
-
-    useEffect(() => {
-      onChangePosition({
-        ...position,
-        realWidth: +position.width,
-        realHeight: elementSize.height
-      });
-    }, [elementSize]);
 
     const handleAlignChange = (alignParams: SettingAlignOnChangeType) => {
       if (alignParams.horizontal) {
@@ -159,7 +152,7 @@ export const SliderWidgetSettings = memo(
                 postfix="px"
                 prefix="H"
                 type="number"
-                value={elementSize.height}
+                value={position.realHeight}
                 onChange={handleChangePosition('height')}
               />
             </ControlGroup>

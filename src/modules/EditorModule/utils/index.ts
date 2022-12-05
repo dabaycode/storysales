@@ -77,6 +77,16 @@ export const getOpacityFromColor = (color: string) => {
   return Math.round(parsed.rgba[parsed.rgba.length - 1] * 100);
 };
 
+export const getRealElementSize = (id: string) => {
+  const element = document.querySelector(`#${id}`);
+
+  if (element) {
+    return { realWidth: element.clientWidth, realHeight: element.clientHeight };
+  }
+
+  return { realWidth: 0, realHeight: 0 };
+};
+
 interface Stroke {
   strokeThickness: number;
   strokeColor: BorderType;

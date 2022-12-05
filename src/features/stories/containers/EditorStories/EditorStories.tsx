@@ -6,14 +6,15 @@ import { useSelector } from 'react-redux';
 import { RootState, useAppDispatch } from '@store';
 import { useParams } from 'react-router-dom';
 import SimpleBar from 'simplebar-react';
+import { nanoid } from 'nanoid';
 import { useTranslation } from 'react-i18next';
 import { StoryCardMessage, StoryHiddenMessage } from '@features/stories/components';
 import { useFetchStories, useIsDefaultLanguageChoosen } from '@features/stories/hooks';
 import { checkIsNotInput } from '@features';
-import { Story } from '@features/stories/types';
-import { useCardSize } from '@hooks';
+import { SaveStatus, Story } from '@features/stories/types';
+import { useCardSize, useDebounce } from '@hooks';
 import { StoryRenderingFallback } from '../../components/StoryRenderingFallback/StoryRenderingFallback';
-import { storiesSlice } from '../../storiesSlice';
+import { fetchSaveStory, storiesSlice } from '../../storiesSlice';
 import AddStory from '../AddStory/AddStory';
 import StoryEditor from '../StoryEditor/StoryEditor';
 import StoryPreview from '../../components/StoryPreview/StoryPreview';
@@ -31,6 +32,7 @@ export const EditorStories: React.FC = () => {
   const { t } = useTranslation();
 
   const status = useSelector((store: RootState) => store.stories.status);
+  const changedObjects = useSelector((store: RootState) => store.stories.editor.changedObjects);
   const stories = useSelector((store: RootState) => store.stories.stories);
   const selectedWidgetIds = useSelector(
     (store: RootState) => store.stories.editor.selectedWidgetIds
@@ -48,6 +50,48 @@ export const EditorStories: React.FC = () => {
       setIsBlockFetchStories(false);
     }, 0);
   }, []);
+
+  const selectedStory = selectedStoryId ? stories[selectedStoryId] : null;
+  const selectedStoryChanged = useDebounce(selectedStory);
+
+  const [isSavePrevented, setIsSavePrevented] = useState(true);
+
+  useEffect(() => {
+    setIsSavePrevented(true);
+  }, [selectedStoryId]);
+
+  useEffect(() => {
+    if (selectedStoryChanged && !isSavePrevented) {
+      dispatch(
+        storiesSlice.actions.addChangedObject({
+          id: nanoid(),
+          storyId: selectedStoryChanged.id,
+          saveStatus: SaveStatus.NOT_SAVED
+        })
+      );
+    } else {
+      setIsSavePrevented(false);
+    }
+  }, [selectedStoryChanged]);
+
+  useEffect(() => {
+    const notSavedStories = changedObjects.filter(
+      (item) => item.saveStatus === SaveStatus.NOT_SAVED
+    );
+
+    notSavedStories.forEach((storyObj) => {
+      const story = stories[storyObj.storyId];
+
+      dispatch(
+        fetchSaveStory({
+          appId,
+          groupId,
+          story,
+          changedObjectId: storyObj.id
+        })
+      );
+    });
+  }, [changedObjects]);
 
   const groups = useSelector((store: RootState) => store.groups.groups);
   const currentGroup = groups.find((group) => group.id === groupId);

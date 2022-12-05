@@ -1,8 +1,9 @@
-import { createAsyncThunk, createSlice, nanoid, PayloadAction } from '@reduxjs/toolkit';
+import { createAsyncThunk, createSlice, PayloadAction } from '@reduxjs/toolkit';
 import { API } from '@services';
 import { StoryStatus, informSlice, COPY_WIDGET_DEVIATION, makeNewWidgetFromExist } from '@features';
 import { BackgroundType } from '@modules';
 import { RootState } from '@store';
+import { nanoid } from 'nanoid';
 import i18n from '../../i18n/i18n';
 import {
   StoriesState,
@@ -11,7 +12,9 @@ import {
   WidgetType,
   GroupPositionType,
   ElementHorizontalAlign,
-  ElementVerticalAlign
+  ElementVerticalAlign,
+  ChangedObjectsType,
+  SaveStatus
 } from './types';
 
 const initialState: StoriesState = {
@@ -21,16 +24,13 @@ const initialState: StoriesState = {
     selectedStoryId: null,
     selectedWidgetIds: [],
     group: null,
-    changedStories: [],
+    changedObjects: [],
     isPickerOpen: false,
     keepRatio: false
   },
   filter: 'draft',
   status: 'idle',
-  savingStatus: 'saved',
-  creatingStatus: 'created',
-  readyToSave: false,
-  storiesSavingStatus: 'notsaved'
+  creatingStatus: 'created'
 };
 
 export const storiesSlice = createSlice({
@@ -45,22 +45,15 @@ export const storiesSlice = createSlice({
         selectedStoryId: action.payload.length ? action.payload[0].id : null,
         selectedWidgetIds: [],
         group: null,
-        changedStories: [],
+        changedObjects: [],
         isPickerOpen: false,
         keepRatio: false
       };
       state.status = 'loaded';
-      state.savingStatus = 'saved';
       state.creatingStatus = 'created';
-    },
-    addChangedStory(state, action: PayloadAction<Story['id']>) {
-      if (!state.editor.changedStories.some((id) => id === action.payload)) {
-        state.editor.changedStories = [...state.editor.changedStories, action.payload];
-      }
     },
     updateStories(state, action: PayloadAction<Story[]>) {
       state.stories = action.payload.reduce((a, story) => ({ ...a, [story.id]: story }), {});
-      state.readyToSave = false;
     },
     updateStory(state, action: PayloadAction<Story>) {
       const newStories = Object.values(state.stories).map((item) => {
@@ -72,19 +65,9 @@ export const storiesSlice = createSlice({
       });
 
       state.stories = newStories.reduce((a, story) => ({ ...a, [story.id]: story }), {});
-
-      if (!state.editor.changedStories.some((id) => id === action.payload.id)) {
-        state.editor.changedStories = [...state.editor.changedStories, action.payload.id];
-      }
-
-      if (state.savingStatus !== 'saving') {
-        state.savingStatus = 'notsaved';
-      }
-
-      state.readyToSave = false;
     },
-    setChangedStories(state, action: PayloadAction<string[]>) {
-      state.editor.changedStories = action.payload;
+    setChangedObjects(state, action: PayloadAction<ChangedObjectsType[]>) {
+      state.editor.changedObjects = action.payload;
     },
     setLoadingStatus(state, action: PayloadAction<StoriesState['status']>) {
       state.status = action.payload;
@@ -92,11 +75,22 @@ export const storiesSlice = createSlice({
     setFilter(state, action: PayloadAction<StoryStatus>) {
       state.filter = action.payload;
     },
-    setSavingStatus(state, action: PayloadAction<StoriesState['savingStatus']>) {
-      state.savingStatus = action.payload;
+    addChangedObject(state, action: PayloadAction<ChangedObjectsType>) {
+      state.editor.changedObjects = [...state.editor.changedObjects, action.payload];
     },
-    setStoriesSavingStatus(state, action: PayloadAction<StoriesState['storiesSavingStatus']>) {
-      state.storiesSavingStatus = action.payload;
+    deleteChangedObject(state, action: PayloadAction<string>) {
+      state.editor.changedObjects = state.editor.changedObjects.filter(
+        (item) => item.id !== action.payload
+      );
+    },
+    setChangedObjectSavingStatus(state, action: PayloadAction<{ id: string; status: SaveStatus }>) {
+      state.editor.changedObjects = state.editor.changedObjects.map((item) => {
+        if (item.id === action.payload.id) {
+          return { ...item, saveStatus: action.payload.status };
+        }
+
+        return item;
+      });
     },
     setCreatingStatus(state, action: PayloadAction<StoriesState['creatingStatus']>) {
       state.creatingStatus = action.payload;
@@ -121,16 +115,15 @@ export const storiesSlice = createSlice({
 
         if (duplicatedPosition) {
           state.stories[duplicatedPosition].position = state.stories[selectedStoryId].position;
+
+          storiesSlice.actions.addChangedObject({
+            id: nanoid(),
+            storyId: duplicatedPosition,
+            saveStatus: SaveStatus.NOT_SAVED
+          });
         }
 
         state.stories[selectedStoryId].position = payload;
-
-        if (!state.editor.changedStories.some((id) => id === selectedStoryId)) {
-          state.editor.changedStories = [...state.editor.changedStories, selectedStoryId];
-        }
-
-        state.savingStatus = 'notsaved';
-        state.readyToSave = false;
       }
     },
     setVisibility(
@@ -157,15 +150,6 @@ export const storiesSlice = createSlice({
     },
     setBackground(state, action: PayloadAction<{ id: string; background: BackgroundType }>) {
       state.stories[action.payload.id].background = action.payload.background;
-
-      state.editor.changedStories = [...state.editor.changedStories, action.payload.id];
-
-      if (!state.editor.changedStories.some((id) => id === action.payload.id)) {
-        state.editor.changedStories = [...state.editor.changedStories, action.payload.id];
-      }
-
-      state.savingStatus = 'notsaved';
-      state.readyToSave = false;
     },
     updateWidgetsBuffer(state, action: PayloadAction<any>) {
       state.editor.widgetsBuffer = action.payload;
@@ -200,13 +184,6 @@ export const storiesSlice = createSlice({
         state.stories[selectedStoryId].widgets = state.stories[selectedStoryId].widgets.concat(
           newWidgets
         );
-
-        if (!state.editor.changedStories.some((id) => id === selectedStoryId)) {
-          state.editor.changedStories = [...state.editor.changedStories, selectedStoryId];
-        }
-
-        state.savingStatus = 'notsaved';
-        state.readyToSave = false;
       }
     },
     addStoryWidget(state, action: PayloadAction<any>) {
@@ -214,13 +191,6 @@ export const storiesSlice = createSlice({
 
       if (selectedStoryId) {
         state.stories[selectedStoryId].widgets.push(action.payload);
-
-        if (!state.editor.changedStories.some((id) => id === selectedStoryId)) {
-          state.editor.changedStories = [...state.editor.changedStories, selectedStoryId];
-        }
-
-        state.savingStatus = 'notsaved';
-        state.readyToSave = false;
       }
     },
     removeStoryWidgets(state) {
@@ -231,14 +201,6 @@ export const storiesSlice = createSlice({
         state.stories[selectedStoryId].widgets = state.stories[selectedStoryId].widgets.filter(
           ({ id }) => !selectedWidgetIds.includes(id)
         );
-
-        if (!state.editor.changedStories.some((id) => id === selectedStoryId)) {
-          state.editor.changedStories = [...state.editor.changedStories, selectedStoryId];
-        }
-
-        state.editor.selectedWidgetIds = [];
-        state.savingStatus = 'notsaved';
-        state.readyToSave = false;
       }
     },
     updateStoryWidgets(state, action: PayloadAction<WidgetType[]>) {
@@ -264,16 +226,6 @@ export const storiesSlice = createSlice({
             return widget;
           }
         );
-
-        if (!state.editor.changedStories.some((id) => id === selectedStoryId)) {
-          state.editor.changedStories = [...state.editor.changedStories, selectedStoryId];
-        }
-
-        if (state.savingStatus !== 'saving') {
-          state.savingStatus = 'notsaved';
-        }
-
-        state.readyToSave = false;
       }
     },
     updateStoryWidgetContentParams(
@@ -301,13 +253,6 @@ export const storiesSlice = createSlice({
             return widget;
           }
         );
-
-        if (!state.editor.changedStories.some((id) => id === selectedStoryId)) {
-          state.editor.changedStories = [...state.editor.changedStories, selectedStoryId];
-        }
-
-        state.savingStatus = 'notsaved';
-        state.readyToSave = false;
       }
     },
     setSelectedStoryWidgetIds(state, action: PayloadAction<string[]>) {
@@ -337,9 +282,6 @@ export const storiesSlice = createSlice({
     },
     setIsPickerOpen(state, action: PayloadAction<boolean>) {
       state.editor.isPickerOpen = action.payload;
-    },
-    setReadyToSave(state, action: PayloadAction<boolean>) {
-      state.readyToSave = action.payload;
     },
     setKeepRatio(state, action: PayloadAction<boolean>) {
       state.editor.keepRatio = action.payload;
@@ -696,9 +638,6 @@ export const fetchSaveStories = createAsyncThunk(
     },
     { dispatch, getState }
   ) => {
-    dispatch(storiesSlice.actions.setSavingStatus('saving'));
-    dispatch(storiesSlice.actions.setStoriesSavingStatus('saving'));
-
     const state = getState() as any;
     const currentLocale = state.appManager.currentLocale;
     const locales = state.appManager.appLocalization.languages.map((lang: any) => lang.shortName);
@@ -709,10 +648,7 @@ export const fetchSaveStories = createAsyncThunk(
       )
     );
 
-    dispatch(storiesSlice.actions.setStoriesSavingStatus('saved'));
-    dispatch(storiesSlice.actions.setSavingStatus('saved'));
-    dispatch(storiesSlice.actions.setReadyToSave(false));
-    dispatch(storiesSlice.actions.setChangedStories([]));
+    dispatch(storiesSlice.actions.setChangedObjects([]));
 
     if (!params.noNotification) {
       dispatch(
@@ -723,5 +659,34 @@ export const fetchSaveStories = createAsyncThunk(
         })
       );
     }
+  }
+);
+
+export const fetchSaveStory = createAsyncThunk(
+  'stories/fetchSaveStory',
+  async (
+    params: {
+      appId: string;
+      groupId: string;
+      story: Story;
+      changedObjectId: string;
+      noNotification?: boolean;
+    },
+    { dispatch, getState }
+  ) => {
+    dispatch(
+      storiesSlice.actions.setChangedObjectSavingStatus({
+        id: params.changedObjectId,
+        status: SaveStatus.SAVING
+      })
+    );
+
+    const state = getState() as any;
+    const currentLocale = state.appManager.currentLocale;
+    const locales = state.appManager.appLocalization.languages.map((lang: any) => lang.shortName);
+
+    await API.stories.update({ ...params, currentLocale, locales });
+
+    dispatch(storiesSlice.actions.deleteChangedObject(params.changedObjectId));
   }
 );

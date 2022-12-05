@@ -1,4 +1,4 @@
-import React, { memo, useEffect, useMemo } from 'react';
+import React, { memo, useMemo } from 'react';
 import { ColorPicker, SettingsBox, DropIcon, FontSizeIcon } from '@modules';
 import {
   ControlGroup,
@@ -15,21 +15,15 @@ import {
   getAlignVerticalPosition,
   STORY_POSITION
 } from '@features';
-import {
-  FONT_FAMILIES,
-  FONT_STYLES,
-  FONT_SIZE_LIMITS
-} from '@features/stories/editorSettings/constants';
+import { FONT_STYLES, FONT_SIZE_LIMITS } from '@features/stories/editorSettings/constants';
 import { getChangedOpacityColor, getOpacityFromColor } from '@modules/EditorModule/utils';
 import { SettingsFontSelector } from '@features/stories/editorSettings/components/SettingsFontSelector/SettingsFontSelector';
 import { useTranslation } from 'react-i18next';
 import { Icon, IconResize } from '@components';
-import { useElementSize } from '@hooks';
 import { SwipeUpWidgetParamsType } from '../../_types';
 import { MaterialIconsPicker } from '../../../_components/MaterialIconsPicker';
 
 type PropsType = {
-  id: string;
   params: SwipeUpWidgetParamsType;
   position: WidgetPositionType;
   positionLimits: WidgetPositionLimitsType;
@@ -38,9 +32,7 @@ type PropsType = {
 };
 
 export const SwipeUpWidgetSettings = memo(
-  ({ id, params, position, positionLimits, onChangePosition, onChange }: PropsType) => {
-    const elementSize = useElementSize(id, position);
-
+  ({ params, position, positionLimits, onChangePosition, onChange }: PropsType) => {
     const { t } = useTranslation();
 
     const handleChange = (field: string) => (value: any) => {
@@ -53,6 +45,7 @@ export const SwipeUpWidgetSettings = memo(
     const handleChangePosition = (field: string) => (value: any) => {
       onChangePosition({
         ...position,
+        realWidth: field === 'width' ? value : position.realWidth,
         [field]: value
       });
     };
@@ -73,15 +66,6 @@ export const SwipeUpWidgetSettings = memo(
 
       return 100;
     }, [params.color]);
-
-    useEffect(() => {
-      onChangePosition({
-        ...position,
-        realWidth: +position.width,
-        realHeight: elementSize.height
-      });
-      // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, [elementSize]);
 
     const handleAlignChange = (alignParams: SettingAlignOnChangeType) => {
       if (alignParams.horizontal) {
@@ -135,7 +119,7 @@ export const SwipeUpWidgetSettings = memo(
                 postfix="px"
                 prefix="H"
                 type="number"
-                value={elementSize.height}
+                value={position.realHeight}
                 onChange={handleChangePosition('height')}
               />
             </ControlGroup>

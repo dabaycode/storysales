@@ -80,7 +80,6 @@ const renderWidget = (
     case StoryObjectType.SWIPE_UP:
       return (
         <SwipeUpWidgetSettings
-          id={id}
           params={params}
           position={position}
           positionLimits={positionLimits}
@@ -234,7 +233,7 @@ const WidgetSettingsFactory: React.FC = memo(() => {
     );
   };
 
-  const handleChangePosition = (params: WidgetPositionType) => {
+  const handleChangePosition = (params: WidgetPositionType, stopSave?: boolean) => {
     dispatch(
       storiesSlice.actions.updateStoryWidget({
         widgetId: selectedStoryWidget.id,

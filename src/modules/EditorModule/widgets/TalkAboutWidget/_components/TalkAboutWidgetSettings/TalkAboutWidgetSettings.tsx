@@ -1,5 +1,4 @@
-import React, { useCallback, useEffect } from 'react';
-import block from 'bem-cn';
+import React, { useCallback } from 'react';
 import { API } from '@services';
 import {
   SettingsUploadImage,
@@ -21,7 +20,6 @@ import { storiesSlice } from '@features/stories/storiesSlice';
 import { useTranslation } from 'react-i18next';
 import { Drop } from '@custom';
 import { Icon } from '@components';
-import { useElementSize } from '@hooks';
 import { SettingsBox, WidgetThemes, WidgetThemesColor } from '../../../_components';
 import './TalkAboutWidgetSettings.scss';
 import { TalkAboutWidgetParamsType } from '../../_types';
@@ -36,7 +34,7 @@ interface Props {
 }
 
 export const TalkAboutWidgetSettings: React.FunctionComponent<Props> = (props) => {
-  const { id, params, positionLimits, position, onChangePosition, onChange } = props;
+  const { params, positionLimits, position, onChangePosition, onChange } = props;
 
   const { t } = useTranslation();
 
@@ -63,12 +61,14 @@ export const TalkAboutWidgetSettings: React.FunctionComponent<Props> = (props) =
         onChangePosition({
           ...position,
           width: value,
-          height: Math.round(value / positionLimits.ratioIndex)
+          height: Math.round(value / positionLimits.ratioIndex),
+          realHeight: Math.round(value / positionLimits.ratioIndex)
         });
       } else if (field === 'height') {
         onChangePosition({
           ...position,
           width: Math.round(value * positionLimits.ratioIndex),
+          realWidth: Math.round(value * positionLimits.ratioIndex),
           height: value
         });
       }
@@ -88,16 +88,6 @@ export const TalkAboutWidgetSettings: React.FunctionComponent<Props> = (props) =
     },
     [dispatch]
   );
-
-  const elementSize = useElementSize(id, position);
-
-  useEffect(() => {
-    onChangePosition({
-      ...position,
-      realWidth: +position.width,
-      realHeight: +elementSize.height
-    });
-  }, [elementSize]);
 
   const handleAlignChange = (alignParams: SettingAlignOnChangeType) => {
     if (alignParams.horizontal) {
@@ -151,7 +141,7 @@ export const TalkAboutWidgetSettings: React.FunctionComponent<Props> = (props) =
               postfix="px"
               prefix="H"
               type="number"
-              value={elementSize.height}
+              value={position.realHeight}
               onChange={handleChangePosition('height')}
             />
           </ControlGroup>

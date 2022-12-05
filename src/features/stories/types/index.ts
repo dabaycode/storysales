@@ -24,6 +24,12 @@ export type BackgroundBlob = { type: 'image' | 'video'; value: Blob };
 export type BackgroundType = GradientValue | ColorValue | BackgrounValue;
 export type BorderType = GradientValue | ColorValue;
 
+export enum SaveStatus {
+  NOT_SAVED = 'NOT_SAVED',
+  SAVING = 'SAVING',
+  SAVED = 'SAVED'
+}
+
 export enum StoryObjectType {
   RECTANGLE = 'rectangle',
   ELLIPSE = 'ellipse',

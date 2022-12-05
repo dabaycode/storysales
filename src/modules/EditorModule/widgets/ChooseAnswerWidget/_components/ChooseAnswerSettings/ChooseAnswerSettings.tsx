@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect } from 'react';
+import React, { useCallback } from 'react';
 import block from 'bem-cn';
 import './ChooseAnswerSettings.scss';
 import { SettingsBox, WidgetThemes, WidgetThemesColor } from '@modules';
@@ -21,7 +21,6 @@ import { storiesSlice } from '@features/stories/storiesSlice';
 import { useTranslation } from 'react-i18next';
 import { Icon } from '@components';
 import { Drop } from '@custom';
-import { useElementSize } from '@hooks';
 import { ChooseAnswerParamsType } from '../../_types';
 
 const b = block('ChooseAnswerSettings');
@@ -48,8 +47,6 @@ export const ChooseAnswerSettings: React.FunctionComponent<Props> = (props) => {
       )
     });
   };
-
-  const elementSize = useElementSize(props.id, position);
 
   const { t } = useTranslation();
 
@@ -99,13 +96,17 @@ export const ChooseAnswerSettings: React.FunctionComponent<Props> = (props) => {
         onChangePosition({
           ...position,
           width: value,
-          height: Math.round(value / positionLimits.ratioIndex)
+          realWidth: value,
+          height: Math.round(value / positionLimits.ratioIndex),
+          realHeight: Math.round(value / positionLimits.ratioIndex)
         });
       } else if (field === 'height') {
         onChangePosition({
           ...position,
           width: Math.round(value * positionLimits.ratioIndex),
-          height: value
+          height: value,
+          realHeight: value,
+          realWidth: Math.round(value * positionLimits.ratioIndex)
         });
       }
     } else {
@@ -124,15 +125,6 @@ export const ChooseAnswerSettings: React.FunctionComponent<Props> = (props) => {
     },
     [dispatch]
   );
-
-  useEffect(() => {
-    onChangePosition({
-      ...position,
-      realWidth: +position.width,
-      realHeight: elementSize.height
-    });
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [elementSize]);
 
   const handleAlignChange = (alignParams: SettingAlignOnChangeType) => {
     if (alignParams.horizontal) {
@@ -186,7 +178,7 @@ export const ChooseAnswerSettings: React.FunctionComponent<Props> = (props) => {
               postfix="px"
               prefix="H"
               type="number"
-              value={elementSize.height}
+              value={position.realHeight}
               onChange={handleChangePosition('height')}
             />
           </ControlGroup>
