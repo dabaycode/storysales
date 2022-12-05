@@ -489,13 +489,13 @@ export const fetchCreateStory = createAsyncThunk(
     dispatch(storiesSlice.actions.setCreatingStatus('creating'));
 
     const state = getState() as any;
-    const locales = state.appManager.locales;
+    const appLangs = state.appManager.appLocalization.languages;
     const currentLocale = state.appManager.currentLocale;
 
     const { data, error } = await (
       await API.stories.create(
         params,
-        locales.map((item: any) => item.shortName)
+        appLangs.map((item: any) => item.shortName)
       )
     ).data;
 

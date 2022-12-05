@@ -15,7 +15,7 @@ import {
 } from '@modules';
 import { getWidgetPositionLimits } from '@features/stories/consts';
 import { DEFAULT_WIDGET_PARAMS } from '@features/consts';
-import { WIDGET_PARAMS } from '@modules/EditorModule/_components/EditorLayout/_components/EditorSidebar/_components/consts';
+import { WIDGET_PARAMS } from '@modules/EditorModule/components/EditorLayout/components/EditorSidebar/_components/consts';
 import i18n from '../../../i18n/i18n';
 import { StoryObjectType, WidgetType } from '../types';
 import { getScalableValue } from './calculateWidgetsValues';

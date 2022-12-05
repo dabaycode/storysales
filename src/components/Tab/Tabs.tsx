@@ -15,11 +15,12 @@ export type TabType = {
 interface Props {
   initialTabId?: string;
   tabHeaderControl?: React.ReactChild;
+  tabsLineControl?: React.ReactChild;
   tabs: TabType[];
 }
 
-export const Tabs: React.FunctionComponent<Props> = (props) => {
-  const { tabs, initialTabId, tabHeaderControl } = props;
+export const Tabs: React.FC<Props> = (props) => {
+  const { tabs, initialTabId, tabHeaderControl, tabsLineControl } = props;
   const [currentTabId, setCurrentTabId] = useState(initialTabId || tabs[0].id);
 
   const handleToggleTab = (tab: TabType['id']) => () => {
@@ -52,6 +53,7 @@ export const Tabs: React.FunctionComponent<Props> = (props) => {
                 {tab.title}
               </button>
             ))}
+            {tabsLineControl && <div className={b('tabsLineControl')}>{tabsLineControl}</div>}
           </nav>
         )}
 
