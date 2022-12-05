@@ -396,7 +396,6 @@ export const StoryEditorMoveable: React.FC<StoryEditorMoveableProps> = (props) =
       }
       origin={false}
       padding={undefined}
-      preventClickEventOnDrag
       ref={moveableRef}
       renderDirections={!isGroupMode ? RENDER_DIRECTIONS : false}
       resizable={!isGroupMode}

@@ -30,7 +30,7 @@ export const GroupsLine: React.FunctionComponent = (props) => {
     if (appState.appManager.current && currentLocale && appState.appManager.status === 'loaded') {
       dispatch(fetchGroups({ appId: appState.appManager.current as string }));
     }
-  }, [dispatch, currentLocale, appState.appManager.current]);
+  }, [dispatch, currentLocale, appState.appManager]);
 
   useEffect(() => {
     if (!groupId && groupsList.groups.length > 0 && appId === groupsList.appId) {

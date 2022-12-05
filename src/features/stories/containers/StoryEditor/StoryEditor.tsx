@@ -174,6 +174,7 @@ const StoryEditor: React.FC<StoryEditorProps> = ({ isAltPressed, isShiftPressed 
     const storyObject = getStoryObject(e.target);
 
     if (storyObject) {
+      setIsLayerMoving(true);
       if (isShiftPressed) {
         dispatch(storiesSlice.actions.addSelectedStoryWidgetId(storyObject.id));
       } else {
