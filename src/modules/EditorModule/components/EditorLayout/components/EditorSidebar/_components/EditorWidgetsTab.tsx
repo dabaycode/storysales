@@ -12,7 +12,7 @@ import { RootState, useAppDispatch } from '@store';
 import {
   storiesSlice,
   StoryObjectType,
-  WidgetType,
+  Widget,
   getScalableValue,
   DEFAULT_WIDGET_PARAMS
 } from '@features';
@@ -54,8 +54,8 @@ export const EditorWidgetsTab = () => {
 
   const createObject = (
     type: StoryObjectType,
-    position: Partial<WidgetType['position']>,
-    originPosition?: Partial<WidgetType['position']['origin']>
+    position: Partial<Widget['position']>,
+    originPosition?: Partial<Widget['position']['origin']>
   ) => (e: React.MouseEvent<HTMLButtonElement>) => {
     dispatch(
       storiesSlice.actions.addStoryWidget(

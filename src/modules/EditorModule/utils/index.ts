@@ -188,7 +188,7 @@ export const utf2Html = (str: any) =>
   [...str].map((char) => (char.codePointAt() > 127 ? `&#${char.codePointAt()};` : char)).join('');
 
 export const getTextWidgetLayout = (
-  widgetType: string,
+  Widget: string,
   position: any,
   params: any,
   fonts: GoogleFont[]
@@ -196,7 +196,7 @@ export const getTextWidgetLayout = (
   const fontLink = getFontLink(fonts);
   const IMAGE_QUALITY_INDEX = 1;
 
-  switch (widgetType) {
+  switch (Widget) {
     case 'text':
       return {
         width: Math.round(position.realWidth * IMAGE_QUALITY_INDEX),

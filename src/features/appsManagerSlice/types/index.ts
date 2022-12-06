@@ -1,2 +1,2 @@
-export * from './State';
+export * from './AppState';
 export * from './App';

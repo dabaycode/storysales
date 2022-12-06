@@ -16,7 +16,7 @@ export const useSelectApp = (appId?: string) => {
       dispatch(
         appsManagerSlice.actions.selectApp({
           id: appId,
-          name: currentApp.name,
+          title: currentApp.title,
           sdkToken: currentApp.sdkToken,
           iosAppId: currentApp.iosAppId as string,
           androidAppId: currentApp.androidAppId as string,

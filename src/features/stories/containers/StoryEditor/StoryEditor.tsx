@@ -4,7 +4,7 @@ import { useSelector } from 'react-redux';
 import { RootState, useAppDispatch } from '@store';
 import { renderBackgroundStyles } from '@modules/EditorModule/utils';
 import { StoryVideoBackground } from '@features/stories/components';
-import { getStoryObject, GroupPositionType, Story, WidgetType } from '@features';
+import { getStoryObject, GroupPositionType, Story, Widget } from '@features';
 import { useCardScale, useDebounce } from '@hooks';
 import StoryObjectComponent from '../WidgetFactory/WidgetFactory';
 import { storiesSlice } from '../../storiesSlice';
@@ -51,7 +51,7 @@ const StoryEditor: React.FC<StoryEditorProps> = ({ isAltPressed, isShiftPressed 
     }
   }, [selectedStory?.background.type]);
 
-  const handleWidgetChange = (payload: WidgetType, isFirst?: boolean) => {
+  const handleWidgetChange = (payload: Widget, isFirst?: boolean) => {
     if (!isChanged && !isFirst) {
       setIsChanged(true);
     }

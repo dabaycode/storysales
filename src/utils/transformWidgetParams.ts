@@ -1,6 +1,6 @@
-import { getReducedValue, WidgetType } from '@features';
+import { getReducedValue, Widget } from '@features';
 
-export const makeWidgetsUsual = (widgets: WidgetType[]) =>
+export const makeWidgetsUsual = (widgets: Widget[]) =>
   widgets.map((widget) => {
     switch (widget.content.type) {
       case 'swipe_up':

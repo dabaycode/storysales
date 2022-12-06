@@ -42,7 +42,7 @@ export const FontsContainer: React.FC = () => {
     if (appManager.appsList.length && appManager.current) {
       dispatch(fetchGetFonts(appManager.current));
     }
-  }, [dispatch, appManager]);
+  }, [appManager.current]);
 
   React.useEffect(() => {
     loadFontsToPage(fonts);

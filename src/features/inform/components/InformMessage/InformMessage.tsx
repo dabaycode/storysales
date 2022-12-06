@@ -48,15 +48,15 @@ export const InformMessage: React.FunctionComponent<Props> = ({
   const renderIcon = useCallback(() => {
     switch (type) {
       case 'success':
-        return <IconInfoSuccess className={b('icon')} />;
+        return <IconInfoSuccess className={b('icon').toString()} />;
       case 'error':
-        return <IconInfoError className={b('icon')} />;
+        return <IconInfoError className={b('icon').toString()} />;
       case 'info':
-        return <IconInfoInformation className={b('icon')} />;
+        return <IconInfoInformation className={b('icon').toString()} />;
       case 'progress':
-        return <IconInfoInformation className={b('icon')} />;
+        return <IconInfoInformation className={b('icon').toString()} />;
       case 'warn':
-        return <IconInfoWarning className={b('icon')} />;
+        return <IconInfoWarning className={b('icon').toString()} />;
       default:
         return type;
     }

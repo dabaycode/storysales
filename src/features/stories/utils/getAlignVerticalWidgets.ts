@@ -1,11 +1,11 @@
-import { ElementVerticalAlign, GroupPositionType, WidgetType } from '../types';
+import { ElementVerticalAlign, GroupPositionType, Widget } from '../types';
 import { getAlignVerticalPosition } from './getAlignVerticalPosition';
 
 export const getAlignVerticalWidgets = (
   align: ElementVerticalAlign,
-  widgets: WidgetType[],
+  widgets: Widget[],
   container: GroupPositionType
-): WidgetType[] =>
+): Widget[] =>
   widgets.map((widget) => ({
     ...widget,
     position: getAlignVerticalPosition(align, widget.position, container)

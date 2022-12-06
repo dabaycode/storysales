@@ -15,7 +15,7 @@ import { DeleteAppModal } from '../../../../../../features/appsManagerSlice/comp
 import './AppSettingsTab.scss';
 
 interface FormProps {
-  name: string | null;
+  title: string | null;
 }
 
 const b = block('AppSettingsTab');
@@ -23,7 +23,7 @@ const s = block('SettingsTab');
 
 export const AppSettingsTab = () => {
   const initialFormData = {
-    name: null
+    title: null
   };
 
   const dispatch = useAppDispatch();
@@ -40,7 +40,7 @@ export const AppSettingsTab = () => {
   useEffect(() => {
     setFormData((prevState) => ({
       ...prevState,
-      name: app.name
+      title: app.title
     }));
   }, [app]);
 
@@ -55,7 +55,7 @@ export const AppSettingsTab = () => {
       dispatch(
         fetchUpdateApp({
           id: app.current as string,
-          title: formData.name as string
+          title: formData.title as string
         })
       );
     }
@@ -78,10 +78,10 @@ export const AppSettingsTab = () => {
     <>
       <form onSubmit={handleSubmit}>
         <div className={s('formHeader')}>
-          <h1 className={s('formHeaderTitle')}>{app.name}</h1>
+          <h1 className={s('formHeaderTitle')}>{app.title}</h1>
 
           <FreshButton
-            disabled={!formData.name}
+            disabled={!formData.title}
             leftIcon={IconSaveFresh}
             size="md"
             text={t('form.saveSettings')}
@@ -95,11 +95,11 @@ export const AppSettingsTab = () => {
               <p className={s('fieldLabel')}>{t('dashboard.apps.appName')}</p>
 
               <FreshInput
-                fieldName="name"
-                invalid={!formData.name}
+                fieldName="title"
+                invalid={!formData.title}
                 placeholder={t('dashboard.apps.appNamePlaceholder')}
                 type="text"
-                value={formData.name as string}
+                value={formData.title as string}
                 onChange={handleChange}
               />
             </div>
@@ -130,7 +130,7 @@ export const AppSettingsTab = () => {
       <DeleteAppModal
         handleDeleteApp={handleDeleteApp}
         isOpen={isDeleteOpen}
-        title={formData.name as string}
+        title={formData.title as string}
         onClose={() => setDeleteOpen(false)}
       />
     </>

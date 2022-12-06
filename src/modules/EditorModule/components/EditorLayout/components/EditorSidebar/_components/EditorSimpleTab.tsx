@@ -24,6 +24,7 @@ export const EditorSimpleTab = () => {
   const dispatch = useAppDispatch();
 
   const { t } = useTranslation();
+  const appSettings = useSelector((store: RootState) => store.appManager.settings);
   const recentFont = useSelector((store: RootState) => store.fonts.recentFont);
   const selectedStoryId = useSelector(
     (store: RootState) => store.stories.editor.selectedStoryId ?? ''
@@ -48,11 +49,17 @@ export const EditorSimpleTab = () => {
   ).position.zIndex;
 
   const createObject = (type: StoryObjectType) => (e: React.MouseEvent<HTMLButtonElement>) => {
-    dispatch(storiesSlice.actions.addStoryWidget(storyWidgetFactory.make(type, lastZIndex + 1)));
+    const content = appSettings?.defaultWidgetsContent[type];
+
+    dispatch(
+      storiesSlice.actions.addStoryWidget(storyWidgetFactory.make(type, lastZIndex + 1, content))
+    );
     e.currentTarget.blur();
   };
 
   const createText = (e: React.MouseEvent<HTMLButtonElement>) => {
+    const content = appSettings?.defaultWidgetsContent[StoryObjectType.TEXT];
+
     const textParams = storyWidgetFactory.makeWithPosition(
       StoryObjectType.TEXT,
       {
@@ -71,7 +78,8 @@ export const EditorSimpleTab = () => {
           height: getScalableValue(WIDGET_PARAMS[StoryObjectType.TEXT].height)
         }
       },
-      recentFont
+      recentFont,
+      content
     );
 
     dispatch(storiesSlice.actions.addStoryWidget(textParams));

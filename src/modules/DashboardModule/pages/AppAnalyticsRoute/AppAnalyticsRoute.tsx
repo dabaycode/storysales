@@ -15,7 +15,7 @@ import { InteractionsTab } from './_components/InteractionsTab/InteractionsTab';
 
 const b = block('AppAnalyticsRoute');
 
-interface Props {}
+interface Props { }
 
 type RangeType = {
   from: any;
@@ -117,7 +117,7 @@ export const AppAnalyticsRoute: React.FunctionComponent<Props> = (props) => {
                 </>
               ) : (
                 <>
-                  <h1 className={b('headetTitle')}>{app.name}</h1>
+                  <h1 className={b('headetTitle')}>{app.title}</h1>
                   <FreshDatepicker
                     dropdownPosition="left"
                     id="TimerWidgetSettings"

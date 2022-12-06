@@ -1,15 +1,19 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import cn from 'classnames';
 import './WidgetFactory.scss';
-import { WidgetType } from '@features';
 import { getWidgetPositionLimits } from '@features/stories/consts';
+import { Widget, StoryObjectType } from '@features/stories/types';
+import { RootState, useAppDispatch } from '@store';
+import { useSelector } from 'react-redux';
+import { fetchUpdateApp } from '@features';
+import { useDebounce } from '@hooks';
 import { renderWidgetControl } from '../../utils';
 import { WidgetLines } from './components/WidgetLines';
 import { WidgetOutline } from './components/WidgetLines/WidgetOutline';
 
-interface Props {
-  widget: WidgetType;
-  hoveredWidget?: WidgetType;
+interface WidgetFactoryProps {
+  widget: Widget;
+  hoveredWidget?: Widget;
   isSelected: boolean;
   isHovered: boolean;
   isGroupMode?: boolean;
@@ -19,7 +23,13 @@ interface Props {
   onRightClick?(id: string | null): void;
 }
 
-const WidgetFactory: React.FC<Props> = (props) => {
+const widgetRememberTypes = [
+  StoryObjectType.RECTANGLE,
+  StoryObjectType.ELLIPSE,
+  StoryObjectType.TEXT
+];
+
+const WidgetFactory: React.FC<WidgetFactoryProps> = (props) => {
   const {
     widget,
     hoveredWidget,
@@ -33,7 +43,12 @@ const WidgetFactory: React.FC<Props> = (props) => {
   } = props;
   const { id, position, content } = widget;
 
+  const app = useSelector((state: RootState) => state.appManager);
+  const dispatch = useAppDispatch();
+  const widgetChanged = useDebounce(widget);
+
   const positionLimits = getWidgetPositionLimits(widget.content.type);
+  const [isFirst, setIsFirst] = useState(true);
 
   const handleHoverObject = () => {
     onHover(id);
@@ -50,6 +65,28 @@ const WidgetFactory: React.FC<Props> = (props) => {
       onRightClick(id);
     }
   };
+
+  useEffect(() => {
+    if (!isFirst && widgetRememberTypes.includes(widgetChanged.content.type)) {
+      if (app?.current) {
+        dispatch(
+          fetchUpdateApp({
+            id: app.current,
+            settings: {
+              ...app.settings,
+              defaultWidgetsContent: {
+                ...app.settings.defaultWidgetsContent,
+                [widgetChanged.content.type]: widgetChanged.content
+              }
+            },
+            noNotification: true
+          })
+        );
+      }
+    } else {
+      setIsFirst(false);
+    }
+  }, [widgetChanged]);
 
   return (
     <div

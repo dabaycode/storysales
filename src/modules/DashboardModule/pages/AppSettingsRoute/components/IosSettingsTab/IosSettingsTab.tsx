@@ -1,18 +1,11 @@
 import React, { useState, useEffect } from 'react';
-import { Field, reduxForm } from 'redux-form';
 import block from 'bem-cn';
 import { useSelector } from 'react-redux';
 import { informSlice } from '@features';
-import { SettingsTabLayout } from '@layouts';
-import { renderLightField, validators } from '@utils';
-import { Button } from '@custom';
-import { IconSave, InputGroup, IconSaveFresh, IconIos } from '@components';
-import { FreshButton, FreshInput, FreshOutput } from '@components/fresh';
+import { IconSaveFresh, IconIos } from '@components';
+import { FreshButton, FreshInput } from '@components/fresh';
 import { RootState, useAppDispatch } from '../../../../../../store';
-import {
-  fetchUpdateApp,
-  fetchRemoveApp
-} from '../../../../../../features/appsManagerSlice/appsManagerSlice';
+import { fetchUpdateApp } from '../../../../../../features/appsManagerSlice/appsManagerSlice';
 
 interface FormProps {
   id: string | null;
@@ -69,7 +62,7 @@ export const IosSettingsTab = () => {
     <form onSubmit={handleSubmit}>
       <div className={s('formHeader')}>
         <div className={s('formHeaderContent')}>
-          <h1 className={s('formHeaderTitle')}>{app.name}</h1>
+          <h1 className={s('formHeaderTitle')}>{app.title}</h1>
           <IconIos className={s('formHeaderTitleIcon')} />
         </div>
 

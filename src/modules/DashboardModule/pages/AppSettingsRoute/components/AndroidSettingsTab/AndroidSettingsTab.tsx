@@ -62,7 +62,7 @@ export const AndroidSettingsTab = () => {
     <form onSubmit={handleSubmit}>
       <div className={s('formHeader')}>
         <div className={s('formHeaderContent')}>
-          <h1 className={s('formHeaderTitle')}>{app.name}</h1>
+          <h1 className={s('formHeaderTitle')}>{app.title}</h1>
 
           <IconAndroinFresh className={s('formHeaderTitleIcon')} />
         </div>

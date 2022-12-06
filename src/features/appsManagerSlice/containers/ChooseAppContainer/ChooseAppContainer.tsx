@@ -35,7 +35,7 @@ export const ChooseAppContainer: React.FunctionComponent = () => {
       dispatch(
         appsManagerSlice.actions.selectApp({
           id: params.value.id as string,
-          name: params.value.label as string,
+          title: params.value.label as string,
           sdkToken: currentApp?.sdkToken as string,
           iosAppId: currentApp?.iosAppId as string,
           androidAppId: currentApp?.androidAppId as string,
@@ -67,11 +67,12 @@ export const ChooseAppContainer: React.FunctionComponent = () => {
                   fieldName="app"
                   options={state.appsList.map((app) => ({
                     id: app.id,
-                    label: app.name as string
+                    label: app.title as string
                   }))}
                   selected={{
                     id: state.current || 'unknown',
-                    label: state.appsList.find((app) => app.id === state.current)?.name || 'unknown'
+                    label:
+                      state.appsList.find((app) => app.id === state.current)?.title || 'unknown'
                   }}
                   withArrow
                   onChange={handleSelect}

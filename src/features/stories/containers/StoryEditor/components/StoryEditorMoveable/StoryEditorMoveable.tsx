@@ -1,7 +1,7 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import block from 'bem-cn';
 import { SCALE_INDEX, STORY_HEIGHT, STORY_WIDTH } from '@features/consts';
-import { checkIsNotInput, GroupPositionType, storiesSlice, WidgetType } from '@features';
+import { checkIsNotInput, GroupPositionType, storiesSlice, Widget } from '@features';
 import { getWidgetPositionLimits } from '@features/stories/consts';
 import Moveable, {
   OnClickGroup,
@@ -23,7 +23,7 @@ const b = block('StoryEditorMoveable');
 
 interface StoryEditorMoveableProps {
   widgetIds: string[];
-  widgets: WidgetType[];
+  widgets: Widget[];
   groupPosition: GroupPositionType | null;
   isAltPressed?: boolean;
   isShiftPressed?: boolean;
@@ -31,7 +31,7 @@ interface StoryEditorMoveableProps {
   keepRatio?: boolean;
   container: HTMLDivElement | null;
   onChangeGroup(payload: GroupPositionType): void;
-  onChangeWidget(payload: WidgetType, isFirst?: boolean): void;
+  onChangeWidget(payload: Widget, isFirst?: boolean): void;
   onMove(isMoving: boolean): void;
 }
 
@@ -62,7 +62,7 @@ export const StoryEditorMoveable: React.FC<StoryEditorMoveableProps> = (props) =
   const [isResizing, setIsResizing] = useState(false);
   const dispatch = useAppDispatch();
 
-  const updateState = (widgetId: string, newPosition: WidgetType['position']) => {
+  const updateState = (widgetId: string, newPosition: Widget['position']) => {
     const changedWidgets = widgets.filter((item) => item.id === widgetId);
 
     if (changedWidgets.length) {
