@@ -2,10 +2,10 @@ import React, { useState, useEffect } from 'react';
 import block from 'bem-cn';
 import { useSelector } from 'react-redux';
 import { useTranslation } from 'react-i18next';
+import { fetchUpdateApp } from '@features';
 import { IconSaveFresh, FilterControlGroup } from '@components';
 import { FreshButton } from '@components/fresh';
 import { RootState, useAppDispatch } from '../../../../../../store';
-import { fetchUpdateApp } from '../../../../../../features/appsManagerSlice/appsManagerSlice';
 import { GroupViewContainer } from './_components';
 
 import './StyleTab.scss';

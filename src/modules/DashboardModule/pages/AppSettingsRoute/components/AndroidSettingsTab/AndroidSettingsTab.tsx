@@ -1,11 +1,10 @@
 import React, { useState, useEffect } from 'react';
 import block from 'bem-cn';
 import { useSelector } from 'react-redux';
-import { informSlice } from '@features';
+import { informSlice, fetchUpdateApp } from '@features';
 import { IconSaveFresh, IconAndroinFresh } from '@components';
 import { FreshButton, FreshInput } from '@components/fresh';
 import { RootState, useAppDispatch } from '../../../../../../store';
-import { fetchUpdateApp } from '../../../../../../features/appsManagerSlice/appsManagerSlice';
 
 interface FormProps {
   id: string | null;

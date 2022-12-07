@@ -45,7 +45,7 @@ const WidgetFactory: React.FC<WidgetFactoryProps> = (props) => {
 
   const app = useSelector((state: RootState) => state.appManager);
   const dispatch = useAppDispatch();
-  const widgetChanged = useDebounce(widget);
+  const widgetChanged = useDebounce(widget.content);
 
   const positionLimits = getWidgetPositionLimits(widget.content.type);
   const [isFirst, setIsFirst] = useState(true);
@@ -67,8 +67,9 @@ const WidgetFactory: React.FC<WidgetFactoryProps> = (props) => {
   };
 
   useEffect(() => {
-    if (!isFirst && widgetRememberTypes.includes(widgetChanged.content.type)) {
+    if (!isFirst && widgetRememberTypes.includes(widgetChanged.type)) {
       if (app?.current) {
+        console.log('widgetChanged', widgetChanged);
         dispatch(
           fetchUpdateApp({
             id: app.current,
@@ -76,7 +77,7 @@ const WidgetFactory: React.FC<WidgetFactoryProps> = (props) => {
               ...app.settings,
               defaultWidgetsContent: {
                 ...app.settings.defaultWidgetsContent,
-                [widgetChanged.content.type]: widgetChanged.content
+                [widgetChanged.type]: widgetChanged
               }
             },
             noNotification: true
