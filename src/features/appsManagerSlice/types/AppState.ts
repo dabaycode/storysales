@@ -1,7 +1,8 @@
+import { Widget } from '@features/stories';
 import { GoogleFont } from '@features/stories/editorSettings/components/SettingsFontSelector/SettingsFontSelector';
 import { App } from './App';
 
-type SettingsType = {
+export type SettingsType = {
   groupView: {
     ios: string;
     android: string;
@@ -9,6 +10,9 @@ type SettingsType = {
     web: string;
   };
   fonts: GoogleFont[];
+  defaultWidgetsContent: {
+    [key: string]: Partial<Widget>;
+  };
 };
 
 export type LocaleType = {
@@ -16,12 +20,12 @@ export type LocaleType = {
   icon: string;
   shortName: string;
 };
-export interface State {
+export interface AppState {
   appsList: App[];
   currentLocale?: string;
   appLocalization: App['appLocalization'];
   current: App['id'] | null;
-  name: string;
+  title: string;
   status: string;
   sdkToken: string;
   iosAppId?: string;

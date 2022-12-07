@@ -1,11 +1,10 @@
 import React, { useState, useEffect } from 'react';
 import block from 'bem-cn';
 import { useSelector } from 'react-redux';
-import { informSlice } from '@features';
+import { informSlice, fetchUpdateApp } from '@features';
 import { IconSaveFresh, IconAndroinFresh } from '@components';
-import { FreshButton, FreshInput } from '@components/fresh';
+import { FreshButton, FreshInput } from '@components/_fresh';
 import { RootState, useAppDispatch } from '../../../../../../store';
-import { fetchUpdateApp } from '../../../../../../features/appsManagerSlice/appsManagerSlice';
 
 interface FormProps {
   id: string | null;
@@ -62,7 +61,7 @@ export const AndroidSettingsTab = () => {
     <form onSubmit={handleSubmit}>
       <div className={s('formHeader')}>
         <div className={s('formHeaderContent')}>
-          <h1 className={s('formHeaderTitle')}>{app.name}</h1>
+          <h1 className={s('formHeaderTitle')}>{app.title}</h1>
 
           <IconAndroinFresh className={s('formHeaderTitleIcon')} />
         </div>

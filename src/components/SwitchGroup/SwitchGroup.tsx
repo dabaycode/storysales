@@ -1,12 +1,10 @@
 import React from 'react';
 import block from 'bem-cn';
-import cn from 'classnames';
-import { CustomInput } from 'reactstrap';
-import { Accordion } from '../Accordion';
 import './SwitchGroup.scss';
+import { SwitchControl } from '@components';
 
 interface Props {
-  label: string;
+  label: string | React.ReactChild;
   className?: string;
   onToggle(): void;
   isChecked: boolean;
@@ -22,15 +20,8 @@ export const SwitchGroup: React.FunctionComponent<Props> = ({
 
   return (
     <div className={`${b()} ${className}`}>
-      <CustomInput
-        bsSize="lg"
-        checked={isChecked}
-        className={`${b('switch')}`}
-        id={`accordion_${label.replace(/\s/g, '')}`}
-        type="switch"
-        onChange={onToggle}
-      />
       <span className={b('label')}>{label}</span>
+      <SwitchControl isChecked={isChecked} onToggle={onToggle} />
     </div>
   );
 };

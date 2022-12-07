@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { CreateAppContainer } from '@features';
-import { FreshModal } from '@components/fresh';
+import { FreshModal } from '@components/_fresh';
 
 interface Props {
   isOpen: boolean;

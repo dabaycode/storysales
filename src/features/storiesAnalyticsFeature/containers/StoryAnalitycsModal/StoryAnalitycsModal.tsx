@@ -5,12 +5,12 @@ import { RootState } from '@store';
 import { renderWidgetControl } from '@features/stories/utils';
 import { Swiper, SwiperSlide } from 'swiper/react';
 import SwiperCore, { Navigation } from 'swiper';
-import { WidgetType } from '@features';
+import { Widget } from '@features';
 import { WidgetInitSize } from '@features/stories/consts';
 import { StoryObjectType } from '@features/stories';
 import { useTranslation } from 'react-i18next';
 import { IconSliderArrow } from '@components';
-import { FreshModal } from '@components/fresh';
+import { FreshModal } from '@components/_fresh';
 import { makeWidgetsUsual, shortEnglishHumanizer } from '@utils';
 import './StoryAnalitycsModal.scss';
 import 'swiper/swiper.scss';
@@ -43,7 +43,7 @@ export const StoryAnalitycsModal: React.FunctionComponent<Props> = (props) => {
   const navigationPrevRef = useRef(null);
   const navigationNextRef = useRef(null);
 
-  const [widgets, setWidgets] = useState<WidgetType[]>([]);
+  const [widgets, setWidgets] = useState<Widget[]>([]);
   const [activeWidget, setAciveWidget] = useState<any>(null);
 
   const { t } = useTranslation();

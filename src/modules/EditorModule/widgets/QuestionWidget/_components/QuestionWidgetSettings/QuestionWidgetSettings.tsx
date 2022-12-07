@@ -1,4 +1,4 @@
-import React, { memo, useCallback, useEffect } from 'react';
+import React, { memo, useCallback } from 'react';
 import block from 'bem-cn';
 import {
   SettingsTextarea,
@@ -16,8 +16,7 @@ import {
   STORY_POSITION
 } from '@features';
 import { useTranslation } from 'react-i18next';
-import { Icon } from '@components';
-import { useElementSize } from '@hooks';
+import { Icon, SwitchGroup } from '@components';
 import { SettingsBox } from '../../../_components';
 import { QuestionWidgetChangeParamsType, QuestionWidgetParamsType } from '../../_types';
 import './QuestionWidgetSettings.scss';
@@ -93,6 +92,13 @@ export const QuestionWidgetSettings = memo(
       }
     };
 
+    const handleChangeTitleHide = () => {
+      onChange({
+        ...params,
+        isTitleHidden: !params.isTitleHidden
+      });
+    };
+
     return (
       <>
         <SettingsBox.Group>
@@ -152,7 +158,13 @@ export const QuestionWidgetSettings = memo(
         </SettingsBox.Group>
 
         <SettingsBox.Group title={t('editor.question')}>
-          <SettingsTextarea value={question} onChange={handleChangeText} />
+          <SettingsTextarea isMarginBottom value={question} onChange={handleChangeText} />
+
+          <SwitchGroup
+            isChecked={params.isTitleHidden}
+            label={t('editor.hideTitle')}
+            onToggle={handleChangeTitleHide}
+          />
         </SettingsBox.Group>
 
         <SettingsBox.Group title={t('editor.answers')}>

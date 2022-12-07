@@ -16,6 +16,10 @@
       justify-content: center;
     }
 
+    &_marginBottomExpand {
+      margin-bottom: 16px;
+    }
+
     &:last-child {
       margin-bottom: 0;
     }
@@ -25,6 +29,10 @@
         opacity: 1;
       }
     }
+  }
+
+  &__textarea {
+    margin-bottom: 16px;
   }
 
   &__answerInput {

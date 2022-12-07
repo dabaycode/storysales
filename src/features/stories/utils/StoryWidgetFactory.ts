@@ -17,7 +17,7 @@ import { getWidgetPositionLimits } from '@features/stories/consts';
 import { DEFAULT_WIDGET_PARAMS } from '@features/consts';
 import { WIDGET_PARAMS } from '@modules/EditorModule/components/EditorLayout/components/EditorSidebar/_components/consts';
 import i18n from '../../../i18n/i18n';
-import { StoryObjectType, WidgetType } from '../types';
+import { StoryObjectType, Widget } from '../types';
 import { getScalableValue } from './calculateWidgetsValues';
 
 class StoryWidgetFactory {
@@ -29,7 +29,8 @@ class StoryWidgetFactory {
       { id: 'A', title: i18n.t('editor.widgets.answers.answer1') },
       { id: 'B', title: i18n.t('editor.widgets.answers.answer2') }
     ],
-    correct: 'A'
+    correct: 'A',
+    isTitleHidden: false
   });
 
   protected [StoryObjectType.CLICK_ME] = (font?: string): ClickMeWidgetParamsType => ({
@@ -76,7 +77,8 @@ class StoryWidgetFactory {
     question: i18n.t('editor.widgets.howAreYou'),
     confirm: i18n.t('form.yes'),
     decline: i18n.t('form.no'),
-    color: '#000000'
+    color: '#000000',
+    isTitleHidden: false
   });
 
   protected [StoryObjectType.RECTANGLE] = (): RectangleWidgetParamsType => ({
@@ -114,7 +116,8 @@ class StoryWidgetFactory {
   protected [StoryObjectType.TALK_ABOUT] = (): TalkAboutWidgetParamsType => ({
     text: i18n.t('editor.widgets.talkAbout'),
     image: null,
-    color: 'white'
+    color: 'white',
+    isTitleHidden: false
   });
 
   protected [StoryObjectType.TEXT] = (font?: string): TextWidgetParamsType => ({
@@ -143,7 +146,7 @@ class StoryWidgetFactory {
     borderRadius: 0
   });
 
-  public getDefaultParams(type: StoryObjectType, font?: string): WidgetType['content'] {
+  public getDefaultParams(type: StoryObjectType, font?: string): Widget['content'] {
     switch (type) {
       case StoryObjectType.TIMER:
         return { type: StoryObjectType.TIMER, params: this[StoryObjectType.TIMER]() };
@@ -253,37 +256,43 @@ class StoryWidgetFactory {
     }
   }
 
-  public make(type: StoryObjectType, zIndex: number = 0): WidgetType {
+  public make(type: StoryObjectType, zIndex: number = 0, content?: any): Widget {
     const widgetSize = StoryWidgetFactory.getDefaultSize(type);
 
-    return this.makeWithPosition(type, {
-      zIndex,
-      x: getScalableValue(DEFAULT_WIDGET_PARAMS.x),
-      y: getScalableValue(DEFAULT_WIDGET_PARAMS.y),
-      width: widgetSize.width,
-      height: widgetSize.height,
-      realWidth: widgetSize.width,
-      realHeight: widgetSize.height,
-      origin: {
+    return this.makeWithPosition(
+      type,
+      {
+        zIndex,
+        x: getScalableValue(DEFAULT_WIDGET_PARAMS.x),
+        y: getScalableValue(DEFAULT_WIDGET_PARAMS.y),
         width: widgetSize.width,
         height: widgetSize.height,
-        x: getScalableValue(DEFAULT_WIDGET_PARAMS.x),
-        y: getScalableValue(DEFAULT_WIDGET_PARAMS.y)
+        realWidth: widgetSize.width,
+        realHeight: widgetSize.height,
+        origin: {
+          width: widgetSize.width,
+          height: widgetSize.height,
+          x: getScalableValue(DEFAULT_WIDGET_PARAMS.x),
+          y: getScalableValue(DEFAULT_WIDGET_PARAMS.y)
+        },
+        rotate: 0
       },
-      rotate: 0
-    });
+      undefined,
+      content
+    );
   }
 
   public makeWithPosition(
     type: StoryObjectType,
-    position: WidgetType['position'],
-    font?: string
-  ): WidgetType {
+    position: Widget['position'],
+    font?: string,
+    content?: any
+  ): Widget {
     return {
       id: `W${nanoid()}`,
       position,
       positionLimits: getWidgetPositionLimits(type),
-      content: this.getDefaultParams(type, font)
+      content: content ?? this.getDefaultParams(type, font)
     };
   }
 }

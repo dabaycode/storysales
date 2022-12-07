@@ -99,9 +99,12 @@ export const TalkAboutWidgetControl: React.FunctionComponent<Props> = (props) =>
       <div className={b('empty')} style={elementSizes.empty} />
 
       <div className={b({ color: params.color })} style={elementSizes.widget}>
-        <div className={b('text')} style={elementSizes.text}>
-          {params.text}
-        </div>
+        {!params.isTitleHidden && (
+          <div className={b('text')} style={elementSizes.text}>
+            {params.text}
+          </div>
+        )}
+
         <input
           className={b('input')}
           disabled

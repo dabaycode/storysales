@@ -9,7 +9,7 @@ import {
   StoriesState,
   Story,
   BackgroundBlob,
-  WidgetType,
+  Widget,
   GroupPositionType,
   ElementHorizontalAlign,
   ElementVerticalAlign,
@@ -203,14 +203,14 @@ export const storiesSlice = createSlice({
         );
       }
     },
-    updateStoryWidgets(state, action: PayloadAction<WidgetType[]>) {
+    updateStoryWidgets(state, action: PayloadAction<Widget[]>) {
       const selectedStoryId = state.editor.selectedStoryId;
 
       if (selectedStoryId) {
         state.stories[selectedStoryId].widgets = action.payload;
       }
     },
-    updateStoryWidget(state, action: PayloadAction<{ widgetId: string; widget: WidgetType }>) {
+    updateStoryWidget(state, action: PayloadAction<{ widgetId: string; widget: Widget }>) {
       const selectedStoryId = state.editor.selectedStoryId;
 
       if (selectedStoryId) {

@@ -167,6 +167,8 @@
             "back": "Back",
             "preview": "Preview"
         },
+        "hideTitle": "Hide title",
+        "markCorrectAnswer": "Mark correct answer",
         "colors": "Colors",
         "add": "Add",
         "themes": "Themes",

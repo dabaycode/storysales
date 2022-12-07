@@ -2,15 +2,15 @@ import { createAsyncThunk, createSlice, PayloadAction } from '@reduxjs/toolkit';
 import { API } from '@services';
 import { groupsSlice, informSlice } from '@features';
 import i18n from '../../i18n/i18n';
-import { App, FormState, State, LocaleType } from './types';
+import { App, FormState, AppState, LocaleType, SettingsType } from './types';
 
-const initialState: State = {
+const initialState: AppState = {
   appsList: [],
   status: 'idle',
   current: null,
   appLocalization: null,
   currentLocale: undefined,
-  name: '',
+  title: '',
   settings: {
     groupView: {
       ios: 'circle',
@@ -18,7 +18,8 @@ const initialState: State = {
       react: 'circle',
       web: 'circle'
     },
-    fonts: []
+    fonts: [],
+    defaultWidgetsContent: {}
   },
   sdkToken: '',
   locales: []
@@ -29,11 +30,11 @@ export const appsManagerSlice = createSlice({
   initialState,
   reducers: {
     reset: () => initialState,
-    initApps: (state, action: PayloadAction<State['appsList']>) => {
+    initApps: (state, action: PayloadAction<AppState['appsList']>) => {
       state.appsList = action.payload;
       state.status = 'loaded';
     },
-    initLocales: (state, action: PayloadAction<State['locales']>) => {
+    initLocales: (state, action: PayloadAction<AppState['locales']>) => {
       state.locales = action.payload;
     },
     addAppLocalization: (state, action: PayloadAction<{ id: string; language: LocaleType }>) => {
@@ -75,12 +76,18 @@ export const appsManagerSlice = createSlice({
     setCurrentLocale: (state, action: PayloadAction<string>) => {
       state.currentLocale = action.payload;
     },
+    setSettings: (state, action: PayloadAction<SettingsType>) => {
+      state.settings = action.payload;
+    },
+    setTitle: (state, action: PayloadAction<string>) => {
+      state.title = action.payload;
+    },
     setStatus: (state, action: PayloadAction<string>) => {
       state.status = action.payload;
     },
     selectApp: (state, action: PayloadAction<App>) => {
       state.current = action.payload.id;
-      state.name = action.payload.name as string;
+      state.title = action.payload.title as string;
       state.sdkToken = action.payload.sdkToken as string;
       state.settings = action.payload.settings;
       state.share = action.payload.share;
@@ -125,7 +132,7 @@ export const fetchCreateApp = createAsyncThunk(
     if (data && !data.error) {
       const payload = {
         id: data.data.id,
-        name: data.data.title,
+        title: data.data.title,
         sdkToken: data.data.sdk_token,
         settings: data.data.settings,
         share: data.data.share,
@@ -156,49 +163,45 @@ export const fetchUpdateApp = createAsyncThunk(
       settingIos?: any;
       share?: boolean;
       appLocalization?: any;
+      noNotification?: boolean;
     },
     { dispatch, getState }
   ) => {
-    const state = getState();
-    // @ts-ignore
-    const app = state.appManager.appsList.filter((item: any) => item.id === params.id)[0];
+    const state = getState() as any;
+    const app = state.appManager.appsList.filter((item: App) => item.id === params.id)[0];
 
     const { data } = await API.apps.update({ ...app, ...params });
 
     if (data.data && !data.error) {
-      if (params.title && params.settings) {
+      dispatch(
+        appsManagerSlice.actions.updateApp({
+          ...app,
+          ...params
+        })
+      );
+
+      if (params.id === state.appManager.current && params.settings) {
         dispatch(
-          appsManagerSlice.actions.updateApp({
-            id: params.id,
-            name: params.title,
-            settings: params.settings
-          })
-        );
-      } else if (params.iosAppId) {
-        dispatch(
-          appsManagerSlice.actions.updateApp({
-            id: params.id,
-            iosAppId: params.iosAppId,
-            settingIos: params.settingIos
-          })
-        );
-      } else if (params.androidAppId) {
-        dispatch(
-          appsManagerSlice.actions.updateApp({
-            id: params.id,
-            androidAppId: params.androidAppId,
-            settingAndroid: params.settingAndroid
+          appsManagerSlice.actions.setSettings({
+            ...app.settings,
+            ...params.settings
           })
         );
       }
 
-      dispatch(
-        informSlice.actions.addMessage({
-          type: 'success',
-          text: i18n.t('notification.apps.updated')
-        })
-      );
-    } else {
+      if (params.id === state.appManager.current && params.title) {
+        dispatch(appsManagerSlice.actions.setTitle(params.title));
+      }
+
+      if (!params.noNotification) {
+        dispatch(
+          informSlice.actions.addMessage({
+            type: 'success',
+            text: i18n.t('notification.apps.updated')
+          })
+        );
+      }
+    } else if (!params.noNotification) {
       dispatch(
         informSlice.actions.addMessage({
           type: 'error',
@@ -246,7 +249,7 @@ export const fetchGetApps = createAsyncThunk(
 
         return {
           id: app.id,
-          name: app.title,
+          title: app.title,
           sdkToken: app.sdk_token,
           iosAppId: app.ios_app_id,
           androidAppId: app.android_app_id,

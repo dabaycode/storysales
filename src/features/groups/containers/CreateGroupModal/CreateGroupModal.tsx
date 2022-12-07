@@ -12,7 +12,7 @@ import {
   FreshButton,
   FreshInput,
   FreshDropArea
-} from '@components/fresh';
+} from '@components/_fresh';
 import { fetchCreateGroup } from '../../groupsSlice';
 import { useAppDispatch } from '../../../../store';
 import './CreateGroupModal.scss';

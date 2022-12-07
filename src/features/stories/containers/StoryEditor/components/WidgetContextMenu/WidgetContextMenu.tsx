@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import block from 'bem-cn';
-import { GroupPositionType, WidgetType } from '@features/stories/types';
+import { GroupPositionType, Widget } from '@features/stories/types';
 import { STORY_HEIGHT, STORY_WIDTH } from '@features/consts';
 import { getReducedValue, getScalableValue, makeNewWidgetFromExist } from '@features/stories/utils';
 import './WidgetContextMenu.scss';
@@ -13,8 +13,8 @@ const b = block('WidgetContextMenu');
 interface WidgetContextMenuProps {
   scaleIndex: number;
   widgetGroupPosition?: GroupPositionType;
-  allWidgets: WidgetType[];
-  selectedWidgets: WidgetType[];
+  allWidgets: Widget[];
+  selectedWidgets: Widget[];
   onClose?(): void;
   onRender?(element: HTMLDivElement): void;
 }
@@ -27,15 +27,15 @@ type PositionType = {
 };
 
 type GroupElementsType = {
-  sortedAllWidgets: WidgetType[];
-  sortedSelectedWidgets: WidgetType[];
-  prevElement: WidgetType;
-  nextElement: WidgetType;
+  sortedAllWidgets: Widget[];
+  sortedSelectedWidgets: Widget[];
+  prevElement: Widget;
+  nextElement: Widget;
 };
 
 const MENU_MARGIN = 5;
 
-const convertWidgetPosition = (position: WidgetType['position']) => ({
+const convertWidgetPosition = (position: Widget['position']) => ({
   x: position.x,
   y: position.y,
   width: position.realWidth,

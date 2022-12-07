@@ -210,7 +210,7 @@ export type WidgetParamsType =
   | QuestionWidgetParamsType
   | ClickMeWidgetParamsType
   | EmojiReactionWidgetParamsType;
-export interface WidgetType {
+export interface Widget {
   id: string;
   position: WidgetPositionType;
   positionLimits: WidgetPositionLimitsType;
@@ -232,7 +232,7 @@ export interface Story {
   createdAt: string;
   storyData?: any;
   type: 'new' | 'exist';
-  widgets: WidgetType[];
+  widgets: Widget[];
   background: BackgroundType;
   position: number;
   statistic?: StoryStatistic;

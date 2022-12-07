@@ -12,7 +12,7 @@ import { RootState, useAppDispatch } from '@store';
 import {
   storiesSlice,
   StoryObjectType,
-  WidgetType,
+  Widget,
   getScalableValue,
   DEFAULT_WIDGET_PARAMS
 } from '@features';
@@ -54,8 +54,8 @@ export const EditorWidgetsTab = () => {
 
   const createObject = (
     type: StoryObjectType,
-    position: Partial<WidgetType['position']>,
-    originPosition?: Partial<WidgetType['position']['origin']>
+    position: Partial<Widget['position']>,
+    originPosition?: Partial<Widget['position']['origin']>
   ) => (e: React.MouseEvent<HTMLButtonElement>) => {
     dispatch(
       storiesSlice.actions.addStoryWidget(
@@ -151,7 +151,8 @@ export const EditorWidgetsTab = () => {
             question: t('editor.widgets.howAreYou'),
             confirm: t('form.yes'),
             decline: t('form.no'),
-            color: '#ffffff'
+            color: '#ffffff',
+            isTitleHidden: false
           }}
           onChange={() => undefined}
           onChangeParams={() => undefined}
@@ -214,7 +215,8 @@ export const EditorWidgetsTab = () => {
           params={{
             text: t('editor.widgets.talkAbout'),
             image: null,
-            color: 'white'
+            color: 'white',
+            isTitleHidden: false
           }}
         />
       </WidgetItem>
@@ -285,7 +287,8 @@ export const EditorWidgetsTab = () => {
               { id: 'A', title: t('editor.widgets.answers.answer1') },
               { id: 'B', title: t('editor.widgets.answers.answer2') }
             ],
-            correct: 'A'
+            correct: 'A',
+            isTitleHidden: false
           }}
         />
       </WidgetItem>

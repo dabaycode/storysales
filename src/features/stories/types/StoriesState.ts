@@ -1,6 +1,6 @@
-import { GroupPositionType, SaveStatus, Story, WidgetType } from '.';
+import { GroupPositionType, SaveStatus, Story, Widget } from '.';
 
-type ChangedWidgetType = {
+type ChangedWidget = {
   widgetId: string;
   saveStatus: SaveStatus;
 };
@@ -9,12 +9,12 @@ export type ChangedObjectsType = {
   id: string;
   storyId: string;
   saveStatus: SaveStatus;
-  widgets?: ChangedWidgetType[];
+  widgets?: ChangedWidget[];
 };
 export interface StoriesState {
   stories: { [storyId: string]: Story };
   editor: {
-    widgetsBuffer: { storyId: string | null; widgets: WidgetType[] };
+    widgetsBuffer: { storyId: string | null; widgets: Widget[] };
     selectedStoryId: string | null;
     selectedWidgetIds: string[];
     group: GroupPositionType | null;

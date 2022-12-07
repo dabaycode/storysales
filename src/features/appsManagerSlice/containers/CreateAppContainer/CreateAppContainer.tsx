@@ -4,7 +4,7 @@ import './CreateAppContainer.scss';
 import { useTranslation } from 'react-i18next';
 import { useHistory } from 'react-router-dom';
 import { FormGroup, FormLabel } from '@components';
-import { FreshModalTitle, FreshInput, FreshButton } from '@components/fresh';
+import { FreshModalTitle, FreshInput, FreshButton } from '@components/_fresh';
 import { useAppDispatch } from '../../../../store';
 import { fetchCreateApp } from '../../appsManagerSlice';
 import { FormState } from '../../types';

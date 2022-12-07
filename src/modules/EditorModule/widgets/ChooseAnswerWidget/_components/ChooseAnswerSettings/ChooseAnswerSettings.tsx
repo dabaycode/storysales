@@ -1,6 +1,5 @@
 import React, { useCallback } from 'react';
 import block from 'bem-cn';
-import './ChooseAnswerSettings.scss';
 import { SettingsBox, WidgetThemes, WidgetThemesColor } from '@modules';
 import {
   SettingsTextarea,
@@ -19,9 +18,10 @@ import {
 import { useAppDispatch } from '@store';
 import { storiesSlice } from '@features/stories/storiesSlice';
 import { useTranslation } from 'react-i18next';
-import { Icon } from '@components';
+import { Icon, SwitchGroup } from '@components';
 import { Drop } from '@custom';
 import { ChooseAnswerParamsType } from '../../_types';
+import './ChooseAnswerSettings.scss';
 
 const b = block('ChooseAnswerSettings');
 
@@ -50,9 +50,9 @@ export const ChooseAnswerSettings: React.FunctionComponent<Props> = (props) => {
 
   const { t } = useTranslation();
 
-  // const handleChangeMark = () => {
-  //   onChange({ ...params, markCorrectAnswer: !params.markCorrectAnswer });
-  // };
+  const handleChangeMark = () => {
+    onChange({ ...params, markCorrectAnswer: !params.markCorrectAnswer });
+  };
 
   const handleChangeText = (value: string) => {
     onChange({
@@ -74,8 +74,15 @@ export const ChooseAnswerSettings: React.FunctionComponent<Props> = (props) => {
       ...params,
       answers: [
         ...params.answers,
-        { id: ALPHABET[params.answers.length], title: `Answer ${params.answers.length}` }
+        { id: ALPHABET[params.answers.length], title: `Answer ${params.answers.length + 1}` }
       ]
+    });
+  };
+
+  const handleChangeTitleHide = () => {
+    onChange({
+      ...params,
+      isTitleHidden: !params.isTitleHidden
     });
   };
 
@@ -194,7 +201,13 @@ export const ChooseAnswerSettings: React.FunctionComponent<Props> = (props) => {
         </SettingsBox.Field>
       </SettingsBox.Group>
       <SettingsBox.Group title={t('editor.title')}>
-        <SettingsTextarea value={params.text} onChange={handleChangeText} />
+        <SettingsTextarea isMarginBottom value={params.text} onChange={handleChangeText} />
+
+        <SwitchGroup
+          isChecked={params.isTitleHidden}
+          label={t('editor.hideTitle')}
+          onToggle={handleChangeTitleHide}
+        />
       </SettingsBox.Group>
 
       <SettingsBox.Group title={t('editor.answers')}>
@@ -202,10 +215,16 @@ export const ChooseAnswerSettings: React.FunctionComponent<Props> = (props) => {
           {params.answers.map((answer) => (
             <div className={b('answerItem')} key={answer.id}>
               <button
-                className={b('answerIdControl', { checked: params.correct === answer.id })}
-                onClick={handleCheckAnswer(answer.id)}
+                className={b('answerIdControl', {
+                  checked: params.correct === answer.id && params.markCorrectAnswer
+                })}
+                onClick={params.markCorrectAnswer ? handleCheckAnswer(answer.id) : undefined}
               >
-                {params.correct === answer.id ? <Icon name="check" variant="editor" /> : answer.id}
+                {params.correct === answer.id && params.markCorrectAnswer ? (
+                  <Icon name="check" variant="editor" />
+                ) : (
+                  answer.id
+                )}
               </button>
               <input
                 className={b('answerInput')}
@@ -220,12 +239,21 @@ export const ChooseAnswerSettings: React.FunctionComponent<Props> = (props) => {
               )}
             </div>
           ))}
-          <button className={b('answerItem', { center: true })} onClick={handleAddAnswer}>
+          <button
+            className={b('answerItem', { center: true, marginBottomExpand: true })}
+            onClick={handleAddAnswer}
+          >
             <div className={b('btn')}>
               <Icon className={b('icon').toString()} name="add" variant="editor" />
             </div>
             <span className={b('addText')}>{t('editor.add')}</span>
           </button>
+
+          <SwitchGroup
+            isChecked={params.markCorrectAnswer}
+            label={t('editor.markCorrectAnswer')}
+            onToggle={handleChangeMark}
+          />
         </div>
       </SettingsBox.Group>
 

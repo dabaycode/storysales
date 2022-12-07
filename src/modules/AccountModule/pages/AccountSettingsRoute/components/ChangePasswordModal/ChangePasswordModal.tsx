@@ -2,7 +2,7 @@ import React from 'react';
 import block from 'bem-cn';
 import { NewPasswordForm } from '@forms';
 import { useTranslation } from 'react-i18next';
-import { FreshModal, FreshModalTitle } from '@components/fresh';
+import { FreshModal, FreshModalTitle } from '@components/_fresh';
 
 import './ChangePasswordModal.scss';
 

@@ -19,7 +19,7 @@ import { useAppDispatch } from '@store';
 import { storiesSlice } from '@features/stories/storiesSlice';
 import { useTranslation } from 'react-i18next';
 import { Drop } from '@custom';
-import { Icon } from '@components';
+import { Icon, SwitchGroup } from '@components';
 import { SettingsBox, WidgetThemes, WidgetThemesColor } from '../../../_components';
 import './TalkAboutWidgetSettings.scss';
 import { TalkAboutWidgetParamsType } from '../../_types';
@@ -99,6 +99,13 @@ export const TalkAboutWidgetSettings: React.FunctionComponent<Props> = (props) =
     }
   };
 
+  const handleChangeTitleHide = () => {
+    onChange({
+      ...params,
+      isTitleHidden: !params.isTitleHidden
+    });
+  };
+
   return (
     <>
       <SettingsBox.Group>
@@ -158,7 +165,13 @@ export const TalkAboutWidgetSettings: React.FunctionComponent<Props> = (props) =
       </SettingsBox.Group>
 
       <SettingsBox.Group title={t('editor.title')}>
-        <SettingsTextarea value={params.text} onChange={handleChangeText} />
+        <SettingsTextarea isMarginBottom value={params.text} onChange={handleChangeText} />
+
+        <SwitchGroup
+          isChecked={params.isTitleHidden}
+          label={t('editor.hideTitle')}
+          onToggle={handleChangeTitleHide}
+        />
       </SettingsBox.Group>
 
       <SettingsBox.Group title={t('editor.image')}>

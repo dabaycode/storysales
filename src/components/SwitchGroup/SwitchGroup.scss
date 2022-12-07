@@ -3,62 +3,14 @@
 .SwitchGroup {
   display: flex;
   align-items: center;
-  background-color: #fff;
-  border-radius: 8px;
-  padding: 10px;
+  justify-content: space-between;
 
   &__label {
-    font-size: 12px;
-    line-height: 15px;
-    color: map-get($theme-colors, 'black');;
-  }
-
-  &__switch {
-    min-height: 12px !important;
-    height: 12px !important;
-    padding-left: 0 !important;
-    padding-right: 26px !important;
-
-    .custom-control-label {
-      cursor: pointer !important;
-      &::before {
-        background-color: map-get($theme-colors, 'black') !important;
-        border-radius: 8px !important;
-        border: none !important;
-        width: 20px !important;
-        height: 12px !important;
-        top: 0 !important;
-        left: 0 !important;
-      }
-      
-      &::after {
-        width: 8px !important;
-        height: 8px !important;
-        background-color: map-get($theme-colors, 'white') !important;
-        border-radius: 50% !important;
-        top: 2px !important;
-        left: 2px !important;
-      }
-    }
-
-    .custom-control-input ~ .custom-control-label::before {
-      box-shadow: none !important;
-    }
-
-    .custom-control-input:checked ~ .custom-control-label::before {
-      color: #fff !important;
-      border-color: transparent !important;
-      background-color: $pink !important;
-    }
-    
-
-    .custom-control-input {
-      width: 20px !important;
-      height: 12px !important;
-    }
-
-    .custom-control-input:checked ~ .custom-control-label::after {
-      transform: translateX(0.5rem) !important;
-    }
+    color: #AFAFAF;
+    font-weight: 600;
+    font-size: 10px;
+    line-height: 16px;
+    text-transform: uppercase;
+    margin: 0;
   }
 }

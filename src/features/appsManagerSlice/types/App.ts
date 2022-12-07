@@ -1,7 +1,7 @@
 export interface App {
   id: string;
   appLocalization?: any;
-  name?: string;
+  title?: string;
   groupView?: string;
   sdkToken?: string;
   iosAppId?: string;

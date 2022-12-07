@@ -1,10 +1,5 @@
 import React from 'react';
-import {
-  WidgetType,
-  StoryObjectType,
-  WidgetPositionType,
-  WidgetPositionLimitsType
-} from '@features';
+import { Widget, StoryObjectType, WidgetPositionType, WidgetPositionLimitsType } from '@features';
 import { RectangleWidgetControl } from '@modules/EditorModule/widgets/RectangleWidget/_components';
 import { EllipseWidgetControl } from '@modules/EditorModule/widgets/EllipseWidget/_components';
 import { TextWidgetControl } from '@modules/EditorModule/widgets/TextWidget/_components';
@@ -21,7 +16,7 @@ import {
 import { EmojiReactionWidgetControl } from '@modules/EditorModule/widgets/EmojiReactionWidget';
 
 export function renderWidgetControl(
-  content: WidgetType['content'],
+  content: Widget['content'],
   position?: WidgetPositionType,
   positionLimits?: WidgetPositionLimitsType
 ) {

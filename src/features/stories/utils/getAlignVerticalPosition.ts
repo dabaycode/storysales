@@ -1,10 +1,10 @@
-import { ElementVerticalAlign, GroupPositionType, WidgetType } from '../types';
+import { ElementVerticalAlign, GroupPositionType, Widget } from '../types';
 
 export const getAlignVerticalPosition = (
   align: ElementVerticalAlign,
-  position: WidgetType['position'],
+  position: Widget['position'],
   container: GroupPositionType
-): WidgetType['position'] => {
+): Widget['position'] => {
   let newPosition = position;
 
   switch (align) {

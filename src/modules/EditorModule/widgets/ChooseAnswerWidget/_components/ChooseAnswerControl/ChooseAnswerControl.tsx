@@ -84,13 +84,15 @@ export const ChooseAnswerControl: React.FunctionComponent<Props> = (props) => {
     [calculate]
   );
 
-  const handleToggleAnswer = (id: string) => () => {};
+  const handleToggleAnswer = (id: string) => () => { };
 
   return (
     <div className={b({ color: params.color })} style={elementSizes.widget}>
-      <div className={b('header')} style={elementSizes.header}>
-        {params.text}
-      </div>
+      {!params.isTitleHidden && (
+        <div className={b('header')} style={elementSizes.header}>
+          {params.text}
+        </div>
+      )}
       <div className={b('answers')} style={elementSizes.answers}>
         {params.answers.map((answer) => (
           <div className={b('answer')} key={answer.id} style={elementSizes.answer}>

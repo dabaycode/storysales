@@ -8,14 +8,14 @@ import Skeleton from 'react-loading-skeleton';
 import { DateTime } from 'luxon';
 import { useTranslation } from 'react-i18next';
 import { Tabs, TabType } from '@components';
-import { FreshDatepicker } from '@components/fresh';
+import { FreshDatepicker } from '@components/_fresh';
 import './AppAnalyticsRoute.scss';
 import { StoryGroupsTab } from './_components/StoryGroupsTab/StoryGroupsTab';
 import { InteractionsTab } from './_components/InteractionsTab/InteractionsTab';
 
 const b = block('AppAnalyticsRoute');
 
-interface Props {}
+interface Props { }
 
 type RangeType = {
   from: any;
@@ -117,7 +117,7 @@ export const AppAnalyticsRoute: React.FunctionComponent<Props> = (props) => {
                 </>
               ) : (
                 <>
-                  <h1 className={b('headetTitle')}>{app.name}</h1>
+                  <h1 className={b('headetTitle')}>{app.title}</h1>
                   <FreshDatepicker
                     dropdownPosition="left"
                     id="TimerWidgetSettings"

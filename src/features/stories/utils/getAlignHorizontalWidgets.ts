@@ -1,11 +1,11 @@
-import { ElementHorizontalAlign, GroupPositionType, WidgetType } from '../types';
+import { ElementHorizontalAlign, GroupPositionType, Widget } from '../types';
 import { getAlignHorizontalPosition } from './getAlignHorizontalPosition';
 
 export const getAlignHorizontalWidgets = (
   align: ElementHorizontalAlign,
-  widgets: WidgetType[],
+  widgets: Widget[],
   container: GroupPositionType
-): WidgetType[] =>
+): Widget[] =>
   widgets.map((widget) => ({
     ...widget,
     position: getAlignHorizontalPosition(align, widget.position, container)

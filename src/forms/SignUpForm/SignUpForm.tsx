@@ -4,7 +4,7 @@ import block from 'bem-cn';
 import { useTranslation } from 'react-i18next';
 import { validators, renderField, renderLightField } from '@utils';
 import { FormGroup, Checkbox } from '@components';
-import { FreshButton, FreshCheckbox } from '@components/fresh';
+import { FreshButton, FreshCheckbox } from '@components/_fresh';
 import i18n from '../../i18n/i18n';
 
 import './SignUpForm.scss';

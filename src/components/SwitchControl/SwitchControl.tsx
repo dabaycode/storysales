@@ -12,8 +12,8 @@ interface Props {
 
 export const SwitchControl: React.FunctionComponent<Props> = ({
   className,
-  onToggle,
-  isChecked
+  isChecked,
+  onToggle
 }) => {
   const b = block('SwitchControl');
 
@@ -21,7 +21,7 @@ export const SwitchControl: React.FunctionComponent<Props> = ({
     <CustomInput
       bsSize="lg"
       checked={isChecked}
-      className={`${b('switch')}`}
+      className={`${b('switch')} ${className}`}
       id={`accordion_${nanoid()}`}
       type="switch"
       onChange={onToggle}

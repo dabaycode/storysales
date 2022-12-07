@@ -4,7 +4,7 @@ import cn from 'classnames';
 import './FreshAccordion.scss';
 import { CustomInput } from 'reactstrap';
 import { Icon, Input, SwitchButton } from '@components';
-import { FreshSwitchControl } from '@components/fresh';
+import { FreshSwitchControl } from '@components/_fresh';
 
 const b = block('FreshAccordion');
 
@@ -31,7 +31,7 @@ export const FreshAccordion: React.FunctionComponent<Props> = (props) => {
       {/* eslint-disable-next-line jsx-a11y/click-events-have-key-events,jsx-a11y/no-static-element-interactions */}
       <div
         className={b('header', { noClickable: toggleSwitch, showed: isShowed })}
-        onClick={toggleSwitch ? () => {} : handleToggle}
+        onClick={toggleSwitch ? () => { } : handleToggle}
       >
         <div className={b('titleColumn')}>
           {icon && (
