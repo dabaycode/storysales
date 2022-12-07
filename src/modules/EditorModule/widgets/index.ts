@@ -1,4 +1,4 @@
-export * from './_components';
+export * from './components';
 export * from './ChooseAnswerWidget';
 export * from './ClickMeWidget';
 export * from './EllipseWidget';

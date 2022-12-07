@@ -10,7 +10,7 @@ import { WidgetInitSize } from '@features/stories/consts';
 import { StoryObjectType } from '@features/stories';
 import { useTranslation } from 'react-i18next';
 import { IconSliderArrow } from '@components';
-import { FreshModal } from '@components/fresh';
+import { FreshModal } from '@components/_fresh';
 import { makeWidgetsUsual, shortEnglishHumanizer } from '@utils';
 import './StoryAnalitycsModal.scss';
 import 'swiper/swiper.scss';

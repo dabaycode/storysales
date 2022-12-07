@@ -4,7 +4,7 @@ import { useSelector } from 'react-redux';
 import { useTranslation } from 'react-i18next';
 import { fetchUpdateApp } from '@features';
 import { IconSaveFresh, FilterControlGroup } from '@components';
-import { FreshButton } from '@components/fresh';
+import { FreshButton } from '@components/_fresh';
 import { RootState, useAppDispatch } from '../../../../../../store';
 import { GroupViewContainer } from './_components';
 

@@ -5,7 +5,7 @@ import { DateTime } from 'luxon';
 import { useTranslation } from 'react-i18next';
 import { useInterval } from '@hooks';
 import { Icon } from '@components';
-import { FreshButton } from '@components/fresh';
+import { FreshButton } from '@components/_fresh';
 
 import './AuthPageConfirmMessage.scss';
 

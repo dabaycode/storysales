@@ -2,7 +2,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import block from 'bem-cn';
 import Cropper from 'react-cropper';
 import { CropProps } from '@features';
-import { FreshModal, FreshModalTitle, FreshButton } from '@components/fresh';
+import { FreshModal, FreshModalTitle, FreshButton } from '@components/_fresh';
 
 import 'cropperjs/dist/cropper.css';
 

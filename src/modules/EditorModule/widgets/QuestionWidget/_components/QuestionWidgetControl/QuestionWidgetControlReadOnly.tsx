@@ -10,9 +10,10 @@ type PropsType = {
 };
 
 export const QuestionWidgetControlReadOnly = memo(
-  ({ params: { question = '', confirm = 'yes', decline = 'no' } }: PropsType) => (
+  ({ params: { question = '', confirm = 'yes', decline = 'no', isTitleHidden } }: PropsType) => (
     <div className={cn(CLASS_NAME)}>
-      <div className={cn(`${CLASS_NAME}__question`)}>{question}</div>
+      {!isTitleHidden && <div className={cn(`${CLASS_NAME}__question`)}>{question}</div>}
+
       <div className={cn(`${CLASS_NAME}__buttons`)}>
         <div className={cn(`${CLASS_NAME}__confirm`)}>{confirm}</div>
         <div className={cn(`${CLASS_NAME}__decline`)}>{decline}</div>

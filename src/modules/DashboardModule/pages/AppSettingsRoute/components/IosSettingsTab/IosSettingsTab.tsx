@@ -3,7 +3,7 @@ import block from 'bem-cn';
 import { useSelector } from 'react-redux';
 import { informSlice } from '@features';
 import { IconSaveFresh, IconIos } from '@components';
-import { FreshButton, FreshInput } from '@components/fresh';
+import { FreshButton, FreshInput } from '@components/_fresh';
 import { RootState, useAppDispatch } from '../../../../../../store';
 import { fetchUpdateApp } from '../../../../../../features/appsManagerSlice/appsManagerSlice';
 

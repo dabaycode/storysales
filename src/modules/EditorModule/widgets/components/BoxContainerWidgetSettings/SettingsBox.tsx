@@ -1,6 +1,6 @@
 import React from 'react';
 import block from 'bem-cn';
-import { SwitchControl } from '@components';
+import { SwitchControl, SwitchGroup } from '@components';
 import './SettingsBox.scss';
 
 const b = block('SettingsBox');
@@ -34,11 +34,12 @@ export class SettingsBox extends React.Component {
 
   static SwitchableGroup: React.FC<SwitchableGroupProps> = (props) => (
     <div className={b('group')}>
-      <div className={b('switchContainer', { noMargin: !props.isChecked })}>
-        <div className={b('title', { noMargin: true })}>{props.title}</div>
-        <SwitchControl isChecked={props.isChecked} onToggle={props.onToggle} />
-      </div>
-
+      <SwitchGroup
+        className={b('switchContainer', { noMargin: !props.isChecked }).toString()}
+        isChecked={props.isChecked}
+        label={props.title ?? ''}
+        onToggle={props.onToggle}
+      />
       <div className={b('groupContent', { hidden: !props.isChecked })}>{props.children}</div>
     </div>
   );

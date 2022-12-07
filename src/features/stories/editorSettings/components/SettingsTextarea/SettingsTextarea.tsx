@@ -6,11 +6,18 @@ import { useDebounce } from '@hooks';
 const b = block('SettingsTextarea');
 
 interface Props {
+  isMarginBottom?: boolean;
+  className?: string;
   value: string;
   onChange(value: string): void;
 }
 
-export const SettingsTextarea: React.FC<Props> = ({ value, onChange }) => {
+export const SettingsTextarea: React.FC<Props> = ({
+  className,
+  isMarginBottom,
+  value,
+  onChange
+}) => {
   const [state, setState] = useState(value);
 
   const stateChanged = useDebounce(state);
@@ -19,5 +26,11 @@ export const SettingsTextarea: React.FC<Props> = ({ value, onChange }) => {
     onChange(state);
   }, [stateChanged]);
 
-  return <textarea className={b()} value={state} onChange={(e) => setState(e.target.value)} />;
+  return (
+    <textarea
+      className={`${b({ marginBottom: isMarginBottom })} ${className ?? ''}`}
+      value={state}
+      onChange={(e) => setState(e.target.value)}
+    />
+  );
 };

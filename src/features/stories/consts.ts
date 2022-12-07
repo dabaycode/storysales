@@ -52,7 +52,8 @@ export const getWidgetPositionLimits = (type: StoryObjectType): WidgetPositionLi
         keepRatio: true,
         isResizableX: true,
         isResizableY: true,
-        isRotatable: true
+        isRotatable: true,
+        isAutoHeight: true
       };
     }
     case StoryObjectType.RECTANGLE: {

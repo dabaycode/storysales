@@ -30,7 +30,7 @@ const INIT_ELEMENT_STYLES = {
 export const QuestionWidgetControl = memo(
   ({
     value = '',
-    params: { question = '', confirm = 'yes', decline = 'no' },
+    params: { question = '', confirm = 'yes', decline = 'no', isTitleHidden },
     position,
     positionLimits,
     onChange
@@ -69,9 +69,12 @@ export const QuestionWidgetControl = memo(
 
     return (
       <div className={cn(CLASS_NAME)}>
-        <div className={cn(`${CLASS_NAME}__question`)} style={elementSizes.text}>
-          {question}
-        </div>
+        {!isTitleHidden && (
+          <div className={cn(`${CLASS_NAME}__question`)} style={elementSizes.text}>
+            {question}
+          </div>
+        )}
+
         <div
           className={cn(`${CLASS_NAME}__buttons`)}
           style={{ borderRadius: elementSizes.button.borderRadius }}

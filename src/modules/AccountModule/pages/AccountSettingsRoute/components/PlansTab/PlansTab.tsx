@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import block from 'bem-cn';
-import { FreshButton } from '@components/fresh';
+import { FreshButton } from '@components/_fresh';
 import { IconSwitch } from '@components';
 
 import './PlansTab.scss';

@@ -49,7 +49,9 @@ export const EditorSimpleTab = () => {
   ).position.zIndex;
 
   const createObject = (type: StoryObjectType) => (e: React.MouseEvent<HTMLButtonElement>) => {
-    const content = appSettings?.defaultWidgetsContent[type];
+    const content = appSettings?.defaultWidgetsContent
+      ? appSettings.defaultWidgetsContent[type]
+      : undefined;
 
     dispatch(
       storiesSlice.actions.addStoryWidget(storyWidgetFactory.make(type, lastZIndex + 1, content))

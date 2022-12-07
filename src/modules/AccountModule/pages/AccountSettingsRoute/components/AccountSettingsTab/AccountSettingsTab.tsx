@@ -6,7 +6,7 @@ import cn from 'classnames';
 import i18n from 'i18next';
 import { useTranslation } from 'react-i18next';
 import { Auth } from '@utils';
-import { FreshOutput, FreshDropInput, FreshDrop, FreshButton } from '@components/fresh';
+import { FreshOutput, FreshDropInput, FreshDrop, FreshButton } from '@components/_fresh';
 import { Icon, IconSaveFresh } from '@components';
 import { ChangePasswordModal } from '../ChangePasswordModal/ChangePasswordModal';
 import './AccountSettingsTab.scss';

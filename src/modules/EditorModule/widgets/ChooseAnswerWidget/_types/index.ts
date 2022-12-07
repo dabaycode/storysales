@@ -4,4 +4,5 @@ export interface ChooseAnswerParamsType {
   markCorrectAnswer: boolean;
   answers: Array<{ id: string; title: string }>;
   correct: string;
+  isTitleHidden: boolean;
 }

@@ -1,6 +1,6 @@
 import React, { memo } from 'react';
 import { Drop } from '@custom';
-import { ReadOnlyWidgetControl, SwipeUpIcon } from '../_components';
+import { ReadOnlyWidgetControl, SwipeUpIcon } from '../components';
 import { SwipeUpWidgetControl, SwipeUpWidgetSettings } from './_components';
 import { SwipeUpWidgetParamsType } from './_types';
 

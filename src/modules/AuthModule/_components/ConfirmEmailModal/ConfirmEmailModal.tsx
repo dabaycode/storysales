@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { informSlice } from '@features';
 import { RootState, useAppDispatch } from '@store';
 import { useSelector } from 'react-redux';
-import { FreshModal } from '@components/fresh';
+import { FreshModal } from '@components/_fresh';
 import { AuthPageConfirmMessage } from '../AuthPageConfirmMessage';
 import './ConfirmEmailModal.scss';
 

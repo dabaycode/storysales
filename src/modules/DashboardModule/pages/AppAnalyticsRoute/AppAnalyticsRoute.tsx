@@ -8,7 +8,7 @@ import Skeleton from 'react-loading-skeleton';
 import { DateTime } from 'luxon';
 import { useTranslation } from 'react-i18next';
 import { Tabs, TabType } from '@components';
-import { FreshDatepicker } from '@components/fresh';
+import { FreshDatepicker } from '@components/_fresh';
 import './AppAnalyticsRoute.scss';
 import { StoryGroupsTab } from './_components/StoryGroupsTab/StoryGroupsTab';
 import { InteractionsTab } from './_components/InteractionsTab/InteractionsTab';

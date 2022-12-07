@@ -5,7 +5,7 @@ import { useSelector } from 'react-redux';
 import { useHistory } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { IconSaveFresh } from '@components';
-import { FreshButton, FreshInput, FreshOutput } from '@components/fresh';
+import { FreshButton, FreshInput, FreshOutput } from '@components/_fresh';
 import { RootState, useAppDispatch } from '../../../../../../store';
 import {
   fetchUpdateApp,

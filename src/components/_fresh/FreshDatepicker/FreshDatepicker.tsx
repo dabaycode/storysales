@@ -3,7 +3,7 @@ import { FormGroup } from 'reactstrap';
 import { DateTime } from 'luxon';
 import { useTranslation } from 'react-i18next';
 import { IconCalendarFresh } from '@components';
-import { FreshInput, FreshCalendar } from '@components/fresh';
+import { FreshInput, FreshCalendar } from '@components/_fresh';
 import './FreshDatepicker.scss';
 import { useVisible } from '@hooks';
 
@@ -119,9 +119,8 @@ export const FreshDatepicker = ({
 
         <div className={`${CLASS_NAME}__input ${CLASS_NAME}__input_${type}`} ref={inputRef}>
           <FreshInput
-            iconClassName={`${CLASS_NAME}__icon ${
-              inputValue !== t('form.withoutDate') ? `${CLASS_NAME}__icon_pink` : ''
-            }`}
+            iconClassName={`${CLASS_NAME}__icon ${inputValue !== t('form.withoutDate') ? `${CLASS_NAME}__icon_pink` : ''
+              }`}
             rightIcon={IconCalendarFresh}
             type="text"
             value={inputValue}

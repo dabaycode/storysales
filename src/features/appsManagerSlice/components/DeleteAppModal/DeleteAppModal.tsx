@@ -3,7 +3,7 @@ import block from 'bem-cn';
 import { useTranslation } from 'react-i18next';
 import { Button } from '@custom';
 import { Modal, ModalTitle } from '@components';
-import { FreshModal, FreshModalTitle, FreshButton } from '@components/fresh';
+import { FreshModal, FreshModalTitle, FreshButton } from '@components/_fresh';
 
 import './DeleteAppModal.scss';
 

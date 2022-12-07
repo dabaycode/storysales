@@ -132,7 +132,7 @@ export const fetchCreateApp = createAsyncThunk(
     if (data && !data.error) {
       const payload = {
         id: data.data.id,
-        name: data.data.title,
+        title: data.data.title,
         sdkToken: data.data.sdk_token,
         settings: data.data.settings,
         share: data.data.share,

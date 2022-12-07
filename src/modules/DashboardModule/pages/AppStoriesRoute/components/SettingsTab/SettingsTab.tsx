@@ -23,7 +23,7 @@ import {
   FreshInput,
   FreshDatepicker,
   FreshSwitchControl
-} from '@components/fresh';
+} from '@components/_fresh';
 import { IconSaveFresh } from '@components/Icon/icons';
 
 interface FormProps {

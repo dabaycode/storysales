@@ -2,7 +2,7 @@ import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import classNames from 'classnames/bind';
 import { DateTime } from 'luxon';
 import { useTranslation } from 'react-i18next';
-import { FreshInput } from '@components/fresh';
+import { FreshInput } from '@components/_fresh';
 import { getWeekDays, getMonthName, getAllDaysInMonth, getDaysOfNextMonth } from './_utils';
 import { FreshCalendarHeader } from './_components/FreshCalendarHeader';
 import { FreshCalendarDayView } from './_components/FreshCalendarDayView';
@@ -63,8 +63,7 @@ export const FreshCalendar = ({
 
   const month: string = useMemo(
     () =>
-      `${getMonthName(lang, DateTime.fromSeconds(getDate).month - 1)} ${
-        DateTime.fromSeconds(getDate).year
+      `${getMonthName(lang, DateTime.fromSeconds(getDate).month - 1)} ${DateTime.fromSeconds(getDate).year
       }`,
     [lang, getDate]
   );

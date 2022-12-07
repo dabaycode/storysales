@@ -3,7 +3,7 @@ import block from 'bem-cn';
 import { useSelector } from 'react-redux';
 import { informSlice, fetchUpdateApp } from '@features';
 import { IconSaveFresh, IconAndroinFresh } from '@components';
-import { FreshButton, FreshInput } from '@components/fresh';
+import { FreshButton, FreshInput } from '@components/_fresh';
 import { RootState, useAppDispatch } from '../../../../../../store';
 
 interface FormProps {

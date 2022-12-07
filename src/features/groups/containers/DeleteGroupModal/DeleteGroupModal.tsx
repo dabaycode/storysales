@@ -1,6 +1,6 @@
 import React from 'react';
 import block from 'bem-cn';
-import { FreshModal, FreshModalTitle, FreshButton } from '@components/fresh';
+import { FreshModal, FreshModalTitle, FreshButton } from '@components/_fresh';
 
 import './DeleteGroupModal.scss';
 

@@ -3,7 +3,7 @@ import block from 'bem-cn';
 import { useSelector } from 'react-redux';
 import { appsManagerSlice, fetchUpdateApp } from '@features/appsManagerSlice';
 import { useTranslation } from 'react-i18next';
-import { FreshButton } from '@components/fresh';
+import { FreshButton } from '@components/_fresh';
 import { IconSaveFresh } from '@components';
 import { RootState, useAppDispatch } from '../../../../../../store';
 import { LocaleItemGroup, LocaleType } from './_components';

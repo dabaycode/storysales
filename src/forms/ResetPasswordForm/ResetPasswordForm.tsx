@@ -3,7 +3,7 @@ import { Field, reduxForm } from 'redux-form';
 import block from 'bem-cn';
 import { useTranslation } from 'react-i18next';
 import { validators, renderLightField } from '@utils';
-import { FreshButton } from '@components/fresh';
+import { FreshButton } from '@components/_fresh';
 import './ResetPasswordForm.scss';
 
 const b = block('ResetPasswordForm');

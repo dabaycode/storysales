@@ -29,7 +29,8 @@ class StoryWidgetFactory {
       { id: 'A', title: i18n.t('editor.widgets.answers.answer1') },
       { id: 'B', title: i18n.t('editor.widgets.answers.answer2') }
     ],
-    correct: 'A'
+    correct: 'A',
+    isTitleHidden: false
   });
 
   protected [StoryObjectType.CLICK_ME] = (font?: string): ClickMeWidgetParamsType => ({
@@ -76,7 +77,8 @@ class StoryWidgetFactory {
     question: i18n.t('editor.widgets.howAreYou'),
     confirm: i18n.t('form.yes'),
     decline: i18n.t('form.no'),
-    color: '#000000'
+    color: '#000000',
+    isTitleHidden: false
   });
 
   protected [StoryObjectType.RECTANGLE] = (): RectangleWidgetParamsType => ({
@@ -114,7 +116,8 @@ class StoryWidgetFactory {
   protected [StoryObjectType.TALK_ABOUT] = (): TalkAboutWidgetParamsType => ({
     text: i18n.t('editor.widgets.talkAbout'),
     image: null,
-    color: 'white'
+    color: 'white',
+    isTitleHidden: false
   });
 
   protected [StoryObjectType.TEXT] = (font?: string): TextWidgetParamsType => ({
