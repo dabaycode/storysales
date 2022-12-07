@@ -74,7 +74,7 @@ export const ChooseAnswerSettings: React.FunctionComponent<Props> = (props) => {
       ...params,
       answers: [
         ...params.answers,
-        { id: ALPHABET[params.answers.length], title: `Answer ${params.answers.length}` }
+        { id: ALPHABET[params.answers.length], title: `Answer ${params.answers.length + 1}` }
       ]
     });
   };
