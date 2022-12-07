@@ -20,7 +20,7 @@ import { storiesSlice } from '@features/stories/storiesSlice';
 import { useTranslation } from 'react-i18next';
 import { Drop } from '@custom';
 import { Icon, SwitchGroup } from '@components';
-import { SettingsBox, WidgetThemes, WidgetThemesColor } from '../../../components';
+import { SettingsBox, WidgetThemes, WidgetThemesColor } from '../../../_components';
 import './TalkAboutWidgetSettings.scss';
 import { TalkAboutWidgetParamsType } from '../../_types';
 

@@ -1,6 +1,6 @@
 import React, { memo } from 'react';
 import { Input, Button } from '@components';
-import { SettingsBox } from '../components';
+import { SettingsBox } from '../_components';
 
 export const TimerWidget = memo(() => (
   <SettingsBox>

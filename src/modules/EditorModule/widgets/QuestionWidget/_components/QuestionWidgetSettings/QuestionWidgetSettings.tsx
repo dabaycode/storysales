@@ -17,7 +17,7 @@ import {
 } from '@features';
 import { useTranslation } from 'react-i18next';
 import { Icon, SwitchGroup } from '@components';
-import { SettingsBox } from '../../../components';
+import { SettingsBox } from '../../../_components';
 import { QuestionWidgetChangeParamsType, QuestionWidgetParamsType } from '../../_types';
 import './QuestionWidgetSettings.scss';
 

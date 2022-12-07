@@ -21,7 +21,7 @@ import { SettingsFontSelector } from '@features/stories/editorSettings/component
 import { useTranslation } from 'react-i18next';
 import { Icon, IconResize } from '@components';
 import { SwipeUpWidgetParamsType } from '../../_types';
-import { MaterialIconsPicker } from '../../../components/MaterialIconsPicker';
+import { MaterialIconsPicker } from '../../../_components/MaterialIconsPicker';
 
 type PropsType = {
   params: SwipeUpWidgetParamsType;

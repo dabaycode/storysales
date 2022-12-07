@@ -2,7 +2,7 @@ import React, { memo, useCallback } from 'react';
 import cn from 'classnames';
 import { Select, Button, Input as CustomInput } from '@custom';
 import { SwitchButton, Input } from '@components';
-import { SettingsBox } from '../../../components/BoxContainerWidgetSettings';
+import { SettingsBox } from '../../../_components/BoxContainerWidgetSettings';
 import {
   CenterAlignIcon,
   ColorPicker,
@@ -10,7 +10,7 @@ import {
   DropIcon,
   LeftAlignIcon,
   RightAlignIcon
-} from '../../../components';
+} from '../../../_components';
 import { TextWidgetParamsType } from '../../_types';
 
 import './TextWidgetDropdown.scss';
