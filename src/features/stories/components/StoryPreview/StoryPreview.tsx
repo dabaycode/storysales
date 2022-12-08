@@ -51,8 +51,7 @@ const StoryPreview: React.FC<Props> = memo((props) => {
               height: positionLimits.isAutoHeight ? 'auto' : widget.position.height,
               left: widget.position.x,
               top: widget.position.y,
-              transform: `rotate(${widget.position.rotate}deg)`,
-              zIndex: widget.position.zIndex
+              transform: `rotate(${widget.position.rotate}deg)`
             }}
           >
             {renderWidgetControl(widget.content, widget.position, positionLimits)}

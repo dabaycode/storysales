@@ -6,17 +6,19 @@ import { getReducedValue, getScalableValue, makeNewWidgetFromExist } from '@feat
 import './WidgetContextMenu.scss';
 import { storiesSlice } from '@features';
 import { useDispatch } from 'react-redux';
-import { DEFAULT_WIDGET_ZINDEX } from '@modules/EditorModule/components/EditorLayout/components/EditorSidebar/_components/consts';
 
 const b = block('WidgetContextMenu');
 
 interface WidgetContextMenuProps {
   scaleIndex: number;
   widgetGroupPosition?: GroupPositionType;
-  allWidgets: Widget[];
   selectedWidgets: Widget[];
+  isFirstLayer: boolean;
+  isLastLayer: boolean;
   onClose?(): void;
   onRender?(element: HTMLDivElement): void;
+  onLayerDown(widgetIds: string[]): void;
+  onLayerUp(widgetIds: string[]): void;
 }
 
 type PositionType = {
@@ -24,13 +26,6 @@ type PositionType = {
   right: number | string;
   left: number | string;
   bottom: number | string;
-};
-
-type GroupElementsType = {
-  sortedAllWidgets: Widget[];
-  sortedSelectedWidgets: Widget[];
-  prevElement: Widget;
-  nextElement: Widget;
 };
 
 const MENU_MARGIN = 5;
@@ -46,7 +41,10 @@ export const WidgetContextMenu: React.FC<WidgetContextMenuProps> = ({
   scaleIndex,
   widgetGroupPosition,
   selectedWidgets,
-  allWidgets,
+  isFirstLayer,
+  isLastLayer,
+  onLayerDown,
+  onLayerUp,
   onClose,
   onRender
 }) => {
@@ -60,116 +58,25 @@ export const WidgetContextMenu: React.FC<WidgetContextMenuProps> = ({
 
   const dispatch = useDispatch();
 
-  const [groupElements, setGroupElements] = useState<GroupElementsType>();
-
-  useEffect(() => {
-    let prevIndex = -1;
-    let nextIndex = -1;
-
-    const sortedAllWidgets = [...allWidgets].sort(
-      (prevItem, currentItem) => prevItem.position.zIndex - currentItem.position.zIndex
-    );
-
-    const sortedAllWidgetIds = sortedAllWidgets.map((item) => item.id);
-
-    const sortedSelectedWidgets = [...selectedWidgets].sort(
-      (prevItem, currentItem) => prevItem.position.zIndex - currentItem.position.zIndex
-    );
-
-    const sortedSelectedWidgetIds = sortedSelectedWidgets.map((item) => item.id);
-
-    const firstIndex = sortedAllWidgetIds.indexOf(sortedSelectedWidgetIds[0]);
-    const lastIndex = sortedAllWidgetIds.indexOf(
-      sortedSelectedWidgetIds[sortedSelectedWidgetIds.length - 1]
-    );
-
-    if (firstIndex > 0) {
-      prevIndex = firstIndex - 1;
-    }
-
-    if (lastIndex < sortedAllWidgetIds.length - 1) {
-      nextIndex = lastIndex + 1;
-    }
-
-    setGroupElements({
-      sortedAllWidgets,
-      sortedSelectedWidgets,
-      prevElement: sortedAllWidgets[prevIndex],
-      nextElement: sortedAllWidgets[nextIndex]
-    });
-  }, [allWidgets, selectedWidgets]);
-
   const handleLayerUp = (e: any) => {
     e.preventDefault();
 
-    if (!groupElements) {
-      return;
-    }
-
-    let newZIndex =
-      groupElements.sortedSelectedWidgets[groupElements.sortedSelectedWidgets.length - 1].position
-        .zIndex;
-
-    if (groupElements.nextElement) {
-      newZIndex = groupElements.nextElement.position.zIndex + 1;
-    }
-
-    groupElements.sortedSelectedWidgets.forEach((widget, index) => {
-      const newWidget = {
-        ...widget,
-        position: {
-          ...widget.position,
-          zIndex: newZIndex + index
-        }
-      };
-
-      dispatch(
-        storiesSlice.actions.updateStoryWidget({ widgetId: newWidget.id, widget: newWidget })
-      );
-    });
+    onLayerUp(selectedWidgets.map((widget) => widget.id));
   };
 
   const handleLayerDown = (e: any) => {
     e.preventDefault();
 
-    if (!groupElements) {
-      return;
-    }
-
-    let newZIndex =
-      groupElements.sortedSelectedWidgets[0].position.zIndex - 1 < DEFAULT_WIDGET_ZINDEX
-        ? DEFAULT_WIDGET_ZINDEX
-        : groupElements.sortedSelectedWidgets[0].position.zIndex - 1;
-
-    if (groupElements.prevElement) {
-      newZIndex =
-        groupElements.prevElement.position.zIndex - 1 < DEFAULT_WIDGET_ZINDEX
-          ? DEFAULT_WIDGET_ZINDEX
-          : groupElements.prevElement.position.zIndex - 1;
-    }
-
-    groupElements.sortedSelectedWidgets.forEach((widget, index) => {
-      const newWidget = {
-        ...widget,
-        position: {
-          ...widget.position,
-          zIndex:
-            newZIndex - index < DEFAULT_WIDGET_ZINDEX ? DEFAULT_WIDGET_ZINDEX : newZIndex - index
-        }
-      };
-
-      dispatch(
-        storiesSlice.actions.updateStoryWidget({ widgetId: newWidget.id, widget: newWidget })
-      );
-    });
+    onLayerDown(selectedWidgets.map((widget) => widget.id));
   };
 
   const handleDublicate = (e: any) => {
     e.preventDefault();
+    const newWidgets = selectedWidgets.map((widget) => makeNewWidgetFromExist(widget));
+    const newWidgetsIds = newWidgets.map((widget) => widget.id);
 
-    selectedWidgets.forEach((widget) => {
-      dispatch(storiesSlice.actions.addStoryWidget(makeNewWidgetFromExist(widget)));
-    });
+    dispatch(storiesSlice.actions.addStoryWidgets(newWidgets));
+    dispatch(storiesSlice.actions.setSelectedStoryWidgetIds(newWidgetsIds));
 
     if (onClose) {
       onClose();
@@ -247,14 +154,10 @@ export const WidgetContextMenu: React.FC<WidgetContextMenuProps> = ({
         e.preventDefault();
       }}
     >
-      <button className={b('item')} disabled={!groupElements?.nextElement} onClick={handleLayerUp}>
+      <button className={b('item')} disabled={isLastLayer} onClick={handleLayerUp}>
         Layer Up
       </button>
-      <button
-        className={b('item')}
-        disabled={!groupElements?.prevElement}
-        onClick={handleLayerDown}
-      >
+      <button className={b('item')} disabled={isFirstLayer} onClick={handleLayerDown}>
         Layer Down
       </button>
       <button className={b('item')} onClick={handleDublicate}>

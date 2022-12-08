@@ -98,7 +98,6 @@ const WidgetFactory: React.FC<WidgetFactoryProps> = (props) => {
       })}
       id={id}
       style={{
-        zIndex: position.zIndex,
         width: positionLimits.isAutoWidth ? 'auto' : position.width,
         minWidth: positionLimits.minWidth ? positionLimits.minWidth : 0,
         height: positionLimits.isAutoHeight ? 'auto' : position.height,

@@ -2,6 +2,7 @@
 
 .storyObjectComponent {
   position: absolute;
+  z-index: auto;
 
   &_dragging {
     cursor: move;

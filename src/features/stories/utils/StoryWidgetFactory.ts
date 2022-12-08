@@ -256,13 +256,12 @@ class StoryWidgetFactory {
     }
   }
 
-  public make(type: StoryObjectType, zIndex: number = 0, content?: any): Widget {
+  public make(type: StoryObjectType, content?: any): Widget {
     const widgetSize = StoryWidgetFactory.getDefaultSize(type);
 
     return this.makeWithPosition(
       type,
       {
-        zIndex,
         x: getScalableValue(DEFAULT_WIDGET_PARAMS.x),
         y: getScalableValue(DEFAULT_WIDGET_PARAMS.y),
         width: widgetSize.width,

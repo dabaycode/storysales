@@ -151,7 +151,6 @@ export interface GroupPositionType {
 export interface WidgetPositionType {
   x: number;
   y: number;
-  zIndex: number;
   origin: {
     x: number;
     y: number;

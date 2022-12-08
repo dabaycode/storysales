@@ -186,11 +186,20 @@ export const storiesSlice = createSlice({
         );
       }
     },
-    addStoryWidget(state, action: PayloadAction<any>) {
+    addStoryWidget(state, action: PayloadAction<Widget>) {
       const selectedStoryId = state.editor.selectedStoryId;
 
       if (selectedStoryId) {
         state.stories[selectedStoryId].widgets.push(action.payload);
+      }
+    },
+    addStoryWidgets(state, action: PayloadAction<Widget[]>) {
+      const selectedStoryId = state.editor.selectedStoryId;
+
+      if (selectedStoryId) {
+        state.stories[selectedStoryId].widgets = state.stories[selectedStoryId].widgets.concat(
+          action.payload
+        );
       }
     },
     removeStoryWidgets(state) {
