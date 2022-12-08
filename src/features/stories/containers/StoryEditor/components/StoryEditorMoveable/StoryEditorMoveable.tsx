@@ -269,7 +269,7 @@ export const StoryEditorMoveable: React.FC<StoryEditorMoveableProps> = (props) =
       dispatch(storiesSlice.actions.setSelectedStoryWidgetIds([e.moveableTarget.id]));
     } else {
       dispatch(storiesSlice.actions.setSelectedStoryWidgetIds([]));
-      dispatch(storiesSlice.actions.setKeepRatio(false));
+
     }
   };
 

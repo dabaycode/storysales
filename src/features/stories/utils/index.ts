@@ -10,3 +10,5 @@ export * from './getParents';
 export * from './chekIsStoryObject';
 export * from './getStoryObject';
 export * from './makeNewWidgetFromExist';
+export * from './swapArrayElements';
+export * from './sortByString';

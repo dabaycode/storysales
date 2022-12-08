@@ -1,10 +1,10 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import block from 'bem-cn';
 import { useSelector } from 'react-redux';
 import { RootState, useAppDispatch } from '@store';
 import { renderBackgroundStyles } from '@modules/EditorModule/utils';
 import { StoryVideoBackground } from '@features/stories/components';
-import { getStoryObject, GroupPositionType, Story, Widget } from '@features';
+import { getStoryObject, GroupPositionType, sortByString, Story, Widget } from '@features';
 import { useCardScale, useDebounce } from '@hooks';
 import StoryObjectComponent from '../WidgetFactory/WidgetFactory';
 import { storiesSlice } from '../../storiesSlice';
@@ -178,17 +178,12 @@ const StoryEditor: React.FC<StoryEditorProps> = ({ isAltPressed, isShiftPressed 
       if (isShiftPressed) {
         dispatch(storiesSlice.actions.addSelectedStoryWidgetId(storyObject.id));
       } else {
-        if (selectedWidgetIds.length === 1 && selectedWidgetIds[0] !== storyObject.id) {
-          dispatch(storiesSlice.actions.setKeepRatio(false));
-        }
-
         dispatch(storiesSlice.actions.setSelectedStoryWidgetIds([storyObject.id]));
       }
     } else if (e.target?.className.includes('moveable-area')) {
       setIsLayerMoving(true);
     } else {
       dispatch(storiesSlice.actions.setSelectedStoryWidgetIds([]));
-      dispatch(storiesSlice.actions.setKeepRatio(false));
     }
 
     if (e.target !== contextMenuRef.current) {
@@ -218,6 +213,76 @@ const StoryEditor: React.FC<StoryEditorProps> = ({ isAltPressed, isShiftPressed 
   const handleContextMenuRender = (menuElement: HTMLDivElement) => {
     contextMenuRef.current = menuElement;
   };
+
+  const handleLayerDown = (widgetIds: string[]) => {
+    const newWidgets = [...storyState!.widgets];
+
+    storyState!.widgets.forEach((widget, index) => {
+      if (widgetIds.includes(widget.id)) {
+        const prevWidget = newWidgets[index - 1];
+        const currentWidget = newWidgets[index];
+
+        if (prevWidget && !widgetIds.includes(prevWidget.id)) {
+          newWidgets.splice(index, 1);
+          newWidgets.splice(index - 1, 0, currentWidget);
+        }
+      }
+    });
+
+    setStoryState((prevState) => {
+      if (prevState) {
+        return {
+          ...prevState,
+          widgets: newWidgets
+        };
+      }
+      return null;
+    });
+  };
+
+  const handleLayerUp = (widgetIds: string[]) => {
+    const newWidgets = [...storyState!.widgets];
+
+    storyState!.widgets.forEach((widget, index) => {
+      if (widgetIds.includes(widget.id)) {
+        const nextWidget = newWidgets[index + 1];
+        const currentWidget = newWidgets[index];
+
+        if (nextWidget && !widgetIds.includes(nextWidget.id)) {
+          newWidgets.splice(index, 1);
+          newWidgets.splice(index + 1, 0, currentWidget);
+        }
+      }
+    });
+
+    setStoryState((prevState) => {
+      if (prevState) {
+        return {
+          ...prevState,
+          widgets: newWidgets
+        };
+      }
+      return null;
+    });
+  };
+
+  const contextWidgetsIdsSorted = useMemo(() => sortByString([...contexWidgetIds]).join(','), [
+    contexWidgetIds
+  ]);
+  const firstWidgetsIds = useMemo(
+    () =>
+      sortByString(
+        storyState!.widgets.map((widget) => widget.id).slice(0, contexWidgetIds.length)
+      ).join(','),
+    [contexWidgetIds, storyState]
+  );
+  const lastWidgetsIds = useMemo(
+    () =>
+      sortByString(
+        storyState!.widgets.map((widget) => widget.id).slice(-contexWidgetIds.length)
+      ).join(','),
+    [contexWidgetIds, storyState]
+  );
 
   return (
     <>
@@ -292,13 +357,16 @@ const StoryEditor: React.FC<StoryEditorProps> = ({ isAltPressed, isShiftPressed 
         />
       )}
 
-      {contextWidgets?.length && selectedWidgetIds.length > 0 && (
+      {contextWidgets?.length && (
         <WidgetContextMenu
-          allWidgets={selectedStory?.widgets}
+          isFirstLayer={contextWidgetsIdsSorted === firstWidgetsIds}
+          isLastLayer={contextWidgetsIdsSorted === lastWidgetsIds}
           scaleIndex={scale}
           selectedWidgets={contextWidgets}
           widgetGroupPosition={widgetsGroupPosition ?? undefined}
           onClose={() => setContextWidgetIds([])}
+          onLayerDown={handleLayerDown}
+          onLayerUp={handleLayerUp}
           onRender={handleContextMenuRender}
         />
       )}
