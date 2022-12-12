@@ -1,4 +1,4 @@
-import React, { memo } from 'react';
+import React from 'react';
 import block from 'bem-cn';
 import { renderBackgroundStyles, renderTextBackgroundStyles } from '@modules/EditorModule/utils';
 import './TextWidgetControl.scss';

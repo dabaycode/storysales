@@ -17,6 +17,7 @@ interface StoryEditorProps {
   isAltPressed?: boolean;
   isShiftPressed?: boolean;
   isLayerMoving?: boolean;
+  isHidden?: boolean;
   onLayerMoving: (isMoving: boolean) => void;
 }
 const StoryEditorInner: React.FC<StoryEditorProps> = ({
@@ -25,6 +26,7 @@ const StoryEditorInner: React.FC<StoryEditorProps> = ({
   isAltPressed,
   isShiftPressed,
   isLayerMoving,
+  isHidden,
   onLayerMoving
 }) => {
   const dispatch = useAppDispatch();
@@ -41,7 +43,6 @@ const StoryEditorInner: React.FC<StoryEditorProps> = ({
   const [isChanged, setIsChanged] = useState(false);
   const [contexWidgetIds, setContextWidgetIds] = useState<string[]>([]);
 
-  // const storyEditorRef = useRef<HTMLDivElement>(null);
   const contextMenuRef = useRef<any>(null);
 
   const handleLayerMove = (isMoving: boolean) => {
@@ -165,6 +166,10 @@ const StoryEditorInner: React.FC<StoryEditorProps> = ({
   // END SET GROUP POSITION
 
   const handleMouseDown = (e: any) => {
+    if (isHidden) {
+      return;
+    }
+
     const storyObject = getStoryObject(e.target);
 
     if (storyObject) {

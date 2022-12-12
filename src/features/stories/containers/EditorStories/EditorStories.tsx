@@ -206,7 +206,7 @@ export const EditorStories: React.FC = () => {
             cardWeight={cardSize.width}
             innerClassName={b('card', {
               noBorderRadius: true,
-              selected: !story.storyData[currentLocale].is_hidden
+              selected: true
             })}
             isAltPressed={keyPressed === 'ALT'}
             isHidden={story.storyData[currentLocale].is_hidden && !onDefaultLocale}
@@ -221,7 +221,7 @@ export const EditorStories: React.FC = () => {
           style={{
             width: cardSize.width,
             height: cardSize.height,
-            marginTop: cardTop
+            top: cardTop
           }}
           onClick={handleToggleStory(story)}
         >
@@ -298,7 +298,7 @@ export const EditorStories: React.FC = () => {
             style={{
               width: cardSize.width,
               height: cardSize.height,
-              marginTop: cardTop
+              top: cardTop
             }}
           >
             {onDefaultLocale ? (

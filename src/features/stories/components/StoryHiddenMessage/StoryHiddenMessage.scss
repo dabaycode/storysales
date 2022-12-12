@@ -13,10 +13,7 @@
   justify-content: center;
   flex-direction: column;
   padding: 10px;
-
-  &_selected {
-    border: 1px solid #FF00D0;
-  }
+  pointer-events: none;
 
   &__icon {
     stroke: #fff;
