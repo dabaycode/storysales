@@ -5,6 +5,7 @@ import { renderBackgroundStyles } from '@modules/EditorModule/utils';
 import React, { useEffect, useState } from 'react';
 import { CARD_WIDTH_INIT } from '@features';
 import block from 'bem-cn';
+import { DateTime } from 'luxon';
 import { useCardSize } from '@hooks';
 import './StoryEditorBackground.scss';
 import { IconIphoneBattery, IconIphoneCellular, IconIphoneWifi } from '@components';
@@ -42,6 +43,7 @@ export const StoryEditorBackground: React.FC<StoryEditorBackgroundProps> = ({
 }) => {
   const isBackroundFilled = selectedStory.background.isFilled;
   const backgroundSize = useCardSize(undefined, BACKGROUND_HEIGHT_SIZE_INDEX);
+  const [time, setTime] = useState(DateTime.now().toFormat('HH:mm'));
 
   const [isVideoLoading, setVideoLoading] = useState(false);
 
@@ -92,6 +94,13 @@ export const StoryEditorBackground: React.FC<StoryEditorBackgroundProps> = ({
     }
   }, [selectedStory.background.type]);
 
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setTime(DateTime.now().toFormat('HH:mm'));
+    }, 1000);
+    return () => clearInterval(interval);
+  }, []);
+
   return (
     <>
       {!isBackroundFilled && (
@@ -111,7 +120,7 @@ export const StoryEditorBackground: React.FC<StoryEditorBackgroundProps> = ({
                 fontSize: topFontSize
               }}
             >
-              19:24
+              {time}
             </span>
             <div
               className={b('backroundMockTopRightContainer')}
