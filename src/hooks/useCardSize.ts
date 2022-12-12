@@ -2,13 +2,8 @@ import { STORY_HEIGHT, STORY_WIDTH } from '@features';
 import { useWindowSize } from '@react-hook/window-size';
 import { useEffect, useState } from 'react';
 
-export const useCardSize = () => {
+export const useCardSize = (widthRatio = 0.3346, heightRatio = 0.594) => {
   const [, height] = useWindowSize();
-
-  const RATIO_INDEX = {
-    WIDTH: 0.41,
-    HEIGHT: 0.73
-  };
 
   const [cardSize, setCardSize] = useState({
     width: STORY_WIDTH,
@@ -17,8 +12,8 @@ export const useCardSize = () => {
 
   useEffect(() => {
     setCardSize({
-      width: Math.round(RATIO_INDEX.WIDTH * height),
-      height: Math.round(RATIO_INDEX.HEIGHT * height)
+      width: widthRatio * height,
+      height: heightRatio * height
     });
   }, [height]);
 

@@ -16,9 +16,14 @@ import {
 
 export * from './StoriesState';
 
-type ColorValue = { type: 'color'; value: string };
-type GradientValue = { type: 'gradient'; value: string[] };
-type BackgrounValue = { type: 'image' | 'video'; value: string; fileId?: string };
+type ColorValue = { type: 'color'; value: string; isFilled?: boolean };
+type GradientValue = { type: 'gradient'; value: string[]; isFilled?: boolean };
+type BackgrounValue = {
+  type: 'image' | 'video';
+  value: string;
+  fileId?: string;
+  isFilled?: boolean;
+};
 
 export type BackgroundBlob = { type: 'image' | 'video'; value: Blob };
 export type BackgroundType = GradientValue | ColorValue | BackgrounValue;

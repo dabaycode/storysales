@@ -21,12 +21,15 @@ import { useTranslation } from 'react-i18next';
 import { useIsDefaultLanguageChoosen } from '@features/stories/hooks';
 import { useGroupPublish } from '@features/groups/hooks';
 import { COLOR_DEFAULT } from '@modules/EditorModule/widgets/_components/ColorPicker/constants/colorPickerStyles';
-import { Icon } from '@components';
-import './StoryTools.scss';
+import block from 'bem-cn';
+import { Icon, SwitchGroup } from '@components';
 import { SettingsButton } from '../../editorSettings/components/SettingsButton/SettingsButton';
 import { SettingsSelect } from '../../editorSettings/components/SettingsSelect/SettingsSelect';
 import { ControlGroup } from '../../editorSettings/components/ControlGroup/ControlGroup';
 import { SettingsInput } from '../../editorSettings/components/SettingsInput/SettingsInput';
+import './StoryTools.scss';
+
+const b = block('StoryTools');
 
 const StoryTools: React.FC = () => {
   const { appId, groupId } = useParams<{ appId: string; groupId: string }>();
@@ -79,6 +82,15 @@ const StoryTools: React.FC = () => {
         })
       );
     }
+  };
+
+  const handleChangeBackgroundFilled = (isFilled: boolean) => {
+    dispatch(
+      storiesSlice.actions.setBackgroundFilled({
+        id: selectedStoryId,
+        isFilled
+      })
+    );
   };
 
   const handleRemoveStory = () => {
@@ -159,9 +171,16 @@ const StoryTools: React.FC = () => {
       </SettingsBox.Group>
       <SettingsBox.Group title={t('editor.background')}>
         <ColorPicker
+          className={b('colorPicker')}
           value={selectedStory?.background ?? COLOR_DEFAULT}
           withVideo
           onChange={handleChangeBackground}
+        />
+
+        <SwitchGroup
+          isChecked={!!selectedStory?.background.isFilled}
+          label={t('editor.fillBackground')}
+          onToggle={() => handleChangeBackgroundFilled(!selectedStory?.background.isFilled)}
         />
       </SettingsBox.Group>
       <SettingsBox.Group>
