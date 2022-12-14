@@ -107,6 +107,7 @@ export const StoryEditorMoveable: React.FC<StoryEditorMoveableProps> = (props) =
   const handleDrag = (e: OnDrag, isGroup?: boolean) => {
     if (!isGroup) {
       const rect = e.moveable.getRect();
+
       const isOnTop = checkIsInRange(rect.top);
       const isOnBottom = checkIsInRange(rect.top + rect.height, STORY_HEIGHT);
 
