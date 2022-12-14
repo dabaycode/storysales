@@ -12,3 +12,4 @@ export * from './getStoryObject';
 export * from './makeNewWidgetFromExist';
 export * from './swapArrayElements';
 export * from './sortByString';
+export * from './checkIsInRange';

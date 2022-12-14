@@ -8,13 +8,22 @@ const b = block('StoryHiddenMessage');
 
 interface StoryHiddenMessageProps {
   selected?: boolean;
+  borderRadius?: number;
 }
 
-export const StoryHiddenMessage: React.FC<StoryHiddenMessageProps> = ({ selected }) => {
+export const StoryHiddenMessage: React.FC<StoryHiddenMessageProps> = ({
+  selected,
+  borderRadius
+}) => {
   const { t } = useTranslation();
 
   return (
-    <div className={b({ selected })}>
+    <div
+      className={b({ selected })}
+      style={{
+        borderRadius
+      }}
+    >
       <div className={b('circle')}>
         <Icon className={b('icon').toString()} name="hide" />
       </div>

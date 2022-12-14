@@ -2,6 +2,10 @@
   display: flex;
   justify-content: space-between;
 
+  &__colorPicker {
+    margin-bottom: 16px;
+  }
+
   &__col {
     display: flex;
   }

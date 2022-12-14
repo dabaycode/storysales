@@ -100,6 +100,9 @@ import IconElementAlignLeft from './icon-element-align-left';
 import IconElementAlignRight from './icon-element-align-right';
 import IconElementAlignCenterHorizontal from './icon-element-align-center-horizontal';
 import IconElementAlignCenterVertical from './icon-element-align-center-vertical';
+import IconIphoneBattery from './icon-iphone-battery';
+import IconIphoneWifi from './icon-iphone-wifi';
+import IconIphoneCellular from './icon-iphone-cellular';
 
 export {
   IconElementAlignBottom,
@@ -202,5 +205,8 @@ export {
   IconCheckDown,
   IconSwitch,
   IconFlagEn,
-  IconFlagEs
+  IconFlagEs,
+  IconIphoneBattery,
+  IconIphoneWifi,
+  IconIphoneCellular
 };

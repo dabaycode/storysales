@@ -10,20 +10,22 @@ import { nanoid } from 'nanoid';
 import { useTranslation } from 'react-i18next';
 import { StoryCardMessage, StoryHiddenMessage } from '@features/stories/components';
 import { useFetchStories, useIsDefaultLanguageChoosen } from '@features/stories/hooks';
-import { checkIsNotInput } from '@features';
+import { checkIsNotInput, getReducedValue } from '@features';
 import { SaveStatus, Story } from '@features/stories/types';
 import { useCardSize, useDebounce } from '@hooks';
 import { StoryRenderingFallback } from '../../components/StoryRenderingFallback/StoryRenderingFallback';
 import { fetchSaveStory, storiesSlice } from '../../storiesSlice';
 import AddStory from '../AddStory/AddStory';
-import StoryEditor from '../StoryEditor/StoryEditor';
 import StoryPreview from '../../components/StoryPreview/StoryPreview';
 import './EditorStories.scss';
+import { StoryEditor } from '../StoryEditor';
 
 const b = block('EditorStories');
 
 const CMD_KEY_CODE = 91;
 const CONTROL_KEY_CODE = 17;
+const CARD_TOP_INIT = 67;
+export const CARD_WIDTH_INIT = 360;
 
 export const EditorStories: React.FC = () => {
   const dispatch = useAppDispatch();
@@ -105,6 +107,7 @@ export const EditorStories: React.FC = () => {
   );
 
   const cardSize = useCardSize();
+  const cardTop = getReducedValue(CARD_TOP_INIT * cardSize.width, CARD_WIDTH_INIT);
 
   const [keyPressed, setKeyPressed] = useState<string | null>(null);
 
@@ -197,26 +200,18 @@ export const EditorStories: React.FC = () => {
 
       if (isSelected) {
         return (
-          <div
-            className={b('card', {
+          <StoryEditor
+            cardHeight={cardSize.height}
+            cardTop={cardTop}
+            cardWeight={cardSize.width}
+            innerClassName={b('card', {
               noBorderRadius: true,
-              selected: !story.storyData[currentLocale].is_hidden
+              selected: true
             })}
-            style={{
-              width: cardSize.width,
-              height: cardSize.height
-            }}
-          >
-            <ErrorBoundary FallbackComponent={StoryRenderingFallback}>
-              <StoryEditor
-                isAltPressed={keyPressed === 'ALT'}
-                isShiftPressed={keyPressed === 'SHIFT'}
-              />
-            </ErrorBoundary>
-            {story.storyData[currentLocale].is_hidden && !onDefaultLocale && (
-              <StoryHiddenMessage selected />
-            )}
-          </div>
+            isAltPressed={keyPressed === 'ALT'}
+            isHidden={story.storyData[currentLocale].is_hidden && !onDefaultLocale}
+            isShiftPressed={keyPressed === 'SHIFT'}
+          />
         );
       }
 
@@ -225,7 +220,8 @@ export const EditorStories: React.FC = () => {
           className={b('card')}
           style={{
             width: cardSize.width,
-            height: cardSize.height
+            height: cardSize.height,
+            top: cardTop
           }}
           onClick={handleToggleStory(story)}
         >
@@ -301,7 +297,8 @@ export const EditorStories: React.FC = () => {
             className={b('card')}
             style={{
               width: cardSize.width,
-              height: cardSize.height
+              height: cardSize.height,
+              top: cardTop
             }}
           >
             {onDefaultLocale ? (

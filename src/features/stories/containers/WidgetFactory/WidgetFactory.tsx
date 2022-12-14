@@ -8,8 +8,8 @@ import { useSelector } from 'react-redux';
 import { fetchUpdateApp } from '@features';
 import { useDebounce } from '@hooks';
 import { renderWidgetControl } from '../../utils';
-import { WidgetLines } from './components/WidgetLines';
-import { WidgetOutline } from './components/WidgetLines/WidgetOutline';
+import { WidgetLines } from './_components/WidgetLines';
+import { WidgetOutline } from './_components/WidgetLines/WidgetOutline';
 
 interface WidgetFactoryProps {
   widget: Widget;
@@ -69,7 +69,6 @@ const WidgetFactory: React.FC<WidgetFactoryProps> = (props) => {
   useEffect(() => {
     if (!isFirst && widgetRememberTypes.includes(widgetChanged.type)) {
       if (app?.current) {
-        console.log('widgetChanged', widgetChanged);
         dispatch(
           fetchUpdateApp({
             id: app.current,

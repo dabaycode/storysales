@@ -151,6 +151,9 @@ export const storiesSlice = createSlice({
     setBackground(state, action: PayloadAction<{ id: string; background: BackgroundType }>) {
       state.stories[action.payload.id].background = action.payload.background;
     },
+    setBackgroundFilled(state, action: PayloadAction<{ id: string; isFilled: boolean }>) {
+      state.stories[action.payload.id].background.isFilled = action.payload.isFilled;
+    },
     updateWidgetsBuffer(state, action: PayloadAction<any>) {
       state.editor.widgetsBuffer = action.payload;
     },

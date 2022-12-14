@@ -32,6 +32,7 @@ type PropsType = {
   light?: boolean;
   withoutImage?: boolean;
   withVideo?: boolean;
+  className?: string;
 };
 
 export const ImageIcon = ({ color }: { color?: string }) => (
@@ -51,7 +52,8 @@ export const ColorPicker = ({
   onlyColor,
   light,
   withoutImage,
-  withVideo
+  withVideo,
+  className
 }: PropsType) => {
   const dispatch = useAppDispatch();
   const [currentTab, setTab] = useState(value.type);
@@ -114,7 +116,7 @@ export const ColorPicker = ({
   }, [value]);
 
   return (
-    <div className={b()}>
+    <div className={`${b().toString()} ${className}`}>
       <button className={b('button', { light })} onClick={handleToggle}>
         <span
           className={b('color')}
