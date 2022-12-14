@@ -192,6 +192,7 @@
         "link": "Link",
         "image": "Image",
         "fillBackground": "Fill background",
+        "safeZoneTooltipText": "Safe zone for large size",
         "swipeUpPlaceholder": "Swipe up URL",
         "opacity": "Opacity",
         "fill": "Fill",

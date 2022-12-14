@@ -1,7 +1,14 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import block from 'bem-cn';
 import { SCALE_INDEX, STORY_HEIGHT, STORY_WIDTH } from '@features/consts';
-import { checkIsNotInput, GroupPositionType, storiesSlice, Widget } from '@features';
+import {
+  BondsType,
+  checkIsInRange,
+  checkIsNotInput,
+  GroupPositionType,
+  storiesSlice,
+  Widget
+} from '@features';
 import { getWidgetPositionLimits } from '@features/stories/consts';
 import Moveable, {
   OnClickGroup,
@@ -13,7 +20,8 @@ import Moveable, {
   OnResizeEnd,
   OnResizeStart,
   OnRotate,
-  OnRotateEnd
+  OnRotateEnd,
+  OnSnap
 } from 'react-moveable';
 import { useAppDispatch } from '@store';
 import { StoryObjectType } from '../../../../types';
@@ -30,6 +38,8 @@ interface StoryEditorMoveableProps {
   scaleIndex?: number;
   keepRatio?: boolean;
   container: HTMLDivElement | null;
+  onBoudsChange?(payload: BondsType): void;
+  onSnap?(e: OnSnap): void;
   onChangeGroup(payload: GroupPositionType): void;
   onChangeWidget(payload: Widget, isFirst?: boolean): void;
   onMove(isMoving: boolean): void;
@@ -49,6 +59,8 @@ export const StoryEditorMoveable: React.FC<StoryEditorMoveableProps> = (props) =
     container,
     isAltPressed,
     keepRatio,
+    onBoudsChange,
+    onSnap,
     onChangeWidget,
     onChangeGroup,
     onMove
@@ -92,16 +104,38 @@ export const StoryEditorMoveable: React.FC<StoryEditorMoveableProps> = (props) =
     [position.height, positionLimits.isResizableY]
   );
 
-  const handleDrag = (e: OnDrag) => {
+  const handleDrag = (e: OnDrag, isGroup?: boolean) => {
+    if (!isGroup) {
+      const rect = e.moveable.getRect();
+      const isOnTop = checkIsInRange(rect.top);
+      const isOnBottom = checkIsInRange(rect.top + rect.height, STORY_HEIGHT);
+
+      if (onBoudsChange) {
+        onBoudsChange({
+          top: isOnTop,
+          bottom: isOnBottom
+        });
+      }
+    }
+
     e.target.style.left = `${e.left}px`;
     e.target.style.top = `${e.top}px`;
   };
 
   const handleDragGroup = (e: OnDragGroup) => {
     const events = e.events;
+    const rect = e.moveable.getRect();
+    const isOnTop = checkIsInRange(rect.top);
+    const isOnBottom = checkIsInRange(rect.top + rect.height, STORY_HEIGHT);
 
+    if (onBoudsChange) {
+      onBoudsChange({
+        top: isOnTop,
+        bottom: isOnBottom
+      });
+    }
     events.forEach((event) => {
-      handleDrag(event);
+      handleDrag(event, true);
     });
   };
 
@@ -118,6 +152,13 @@ export const StoryEditorMoveable: React.FC<StoryEditorMoveableProps> = (props) =
 
     if (!currentWidget) {
       return;
+    }
+
+    if (onBoudsChange) {
+      onBoudsChange({
+        top: false,
+        bottom: false
+      });
     }
 
     if (e.lastEvent) {
@@ -269,7 +310,6 @@ export const StoryEditorMoveable: React.FC<StoryEditorMoveableProps> = (props) =
       dispatch(storiesSlice.actions.setSelectedStoryWidgetIds([e.moveableTarget.id]));
     } else {
       dispatch(storiesSlice.actions.setSelectedStoryWidgetIds([]));
-
     }
   };
 
@@ -378,6 +418,10 @@ export const StoryEditorMoveable: React.FC<StoryEditorMoveableProps> = (props) =
     }
   }, []);
 
+  const handleSnap = (e: OnSnap) => {
+    onSnap && onSnap(e);
+  };
+
   useEffect(() => {
     document.addEventListener('keydown', handleKeyDown);
     return () => {
@@ -394,6 +438,7 @@ export const StoryEditorMoveable: React.FC<StoryEditorMoveableProps> = (props) =
 
   return (
     <Moveable
+      bounds={{ top: 0, bottom: STORY_HEIGHT }}
       className={b()}
       draggable
       horizontalGuidelines={[STORY_HEIGHT / 2]}
@@ -433,6 +478,7 @@ export const StoryEditorMoveable: React.FC<StoryEditorMoveableProps> = (props) =
       onRotate={handleRotate}
       onRotateEnd={handleRotateEnd}
       onRotateStart={handleRotateStart}
+      onSnap={handleSnap}
     />
   );
 };

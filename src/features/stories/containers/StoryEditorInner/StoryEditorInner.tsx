@@ -2,7 +2,15 @@ import React, { RefObject, useEffect, useMemo, useRef, useState } from 'react';
 import block from 'bem-cn';
 import { useSelector } from 'react-redux';
 import { RootState, useAppDispatch } from '@store';
-import { getStoryObject, GroupPositionType, sortByString, Story, Widget } from '@features';
+import {
+  BondsType,
+  getStoryObject,
+  GroupPositionType,
+  sortByString,
+  Story,
+  Widget
+} from '@features';
+import { OnSnap } from 'react-moveable';
 import { useCardScale, useDebounce } from '@hooks';
 import StoryObjectComponent from '../WidgetFactory/WidgetFactory';
 import { storiesSlice } from '../../storiesSlice';
@@ -18,6 +26,7 @@ interface StoryEditorProps {
   isShiftPressed?: boolean;
   isLayerMoving?: boolean;
   isHidden?: boolean;
+  onBoundsChange?: (bounds: BondsType) => void;
   onLayerMoving: (isMoving: boolean) => void;
 }
 const StoryEditorInner: React.FC<StoryEditorProps> = ({
@@ -27,6 +36,7 @@ const StoryEditorInner: React.FC<StoryEditorProps> = ({
   isShiftPressed,
   isLayerMoving,
   isHidden,
+  onBoundsChange,
   onLayerMoving
 }) => {
   const dispatch = useAppDispatch();
@@ -37,11 +47,12 @@ const StoryEditorInner: React.FC<StoryEditorProps> = ({
   const keepRatio = useSelector(({ stories }: RootState) => stories.editor.keepRatio);
   const widgetsGroupPosition = useSelector(({ stories }: RootState) => stories.editor.group);
   const [hoveredWidgetId, setHoveredWidgetId] = useState<string | null>(null);
-
   const [storyState, setStoryState] = useState<Story>(story);
   const [groupState, setGroupState] = useState<GroupPositionType | null>(null);
   const [isChanged, setIsChanged] = useState(false);
   const [contexWidgetIds, setContextWidgetIds] = useState<string[]>([]);
+  const [isBorderVisible, setIsBorderVisible] = useState(false);
+  const [isVerticalGuidlineVisible, setIsVerticalGuidlineVisible] = useState(false);
 
   const contextMenuRef = useRef<any>(null);
 
@@ -269,10 +280,25 @@ const StoryEditorInner: React.FC<StoryEditorProps> = ({
     [contexWidgetIds, storyState]
   );
 
+  useEffect(() => {
+    setIsBorderVisible(
+      (!!isAltPressed && !isLayerMoving && selectedWidgetIds.length === 1) ||
+      (isVerticalGuidlineVisible && !!isLayerMoving && !!story.background.isFilled)
+    );
+  }, [isAltPressed, isLayerMoving, selectedWidgetIds, isVerticalGuidlineVisible]);
+
+  const handleSnap = (e: OnSnap) => {
+    const isVertical = e.guidelines.some((guideline) => guideline.type === 'vertical');
+
+    setIsVerticalGuidlineVisible(isVertical);
+  };
+
   return (
     <>
       <div
-        className={b()}
+        className={b({
+          showBorders: isBorderVisible
+        })}
         ref={editorRef}
         style={{
           transform: `scale(${scale})`
@@ -281,44 +307,44 @@ const StoryEditorInner: React.FC<StoryEditorProps> = ({
         onMouseDown={handleMouseDown}
         onMouseUp={handleMouseUp}
       >
-        <div className={b('selectionContainer')}>
-          {storyState?.widgets.map((widget) => {
-            const hasSelected = !!selectedWidgetIds.length;
-            const isSelected = selectedWidgetIds.length === 1 && selectedWidgetIds[0] === widget.id;
-            const isHovered = widget.id === hoveredWidgetId;
-            const isGroupMode = selectedWidgetIds.length > 1;
+        {storyState?.widgets.map((widget) => {
+          const hasSelected = !!selectedWidgetIds.length;
+          const isSelected = selectedWidgetIds.length === 1 && selectedWidgetIds[0] === widget.id;
+          const isHovered = widget.id === hoveredWidgetId;
+          const isGroupMode = selectedWidgetIds.length > 1;
 
-            return (
-              <StoryObjectComponent
-                hasSelected={hasSelected}
-                hoveredWidget={hoveredWidget}
-                isAltPressed={isAltPressed && !isLayerMoving}
-                isGroupMode={isGroupMode}
-                isHovered={isHovered}
-                isSelected={isSelected}
-                key={widget.id}
-                widget={widget}
-                onHover={setHoveredWidgetId}
-              />
-            );
-          })}
-
-          {!!selectedWidgets?.length && (
-            <StoryEditorMoveable
-              container={editorRef.current}
-              groupPosition={widgetsGroupPosition}
-              isAltPressed={isAltPressed}
-              isShiftPressed={isShiftPressed}
-              keepRatio={keepRatio}
-              scaleIndex={scale}
-              widgetIds={selectedWidgetIds}
-              widgets={selectedWidgets}
-              onChangeGroup={handleGroupChange}
-              onChangeWidget={handleWidgetChange}
-              onMove={handleLayerMove}
+          return (
+            <StoryObjectComponent
+              hasSelected={hasSelected}
+              hoveredWidget={hoveredWidget}
+              isAltPressed={isAltPressed && !isLayerMoving}
+              isGroupMode={isGroupMode}
+              isHovered={isHovered}
+              isSelected={isSelected}
+              key={widget.id}
+              widget={widget}
+              onHover={setHoveredWidgetId}
             />
-          )}
-        </div>
+          );
+        })}
+
+        {!!selectedWidgets?.length && (
+          <StoryEditorMoveable
+            container={editorRef.current}
+            groupPosition={widgetsGroupPosition}
+            isAltPressed={isAltPressed}
+            isShiftPressed={isShiftPressed}
+            keepRatio={keepRatio}
+            scaleIndex={scale}
+            widgetIds={selectedWidgetIds}
+            widgets={selectedWidgets}
+            onBoudsChange={onBoundsChange}
+            onChangeGroup={handleGroupChange}
+            onChangeWidget={handleWidgetChange}
+            onMove={handleLayerMove}
+            onSnap={handleSnap}
+          />
+        )}
       </div>
 
       {!!contextWidgets?.length && (

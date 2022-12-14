@@ -10,6 +10,11 @@ import StoryEditorInner from '../StoryEditorInner/StoryEditorInner';
 import './StoryEditor.scss';
 import { StoryEditorBackground, StoryEditorSelect } from './_components';
 
+export type BondsType = {
+  top: boolean;
+  bottom: boolean;
+};
+
 interface StoryEditorProps {
   cardWeight: number;
   cardHeight: number;
@@ -49,6 +54,8 @@ export const StoryEditor: React.FC<StoryEditorProps> = ({
 
   const hiddenBorderRadius = getReducedValue(65 * cardWeight, CARD_WIDTH_INIT);
 
+  const [showBounds, setShowBounds] = useState<BondsType>({ top: false, bottom: false });
+
   return (
     <>
       <div
@@ -62,6 +69,7 @@ export const StoryEditor: React.FC<StoryEditorProps> = ({
           cardTop={cardTop}
           cardWeight={cardWeight}
           selectedStory={selectedStory}
+          showBounds={showBounds}
         />
         <div className={b('protector')}>
           {isHidden && <StoryHiddenMessage borderRadius={hiddenBorderRadius} selected />}
@@ -84,6 +92,7 @@ export const StoryEditor: React.FC<StoryEditorProps> = ({
               isLayerMoving={isLayerMoving}
               isShiftPressed={isShiftPressed}
               story={selectedStory}
+              onBoundsChange={setShowBounds}
               onLayerMoving={setIsLayerMoving}
             />
           </ErrorBoundary>

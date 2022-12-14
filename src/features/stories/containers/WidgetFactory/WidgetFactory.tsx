@@ -69,7 +69,6 @@ const WidgetFactory: React.FC<WidgetFactoryProps> = (props) => {
   useEffect(() => {
     if (!isFirst && widgetRememberTypes.includes(widgetChanged.type)) {
       if (app?.current) {
-        console.log('widgetChanged', widgetChanged);
         dispatch(
           fetchUpdateApp({
             id: app.current,

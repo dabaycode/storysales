@@ -12,7 +12,7 @@
   }
 
   &__backroundMockTop {
-    width: 100%;
+    width: calc(100% - 10px);
     position: absolute;
     display: flex;
     align-items: flex-end;
@@ -20,6 +20,17 @@
     background: #000000;
     border-top-left-radius: 100px;
     border-top-right-radius: 100px;
+    margin: 0 5px;
+    top: 0;
+    left: 0;
+
+    &_yellow {
+      background: #8B8611;
+    }
+
+    &_transparent {
+      background: transparent;
+    }
   }
 
   &__backroundMockTopTime {
@@ -52,17 +63,41 @@
   }
 
   &__backroundMockBottom {
-    width: 100%;
+    width: calc(100% - 10px);
     position: absolute;
     bottom: 0;
     left: 0;
     background: #000000;
     border-bottom-left-radius: 100px;
     border-bottom-right-radius: 100px;
+    margin: 0 5px;
+
+    &_yellow {
+      background: #8B8611;
+    }
+    
+    &_transparent {
+      background: transparent;
+    }
   }
+
 
   &__backroundMockBottomImage {
     width: 100%;
     height: auto;
+
+    &_hide {
+      visibility: hidden;
+    }
+  }
+
+  &__tooltip {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    color: #ffffff;
+    background: #EB5757;
+    border-radius: 2px;
+    padding: 2px 4px;
   }
 }
