@@ -132,6 +132,7 @@ const StoryEditorInner: React.FC<StoryEditorProps> = ({
         }
       });
     } else if (storyChanged.isOrderChanged) {
+      delete storyChanged.isOrderChanged;
       dispatch(storiesSlice.actions.updateStory(storyChanged));
     }
   }, [storyChanged, isChanged]);
