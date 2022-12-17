@@ -21,6 +21,10 @@ import './StoryEditorInner.scss';
 import { WidgetContextMenu } from './_components/WidgetContextMenu';
 
 const b = block('StoryEditorInner');
+
+type StoryStateType = Story & {
+  isOrderChanged?: boolean;
+};
 interface StoryEditorProps {
   story: Story;
   editorRef: RefObject<HTMLDivElement>;
@@ -49,7 +53,7 @@ const StoryEditorInner: React.FC<StoryEditorProps> = ({
   const keepRatio = useSelector(({ stories }: RootState) => stories.editor.keepRatio);
   const widgetsGroupPosition = useSelector(({ stories }: RootState) => stories.editor.group);
   const [hoveredWidgetId, setHoveredWidgetId] = useState<string | null>(null);
-  const [storyState, setStoryState] = useState<Story>(story);
+  const [storyState, setStoryState] = useState<StoryStateType>(story);
   const [groupState, setGroupState] = useState<GroupPositionType | null>(null);
   const [isChanged, setIsChanged] = useState(false);
   const [contexWidgetIds, setContextWidgetIds] = useState<string[]>([]);
@@ -79,7 +83,8 @@ const StoryEditorInner: React.FC<StoryEditorProps> = ({
           };
         }
         return widget;
-      })
+      }),
+      isOrderChanged: false
     }));
   };
 
@@ -106,7 +111,11 @@ const StoryEditorInner: React.FC<StoryEditorProps> = ({
   }, [story]);
 
   useEffect(() => {
-    if (storyChanged && isChanged) {
+    if (!storyChanged) {
+      return;
+    }
+
+    if (isChanged && !storyChanged.isOrderChanged) {
       storyState.widgets.forEach((widget) => {
         const prevWidget = story.widgets.find((w) => w.id === widget.id);
 
@@ -122,6 +131,9 @@ const StoryEditorInner: React.FC<StoryEditorProps> = ({
           );
         }
       });
+    } else if (storyChanged.isOrderChanged) {
+      delete storyChanged.isOrderChanged;
+      dispatch(storiesSlice.actions.updateStory(storyChanged));
     }
   }, [storyChanged, isChanged]);
 
@@ -253,7 +265,8 @@ const StoryEditorInner: React.FC<StoryEditorProps> = ({
 
     setStoryState((prevState) => ({
       ...prevState,
-      widgets: newWidgets
+      widgets: newWidgets,
+      isOrderChanged: true
     }));
   };
 
@@ -274,7 +287,8 @@ const StoryEditorInner: React.FC<StoryEditorProps> = ({
 
     setStoryState((prevState) => ({
       ...prevState,
-      widgets: newWidgets
+      widgets: newWidgets,
+      isOrderChanged: true
     }));
   };
 
