@@ -67,6 +67,15 @@ export const storiesSlice = createSlice({
       });
 
       state.stories = newStories.reduce((a, story) => ({ ...a, [story.id]: story }), {});
+
+      state.editor.changedObjects = [
+        ...state.editor.changedObjects,
+        {
+          id: nanoid(),
+          storyId: action.payload.id,
+          saveStatus: SaveStatus.NOT_SAVED
+        }
+      ];
     },
     setChangedObjects(state, action: PayloadAction<ChangedObjectsType[]>) {
       state.editor.changedObjects = action.payload;

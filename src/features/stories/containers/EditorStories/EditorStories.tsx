@@ -10,7 +10,7 @@ import { useTranslation } from 'react-i18next';
 import { StoryCardMessage, StoryHiddenMessage } from '@features/stories/components';
 import { useFetchStories, useIsDefaultLanguageChoosen } from '@features/stories/hooks';
 import { checkIsNotInput, getReducedValue } from '@features';
-import { ChangedObjectsType, SaveStatus, Story } from '@features/stories/types';
+import { SaveStatus, Story } from '@features/stories/types';
 import { useCardSize, useDebounce } from '@hooks';
 import { StoryRenderingFallback } from '../../components/StoryRenderingFallback/StoryRenderingFallback';
 import { fetchSaveStory, fetchSaveWidgetImage, storiesSlice } from '../../storiesSlice';
