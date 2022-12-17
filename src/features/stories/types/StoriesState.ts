@@ -10,7 +10,6 @@ export type ChangedObjectsType = {
   storyId: string;
   widgetId?: string;
   saveStatus: SaveStatus;
-  // widgets?: ChangedWidgetType[];
 };
 export interface StoriesState {
   stories: { [storyId: string]: Story };
