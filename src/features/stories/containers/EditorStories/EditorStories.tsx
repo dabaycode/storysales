@@ -93,35 +93,6 @@ export const EditorStories: React.FC = () => {
         }
       }
     }
-
-    // notSavedStoryObjects.forEach((storyObj: ChangedObjectsType) => {
-    //   const story = stories[storyObj.storyId];
-
-    //   if (storyObj.widgetId) {
-    //     const widget = stories[storyObj.storyId].widgets.find((w) => w.id === storyObj.widgetId);
-
-    //     if (widget) {
-    //       dispatch(
-    //         fetchSaveWidgetImage({
-    //           appId,
-    //           groupId,
-    //           story,
-    //           changedObjectId: storyObj.id,
-    //           widget
-    //         })
-    //       );
-    //     }
-    //   } else {
-    //     dispatch(
-    //       fetchSaveStory({
-    //         appId,
-    //         groupId,
-    //         story,
-    //         changedObjectId: storyObj.id
-    //       })
-    //     );
-    //   }
-    // });
   }, [changedObjectsDebounced]);
 
   const groups = useSelector((store: RootState) => store.groups.groups);
