@@ -6,15 +6,14 @@ import { useSelector } from 'react-redux';
 import { RootState, useAppDispatch } from '@store';
 import { useParams } from 'react-router-dom';
 import SimpleBar from 'simplebar-react';
-import { nanoid } from 'nanoid';
 import { useTranslation } from 'react-i18next';
 import { StoryCardMessage, StoryHiddenMessage } from '@features/stories/components';
 import { useFetchStories, useIsDefaultLanguageChoosen } from '@features/stories/hooks';
 import { checkIsNotInput, getReducedValue } from '@features';
-import { SaveStatus, Story } from '@features/stories/types';
+import { ChangedObjectsType, SaveStatus, Story } from '@features/stories/types';
 import { useCardSize, useDebounce } from '@hooks';
 import { StoryRenderingFallback } from '../../components/StoryRenderingFallback/StoryRenderingFallback';
-import { fetchSaveStory, storiesSlice } from '../../storiesSlice';
+import { fetchSaveStory, fetchSaveWidgetImage, storiesSlice } from '../../storiesSlice';
 import AddStory from '../AddStory/AddStory';
 import StoryPreview from '../../components/StoryPreview/StoryPreview';
 import './EditorStories.scss';
@@ -53,47 +52,48 @@ export const EditorStories: React.FC = () => {
     }, 0);
   }, []);
 
-  const selectedStory = selectedStoryId ? stories[selectedStoryId] : null;
-  const selectedStoryChanged = useDebounce(selectedStory);
-
-  const [isSavePrevented, setIsSavePrevented] = useState(true);
+  const changedObjectsDebounced = useDebounce(changedObjects, 100);
 
   useEffect(() => {
-    setIsSavePrevented(true);
-  }, [selectedStoryId]);
+    const notSavedStoryObjects = changedObjectsDebounced
+      .filter((item) => item.saveStatus === SaveStatus.NOT_SAVED)
+      .reduce((acc: { [storyId: string]: string | null }, item) => {
+        acc[item.storyId] = item.widgetId ?? null;
 
-  useEffect(() => {
-    if (selectedStoryChanged && !isSavePrevented) {
-      dispatch(
-        storiesSlice.actions.addChangedObject({
-          id: nanoid(),
-          storyId: selectedStoryChanged.id,
-          saveStatus: SaveStatus.NOT_SAVED
-        })
-      );
-    } else {
-      setIsSavePrevented(false);
+        return acc;
+      }, {});
+
+    for (const storyObj in notSavedStoryObjects) {
+      if (Object.prototype.hasOwnProperty.call(notSavedStoryObjects, storyObj)) {
+        const story = stories[storyObj];
+
+        if (notSavedStoryObjects[storyObj]) {
+          const widget = stories[storyObj].widgets.find(
+            (w) => w.id === notSavedStoryObjects[storyObj]
+          );
+
+          if (widget) {
+            dispatch(
+              fetchSaveWidgetImage({
+                appId,
+                groupId,
+                story,
+                widget
+              })
+            );
+          }
+        } else {
+          dispatch(
+            fetchSaveStory({
+              appId,
+              groupId,
+              story
+            })
+          );
+        }
+      }
     }
-  }, [selectedStoryChanged]);
-
-  useEffect(() => {
-    const notSavedStories = changedObjects.filter(
-      (item) => item.saveStatus === SaveStatus.NOT_SAVED
-    );
-
-    notSavedStories.forEach((storyObj) => {
-      const story = stories[storyObj.storyId];
-
-      dispatch(
-        fetchSaveStory({
-          appId,
-          groupId,
-          story,
-          changedObjectId: storyObj.id
-        })
-      );
-    });
-  }, [changedObjects]);
+  }, [changedObjectsDebounced]);
 
   const groups = useSelector((store: RootState) => store.groups.groups);
   const currentGroup = groups.find((group) => group.id === groupId);

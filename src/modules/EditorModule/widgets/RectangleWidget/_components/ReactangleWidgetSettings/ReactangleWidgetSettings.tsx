@@ -17,7 +17,7 @@ import {
 import { informSlice } from '@features/inform';
 import { fetchUpdateStoryWidgetBackground } from '@features/stories/storiesSlice';
 import { getChangedOpacityColor, getOpacityFromColor } from '@modules/EditorModule/utils';
-import { BackgroundBlob, BackgroundType } from '@features/stories/types';
+import { BackgroundBlob, BackgroundType, StoryObjectType } from '@features/stories/types';
 import { onUploadProgress } from '@features/inform/utils';
 import { nanoid } from 'nanoid';
 import { useTranslation } from 'react-i18next';
@@ -63,6 +63,7 @@ export const ReactangleWidgetSettings: React.FC<Props> = (props) => {
       dispatch(
         fetchUpdateStoryWidgetBackground({
           widgetId: id,
+          widgetType: StoryObjectType.RECTANGLE,
           background: background as BackgroundBlob,
           onUploadProgress: onUploadProgress(dispatch),
           modalProgressId: newModalId
@@ -77,12 +78,15 @@ export const ReactangleWidgetSettings: React.FC<Props> = (props) => {
   };
 
   const handleChangePosition = (field: string) => (value: any) => {
-    onChangePosition({
-      ...position,
-      realWidth: field === 'width' ? value : position.realWidth,
-      realHeight: field === 'height' ? value : position.realHeight,
-      [field]: value
-    });
+    onChangePosition(
+      {
+        ...position,
+        realWidth: field === 'width' ? value : position.realWidth,
+        realHeight: field === 'height' ? value : position.realHeight,
+        [field]: value
+      },
+      field !== 'width' && field !== 'height'
+    );
   };
 
   const handleChangeBorder = () => {

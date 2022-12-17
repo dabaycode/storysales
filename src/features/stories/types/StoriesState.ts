@@ -1,6 +1,6 @@
 import { GroupPositionType, SaveStatus, Story, Widget } from '.';
 
-type ChangedWidget = {
+export type ChangedWidgetType = {
   widgetId: string;
   saveStatus: SaveStatus;
 };
@@ -8,8 +8,8 @@ type ChangedWidget = {
 export type ChangedObjectsType = {
   id: string;
   storyId: string;
+  widgetId?: string;
   saveStatus: SaveStatus;
-  widgets?: ChangedWidget[];
 };
 export interface StoriesState {
   stories: { [storyId: string]: Story };

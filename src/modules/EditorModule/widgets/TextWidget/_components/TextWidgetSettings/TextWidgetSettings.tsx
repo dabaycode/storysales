@@ -26,7 +26,7 @@ import { Icon } from '@components';
 type Props = {
   id: string;
   onChange(params: TextWidgetParamsType): void;
-  onChangePosition(params: WidgetPositionType): void;
+  onChangePosition(params: WidgetPositionType, stopSave?: boolean): void;
   position: WidgetPositionType;
   params: TextWidgetParamsType;
 };
@@ -48,11 +48,14 @@ export const TextWidgetSettings: React.FC<Props> = (props) => {
   }, [params, onChange]);
 
   const handleChangePosition = (field: string) => (value: any) => {
-    onChangePosition({
-      ...position,
-      realWidth: field === 'width' ? value : position.realWidth,
-      [field]: value
-    });
+    onChangePosition(
+      {
+        ...position,
+        realWidth: field === 'width' ? value : position.realWidth,
+        [field]: value
+      },
+      field !== 'width' && field !== 'height'
+    );
   };
 
   const handleChangeOpacity = (fieldName: 'backgroundColor' | 'color') => (value: number) => {

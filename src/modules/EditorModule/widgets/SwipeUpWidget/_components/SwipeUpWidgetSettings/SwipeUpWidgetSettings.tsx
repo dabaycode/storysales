@@ -27,7 +27,7 @@ type PropsType = {
   params: SwipeUpWidgetParamsType;
   position: WidgetPositionType;
   positionLimits: WidgetPositionLimitsType;
-  onChangePosition(params: WidgetPositionType): void;
+  onChangePosition(params: WidgetPositionType, stopSave?: boolean): void;
   onChange: (params: SwipeUpWidgetParamsType) => void;
 };
 
@@ -43,11 +43,14 @@ export const SwipeUpWidgetSettings = memo(
     };
 
     const handleChangePosition = (field: string) => (value: any) => {
-      onChangePosition({
-        ...position,
-        realWidth: field === 'width' ? value : position.realWidth,
-        [field]: value
-      });
+      onChangePosition(
+        {
+          ...position,
+          realWidth: field === 'width' ? value : position.realWidth,
+          [field]: value
+        },
+        field !== 'width' && field !== 'height'
+      );
     };
 
     const handleChangeOpacity = (fieldName: 'color') => (value: number) => {

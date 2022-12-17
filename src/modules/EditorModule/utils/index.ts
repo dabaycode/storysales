@@ -6,7 +6,8 @@ import {
   BackgroundType,
   WidgetPositionType,
   WidgetPositionLimitsType,
-  getScalableValue
+  getScalableValue,
+  StoryObjectType
 } from '@features';
 import React from 'react';
 import parseColor from 'parse-color';
@@ -188,7 +189,7 @@ export const utf2Html = (str: any) =>
   [...str].map((char) => (char.codePointAt() > 127 ? `&#${char.codePointAt()};` : char)).join('');
 
 export const getTextWidgetLayout = (
-  Widget: string,
+  widget: StoryObjectType,
   position: any,
   params: any,
   fonts: GoogleFont[]
@@ -196,8 +197,8 @@ export const getTextWidgetLayout = (
   const fontLink = getFontLink(fonts);
   const IMAGE_QUALITY_INDEX = 1;
 
-  switch (Widget) {
-    case 'text':
+  switch (widget) {
+    case StoryObjectType.TEXT:
       return {
         width: Math.round(position.realWidth * IMAGE_QUALITY_INDEX),
         height: Math.round(position.realHeight * IMAGE_QUALITY_INDEX),
@@ -255,7 +256,7 @@ export const getTextWidgetLayout = (
           z-index: 0;
         }`
       };
-    case 'click_me':
+    case StoryObjectType.CLICK_ME:
       return {
         width: Math.round(position.realWidth * IMAGE_QUALITY_INDEX),
         height: Math.round(position.realHeight * IMAGE_QUALITY_INDEX),
@@ -339,7 +340,7 @@ export const getTextWidgetLayout = (
         )};"></div></div>`
       };
 
-    case 'swipe_up':
+    case StoryObjectType.SWIPE_UP:
       return {
         width: Math.round(position.realWidth * IMAGE_QUALITY_INDEX),
         height: Math.round(position.realHeight * IMAGE_QUALITY_INDEX),
@@ -391,7 +392,7 @@ export const getTextWidgetLayout = (
           size: params.iconSize * IMAGE_QUALITY_INDEX
         })}</div><span class="SwipeUpWidgetControl__text">${params.text}</span></div>`
       };
-    case 'rectangle':
+    case StoryObjectType.RECTANGLE:
       return {
         width: Math.round(position.realWidth * IMAGE_QUALITY_INDEX),
         height: Math.round(position.realHeight * IMAGE_QUALITY_INDEX),
@@ -431,7 +432,7 @@ export const getTextWidgetLayout = (
           height: 100%;
         }`
       };
-    case 'ellipse':
+    case StoryObjectType.ELLIPSE:
       return {
         width: Math.round(position.realWidth * IMAGE_QUALITY_INDEX),
         height: Math.round(position.realHeight * IMAGE_QUALITY_INDEX),

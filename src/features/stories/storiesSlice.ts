@@ -1,7 +1,7 @@
 import { createAsyncThunk, createSlice, PayloadAction } from '@reduxjs/toolkit';
 import { API } from '@services';
 import { StoryStatus, informSlice, COPY_WIDGET_DEVIATION, makeNewWidgetFromExist } from '@features';
-import { BackgroundType } from '@modules';
+import { BackgroundType, getTextWidgetLayout } from '@modules';
 import { RootState } from '@store';
 import { nanoid } from 'nanoid';
 import i18n from '../../i18n/i18n';
@@ -14,8 +14,10 @@ import {
   ElementHorizontalAlign,
   ElementVerticalAlign,
   ChangedObjectsType,
-  SaveStatus
+  SaveStatus,
+  StoryObjectType
 } from './types';
+import { WidgetsToImage } from './consts';
 
 const initialState: StoriesState = {
   stories: {},
@@ -78,6 +80,16 @@ export const storiesSlice = createSlice({
     addChangedObject(state, action: PayloadAction<ChangedObjectsType>) {
       state.editor.changedObjects = [...state.editor.changedObjects, action.payload];
     },
+    deleteChangedObjectsByStoryId(state, action: PayloadAction<string>) {
+      state.editor.changedObjects = state.editor.changedObjects.filter(
+        (item) => item.storyId !== action.payload
+      );
+    },
+    deleteChangedObjectsByWidgetId(state, action: PayloadAction<string>) {
+      state.editor.changedObjects = state.editor.changedObjects.filter(
+        (item) => item.widgetId !== action.payload
+      );
+    },
     deleteChangedObject(state, action: PayloadAction<string>) {
       state.editor.changedObjects = state.editor.changedObjects.filter(
         (item) => item.id !== action.payload
@@ -116,11 +128,14 @@ export const storiesSlice = createSlice({
         if (duplicatedPosition) {
           state.stories[duplicatedPosition].position = state.stories[selectedStoryId].position;
 
-          storiesSlice.actions.addChangedObject({
-            id: nanoid(),
-            storyId: duplicatedPosition,
-            saveStatus: SaveStatus.NOT_SAVED
-          });
+          state.editor.changedObjects = [
+            ...state.editor.changedObjects,
+            {
+              id: nanoid(),
+              storyId: selectedStoryId,
+              saveStatus: SaveStatus.NOT_SAVED
+            }
+          ];
         }
 
         state.stories[selectedStoryId].position = payload;
@@ -194,6 +209,16 @@ export const storiesSlice = createSlice({
 
       if (selectedStoryId) {
         state.stories[selectedStoryId].widgets.push(action.payload);
+
+        state.editor.changedObjects = [
+          ...state.editor.changedObjects,
+          {
+            id: nanoid(),
+            storyId: selectedStoryId,
+            widgetId: action.payload.id,
+            saveStatus: SaveStatus.NOT_SAVED
+          }
+        ];
       }
     },
     addStoryWidgets(state, action: PayloadAction<Widget[]>) {
@@ -222,7 +247,10 @@ export const storiesSlice = createSlice({
         state.stories[selectedStoryId].widgets = action.payload;
       }
     },
-    updateStoryWidget(state, action: PayloadAction<{ widgetId: string; widget: Widget }>) {
+    updateStoryWidget(
+      state,
+      action: PayloadAction<{ widgetId: string; widget: Widget; needToSaveImage?: boolean }>
+    ) {
       const selectedStoryId = state.editor.selectedStoryId;
 
       if (selectedStoryId) {
@@ -238,11 +266,21 @@ export const storiesSlice = createSlice({
             return widget;
           }
         );
+
+        state.editor.changedObjects = [
+          ...state.editor.changedObjects,
+          {
+            id: nanoid(),
+            storyId: selectedStoryId,
+            widgetId: action.payload.needToSaveImage ? action.payload.widgetId : undefined,
+            saveStatus: SaveStatus.NOT_SAVED
+          }
+        ];
       }
     },
     updateStoryWidgetContentParams(
       state,
-      action: PayloadAction<{ widgetId: string; params: any }>
+      action: PayloadAction<{ widgetId: string; params: any; needToSaveImage?: boolean }>
     ) {
       const selectedStoryId = state.editor.selectedStoryId;
 
@@ -265,6 +303,16 @@ export const storiesSlice = createSlice({
             return widget;
           }
         );
+
+        state.editor.changedObjects = [
+          ...state.editor.changedObjects,
+          {
+            id: nanoid(),
+            storyId: selectedStoryId,
+            widgetId: action.payload.needToSaveImage ? action.payload.widgetId : undefined,
+            saveStatus: SaveStatus.NOT_SAVED
+          }
+        ];
       }
     },
     setSelectedStoryWidgetIds(state, action: PayloadAction<string[]>) {
@@ -453,6 +501,7 @@ export const fetchUpdateStoryWidgetBackground = createAsyncThunk(
   async (
     params: {
       widgetId: string;
+      widgetType: StoryObjectType;
       background: BackgroundBlob;
       modalProgressId?: string;
       onUploadProgress?: (value: number, modalProgressId?: string) => void;
@@ -480,7 +529,8 @@ export const fetchUpdateStoryWidgetBackground = createAsyncThunk(
                 value: storageData.data.data.file_url,
                 fileId: storageData.data.data.id
               }
-            }
+            },
+            needToSaveImage: WidgetsToImage.includes(params.widgetType)
           })
         );
       }
@@ -681,24 +731,65 @@ export const fetchSaveStory = createAsyncThunk(
       appId: string;
       groupId: string;
       story: Story;
-      changedObjectId: string;
-      noNotification?: boolean;
     },
     { dispatch, getState }
   ) => {
-    dispatch(
-      storiesSlice.actions.setChangedObjectSavingStatus({
-        id: params.changedObjectId,
-        status: SaveStatus.SAVING
-      })
-    );
+    dispatch(storiesSlice.actions.deleteChangedObjectsByStoryId(params.story.id));
 
     const state = getState() as any;
     const currentLocale = state.appManager.currentLocale;
     const locales = state.appManager.appLocalization.languages.map((lang: any) => lang.shortName);
 
     await API.stories.update({ ...params, currentLocale, locales });
+  }
+);
 
-    dispatch(storiesSlice.actions.deleteChangedObject(params.changedObjectId));
+export const fetchSaveWidgetImage = createAsyncThunk(
+  'stories/fetchSaveWidgetImage',
+  async (
+    params: {
+      appId: string;
+      groupId: string;
+      story: Story;
+      widget: Widget;
+    },
+    { dispatch, getState }
+  ) => {
+    dispatch(storiesSlice.actions.deleteChangedObjectsByWidgetId(params.widget.id));
+
+    const state = getState() as any;
+
+    const layoutData = getTextWidgetLayout(
+      params.widget.content.type,
+      params.widget.position,
+      params.widget.content.params,
+      state.fonts
+    );
+
+    const { data } = await API.stories.html2img({ js: '', ...layoutData });
+
+    if (data && !data.error) {
+      const newStory = {
+        ...params.story,
+        widgets: params.story.widgets.map((widget) => {
+          if (widget.id === params.widget.id) {
+            return {
+              ...widget,
+              content: {
+                ...widget.content,
+                widgetImage: data.data
+              }
+            };
+          }
+
+          return widget;
+        })
+      };
+
+      const currentLocale = state.appManager.currentLocale;
+      const locales = state.appManager.appLocalization.languages.map((lang: any) => lang.shortName);
+
+      await API.stories.update({ ...params, story: newStory, currentLocale, locales });
+    }
   }
 );
