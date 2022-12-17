@@ -82,6 +82,7 @@ export const EditorSimpleTab = () => {
     dispatch(
       fetchUpdateStoryWidgetBackground({
         widgetId: widget.id,
+        widgetType: widget.content.type,
         background: { type, value: file } as BackgroundBlob,
         onUploadProgress: onUploadProgress(dispatch),
         modalProgressId: newModalId

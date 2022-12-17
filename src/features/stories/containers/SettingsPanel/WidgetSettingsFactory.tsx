@@ -23,6 +23,7 @@ import { ClickMeWidgetSettings } from '@modules/EditorModule/widgets/ClickMeWidg
 import { EmojiReactionWidgetSettings } from '@modules/EditorModule/widgets/EmojiReactionWidget';
 import { TextWidgetSettings } from '@modules/EditorModule/widgets/TextWidget/_components';
 import { GiphyWidgetSettings } from '@modules/EditorModule/widgets/GiphyWidget/_components/GiphyWidgetSettings';
+import { WidgetsToImage } from '@features/stories/consts';
 import { StoryGroupTools } from '../StoryGroupTools';
 import StoryTools from '../StoryTools/StoryTools';
 import SkeletonSettings from './SkeletonSettings';
@@ -228,19 +229,21 @@ const WidgetSettingsFactory: React.FC = memo(() => {
             ...selectedStoryWidget.content,
             params
           }
-        }
+        },
+        needToSaveImage: WidgetsToImage.includes(selectedStoryWidget.content.type)
       })
     );
   };
 
-  const handleChangePosition = (params: WidgetPositionType, stopSave?: boolean) => {
+  const handleChangePosition = (params: WidgetPositionType, stopSaveImage?: boolean) => {
     dispatch(
       storiesSlice.actions.updateStoryWidget({
         widgetId: selectedStoryWidget.id,
         widget: {
           ...selectedStoryWidget,
           position: params
-        }
+        },
+        needToSaveImage: !stopSaveImage && WidgetsToImage.includes(selectedStoryWidget.content.type)
       })
     );
   };

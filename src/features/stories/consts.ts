@@ -191,3 +191,11 @@ export const WidgetInitSize = {
     height: 100
   }
 };
+
+export const WidgetsToImage = [
+  StoryObjectType.CLICK_ME,
+  StoryObjectType.SWIPE_UP,
+  StoryObjectType.ELLIPSE,
+  StoryObjectType.RECTANGLE,
+  StoryObjectType.TEXT
+];

@@ -332,20 +332,22 @@ export const StoryEditorMoveable: React.FC<StoryEditorMoveableProps> = (props) =
     if (moveableRef.current && !isGroupMode) {
       const rect = moveableRef.current.moveable.getRect();
 
-      onChangeWidget({
-        ...widgets[0],
-        position: {
-          ...widgets[0].position,
-          realHeight: Math.round(rect.offsetHeight),
-          realWidth: Math.round(rect.offsetWidth),
-          origin: {
-            width: Math.floor(rect.width),
-            height: Math.floor(rect.height),
-            x: Math.floor(rect.left),
-            y: Math.floor(rect.top)
+      if (rect.width > 0 && rect.height > 0) {
+        onChangeWidget({
+          ...widgets[0],
+          position: {
+            ...widgets[0].position,
+            realHeight: Math.round(rect.offsetHeight),
+            realWidth: Math.round(rect.offsetWidth),
+            origin: {
+              width: Math.floor(rect.width),
+              height: Math.floor(rect.height),
+              x: Math.floor(rect.left),
+              y: Math.floor(rect.top)
+            }
           }
-        }
-      });
+        });
+      }
     }
   }, [moveableRef.current, content, isGroupMode, isAltPressed, position.width, position.height]);
 

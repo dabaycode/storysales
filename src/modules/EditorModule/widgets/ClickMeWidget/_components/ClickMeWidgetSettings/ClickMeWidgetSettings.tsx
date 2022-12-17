@@ -36,7 +36,7 @@ export interface ClickMeWidgetSettingsProps {
   params: ClickMeWidgetParamsType;
   position: WidgetPositionType;
   positionLimits: WidgetPositionLimitsType;
-  onChangePosition(params: WidgetPositionType): void;
+  onChangePosition(params: WidgetPositionType, stopSave?: boolean): void;
   onChange(params: ClickMeWidgetParamsType): void;
   onChangeKeepRatio(isKeeping: boolean): void;
 }
