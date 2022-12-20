@@ -42,6 +42,11 @@
 
       .AppSideNav__icon {
         stroke: map-get($fresh-theme-colors, 'pink');
+
+        &_filled {
+          stroke: none;
+          fill: map-get($fresh-theme-colors, 'pink');
+        }
       }
     }
   }
@@ -50,6 +55,10 @@
     width: 24px;
     height: auto;
     margin-right: 16px;
+
+    &_filled {
+      fill: map-get($fresh-theme-colors, 'grey');
+    }
   }
 
   &__linkContainer {

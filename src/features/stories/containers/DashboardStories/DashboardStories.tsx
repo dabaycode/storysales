@@ -59,7 +59,7 @@ export const DashboardStories: React.FunctionComponent<PropsType> = ({ isLoading
     dispatch(fetchUpdateStoryStatus({ appId, groupId, storyId, status: StoryStatus.ACTIVE }));
   };
 
-  const handleDePublish = (storyId: string) => () => {
+  const handleUnpublish = (storyId: string) => () => {
     dispatch(fetchUpdateStoryStatus({ appId, groupId, storyId, status: StoryStatus.DRAFT }));
   };
 
@@ -136,7 +136,7 @@ export const DashboardStories: React.FunctionComponent<PropsType> = ({ isLoading
                     )}
 
                     {(filter === StoryStatus.ACTIVE || filter === StoryStatus.INACTIVE) && (
-                      <button className={b('btn')} onClick={handleDePublish(story.id)}>
+                      <button className={b('btn')} onClick={handleUnpublish(story.id)}>
                         <Icon className={b('btn-icon').toString()} name="archive" />
                         {t('dashboard.stories.removeToDraft')}
                       </button>

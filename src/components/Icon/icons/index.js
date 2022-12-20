@@ -103,6 +103,7 @@ import IconElementAlignCenterVertical from './icon-element-align-center-vertical
 import IconIphoneBattery from './icon-iphone-battery';
 import IconIphoneWifi from './icon-iphone-wifi';
 import IconIphoneCellular from './icon-iphone-cellular';
+import IconDashboardOnboarding from './icon-dashboard-onboarding';
 
 export {
   IconElementAlignBottom,
@@ -208,5 +209,6 @@ export {
   IconFlagEs,
   IconIphoneBattery,
   IconIphoneWifi,
-  IconIphoneCellular
+  IconIphoneCellular,
+  IconDashboardOnboarding
 };

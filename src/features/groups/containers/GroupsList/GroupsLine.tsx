@@ -1,22 +1,38 @@
 import React, { useState, useEffect } from 'react';
 import block from 'bem-cn';
 import { useParams, useHistory } from 'react-router-dom';
-import './GroupsLine.scss';
 import { useSelector } from 'react-redux';
-import Skeleton from 'react-loading-skeleton';
 import { useTranslation } from 'react-i18next';
-import { CropProps } from '@features';
+import { CropProps, StoriesGroup } from '@features';
 import { Icon, GroupAvatar } from '@components';
-import { RootState, useAppDispatch } from '../../../../store';
 import { CreateGroupModal } from '../CreateGroupModal/CreateGroupModal';
-import { fetchGroups, groupsSlice } from '../../groupsSlice';
+import { RootState, useAppDispatch } from '../../../../store';
+import { GroupsLineLoadItem } from './_components/GroupsLineLoadItem';
+import './GroupsLine.scss';
 
 const b = block('GroupsLine');
 
-export const GroupsLine: React.FunctionComponent = (props) => {
+interface GroupsLineProps {
+  groups: StoriesGroup[];
+  loadStatus: string;
+  currentAppId: string | null;
+  redirectLink: string;
+  type?: 'groups' | 'onboardings';
+  onLoad(appId: string): void;
+  onSelect(id: string): void;
+}
+
+export const GroupsLine: React.FC<GroupsLineProps> = ({
+  groups,
+  currentAppId,
+  redirectLink,
+  loadStatus,
+  type = 'groups',
+  onLoad,
+  onSelect
+}) => {
   const dispatch = useAppDispatch();
   const history = useHistory();
-  const groupsList = useSelector((store: RootState) => store.groups);
   const appState = useSelector((state: RootState) => state);
   const currentLocale = appState.appManager.currentLocale;
 
@@ -28,24 +44,24 @@ export const GroupsLine: React.FunctionComponent = (props) => {
 
   useEffect(() => {
     if (appState.appManager.current && currentLocale && appState.appManager.status === 'loaded') {
-      dispatch(fetchGroups({ appId: appState.appManager.current as string }));
+      onLoad(appState.appManager.current);
     }
   }, [dispatch, currentLocale, appState.appManager]);
 
   useEffect(() => {
-    if (!groupId && groupsList.groups.length > 0 && appId === groupsList.appId) {
-      history.push(`/dashboard/${appId}/stories/${groupsList.groups[0].id}`);
+    if (!groupId && groups.length > 0 && appId === currentAppId) {
+      history.push(redirectLink);
     }
 
     if (
       !groupId &&
-      !groupsList.groups.length &&
-      appId === groupsList.appId &&
+      !groups.length &&
+      appId === currentAppId &&
       appState.user.user.isEmailConfirmed
     ) {
       setOpen(true);
     }
-  }, [appId, groupId, groupsList.appId, groupsList.groups, appState.user.user, history]);
+  }, [appId, groupId, currentAppId, groups, appState.user.user, history]);
 
   const handleOpenModal = () => setOpen(true);
   const handleCloseModal = () => setOpen(false);
@@ -57,60 +73,13 @@ export const GroupsLine: React.FunctionComponent = (props) => {
 
   const [croppedImage, setCroppedImage] = useState<CropProps>(initialCroppedState);
 
-  const onSelect = (id: string) => {
-    history.push(`/dashboard/${appId}/stories/${id}`);
-
-    dispatch(groupsSlice.actions.select(id));
-  };
-
-  if (groupsList.status === 'pending') {
+  if (loadStatus === 'pending') {
     return (
       <div className={b({ showed: !!appId })}>
         <div className={b('groupsList')}>
-          <div className={b('groupItem', { noHover: true })}>
-            <span className={b('addGroup', { noBackground: true })}>
-              <Skeleton height={64} style={{ borderRadius: '50%' }} width={64} />
-            </span>
-            <div className={b('groupTitle')}>
-              <Skeleton height={18} width={82} />
-            </div>
-          </div>
-
-          <div className={b('groupItem', { noHover: true })}>
-            <span className={b('addGroup', { noBackground: true })}>
-              <Skeleton height={64} style={{ borderRadius: '50%' }} width={64} />
-            </span>
-            <div className={b('groupTitle')}>
-              <Skeleton height={18} width={82} />
-            </div>
-          </div>
-
-          <div className={b('groupItem', { noHover: true })}>
-            <span className={b('addGroup', { noBackground: true })}>
-              <Skeleton height={64} style={{ borderRadius: '50%' }} width={64} />
-            </span>
-            <div className={b('groupTitle')}>
-              <Skeleton height={18} width={82} />
-            </div>
-          </div>
-
-          <div className={b('groupItem', { noHover: true })}>
-            <span className={b('addGroup', { noBackground: true })}>
-              <Skeleton height={64} style={{ borderRadius: '50%' }} width={64} />
-            </span>
-            <div className={b('groupTitle')}>
-              <Skeleton height={18} width={82} />
-            </div>
-          </div>
-
-          <div className={b('groupItem', { noHover: true })}>
-            <span className={b('addGroup', { noBackground: true })}>
-              <Skeleton height={64} style={{ borderRadius: '50%' }} width={64} />
-            </span>
-            <div className={b('groupTitle')}>
-              <Skeleton height={18} width={82} />
-            </div>
-          </div>
+          {Array.from(Array(5)).map(() => (
+            <GroupsLineLoadItem isSquared={type === 'onboardings'} />
+          ))}
         </div>
       </div>
     );
@@ -121,13 +90,17 @@ export const GroupsLine: React.FunctionComponent = (props) => {
       <div className={b({ showed: !!appId })}>
         <div className={b('groupsList')}>
           <button className={b('groupItem', { grey: true })} onClick={handleOpenModal}>
-            <span className={b('addGroup')}>
+            <span className={b('addGroup', { squared: type === 'onboardings' })}>
               <Icon className={b('addGroupIcon').toString()} name="add-large" variant="editor" />
             </span>
-            <div className={b('groupTitle')}>{t('dashboard.header.addGroup')}</div>
+            <div className={b('groupTitle')}>
+              {type === 'onboardings'
+                ? t('dashboard.header.addOnboarding')
+                : t('dashboard.header.addGroup')}
+            </div>
           </button>
-          {groupsList.status === 'loaded' &&
-            groupsList.groups.map((group) => (
+          {loadStatus === 'loaded' &&
+            groups.map((group) => (
               <div
                 className={b('groupItem', { active: group.id === groupId })}
                 key={group.id}

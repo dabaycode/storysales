@@ -8,7 +8,8 @@ import {
   Logo,
   IconDashboardAnalytics,
   IconDashboardStories,
-  IconDashboardSettings
+  IconDashboardSettings,
+  IconDashboardOnboarding
 } from '@components';
 
 const b = block('AppSideNav');
@@ -19,7 +20,7 @@ interface Props {
   className?: string;
 }
 
-export const AppSideNav: React.FunctionComponent<Props> = (props) => {
+export const AppSideNav: React.FC<Props> = (props) => {
   const { appId, className, onlyLogo } = props;
   const location = useLocation();
 
@@ -43,6 +44,19 @@ export const AppSideNav: React.FunctionComponent<Props> = (props) => {
           >
             <IconDashboardStories className={b('icon').toString()} />
             {t('dashboard.sideMenu.stories')}
+          </Link>
+          <Link
+            className={b('link', {
+              current: tab === 'onboardings'
+            })}
+            to={`/dashboard/${appId}/onboardings`}
+          >
+            <IconDashboardOnboarding
+              className={b('icon', {
+                filled: true
+              }).toString()}
+            />
+            {t('dashboard.sideMenu.onboarding')}
           </Link>
           <Link
             className={b('link', {

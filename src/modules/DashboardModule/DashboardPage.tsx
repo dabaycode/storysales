@@ -4,8 +4,9 @@ import { AppStoriesRoute } from './pages/AppStoriesRoute/AppStoriesRoute';
 import { AppSettingsRoute } from './pages/AppSettingsRoute/AppSettingsRoute';
 import { AppAnalyticsRoute } from './pages/AppAnalyticsRoute/AppAnalyticsRoute';
 import { DashboardLayout } from './components/DashboardLayout';
+import { AppOnboardingRoute } from './pages/AppOnboardingRoute';
 
-export const DashboardModule: React.FunctionComponent = (props) => (
+export const DashboardModule: React.FC = () => (
   <Switch>
     <Route exact path="/dashboard">
       <DashboardLayout>
@@ -20,6 +21,16 @@ export const DashboardModule: React.FunctionComponent = (props) => (
     <Route exact path="/dashboard/:appId/stories/:groupId">
       <DashboardLayout>
         <AppStoriesRoute />
+      </DashboardLayout>
+    </Route>
+    <Route exact path="/dashboard/:appId/onboardings">
+      <DashboardLayout>
+        <AppOnboardingRoute />
+      </DashboardLayout>
+    </Route>
+    <Route exact path="/dashboard/:appId/onboardings/:groupId">
+      <DashboardLayout>
+        <AppOnboardingRoute />
       </DashboardLayout>
     </Route>
     <Route exact path="/dashboard/:appId/analytics/:groupId?">

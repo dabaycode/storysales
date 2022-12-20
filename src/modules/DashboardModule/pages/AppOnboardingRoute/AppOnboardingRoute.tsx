@@ -1,0 +1,81 @@
+import React, { useEffect, useState } from 'react';
+import block from 'bem-cn';
+import { fetchGroups, GroupsLine, groupsSlice, LocaleSelector } from '@features';
+import { useTranslation } from 'react-i18next';
+import { useHistory, useParams } from 'react-router-dom';
+import { useGroup } from '@features/groups/hooks';
+import { RootState, useAppDispatch } from '@store';
+import { useSelector } from 'react-redux';
+import { Tabs, TabType } from '@components';
+import { SettingsTab, StoriesTab } from '../../components';
+
+import './AppOnboardingRoute.scss';
+
+const b = block('AppOnboardingRoute');
+
+export const AppOnboardingRoute: React.FC = () => {
+  const { appId, groupId } = useParams<{ appId: string; groupId: string }>();
+
+  const groupsList = useSelector((store: RootState) => store.onboardings);
+
+  const storiesGroup = useGroup(groupId);
+  const dispatch = useAppDispatch();
+  const history = useHistory();
+
+  const { t } = useTranslation();
+
+  const tabsItems: TabType[] = [
+    {
+      id: 'stories',
+      title: t('dashboard.stories.title'),
+      component: StoriesTab
+    },
+    {
+      id: 'settings',
+      title: t('dashboard.groups.title'),
+      component: SettingsTab
+    }
+  ];
+
+  const [tabs, setTabs] = useState(tabsItems);
+
+  useEffect(() => {
+    if (!storiesGroup) {
+      setTabs(tabsItems.filter((item) => item.id !== 'settings'));
+    } else {
+      setTabs(tabsItems);
+    }
+  }, [storiesGroup]);
+
+  const dashboardRiderectLink = `/dashboard/${appId}/onboardings/${groupsList.onboardings.length ? groupsList.onboardings[0].id : ''
+    }`;
+
+  const handleGroupsLoad = (id: string) => {
+    dispatch(fetchGroups({ appId: id }));
+  };
+
+  const handleGroupSelect = (id: string) => {
+    history.push(`/dashboard/${appId}/onboardings/${id}`);
+
+    dispatch(groupsSlice.actions.select(id));
+  };
+
+  return (
+    <div className={b()}>
+      <div className={b('groups')}>
+        <GroupsLine
+          currentAppId={groupsList.appId}
+          groups={groupsList.onboardings}
+          loadStatus={groupsList.status}
+          redirectLink={dashboardRiderectLink}
+          type="onboardings"
+          onLoad={handleGroupsLoad}
+          onSelect={handleGroupSelect}
+        />
+      </div>
+      <div className={b('tabs')}>
+        <Tabs tabs={tabs} tabsLineControl={<LocaleSelector isRight theme="light" />} />
+      </div>
+    </div>
+  );
+};

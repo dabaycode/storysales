@@ -1,6 +1,6 @@
 import React from 'react';
 import block from 'bem-cn';
-import './StoriesTab.scss';
+import './GroupStoriesTab.scss';
 import { useParams, Link } from 'react-router-dom';
 import { useSelector } from 'react-redux';
 import { DashboardStories, StoriesFilter } from '@features';
@@ -11,9 +11,9 @@ import { useFetchStories } from '@features/stories/hooks';
 import { useGroup } from '@features/groups/hooks';
 import { IconEditFresh } from '@components';
 
-const b = block('StoriesTab');
+const b = block('GroupStoriesTab');
 
-export const StoriesTab: React.FunctionComponent = () => {
+export const StoriesTab: React.FC = () => {
   const { appId, groupId } = useParams<{ appId: string; groupId: string }>();
   useFetchStories(appId, groupId);
 

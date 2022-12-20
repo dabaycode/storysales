@@ -13,5 +13,5 @@ interface Props {
 export const GroupAvatar: React.FunctionComponent<Props> = (props) => {
   const { src, size, current } = props;
 
-  return <img alt="Group avatar" className={b({ size, current })} src={src} />;
+  return <img alt="" className={b({ size, current })} src={src} />;
 };

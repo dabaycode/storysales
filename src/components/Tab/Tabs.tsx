@@ -21,7 +21,9 @@ interface Props {
 
 export const Tabs: React.FC<Props> = (props) => {
   const { tabs, initialTabId, tabHeaderControl, tabsLineControl } = props;
-  const [currentTabId, setCurrentTabId] = useState(initialTabId || tabs[0].id);
+  const [currentTabId, setCurrentTabId] = useState(
+    initialTabId || (tabs.length ? tabs[0].id : undefined)
+  );
 
   const handleToggleTab = (tab: TabType['id']) => () => {
     setCurrentTabId(tab);
@@ -30,7 +32,7 @@ export const Tabs: React.FC<Props> = (props) => {
   const params = useParams();
 
   useEffect(() => {
-    setCurrentTabId(initialTabId || tabs[0].id);
+    setCurrentTabId(initialTabId || (tabs.length ? tabs[0].id : undefined));
   }, [initialTabId, params, tabs]);
 
   return (

@@ -58,11 +58,13 @@
         "sideMenu": {
             "stories": "Stories",
             "analytics": "Analytics",
+            "onboarding": "Onboarding",
             "settings": "Settings"
         },
         "header": {
             "addNewApp": "Add new app",
-            "addGroup": "Add group",
+            "addGroup": "Add group", 
+            "addOnboarding": "Add Onboarding",
             "manageLocalization": "Manage localization",
             "backToProjects": "Back to projects"
         },

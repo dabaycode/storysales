@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useState } from 'react';
 import block from 'bem-cn';
 import './ChooseAppContainer.scss';
 import Skeleton from 'react-loading-skeleton';
@@ -13,7 +13,7 @@ import { appsManagerSlice } from '../../index';
 
 const b = block('ChooseAppContainer');
 
-export const ChooseAppContainer: React.FunctionComponent = () => {
+export const ChooseAppContainer: React.FC = () => {
   const history = useHistory();
   const state = useSelector((store: RootState) => store.appManager);
   const dispatch = useAppDispatch();
@@ -25,7 +25,6 @@ export const ChooseAppContainer: React.FunctionComponent = () => {
   );
 
   const handleOpenAppModal = () => toggleModal(true);
-
   const handleCloseAppModal = () => toggleModal(false);
 
   const handleSelect = (params: any) => {
