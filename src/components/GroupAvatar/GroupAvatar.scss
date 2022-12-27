@@ -5,7 +5,7 @@
   border-radius: 50%;
   border: 2px solid #E9E6E9;
   background: transparent;
-  transition: .2s border ease-in;
+  transition: .2s all ease-in;
 
   &:hover {
     border: 2px solid map-get($fresh-theme-colors, 'pink');

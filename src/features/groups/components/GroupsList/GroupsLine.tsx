@@ -41,6 +41,8 @@ export const GroupsLine: React.FC<GroupsLineProps> = ({
   const { appId, groupId } = useParams<{ appId: string; groupId?: string }>();
   const [isOpen, setOpen] = useState(false);
 
+  const [hoveringGroup, setHoveringGroup] = useState<string | null>(null);
+
   useEffect(() => {
     if (appState.appManager.current && currentLocale && appState.appManager.status === 'loaded') {
       onLoad(appState.appManager.current);
@@ -86,10 +88,10 @@ export const GroupsLine: React.FC<GroupsLineProps> = ({
 
   const getGroupImage = (currentGroup: StoriesGroup, groupsType: GroupsType, image: string) => {
     if (groupsType === GroupsType.ONBOARDING) {
-      if (currentGroup.id === groupId) {
-        return `${process.env.REACT_APP_SITE_URL}/images/onboarding-active.webp`;
+      if (currentGroup.id === groupId || hoveringGroup === currentGroup.id) {
+        return `${process.env.REACT_APP_SITE_URL}/images/onboarding-active.svg`;
       }
-      return `${process.env.REACT_APP_SITE_URL}/images/onboarding-default.webp`;
+      return `${process.env.REACT_APP_SITE_URL}/images/onboarding-default.svg`;
     }
 
     return image;
@@ -126,6 +128,8 @@ export const GroupsLine: React.FC<GroupsLineProps> = ({
                   image={getGroupImage(group, type, group.image)}
                   isSquared={type === GroupsType.ONBOARDING}
                   size="lg"
+                  onMouseEnter={() => setHoveringGroup(group.id)}
+                  onMouseLeave={() => setHoveringGroup(null)}
                 />
                 <div className={b('groupTitle')}>{group.title}</div>
               </div>
