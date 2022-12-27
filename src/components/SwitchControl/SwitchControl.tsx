@@ -23,7 +23,7 @@ export const SwitchControl: React.FunctionComponent<Props> = ({
     <CustomInput
       bsSize="lg"
       checked={isChecked}
-      className={`${b('switch')} ${className}`}
+      className={`${b('switch', { disabled: isDisabled })} ${className}`}
       disabled={isDisabled}
       id={`accordion_${nanoid()}`}
       type="switch"

@@ -82,7 +82,10 @@ const StoryTools: React.FC = () => {
       dispatch(
         storiesSlice.actions.setBackground({
           id: selectedStoryId,
-          background: background as BackgroundType
+          background: {
+            ...background,
+            isFilled: selectedStory?.background.isFilled ?? false
+          } as BackgroundType
         })
       );
     }
