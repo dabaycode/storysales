@@ -87,9 +87,9 @@ export const GroupsLine: React.FC<GroupsLineProps> = ({
   const getGroupImage = (currentGroup: StoriesGroup, groupsType: GroupsType, image: string) => {
     if (groupsType === GroupsType.ONBOARDING) {
       if (currentGroup.id === groupId) {
-        return `${process.env.REACT_APP_SITE_URL}/images/onboarding-active.svg`;
+        return `${process.env.REACT_APP_SITE_URL}/images/onboarding-active.webp`;
       }
-      return `${process.env.REACT_APP_SITE_URL}/images/onboarding-default.svg`;
+      return `${process.env.REACT_APP_SITE_URL}/images/onboarding-default.webp`;
     }
 
     return image;
