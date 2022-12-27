@@ -19,7 +19,7 @@ interface FormProps {
 }
 
 const b = block('AppSettingsTab');
-const s = block('SettingsTab');
+const s = block('GroupSettingsTab');
 
 export const AppSettingsTab = () => {
   const initialFormData = {
@@ -109,9 +109,9 @@ export const AppSettingsTab = () => {
             <div className={s('fieldGroup')}>
               <p className={s('fieldLabel')}>{t('dashboard.apps.sdkToken')}</p>
 
-              <FreshOutput className={`${b('descGroup')}`} isCopy value={app.sdkToken} />
+              <FreshOutput className={`${s('descGroup')}`} isCopy value={app.sdkToken} />
 
-              <p className={b('desc')}>{t('dashboard.apps.sdkTokenDesc')}</p>
+              <p className={s('desc')}>{t('dashboard.apps.sdkTokenDesc')}</p>
             </div>
           </div>
         </div>

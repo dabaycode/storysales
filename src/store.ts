@@ -5,7 +5,7 @@ import { fontsSlice } from '@features/fonts';
 import { storiesAnalyticsGroupSlice } from './features/storiesAnalyticsFeature';
 import { groupsAnalyticsFeature } from './features/groupsAnalyticsFeature';
 import { informSlice } from './features/inform';
-import { groupsSlice } from './features/groups';
+import { groupsSlice, onboardingsSlice } from './features/groups';
 import { appsManagerSlice } from './features/appsManagerSlice';
 import { storiesSlice } from './features/stories';
 import { userSlice } from './features/user';
@@ -17,6 +17,7 @@ const store = configureStore({
     inform: informSlice.reducer,
     appManager: appsManagerSlice.reducer,
     groups: groupsSlice.reducer,
+    onboardings: onboardingsSlice.reducer,
     storiesAnalyticsGroup: storiesAnalyticsGroupSlice.reducer,
     groupsAnalytic: groupsAnalyticsFeature.reducer,
     // collaborators: collaboratorsSlice.reducer,

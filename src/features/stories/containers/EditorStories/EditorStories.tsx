@@ -9,7 +9,7 @@ import SimpleBar from 'simplebar-react';
 import { useTranslation } from 'react-i18next';
 import { StoryCardMessage, StoryHiddenMessage } from '@features/stories/components';
 import { useFetchStories, useIsDefaultLanguageChoosen } from '@features/stories/hooks';
-import { checkIsNotInput, getReducedValue } from '@features';
+import { checkIsNotInput, getReducedValue, GroupsType } from '@features';
 import { SaveStatus, Story } from '@features/stories/types';
 import { useCardSize, useDebounce } from '@hooks';
 import { StoryRenderingFallback } from '../../components/StoryRenderingFallback/StoryRenderingFallback';
@@ -28,7 +28,11 @@ export const CARD_WIDTH_INIT = 360;
 
 export const EditorStories: React.FC = () => {
   const dispatch = useAppDispatch();
-  const { appId, groupId } = useParams<{ groupId: string; appId: string }>();
+  const { appId, groupId, type } = useParams<{
+    groupId: string;
+    appId: string;
+    type: GroupsType;
+  }>();
 
   const { t } = useTranslation();
 
@@ -96,7 +100,10 @@ export const EditorStories: React.FC = () => {
   }, [changedObjectsDebounced]);
 
   const groups = useSelector((store: RootState) => store.groups.groups);
-  const currentGroup = groups.find((group) => group.id === groupId);
+  const onboardings = useSelector((store: RootState) => store.onboardings.onboardings);
+
+  const groupList = type === GroupsType.GROUPS ? groups : onboardings;
+  const currentGroup = groupList.find((group) => group.id === groupId);
 
   const handleToggleStory = useCallback(
     (story: Story) => () => {
@@ -302,7 +309,7 @@ export const EditorStories: React.FC = () => {
             }}
           >
             {onDefaultLocale ? (
-              <AddStory editorVariant />
+              <AddStory isEditorMode type={type} />
             ) : (
               <StoryCardMessage text={t('editor.noCreateStories')} />
             )}

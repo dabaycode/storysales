@@ -25,6 +25,9 @@
 
   &_current {
     border: 2px solid map-get($fresh-theme-colors, 'pink');
-    
+  }
+
+  &_squared {
+    border-radius: 12px;
   }
 }

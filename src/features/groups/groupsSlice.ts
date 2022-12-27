@@ -86,6 +86,7 @@ export const fetchCreateGroup = createAsyncThunk(
     const { data } = await API.groups.create({
       appId: params.appId,
       image: imageUrl,
+      type: 'group',
       fileId,
       name: params.name,
       startTime: params.startTime,
@@ -101,6 +102,7 @@ export const fetchCreateGroup = createAsyncThunk(
           fileId: data.data.file_id,
           startDate: data.data.start_time,
           endDate: data.data.end_time,
+          type: data.data.type,
           active: false,
           groupData: {
             title: data.data.title,
@@ -136,8 +138,8 @@ export const fetchDeleteGroup = createAsyncThunk(
   }
 );
 
-export const fetchChangeGroupActivity = createAsyncThunk(
-  'groups/fetchChangeGroupActivity',
+export const fetchChangeGroupPublishStatus = createAsyncThunk(
+  'groups/fetchChangeGroupPublishStatus',
   async (params: { groupId: string; appId: string; active: boolean }, { dispatch, getState }) => {
     const state = getState() as any;
     const currentLocale = state.appManager.currentLocale;
@@ -148,6 +150,7 @@ export const fetchChangeGroupActivity = createAsyncThunk(
     if (currentGroup) {
       const reqParams = { ...currentGroup, active: params.active };
 
+      reqParams.type = 'group';
       reqParams.title = currentGroup.groupData.title;
       reqParams.image = currentGroup.groupData.image;
       reqParams.groupId = currentGroup.id;
@@ -166,6 +169,7 @@ export const fetchChangeGroupActivity = createAsyncThunk(
             startDate: data.data.start_time,
             endDate: data.data.end_time,
             active: data.data.active,
+            type: data.data.type,
             groupData: {
               title: data.data.title,
               image: data.data.image_url
@@ -187,6 +191,8 @@ export const fetchChangeGroupActivity = createAsyncThunk(
 export const fetchUpdateGroup = createAsyncThunk(
   'groups/fetchUpdateGroup',
   async (params: any, { dispatch, getState }) => {
+    console.log(params);
+
     const state = getState() as any;
     const currentLocale = state.appManager.currentLocale;
     const currentGroup = state.groups.groups.find(
@@ -215,6 +221,8 @@ export const fetchUpdateGroup = createAsyncThunk(
         reqParams.image = currentGroup.groupData.image;
       }
 
+      reqParams.type = 'group';
+
       const { data } = await API.groups.update(reqParams);
 
       if (data.data && !data.error) {
@@ -226,6 +234,7 @@ export const fetchUpdateGroup = createAsyncThunk(
             startDate: data.data.start_time,
             endDate: data.data.end_time,
             active: data.data.active,
+            type: data.data.type,
             groupData: {
               title: data.data.title,
               image: data.data.image_url
@@ -265,18 +274,20 @@ export const fetchGroups = createAsyncThunk(
       dispatch(
         groupsSlice.actions.init({
           appId: params.appId,
-          groups: data.data.map((group: any) => ({
-            id: group.id,
-            title: group.title[currentLocale],
-            image: group.image_url[currentLocale],
-            active: group.active,
-            startDate: group.start_time,
-            endDate: group.end_time,
-            groupData: {
-              title: group.title,
-              image: group.image_url
-            }
-          }))
+          groups: data.data
+            .filter((item: any) => item.type === 'group')
+            .map((group: any) => ({
+              id: group.id,
+              title: group.title[currentLocale],
+              image: group.image_url[currentLocale],
+              active: group.active,
+              startDate: group.start_time,
+              endDate: group.end_time,
+              groupData: {
+                title: group.title,
+                image: group.image_url
+              }
+            }))
         })
       );
     }

@@ -1,9 +1,9 @@
 import React from 'react';
 import block from 'bem-cn';
-import './StoriesTab.scss';
+import './GroupStoriesTab.scss';
 import { useParams, Link } from 'react-router-dom';
 import { useSelector } from 'react-redux';
-import { DashboardStories, StoriesFilter } from '@features';
+import { DashboardStories, GroupsType, StoriesFilter } from '@features';
 import { RootState } from '@store';
 import Skeleton from 'react-loading-skeleton';
 import { useTranslation } from 'react-i18next';
@@ -11,14 +11,18 @@ import { useFetchStories } from '@features/stories/hooks';
 import { useGroup } from '@features/groups/hooks';
 import { IconEditFresh } from '@components';
 
-const b = block('StoriesTab');
+const b = block('GroupStoriesTab');
 
-export const StoriesTab: React.FunctionComponent = () => {
+interface StoriesTabType {
+  type: GroupsType;
+}
+
+export const GroupStoriesTab: React.FC<StoriesTabType> = ({ type }) => {
   const { appId, groupId } = useParams<{ appId: string; groupId: string }>();
   useFetchStories(appId, groupId);
 
   const groupsList = useSelector((store: RootState) => store.groups);
-  const storiesGroup = useGroup(groupId);
+  const storiesGroup = useGroup(groupId, type);
 
   const { t } = useTranslation();
 
@@ -33,7 +37,7 @@ export const StoriesTab: React.FunctionComponent = () => {
           </div>
         </div>
         <div className={b('carousel')}>
-          <DashboardStories isLoading />
+          <DashboardStories isLoading type={type} />
         </div>
       </div>
     );
@@ -70,15 +74,15 @@ export const StoriesTab: React.FunctionComponent = () => {
           <p className={b('headerTitle')}>{storiesGroup?.title}</p>
         </div>
         <div className={b('filters')}>
-          <StoriesFilter className={b('filtersStories')} />
-          <Link className={b('btn')} to={`/editor/${appId}/${groupId}`}>
+          <StoriesFilter className={b('filtersStories')} type={type} />
+          <Link className={b('btn')} to={`/editor/${appId}/${type}/${groupId}`}>
             <IconEditFresh className={b('btnIcon').toString()} />
             <span>{t('dashboard.stories.openEditor')}</span>
           </Link>
         </div>
       </div>
       <div className={b('carousel')}>
-        <DashboardStories />
+        <DashboardStories type={type} />
       </div>
     </div>
   );

@@ -21,7 +21,7 @@ interface FormProps {
 }
 
 const b = block('StyleTab');
-const s = block('SettingsTab');
+const s = block('GroupSettingsTab');
 
 const groupViewData = ['circle', 'square', 'bigSquare', 'rectangle'];
 

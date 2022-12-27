@@ -1,15 +1,16 @@
-import React, { useCallback, useEffect, useMemo, useState } from 'react';
-import { storiesSlice, StoryStatus } from '@features';
+import React, { useEffect, useState } from 'react';
+import { GroupsType, storiesSlice, StoryStatus } from '@features';
 import { useSelector } from 'react-redux';
 import { RootState, useAppDispatch } from '@store';
 import { useTranslation } from 'react-i18next';
 import { FilterControlGroup } from '@components';
 
-type PropsType = {
+type StoriesFilterProps = {
+  type: GroupsType;
   className?: string;
 };
 
-export const StoriesFilter: React.FC<PropsType> = ({ className }) => {
+export const StoriesFilter: React.FC<StoriesFilterProps> = ({ className, type }) => {
   const dispatch = useAppDispatch();
   const stories = useSelector((state: RootState) => state.stories);
   const app = useSelector((state: RootState) => state.appManager);
@@ -47,27 +48,35 @@ export const StoriesFilter: React.FC<PropsType> = ({ className }) => {
     dispatch(storiesSlice.actions.setFilter(status));
   };
 
+  const tabs = [
+    {
+      id: StoryStatus.DRAFT,
+      title: t('dashboard.stories.draft'),
+      count: counts.draft
+    },
+    {
+      id: StoryStatus.ACTIVE,
+      title: t('dashboard.stories.published'),
+      count: counts.active
+    },
+    {
+      id: StoryStatus.INACTIVE,
+      title: t('dashboard.stories.expired'),
+      count: counts.archive
+    }
+  ].filter((item) => {
+    if (type === GroupsType.ONBOARDING) {
+      return item.id !== StoryStatus.INACTIVE;
+    }
+
+    return true;
+  });
+
   return (
     <FilterControlGroup
       className={className}
       current={filter}
-      items={[
-        {
-          id: StoryStatus.DRAFT,
-          title: t('dashboard.stories.draft'),
-          count: counts.draft
-        },
-        {
-          id: StoryStatus.ACTIVE,
-          title: t('dashboard.stories.published'),
-          count: counts.active
-        },
-        {
-          id: StoryStatus.INACTIVE,
-          title: t('dashboard.stories.expired'),
-          count: counts.archive
-        }
-      ]}
+      items={tabs}
       onChange={handleSetStatus}
     />
   );

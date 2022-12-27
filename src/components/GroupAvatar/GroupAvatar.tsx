@@ -5,13 +5,15 @@ import './GroupAvatar.scss';
 const b = block('GroupAvatar');
 
 interface Props {
-  src: string;
+  image: string;
   size: 'lg' | 'sm';
+  isSquared?: boolean;
   current?: boolean;
 }
 
-export const GroupAvatar: React.FunctionComponent<Props> = (props) => {
-  const { src, size, current } = props;
-
-  return <img alt="Group avatar" className={b({ size, current })} src={src} />;
-};
+export const GroupAvatar: React.FunctionComponent<Props> = ({
+  image,
+  size,
+  current,
+  isSquared
+}) => <img alt="" className={b({ size, current, squared: isSquared })} src={image} />;

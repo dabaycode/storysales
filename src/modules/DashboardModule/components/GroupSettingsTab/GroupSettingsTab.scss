@@ -1,6 +1,6 @@
 @import 'src/variables.scss';
 
-.SettingsTab {
+.GroupSettingsTab {
   &__formColumn {
     width: 480px;
     display: flex;
@@ -158,5 +158,17 @@
       margin-bottom: 0;
     }
 
+  }
+
+  &__desc {
+    font-size: 12px;
+    line-height: 18px;
+    margin-top: 12px;
+    color: map-get($fresh-theme-colors, 'grey');
+    margin-bottom: 0;
+  }
+
+  &__descGroup {
+    margin-bottom: 12px !important;
   }
 }

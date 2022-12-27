@@ -11,7 +11,7 @@ import { LocaleItemGroup, LocaleType } from './_components';
 import './LocalizationTab.scss';
 
 const b = block('LocalizationTab');
-const s = block('SettingsTab');
+const s = block('GroupSettingsTab');
 
 export const LocalizationTab = () => {
   const appState = useSelector((state: RootState) => state);

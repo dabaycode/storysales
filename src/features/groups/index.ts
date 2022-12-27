@@ -1,4 +1,5 @@
 export * from './groupsSlice';
-export * from './containers/GroupsList/GroupsLine';
-export * from './containers/GroupSelector/GroupSelector';
+export * from './onboardingsSlice';
+export * from './components/GroupsList/GroupsLine';
+export * from './components/GroupSelector/GroupSelector';
 export * from './types';

@@ -1,0 +1,12 @@
+@import "./src/variables.scss";
+
+.AppOnboardingRoute {
+  &__groups {
+    background: map-get($fresh-theme-colors, 'grey-background');
+    margin-bottom: 24px;
+  }
+
+  &__tabs {
+    padding-right: 24px;
+  }
+}

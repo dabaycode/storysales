@@ -5,7 +5,7 @@ import { EditorLayout } from './components';
 
 export const EditorModule: React.FC = () => (
   <Switch>
-    <Route exact path="/editor/:appId/:groupId">
+    <Route exact path="/editor/:appId/:type/:groupId">
       <EditorLayout>
         <EditorStories />
       </EditorLayout>
