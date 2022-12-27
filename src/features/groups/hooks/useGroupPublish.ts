@@ -2,11 +2,16 @@ import { StoryStatus } from '@features/stories';
 import { RootState, useAppDispatch } from '@store';
 import { useEffect } from 'react';
 import { useSelector } from 'react-redux';
-import { fetchChangeGroupActivity } from '../groupsSlice';
+import { fetchChangeGroupPublishStatus } from '../groupsSlice';
+import { GroupsType } from '../types';
 import { useGroup } from './useGroup';
 
-export const useGroupPublish = (appId: string, groupId: string) => {
-  const group = useGroup(groupId);
+export const useGroupPublish = (
+  appId: string,
+  groupId: string,
+  type: GroupsType = GroupsType.GROUPS
+) => {
+  const group = useGroup(groupId, type);
 
   const stories = useSelector((store: RootState) => store.stories.stories);
   const dispatch = useAppDispatch();
@@ -25,9 +30,9 @@ export const useGroupPublish = (appId: string, groupId: string) => {
     });
 
     if (group && isGroupShouldBePublished && !group?.active) {
-      dispatch(fetchChangeGroupActivity({ groupId, appId, active: true }));
+      dispatch(fetchChangeGroupPublishStatus({ groupId, appId, active: true }));
     } else if (group && !isGroupShouldBePublished && group?.active) {
-      dispatch(fetchChangeGroupActivity({ groupId, appId, active: false }));
+      dispatch(fetchChangeGroupPublishStatus({ groupId, appId, active: false }));
     }
   }, [stories]);
 };

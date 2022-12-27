@@ -4,7 +4,7 @@ import './GroupSelector.scss';
 import { useSelector } from 'react-redux';
 import { RootState, useAppDispatch } from '@store';
 import { useParams } from 'react-router-dom';
-import { fetchGroups } from '@features';
+import { fetchGroups, fetchOnboardings, GroupsType } from '@features';
 import { Drop } from '@custom';
 import { Icon } from '@components';
 
@@ -16,17 +16,23 @@ interface Props {
 
 export const GroupSelector: React.FC<Props> = memo(({ onChange }) => {
   const dispatch = useAppDispatch();
-  const { groupId, appId } = useParams<{ groupId: string; appId: string }>();
+  const { groupId, appId, type } = useParams<{
+    groupId: string;
+    appId: string;
+    type: GroupsType;
+  }>();
 
   const currentLocale = useSelector((store: RootState) => store.appManager.currentLocale);
   const groups = useSelector((store: RootState) => store.groups.groups);
-  const currentGroup = groups.find((group) => group.id === groupId);
+  const onboardings = useSelector((store: RootState) => store.onboardings.onboardings);
+  const groupList = type === GroupsType.GROUPS ? groups : onboardings;
+  const currentGroup = groupList.find((group) => group.id === groupId);
 
   useEffect(() => {
-    if (currentLocale && !groups.length) {
-      dispatch(fetchGroups({ appId }));
+    if (currentLocale && !groupList.length) {
+      dispatch(type === GroupsType.GROUPS ? fetchGroups({ appId }) : fetchOnboardings({ appId }));
     }
-  }, [appId, dispatch, groups.length, groupId, currentLocale]);
+  }, [appId, dispatch, groupList.length, groupId, currentLocale]);
 
   const handleChange = (id: string) => () => onChange(id);
 
@@ -44,7 +50,7 @@ export const GroupSelector: React.FC<Props> = memo(({ onChange }) => {
     <div className={b()}>
       <Drop control={control}>
         <div className={b('menu')}>
-          {groups.map((group) => (
+          {groupList.map((group) => (
             <button
               className={b('group', { current: group.id === groupId })}
               key={group.id}

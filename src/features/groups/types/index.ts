@@ -1,3 +1,4 @@
+/* eslint-disable no-shadow */
 export interface StoriesGroupAnalytic {
   click: number;
   duration: number;
@@ -14,12 +15,14 @@ export interface StoriesGroupBase {
   endDate?: string;
   statistic?: StoriesGroupAnalytic;
   groupData?: any;
+  type: 'group' | 'onboarding';
 }
 
 export interface StoriesGroup extends StoriesGroupBase {
   startDate: string;
   endDate: string;
   active: boolean;
+  settings?: any;
 }
 
 export interface StoriesGroupState {
@@ -30,4 +33,9 @@ export interface StoriesGroupState {
 export interface CropProps {
   dataUrl: string | null;
   blob: Blob | null;
+}
+
+export enum GroupsType {
+  GROUPS = 'groups',
+  ONBOARDING = 'onboardings'
 }

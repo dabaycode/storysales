@@ -1,13 +1,13 @@
 import React, { useEffect, useState } from 'react';
 import block from 'bem-cn';
-import { fetchGroups, GroupsLine, groupsSlice, LocaleSelector } from '@features';
+import { fetchGroups, GroupsLine, groupsSlice, GroupsType, LocaleSelector } from '@features';
 import { useTranslation } from 'react-i18next';
 import { useHistory, useParams } from 'react-router-dom';
 import { useGroup } from '@features/groups/hooks';
 import { RootState, useAppDispatch } from '@store';
 import { useSelector } from 'react-redux';
 import { Tabs, TabType } from '@components';
-import { SettingsTab, StoriesTab } from '../../components';
+import { GroupSettingsTab, GroupStoriesTab } from '../../components';
 
 import './AppStoriesRoute.scss';
 
@@ -18,7 +18,7 @@ export const AppStoriesRoute: React.FC = () => {
 
   const groupsList = useSelector((store: RootState) => store.groups);
 
-  const storiesGroup = useGroup(groupId);
+  const storiesGroup = useGroup(groupId, GroupsType.GROUPS);
   const dispatch = useAppDispatch();
   const history = useHistory();
 
@@ -28,12 +28,15 @@ export const AppStoriesRoute: React.FC = () => {
     {
       id: 'stories',
       title: t('dashboard.stories.title'),
-      component: StoriesTab
+      component: GroupStoriesTab,
+      props: {
+        type: GroupsType.GROUPS
+      }
     },
     {
       id: 'settings',
       title: t('dashboard.groups.title'),
-      component: SettingsTab
+      component: GroupSettingsTab
     }
   ];
 

@@ -1,7 +1,7 @@
 import React from 'react';
 import { useParams } from 'react-router-dom';
 import { useSelector } from 'react-redux';
-import { STORY_HEIGHT, STORY_WIDTH } from '@features';
+import { GroupsType, STORY_HEIGHT, STORY_WIDTH } from '@features';
 import { RootState, useAppDispatch } from '@store';
 import { ColorPicker, SettingsBox } from '@modules';
 import {
@@ -32,7 +32,11 @@ import './StoryTools.scss';
 const b = block('StoryTools');
 
 const StoryTools: React.FC = () => {
-  const { appId, groupId } = useParams<{ appId: string; groupId: string }>();
+  const { appId, groupId, type } = useParams<{
+    appId: string;
+    groupId: string;
+    type: GroupsType;
+  }>();
   const dispatch = useAppDispatch();
   const stories = useSelector((store: RootState) => store.stories.stories);
   const selectedStoryId =
@@ -179,6 +183,7 @@ const StoryTools: React.FC = () => {
 
         <SwitchGroup
           isChecked={!!selectedStory?.background.isFilled}
+          isDisabled={type === GroupsType.ONBOARDING}
           label={t('editor.fillBackground')}
           onToggle={() => handleChangeBackgroundFilled(!selectedStory?.background.isFilled)}
         />

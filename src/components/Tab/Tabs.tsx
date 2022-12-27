@@ -1,14 +1,15 @@
 import React, { useEffect, useState } from 'react';
+import { useParams } from 'react-router-dom';
 import block from 'bem-cn';
 import './Tabs.scss';
-import { useParams } from 'react-router-dom';
 
 const b = block('Tabs');
 
 export type TabType = {
   id: string;
   title: string;
-  component: React.ComponentType;
+  props?: any;
+  component: React.ComponentType<any>;
   onClick?: () => void;
 };
 
@@ -74,7 +75,7 @@ export const Tabs: React.FC<Props> = (props) => {
               >
                 {tabHeaderControl}
 
-                <Component />
+                <Component {...tab.props} />
               </div>
             );
           })}

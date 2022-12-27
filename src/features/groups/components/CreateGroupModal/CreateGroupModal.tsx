@@ -37,7 +37,7 @@ const initialState: State = {
   image: null
 };
 
-export const CreateGroupModal: React.FunctionComponent<Props> = (props) => {
+export const CreateGroupModal: React.FC<Props> = (props) => {
   const { isOpen, currentImage, onClose, onImageLoaded, clearCurrentImage } = props;
   const imageFiles = React.useRef<File[] | null>(null);
   const dispatch = useAppDispatch();

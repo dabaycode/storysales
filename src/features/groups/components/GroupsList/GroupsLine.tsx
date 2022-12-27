@@ -3,10 +3,11 @@ import block from 'bem-cn';
 import { useParams, useHistory } from 'react-router-dom';
 import { useSelector } from 'react-redux';
 import { useTranslation } from 'react-i18next';
-import { CropProps, StoriesGroup } from '@features';
+import { CropProps, GroupsType, StoriesGroup } from '@features';
 import { Icon, GroupAvatar } from '@components';
 import { CreateGroupModal } from '../CreateGroupModal/CreateGroupModal';
 import { RootState, useAppDispatch } from '../../../../store';
+import { CreateOnboardingModal } from '../CreateOnboardingModal';
 import { GroupsLineLoadItem } from './_components/GroupsLineLoadItem';
 import './GroupsLine.scss';
 
@@ -17,7 +18,7 @@ interface GroupsLineProps {
   loadStatus: string;
   currentAppId: string | null;
   redirectLink: string;
-  type?: 'groups' | 'onboardings';
+  type?: GroupsType;
   onLoad(appId: string): void;
   onSelect(id: string): void;
 }
@@ -27,7 +28,7 @@ export const GroupsLine: React.FC<GroupsLineProps> = ({
   currentAppId,
   redirectLink,
   loadStatus,
-  type = 'groups',
+  type = GroupsType.GROUPS,
   onLoad,
   onSelect
 }) => {
@@ -37,9 +38,7 @@ export const GroupsLine: React.FC<GroupsLineProps> = ({
   const currentLocale = appState.appManager.currentLocale;
 
   const { t } = useTranslation();
-
   const { appId, groupId } = useParams<{ appId: string; groupId?: string }>();
-
   const [isOpen, setOpen] = useState(false);
 
   useEffect(() => {
@@ -78,23 +77,34 @@ export const GroupsLine: React.FC<GroupsLineProps> = ({
       <div className={b({ showed: !!appId })}>
         <div className={b('groupsList')}>
           {Array.from(Array(5)).map(() => (
-            <GroupsLineLoadItem isSquared={type === 'onboardings'} />
+            <GroupsLineLoadItem isSquared={type === GroupsType.ONBOARDING} />
           ))}
         </div>
       </div>
     );
   }
 
+  const getGroupImage = (currentGroup: StoriesGroup, groupsType: GroupsType, image: string) => {
+    if (groupsType === GroupsType.ONBOARDING) {
+      if (currentGroup.id === groupId) {
+        return `${process.env.REACT_APP_SITE_URL}/images/onboarding-active.svg`;
+      }
+      return `${process.env.REACT_APP_SITE_URL}/images/onboarding-default.svg`;
+    }
+
+    return image;
+  };
+
   return (
     <>
       <div className={b({ showed: !!appId })}>
         <div className={b('groupsList')}>
           <button className={b('groupItem', { grey: true })} onClick={handleOpenModal}>
-            <span className={b('addGroup', { squared: type === 'onboardings' })}>
+            <span className={b('addGroup', { squared: type === GroupsType.ONBOARDING })}>
               <Icon className={b('addGroupIcon').toString()} name="add-large" variant="editor" />
             </span>
             <div className={b('groupTitle')}>
-              {type === 'onboardings'
+              {type === GroupsType.ONBOARDING
                 ? t('dashboard.header.addOnboarding')
                 : t('dashboard.header.addGroup')}
             </div>
@@ -102,26 +112,43 @@ export const GroupsLine: React.FC<GroupsLineProps> = ({
           {loadStatus === 'loaded' &&
             groups.map((group) => (
               <div
-                className={b('groupItem', { active: group.id === groupId })}
+                className={b('groupItem', {
+                  active: group.id === groupId
+                })}
                 key={group.id}
                 role="button"
                 tabIndex={0}
                 onClick={() => onSelect(group.id)}
                 onKeyDown={() => onSelect(group.id)}
               >
-                <GroupAvatar current={group.id === groupId} size="lg" src={group.image} />
+                <GroupAvatar
+                  current={group.id === groupId}
+                  image={getGroupImage(group, type, group.image)}
+                  isSquared={type === GroupsType.ONBOARDING}
+                  size="lg"
+                />
                 <div className={b('groupTitle')}>{group.title}</div>
               </div>
             ))}
         </div>
       </div>
-      <CreateGroupModal
-        clearCurrentImage={() => setCroppedImage(initialCroppedState)}
-        currentImage={croppedImage}
-        isOpen={isOpen}
-        onClose={handleCloseModal}
-        onImageLoaded={setCroppedImage}
-      />
+      {type === GroupsType.GROUPS && (
+        <CreateGroupModal
+          clearCurrentImage={() => setCroppedImage(initialCroppedState)}
+          currentImage={croppedImage}
+          isOpen={isOpen}
+          onClose={handleCloseModal}
+          onImageLoaded={setCroppedImage}
+        />
+      )}
+      {type === GroupsType.ONBOARDING && (
+        <CreateOnboardingModal
+          clearCurrentImage={() => setCroppedImage(initialCroppedState)}
+          currentImage={croppedImage}
+          isOpen={isOpen}
+          onClose={handleCloseModal}
+        />
+      )}
     </>
   );
 };

@@ -10,6 +10,7 @@ import { Story, StoryStatus } from '@features/stories/types';
 import { useTranslation } from 'react-i18next';
 import { useIsDefaultLanguageChoosen } from '@features/stories/hooks';
 import { useGroupPublish } from '@features/groups/hooks';
+import { GroupsType } from '@features/groups';
 import { StoryCardMessage } from '@features/stories/components';
 import { Icon } from '@components';
 import AddStory from '../AddStory/AddStory';
@@ -21,6 +22,7 @@ import { StoryRenderingFallback } from '../../components/StoryRenderingFallback/
 const b = block('DashboardStories');
 
 type PropsType = {
+  type: GroupsType;
   isLoading?: boolean;
 };
 
@@ -30,10 +32,10 @@ const MOCK_STYLE = {
   borderRadius: 12
 };
 
-export const DashboardStories: React.FunctionComponent<PropsType> = ({ isLoading }) => {
+export const DashboardStories: React.FC<PropsType> = ({ isLoading, type }) => {
   const { appId, groupId } = useParams<{ appId: string; groupId: string }>();
 
-  useGroupPublish(appId, groupId);
+  useGroupPublish(appId, groupId, type);
 
   const dispatch = useAppDispatch();
   const app = useSelector((store: RootState) => store.appManager);
@@ -97,7 +99,7 @@ export const DashboardStories: React.FunctionComponent<PropsType> = ({ isLoading
       <div className={b('storyItem')}>
         <div className={b('story', { add: onDefaultLocale })}>
           {onDefaultLocale ? (
-            <AddStory />
+            <AddStory type={type} />
           ) : (
             <StoryCardMessage text={t('editor.noCreateStories')} theme="light" />
           )}
@@ -120,7 +122,7 @@ export const DashboardStories: React.FunctionComponent<PropsType> = ({ isLoading
                     <Link
                       className={b('btn')}
                       to={{
-                        pathname: `/editor/${appId}/${groupId}`,
+                        pathname: `/editor/${appId}/${type}/${groupId}`,
                         state: { story: story.id }
                       }}
                     >

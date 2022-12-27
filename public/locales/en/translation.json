@@ -74,6 +74,16 @@
                 "cancel": "Cancel",
                 "delete": "Delete app"
             },
+            "deleteGroup": {
+                "title": "Delete",
+                "cancel": "Cancel",
+                "delete": "Delete group"
+            },
+            "deleteOnboarding": {
+                "title": "Delete",
+                "cancel": "Cancel",
+                "delete": "Delete onboarding"
+            },
             "addNewApp": {
                 "title": "Add your app",
                 "appName": "App Name",
@@ -85,6 +95,12 @@
                 "groupName": "Group name",
                 "groupNamePlaceholder": "Enter group name",
                 "addBtn": "Add group"
+            },
+            "addNewOnboarding": {
+                "title": "Add new onboarding",
+                "onboardingName": "Onboarding name",
+                "onboardingNamePlaceholder": "Enter onboarding name",
+                "addBtn": "Add onboarding"
             }
         },
         "stories": {
@@ -104,6 +120,8 @@
             "uploadImage": "Upload image"
         },
         "groups": {
+            "identificator": "Identificator",
+            "identificatorDesc": "Use this ID to show group",
             "title": "Group Settings",
             "groupName": "Group Name",
             "displayPeriod": "Display period",
@@ -112,6 +130,20 @@
             "dateDesc": "Your story group will be live starting from the Start Date. If you wish to give a due date for your group, you can give an End Date.",
             "publishedGroup": "Published group",
             "deleteGroup": "Delete group"
+        },
+        "onboardings": {
+            "identificator": "Identificator",
+            "identificatorDesc": "Use this ID to show onboarding",
+            "title": "Onboarding Settings",
+            "groupName": "Onboarding Name",
+            "displayPeriod": "Display period",
+            "startDate": "Start date",
+            "endDate": "End date",
+            "dateDesc": "Your onboarding will be live starting from the Start Date. If you wish to give a due date for your group, you can give an End Date.",
+            "hideProgressBar": "Hide progress bar",
+            "prohibitClose": "Prohibit close",
+            "addToStories": "Add to Stories",
+            "deleteGroup": "Delete onboarding"
         },
         "apps": {
             "nav": {

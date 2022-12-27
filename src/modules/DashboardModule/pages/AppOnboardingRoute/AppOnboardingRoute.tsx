@@ -1,13 +1,13 @@
 import React, { useEffect, useState } from 'react';
 import block from 'bem-cn';
-import { fetchGroups, GroupsLine, groupsSlice, LocaleSelector } from '@features';
+import { fetchOnboardings, GroupsLine, groupsSlice, GroupsType, LocaleSelector } from '@features';
 import { useTranslation } from 'react-i18next';
 import { useHistory, useParams } from 'react-router-dom';
 import { useGroup } from '@features/groups/hooks';
 import { RootState, useAppDispatch } from '@store';
 import { useSelector } from 'react-redux';
 import { Tabs, TabType } from '@components';
-import { SettingsTab, StoriesTab } from '../../components';
+import { GroupStoriesTab, OnboardingSettingsTab } from '../../components';
 
 import './AppOnboardingRoute.scss';
 
@@ -18,7 +18,7 @@ export const AppOnboardingRoute: React.FC = () => {
 
   const groupsList = useSelector((store: RootState) => store.onboardings);
 
-  const storiesGroup = useGroup(groupId);
+  const storiesGroup = useGroup(groupId, GroupsType.ONBOARDING);
   const dispatch = useAppDispatch();
   const history = useHistory();
 
@@ -28,12 +28,15 @@ export const AppOnboardingRoute: React.FC = () => {
     {
       id: 'stories',
       title: t('dashboard.stories.title'),
-      component: StoriesTab
+      component: GroupStoriesTab,
+      props: {
+        type: GroupsType.ONBOARDING
+      }
     },
     {
       id: 'settings',
-      title: t('dashboard.groups.title'),
-      component: SettingsTab
+      title: t('dashboard.onboardings.title'),
+      component: OnboardingSettingsTab
     }
   ];
 
@@ -51,7 +54,7 @@ export const AppOnboardingRoute: React.FC = () => {
     }`;
 
   const handleGroupsLoad = (id: string) => {
-    dispatch(fetchGroups({ appId: id }));
+    dispatch(fetchOnboardings({ appId: id }));
   };
 
   const handleGroupSelect = (id: string) => {
@@ -68,7 +71,7 @@ export const AppOnboardingRoute: React.FC = () => {
           groups={groupsList.onboardings}
           loadStatus={groupsList.status}
           redirectLink={dashboardRiderectLink}
-          type="onboardings"
+          type={GroupsType.ONBOARDING}
           onLoad={handleGroupsLoad}
           onSelect={handleGroupSelect}
         />

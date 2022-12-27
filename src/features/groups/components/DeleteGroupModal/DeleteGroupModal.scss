@@ -5,6 +5,13 @@
     border-radius: 50%;
     object-fit: cover;
     margin: 0 auto;
+
+
+    &_squared {
+      border-radius: 12px;
+      border: 2px solid #FD19CC;
+      padding: 2px;
+    }
   }
 
   &__title {

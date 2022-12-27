@@ -5,7 +5,7 @@ import { useHistory, useParams } from 'react-router-dom';
 import { RootState, useAppDispatch } from '@store';
 import { API } from '@services';
 import { DateTime } from 'luxon';
-import { informSlice, KB_IN_MB, MAX_FILE_SIZE_KB, MAX_FILE_SIZE_MB } from '@features';
+import { GroupsType, informSlice, KB_IN_MB, MAX_FILE_SIZE_KB, MAX_FILE_SIZE_MB } from '@features';
 import { BackgroundBlob } from '@features/stories/types';
 import { nanoid } from 'nanoid';
 import { onUploadProgress } from '@features/inform/utils';
@@ -17,10 +17,11 @@ import './AddStory.scss';
 const b = block('AddStory');
 
 interface Props {
-  editorVariant?: boolean;
+  type: GroupsType;
+  isEditorMode?: boolean;
 }
 
-const AddStory: React.FC<Props> = (props) => {
+const AddStory: React.FC<Props> = ({ isEditorMode, type }) => {
   const history = useHistory();
   const state = useSelector((store: RootState) => store.stories);
   const { appId, groupId } = useParams<{ appId: string; groupId: string }>();
@@ -41,14 +42,18 @@ const AddStory: React.FC<Props> = (props) => {
           widgets: [],
           createdAt: DateTime.now().toSQL(),
           position: Object.values(state.stories).length + 1,
-          background: { type: 'color', value: '#ffffff' }
+          background: {
+            type: 'color',
+            value: '#ffffff',
+            isFilled: type === GroupsType.ONBOARDING
+          }
         }
       })
     );
   };
 
   const handleCreateStoryFromDashboard = () => {
-    if (!props.editorVariant) {
+    if (!isEditorMode) {
       dispatch(
         fetchCreateStory({
           appId,
@@ -58,14 +63,17 @@ const AddStory: React.FC<Props> = (props) => {
             widgets: [],
             type: 'new',
             createdAt: DateTime.now().toSQL(),
-            // status: StoryStatus.DRAFT,
             position: Object.values(state.stories).length + 1,
-            background: { type: 'color', value: '#ffffff' }
+            background: {
+              type: 'color',
+              value: '#ffffff',
+              isFilled: type === GroupsType.ONBOARDING
+            }
           }
         })
       ).then(() => {
         history.push({
-          pathname: `/editor/${appId}/${groupId}`
+          pathname: `/editor/${appId}/${type}/${groupId}`
         });
       });
     }
@@ -142,11 +150,11 @@ const AddStory: React.FC<Props> = (props) => {
   return (
     <>
       <button
-        className={b({ editorVariant: props.editorVariant })}
+        className={b({ editorVariant: isEditorMode })}
         onClick={handleCreateStoryFromDashboard}
       >
         <div className={b('circle')}>
-          {props.editorVariant ? (
+          {isEditorMode ? (
             <Icon className={b('plus-icon').toString()} name="add" variant="editor" />
           ) : (
             <Icon className={b('plus-icon').toString()} name="add-large" variant="editor" />

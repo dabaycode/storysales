@@ -38,6 +38,10 @@
       border-color: transparent !important;
       background-color: $pink !important;
     }
+
+    .custom-control-input:disabled ~ .custom-control-label::before  {
+      background-color: $lignt-grey !important;
+    }
     
 
     .custom-control-input {

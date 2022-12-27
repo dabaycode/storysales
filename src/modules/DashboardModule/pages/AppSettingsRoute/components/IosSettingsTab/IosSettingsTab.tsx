@@ -13,7 +13,7 @@ interface FormProps {
 }
 
 const b = block('AppSettingsTab');
-const s = block('SettingsTab');
+const s = block('GroupSettingsTab');
 
 export const IosSettingsTab = () => {
   const initialFormData = {

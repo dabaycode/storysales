@@ -98,6 +98,7 @@ export const API = {
       appId: string;
       name: string;
       image: string;
+      type: 'group' | 'onboarding';
       fileId?: string;
       startTime?: string;
       endTime?: string;
@@ -106,6 +107,7 @@ export const API = {
       const reqParams = {
         app_id: params.appId,
         title: {},
+        type: params.type,
         file_id: params.fileId || '',
         image_url: {},
         start_time: params.startTime ? `${params.startTime}` : '',
@@ -135,7 +137,9 @@ export const API = {
         file_id: params.fileId ?? '',
         start_time: params.startTime ? `${params.startTime}` : '',
         end_time: params.endTime ? `${params.endTime}` : '',
-        active: params.active
+        active: params.active,
+        type: params.type,
+        settings: params.settings
       };
 
       return axios({

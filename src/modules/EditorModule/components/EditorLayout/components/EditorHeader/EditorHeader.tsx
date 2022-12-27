@@ -3,7 +3,7 @@ import { useHistory, useParams } from 'react-router-dom';
 import { useSelector } from 'react-redux';
 import block from 'bem-cn';
 import { RootState, useAppDispatch } from '@store';
-import { GroupSelector, LocaleSelector, groupsSlice } from '@features';
+import { GroupSelector, LocaleSelector, groupsSlice, GroupsType } from '@features';
 import { CustomGroupControl } from '@storysdk/react';
 import { useTranslation } from 'react-i18next';
 import HeaderButton from './_components/HeaderButton/HeaderButton';
@@ -13,16 +13,26 @@ import '@storysdk/react/dist/bundle.css';
 
 const b = block('EditorHeader');
 
-export const EditorHeader = memo(() => {
+export const EditorHeader: React.FC = memo(() => {
   const history = useHistory();
-  const { appId, groupId } = useParams<{ appId: string; groupId: string }>();
+  const { appId, groupId, type } = useParams<{
+    appId: string;
+    groupId: string;
+    type: GroupsType;
+  }>();
   const dispatch = useAppDispatch();
   const stories = useSelector((store: RootState) => store.stories.stories);
   const selectedStoryId = useSelector((store: RootState) => store.stories.editor.selectedStoryId);
   const groups = useSelector((store: RootState) => store.groups.groups);
-  const currentGroup = groups.find((group) => group.id === groupId);
+  const onboardings = useSelector((store: RootState) => store.onboardings.onboardings);
+  const groupsList = type === GroupsType.GROUPS ? groups : onboardings;
+  const currentGroup = groupsList.find((group) => group.id === groupId);
   const [isPreviewOpen, setIsPreviewOpen] = useState<boolean>(false);
-  const dashboardURL = useMemo(() => `/dashboard/${appId}/stories/${groupId}`, [appId, groupId]);
+  const dashboardURL = useMemo(
+    () =>
+      `/dashboard/${appId}/${type === GroupsType.GROUPS ? 'stories' : 'onboardings'}/${groupId}`,
+    [appId, groupId]
+  );
   const currentLocale = useSelector((store: RootState) => store.appManager.currentLocale);
 
   const { t } = useTranslation();
@@ -33,7 +43,7 @@ export const EditorHeader = memo(() => {
 
   const handleSelectGroup = useCallback(
     (newGroupId: string) => {
-      history.push(`/editor/${appId}/${newGroupId}`);
+      history.push(`/editor/${appId}/${type}/${newGroupId}`);
       dispatch(groupsSlice.actions.select(newGroupId));
     },
     [appId]

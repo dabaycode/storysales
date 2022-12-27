@@ -8,10 +8,12 @@ interface Props {
   className?: string;
   onToggle(): void;
   isChecked: boolean;
+  isDisabled?: boolean;
 }
 
 export const SwitchGroup: React.FunctionComponent<Props> = ({
   label,
+  isDisabled,
   className,
   onToggle,
   isChecked
@@ -21,7 +23,7 @@ export const SwitchGroup: React.FunctionComponent<Props> = ({
   return (
     <div className={`${b()} ${className}`}>
       <span className={b('label')}>{label}</span>
-      <SwitchControl isChecked={isChecked} onToggle={onToggle} />
+      <SwitchControl isChecked={isChecked} isDisabled={isDisabled} onToggle={onToggle} />
     </div>
   );
 };

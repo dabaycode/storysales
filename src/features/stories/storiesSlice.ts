@@ -174,9 +174,27 @@ export const storiesSlice = createSlice({
     },
     setBackground(state, action: PayloadAction<{ id: string; background: BackgroundType }>) {
       state.stories[action.payload.id].background = action.payload.background;
+
+      state.editor.changedObjects = [
+        ...state.editor.changedObjects,
+        {
+          id: nanoid(),
+          storyId: action.payload.id,
+          saveStatus: SaveStatus.NOT_SAVED
+        }
+      ];
     },
     setBackgroundFilled(state, action: PayloadAction<{ id: string; isFilled: boolean }>) {
       state.stories[action.payload.id].background.isFilled = action.payload.isFilled;
+
+      state.editor.changedObjects = [
+        ...state.editor.changedObjects,
+        {
+          id: nanoid(),
+          storyId: action.payload.id,
+          saveStatus: SaveStatus.NOT_SAVED
+        }
+      ];
     },
     updateWidgetsBuffer(state, action: PayloadAction<any>) {
       state.editor.widgetsBuffer = action.payload;

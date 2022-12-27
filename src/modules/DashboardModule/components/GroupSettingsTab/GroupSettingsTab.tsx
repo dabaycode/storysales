@@ -1,9 +1,9 @@
 import React, { useState, useEffect } from 'react';
 import block from 'bem-cn';
-import './SettingsTab.scss';
+import './GroupSettingsTab.scss';
 import { useSelector } from 'react-redux';
 import { useHistory, useParams } from 'react-router-dom';
-import { DeleteGroupModal } from '@features/groups/containers/DeleteGroupModal/DeleteGroupModal';
+import { DeleteGroupModal } from '@features/groups/components/DeleteGroupModal/DeleteGroupModal';
 import {
   CropProps,
   fetchUpdateGroup,
@@ -11,7 +11,8 @@ import {
   KB_IN_MB,
   informSlice,
   MAX_GROUP_AVATAR_SIZE_KB,
-  MAX_GROUP_AVATAR_SIZE_MB
+  MAX_GROUP_AVATAR_SIZE_MB,
+  GroupsType
 } from '@features';
 import { DateTime } from 'luxon';
 import { RootState, useAppDispatch } from '@store';
@@ -34,9 +35,9 @@ interface FormProps {
   image: string | null;
 }
 
-const b = block('SettingsTab');
+const b = block('GroupSettingsTab');
 
-export const SettingsTab: React.FunctionComponent = () => {
+export const GroupSettingsTab: React.FC = () => {
   const initialCroppedState = {
     dataUrl: null,
     blob: null
@@ -59,7 +60,7 @@ export const SettingsTab: React.FunctionComponent = () => {
   const imageFiles = React.useRef<File[] | null>(null);
   const appState = useSelector((state: RootState) => state);
   const { groupId } = useParams<{ groupId: string }>();
-  const storiesGroup = useGroup(groupId);
+  const storiesGroup = useGroup(groupId, GroupsType.GROUPS);
   const app = appState.appManager;
   const { t } = useTranslation();
 
@@ -114,10 +115,10 @@ export const SettingsTab: React.FunctionComponent = () => {
     setFormData((prevState) => ({ ...prevState, isActive: !prevState.isActive }));
   };
 
-  const handleChangeDate = ({ value }: any, type: string) => {
+  const handleChangeDate = ({ value }: any, dateType: string) => {
     const time = value ? DateTime.fromSeconds(value).toMillis() : null;
 
-    switch (type) {
+    switch (dateType) {
       case 'startDate':
         setFormData((prevState) => ({ ...prevState, startDate: time }));
         break;
@@ -188,7 +189,7 @@ export const SettingsTab: React.FunctionComponent = () => {
               <FreshInput
                 fieldName="name"
                 invalid={!formData.name}
-                placeholder={t('dashboard.groups.groupName')}
+                placeholder={t(`dashboard.groups.groupName`)}
                 type="text"
                 value={formData.name as string}
                 onChange={handleChangeName}

@@ -1,6 +1,6 @@
 import { createAsyncThunk, createSlice, PayloadAction } from '@reduxjs/toolkit';
 import { API } from '@services';
-import { informSlice, StoriesGroup } from '@features';
+import { GroupsType, informSlice, StoriesGroup } from '@features';
 import i18n from '../../i18n/i18n';
 
 interface State {
@@ -86,6 +86,7 @@ export const fetchCreateOnboarding = createAsyncThunk(
     const { data } = await API.groups.create({
       appId: params.appId,
       image: imageUrl,
+      type: 'onboarding',
       fileId,
       name: params.name,
       startTime: params.startTime,
@@ -101,6 +102,7 @@ export const fetchCreateOnboarding = createAsyncThunk(
           fileId: data.data.file_id,
           startDate: data.data.start_time,
           endDate: data.data.end_time,
+          type: data.data.type,
           active: false,
           groupData: {
             title: data.data.title,
@@ -136,8 +138,8 @@ export const fetchDeleteOnboarding = createAsyncThunk(
   }
 );
 
-export const fetchChangeOnboardingActivity = createAsyncThunk(
-  'onboardings/fetchChangeOnboardingActivity',
+export const fetchChangeOnboardingPublishStatus = createAsyncThunk(
+  'onboardings/fetchChangeOnboardingPublishStatus',
   async (params: { groupId: string; appId: string; active: boolean }, { dispatch, getState }) => {
     const state = getState() as any;
     const currentLocale = state.appManager.currentLocale;
@@ -148,6 +150,7 @@ export const fetchChangeOnboardingActivity = createAsyncThunk(
     if (currentGroup) {
       const reqParams = { ...currentGroup, active: params.active };
 
+      reqParams.type = 'onboarding';
       reqParams.title = currentGroup.groupData.title;
       reqParams.image = currentGroup.groupData.image;
       reqParams.groupId = currentGroup.id;
@@ -166,6 +169,7 @@ export const fetchChangeOnboardingActivity = createAsyncThunk(
             startDate: data.data.start_time,
             endDate: data.data.end_time,
             active: data.data.active,
+            type: data.data.type,
             groupData: {
               title: data.data.title,
               image: data.data.image_url
@@ -189,7 +193,7 @@ export const fetchUpdateOnboarding = createAsyncThunk(
   async (params: any, { dispatch, getState }) => {
     const state = getState() as any;
     const currentLocale = state.appManager.currentLocale;
-    const currentGroup = state.groups.groups.find(
+    const currentGroup = state.onboardings.onboardings.find(
       (item: StoriesGroup) => item.id === params.groupId
     );
 
@@ -215,6 +219,8 @@ export const fetchUpdateOnboarding = createAsyncThunk(
         reqParams.image = currentGroup.groupData.image;
       }
 
+      reqParams.type = 'onboarding';
+
       const { data } = await API.groups.update(reqParams);
 
       if (data.data && !data.error) {
@@ -226,6 +232,8 @@ export const fetchUpdateOnboarding = createAsyncThunk(
             startDate: data.data.start_time,
             endDate: data.data.end_time,
             active: data.data.active,
+            type: data.data.type,
+            settings: data.data.settings,
             groupData: {
               title: data.data.title,
               image: data.data.image_url
@@ -265,18 +273,21 @@ export const fetchOnboardings = createAsyncThunk(
       dispatch(
         onboardingsSlice.actions.init({
           appId: params.appId,
-          groups: data.data.map((group: any) => ({
-            id: group.id,
-            title: group.title[currentLocale],
-            image: group.image_url[currentLocale],
-            active: group.active,
-            startDate: group.start_time,
-            endDate: group.end_time,
-            groupData: {
-              title: group.title,
-              image: group.image_url
-            }
-          }))
+          groups: data.data
+            .filter((item: any) => item.type === 'onboarding')
+            .map((group: any) => ({
+              id: group.id,
+              title: group.title[currentLocale],
+              image: group.image_url[currentLocale],
+              active: group.active,
+              startDate: group.start_time,
+              endDate: group.end_time,
+              settings: group.settings,
+              groupData: {
+                title: group.title,
+                image: group.image_url
+              }
+            }))
         })
       );
     }
