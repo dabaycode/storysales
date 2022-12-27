@@ -9,11 +9,23 @@ interface Props {
   size: 'lg' | 'sm';
   isSquared?: boolean;
   current?: boolean;
+  onMouseEnter?: () => void;
+  onMouseLeave?: () => void;
 }
 
-export const GroupAvatar: React.FunctionComponent<Props> = ({
+export const GroupAvatar: React.FC<Props> = ({
   image,
   size,
   current,
-  isSquared
-}) => <img alt="" className={b({ size, current, squared: isSquared })} src={image} />;
+  isSquared,
+  onMouseEnter,
+  onMouseLeave
+}) => (
+  <img
+    alt=""
+    className={b({ size, current, squared: isSquared })}
+    src={image}
+    onMouseEnter={onMouseEnter}
+    onMouseLeave={onMouseLeave}
+  />
+);
