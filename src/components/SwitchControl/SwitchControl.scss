@@ -29,6 +29,12 @@
       }
     }
 
+    &_disabled {
+      .custom-control-label {
+        cursor: auto !important;
+      }
+    }
+
     .custom-control-input ~ .custom-control-label::before {
       box-shadow: none !important;
     }
