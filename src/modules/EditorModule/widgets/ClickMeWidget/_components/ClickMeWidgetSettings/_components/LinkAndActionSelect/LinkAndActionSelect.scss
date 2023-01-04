@@ -1,0 +1,23 @@
+.LinkAndActionSelect {
+  &__select {
+    margin-bottom: 8px;
+  }
+
+  &__selectTitle {
+    color: #A49BA4;
+  }
+
+  &__iconUrl {
+    width: 18px;
+    height: 18px;
+    fill: #A49BA4;
+    margin-right: 8px;
+  }
+
+  &__iconStory {
+    width: 18px;
+    height: 18px;
+    stroke: #A49BA4;
+    margin-right: 8px;
+  }
+}

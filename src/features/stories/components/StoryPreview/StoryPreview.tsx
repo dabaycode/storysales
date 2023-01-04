@@ -10,14 +10,15 @@ import { renderWidgetControl } from '../../utils';
 
 const b = block('StoryPreview');
 
-interface Props {
+interface StoryPreviewProps {
   story: Story;
+  scaleIndex?: number;
   dashboardVariant?: boolean;
   className?: string;
 }
 
-const StoryPreview: React.FC<Props> = memo((props) => {
-  const { story, dashboardVariant, className } = props;
+export const StoryPreview: React.FC<StoryPreviewProps> = memo((props) => {
+  const { story, dashboardVariant, className, scaleIndex } = props;
   const [isVideoLoading, setVideoLoading] = useState(false);
 
   useEffect(() => {
@@ -32,14 +33,14 @@ const StoryPreview: React.FC<Props> = memo((props) => {
     <div
       className={`${b({
         dashboardVariant
-      })} ${className || ''}`}
+      })} ${className ?? ''}`}
       style={{
         background: renderBackgroundStyles(story.background),
-        transform: !dashboardVariant ? `scale(${scale})` : undefined,
+        transform: !dashboardVariant ? `scale(${scaleIndex ?? scale})` : undefined,
         transformOrigin: scale > 1 && !dashboardVariant ? 'left' : 'top left'
       }}
     >
-      {story.widgets.map((widget, index) => {
+      {story.widgets.map((widget) => {
         const positionLimits = getWidgetPositionLimits(widget.content.type);
 
         return (
@@ -71,5 +72,3 @@ const StoryPreview: React.FC<Props> = memo((props) => {
     </div>
   );
 });
-
-export default StoryPreview;

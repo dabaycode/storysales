@@ -5,7 +5,6 @@ import { SwitchButton, Input } from '@components';
 import { SettingsBox } from '../../../_components/BoxContainerWidgetSettings';
 import {
   CenterAlignIcon,
-  ColorPicker,
   ColorPickerChangeParamsType,
   DropIcon,
   LeftAlignIcon,

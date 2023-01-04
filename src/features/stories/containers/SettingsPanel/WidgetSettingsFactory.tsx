@@ -219,7 +219,7 @@ const WidgetSettingsFactory: React.FC = memo(() => {
     return <StoryTools />;
   }
 
-  const handleChangeParams = (params: any) => {
+  const handleChangeParams = (params: any, stopSaveImage?: boolean) => {
     dispatch(
       storiesSlice.actions.updateStoryWidget({
         widgetId: selectedStoryWidget.id,
@@ -230,7 +230,7 @@ const WidgetSettingsFactory: React.FC = memo(() => {
             params
           }
         },
-        needToSaveImage: WidgetsToImage.includes(selectedStoryWidget.content.type)
+        needToSaveImage: !stopSaveImage && WidgetsToImage.includes(selectedStoryWidget.content.type)
       })
     );
   };
