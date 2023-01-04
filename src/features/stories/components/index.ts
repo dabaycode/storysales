@@ -3,3 +3,4 @@ export * from './StoryRenderingFallback/StoryRenderingFallback';
 export * from './StoryVideoBackground/StoryVideoBackground';
 export * from './StoryCardMessage/StoryCardMessage';
 export * from './StoryHiddenMessage/StoryHiddenMessage';
+export * from './StoryPreview';

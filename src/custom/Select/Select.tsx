@@ -1,5 +1,4 @@
-import React, { useMemo, useContext } from 'react';
-// import cn from 'classnames';
+import React, { useMemo } from 'react';
 import { Drop } from '@custom';
 import { SelectButton, SelectDropdown } from './_components';
 import { SelectOptionType } from './_types';
@@ -16,8 +15,6 @@ type PropsType = {
   options: Array<SelectOptionType | string>;
   onChange: (params: any) => void;
 };
-
-// const CLASS_NAME = 'Select';
 
 export const Select = ({
   selected = { id: '', label: '' },

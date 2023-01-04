@@ -7,11 +7,11 @@ import { useSelector } from 'react-redux';
 import {
   storiesAnalyticsGroupSlice,
   fetchAnalyticsStoriesGroup,
-  fetchAnalyticsStory
+  fetchAnalyticsStory,
+  StoryPreview
 } from '@features';
 import { ErrorBoundary } from 'react-error-boundary';
 import { StoryRenderingFallback } from '@features/stories/components/StoryRenderingFallback/StoryRenderingFallback';
-import StoryPreview from '@features/stories/components/StoryPreview/StoryPreview';
 import { StoryAnalitycsModal } from '@features/storiesAnalyticsFeature/containers/StoryAnalitycsModal/StoryAnalitycsModal';
 import Skeleton from 'react-loading-skeleton';
 import { DateTime } from 'luxon';

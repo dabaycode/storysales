@@ -11,7 +11,9 @@ export interface ClickMeWidgetParamsType {
   color: BorderType;
   text: string;
   icon: MaterialIconValueType;
-  url: string;
+  url?: string;
+  actionType: 'link' | 'story';
+  storyId?: string;
   borderRadius: number;
   backgroundColor: BackgroundType;
   hasBorder: boolean;

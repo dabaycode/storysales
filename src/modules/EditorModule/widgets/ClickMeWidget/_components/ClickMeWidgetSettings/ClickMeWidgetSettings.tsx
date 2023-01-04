@@ -1,4 +1,4 @@
-import React, { useCallback, useMemo } from 'react';
+import React, { useCallback, useMemo, useState } from 'react';
 import {
   SettingsBox,
   ColorPicker,
@@ -20,15 +20,18 @@ import {
   WidgetPositionLimitsType,
   getAlignHorizontalPosition,
   getAlignVerticalPosition,
-  STORY_POSITION
+  STORY_POSITION,
+  GroupsType
 } from '@features';
 import { FONT_STYLES, FONT_SIZE_LIMITS } from '@features/stories/editorSettings/constants';
 import { getChangedOpacityColor, getOpacityFromColor } from '@modules/EditorModule/utils';
 import { SettingsFontSelector } from '@features/stories/editorSettings/components/SettingsFontSelector/SettingsFontSelector';
 import { useTranslation } from 'react-i18next';
+import { useParams } from 'react-router-dom';
 import { Icon, IconResize } from '@components';
 import { ClickMeWidgetParamsType } from '../../_types';
 import './ClickMeWidgetSettings.scss';
+import { LinkAndActionSelect } from './_components/LinkAndActionSelect';
 
 export interface ClickMeWidgetSettingsProps {
   id: string;
@@ -36,8 +39,8 @@ export interface ClickMeWidgetSettingsProps {
   params: ClickMeWidgetParamsType;
   position: WidgetPositionType;
   positionLimits: WidgetPositionLimitsType;
-  onChangePosition(params: WidgetPositionType, stopSave?: boolean): void;
-  onChange(params: ClickMeWidgetParamsType): void;
+  onChangePosition(params: WidgetPositionType, stopSaveImage?: boolean): void;
+  onChange(params: ClickMeWidgetParamsType, stopSaveImage?: boolean): void;
   onChangeKeepRatio(isKeeping: boolean): void;
 }
 
@@ -53,6 +56,7 @@ export const ClickMeWidgetSettings = React.memo((props: ClickMeWidgetSettingsPro
   } = props;
 
   const { t } = useTranslation();
+  const { type } = useParams<{ type: GroupsType }>();
 
   const handleChangeIcon = useCallback(() => {
     onChange({ ...params, hasIcon: !params.hasIcon });
@@ -61,6 +65,14 @@ export const ClickMeWidgetSettings = React.memo((props: ClickMeWidgetSettingsPro
   const handleChangeBorder = useCallback(() => {
     onChange({ ...params, hasBorder: !params.hasBorder });
   }, [params, onChange]);
+
+  const handleChangeLink = (value: string) => {
+    onChange({ ...params, actionType: 'link', url: value }, true);
+  };
+
+  const handleChangeStoryId = (value: string) => {
+    onChange({ ...params, actionType: 'story', storyId: value }, true);
+  };
 
   const handleChange = (field: string) => (value: any) => {
     onChange({
@@ -315,13 +327,12 @@ export const ClickMeWidgetSettings = React.memo((props: ClickMeWidgetSettingsPro
         {/* <MaterialIconsPicker value={params.icon} onChange={handleChange('icon')} /> */}
       </SettingsBox.SwitchableGroup>
 
-      <SettingsBox.Group title={t('editor.link')}>
-        <SettingsInputText
-          icon="url"
-          name="url"
-          placeholder={t('editor.swipeUpPlaceholder')}
-          value={params.url}
-          onChange={(fieldName, value) => handleChange(fieldName)(value)}
+      <SettingsBox.Group title={t('editor.linkAndAction')}>
+        <LinkAndActionSelect
+          isActionFrist={type === GroupsType.ONBOARDING}
+          params={params}
+          onChangeLink={handleChangeLink}
+          onChangeStoryId={handleChangeStoryId}
         />
       </SettingsBox.Group>
     </>

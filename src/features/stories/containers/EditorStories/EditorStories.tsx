@@ -7,7 +7,7 @@ import { RootState, useAppDispatch } from '@store';
 import { useParams } from 'react-router-dom';
 import SimpleBar from 'simplebar-react';
 import { useTranslation } from 'react-i18next';
-import { StoryCardMessage, StoryHiddenMessage } from '@features/stories/components';
+import { StoryCardMessage, StoryHiddenMessage, StoryPreview } from '@features/stories/components';
 import { useFetchStories, useIsDefaultLanguageChoosen } from '@features/stories/hooks';
 import { checkIsNotInput, getReducedValue, GroupsType } from '@features';
 import { SaveStatus, Story } from '@features/stories/types';
@@ -15,7 +15,6 @@ import { useCardSize, useDebounce } from '@hooks';
 import { StoryRenderingFallback } from '../../components/StoryRenderingFallback/StoryRenderingFallback';
 import { fetchSaveStory, fetchSaveWidgetImage, storiesSlice } from '../../storiesSlice';
 import AddStory from '../AddStory/AddStory';
-import StoryPreview from '../../components/StoryPreview/StoryPreview';
 import './EditorStories.scss';
 import { StoryEditor } from '../StoryEditor';
 

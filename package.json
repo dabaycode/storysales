@@ -75,6 +75,7 @@
     "react-hook-form": "^7.12.1",
     "react-i18next": "^11.16.9",
     "react-id-swiper": "4.0.0",
+    "react-indiana-drag-scroll": "^2.2.0",
     "react-keyboard-event-handler": "^1.5.4",
     "react-loading-skeleton": "^3.0.2",
     "react-moveable": "^0.42.1",

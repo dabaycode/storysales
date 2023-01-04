@@ -1,0 +1,29 @@
+@import 'src/variables.scss';
+
+.SettingsStoriesPreview {
+  &__stories {
+    padding: 8px;
+    border-radius: 8px;
+    background-color: map-get($theme-colors, 'black');
+  }
+
+  &__storiesContainer {
+     display: flex;
+  }
+
+  &__card {
+    width: 44px;
+    height: 78px;
+    margin-right: 8px;
+    border-radius: 4px;
+    overflow: hidden;
+    flex-shrink: 0;
+    transition: 0.3s all ease-in-out;
+    border: 1px solid transparent;
+
+    &:hover {
+      border: 1px solid #FD19CC;
+      cursor: pointer;
+    }
+  }
+}

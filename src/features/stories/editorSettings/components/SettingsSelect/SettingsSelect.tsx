@@ -6,14 +6,26 @@ import { useVisible } from '@hooks';
 
 const b = block('SettingsSelect');
 
-interface Props {
+interface SettingsSelectProps {
   value: any;
+  leftTitleChildren?: React.ReactNode;
+  displayValue?: string;
   options: Array<{ value: any; title: string }>;
+  className?: string;
+  titleClassName?: string;
   onChange(value: string | number): void;
 }
 
-export const SettingsSelect: React.FC<Props> = (props) => {
-  const { onChange, options, value } = props;
+export const SettingsSelect: React.FC<SettingsSelectProps> = (props) => {
+  const {
+    options,
+    value,
+    leftTitleChildren,
+    titleClassName,
+    displayValue,
+    className,
+    onChange
+  } = props;
 
   const { ref, isVisible, setIsVisible } = useVisible(false);
 
@@ -31,9 +43,11 @@ export const SettingsSelect: React.FC<Props> = (props) => {
   )?.title;
 
   return (
-    <div className={b()}>
+    <div className={`${b()} ${className ?? ''}`}>
       <button className={b('btn')} onClick={handleToggle}>
-        <span className={b('title')}>{`${selectedTitle}`}</span>
+        {leftTitleChildren}
+        <span className={`${b('title')} ${titleClassName ?? ''}`}>{`${displayValue ?? selectedTitle
+          }`}</span>
         <Icon className={b('chevron').toString()} name="chevron-down-fresh" variant="icons" />
       </button>
       <div className={b('menu', { open: isVisible })} ref={ref}>

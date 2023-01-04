@@ -49,6 +49,8 @@ class StoryWidgetFactory {
     borderColor: { type: 'color', value: '#ffffff' },
     hasBorder: false,
     url: '',
+    storyId: '',
+    actionType: 'link',
     icon: {
       name: 'ShareLineIcon'
     }

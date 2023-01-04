@@ -154,6 +154,7 @@ export const EditorWidgetsTab = () => {
         <ClickMeWidgetControl
           params={{
             text: t('editor.widgets.clickMe'),
+            actionType: 'link',
             fontFamily: 'Roboto',
             fontSize: 16,
             iconSize: 18,

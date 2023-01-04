@@ -8,3 +8,4 @@ export * from './SettingsInputText/SettingsInputText';
 export * from './SettingsSlider/SettingsSlider';
 export * from './SettingsTextAlign/SettingsTextAlign';
 export * from './SettingsAlign';
+export * from './SettingsStoriesPreview';
