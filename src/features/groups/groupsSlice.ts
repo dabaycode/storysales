@@ -191,8 +191,6 @@ export const fetchChangeGroupPublishStatus = createAsyncThunk(
 export const fetchUpdateGroup = createAsyncThunk(
   'groups/fetchUpdateGroup',
   async (params: any, { dispatch, getState }) => {
-    console.log(params);
-
     const state = getState() as any;
     const currentLocale = state.appManager.currentLocale;
     const currentGroup = state.groups.groups.find(

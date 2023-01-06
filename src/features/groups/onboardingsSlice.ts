@@ -1,6 +1,6 @@
 import { createAsyncThunk, createSlice, PayloadAction } from '@reduxjs/toolkit';
 import { API } from '@services';
-import { GroupsType, informSlice, StoriesGroup } from '@features';
+import { informSlice, StoriesGroup } from '@features';
 import i18n from '../../i18n/i18n';
 
 interface State {
@@ -71,7 +71,7 @@ export const fetchCreateOnboarding = createAsyncThunk(
     const languages = state.appManager.locales;
     const currentLocale = state.appManager.currentLocale;
 
-    let imageUrl = `${process.env.REACT_APP_SITE_URL}/images/group-default.jpg`;
+    let imageUrl = `${process.env.REACT_APP_SITE_URL}/images/onboarding-default.svg`;
     let fileId;
 
     if (params.image) {

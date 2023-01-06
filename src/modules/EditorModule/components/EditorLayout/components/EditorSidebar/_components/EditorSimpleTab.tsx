@@ -37,7 +37,9 @@ export const EditorSimpleTab = () => {
   };
 
   const createText = (e: React.MouseEvent<HTMLButtonElement>) => {
-    const content = appSettings?.defaultWidgetsContent[StoryObjectType.TEXT];
+    const content = appSettings?.defaultWidgetsContent
+      ? appSettings.defaultWidgetsContent[StoryObjectType.TEXT]
+      : undefined;
 
     const textParams = storyWidgetFactory.makeWithPosition(
       StoryObjectType.TEXT,

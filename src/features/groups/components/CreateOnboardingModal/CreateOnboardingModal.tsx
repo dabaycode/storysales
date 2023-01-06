@@ -62,7 +62,7 @@ export const CreateOnboardingModal: React.FC<Props> = (props) => {
         fetchCreateOnboarding({
           appId,
           name: groupForm.name,
-          image: currentImage.blob,
+          image: null,
           startTime: DateTime.now().set({ hour: 0, minute: 0 }).toMillis().toString()
         })
       );
