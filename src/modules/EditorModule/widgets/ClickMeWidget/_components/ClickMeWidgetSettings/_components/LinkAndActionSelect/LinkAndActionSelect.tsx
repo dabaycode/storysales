@@ -50,13 +50,19 @@ export const LinkAndActionSelect: React.FC<LinkAndActionSelectProps> = ({
   const actionOptions = [
     {
       value: 'link',
-      title: 'Link'
+      title: t('editor.link')
     },
     {
       value: 'story',
-      title: 'Open story'
+      title: t('editor.openStory')
     }
-  ];
+  ].filter((option) => {
+    if (option.value === 'story' && !storiesToSelect.length) {
+      return false;
+    }
+
+    return true;
+  });
 
   useEffect(() => {
     if (params.actionType === 'link' && params.url) {
@@ -71,7 +77,7 @@ export const LinkAndActionSelect: React.FC<LinkAndActionSelectProps> = ({
       });
 
       setSelectedStory(stories[params.storyId]);
-    } else if (isActionFrist) {
+    } else if (isActionFrist && storiesToSelect.length) {
       setSelectActionType('story');
     } else {
       setSelectActionType('link');
@@ -118,11 +124,11 @@ export const LinkAndActionSelect: React.FC<LinkAndActionSelectProps> = ({
 
   const getDisplayValue = () => {
     if (slelectActionType === 'link') {
-      return 'Enter the link';
+      return t('editor.linkPlaceholder');
     }
 
     if (slelectActionType === 'story') {
-      return 'Select story';
+      return t('editor.selectStoryPlaceholder');
     }
 
     if (!currentValue) {
@@ -131,6 +137,10 @@ export const LinkAndActionSelect: React.FC<LinkAndActionSelectProps> = ({
       }
 
       return params.storyId;
+    }
+
+    if (currentValue.type === 'story') {
+      return `id${currentValue.value}}`;
     }
 
     return currentValue.value;
@@ -173,7 +183,7 @@ export const LinkAndActionSelect: React.FC<LinkAndActionSelectProps> = ({
         />
       )}
 
-      {slelectActionType === 'story' && (
+      {slelectActionType === 'story' && storiesToSelect.length > 0 && (
         <SettingsStoriesPreview stories={storiesToSelect} onClick={handleStoryChoose} />
       )}
     </>

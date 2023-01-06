@@ -112,7 +112,15 @@ export const API = {
         image_url: {},
         start_time: params.startTime ? `${params.startTime}` : '',
         end_time: params.endTime ? `${params.endTime}` : '',
-        active: true
+        active: true,
+        settings:
+          params.type === 'onboarding'
+            ? {
+                isProgressHidden: false,
+                isProhibitToClose: false,
+                addToStories: false
+              }
+            : undefined
       };
 
       if (params.languages) {

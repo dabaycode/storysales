@@ -4,7 +4,7 @@ import { useSelector } from 'react-redux';
 import block from 'bem-cn';
 import { RootState, useAppDispatch } from '@store';
 import { GroupSelector, LocaleSelector, groupsSlice, GroupsType } from '@features';
-import { CustomGroupControl } from '@storysdk/react';
+import { CustomGroupControl, GroupType } from '@storysdk/react';
 import { useTranslation } from 'react-i18next';
 import HeaderButton from './_components/HeaderButton/HeaderButton';
 
@@ -77,6 +77,8 @@ export const EditorHeader: React.FC = memo(() => {
                 id: currentGroup?.id,
                 imageUrl: currentGroup?.image,
                 title: currentGroup?.title,
+                type: currentGroup.type as GroupType,
+                settings: currentGroup.settings,
                 // @ts-ignore
                 stories: Object.values(stories)
                   .filter((item) => currentLocale && !item.storyData[currentLocale].is_hidden)
@@ -91,6 +93,7 @@ export const EditorHeader: React.FC = memo(() => {
               handleNextGroup={() => undefined}
               handlePrevGroup={() => undefined}
               isFirstGroup
+              isForceCloseAvailable
               isLastGroup
               isShowing={isPreviewOpen}
               startStoryId={selectedStoryId ?? undefined}
