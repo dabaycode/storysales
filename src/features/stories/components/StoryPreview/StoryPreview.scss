@@ -9,6 +9,10 @@
   transform-origin: top left;
   flex-shrink: 0;
 
+  &_large {
+    height: 2338px;
+  }
+
   &__wrapper {
     position: relative;
   }

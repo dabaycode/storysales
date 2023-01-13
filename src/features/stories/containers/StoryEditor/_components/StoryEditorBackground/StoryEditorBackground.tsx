@@ -3,7 +3,7 @@ import { Story } from '@features/stories/types';
 import { getReducedValue } from '@features/stories/utils';
 import { renderBackgroundStyles } from '@modules/EditorModule/utils';
 import React, { useEffect, useState } from 'react';
-import { BondsType, CARD_WIDTH_INIT } from '@features';
+import { BACKGROUND_HEIGHT_SIZE_INDEX, BondsType, CARD_WIDTH_INIT } from '@features';
 import block from 'bem-cn';
 import { DateTime } from 'luxon';
 import { useTranslation } from 'react-i18next';
@@ -17,9 +17,8 @@ interface StoryEditorBackgroundProps {
   cardWeight: number;
   cardHeight: number;
   showBounds: BondsType;
+  isLarge?: boolean;
 }
-
-const BACKGROUND_HEIGHT_SIZE_INDEX = 0.727;
 
 const INIT_ELEMENT_STYLES = {
   backgroundTop: 19,
@@ -45,10 +44,11 @@ export const StoryEditorBackground: React.FC<StoryEditorBackgroundProps> = ({
   cardTop,
   cardWeight,
   cardHeight,
-  showBounds
+  showBounds,
+  isLarge
 }) => {
   const isBackroundFilled = selectedStory.background.isFilled;
-  const backgroundSize = useCardSize(undefined, BACKGROUND_HEIGHT_SIZE_INDEX);
+  const backgroundSize = useCardSize(undefined, BACKGROUND_HEIGHT_SIZE_INDEX, true);
   const [time, setTime] = useState(DateTime.now().toFormat('HH:mm'));
 
   const [isVideoLoading, setVideoLoading] = useState(false);
@@ -127,10 +127,10 @@ export const StoryEditorBackground: React.FC<StoryEditorBackgroundProps> = ({
         className={b('background')}
         style={{
           background: renderBackgroundStyles(selectedStory.background),
-          width: isBackroundFilled ? backgroundSize.width : cardWeight,
-          height: isBackroundFilled ? backgroundSize.height : cardHeight,
-          top: isBackroundFilled ? backgroundTop : cardTop,
-          borderRadius: isBackroundFilled ? INIT_ELEMENT_STYLES.bakgroundBorderRadius : 0
+          width: cardWeight,
+          height: cardHeight,
+          top: cardTop
+          // borderRadius: isBackroundFilled ? INIT_ELEMENT_STYLES.bakgroundBorderRadius : 0
         }}
       >
         {selectedStory.background.type === 'video' && (
@@ -145,7 +145,7 @@ export const StoryEditorBackground: React.FC<StoryEditorBackgroundProps> = ({
         )}
       </div>
 
-      <div
+      {/* <div
         className={b('backroundMockTop', {
           yellow: showBounds.top,
           transparent: !showBounds.top
@@ -243,7 +243,7 @@ export const StoryEditorBackground: React.FC<StoryEditorBackgroundProps> = ({
             {t('editor.safeZoneTooltipText')}
           </div>
         )}
-      </div>
+      </div> */}
     </>
   );
 };

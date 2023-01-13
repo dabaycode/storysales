@@ -1,6 +1,6 @@
 import { createAsyncThunk, createSlice, PayloadAction } from '@reduxjs/toolkit';
 import { API } from '@services';
-import { informSlice, StoriesGroup } from '@features';
+import { informSlice, StoriesGroup, StorySize } from '@features';
 import i18n from '../../i18n/i18n';
 
 interface State {
@@ -90,7 +90,13 @@ export const fetchCreateOnboarding = createAsyncThunk(
       fileId,
       name: params.name,
       startTime: params.startTime,
-      languages: languages.map((item: any) => item.shortName)
+      languages: languages.map((item: any) => item.shortName),
+      settings: {
+        storiesSize: StorySize.LARGE,
+        isProgressHidden: false,
+        isProhibitToClose: false,
+        addToStories: false
+      }
     });
 
     if (data.data && !data.error) {
@@ -241,12 +247,14 @@ export const fetchUpdateOnboarding = createAsyncThunk(
           })
         );
 
-        dispatch(
-          informSlice.actions.addMessage({
-            type: 'success',
-            text: i18n.t('notification.groups.updated')
-          })
-        );
+        if (!params.noNotification) {
+          dispatch(
+            informSlice.actions.addMessage({
+              type: 'success',
+              text: i18n.t('notification.groups.updated')
+            })
+          );
+        }
       } else {
         dispatch(
           informSlice.actions.addMessage({

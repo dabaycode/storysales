@@ -1,7 +1,7 @@
 import React, { useState, useEffect, memo } from 'react';
 import block from 'bem-cn';
 import './StoryPreview.scss';
-import { Story } from '@features';
+import { LARGE_DEFAULT_WINDOW_HEIGHT, Story } from '@features';
 import { renderBackgroundStyles } from '@modules/EditorModule/utils';
 import { StoryVideoBackground } from '@features/stories/components';
 import { getWidgetPositionLimits } from '@features/stories/consts';
@@ -15,10 +15,11 @@ interface StoryPreviewProps {
   scaleIndex?: number;
   dashboardVariant?: boolean;
   className?: string;
+  isLarge?: boolean;
 }
 
 export const StoryPreview: React.FC<StoryPreviewProps> = memo((props) => {
-  const { story, dashboardVariant, className, scaleIndex } = props;
+  const { story, dashboardVariant, className, scaleIndex, isLarge } = props;
   const [isVideoLoading, setVideoLoading] = useState(false);
 
   useEffect(() => {
@@ -27,12 +28,13 @@ export const StoryPreview: React.FC<StoryPreviewProps> = memo((props) => {
     }
   }, [story.background.type]);
 
-  const scale = useCardScale();
+  const scale = useCardScale(isLarge ? LARGE_DEFAULT_WINDOW_HEIGHT : undefined);
 
   return (
     <div
       className={`${b({
-        dashboardVariant
+        dashboardVariant,
+        large: isLarge
       })} ${className ?? ''}`}
       style={{
         background: renderBackgroundStyles(story.background),

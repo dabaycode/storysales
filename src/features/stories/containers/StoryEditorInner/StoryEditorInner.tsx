@@ -27,6 +27,7 @@ type StoryStateType = Story & {
 };
 interface StoryEditorProps {
   story: Story;
+  isLarge?: boolean;
   editorRef: RefObject<HTMLDivElement>;
   isAltPressed?: boolean;
   isShiftPressed?: boolean;
@@ -35,8 +36,14 @@ interface StoryEditorProps {
   onBoundsChange?: (bounds: BondsType) => void;
   onLayerMoving: (isMoving: boolean) => void;
 }
+
+const INNER_BORDER_RADIUS_LARGE = 115;
+const INNER_BORDER_RADIUS_SMALL = 5;
+export const LARGE_DEFAULT_WINDOW_HEIGHT = 3190;
+
 const StoryEditorInner: React.FC<StoryEditorProps> = ({
   story,
+  isLarge,
   editorRef,
   isAltPressed,
   isShiftPressed,
@@ -66,7 +73,7 @@ const StoryEditorInner: React.FC<StoryEditorProps> = ({
     onLayerMoving(isMoving);
   };
 
-  const scale = useCardScale();
+  const scale = useCardScale(isLarge ? LARGE_DEFAULT_WINDOW_HEIGHT : undefined);
 
   const handleWidgetChange = (payload: Widget, isFirst?: boolean) => {
     if (!isChanged && !isFirst) {
@@ -327,11 +334,13 @@ const StoryEditorInner: React.FC<StoryEditorProps> = ({
     <>
       <div
         className={b({
-          showBorders: isBorderVisible
+          // showBorders: isBorderVisible,
+          large: isLarge
         })}
         ref={editorRef}
         style={{
-          transform: `scale(${scale})`
+          transform: `scale(${scale})`,
+          borderRadius: isLarge ? INNER_BORDER_RADIUS_LARGE : INNER_BORDER_RADIUS_SMALL
         }}
         onContextMenu={handleOpenContextMenu}
         onMouseDown={handleMouseDown}
@@ -350,6 +359,7 @@ const StoryEditorInner: React.FC<StoryEditorProps> = ({
               isAltPressed={isAltPressed && !isLayerMoving}
               isGroupMode={isGroupMode}
               isHovered={isHovered}
+              isLargeStory={isLarge}
               isSelected={isSelected}
               key={widget.id}
               widget={widget}
@@ -363,6 +373,7 @@ const StoryEditorInner: React.FC<StoryEditorProps> = ({
             container={editorRef.current}
             groupPosition={widgetsGroupPosition}
             isAltPressed={isAltPressed}
+            isLarge={isLarge}
             isShiftPressed={isShiftPressed}
             keepRatio={keepRatio}
             scaleIndex={scale}

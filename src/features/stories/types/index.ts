@@ -35,6 +35,11 @@ export enum SaveStatus {
   SAVED = 'SAVED'
 }
 
+export enum StorySize {
+  SMALL = 'SMALL',
+  LARGE = 'LARGE'
+}
+
 export enum StoryObjectType {
   RECTANGLE = 'rectangle',
   ELLIPSE = 'ellipse',

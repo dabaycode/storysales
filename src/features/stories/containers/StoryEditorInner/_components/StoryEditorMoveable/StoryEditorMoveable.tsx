@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import block from 'bem-cn';
-import { SCALE_INDEX, STORY_HEIGHT, STORY_WIDTH } from '@features/consts';
+import { SCALE_INDEX, STORY_HEIGHT, STORY_HEIGHT_LARGE, STORY_WIDTH } from '@features/consts';
 import {
   BondsType,
   checkIsInRange,
@@ -38,6 +38,7 @@ interface StoryEditorMoveableProps {
   scaleIndex?: number;
   keepRatio?: boolean;
   container: HTMLDivElement | null;
+  isLarge?: boolean;
   onBoudsChange?(payload: BondsType): void;
   onSnap?(e: OnSnap): void;
   onChangeGroup(payload: GroupPositionType): void;
@@ -59,6 +60,7 @@ export const StoryEditorMoveable: React.FC<StoryEditorMoveableProps> = (props) =
     container,
     isAltPressed,
     keepRatio,
+    isLarge,
     onBoudsChange,
     onSnap,
     onChangeWidget,
@@ -441,10 +443,10 @@ export const StoryEditorMoveable: React.FC<StoryEditorMoveableProps> = (props) =
 
   return (
     <Moveable
-      bounds={{ top: 0, bottom: STORY_HEIGHT }}
+      bounds={{ top: 0, bottom: isLarge ? STORY_HEIGHT_LARGE : STORY_HEIGHT }}
       className={b()}
       draggable
-      horizontalGuidelines={[STORY_HEIGHT / 2]}
+      horizontalGuidelines={[(isLarge ? STORY_HEIGHT_LARGE : STORY_HEIGHT) / 2]}
       keepRatio={
         !NOT_KEEP_RATIO_WIDGETS.includes(content.type) && (keepRatio || positionLimits.keepRatio)
       }

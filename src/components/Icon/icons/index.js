@@ -105,6 +105,8 @@ import IconIphoneWifi from './icon-iphone-wifi';
 import IconIphoneCellular from './icon-iphone-cellular';
 import IconDashboardOnboarding from './icon-dashboard-onboarding';
 import IconStory from './icon-story';
+import IconIphoneSmall from './icon-iphone-small';
+import IconIphoneLarge from './icon-iphone-large';
 
 export {
   IconElementAlignBottom,
@@ -212,5 +214,7 @@ export {
   IconIphoneWifi,
   IconIphoneCellular,
   IconDashboardOnboarding,
-  IconStory
+  IconStory,
+  IconIphoneSmall,
+  IconIphoneLarge
 };

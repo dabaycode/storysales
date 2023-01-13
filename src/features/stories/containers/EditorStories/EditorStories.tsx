@@ -9,8 +9,8 @@ import SimpleBar from 'simplebar-react';
 import { useTranslation } from 'react-i18next';
 import { StoryCardMessage, StoryHiddenMessage, StoryPreview } from '@features/stories/components';
 import { useFetchStories, useIsDefaultLanguageChoosen } from '@features/stories/hooks';
-import { checkIsNotInput, getReducedValue, GroupsType } from '@features';
-import { SaveStatus, Story } from '@features/stories/types';
+import { checkIsNotInput, fetchUpdateOnboarding, getReducedValue, GroupsType } from '@features';
+import { SaveStatus, Story, StorySize } from '@features/stories/types';
 import { useCardSize, useDebounce } from '@hooks';
 import { StoryRenderingFallback } from '../../components/StoryRenderingFallback/StoryRenderingFallback';
 import { fetchSaveStory, fetchSaveWidgetImage, storiesSlice } from '../../storiesSlice';
@@ -22,8 +22,11 @@ const b = block('EditorStories');
 
 const CMD_KEY_CODE = 91;
 const CONTROL_KEY_CODE = 17;
-const CARD_TOP_INIT = 67;
+const LARGE_CARD_TOP_INIT = 20;
+const SMALL_CARD_TOP_INIT = 86;
 export const CARD_WIDTH_INIT = 360;
+export const LARGE_WIDTH_SIZE_INDEX = 0.338;
+export const BACKGROUND_HEIGHT_SIZE_INDEX = 0.732;
 
 export const EditorStories: React.FC = () => {
   const dispatch = useAppDispatch();
@@ -56,6 +59,46 @@ export const EditorStories: React.FC = () => {
   }, []);
 
   const changedObjectsDebounced = useDebounce(changedObjects, 100);
+
+  const groups = useSelector((store: RootState) => store.groups.groups);
+  const onboardings = useSelector((store: RootState) => store.onboardings.onboardings);
+
+  const groupList = type === GroupsType.GROUPS ? groups : onboardings;
+  const currentGroup = groupList.find((group) => group.id === groupId);
+
+  const [storiesSize, setStoriesSize] = useState<StorySize>(
+    currentGroup?.settings?.storiesSize ?? StorySize.LARGE
+  );
+
+  useEffect(() => {
+    if (
+      type === GroupsType.ONBOARDING &&
+      currentGroup &&
+      currentGroup.settings?.storiesSize !== storiesSize
+    ) {
+      dispatch(
+        fetchUpdateOnboarding({
+          appId,
+          groupId,
+          active: true,
+          title: currentGroup.title,
+          startTime: currentGroup.startDate,
+          endTime: currentGroup.endDate,
+          noNotification: true,
+          settings: {
+            ...currentGroup.settings,
+            storiesSize
+          }
+        })
+      );
+    }
+  }, [type, storiesSize]);
+
+  useEffect(() => {
+    if (currentGroup && currentGroup.settings?.storiesSize !== storiesSize) {
+      setStoriesSize(currentGroup?.settings?.storiesSize ?? StorySize.LARGE);
+    }
+  }, [currentGroup]);
 
   useEffect(() => {
     const notSavedStoryObjects = changedObjectsDebounced
@@ -98,12 +141,6 @@ export const EditorStories: React.FC = () => {
     }
   }, [changedObjectsDebounced]);
 
-  const groups = useSelector((store: RootState) => store.groups.groups);
-  const onboardings = useSelector((store: RootState) => store.onboardings.onboardings);
-
-  const groupList = type === GroupsType.GROUPS ? groups : onboardings;
-  const currentGroup = groupList.find((group) => group.id === groupId);
-
   const handleToggleStory = useCallback(
     (story: Story) => () => {
       dispatch(storiesSlice.actions.setSelectedStoryId(story.id));
@@ -112,8 +149,16 @@ export const EditorStories: React.FC = () => {
     []
   );
 
-  const cardSize = useCardSize();
-  const cardTop = getReducedValue(CARD_TOP_INIT * cardSize.width, CARD_WIDTH_INIT);
+  const cardSize = useCardSize(
+    storiesSize === StorySize.LARGE ? LARGE_WIDTH_SIZE_INDEX : undefined,
+    storiesSize === StorySize.LARGE ? BACKGROUND_HEIGHT_SIZE_INDEX : undefined,
+    storiesSize === StorySize.LARGE
+  );
+
+  const cardTop = getReducedValue(
+    (storiesSize === StorySize.LARGE ? LARGE_CARD_TOP_INIT : SMALL_CARD_TOP_INIT) * cardSize.width,
+    CARD_WIDTH_INIT
+  );
 
   const [keyPressed, setKeyPressed] = useState<string | null>(null);
 
@@ -217,6 +262,8 @@ export const EditorStories: React.FC = () => {
             isAltPressed={keyPressed === 'ALT'}
             isHidden={story.storyData[currentLocale].is_hidden && !onDefaultLocale}
             isShiftPressed={keyPressed === 'SHIFT'}
+            storiesSize={storiesSize}
+            onStoriesSizeChange={setStoriesSize}
           />
         );
       }
@@ -232,14 +279,26 @@ export const EditorStories: React.FC = () => {
           onClick={handleToggleStory(story)}
         >
           <ErrorBoundary FallbackComponent={StoryRenderingFallback}>
-            <StoryPreview story={story} />
+            <StoryPreview
+              isLarge={type === GroupsType.ONBOARDING && storiesSize === StorySize.LARGE}
+              story={story}
+            />
           </ErrorBoundary>
 
           {story.storyData[currentLocale].is_hidden && !onDefaultLocale && <StoryHiddenMessage />}
         </button>
       );
     },
-    [cardSize.height, cardSize.width, currentLocale, onDefaultLocale, selectedStoryId, keyPressed]
+    [
+      type,
+      cardSize.height,
+      cardSize.width,
+      currentLocale,
+      onDefaultLocale,
+      selectedStoryId,
+      keyPressed,
+      storiesSize
+    ]
   );
 
   const storiesArr = Object.values(stories).sort((storyA, storyB) =>
@@ -276,17 +335,23 @@ export const EditorStories: React.FC = () => {
     );
   }
 
+  const isShowTitle = !(selectedStoryId && type === GroupsType.ONBOARDING);
+
   return (
     <section className={b()} onMouseDown={handleEditorClick}>
-      <div className={b('titleContainer')}>
-        <p className={b('title')}>{currentGroup?.title}</p>
-        <span className={b('counter')}>
-          {storiesCount} {t('editor.stories')}
-        </span>
-      </div>
+      {isShowTitle && (
+        <div className={b('titleContainer')}>
+          <p className={b('title')}>{currentGroup?.title}</p>
+          <span className={b('counter')}>
+            {storiesCount} {t('editor.stories')}
+          </span>
+        </div>
+      )}
 
       <SimpleBar
-        className={b('storiesContainer')}
+        className={b('storiesContainer', {
+          noTitle: !isShowTitle
+        })}
         scrollableNodeProps={{
           className: b('stories-carousel', {
             pending: stories && status === 'pending'
