@@ -39,7 +39,7 @@ interface StoryEditorMoveableProps {
   keepRatio?: boolean;
   container: HTMLDivElement | null;
   isLarge?: boolean;
-  onBoudsChange?(payload: BondsType): void;
+  onBoundsChange?(payload: BondsType): void;
   onSnap?(e: OnSnap): void;
   onChangeGroup(payload: GroupPositionType): void;
   onChangeWidget(payload: Widget, isFirst?: boolean): void;
@@ -61,7 +61,7 @@ export const StoryEditorMoveable: React.FC<StoryEditorMoveableProps> = (props) =
     isAltPressed,
     keepRatio,
     isLarge,
-    onBoudsChange,
+    onBoundsChange,
     onSnap,
     onChangeWidget,
     onChangeGroup,
@@ -113,8 +113,8 @@ export const StoryEditorMoveable: React.FC<StoryEditorMoveableProps> = (props) =
       const isOnTop = checkIsInRange(rect.top);
       const isOnBottom = checkIsInRange(rect.top + rect.height, STORY_HEIGHT);
 
-      if (onBoudsChange) {
-        onBoudsChange({
+      if (onBoundsChange) {
+        onBoundsChange({
           top: isOnTop,
           bottom: isOnBottom
         });
@@ -131,8 +131,8 @@ export const StoryEditorMoveable: React.FC<StoryEditorMoveableProps> = (props) =
     const isOnTop = checkIsInRange(rect.top);
     const isOnBottom = checkIsInRange(rect.top + rect.height, STORY_HEIGHT);
 
-    if (onBoudsChange) {
-      onBoudsChange({
+    if (onBoundsChange) {
+      onBoundsChange({
         top: isOnTop,
         bottom: isOnBottom
       });
@@ -157,8 +157,8 @@ export const StoryEditorMoveable: React.FC<StoryEditorMoveableProps> = (props) =
       return;
     }
 
-    if (onBoudsChange) {
-      onBoudsChange({
+    if (onBoundsChange) {
+      onBoundsChange({
         top: false,
         bottom: false
       });

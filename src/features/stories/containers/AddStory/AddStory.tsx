@@ -45,7 +45,7 @@ const AddStory: React.FC<Props> = ({ isEditorMode, type }) => {
           background: {
             type: 'color',
             value: '#ffffff',
-            isFilled: type === GroupsType.ONBOARDING
+            isFilled: true
           }
         }
       })
@@ -67,7 +67,7 @@ const AddStory: React.FC<Props> = ({ isEditorMode, type }) => {
             background: {
               type: 'color',
               value: '#ffffff',
-              isFilled: type === GroupsType.ONBOARDING
+              isFilled: true
             }
           }
         })

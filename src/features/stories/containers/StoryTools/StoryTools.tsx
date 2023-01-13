@@ -205,13 +205,13 @@ const StoryTools: React.FC = () => {
           withVideo
           onChange={handleChangeBackground}
         />
-
+        {/* 
         <SwitchGroup
           isChecked={!!selectedStory?.background.isFilled}
-          isDisabled={type === GroupsType.ONBOARDING}
+          isDisabled
           label={t('editor.fillBackground')}
           onToggle={() => handleChangeBackgroundFilled(!selectedStory?.background.isFilled)}
-        />
+        /> */}
       </SettingsBox.Group>
       <SettingsBox.Group>
         {onDefaultLocale && (

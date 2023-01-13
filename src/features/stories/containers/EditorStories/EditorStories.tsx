@@ -151,12 +151,16 @@ export const EditorStories: React.FC = () => {
 
   const cardSize = useCardSize(
     storiesSize === StorySize.LARGE ? LARGE_WIDTH_SIZE_INDEX : undefined,
-    storiesSize === StorySize.LARGE ? BACKGROUND_HEIGHT_SIZE_INDEX : undefined,
+    storiesSize === StorySize.LARGE && type === GroupsType.ONBOARDING
+      ? BACKGROUND_HEIGHT_SIZE_INDEX
+      : undefined,
     storiesSize === StorySize.LARGE
   );
 
   const cardTop = getReducedValue(
-    (storiesSize === StorySize.LARGE ? LARGE_CARD_TOP_INIT : SMALL_CARD_TOP_INIT) * cardSize.width,
+    (storiesSize === StorySize.LARGE && type === GroupsType.ONBOARDING
+      ? LARGE_CARD_TOP_INIT
+      : SMALL_CARD_TOP_INIT) * cardSize.width,
     CARD_WIDTH_INIT
   );
 
@@ -255,6 +259,7 @@ export const EditorStories: React.FC = () => {
             cardHeight={cardSize.height}
             cardTop={cardTop}
             cardWeight={cardSize.width}
+            groupType={type}
             innerClassName={b('card', {
               noBorderRadius: true,
               selected: true

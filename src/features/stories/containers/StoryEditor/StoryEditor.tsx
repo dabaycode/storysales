@@ -4,7 +4,7 @@ import { RootState, useAppDispatch } from '@store';
 import { useSelector } from 'react-redux';
 import { ErrorBoundary } from 'react-error-boundary';
 import { StoryHiddenMessage, StoryRenderingFallback } from '@features/stories/components';
-import { CARD_WIDTH_INIT, getReducedValue, storiesSlice, StorySize } from '@features';
+import { CARD_WIDTH_INIT, getReducedValue, GroupsType, storiesSlice, StorySize } from '@features';
 import { useCardSize } from '@hooks';
 import StoryEditorInner from '../StoryEditorInner/StoryEditorInner';
 import { StoryEditorBackground, StoryEditorSelect, StorySizeToogle } from './_components';
@@ -24,6 +24,7 @@ interface StoryEditorProps {
   isShiftPressed: boolean;
   isHidden: boolean;
   storiesSize: StorySize;
+  groupType: GroupsType;
   onStoriesSizeChange: (size: StorySize) => void;
 }
 
@@ -40,6 +41,7 @@ export const StoryEditor: React.FC<StoryEditorProps> = ({
   innerClassName,
   isShiftPressed,
   storiesSize,
+  groupType,
   onStoriesSizeChange
 }) => {
   const selectedStoryId =
@@ -73,7 +75,7 @@ export const StoryEditor: React.FC<StoryEditorProps> = ({
           cardHeight={cardHeight}
           cardTop={cardTop}
           cardWeight={cardWeight}
-          isLarge={storiesSize === StorySize.LARGE}
+          isFilled={selectedStory.background.isFilled && groupType === GroupsType.GROUPS}
           selectedStory={selectedStory}
           showBounds={showBounds}
         />
@@ -100,11 +102,12 @@ export const StoryEditor: React.FC<StoryEditorProps> = ({
               editorRef={storyEditorRef}
               isAltPressed={isAltPressed}
               isHidden={isHidden}
-              isLarge={storiesSize === StorySize.LARGE}
+              isLarge={storiesSize === StorySize.LARGE && groupType === GroupsType.ONBOARDING}
               isLayerMoving={isLayerMoving}
               isShiftPressed={isShiftPressed}
+              isShouldShowBorder={groupType === GroupsType.GROUPS}
               story={selectedStory}
-              onBoundsChange={setShowBounds}
+              onBoundsChange={groupType === GroupsType.GROUPS ? setShowBounds : undefined}
               onLayerMoving={setIsLayerMoving}
             />
           </ErrorBoundary>
@@ -114,7 +117,7 @@ export const StoryEditor: React.FC<StoryEditorProps> = ({
       {!isAltPressed && !isHidden && !isLayerMoving && storyEditorRef.current && (
         <StoryEditorSelect
           container={storyEditorRef.current}
-          isLarge={storiesSize === StorySize.LARGE}
+          isLarge={storiesSize === StorySize.LARGE && groupType === GroupsType.ONBOARDING}
           selectable=".storyObjectComponent"
           selectedStory={selectedStory}
           onChange={handleSelectChange}

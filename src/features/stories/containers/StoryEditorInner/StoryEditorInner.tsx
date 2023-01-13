@@ -33,6 +33,7 @@ interface StoryEditorProps {
   isShiftPressed?: boolean;
   isLayerMoving?: boolean;
   isHidden?: boolean;
+  isShouldShowBorder?: boolean;
   onBoundsChange?: (bounds: BondsType) => void;
   onLayerMoving: (isMoving: boolean) => void;
 }
@@ -48,6 +49,7 @@ const StoryEditorInner: React.FC<StoryEditorProps> = ({
   isAltPressed,
   isShiftPressed,
   isLayerMoving,
+  isShouldShowBorder,
   isHidden,
   onBoundsChange,
   onLayerMoving
@@ -334,7 +336,7 @@ const StoryEditorInner: React.FC<StoryEditorProps> = ({
     <>
       <div
         className={b({
-          // showBorders: isBorderVisible,
+          showBorders: isShouldShowBorder && isBorderVisible,
           large: isLarge
         })}
         ref={editorRef}
@@ -379,7 +381,7 @@ const StoryEditorInner: React.FC<StoryEditorProps> = ({
             scaleIndex={scale}
             widgetIds={selectedWidgetIds}
             widgets={selectedWidgets}
-            onBoudsChange={onBoundsChange}
+            onBoundsChange={onBoundsChange}
             onChangeGroup={handleGroupChange}
             onChangeWidget={handleWidgetChange}
             onMove={handleLayerMove}
