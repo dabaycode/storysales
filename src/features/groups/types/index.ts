@@ -1,3 +1,5 @@
+import { StorySize } from '@features/stories';
+
 /* eslint-disable no-shadow */
 export interface StoriesGroupAnalytic {
   click: number;
@@ -18,11 +20,18 @@ export interface StoriesGroupBase {
   type: 'group' | 'onboarding';
 }
 
+export interface StoriesGroupSettings {
+  storiesSize?: StorySize;
+  isProgressHidden?: boolean;
+  isProhibitToClose?: boolean;
+  addToStories?: boolean;
+}
+
 export interface StoriesGroup extends StoriesGroupBase {
   startDate: string;
   endDate: string;
   active: boolean;
-  settings?: any;
+  settings?: StoriesGroupSettings;
 }
 
 export interface StoriesGroupState {

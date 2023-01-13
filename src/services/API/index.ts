@@ -103,6 +103,7 @@ export const API = {
       startTime?: string;
       endTime?: string;
       languages?: string[];
+      settings?: any;
     }) {
       const reqParams = {
         app_id: params.appId,
@@ -113,14 +114,7 @@ export const API = {
         start_time: params.startTime ? `${params.startTime}` : '',
         end_time: params.endTime ? `${params.endTime}` : '',
         active: true,
-        settings:
-          params.type === 'onboarding'
-            ? {
-                isProgressHidden: false,
-                isProhibitToClose: false,
-                addToStories: false
-              }
-            : undefined
+        settings: params.settings ?? {}
       };
 
       if (params.languages) {

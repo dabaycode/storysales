@@ -115,6 +115,7 @@ export const OnboardingSettingsTab: React.FC = () => {
           startTime: formData.startDate,
           endTime: formData.endDate,
           settings: {
+            ...storiesGroup.settings,
             isProhibitToClose: formData.isProhibitToClose,
             isProgressHidden: formData.isProgressHidden,
             addToStories: formData.addToStories

@@ -1,7 +1,7 @@
 import React from 'react';
 import { useParams } from 'react-router-dom';
 import { useSelector } from 'react-redux';
-import { GroupsType, STORY_HEIGHT, STORY_WIDTH } from '@features';
+import { GroupsType, STORY_HEIGHT, STORY_HEIGHT_LARGE, STORY_WIDTH } from '@features';
 import { RootState, useAppDispatch } from '@store';
 import { ColorPicker, SettingsBox } from '@modules';
 import {
@@ -14,7 +14,13 @@ import {
   fetchUpdateStoryStatus
 } from '@features/stories/storiesSlice';
 import { nanoid } from 'nanoid';
-import { Story, BackgroundBlob, BackgroundType, StoryStatus } from '@features/stories/types';
+import {
+  Story,
+  BackgroundBlob,
+  BackgroundType,
+  StoryStatus,
+  StorySize
+} from '@features/stories/types';
 import { informSlice } from '@features/inform';
 import { onUploadProgress } from '@features/inform/utils';
 import { useTranslation } from 'react-i18next';
@@ -52,6 +58,12 @@ const StoryTools: React.FC = () => {
     value: index + 1,
     title: `#${index + 1}`
   }));
+
+  const groups = useSelector((store: RootState) => store.groups.groups);
+  const onboardings = useSelector((store: RootState) => store.onboardings.onboardings);
+
+  const groupList = type === GroupsType.GROUPS ? groups : onboardings;
+  const currentGroup = groupList.find((group) => group.id === groupId);
 
   const { t } = useTranslation();
 
@@ -166,7 +178,17 @@ const StoryTools: React.FC = () => {
       <SettingsBox.Group title={t('editor.storySize')}>
         <ControlGroup isLocked>
           <SettingsInput disabled postfix="px" prefix="W" type="number" value={STORY_WIDTH} />
-          <SettingsInput disabled postfix="px" prefix="H" type="number" value={STORY_HEIGHT} />
+          <SettingsInput
+            disabled
+            postfix="px"
+            prefix="H"
+            type="number"
+            value={
+              currentGroup?.settings?.storiesSize === StorySize.LARGE
+                ? STORY_HEIGHT_LARGE
+                : STORY_HEIGHT
+            }
+          />
         </ControlGroup>
       </SettingsBox.Group>
       <SettingsBox.Group title={t('editor.storyPosition')}>
@@ -183,13 +205,13 @@ const StoryTools: React.FC = () => {
           withVideo
           onChange={handleChangeBackground}
         />
-
+        {/* 
         <SwitchGroup
           isChecked={!!selectedStory?.background.isFilled}
-          isDisabled={type === GroupsType.ONBOARDING}
+          isDisabled
           label={t('editor.fillBackground')}
           onToggle={() => handleChangeBackgroundFilled(!selectedStory?.background.isFilled)}
-        />
+        /> */}
       </SettingsBox.Group>
       <SettingsBox.Group>
         {onDefaultLocale && (

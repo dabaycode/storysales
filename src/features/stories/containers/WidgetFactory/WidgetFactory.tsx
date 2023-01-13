@@ -19,6 +19,7 @@ interface WidgetFactoryProps {
   isGroupMode?: boolean;
   isAltPressed?: boolean;
   hasSelected?: boolean;
+  isLargeStory?: boolean;
   onHover(id: string | null): void;
   onRightClick?(id: string | null): void;
 }
@@ -38,6 +39,7 @@ const WidgetFactory: React.FC<WidgetFactoryProps> = (props) => {
     hasSelected,
     isAltPressed,
     isGroupMode,
+    isLargeStory,
     onHover,
     onRightClick
   } = props;
@@ -115,6 +117,7 @@ const WidgetFactory: React.FC<WidgetFactoryProps> = (props) => {
           {isSelected ? (
             <WidgetLines
               hoveredPosition={hoveredWidget?.id !== id ? hoveredWidget?.position : undefined}
+              isLargeStory={isLargeStory}
               selectedPosition={position}
             />
           ) : (

@@ -12,6 +12,11 @@
   -ms-user-select: none;
   user-select: none;
 
+  &_large {
+    width: 1080px;
+    height: 2338px;
+  }
+
   &_showBorders {
     &::before {
       content: '';

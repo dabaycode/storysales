@@ -4,11 +4,11 @@ import { RootState, useAppDispatch } from '@store';
 import { useSelector } from 'react-redux';
 import { ErrorBoundary } from 'react-error-boundary';
 import { StoryHiddenMessage, StoryRenderingFallback } from '@features/stories/components';
-import { CARD_WIDTH_INIT, getReducedValue, storiesSlice } from '@features';
+import { CARD_WIDTH_INIT, getReducedValue, GroupsType, storiesSlice, StorySize } from '@features';
 import { useCardSize } from '@hooks';
 import StoryEditorInner from '../StoryEditorInner/StoryEditorInner';
+import { StoryEditorBackground, StoryEditorSelect, StorySizeToogle } from './_components';
 import './StoryEditor.scss';
-import { StoryEditorBackground, StoryEditorSelect } from './_components';
 
 export type BondsType = {
   top: boolean;
@@ -23,6 +23,9 @@ interface StoryEditorProps {
   isAltPressed: boolean;
   isShiftPressed: boolean;
   isHidden: boolean;
+  storiesSize: StorySize;
+  groupType: GroupsType;
+  onStoriesSizeChange: (size: StorySize) => void;
 }
 
 const EDITOR_RATIO_INDEX = 0.38;
@@ -36,7 +39,10 @@ export const StoryEditor: React.FC<StoryEditorProps> = ({
   isHidden,
   isAltPressed,
   innerClassName,
-  isShiftPressed
+  isShiftPressed,
+  storiesSize,
+  groupType,
+  onStoriesSizeChange
 }) => {
   const selectedStoryId =
     useSelector(({ stories }: RootState) => stories.editor.selectedStoryId) ?? '';
@@ -64,17 +70,24 @@ export const StoryEditor: React.FC<StoryEditorProps> = ({
           width: editorSize.width
         }}
       >
+        <StorySizeToogle size={storiesSize} onChange={onStoriesSizeChange} />
         <StoryEditorBackground
           cardHeight={cardHeight}
           cardTop={cardTop}
           cardWeight={cardWeight}
+          isFilled={selectedStory.background.isFilled && groupType === GroupsType.GROUPS}
           selectedStory={selectedStory}
           showBounds={showBounds}
         />
         <div className={b('protector')}>
           {isHidden && <StoryHiddenMessage borderRadius={hiddenBorderRadius} selected />}
         </div>
-        <img alt="" className={b('mockup')} src="/images/iphone-mockup.png" />
+
+        {storiesSize === StorySize.LARGE ? (
+          <img alt="" className={b('mockup')} src="/images/iphone-mockup-large.png" />
+        ) : (
+          <img alt="" className={b('mockup')} src="/images/iphone-mockup-small.svg" />
+        )}
 
         <div
           className={innerClassName ?? ''}
@@ -89,10 +102,12 @@ export const StoryEditor: React.FC<StoryEditorProps> = ({
               editorRef={storyEditorRef}
               isAltPressed={isAltPressed}
               isHidden={isHidden}
+              isLarge={storiesSize === StorySize.LARGE && groupType === GroupsType.ONBOARDING}
               isLayerMoving={isLayerMoving}
               isShiftPressed={isShiftPressed}
+              isShouldShowBorder={groupType === GroupsType.GROUPS}
               story={selectedStory}
-              onBoundsChange={setShowBounds}
+              onBoundsChange={groupType === GroupsType.GROUPS ? setShowBounds : undefined}
               onLayerMoving={setIsLayerMoving}
             />
           </ErrorBoundary>
@@ -102,6 +117,7 @@ export const StoryEditor: React.FC<StoryEditorProps> = ({
       {!isAltPressed && !isHidden && !isLayerMoving && storyEditorRef.current && (
         <StoryEditorSelect
           container={storyEditorRef.current}
+          isLarge={storiesSize === StorySize.LARGE && groupType === GroupsType.ONBOARDING}
           selectable=".storyObjectComponent"
           selectedStory={selectedStory}
           onChange={handleSelectChange}

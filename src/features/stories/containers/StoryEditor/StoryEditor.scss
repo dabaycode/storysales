@@ -21,4 +21,11 @@
     background: transparent;
     pointer-events: none;
   }
+
+  &__sizeToogle {
+    width: 200px;
+    height: 50px;
+    position: absolute;
+    top: -50px
+  }
 }

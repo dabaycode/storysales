@@ -201,6 +201,8 @@
             "back": "Back",
             "preview": "Preview"
         },
+        "small": "Small",
+        "large": "Large",
         "hideTitle": "Hide title",
         "markCorrectAnswer": "Mark correct answer",
         "colors": "Colors",

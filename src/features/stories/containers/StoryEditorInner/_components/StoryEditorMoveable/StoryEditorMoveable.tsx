@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import block from 'bem-cn';
-import { SCALE_INDEX, STORY_HEIGHT, STORY_WIDTH } from '@features/consts';
+import { SCALE_INDEX, STORY_HEIGHT, STORY_HEIGHT_LARGE, STORY_WIDTH } from '@features/consts';
 import {
   BondsType,
   checkIsInRange,
@@ -38,7 +38,8 @@ interface StoryEditorMoveableProps {
   scaleIndex?: number;
   keepRatio?: boolean;
   container: HTMLDivElement | null;
-  onBoudsChange?(payload: BondsType): void;
+  isLarge?: boolean;
+  onBoundsChange?(payload: BondsType): void;
   onSnap?(e: OnSnap): void;
   onChangeGroup(payload: GroupPositionType): void;
   onChangeWidget(payload: Widget, isFirst?: boolean): void;
@@ -59,7 +60,8 @@ export const StoryEditorMoveable: React.FC<StoryEditorMoveableProps> = (props) =
     container,
     isAltPressed,
     keepRatio,
-    onBoudsChange,
+    isLarge,
+    onBoundsChange,
     onSnap,
     onChangeWidget,
     onChangeGroup,
@@ -111,8 +113,8 @@ export const StoryEditorMoveable: React.FC<StoryEditorMoveableProps> = (props) =
       const isOnTop = checkIsInRange(rect.top);
       const isOnBottom = checkIsInRange(rect.top + rect.height, STORY_HEIGHT);
 
-      if (onBoudsChange) {
-        onBoudsChange({
+      if (onBoundsChange) {
+        onBoundsChange({
           top: isOnTop,
           bottom: isOnBottom
         });
@@ -129,8 +131,8 @@ export const StoryEditorMoveable: React.FC<StoryEditorMoveableProps> = (props) =
     const isOnTop = checkIsInRange(rect.top);
     const isOnBottom = checkIsInRange(rect.top + rect.height, STORY_HEIGHT);
 
-    if (onBoudsChange) {
-      onBoudsChange({
+    if (onBoundsChange) {
+      onBoundsChange({
         top: isOnTop,
         bottom: isOnBottom
       });
@@ -155,8 +157,8 @@ export const StoryEditorMoveable: React.FC<StoryEditorMoveableProps> = (props) =
       return;
     }
 
-    if (onBoudsChange) {
-      onBoudsChange({
+    if (onBoundsChange) {
+      onBoundsChange({
         top: false,
         bottom: false
       });
@@ -441,10 +443,10 @@ export const StoryEditorMoveable: React.FC<StoryEditorMoveableProps> = (props) =
 
   return (
     <Moveable
-      bounds={{ top: 0, bottom: STORY_HEIGHT }}
+      bounds={{ top: 0, bottom: isLarge ? STORY_HEIGHT_LARGE : STORY_HEIGHT }}
       className={b()}
       draggable
-      horizontalGuidelines={[STORY_HEIGHT / 2]}
+      horizontalGuidelines={[(isLarge ? STORY_HEIGHT_LARGE : STORY_HEIGHT) / 2]}
       keepRatio={
         !NOT_KEEP_RATIO_WIDGETS.includes(content.type) && (keepRatio || positionLimits.keepRatio)
       }
