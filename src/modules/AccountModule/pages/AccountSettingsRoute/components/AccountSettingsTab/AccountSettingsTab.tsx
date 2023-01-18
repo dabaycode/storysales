@@ -18,7 +18,7 @@ interface FormProps {
 }
 
 const b = block('AccountSettingsTab');
-const s = block('SettingsTab');
+const s = block('GroupSettingsTab');
 const l = block('LocaleAdd');
 
 export const AccountSettingsTab: React.FunctionComponent = () => {

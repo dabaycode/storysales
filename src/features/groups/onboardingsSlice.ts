@@ -291,6 +291,7 @@ export const fetchOnboardings = createAsyncThunk(
               startDate: group.start_time,
               endDate: group.end_time,
               settings: group.settings,
+              type: 'onboarding',
               groupData: {
                 title: group.title,
                 image: group.image_url

@@ -3,6 +3,7 @@ import { GoogleFont } from '@features/stories/editorSettings/components/Settings
 import { App } from './App';
 
 export type SettingsType = {
+  isShowMockup: boolean;
   groupView: {
     ios: string;
     android: string;

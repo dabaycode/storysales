@@ -19,7 +19,8 @@ const initialState: AppState = {
       web: 'circle'
     },
     fonts: [],
-    defaultWidgetsContent: {}
+    defaultWidgetsContent: {},
+    isShowMockup: false
   },
   sdkToken: '',
   locales: []

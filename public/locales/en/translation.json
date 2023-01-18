@@ -163,7 +163,11 @@
             },
             "styles": {
                 "title": "Style for groups",
-                "desc": "The style changes automatically. No app update required."
+                "desc": "The style changes automatically. No app update required.",
+                "previewSettings": "Preview settings",
+                "withoutPhone": "Without Phone",
+                "withPhone": "With Phone",
+                "mockupDesc": "Only for desktop. For mobile we use only style without"
             },
             "addFirstApp": "Welcome! Add your first app"
         },
@@ -216,6 +220,8 @@
         "openStory": "Open story",
         "hide": "Hide story",
         "storySize": "Story size",
+        "previewSettings": "Preview settings",
+        "showPhone": "Show phone",
         "storyPosition": "Story order",
         "background": "Background",
         "position": "Position",
