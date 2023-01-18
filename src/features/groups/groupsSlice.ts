@@ -281,6 +281,7 @@ export const fetchGroups = createAsyncThunk(
               active: group.active,
               startDate: group.start_time,
               endDate: group.end_time,
+              type: 'group',
               groupData: {
                 title: group.title,
                 image: group.image_url

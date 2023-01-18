@@ -52,7 +52,6 @@
     align-items: center;
     width: 100%;
 
-
     padding-bottom: 32px;
     border-bottom: 1px solid #E9E6E9;
 
@@ -60,7 +59,7 @@
       border: none;
       padding-bottom: 0;
     }
-    
+
 
     &_col {
       &_2 {
@@ -68,7 +67,7 @@
         grid-template-columns: 80px 1fr;
         column-gap: 24px;
       }
-    
+
       &_twoEqual {
         display: grid;
         grid-template-columns: repeat(2, 1fr);
@@ -78,7 +77,7 @@
       &_twoEqualDesc {
         display: grid;
         grid-template-areas: "datepicker datepicker"
-                             "desc desc";
+          "desc desc";
         grid-template-columns: repeat(2, 1fr);
         column-gap: 16px;
         row-gap: 12px;
@@ -93,7 +92,7 @@
     }
 
     &_flex {
-    
+
       &_start {
         display: flex;
         justify-content: flex-start;
@@ -140,7 +139,8 @@
     font-size: 14px;
     line-height: 20px;
 
-    &:hover, &:focus {
+    &:hover,
+    &:focus {
       color: map-get($fresh-theme-colors, 'pink');
       text-decoration: none;
     }

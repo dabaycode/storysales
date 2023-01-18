@@ -31,7 +31,8 @@ export const API = {
               android: 'circle',
               react: 'circle',
               web: 'circle'
-            }
+            },
+            isShowMockup: false
           },
           setting_ios: {},
           setting_android: {}

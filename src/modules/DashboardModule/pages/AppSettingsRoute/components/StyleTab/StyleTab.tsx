@@ -6,7 +6,7 @@ import { fetchUpdateApp } from '@features';
 import { IconSaveFresh, FilterControlGroup } from '@components';
 import { FreshButton } from '@components/_fresh';
 import { RootState, useAppDispatch } from '../../../../../../store';
-import { GroupViewContainer } from './_components';
+import { GroupViewContainer, MockupViewContainer } from './_components';
 
 import './StyleTab.scss';
 
@@ -49,7 +49,8 @@ export const StyleTab = () => {
           id: app.current as string,
           settings: {
             ...app.settings,
-            groupView: formData
+            groupView: formData,
+            isShowMockup
           }
         })
       );
@@ -61,11 +62,12 @@ export const StyleTab = () => {
   };
 
   const [formData, setFormData] = useState<FormProps>(initialFormData);
+  const [isShowMockup, setIsShowMockup] = useState<boolean>(false);
   const [subTab, setSubTab] = useState<platformType | string>('ios');
 
   useEffect(() => {
-    // @ts-ignore
     setFormData((prevState) => ({ ...prevState, ...app.settings?.groupView }));
+    setIsShowMockup(app.settings?.isShowMockup ?? false);
   }, [app]);
 
   return (
@@ -106,7 +108,7 @@ export const StyleTab = () => {
         onChange={setSubTab}
       />
 
-      <div className={s('filedSet', { noBorder: true })} style={{ marginBottom: 0 }}>
+      <div className={s('filedSet')}>
         <div className={s('fieldGroup')}>
           <div className={b('groupViewContainer')}>
             {groupViewData.map((item: string) => (
@@ -118,10 +120,28 @@ export const StyleTab = () => {
               />
             ))}
           </div>
+          <p className={b('note')}>{t('dashboard.apps.styles.desc')}</p>
         </div>
       </div>
 
-      <p className={b('note')}>{t('dashboard.apps.styles.desc')}</p>
+      <p className={s('subTitle')}>{t('dashboard.apps.styles.previewSettings')}</p>
+      <div className={s('filedSet', { noBorder: true })} style={{ marginBottom: 0 }}>
+        <div className={s('fieldGroup')}>
+          <div className={b('groupViewContainer')}>
+            <MockupViewContainer
+              handleSelect={() => setIsShowMockup(false)}
+              isActive={!isShowMockup}
+              isShowMockup={false}
+            />
+            <MockupViewContainer
+              handleSelect={() => setIsShowMockup(true)}
+              isActive={isShowMockup}
+              isShowMockup
+            />
+          </div>
+          <p className={b('note')}>{t('dashboard.apps.styles.mockupDesc')}</p>
+        </div>
+      </div>
     </>
   );
 };

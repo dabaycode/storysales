@@ -7,6 +7,7 @@ const b = block('SettingsBox');
 
 interface SettingsBoxGroupProps {
   title?: string | React.ReactChild;
+  noPadding?: boolean;
 }
 
 interface CollapsibleGroupProps extends SettingsBoxGroupProps {
@@ -25,7 +26,7 @@ export class SettingsBox extends React.Component {
   );
 
   static Group: React.FC<SettingsBoxGroupProps> = (props) => (
-    <div className={b('group')}>
+    <div className={b('group', { noPadding: props.noPadding })}>
       {props.title && <div className={b('title')}>{props.title}</div>}
 
       <div className={b('groupContent')}>{props.children}</div>

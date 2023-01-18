@@ -6,6 +6,7 @@ import { RootState, useAppDispatch } from '@store';
 import { GroupSelector, LocaleSelector, groupsSlice, GroupsType } from '@features';
 import { CustomGroupControl, GroupType } from '@storysdk/react';
 import { useTranslation } from 'react-i18next';
+import { PreviewSettings } from './_components/PreviewSettings';
 import HeaderButton from './_components/HeaderButton/HeaderButton';
 
 import './EditorHeader.scss';
@@ -34,6 +35,7 @@ export const EditorHeader: React.FC = memo(() => {
     [appId, groupId]
   );
   const currentLocale = useSelector((store: RootState) => store.appManager.currentLocale);
+  const [isShowMockup, setIsShowMockup] = useState<boolean>(true);
 
   const { t } = useTranslation();
 
@@ -71,7 +73,7 @@ export const EditorHeader: React.FC = memo(() => {
           <GroupSelector onChange={handleSelectGroup} />
         </div>
         <div className={b('column', { right: true })}>
-          {Object.values(stories).length && currentGroup ? (
+          {Object.values(stories).length > 0 && currentGroup && (
             <CustomGroupControl
               group={{
                 id: currentGroup?.id,
@@ -95,6 +97,7 @@ export const EditorHeader: React.FC = memo(() => {
               isFirstGroup
               isForceCloseAvailable
               isLastGroup
+              isShowMockup={isShowMockup}
               isShowing={isPreviewOpen}
               startStoryId={selectedStoryId ?? undefined}
             >
@@ -102,7 +105,12 @@ export const EditorHeader: React.FC = memo(() => {
                 {t('editor.header.preview')}
               </HeaderButton>
             </CustomGroupControl>
-          ) : null}
+          )}
+
+          <PreviewSettings
+            isShowMockup={isShowMockup}
+            onToggleMockup={(isShow) => setIsShowMockup(isShow)}
+          />
         </div>
       </div>
     </>

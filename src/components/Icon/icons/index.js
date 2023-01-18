@@ -107,6 +107,9 @@ import IconDashboardOnboarding from './icon-dashboard-onboarding';
 import IconStory from './icon-story';
 import IconIphoneSmall from './icon-iphone-small';
 import IconIphoneLarge from './icon-iphone-large';
+import IconStoryPreviewNoMockup from './icon-story-preview-no-mockup';
+import IconStoryPreviewWithMockup from './icon-story-preview-with-mockup';
+import IconPreviewSettings from './icon-preview-settings';
 
 export {
   IconElementAlignBottom,
@@ -216,5 +219,8 @@ export {
   IconDashboardOnboarding,
   IconStory,
   IconIphoneSmall,
-  IconIphoneLarge
+  IconIphoneLarge,
+  IconStoryPreviewNoMockup,
+  IconStoryPreviewWithMockup,
+  IconPreviewSettings
 };

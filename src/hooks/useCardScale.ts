@@ -3,7 +3,7 @@ import { useEffect, useState } from 'react';
 
 export const useCardScale = (defaultWindowHeight = 3205) => {
   const [, height] = useWindowSize();
-  const [scale, setScale] = useState(1);
+  const [scale, setScale] = useState(0);
 
   useEffect(() => {
     setScale(height / defaultWindowHeight);
