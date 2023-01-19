@@ -6,7 +6,7 @@ export const useGroup = (groupId: string, type: GroupsType): StoriesGroup | unde
   const groupList = useSelector((store: RootState) => store.groups);
   const onboardingList = useSelector((store: RootState) => store.onboardings);
 
-  const list = type === GroupsType.GROUPS ? groupList.groups : onboardingList.onboardings;
+  const list = type === GroupsType.GROUP ? groupList.groups : onboardingList.onboardings;
   const storiesGroups = list.find((item: StoriesGroup) => item.id === groupId);
 
   return storiesGroups;

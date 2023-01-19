@@ -26,12 +26,11 @@ export const EditorHeader: React.FC = memo(() => {
   const selectedStoryId = useSelector((store: RootState) => store.stories.editor.selectedStoryId);
   const groups = useSelector((store: RootState) => store.groups.groups);
   const onboardings = useSelector((store: RootState) => store.onboardings.onboardings);
-  const groupsList = type === GroupsType.GROUPS ? groups : onboardings;
+  const groupsList = type === GroupsType.GROUP ? groups : onboardings;
   const currentGroup = groupsList.find((group) => group.id === groupId);
   const [isPreviewOpen, setIsPreviewOpen] = useState<boolean>(false);
   const dashboardURL = useMemo(
-    () =>
-      `/dashboard/${appId}/${type === GroupsType.GROUPS ? 'stories' : 'onboardings'}/${groupId}`,
+    () => `/dashboard/${appId}/${type === GroupsType.GROUP ? 'stories' : 'onboarding'}/${groupId}`,
     [appId, groupId]
   );
   const currentLocale = useSelector((store: RootState) => store.appManager.currentLocale);
@@ -74,43 +73,44 @@ export const EditorHeader: React.FC = memo(() => {
         </div>
         <div className={b('column', { right: true })}>
           {Object.values(stories).length > 0 && currentGroup && (
-            <CustomGroupControl
-              group={{
-                id: currentGroup?.id,
-                imageUrl: currentGroup?.image,
-                title: currentGroup?.title,
-                type: currentGroup.type as GroupType,
-                settings: currentGroup.settings,
-                // @ts-ignore
-                stories: Object.values(stories)
-                  .filter((item) => currentLocale && !item.storyData[currentLocale].is_hidden)
-                  .sort((storyA, storyB) => (storyA.position < storyB.position ? -1 : 1))
-                  .map((item) => ({
-                    ...item,
-                    storyData: item.widgets,
-                    positionIndex: item.position
-                  }))
-              }}
-              handleCloseModal={handleClosePreviewModal}
-              handleNextGroup={() => undefined}
-              handlePrevGroup={() => undefined}
-              isFirstGroup
-              isForceCloseAvailable
-              isLastGroup
-              isShowMockup={isShowMockup}
-              isShowing={isPreviewOpen}
-              startStoryId={selectedStoryId ?? undefined}
-            >
-              <HeaderButton color="primary" icon="play" onClick={() => setIsPreviewOpen(true)}>
-                {t('editor.header.preview')}
-              </HeaderButton>
-            </CustomGroupControl>
+            <>
+              <CustomGroupControl
+                group={{
+                  id: currentGroup?.id,
+                  imageUrl: currentGroup?.image,
+                  title: currentGroup?.title,
+                  type: currentGroup.type as any,
+                  settings: currentGroup.settings,
+                  // @ts-ignore
+                  stories: Object.values(stories)
+                    .filter((item) => currentLocale && !item.storyData[currentLocale].is_hidden)
+                    .sort((storyA, storyB) => (storyA.position < storyB.position ? -1 : 1))
+                    .map((item) => ({
+                      ...item,
+                      storyData: item.widgets,
+                      positionIndex: item.position
+                    }))
+                }}
+                handleCloseModal={handleClosePreviewModal}
+                handleNextGroup={() => undefined}
+                handlePrevGroup={() => undefined}
+                isFirstGroup
+                isForceCloseAvailable
+                isLastGroup
+                isShowMockup={isShowMockup}
+                isShowing={isPreviewOpen}
+                startStoryId={selectedStoryId ?? undefined}
+              >
+                <HeaderButton color="primary" icon="play" onClick={() => setIsPreviewOpen(true)}>
+                  {t('editor.header.preview')}
+                </HeaderButton>
+              </CustomGroupControl>
+              <PreviewSettings
+                isShowMockup={isShowMockup}
+                onToggleMockup={(isShow) => setIsShowMockup(isShow)}
+              />
+            </>
           )}
-
-          <PreviewSettings
-            isShowMockup={isShowMockup}
-            onToggleMockup={(isShow) => setIsShowMockup(isShow)}
-          />
         </div>
       </div>
     </>

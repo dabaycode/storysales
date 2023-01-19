@@ -28,7 +28,7 @@ export const GroupsLine: React.FC<GroupsLineProps> = ({
   currentAppId,
   redirectLink,
   loadStatus,
-  type = GroupsType.GROUPS,
+  type = GroupsType.GROUP,
   onLoad,
   onSelect
 }) => {
@@ -136,7 +136,7 @@ export const GroupsLine: React.FC<GroupsLineProps> = ({
             ))}
         </div>
       </div>
-      {type === GroupsType.GROUPS && (
+      {type === GroupsType.GROUP && (
         <CreateGroupModal
           clearCurrentImage={() => setCroppedImage(initialCroppedState)}
           currentImage={croppedImage}

@@ -28,7 +28,7 @@ import { useIsDefaultLanguageChoosen } from '@features/stories/hooks';
 import { useGroupPublish } from '@features/groups/hooks';
 import { COLOR_DEFAULT } from '@modules/EditorModule/widgets/_components/ColorPicker/constants/colorPickerStyles';
 import block from 'bem-cn';
-import { Icon } from '@components';
+import { Icon, SwitchGroup } from '@components';
 import { SettingsButton } from '../../editorSettings/components/SettingsButton/SettingsButton';
 import { SettingsSelect } from '../../editorSettings/components/SettingsSelect/SettingsSelect';
 import { ControlGroup } from '../../editorSettings/components/ControlGroup/ControlGroup';
@@ -62,7 +62,7 @@ const StoryTools: React.FC = () => {
   const groups = useSelector((store: RootState) => store.groups.groups);
   const onboardings = useSelector((store: RootState) => store.onboardings.onboardings);
 
-  const groupList = type === GroupsType.GROUPS ? groups : onboardings;
+  const groupList = type === GroupsType.GROUP ? groups : onboardings;
   const currentGroup = groupList.find((group) => group.id === groupId);
 
   const { t } = useTranslation();
@@ -205,13 +205,12 @@ const StoryTools: React.FC = () => {
           withVideo
           onChange={handleChangeBackground}
         />
-        {/* 
         <SwitchGroup
           isChecked={!!selectedStory?.background.isFilled}
-          isDisabled
+          isDisabled={currentGroup?.type === GroupsType.ONBOARDING}
           label={t('editor.fillBackground')}
           onToggle={() => handleChangeBackgroundFilled(!selectedStory?.background.isFilled)}
-        /> */}
+        />
       </SettingsBox.Group>
       <SettingsBox.Group>
         {onDefaultLocale && (

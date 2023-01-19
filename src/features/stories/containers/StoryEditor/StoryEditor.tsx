@@ -75,7 +75,8 @@ export const StoryEditor: React.FC<StoryEditorProps> = ({
           cardHeight={cardHeight}
           cardTop={cardTop}
           cardWeight={cardWeight}
-          isFilled={selectedStory.background.isFilled && groupType === GroupsType.GROUPS}
+          isFilled={selectedStory.background.isFilled && groupType === GroupsType.GROUP}
+          isSafeZones={groupType === GroupsType.GROUP}
           selectedStory={selectedStory}
           showBounds={showBounds}
         />
@@ -105,9 +106,9 @@ export const StoryEditor: React.FC<StoryEditorProps> = ({
               isLarge={storiesSize === StorySize.LARGE && groupType === GroupsType.ONBOARDING}
               isLayerMoving={isLayerMoving}
               isShiftPressed={isShiftPressed}
-              isShouldShowBorder={groupType === GroupsType.GROUPS}
+              isShouldShowBorder={groupType === GroupsType.GROUP}
               story={selectedStory}
-              onBoundsChange={groupType === GroupsType.GROUPS ? setShowBounds : undefined}
+              onBoundsChange={groupType === GroupsType.GROUP ? setShowBounds : undefined}
               onLayerMoving={setIsLayerMoving}
             />
           </ErrorBoundary>

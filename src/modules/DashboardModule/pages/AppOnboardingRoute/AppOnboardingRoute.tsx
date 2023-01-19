@@ -50,7 +50,7 @@ export const AppOnboardingRoute: React.FC = () => {
     }
   }, [storiesGroup]);
 
-  const dashboardRiderectLink = `/dashboard/${appId}/onboardings/${groupsList.onboardings.length ? groupsList.onboardings[0].id : ''
+  const dashboardRiderectLink = `/dashboard/${appId}/onboarding/${groupsList.onboardings.length ? groupsList.onboardings[0].id : ''
     }`;
 
   const handleGroupsLoad = (id: string) => {
@@ -58,7 +58,7 @@ export const AppOnboardingRoute: React.FC = () => {
   };
 
   const handleGroupSelect = (id: string) => {
-    history.push(`/dashboard/${appId}/onboardings/${id}`);
+    history.push(`/dashboard/${appId}/onboarding/${id}`);
 
     dispatch(groupsSlice.actions.select(id));
   };

@@ -4,12 +4,14 @@ import {
   SettingsStoriesPreview
 } from '@features/stories/editorSettings/components';
 import { useSelector } from 'react-redux';
-import { RootState } from '@store';
+import { RootState, useAppDispatch } from '@store';
 import block from 'bem-cn';
 import { ClickMeWidgetParamsType } from '@modules';
 import { useTranslation } from 'react-i18next';
 import React, { useEffect, useState } from 'react';
-import { Story } from '@features';
+import { fetchCreateStory, Story } from '@features';
+import { DateTime } from 'luxon';
+import { useParams } from 'react-router-dom';
 import { useDebounce } from '@hooks';
 import { IconStory, IconUrl } from '@components';
 import { StoryPreviewIcon } from '../StoryPreviewIcon';
@@ -36,6 +38,8 @@ export const LinkAndActionSelect: React.FC<LinkAndActionSelectProps> = ({
   onChangeLink,
   onChangeStoryId
 }) => {
+  const dispatch = useAppDispatch();
+
   const stories = useSelector((store: RootState) => store.stories.stories);
   const selectedStoryId = useSelector((store: RootState) => store.stories.editor.selectedStoryId);
 
@@ -47,6 +51,32 @@ export const LinkAndActionSelect: React.FC<LinkAndActionSelectProps> = ({
 
   const { t } = useTranslation();
 
+  const { appId, groupId } = useParams<{
+    groupId: string;
+    appId: string;
+  }>();
+
+  const handleCreateStory = () => {
+    dispatch(
+      fetchCreateStory({
+        appId,
+        groupId,
+        story: {
+          id: 'id',
+          type: 'new',
+          widgets: [],
+          createdAt: DateTime.now().toSQL(),
+          position: Object.values(stories).length + 1,
+          background: {
+            type: 'color',
+            value: '#ffffff',
+            isFilled: true
+          }
+        }
+      })
+    );
+  };
+
   const actionOptions = [
     {
       value: 'link',
@@ -56,13 +86,7 @@ export const LinkAndActionSelect: React.FC<LinkAndActionSelectProps> = ({
       value: 'story',
       title: t('editor.openStory')
     }
-  ].filter((option) => {
-    if (option.value === 'story' && !storiesToSelect.length) {
-      return false;
-    }
-
-    return true;
-  });
+  ];
 
   useEffect(() => {
     if (params.actionType === 'link' && params.url) {
@@ -77,7 +101,7 @@ export const LinkAndActionSelect: React.FC<LinkAndActionSelectProps> = ({
       });
 
       setSelectedStory(stories[params.storyId]);
-    } else if (isActionFrist && storiesToSelect.length) {
+    } else if (isActionFrist) {
       setSelectActionType('story');
     } else {
       setSelectActionType('link');
@@ -183,8 +207,12 @@ export const LinkAndActionSelect: React.FC<LinkAndActionSelectProps> = ({
         />
       )}
 
-      {slelectActionType === 'story' && storiesToSelect.length > 0 && (
-        <SettingsStoriesPreview stories={storiesToSelect} onClick={handleStoryChoose} />
+      {slelectActionType === 'story' && (
+        <SettingsStoriesPreview
+          stories={storiesToSelect}
+          onClick={handleStoryChoose}
+          onCreateStory={handleCreateStory}
+        />
       )}
     </>
   );

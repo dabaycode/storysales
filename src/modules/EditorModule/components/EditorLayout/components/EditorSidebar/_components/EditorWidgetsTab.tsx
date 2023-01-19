@@ -87,14 +87,16 @@ export const EditorWidgetsTab = () => {
         onClick={createObject(
           StoryObjectType.SLIDER,
           {
-            width: getScalableValue(WIDGET_PARAMS[StoryObjectType.SLIDER].width),
-            height: getScalableValue(WIDGET_PARAMS[StoryObjectType.SLIDER].height),
-            realWidth: getScalableValue(WIDGET_PARAMS[StoryObjectType.SLIDER].width),
-            realHeight: getScalableValue(WIDGET_PARAMS[StoryObjectType.SLIDER].height)
+            x: WIDGET_PARAMS[StoryObjectType.SLIDER].x,
+            y: WIDGET_PARAMS[StoryObjectType.SLIDER].y,
+            width: WIDGET_PARAMS[StoryObjectType.SLIDER].width,
+            height: WIDGET_PARAMS[StoryObjectType.SLIDER].height,
+            realWidth: WIDGET_PARAMS[StoryObjectType.SLIDER].width,
+            realHeight: WIDGET_PARAMS[StoryObjectType.SLIDER].height
           },
           {
-            width: getScalableValue(WIDGET_PARAMS[StoryObjectType.SLIDER].width),
-            height: getScalableValue(WIDGET_PARAMS[StoryObjectType.SLIDER].height)
+            width: WIDGET_PARAMS[StoryObjectType.SLIDER].width,
+            height: WIDGET_PARAMS[StoryObjectType.SLIDER].height
           }
         )}
       >
@@ -112,14 +114,16 @@ export const EditorWidgetsTab = () => {
         onClick={createObject(
           StoryObjectType.QUESTION,
           {
-            width: getScalableValue(WIDGET_PARAMS[StoryObjectType.QUESTION].width),
-            height: getScalableValue(WIDGET_PARAMS[StoryObjectType.QUESTION].height),
-            realWidth: getScalableValue(WIDGET_PARAMS[StoryObjectType.QUESTION].width),
-            realHeight: getScalableValue(WIDGET_PARAMS[StoryObjectType.QUESTION].height)
+            x: WIDGET_PARAMS[StoryObjectType.QUESTION].x,
+            y: WIDGET_PARAMS[StoryObjectType.QUESTION].y,
+            width: WIDGET_PARAMS[StoryObjectType.QUESTION].width,
+            height: WIDGET_PARAMS[StoryObjectType.QUESTION].height,
+            realWidth: WIDGET_PARAMS[StoryObjectType.QUESTION].width,
+            realHeight: WIDGET_PARAMS[StoryObjectType.QUESTION].height
           },
           {
-            width: getScalableValue(WIDGET_PARAMS[StoryObjectType.QUESTION].width),
-            height: getScalableValue(WIDGET_PARAMS[StoryObjectType.QUESTION].height)
+            width: WIDGET_PARAMS[StoryObjectType.QUESTION].width,
+            height: WIDGET_PARAMS[StoryObjectType.QUESTION].height
           }
         )}
       >
@@ -140,14 +144,16 @@ export const EditorWidgetsTab = () => {
         onClick={createObject(
           StoryObjectType.CLICK_ME,
           {
-            width: getScalableValue(WIDGET_PARAMS[StoryObjectType.CLICK_ME].width),
-            height: getScalableValue(WIDGET_PARAMS[StoryObjectType.CLICK_ME].height),
-            realWidth: getScalableValue(WIDGET_PARAMS[StoryObjectType.CLICK_ME].width),
-            realHeight: getScalableValue(WIDGET_PARAMS[StoryObjectType.CLICK_ME].height)
+            x: WIDGET_PARAMS[StoryObjectType.CLICK_ME].x,
+            y: WIDGET_PARAMS[StoryObjectType.CLICK_ME].y,
+            width: WIDGET_PARAMS[StoryObjectType.CLICK_ME].width,
+            height: WIDGET_PARAMS[StoryObjectType.CLICK_ME].height,
+            realWidth: WIDGET_PARAMS[StoryObjectType.CLICK_ME].width,
+            realHeight: WIDGET_PARAMS[StoryObjectType.CLICK_ME].height
           },
           {
-            width: getScalableValue(WIDGET_PARAMS[StoryObjectType.CLICK_ME].width),
-            height: getScalableValue(WIDGET_PARAMS[StoryObjectType.CLICK_ME].height)
+            width: WIDGET_PARAMS[StoryObjectType.CLICK_ME].width,
+            height: WIDGET_PARAMS[StoryObjectType.CLICK_ME].height
           }
         )}
       >
@@ -179,14 +185,16 @@ export const EditorWidgetsTab = () => {
         onClick={createObject(
           StoryObjectType.TALK_ABOUT,
           {
-            width: getScalableValue(WIDGET_PARAMS[StoryObjectType.TALK_ABOUT].width),
-            height: getScalableValue(WIDGET_PARAMS[StoryObjectType.TALK_ABOUT].height),
-            realWidth: getScalableValue(WIDGET_PARAMS[StoryObjectType.TALK_ABOUT].width),
-            realHeight: getScalableValue(WIDGET_PARAMS[StoryObjectType.TALK_ABOUT].height)
+            x: WIDGET_PARAMS[StoryObjectType.TALK_ABOUT].x,
+            y: WIDGET_PARAMS[StoryObjectType.TALK_ABOUT].y,
+            width: WIDGET_PARAMS[StoryObjectType.TALK_ABOUT].width,
+            height: WIDGET_PARAMS[StoryObjectType.TALK_ABOUT].height,
+            realWidth: WIDGET_PARAMS[StoryObjectType.TALK_ABOUT].width,
+            realHeight: WIDGET_PARAMS[StoryObjectType.TALK_ABOUT].height
           },
           {
-            width: getScalableValue(WIDGET_PARAMS[StoryObjectType.TALK_ABOUT].width),
-            height: getScalableValue(WIDGET_PARAMS[StoryObjectType.TALK_ABOUT].height)
+            width: WIDGET_PARAMS[StoryObjectType.TALK_ABOUT].width,
+            height: WIDGET_PARAMS[StoryObjectType.TALK_ABOUT].height
           }
         )}
       >
@@ -245,15 +253,17 @@ export const EditorWidgetsTab = () => {
         onClick={createObject(
           StoryObjectType.CHOOSE_ANSWER,
           {
-            width: getScalableValue(WIDGET_PARAMS[StoryObjectType.CHOOSE_ANSWER].width),
-            height: getScalableValue(WIDGET_PARAMS[StoryObjectType.CHOOSE_ANSWER].height),
-            realWidth: getScalableValue(WIDGET_PARAMS[StoryObjectType.CHOOSE_ANSWER].width),
-            realHeight: getScalableValue(WIDGET_PARAMS[StoryObjectType.CHOOSE_ANSWER].height)
+            x: WIDGET_PARAMS[StoryObjectType.CHOOSE_ANSWER].x,
+            y: WIDGET_PARAMS[StoryObjectType.CHOOSE_ANSWER].y,
+            width: WIDGET_PARAMS[StoryObjectType.CHOOSE_ANSWER].width,
+            height: WIDGET_PARAMS[StoryObjectType.CHOOSE_ANSWER].height,
+            realWidth: WIDGET_PARAMS[StoryObjectType.CHOOSE_ANSWER].width,
+            realHeight: WIDGET_PARAMS[StoryObjectType.CHOOSE_ANSWER].height
           },
 
           {
-            width: getScalableValue(WIDGET_PARAMS[StoryObjectType.CHOOSE_ANSWER].width),
-            height: getScalableValue(WIDGET_PARAMS[StoryObjectType.CHOOSE_ANSWER].height)
+            width: WIDGET_PARAMS[StoryObjectType.CHOOSE_ANSWER].width,
+            height: WIDGET_PARAMS[StoryObjectType.CHOOSE_ANSWER].height
           }
         )}
       >

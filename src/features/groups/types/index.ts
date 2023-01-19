@@ -17,7 +17,7 @@ export interface StoriesGroupBase {
   endDate?: string;
   statistic?: StoriesGroupAnalytic;
   groupData?: any;
-  type: 'group' | 'onboarding';
+  type: GroupsType;
 }
 
 export interface StoriesGroupSettings {
@@ -45,6 +45,6 @@ export interface CropProps {
 }
 
 export enum GroupsType {
-  GROUPS = 'groups',
-  ONBOARDING = 'onboardings'
+  GROUP = 'group',
+  ONBOARDING = 'onboarding'
 }

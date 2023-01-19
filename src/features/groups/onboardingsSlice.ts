@@ -1,6 +1,6 @@
 import { createAsyncThunk, createSlice, PayloadAction } from '@reduxjs/toolkit';
 import { API } from '@services';
-import { informSlice, StoriesGroup, StorySize } from '@features';
+import { GroupsType, informSlice, StoriesGroup, StorySize } from '@features';
 import i18n from '../../i18n/i18n';
 
 interface State {
@@ -86,7 +86,7 @@ export const fetchCreateOnboarding = createAsyncThunk(
     const { data } = await API.groups.create({
       appId: params.appId,
       image: imageUrl,
-      type: 'onboarding',
+      type: GroupsType.ONBOARDING,
       fileId,
       name: params.name,
       startTime: params.startTime,
@@ -156,7 +156,7 @@ export const fetchChangeOnboardingPublishStatus = createAsyncThunk(
     if (currentGroup) {
       const reqParams = { ...currentGroup, active: params.active };
 
-      reqParams.type = 'onboarding';
+      reqParams.type = GroupsType.ONBOARDING;
       reqParams.title = currentGroup.groupData.title;
       reqParams.image = currentGroup.groupData.image;
       reqParams.groupId = currentGroup.id;
@@ -225,7 +225,7 @@ export const fetchUpdateOnboarding = createAsyncThunk(
         reqParams.image = currentGroup.groupData.image;
       }
 
-      reqParams.type = 'onboarding';
+      reqParams.type = GroupsType.ONBOARDING;
 
       const { data } = await API.groups.update(reqParams);
 
@@ -282,7 +282,7 @@ export const fetchOnboardings = createAsyncThunk(
         onboardingsSlice.actions.init({
           appId: params.appId,
           groups: data.data
-            .filter((item: any) => item.type === 'onboarding')
+            .filter((item: any) => item.type === GroupsType.ONBOARDING)
             .map((group: any) => ({
               id: group.id,
               title: group.title[currentLocale],
@@ -291,7 +291,7 @@ export const fetchOnboardings = createAsyncThunk(
               startDate: group.start_time,
               endDate: group.end_time,
               settings: group.settings,
-              type: 'onboarding',
+              type: GroupsType.ONBOARDING,
               groupData: {
                 title: group.title,
                 image: group.image_url

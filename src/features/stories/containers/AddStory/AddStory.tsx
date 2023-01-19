@@ -53,105 +53,35 @@ const AddStory: React.FC<Props> = ({ isEditorMode, type }) => {
   };
 
   const handleCreateStoryFromDashboard = () => {
-    if (!isEditorMode) {
-      dispatch(
-        fetchCreateStory({
-          appId,
-          groupId,
-          story: {
-            id: 'id',
-            widgets: [],
-            type: 'new',
-            createdAt: DateTime.now().toSQL(),
-            position: Object.values(state.stories).length + 1,
-            background: {
-              type: 'color',
-              value: '#ffffff',
-              isFilled: true
-            }
+    dispatch(
+      fetchCreateStory({
+        appId,
+        groupId,
+        story: {
+          id: 'id',
+          widgets: [],
+          type: 'new',
+          createdAt: DateTime.now().toSQL(),
+          position: Object.values(state.stories).length + 1,
+          background: {
+            type: 'color',
+            value: '#ffffff',
+            isFilled: true
           }
-        })
-      ).then(() => {
-        history.push({
-          pathname: `/editor/${appId}/${type}/${groupId}`
-        });
-      });
-    }
-  };
-
-  const handleCreateStoryByImage = async (background: BackgroundBlob) => {
-    if (background.type === 'video' || background.type === 'image') {
-      const newModalId = nanoid(6);
-
-      dispatch(
-        informSlice.actions.addMessage({
-          id: newModalId,
-          type: 'progress',
-          // @ts-ignore
-          text: background.value.name
-        })
-      );
-
-      const { data } = await API.storage.create({
-        file: background.value,
-        onUploadProgress: onUploadProgress(dispatch),
-        modalProgressId: newModalId
-      });
-
-      if (data && data.data && !data.error) {
-        dispatch(
-          fetchCreateStory({
-            appId,
-            groupId,
-            story: {
-              id: 'id',
-              widgets: [],
-              type: 'new',
-              createdAt: DateTime.now().toSQL(),
-              // status: StoryStatus.DRAFT,
-              position: Object.values(state.stories).length + 1,
-              background: { type: background.type, value: data.data.file_url }
-            }
-          })
-        );
-      }
-    }
-  };
-
-  const handleClickImageInput = () => {
-    if (fileInputRef.current) {
-      fileInputRef.current.click();
-    }
-  };
-
-  const inputChangeHandler = () => {
-    if (fileInputRef.current) {
-      const files = fileInputRef.current.files;
-
-      if (files && files.length) {
-        if (files[0] && files[0].size / KB_IN_MB > MAX_FILE_SIZE_KB) {
-          dispatch(
-            informSlice.actions.addMessage({
-              type: 'warn',
-              text: `${t('errors.fileSize')} ${MAX_FILE_SIZE_MB}MB.`
-            })
-          );
-        } else if (files[0].type.includes('image')) {
-          handleCreateStoryByImage({ type: 'image', value: files[0] });
-        } else if (files[0].type.includes('video')) {
-          handleCreateStoryByImage({ type: 'video', value: files[0] });
         }
-
-        fileInputRef.current.value = '';
-      }
-    }
+      })
+    ).then(() => {
+      history.push({
+        pathname: `/editor/${appId}/${type}/${groupId}`
+      });
+    });
   };
 
   return (
     <>
       <button
         className={b({ editorVariant: isEditorMode })}
-        onClick={handleCreateStoryFromDashboard}
+        onClick={isEditorMode ? handleCreateStory : handleCreateStoryFromDashboard}
       >
         <div className={b('circle')}>
           {isEditorMode ? (
@@ -162,24 +92,6 @@ const AddStory: React.FC<Props> = ({ isEditorMode, type }) => {
         </div>
 
         <p className={b('text')}>{t('dashboard.stories.add')}</p>
-
-        <div className={b('button-group')}>
-          <button className={b('button')} onClick={handleCreateStory}>
-            <Icon className={b('btn-icon').toString()} name="blank" variant="editor" />
-            {t('dashboard.stories.blankStory')}
-          </button>
-          <button className={b('button')} onClick={handleClickImageInput}>
-            <Icon className={b('btn-icon').toString()} name="image" variant="editor" />
-            <input
-              accept="image/jpeg,image/png,image/gif,image/webp,video/mp4,video/x-m4v,video/webm,video/ogg,video/ogv,video/avi"
-              hidden
-              ref={fileInputRef}
-              type="file"
-              onChange={inputChangeHandler}
-            />
-            {t('dashboard.stories.uploadImage')}
-          </button>
-        </div>
       </button>
     </>
   );

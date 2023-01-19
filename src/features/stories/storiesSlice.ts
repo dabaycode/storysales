@@ -265,6 +265,19 @@ export const storiesSlice = createSlice({
         state.stories[selectedStoryId].widgets = state.stories[selectedStoryId].widgets.filter(
           ({ id }) => !selectedWidgetIds.includes(id)
         );
+
+        state.editor.selectedWidgetIds = state.editor.selectedWidgetIds.filter(
+          (id) => !selectedWidgetIds.includes(id)
+        );
+
+        state.editor.changedObjects = [
+          ...state.editor.changedObjects,
+          {
+            id: nanoid(),
+            storyId: selectedStoryId,
+            saveStatus: SaveStatus.NOT_SAVED
+          }
+        ];
       }
     },
     updateStoryWidgets(state, action: PayloadAction<Widget[]>) {

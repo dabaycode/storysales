@@ -12,28 +12,38 @@ export const WIDGET_PARAMS = {
     height: 37
   },
   [StoryObjectType.SLIDER]: {
-    width: 196,
-    height: 95
+    width: 641,
+    height: 95,
+    x: 220,
+    y: 220
   },
   [StoryObjectType.QUESTION]: {
-    width: 196,
-    height: 90
+    width: 641,
+    height: 90,
+    x: 220,
+    y: 220
   },
   [StoryObjectType.CLICK_ME]: {
-    width: 196,
-    height: 50
+    width: 900,
+    height: 192,
+    x: 90,
+    y: 90
   },
   [StoryObjectType.TALK_ABOUT]: {
-    width: 196,
-    height: 126
+    width: 641,
+    height: 126,
+    x: 220,
+    y: 220
   },
   [StoryObjectType.EMOJI_REACTION]: {
     width: 190,
     height: 70
   },
   [StoryObjectType.CHOOSE_ANSWER]: {
-    width: 196,
-    height: 143
+    width: 641,
+    height: 143,
+    x: 220,
+    y: 220
   }
 };
 

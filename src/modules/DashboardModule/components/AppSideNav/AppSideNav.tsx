@@ -47,9 +47,9 @@ export const AppSideNav: React.FC<Props> = (props) => {
           </Link>
           <Link
             className={b('link', {
-              current: tab === 'onboardings'
+              current: tab === 'onboarding'
             })}
-            to={`/dashboard/${appId}/onboardings`}
+            to={`/dashboard/${appId}/onboarding`}
           >
             <IconDashboardOnboarding
               className={b('icon', {

@@ -18,7 +18,7 @@ export const AppStoriesRoute: React.FC = () => {
 
   const groupsList = useSelector((store: RootState) => store.groups);
 
-  const storiesGroup = useGroup(groupId, GroupsType.GROUPS);
+  const storiesGroup = useGroup(groupId, GroupsType.GROUP);
   const dispatch = useAppDispatch();
   const history = useHistory();
 
@@ -30,7 +30,7 @@ export const AppStoriesRoute: React.FC = () => {
       title: t('dashboard.stories.title'),
       component: GroupStoriesTab,
       props: {
-        type: GroupsType.GROUPS
+        type: GroupsType.GROUP
       }
     },
     {
