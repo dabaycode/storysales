@@ -4,7 +4,7 @@ import { useSelector } from 'react-redux';
 import block from 'bem-cn';
 import { RootState, useAppDispatch } from '@store';
 import { GroupSelector, LocaleSelector, groupsSlice, GroupsType } from '@features';
-import { CustomGroupControl, GroupType } from '@storysdk/react';
+import { CustomGroupControl } from '@storysdk/react';
 import { useTranslation } from 'react-i18next';
 import { PreviewSettings } from './_components/PreviewSettings';
 import HeaderButton from './_components/HeaderButton/HeaderButton';
@@ -99,6 +99,7 @@ export const EditorHeader: React.FC = memo(() => {
                 isLastGroup
                 isShowMockup={isShowMockup}
                 isShowing={isPreviewOpen}
+                isStatusBarActive
                 startStoryId={selectedStoryId ?? undefined}
               >
                 <HeaderButton color="primary" icon="play" onClick={() => setIsPreviewOpen(true)}>

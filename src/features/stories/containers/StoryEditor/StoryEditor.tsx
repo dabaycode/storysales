@@ -84,11 +84,15 @@ export const StoryEditor: React.FC<StoryEditorProps> = ({
           {isHidden && <StoryHiddenMessage borderRadius={hiddenBorderRadius} selected />}
         </div>
 
-        {storiesSize === StorySize.LARGE ? (
-          <img alt="" className={b('mockup')} src="/images/iphone-mockup-large.png" />
-        ) : (
-          <img alt="" className={b('mockup')} src="/images/iphone-mockup-small.svg" />
-        )}
+        <img
+          alt=""
+          className={b('mockup')}
+          src={
+            storiesSize === StorySize.LARGE
+              ? '/images/iphone-mockup-large.png'
+              : '/images/iphone-mockup-small.svg'
+          }
+        />
 
         <div
           className={innerClassName ?? ''}

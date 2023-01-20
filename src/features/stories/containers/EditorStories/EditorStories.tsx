@@ -235,7 +235,7 @@ export const EditorStories: React.FC = () => {
   const handleEditorClick = useCallback(
     (e: any) => {
       if (
-        !e.nativeEvent.path.some(
+        e.nativeEvent?.path?.some(
           (item: any) =>
             item.classList &&
             (item.classList.contains('StoryPreview') ||
