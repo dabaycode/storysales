@@ -1,6 +1,6 @@
 import { createAsyncThunk, createSlice, PayloadAction } from '@reduxjs/toolkit';
 import { API } from '@services';
-import { informSlice, StoriesGroup } from '@features';
+import { GroupsType, informSlice, StoriesGroup } from '@features';
 import i18n from '../../i18n/i18n';
 
 interface State {
@@ -86,7 +86,7 @@ export const fetchCreateGroup = createAsyncThunk(
     const { data } = await API.groups.create({
       appId: params.appId,
       image: imageUrl,
-      type: 'group',
+      type: GroupsType.GROUP,
       fileId,
       name: params.name,
       startTime: params.startTime,
@@ -150,7 +150,7 @@ export const fetchChangeGroupPublishStatus = createAsyncThunk(
     if (currentGroup) {
       const reqParams = { ...currentGroup, active: params.active };
 
-      reqParams.type = 'group';
+      reqParams.type = GroupsType.GROUP;
       reqParams.title = currentGroup.groupData.title;
       reqParams.image = currentGroup.groupData.image;
       reqParams.groupId = currentGroup.id;
@@ -219,7 +219,7 @@ export const fetchUpdateGroup = createAsyncThunk(
         reqParams.image = currentGroup.groupData.image;
       }
 
-      reqParams.type = 'group';
+      reqParams.type = GroupsType.GROUP;
 
       const { data } = await API.groups.update(reqParams);
 
@@ -273,7 +273,7 @@ export const fetchGroups = createAsyncThunk(
         groupsSlice.actions.init({
           appId: params.appId,
           groups: data.data
-            .filter((item: any) => item.type === 'group')
+            .filter((item: any) => item.type === GroupsType.GROUP)
             .map((group: any) => ({
               id: group.id,
               title: group.title[currentLocale],
@@ -281,7 +281,7 @@ export const fetchGroups = createAsyncThunk(
               active: group.active,
               startDate: group.start_time,
               endDate: group.end_time,
-              type: 'group',
+              type: GroupsType.GROUP,
               groupData: {
                 title: group.title,
                 image: group.image_url

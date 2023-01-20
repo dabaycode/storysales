@@ -23,12 +23,12 @@ export const DashboardModule: React.FC = () => (
         <AppStoriesRoute />
       </DashboardLayout>
     </Route>
-    <Route exact path="/dashboard/:appId/onboardings">
+    <Route exact path="/dashboard/:appId/onboarding">
       <DashboardLayout>
         <AppOnboardingRoute />
       </DashboardLayout>
     </Route>
-    <Route exact path="/dashboard/:appId/onboardings/:groupId">
+    <Route exact path="/dashboard/:appId/onboarding/:groupId">
       <DashboardLayout>
         <AppOnboardingRoute />
       </DashboardLayout>

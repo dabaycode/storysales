@@ -60,7 +60,7 @@ export const GroupSettingsTab: React.FC = () => {
   const imageFiles = React.useRef<File[] | null>(null);
   const appState = useSelector((state: RootState) => state);
   const { groupId } = useParams<{ groupId: string }>();
-  const storiesGroup = useGroup(groupId, GroupsType.GROUPS);
+  const storiesGroup = useGroup(groupId, GroupsType.GROUP);
   const app = appState.appManager;
   const { t } = useTranslation();
 

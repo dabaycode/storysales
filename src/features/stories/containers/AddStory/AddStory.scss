@@ -15,26 +15,11 @@
 
   &_editorVariant {
     border: 2px dashed #E9E6E9;
-
-    &:hover {
-      .AddStory__text {
-        display: none;
-      }
-    }
   }
-  //transition: .3s background-color ease-in;
-
-  //&:hover  &__circle {
-  //  background-color: $pink;
-  //
-  //  .AddStory__plus-icon {
-  //    fill: #ffffff;
-  //  }
-  //}
 
   &:hover {
-    border: none; 
-    
+    border: none;
+
     .AddStory__circle {
       background-color: map-get($fresh-theme-colors, 'pink');
     }
@@ -49,7 +34,10 @@
   }
 
   &_editorVariant:hover {
-    background-color: #18182E;
+    .AddStory__plus-icon {
+      stroke: none;
+      fill: #ffffff;
+    }
   }
 
   &:not(:hover) &__circle {
@@ -65,10 +53,6 @@
     border-radius: 50px;
     background-color: map-get($fresh-theme-colors, 'grey-background');
     transition: .225s all ease-in-out;
-  }
-
-  &_editorVariant &__circle {
-    display: none;
   }
 
   &__plus-icon {

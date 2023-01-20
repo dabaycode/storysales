@@ -6,8 +6,10 @@ import React, { useEffect, useState } from 'react';
 import { BACKGROUND_HEIGHT_SIZE_INDEX, BondsType, CARD_WIDTH_INIT } from '@features';
 import block from 'bem-cn';
 import { useTranslation } from 'react-i18next';
+import { DateTime } from 'luxon';
 import { useCardSize } from '@hooks';
 import './StoryEditorBackground.scss';
+import { IconIphoneBattery, IconIphoneCellular, IconIphoneWifi } from '@components';
 
 interface StoryEditorBackgroundProps {
   selectedStory: Story;
@@ -16,6 +18,7 @@ interface StoryEditorBackgroundProps {
   cardHeight: number;
   showBounds: BondsType;
   isFilled?: boolean;
+  isSafeZones?: boolean;
 }
 
 const INIT_ELEMENT_STYLES = {
@@ -23,7 +26,16 @@ const INIT_ELEMENT_STYLES = {
   bakgroundBorderRadius: 20,
   topFontSize: 14,
   tooltipFontSize: 12,
-  tooltipPostition: 20
+  tooltipPostition: 20,
+  paddingSideMockTop: 37,
+  paddingSideMockBottom: 14,
+  paddingBottomMockTop: 12,
+  paddingTopMockBottom: 25,
+  paddingBottomMockBottom: 51,
+  mockIconCellularWidth: 17,
+  mockIconWifiWidth: 15,
+  mockIconBatteryWidth: 25,
+  mockIconHeight: 17
 };
 
 const b = block('StoryEditorBackground');
@@ -34,10 +46,19 @@ export const StoryEditorBackground: React.FC<StoryEditorBackgroundProps> = ({
   cardWeight,
   cardHeight,
   isFilled,
-  showBounds
+  showBounds,
+  isSafeZones
 }) => {
   const backgroundSize = useCardSize(undefined, BACKGROUND_HEIGHT_SIZE_INDEX, true);
   const [isVideoLoading, setVideoLoading] = useState(false);
+  const [time, setTime] = useState(DateTime.now().toFormat('HH:mm'));
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setTime(DateTime.now().toFormat('HH:mm'));
+    }, 1000);
+    return () => clearInterval(interval);
+  }, []);
 
   const backgroundTop = getReducedValue(
     INIT_ELEMENT_STYLES.backgroundTop * backgroundSize.width,
@@ -50,6 +71,46 @@ export const StoryEditorBackground: React.FC<StoryEditorBackgroundProps> = ({
   );
   const tooltipPostition = getReducedValue(
     INIT_ELEMENT_STYLES.tooltipPostition * backgroundSize.width,
+    CARD_WIDTH_INIT
+  );
+  const topFontSize = getReducedValue(
+    INIT_ELEMENT_STYLES.topFontSize * backgroundSize.width,
+    CARD_WIDTH_INIT
+  );
+  const paddingSideMockTop = getReducedValue(
+    INIT_ELEMENT_STYLES.paddingSideMockTop * backgroundSize.width,
+    CARD_WIDTH_INIT
+  );
+  const paddingSideMockBottom = getReducedValue(
+    INIT_ELEMENT_STYLES.paddingSideMockBottom * backgroundSize.width,
+    CARD_WIDTH_INIT
+  );
+  const paddingBottomMockTop = getReducedValue(
+    INIT_ELEMENT_STYLES.paddingBottomMockTop * backgroundSize.width,
+    CARD_WIDTH_INIT
+  );
+  const paddingBottomMockBottom = getReducedValue(
+    INIT_ELEMENT_STYLES.paddingBottomMockBottom * backgroundSize.width,
+    CARD_WIDTH_INIT
+  );
+  const mockIconCellularWidth = getReducedValue(
+    INIT_ELEMENT_STYLES.mockIconCellularWidth * backgroundSize.width,
+    CARD_WIDTH_INIT
+  );
+  const mockIconWifiWidth = getReducedValue(
+    INIT_ELEMENT_STYLES.mockIconWifiWidth * backgroundSize.width,
+    CARD_WIDTH_INIT
+  );
+  const mockIconBatteryWidth = getReducedValue(
+    INIT_ELEMENT_STYLES.mockIconBatteryWidth * backgroundSize.width,
+    CARD_WIDTH_INIT
+  );
+  const mockIconHeight = getReducedValue(
+    INIT_ELEMENT_STYLES.mockIconHeight * backgroundSize.width,
+    CARD_WIDTH_INIT
+  );
+  const paddingTopMockBottom = getReducedValue(
+    INIT_ELEMENT_STYLES.paddingTopMockBottom * backgroundSize.width,
     CARD_WIDTH_INIT
   );
 
@@ -85,47 +146,111 @@ export const StoryEditorBackground: React.FC<StoryEditorBackgroundProps> = ({
         )}
       </div>
 
-      {showBounds.top && (
-        <div
-          className={b('backroundMockTop', {
-            yellow: true
-          })}
-          style={{
-            height: cardTop
-          }}
-        >
+      {isSafeZones && (
+        <>
           <div
-            className={b('tooltip')}
+            className={b('backroundMockTop', {
+              yellow: showBounds.top,
+              transparent: isFilled && !showBounds.top
+            })}
             style={{
               top: tooltipPostition,
-              fontSize: tooltipFontSize
+              height: cardTop - tooltipPostition,
+              paddingLeft: paddingSideMockTop,
+              paddingRight: paddingSideMockTop,
+              paddingBottom: paddingBottomMockTop
             }}
           >
-            {t('editor.safeZoneTooltipText')}
-          </div>
-        </div>
-      )}
+            {showBounds.top && (
+              <div
+                className={b('tooltip')}
+                style={{
+                  top: 0,
+                  fontSize: tooltipFontSize
+                }}
+              >
+                {t('editor.safeZoneTooltipText')}
+              </div>
+            )}
 
-      {showBounds.bottom && (
-        <div
-          className={b('backroundMockBottom', {
-            yellow: true
-          })}
-          style={{
-            bottom: tooltipPostition,
-            height: backgroundSize.height - cardHeight - cardTop + tooltipPostition
-          }}
-        >
+            {!isFilled && !showBounds.top && (
+              <>
+                <span
+                  className={b('backroundMockTopTime')}
+                  style={{
+                    fontSize: topFontSize
+                  }}
+                >
+                  {time}
+                </span>
+                <div
+                  className={b('backroundMockTopRightContainer')}
+                  style={{
+                    height: mockIconHeight
+                  }}
+                >
+                  <div
+                    className={b('backroundMockTopIconWrapper')}
+                    style={{
+                      width: mockIconCellularWidth
+                    }}
+                  >
+                    <IconIphoneCellular className={b('backroundMockTopIcon').toString()} />
+                  </div>
+                  <div
+                    className={b('backroundMockTopIconWrapper')}
+                    style={{
+                      width: mockIconWifiWidth
+                    }}
+                  >
+                    <IconIphoneWifi className={b('backroundMockTopIcon').toString()} />
+                  </div>
+                  <div
+                    className={b('backroundMockTopIconWrapper')}
+                    style={{
+                      width: mockIconBatteryWidth
+                    }}
+                  >
+                    <IconIphoneBattery className={b('backroundMockTopIcon').toString()} />
+                  </div>
+                </div>
+              </>
+            )}
+          </div>
+
           <div
-            className={b('tooltip')}
+            className={b('backroundMockBottom', {
+              yellow: showBounds.bottom,
+              transparent: isFilled && !showBounds.bottom
+            })}
             style={{
-              bottom: 0,
-              fontSize: tooltipFontSize
+              bottom: tooltipPostition,
+              height: backgroundSize.height - cardHeight - cardTop + tooltipPostition,
+              paddingTop: paddingTopMockBottom,
+              paddingLeft: paddingSideMockBottom,
+              paddingRight: paddingSideMockBottom,
+              paddingBottom: paddingBottomMockBottom
             }}
           >
-            {t('editor.safeZoneTooltipText')}
+            {showBounds.bottom ? (
+              <div
+                className={b('tooltip')}
+                style={{
+                  bottom: 0,
+                  fontSize: tooltipFontSize
+                }}
+              >
+                {t('editor.safeZoneTooltipText')}
+              </div>
+            ) : (
+              <img
+                alt=""
+                className={b('backroundMockBottomImage', { hide: isFilled })}
+                src="/images/iphone-mockup-bottom.png"
+              />
+            )}
           </div>
-        </div>
+        </>
       )}
     </>
   );

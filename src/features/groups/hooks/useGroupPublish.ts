@@ -9,7 +9,7 @@ import { useGroup } from './useGroup';
 export const useGroupPublish = (
   appId: string,
   groupId: string,
-  type: GroupsType = GroupsType.GROUPS
+  type: GroupsType = GroupsType.GROUP
 ) => {
   const group = useGroup(groupId, type);
 

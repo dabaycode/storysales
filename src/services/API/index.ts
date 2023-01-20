@@ -1,6 +1,6 @@
 import axios from 'axios';
 import { nanoid } from 'nanoid';
-import { Story } from '@features';
+import { GroupsType, Story } from '@features';
 import { Auth } from '@utils';
 
 export const API = {
@@ -99,7 +99,7 @@ export const API = {
       appId: string;
       name: string;
       image: string;
-      type: 'group' | 'onboarding';
+      type: GroupsType;
       fileId?: string;
       startTime?: string;
       endTime?: string;

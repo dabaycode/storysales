@@ -25,12 +25,12 @@ export const GroupSelector: React.FC<Props> = memo(({ onChange }) => {
   const currentLocale = useSelector((store: RootState) => store.appManager.currentLocale);
   const groups = useSelector((store: RootState) => store.groups.groups);
   const onboardings = useSelector((store: RootState) => store.onboardings.onboardings);
-  const groupList = type === GroupsType.GROUPS ? groups : onboardings;
+  const groupList = type === GroupsType.GROUP ? groups : onboardings;
   const currentGroup = groupList.find((group) => group.id === groupId);
 
   useEffect(() => {
     if (currentLocale && !groupList.length) {
-      dispatch(type === GroupsType.GROUPS ? fetchGroups({ appId }) : fetchOnboardings({ appId }));
+      dispatch(type === GroupsType.GROUP ? fetchGroups({ appId }) : fetchOnboardings({ appId }));
     }
   }, [appId, dispatch, groupList.length, groupId, currentLocale]);
 

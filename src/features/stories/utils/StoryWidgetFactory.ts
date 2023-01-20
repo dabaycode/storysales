@@ -36,8 +36,8 @@ class StoryWidgetFactory {
   protected [StoryObjectType.CLICK_ME] = (font?: string): ClickMeWidgetParamsType => ({
     text: i18n.t('editor.widgets.clickMe'),
     fontFamily: font ?? 'Roboto',
-    fontSize: getScalableValue(16),
-    iconSize: getScalableValue(18),
+    fontSize: 64,
+    iconSize: 64,
     color: { type: 'color', value: '#ffffff' },
     fontParams: { style: 'normal', weight: 400 },
     opacity: 100,
@@ -104,8 +104,8 @@ class StoryWidgetFactory {
   protected [StoryObjectType.SWIPE_UP] = (font?: string): SwipeUpWidgetParamsType => ({
     text: i18n.t('editor.widgets.swipeUp'),
     fontFamily: font ?? 'Roboto',
-    fontSize: getScalableValue(14),
-    iconSize: getScalableValue(18),
+    fontSize: 64,
+    iconSize: 67,
     color: { type: 'color', value: '#000000' },
     opacity: 100,
     fontParams: { style: 'normal', weight: 400 },
@@ -197,13 +197,13 @@ class StoryWidgetFactory {
         };
       case StoryObjectType.TEXT:
         return {
-          width: 900,
+          width: WIDGET_PARAMS[StoryObjectType.TEXT].width,
           height: getScalableValue(WIDGET_PARAMS[StoryObjectType.TEXT].height)
         };
       case StoryObjectType.TALK_ABOUT:
         return {
-          width: getScalableValue(WIDGET_PARAMS[StoryObjectType.TALK_ABOUT].width),
-          height: getScalableValue(WIDGET_PARAMS[StoryObjectType.TALK_ABOUT].height)
+          width: WIDGET_PARAMS[StoryObjectType.TALK_ABOUT].width,
+          height: WIDGET_PARAMS[StoryObjectType.TALK_ABOUT].height
         };
       case StoryObjectType.SWIPE_UP:
         return {
@@ -212,8 +212,8 @@ class StoryWidgetFactory {
         };
       case StoryObjectType.SLIDER:
         return {
-          width: getScalableValue(WIDGET_PARAMS[StoryObjectType.SLIDER].width),
-          height: getScalableValue(WIDGET_PARAMS[StoryObjectType.SLIDER].height)
+          width: WIDGET_PARAMS[StoryObjectType.SLIDER].width,
+          height: WIDGET_PARAMS[StoryObjectType.SLIDER].height
         };
       case StoryObjectType.RECTANGLE:
         return {
@@ -222,8 +222,8 @@ class StoryWidgetFactory {
         };
       case StoryObjectType.QUESTION:
         return {
-          width: getScalableValue(WIDGET_PARAMS[StoryObjectType.QUESTION].width),
-          height: getScalableValue(WIDGET_PARAMS[StoryObjectType.QUESTION].height)
+          width: WIDGET_PARAMS[StoryObjectType.QUESTION].width,
+          height: WIDGET_PARAMS[StoryObjectType.QUESTION].height
         };
       case StoryObjectType.GIPHY:
         return {
@@ -242,13 +242,13 @@ class StoryWidgetFactory {
         };
       case StoryObjectType.CLICK_ME:
         return {
-          width: getScalableValue(WIDGET_PARAMS[StoryObjectType.CLICK_ME].width),
-          height: getScalableValue(WIDGET_PARAMS[StoryObjectType.CLICK_ME].height)
+          width: WIDGET_PARAMS[StoryObjectType.CLICK_ME].width,
+          height: WIDGET_PARAMS[StoryObjectType.CLICK_ME].height
         };
       case StoryObjectType.CHOOSE_ANSWER:
         return {
-          width: getScalableValue(WIDGET_PARAMS[StoryObjectType.CHOOSE_ANSWER].width),
-          height: getScalableValue(WIDGET_PARAMS[StoryObjectType.CHOOSE_ANSWER].height)
+          width: WIDGET_PARAMS[StoryObjectType.CHOOSE_ANSWER].width,
+          height: WIDGET_PARAMS[StoryObjectType.CHOOSE_ANSWER].height
         };
       default:
         return {

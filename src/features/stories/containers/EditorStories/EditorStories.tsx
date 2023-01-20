@@ -63,7 +63,7 @@ export const EditorStories: React.FC = () => {
   const groups = useSelector((store: RootState) => store.groups.groups);
   const onboardings = useSelector((store: RootState) => store.onboardings.onboardings);
 
-  const groupList = type === GroupsType.GROUPS ? groups : onboardings;
+  const groupList = type === GroupsType.GROUP ? groups : onboardings;
   const currentGroup = groupList.find((group) => group.id === groupId);
 
   const [storiesSize, setStoriesSize] = useState<StorySize>(
@@ -235,7 +235,7 @@ export const EditorStories: React.FC = () => {
   const handleEditorClick = useCallback(
     (e: any) => {
       if (
-        !e.nativeEvent.path.some(
+        e.nativeEvent?.path?.some(
           (item: any) =>
             item.classList &&
             (item.classList.contains('StoryPreview') ||
