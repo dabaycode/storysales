@@ -4,7 +4,6 @@ import './EmojiReactionWidgetControl.scss';
 import { Emoji } from 'emoji-mart';
 import { WidgetPositionType, WidgetPositionLimitsType } from '@features';
 import { calculateElementSizeByHeight } from '@modules/EditorModule/utils';
-import { nanoid } from 'nanoid';
 import { EmojiReactionWidgetParamsType } from '../../_types';
 
 const b = block('EmojiReactionWidgetControl');
@@ -68,8 +67,8 @@ export const EmojiReactionWidgetControl: React.FunctionComponent<Props> = (props
 
   return (
     <div className={b({ color: params.color })} style={elementSizes.widget}>
-      {params.emoji.map((emoji) => (
-        <div className={b('item')} key={nanoid()} style={elementSizes.item}>
+      {params.emoji.map((emoji, index) => (
+        <div className={b('item')} key={`${emoji.unicode}-${index}`} style={elementSizes.item}>
           <Emoji emoji={emoji.name} set="apple" size={elementSizes.emoji.width} />
         </div>
       ))}

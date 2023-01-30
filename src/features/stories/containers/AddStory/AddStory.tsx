@@ -3,12 +3,8 @@ import block from 'bem-cn';
 import { useSelector } from 'react-redux';
 import { useHistory, useParams } from 'react-router-dom';
 import { RootState, useAppDispatch } from '@store';
-import { API } from '@services';
 import { DateTime } from 'luxon';
-import { GroupsType, informSlice, KB_IN_MB, MAX_FILE_SIZE_KB, MAX_FILE_SIZE_MB } from '@features';
-import { BackgroundBlob } from '@features/stories/types';
-import { nanoid } from 'nanoid';
-import { onUploadProgress } from '@features/inform/utils';
+import { GroupsType } from '@features';
 import { useTranslation } from 'react-i18next';
 import { Icon } from '@components';
 import { fetchCreateStory } from '../../storiesSlice';
@@ -28,8 +24,6 @@ const AddStory: React.FC<Props> = ({ isEditorMode, type }) => {
   const dispatch = useAppDispatch();
 
   const { t } = useTranslation();
-
-  const fileInputRef = React.useRef<HTMLInputElement | null>(null);
 
   const handleCreateStory = () => {
     dispatch(

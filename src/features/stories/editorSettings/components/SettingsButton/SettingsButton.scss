@@ -13,21 +13,22 @@
   font-weight: 600;
   font-size: 12px;
   line-height: 18px;
-  color: $lignt-grey;
+  color: $light-grey;
 
   &__icon {
     margin-right: 8px;
 
-    & svg > path {
+    & svg>path {
       stroke: #AFAFAF !important;
- 
+
     }
   }
 
   &:hover {
     background: map-get($fresh-theme-colors, 'pink');
     color: #FFFFFF;
-    & svg > path {
+
+    & svg>path {
       stroke: #FFFFFF !important;
       fill: map-get($fresh-theme-colors, 'pink');
     }

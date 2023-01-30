@@ -129,7 +129,39 @@ export const getWidgetPositionLimits = (type: StoryObjectType): WidgetPositionLi
         isRotatable: true
       };
     }
-
+    case StoryObjectType.QUIZ_ONE_ANSWER: {
+      return {
+        minWidth: getScalableValue(196),
+        maxWidth: getScalableValue(370),
+        minHeight: getScalableValue(100),
+        isAutoHeight: true,
+        isResizableX: true,
+        isResizableY: true,
+        isRotatable: true
+      };
+    }
+    case StoryObjectType.QUIZ_MULTIPLE_ANSWERS: {
+      return {
+        minWidth: getScalableValue(196),
+        maxWidth: getScalableValue(370),
+        minHeight: getScalableValue(100),
+        isAutoHeight: true,
+        isResizableX: true,
+        isResizableY: true,
+        isRotatable: true
+      };
+    }
+    case StoryObjectType.QUIZ_MULTIPLE_ANSWER_WITH_IMAGE: {
+      return {
+        minWidth: getScalableValue(196),
+        maxWidth: getScalableValue(370),
+        minHeight: getScalableValue(100),
+        isAutoHeight: true,
+        isResizableX: true,
+        isResizableY: true,
+        isRotatable: true
+      };
+    }
     default: {
       return {
         isResizableX: false,
@@ -189,6 +221,18 @@ export const WidgetInitSize = {
   [StoryObjectType.GIPHY]: {
     width: 100,
     height: 100
+  },
+  [StoryObjectType.QUIZ_ONE_ANSWER]: {
+    width: 196,
+    height: 'auto'
+  },
+  [StoryObjectType.QUIZ_MULTIPLE_ANSWERS]: {
+    width: 196,
+    height: 'auto'
+  },
+  [StoryObjectType.QUIZ_MULTIPLE_ANSWER_WITH_IMAGE]: {
+    width: 196,
+    height: 'auto'
   }
 };
 

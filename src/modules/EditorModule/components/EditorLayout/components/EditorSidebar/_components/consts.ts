@@ -44,6 +44,24 @@ export const WIDGET_PARAMS = {
     height: 143,
     x: 220,
     y: 220
+  },
+  [StoryObjectType.QUIZ_ONE_ANSWER]: {
+    width: 900,
+    height: 27,
+    x: 90,
+    y: 90
+  },
+  [StoryObjectType.QUIZ_MULTIPLE_ANSWERS]: {
+    width: 900,
+    height: 27,
+    x: 90,
+    y: 90
+  },
+  [StoryObjectType.QUIZ_MULTIPLE_ANSWER_WITH_IMAGE]: {
+    width: 900,
+    height: 27,
+    x: 90,
+    y: 90
   }
 };
 

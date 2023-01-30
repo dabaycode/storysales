@@ -19,7 +19,7 @@
     flex-direction: column;
     justify-content: center;
 
-    
+
     &__question {
         color: #fff;
         display: flex;
@@ -30,7 +30,7 @@
         width: 100%;
         text-align: center;
         word-break: break-word;
-        font-weight: bold;
+        font-weight: 700;
     }
 
     &__buttons {
@@ -43,7 +43,7 @@
     &__confirm {
         background: -webkit-linear-gradient(90deg, #37D9BC 0%, #44D937 100%);
         @include buttons();
-        border-right:  2px solid rgba(5, 5, 29, 0.1);
+        border-right: 2px solid rgba(5, 5, 29, 0.1);
         border-top-left-radius: inherit;
         border-bottom-left-radius: inherit;
         border-top-right-radius: 0;
@@ -59,14 +59,15 @@
         border-bottom-left-radius: 0;
     }
 
-    &__confirm, &__decline {
+    &__confirm,
+    &__decline {
         text-transform: uppercase;
         font-size: 24px;
         font-weight: 600;
         box-shadow: none;
     }
 
-    
+
     &--isActive {
         background-color: rgb(4, 4, 4) !important;
     }

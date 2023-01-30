@@ -10,6 +10,10 @@ import {
   ChooseAnswerControl,
   ClickMeWidgetControl,
   GiphyWidgetControl,
+  QuizMultipleAnswerWidgetControl,
+  QuizMultipleAnswerWidgetSettings,
+  QuizMultipleAnswerWithImageWidgetControl,
+  QuizOneAnswerWidgetControl,
   TalkAboutWidgetControl,
   TimerWidgetControl
 } from '@modules';
@@ -81,6 +85,30 @@ export function renderWidgetControl(
       );
     case StoryObjectType.GIPHY:
       return <GiphyWidgetControl params={content.params} />;
+    case StoryObjectType.QUIZ_ONE_ANSWER:
+      return (
+        <QuizOneAnswerWidgetControl
+          params={content.params}
+          position={position}
+          positionLimits={positionLimits}
+        />
+      );
+    case StoryObjectType.QUIZ_MULTIPLE_ANSWERS:
+      return (
+        <QuizMultipleAnswerWidgetControl
+          params={content.params}
+          position={position}
+          positionLimits={positionLimits}
+        />
+      );
+    case StoryObjectType.QUIZ_MULTIPLE_ANSWER_WITH_IMAGE:
+      return (
+        <QuizMultipleAnswerWithImageWidgetControl
+          params={content.params}
+          position={position}
+          positionLimits={positionLimits}
+        />
+      );
     default:
       throw new Error('Unknown widget');
   }

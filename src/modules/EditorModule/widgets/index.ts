@@ -11,3 +11,6 @@ export * from './TextWidget';
 export * from './TimerWidget';
 export * from './GiphyWidget';
 export * from './EmojiReactionWidget';
+export * from './QuizOneAnswerWidget';
+export * from './QuizMultipleAnswerWidget';
+export * from './QuizMultipleAnswerWithImageWidget';

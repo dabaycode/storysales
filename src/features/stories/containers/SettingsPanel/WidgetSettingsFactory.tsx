@@ -3,6 +3,9 @@ import block from 'bem-cn';
 import { useSelector } from 'react-redux';
 import {
   ChooseAnswerSettings,
+  QuizMultipleAnswerWidgetSettings,
+  QuizMultipleAnswerWithImageWidgetSettings,
+  QuizOneAnswerWidgetSettings,
   SettingsBox,
   TalkAboutWidgetSettings,
   TimerWidgetSettings
@@ -185,6 +188,42 @@ const renderWidget = (
           positionLimits={positionLimits}
           onChange={handleChangeParams}
           onChangeKeepRatio={handleKeepRationChange}
+          onChangePosition={handleChangePosition}
+        />
+      );
+    case StoryObjectType.QUIZ_ONE_ANSWER:
+      return (
+        <QuizOneAnswerWidgetSettings
+          id={id}
+          key={id}
+          params={params}
+          position={position}
+          positionLimits={positionLimits}
+          onChange={handleChangeParams}
+          onChangePosition={handleChangePosition}
+        />
+      );
+    case StoryObjectType.QUIZ_MULTIPLE_ANSWERS:
+      return (
+        <QuizMultipleAnswerWidgetSettings
+          id={id}
+          key={id}
+          params={params}
+          position={position}
+          positionLimits={positionLimits}
+          onChange={handleChangeParams}
+          onChangePosition={handleChangePosition}
+        />
+      );
+    case StoryObjectType.QUIZ_MULTIPLE_ANSWER_WITH_IMAGE:
+      return (
+        <QuizMultipleAnswerWithImageWidgetSettings
+          id={id}
+          key={id}
+          params={params}
+          position={position}
+          positionLimits={positionLimits}
+          onChange={handleChangeParams}
           onChangePosition={handleChangePosition}
         />
       );

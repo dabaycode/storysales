@@ -262,6 +262,9 @@
             "clickMe": "Click me",
             "talkAbout": "Write your opinion...",
             "chooseAnswer": "Choose answer",
+            "quizOneAnswer": "Tell us about yourself",
+            "quizMultipleAnswer": "Select your interests:",
+            "quizMultipleAnswerWithImage": "Choose your target",
             "timer": "Timer",
             "yourText": "Yout text",
             "answers": {

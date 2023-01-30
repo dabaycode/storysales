@@ -11,7 +11,10 @@ import {
   SwipeUpWidgetParamsType,
   TalkAboutWidgetParamsType,
   TimerWidgetParamsType,
-  GiphyWidgetParamsType
+  GiphyWidgetParamsType,
+  QuizOneAnswerWidgetParamsType,
+  QuizMultipleAnswerWidgetParamsType,
+  QuizMultipleAnswerWithImageWidgetParamsType
 } from '@modules';
 import { getWidgetPositionLimits } from '@features/stories/consts';
 import { DEFAULT_WIDGET_PARAMS } from '@features/consts';
@@ -148,6 +151,55 @@ class StoryWidgetFactory {
     borderRadius: 0
   });
 
+  protected [StoryObjectType.QUIZ_ONE_ANSWER] = (): QuizOneAnswerWidgetParamsType => ({
+    title: i18n.t('editor.widgets.quizOneAnswer'),
+    answers: [
+      {
+        id: 'A',
+        emoji: { name: 'smile', unicode: '1f604' },
+        title: i18n.t('editor.widgets.answers.answer1')
+      },
+      {
+        id: 'B',
+        emoji: { name: 'smile', unicode: '1f604' },
+        title: i18n.t('editor.widgets.answers.answer2')
+      }
+    ],
+    isTitleHidden: false
+  });
+
+  protected [StoryObjectType.QUIZ_MULTIPLE_ANSWERS] = (): QuizMultipleAnswerWidgetParamsType => ({
+    title: i18n.t('editor.widgets.quizMultipleAnswer'),
+    answers: [
+      {
+        id: nanoid(),
+        emoji: { name: 'smile', unicode: '1f604' },
+        title: i18n.t('editor.widgets.answers.answer1')
+      },
+      {
+        id: nanoid(),
+        emoji: { name: 'smile', unicode: '1f604' },
+        title: i18n.t('editor.widgets.answers.answer2')
+      }
+    ],
+    isTitleHidden: false
+  });
+
+  protected [StoryObjectType.QUIZ_MULTIPLE_ANSWER_WITH_IMAGE] = (): QuizMultipleAnswerWithImageWidgetParamsType => ({
+    title: i18n.t('editor.widgets.quizMultipleAnswerWithImage'),
+    answers: [
+      {
+        id: nanoid(),
+        title: i18n.t('editor.widgets.answers.answer1')
+      },
+      {
+        id: nanoid(),
+        title: i18n.t('editor.widgets.answers.answer2')
+      }
+    ],
+    isTitleHidden: false
+  });
+
   public getDefaultParams(type: StoryObjectType, font?: string): Widget['content'] {
     switch (type) {
       case StoryObjectType.TIMER:
@@ -183,8 +235,23 @@ class StoryWidgetFactory {
           type: StoryObjectType.CHOOSE_ANSWER,
           params: this[StoryObjectType.CHOOSE_ANSWER]()
         };
+      case StoryObjectType.QUIZ_ONE_ANSWER:
+        return {
+          type: StoryObjectType.QUIZ_ONE_ANSWER,
+          params: this[StoryObjectType.QUIZ_ONE_ANSWER]()
+        };
+      case StoryObjectType.QUIZ_MULTIPLE_ANSWERS:
+        return {
+          type: StoryObjectType.QUIZ_MULTIPLE_ANSWERS,
+          params: this[StoryObjectType.QUIZ_MULTIPLE_ANSWERS]()
+        };
+      case StoryObjectType.QUIZ_MULTIPLE_ANSWER_WITH_IMAGE:
+        return {
+          type: StoryObjectType.QUIZ_MULTIPLE_ANSWER_WITH_IMAGE,
+          params: this[StoryObjectType.QUIZ_MULTIPLE_ANSWER_WITH_IMAGE]()
+        };
       default:
-        throw new Error('');
+        throw new Error('Unknown widget');
     }
   }
 

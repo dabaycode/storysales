@@ -11,7 +11,10 @@ import {
   SliderWidgetParamsType,
   QuestionWidgetParamsType,
   ClickMeWidgetParamsType,
-  EmojiReactionWidgetParamsType
+  EmojiReactionWidgetParamsType,
+  QuizOneAnswerWidgetParamsType,
+  QuizMultipleAnswerWidgetParamsType,
+  QuizMultipleAnswerWithImageWidgetParamsType
 } from '@modules';
 
 export * from './StoriesState';
@@ -52,7 +55,12 @@ export enum StoryObjectType {
   EMOJI_REACTION = 'emoji_reaction',
   TIMER = 'timer',
   CHOOSE_ANSWER = 'choose_answer',
-  GIPHY = 'giphy'
+  GIPHY = 'giphy',
+  QUIZ_ONE_ANSWER = 'quiz_one_answer',
+  QUIZ_MULTIPLE_ANSWERS = 'quiz_multiple_answers',
+  QUIZ_OPEN_ANSWER = 'quiz_open_answer',
+  QUIZ_MULTIPLE_ANSWER_WITH_IMAGE = 'quiz_one_multiple_with_image',
+  QUIZ_RATE = 'quiz_rate'
 }
 export enum StoryStatus {
   DRAFT = 'draft',
@@ -144,6 +152,21 @@ export interface GiphyState {
   params: GiphyWidgetParamsType;
 }
 
+export interface QuizOneAnswerState {
+  type: StoryObjectType.QUIZ_ONE_ANSWER;
+  params: QuizOneAnswerWidgetParamsType;
+}
+
+export interface QuizMultipleAnswerState {
+  type: StoryObjectType.QUIZ_MULTIPLE_ANSWERS;
+  params: QuizMultipleAnswerWidgetParamsType;
+}
+
+export interface QuizMultipleAnswerWithImageState {
+  type: StoryObjectType.QUIZ_MULTIPLE_ANSWER_WITH_IMAGE;
+  params: QuizMultipleAnswerWithImageWidgetParamsType;
+}
+
 export interface ElementSizeType {
   width: number | string;
   height: number | string;
@@ -204,7 +227,10 @@ export type WidgetContentType =
   | EmojiReactionState
   | TimerState
   | ChooseAnswerState
-  | GiphyState;
+  | GiphyState
+  | QuizOneAnswerState
+  | QuizMultipleAnswerState
+  | QuizMultipleAnswerWithImageState;
 
 export type WidgetParamsType =
   | ChooseAnswerParamsType
@@ -218,7 +244,9 @@ export type WidgetParamsType =
   | SliderWidgetParamsType
   | QuestionWidgetParamsType
   | ClickMeWidgetParamsType
-  | EmojiReactionWidgetParamsType;
+  | EmojiReactionWidgetParamsType
+  | QuizOneAnswerWidgetParamsType
+  | QuizMultipleAnswerWidgetParamsType;
 export interface Widget {
   id: string;
   position: WidgetPositionType;
@@ -251,3 +279,8 @@ export interface FontParamsType {
   style: string;
   weight: number;
 }
+
+export type EmojiItemType = {
+  name: string;
+  unicode: string;
+};

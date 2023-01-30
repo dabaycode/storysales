@@ -20,7 +20,6 @@ import {
 import { useTranslation } from 'react-i18next';
 import { Drop } from '@custom';
 import { Icon } from '@components';
-import { useElementSize } from '@hooks';
 import { EmojiReactionWidgetParamsType } from '../../_types';
 import './EmojiReactionWidgetSettings.scss';
 
@@ -44,8 +43,7 @@ export const EmojiReactionWidgetSettings: React.FunctionComponent<Props> = (prop
     onChange({ ...params, color });
   };
 
-  const handleRemoveEmoji = (i: number) => (event: any) => {
-    event.stopPropagation();
+  const handleRemoveEmoji = (i: number) => () => {
     if (params.emoji.length > 1) {
       onChange({ ...params, emoji: params.emoji.filter((emoji, index) => index !== i) });
     }
