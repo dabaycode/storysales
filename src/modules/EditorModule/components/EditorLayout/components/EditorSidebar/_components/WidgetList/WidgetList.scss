@@ -35,5 +35,12 @@
     border: none;
     padding: 0;
     background: none;
+
+    &_filled {
+      background: map-get($theme-colors, 'black');
+      border-radius: 12px;
+      padding: 10px 20px;
+    }
+
   }
 }

@@ -286,6 +286,7 @@ export const EditorWidgetsTab = () => {
         />
       </WidgetItem>
       <WidgetItem
+        isFilled
         onClick={createObject(
           StoryObjectType.QUIZ_ONE_ANSWER,
           {
@@ -323,6 +324,7 @@ export const EditorWidgetsTab = () => {
         />
       </WidgetItem>
       <WidgetItem
+        isFilled
         onClick={createObject(
           StoryObjectType.QUIZ_MULTIPLE_ANSWERS,
           {
@@ -360,6 +362,7 @@ export const EditorWidgetsTab = () => {
         />
       </WidgetItem>
       <WidgetItem
+        isFilled
         onClick={createObject(
           StoryObjectType.QUIZ_MULTIPLE_ANSWER_WITH_IMAGE,
           {

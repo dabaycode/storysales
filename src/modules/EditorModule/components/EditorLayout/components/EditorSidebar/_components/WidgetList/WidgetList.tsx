@@ -8,22 +8,21 @@ import './WidgetList.scss';
 const b = block('WidgetList');
 
 interface WidgetItemProps {
+  isFilled?: boolean;
   onClick?(event: React.MouseEvent<HTMLButtonElement>): void;
 }
 
 export const WidgetItem: React.FC<WidgetItemProps> = (props) => {
-  const { children, onClick } = props;
+  const { children, isFilled, onClick } = props;
 
   return (
-    <button className={b('item')} onClick={onClick}>
+    <button className={b('item', { filled: isFilled })} onClick={onClick}>
       {children}
     </button>
   );
 };
 
-interface WidgetListProps {}
-
-export const WidgetList: React.FC<WidgetListProps> = (props) => {
+export const WidgetList: React.FC = (props) => {
   const { children } = props;
 
   return (
