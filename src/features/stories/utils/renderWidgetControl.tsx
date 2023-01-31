@@ -18,6 +18,7 @@ import {
   TimerWidgetControl
 } from '@modules';
 import { EmojiReactionWidgetControl } from '@modules/EditorModule/widgets/EmojiReactionWidget';
+import { QuizOpenAnswerWidgetControl } from '@modules/EditorModule/widgets/QuizOpenAnswerWidget';
 
 export function renderWidgetControl(
   content: Widget['content'],
@@ -104,6 +105,14 @@ export function renderWidgetControl(
     case StoryObjectType.QUIZ_MULTIPLE_ANSWER_WITH_IMAGE:
       return (
         <QuizMultipleAnswerWithImageWidgetControl
+          params={content.params}
+          position={position}
+          positionLimits={positionLimits}
+        />
+      );
+    case StoryObjectType.QUIZ_OPEN_ANSWER:
+      return (
+        <QuizOpenAnswerWidgetControl
           params={content.params}
           position={position}
           positionLimits={positionLimits}

@@ -63,6 +63,12 @@ export const WIDGET_PARAMS = {
     x: 90,
     y: 90
   },
+  [StoryObjectType.QUIZ_OPEN_ANSWER]: {
+    width: 900,
+    height: 27,
+    x: 90,
+    y: 90
+  },
   [StoryObjectType.QUIZ_RATE]: {
     width: 900,
     height: 27,

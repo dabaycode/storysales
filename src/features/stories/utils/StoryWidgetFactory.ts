@@ -20,6 +20,7 @@ import {
 import { getWidgetPositionLimits } from '@features/stories/consts';
 import { DEFAULT_WIDGET_PARAMS } from '@features/consts';
 import { WIDGET_PARAMS } from '@modules/EditorModule/components/EditorLayout/components/EditorSidebar/_components/consts';
+import { QuizOpenAnswerWidgetParamsType } from '@modules/EditorModule/widgets/QuizOpenAnswerWidget';
 import i18n from '../../../i18n/i18n';
 import { StoryObjectType, Widget } from '../types';
 import { getScalableValue } from './calculateWidgetsValues';
@@ -212,6 +213,11 @@ class StoryWidgetFactory {
     isTitleHidden: false
   });
 
+  protected [StoryObjectType.QUIZ_OPEN_ANSWER] = (): QuizOpenAnswerWidgetParamsType => ({
+    title: i18n.t('editor.widgets.quizOpenAnswer'),
+    isTitleHidden: false
+  });
+
   public getDefaultParams(type: StoryObjectType, font?: string): Widget['content'] {
     switch (type) {
       case StoryObjectType.TIMER:
@@ -261,6 +267,11 @@ class StoryWidgetFactory {
         return {
           type: StoryObjectType.QUIZ_MULTIPLE_ANSWER_WITH_IMAGE,
           params: this[StoryObjectType.QUIZ_MULTIPLE_ANSWER_WITH_IMAGE]()
+        };
+      case StoryObjectType.QUIZ_OPEN_ANSWER:
+        return {
+          type: StoryObjectType.QUIZ_OPEN_ANSWER,
+          params: this[StoryObjectType.QUIZ_OPEN_ANSWER]()
         };
       case StoryObjectType.QUIZ_RATE:
         return {

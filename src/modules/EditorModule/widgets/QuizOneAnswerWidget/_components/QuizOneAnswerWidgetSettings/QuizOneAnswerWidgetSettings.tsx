@@ -15,15 +15,12 @@ import {
   EmojiItemType,
   SettingsAnswersLeftChild
 } from '@features';
-import { RootState, useAppDispatch } from '@store';
-import { fetchCreateStory, storiesSlice } from '@features/stories/storiesSlice';
+import { useAppDispatch } from '@store';
+import { storiesSlice } from '@features/stories/storiesSlice';
 import { useTranslation } from 'react-i18next';
 import { EmojiData } from 'emoji-mart';
 import { nanoid } from 'nanoid';
-import { useSelector } from 'react-redux';
-import { useParams } from 'react-router-dom';
 import { Icon, SwitchGroup } from '@components';
-import { getInitStoryParams } from '@utils';
 
 interface QuizOneAnswerWidgetSettingsProps {
   id: string;

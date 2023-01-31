@@ -24,6 +24,7 @@ import StoryWidgetFactory from '@features/stories/utils/StoryWidgetFactory';
 import { useTranslation } from 'react-i18next';
 import { useSelector } from 'react-redux';
 import { nanoid } from 'nanoid';
+import { QuizOpenAnswerWidgetControl } from '@modules/EditorModule/widgets/QuizOpenAnswerWidget';
 import { EmojiReactionWidgetControl } from '../../../../../widgets/EmojiReactionWidget';
 import { WidgetItem, WidgetList } from './WidgetList/WidgetList';
 import { WIDGET_PARAMS } from './consts';
@@ -394,6 +395,32 @@ export const EditorWidgetsTab = () => {
                 title: t('editor.widgets.answers.answer2')
               }
             ],
+            isTitleHidden: false
+          }}
+        />
+      </WidgetItem>
+      <WidgetItem
+        isFilled
+        onClick={createObject(
+          StoryObjectType.QUIZ_OPEN_ANSWER,
+          {
+            x: WIDGET_PARAMS[StoryObjectType.QUIZ_OPEN_ANSWER].x,
+            y: WIDGET_PARAMS[StoryObjectType.QUIZ_OPEN_ANSWER].y,
+            width: WIDGET_PARAMS[StoryObjectType.QUIZ_OPEN_ANSWER].width,
+            height: WIDGET_PARAMS[StoryObjectType.QUIZ_OPEN_ANSWER].height,
+            realWidth: WIDGET_PARAMS[StoryObjectType.QUIZ_OPEN_ANSWER].width,
+            realHeight: WIDGET_PARAMS[StoryObjectType.QUIZ_OPEN_ANSWER].height
+          },
+
+          {
+            width: WIDGET_PARAMS[StoryObjectType.QUIZ_OPEN_ANSWER].width,
+            height: WIDGET_PARAMS[StoryObjectType.QUIZ_OPEN_ANSWER].height
+          }
+        )}
+      >
+        <QuizOpenAnswerWidgetControl
+          params={{
+            title: t('editor.widgets.quizOpenAnswer'),
             isTitleHidden: false
           }}
         />

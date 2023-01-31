@@ -17,6 +17,7 @@ import {
   QuizMultipleAnswerWithImageWidgetParamsType,
   QuizRateWidgetParamsType
 } from '@modules';
+import { QuizOpenAnswerWidgetParamsType } from '@modules/EditorModule/widgets/QuizOpenAnswerWidget';
 
 export * from './StoriesState';
 
@@ -173,6 +174,11 @@ export interface QuizRateState {
   params: QuizRateWidgetParamsType;
 }
 
+export interface QuizOpenAnswerState {
+  type: StoryObjectType.QUIZ_OPEN_ANSWER;
+  params: QuizOpenAnswerWidgetParamsType;
+}
+
 export interface ElementSizeType {
   width: number | string;
   height: number | string;
@@ -237,7 +243,8 @@ export type WidgetContentType =
   | QuizOneAnswerState
   | QuizMultipleAnswerState
   | QuizMultipleAnswerWithImageState
-  | QuizRateState;
+  | QuizRateState
+  | QuizOpenAnswerState;
 
 export type WidgetParamsType =
   | ChooseAnswerParamsType
@@ -254,7 +261,8 @@ export type WidgetParamsType =
   | EmojiReactionWidgetParamsType
   | QuizOneAnswerWidgetParamsType
   | QuizMultipleAnswerWidgetParamsType
-  | QuizRateWidgetParamsType;
+  | QuizRateWidgetParamsType
+  | QuizOpenAnswerWidgetParamsType;
 export interface Widget {
   id: string;
   position: WidgetPositionType;
