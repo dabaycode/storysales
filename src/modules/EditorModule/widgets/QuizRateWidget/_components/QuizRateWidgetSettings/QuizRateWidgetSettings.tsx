@@ -1,5 +1,5 @@
 import React from 'react';
-import { QuizRateWidgetParamsType, SettingsBox } from '@modules';
+import { LinkAndActionSelect, QuizRateWidgetParamsType, SettingsBox } from '@modules';
 import {
   SettingsTextarea,
   ControlGroup,
@@ -80,6 +80,13 @@ export const QuizRateWidgetSettings: React.FC<QuizRateWidgetSettingsProps> = (pr
     }
   };
 
+  const handleChangeStoryId = (id: string) => {
+    onChange({
+      ...params,
+      storyId: id
+    });
+  };
+
   return (
     <>
       <SettingsBox.Group>
@@ -145,6 +152,10 @@ export const QuizRateWidgetSettings: React.FC<QuizRateWidgetSettingsProps> = (pr
           label={t('editor.hideTitle')}
           onToggle={handleChangeTitleHide}
         />
+      </SettingsBox.Group>
+
+      <SettingsBox.Group title={t('editor.storyAfterAnswer')}>
+        <LinkAndActionSelect isOnlyAction params={params} onChangeStoryId={handleChangeStoryId} />
       </SettingsBox.Group>
     </>
   );

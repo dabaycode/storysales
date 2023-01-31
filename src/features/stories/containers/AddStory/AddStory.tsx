@@ -7,6 +7,7 @@ import { DateTime } from 'luxon';
 import { GroupsType } from '@features';
 import { useTranslation } from 'react-i18next';
 import { Icon } from '@components';
+import { getInitStoryParams } from '@utils';
 import { fetchCreateStory } from '../../storiesSlice';
 import './AddStory.scss';
 
@@ -30,18 +31,7 @@ const AddStory: React.FC<Props> = ({ isEditorMode, type }) => {
       fetchCreateStory({
         appId,
         groupId,
-        story: {
-          id: 'id',
-          type: 'new',
-          widgets: [],
-          createdAt: DateTime.now().toSQL(),
-          position: Object.values(state.stories).length + 1,
-          background: {
-            type: 'color',
-            value: '#ffffff',
-            isFilled: true
-          }
-        }
+        story: getInitStoryParams(Object.values(state.stories).length)
       })
     );
   };
@@ -51,18 +41,7 @@ const AddStory: React.FC<Props> = ({ isEditorMode, type }) => {
       fetchCreateStory({
         appId,
         groupId,
-        story: {
-          id: 'id',
-          widgets: [],
-          type: 'new',
-          createdAt: DateTime.now().toSQL(),
-          position: Object.values(state.stories).length + 1,
-          background: {
-            type: 'color',
-            value: '#ffffff',
-            isFilled: true
-          }
-        }
+        story: getInitStoryParams(Object.values(state.stories).length)
       })
     ).then(() => {
       history.push({

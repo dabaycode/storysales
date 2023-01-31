@@ -1,5 +1,5 @@
 import React, { useCallback, useState, useEffect } from 'react';
-import { QuizMultipleAnswerWidgetParamsType, SettingsBox } from '@modules';
+import { LinkAndActionSelect, QuizMultipleAnswerWidgetParamsType, SettingsBox } from '@modules';
 import {
   SettingsTextarea,
   ControlGroup,
@@ -149,6 +149,13 @@ export const QuizMultipleAnswerWidgetSettings: React.FC<QuizMultipleAnswerWidget
     setEmojiChangeOpen(isOpen);
   }, []);
 
+  const handleChangeStoryId = (id: string) => {
+    onChange({
+      ...params,
+      storyId: id
+    });
+  };
+
   return (
     <>
       <SettingsBox.Group>
@@ -227,6 +234,10 @@ export const QuizMultipleAnswerWidgetSettings: React.FC<QuizMultipleAnswerWidget
           isInputDisabled={false}
           leftChildType={SettingsAnswersLeftChild.EMOJI}
         />
+      </SettingsBox.Group>
+
+      <SettingsBox.Group title={t('editor.storyAfterAnswer')}>
+        <LinkAndActionSelect isOnlyAction params={params} onChangeStoryId={handleChangeStoryId} />
       </SettingsBox.Group>
     </>
   );

@@ -4,5 +4,5 @@ export interface QuizRateWidgetParamsType {
   storeLinks: {
     [key: string]: string;
   };
-  nextStoryId?: string;
+  storyId?: string;
 }

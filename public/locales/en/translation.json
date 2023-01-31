@@ -224,6 +224,7 @@
         "showPhone": "Show phone",
         "storyPosition": "Story order",
         "background": "Background",
+        "storyAfterAnswer": "Select action",
         "position": "Position",
         "buttonColor": "Button color",
         "buttonText": "Button text",

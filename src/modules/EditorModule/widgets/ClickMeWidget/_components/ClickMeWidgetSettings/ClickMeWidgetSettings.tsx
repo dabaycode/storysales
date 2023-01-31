@@ -1,11 +1,12 @@
-import React, { useCallback, useMemo, useState } from 'react';
+import React, { useCallback, useMemo } from 'react';
 import {
   SettingsBox,
   ColorPicker,
   MaterialIconsPicker,
   ThicknessIcon,
   DropIcon,
-  FontSizeIcon
+  FontSizeIcon,
+  LinkAndActionSelect
 } from '@modules';
 import {
   ControlGroup,
@@ -31,7 +32,6 @@ import { useParams } from 'react-router-dom';
 import { Icon, IconResize } from '@components';
 import { ClickMeWidgetParamsType } from '../../_types';
 import './ClickMeWidgetSettings.scss';
-import { LinkAndActionSelect } from './_components/LinkAndActionSelect';
 
 export interface ClickMeWidgetSettingsProps {
   id: string;

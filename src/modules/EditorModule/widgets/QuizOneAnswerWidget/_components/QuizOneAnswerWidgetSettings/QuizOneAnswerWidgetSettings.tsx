@@ -1,5 +1,5 @@
 import React, { useCallback, useState, useEffect } from 'react';
-import { QuizOneAnswerWidgetParamsType, SettingsBox } from '@modules';
+import { LinkAndActionSelect, QuizOneAnswerWidgetParamsType, SettingsBox } from '@modules';
 import {
   SettingsTextarea,
   ControlGroup,
@@ -15,12 +15,15 @@ import {
   EmojiItemType,
   SettingsAnswersLeftChild
 } from '@features';
-import { useAppDispatch } from '@store';
-import { storiesSlice } from '@features/stories/storiesSlice';
+import { RootState, useAppDispatch } from '@store';
+import { fetchCreateStory, storiesSlice } from '@features/stories/storiesSlice';
 import { useTranslation } from 'react-i18next';
 import { EmojiData } from 'emoji-mart';
 import { nanoid } from 'nanoid';
+import { useSelector } from 'react-redux';
+import { useParams } from 'react-router-dom';
 import { Icon, SwitchGroup } from '@components';
+import { getInitStoryParams } from '@utils';
 
 interface QuizOneAnswerWidgetSettingsProps {
   id: string;
@@ -147,6 +150,13 @@ export const QuizOneAnswerWidgetSettings: React.FC<QuizOneAnswerWidgetSettingsPr
     setEmojiChangeOpen(isOpen);
   }, []);
 
+  const handleChangeStoryId = (id: string) => {
+    onChange({
+      ...params,
+      storyId: id
+    });
+  };
+
   return (
     <>
       <SettingsBox.Group>
@@ -225,6 +235,10 @@ export const QuizOneAnswerWidgetSettings: React.FC<QuizOneAnswerWidgetSettingsPr
           isInputDisabled={false}
           leftChildType={SettingsAnswersLeftChild.EMOJI}
         />
+      </SettingsBox.Group>
+
+      <SettingsBox.Group title={t('editor.storyAfterAnswer')}>
+        <LinkAndActionSelect isOnlyAction params={params} onChangeStoryId={handleChangeStoryId} />
       </SettingsBox.Group>
     </>
   );

@@ -1,5 +1,9 @@
 import React, { useCallback, useState, useEffect, useRef } from 'react';
-import { QuizMultipleAnswerWithImageWidgetParamsType, SettingsBox } from '@modules';
+import {
+  LinkAndActionSelect,
+  QuizMultipleAnswerWithImageWidgetParamsType,
+  SettingsBox
+} from '@modules';
 import {
   SettingsTextarea,
   ControlGroup,
@@ -244,6 +248,13 @@ export const QuizMultipleAnswerWithImageWidgetSettings: React.FC<QuizMultipleAns
     });
   };
 
+  const handleChangeStoryId = (id: string) => {
+    onChange({
+      ...params,
+      storyId: id
+    });
+  };
+
   return (
     <>
       <SettingsBox.Group>
@@ -331,6 +342,10 @@ export const QuizMultipleAnswerWithImageWidgetSettings: React.FC<QuizMultipleAns
           type="file"
           onChange={handleImageInputChange}
         />
+      </SettingsBox.Group>
+
+      <SettingsBox.Group title={t('editor.storyAfterAnswer')}>
+        <LinkAndActionSelect isOnlyAction params={params} onChangeStoryId={handleChangeStoryId} />
       </SettingsBox.Group>
     </>
   );

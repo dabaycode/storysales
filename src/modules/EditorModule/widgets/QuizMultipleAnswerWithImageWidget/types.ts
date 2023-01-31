@@ -10,5 +10,5 @@ export interface QuizMultipleAnswerWithImageWidgetParamsType {
     };
   }>;
   isTitleHidden: boolean;
-  nextStoryId?: string;
+  storyId?: string;
 }

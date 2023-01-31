@@ -5,5 +5,5 @@ export interface QuizOneAnswerWidgetParamsType {
   color?: string;
   answers: Array<{ id: string; title: string; emoji: EmojiItemType | undefined }>;
   isTitleHidden: boolean;
-  nextStoryId?: string;
+  storyId?: string;
 }
