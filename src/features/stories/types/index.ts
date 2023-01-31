@@ -14,7 +14,8 @@ import {
   EmojiReactionWidgetParamsType,
   QuizOneAnswerWidgetParamsType,
   QuizMultipleAnswerWidgetParamsType,
-  QuizMultipleAnswerWithImageWidgetParamsType
+  QuizMultipleAnswerWithImageWidgetParamsType,
+  QuizRateWidgetParamsType
 } from '@modules';
 
 export * from './StoriesState';
@@ -167,6 +168,11 @@ export interface QuizMultipleAnswerWithImageState {
   params: QuizMultipleAnswerWithImageWidgetParamsType;
 }
 
+export interface QuizRateState {
+  type: StoryObjectType.QUIZ_RATE;
+  params: QuizRateWidgetParamsType;
+}
+
 export interface ElementSizeType {
   width: number | string;
   height: number | string;
@@ -230,7 +236,8 @@ export type WidgetContentType =
   | GiphyState
   | QuizOneAnswerState
   | QuizMultipleAnswerState
-  | QuizMultipleAnswerWithImageState;
+  | QuizMultipleAnswerWithImageState
+  | QuizRateState;
 
 export type WidgetParamsType =
   | ChooseAnswerParamsType
@@ -246,7 +253,8 @@ export type WidgetParamsType =
   | ClickMeWidgetParamsType
   | EmojiReactionWidgetParamsType
   | QuizOneAnswerWidgetParamsType
-  | QuizMultipleAnswerWidgetParamsType;
+  | QuizMultipleAnswerWidgetParamsType
+  | QuizRateWidgetParamsType;
 export interface Widget {
   id: string;
   position: WidgetPositionType;

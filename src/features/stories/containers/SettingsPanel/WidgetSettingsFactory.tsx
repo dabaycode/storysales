@@ -6,6 +6,7 @@ import {
   QuizMultipleAnswerWidgetSettings,
   QuizMultipleAnswerWithImageWidgetSettings,
   QuizOneAnswerWidgetSettings,
+  QuizRateWidgetSettings,
   SettingsBox,
   TalkAboutWidgetSettings,
   TimerWidgetSettings
@@ -218,6 +219,18 @@ const renderWidget = (
     case StoryObjectType.QUIZ_MULTIPLE_ANSWER_WITH_IMAGE:
       return (
         <QuizMultipleAnswerWithImageWidgetSettings
+          id={id}
+          key={id}
+          params={params}
+          position={position}
+          positionLimits={positionLimits}
+          onChange={handleChangeParams}
+          onChangePosition={handleChangePosition}
+        />
+      );
+    case StoryObjectType.QUIZ_RATE:
+      return (
+        <QuizRateWidgetSettings
           id={id}
           key={id}
           params={params}

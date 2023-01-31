@@ -9,7 +9,8 @@ import {
   ChooseAnswerControl,
   QuizOneAnswerWidgetControl,
   QuizMultipleAnswerWidgetControl,
-  QuizMultipleAnswerWithImageWidgetControl
+  QuizMultipleAnswerWithImageWidgetControl,
+  QuizRateWidgetControl
 } from '@modules';
 import { RootState, useAppDispatch } from '@store';
 import {
@@ -394,6 +395,38 @@ export const EditorWidgetsTab = () => {
               }
             ],
             isTitleHidden: false
+          }}
+        />
+      </WidgetItem>
+      <WidgetItem
+        isFilled
+        onClick={createObject(
+          StoryObjectType.QUIZ_RATE,
+          {
+            x: WIDGET_PARAMS[StoryObjectType.QUIZ_RATE].x,
+            y: WIDGET_PARAMS[StoryObjectType.QUIZ_RATE].y,
+            width: WIDGET_PARAMS[StoryObjectType.QUIZ_RATE].width,
+            height: WIDGET_PARAMS[StoryObjectType.QUIZ_RATE].height,
+            realWidth: WIDGET_PARAMS[StoryObjectType.QUIZ_RATE].width,
+            realHeight: WIDGET_PARAMS[StoryObjectType.QUIZ_RATE].height
+          },
+
+          {
+            width: WIDGET_PARAMS[StoryObjectType.QUIZ_RATE].width,
+            height: WIDGET_PARAMS[StoryObjectType.QUIZ_RATE].height
+          }
+        )}
+      >
+        <QuizRateWidgetControl
+          params={{
+            title: t('editor.widgets.quizRate'),
+            isTitleHidden: false,
+            storeLinks: {
+              ios: '',
+              android: '',
+              web: '',
+              reactNative: ''
+            }
           }}
         />
       </WidgetItem>

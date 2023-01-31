@@ -11,9 +11,9 @@ import {
   ClickMeWidgetControl,
   GiphyWidgetControl,
   QuizMultipleAnswerWidgetControl,
-  QuizMultipleAnswerWidgetSettings,
   QuizMultipleAnswerWithImageWidgetControl,
   QuizOneAnswerWidgetControl,
+  QuizRateWidgetControl,
   TalkAboutWidgetControl,
   TimerWidgetControl
 } from '@modules';
@@ -104,6 +104,14 @@ export function renderWidgetControl(
     case StoryObjectType.QUIZ_MULTIPLE_ANSWER_WITH_IMAGE:
       return (
         <QuizMultipleAnswerWithImageWidgetControl
+          params={content.params}
+          position={position}
+          positionLimits={positionLimits}
+        />
+      );
+    case StoryObjectType.QUIZ_RATE:
+      return (
+        <QuizRateWidgetControl
           params={content.params}
           position={position}
           positionLimits={positionLimits}

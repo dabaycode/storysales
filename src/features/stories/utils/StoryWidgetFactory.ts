@@ -14,7 +14,8 @@ import {
   GiphyWidgetParamsType,
   QuizOneAnswerWidgetParamsType,
   QuizMultipleAnswerWidgetParamsType,
-  QuizMultipleAnswerWithImageWidgetParamsType
+  QuizMultipleAnswerWithImageWidgetParamsType,
+  QuizRateWidgetParamsType
 } from '@modules';
 import { getWidgetPositionLimits } from '@features/stories/consts';
 import { DEFAULT_WIDGET_PARAMS } from '@features/consts';
@@ -200,6 +201,17 @@ class StoryWidgetFactory {
     isTitleHidden: false
   });
 
+  protected [StoryObjectType.QUIZ_RATE] = (): QuizRateWidgetParamsType => ({
+    title: i18n.t('editor.widgets.quizRate'),
+    storeLinks: {
+      ios: '',
+      android: '',
+      web: '',
+      reactNative: ''
+    },
+    isTitleHidden: false
+  });
+
   public getDefaultParams(type: StoryObjectType, font?: string): Widget['content'] {
     switch (type) {
       case StoryObjectType.TIMER:
@@ -249,6 +261,11 @@ class StoryWidgetFactory {
         return {
           type: StoryObjectType.QUIZ_MULTIPLE_ANSWER_WITH_IMAGE,
           params: this[StoryObjectType.QUIZ_MULTIPLE_ANSWER_WITH_IMAGE]()
+        };
+      case StoryObjectType.QUIZ_RATE:
+        return {
+          type: StoryObjectType.QUIZ_RATE,
+          params: this[StoryObjectType.QUIZ_RATE]()
         };
       default:
         throw new Error('Unknown widget');

@@ -51,10 +51,4 @@
     color: #000000;
     margin: 0;
   }
-
-  &_read {
-    background: map-get($theme-colors, 'black');
-    border-radius: 12px;
-    padding: 10px 20px;
-  }
 }

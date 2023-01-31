@@ -265,6 +265,7 @@
             "quizOneAnswer": "Tell us about yourself",
             "quizMultipleAnswer": "Select your interests:",
             "quizMultipleAnswerWithImage": "Choose your target",
+            "quizRate": "Rate the app, please",
             "timer": "Timer",
             "yourText": "Yout text",
             "answers": {

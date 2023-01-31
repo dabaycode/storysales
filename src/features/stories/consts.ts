@@ -162,6 +162,17 @@ export const getWidgetPositionLimits = (type: StoryObjectType): WidgetPositionLi
         isRotatable: true
       };
     }
+    case StoryObjectType.QUIZ_RATE: {
+      return {
+        minWidth: getScalableValue(196),
+        maxWidth: getScalableValue(370),
+        minHeight: getScalableValue(100),
+        isAutoHeight: true,
+        isResizableX: true,
+        isResizableY: true,
+        isRotatable: true
+      };
+    }
     default: {
       return {
         isResizableX: false,
@@ -231,6 +242,10 @@ export const WidgetInitSize = {
     height: 'auto'
   },
   [StoryObjectType.QUIZ_MULTIPLE_ANSWER_WITH_IMAGE]: {
+    width: 196,
+    height: 'auto'
+  },
+  [StoryObjectType.QUIZ_RATE]: {
     width: 196,
     height: 'auto'
   }
