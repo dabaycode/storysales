@@ -242,7 +242,9 @@ export const storiesSlice = createSlice({
           {
             id: nanoid(),
             storyId: selectedStoryId,
-            widgetId: action.payload.id,
+            widgetId: WidgetsToImage.includes(action.payload.content.type)
+              ? action.payload.id
+              : undefined,
             saveStatus: SaveStatus.NOT_SAVED
           }
         ];
