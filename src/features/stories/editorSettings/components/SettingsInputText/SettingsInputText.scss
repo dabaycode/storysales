@@ -3,7 +3,7 @@
 .SettingsInputText {
   position: relative;
 
-  
+
   &__input {
     width: 100%;
     height: 80px;
@@ -21,11 +21,11 @@
     &_icon {
       padding-left: 32px;
     }
-  
+
     &::placeholder {
       color: #AFAFAF;
     }
-  
+
     &:focus {
       outline: none;
       box-shadow: 0 0 6px 0px $pink;
