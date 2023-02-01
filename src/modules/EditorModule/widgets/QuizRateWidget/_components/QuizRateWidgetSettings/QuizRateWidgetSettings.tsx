@@ -1,5 +1,5 @@
 import React from 'react';
-import { LinkAndActionSelect, QuizRateWidgetParamsType, SettingsBox } from '@modules';
+import { QuizRateWidgetParamsType, SettingsBox } from '@modules';
 import {
   SettingsTextarea,
   ControlGroup,
@@ -81,17 +81,11 @@ export const QuizRateWidgetSettings: React.FC<QuizRateWidgetSettingsProps> = (pr
     }
   };
 
-  const handleChangeStoryId = (id: string) => {
-    onChange({
-      ...params,
-      storyId: id
-    });
-  };
-
   const handleChangeLink = (field: string) => (value: any) => {
     onChange({
       ...params,
       storeLinks: {
+        ...params.storeLinks,
         [field]: value
       }
     });
