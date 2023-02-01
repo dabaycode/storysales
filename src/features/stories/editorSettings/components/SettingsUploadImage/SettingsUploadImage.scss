@@ -11,12 +11,12 @@
     border-radius: 8px;
     outline: none;
     box-shadow: none;
-  } 
+  }
 
   &__uploadImgContainer {
     position: relative;
     border-radius: 50%;
-    margin-right: 6px;  
+    margin-right: 6px;
 
     &::after {
       content: "";
@@ -31,26 +31,26 @@
       z-index: 1;
       border-radius: 50%;
     }
-  } 
+  }
 
   &__uploadImg {
     width: 24px;
     height: 24px;
     border-radius: 50%;
     object-fit: cover;
-  } 
+  }
 
   &__uploadText {
-    color: $lignt-grey;
+    color: $light-grey;
     font-size: 12px;
     line-height: 15px;
-  } 
+  }
 
   &__emptyImuploadImgIcon {
     width: 24px;
     height: 24px;
     margin-top: -1px;
-  } 
+  }
 
   &__iconEdit {
     position: absolute;

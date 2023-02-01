@@ -1,6 +1,6 @@
 @import 'src/variables.scss';
 
-.FreshDropArea { 
+.FreshDropArea {
   width: 80px;
   height: 80px;
   border-radius: 50%;
@@ -31,12 +31,32 @@
     z-index: 2;
     opacity: 0;
     transition: .225s ease all;
-}
+  }
 
+  &:not(.FreshDropArea_noHover) {
+    &:hover {
+      &::after {
+        opacity: 1;
+      }
 
-  &:hover {
+      .FreshDropArea__icon {
+        stroke: map-get($fresh-theme-colors, 'pink');
+      }
+
+      .FreshDropArea__uploadIcon {
+        opacity: 1;
+        width: 18px;
+        height: 18px;
+      }
+    }
+  }
+
+  &_noDefultImage {
     &::after {
       opacity: 1;
+      width: 100%;
+      height: 100%;
+      border-radius: 0;
     }
 
     .FreshDropArea__icon {
@@ -45,11 +65,10 @@
 
     .FreshDropArea__uploadIcon {
       opacity: 1;
-      width: 18px;
-      height: 18px;
+      width: 50%;
+      height: 50%;
     }
   }
- 
 
   &_border {
     border: 1px dashed #D2CDD1;

@@ -7,7 +7,7 @@ import { ChooseAnswerParamsType } from '../../_types';
 
 const b = block('ChooseAnswerControl');
 
-interface Props {
+interface ChooseAnswerControlProps {
   params: ChooseAnswerParamsType;
   position?: WidgetPositionType;
   positionLimits?: WidgetPositionLimitsType;
@@ -40,7 +40,7 @@ const INIT_ELEMENT_STYLES = {
   }
 };
 
-export const ChooseAnswerControl: React.FunctionComponent<Props> = (props) => {
+export const ChooseAnswerControl: React.FC<ChooseAnswerControlProps> = (props) => {
   const { params, position, positionLimits } = props;
 
   const calculate = useCallback(

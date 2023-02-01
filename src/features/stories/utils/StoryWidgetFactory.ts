@@ -11,11 +11,16 @@ import {
   SwipeUpWidgetParamsType,
   TalkAboutWidgetParamsType,
   TimerWidgetParamsType,
-  GiphyWidgetParamsType
+  GiphyWidgetParamsType,
+  QuizOneAnswerWidgetParamsType,
+  QuizMultipleAnswerWidgetParamsType,
+  QuizMultipleAnswerWithImageWidgetParamsType,
+  QuizRateWidgetParamsType
 } from '@modules';
 import { getWidgetPositionLimits } from '@features/stories/consts';
 import { DEFAULT_WIDGET_PARAMS } from '@features/consts';
 import { WIDGET_PARAMS } from '@modules/EditorModule/components/EditorLayout/components/EditorSidebar/_components/consts';
+import { QuizOpenAnswerWidgetParamsType } from '@modules/EditorModule/widgets/QuizOpenAnswerWidget';
 import i18n from '../../../i18n/i18n';
 import { StoryObjectType, Widget } from '../types';
 import { getScalableValue } from './calculateWidgetsValues';
@@ -148,6 +153,71 @@ class StoryWidgetFactory {
     borderRadius: 0
   });
 
+  protected [StoryObjectType.QUIZ_ONE_ANSWER] = (): QuizOneAnswerWidgetParamsType => ({
+    title: i18n.t('editor.widgets.quizOneAnswer'),
+    answers: [
+      {
+        id: 'A',
+        emoji: { name: 'smile', unicode: '1f604' },
+        title: i18n.t('editor.widgets.answers.answer1')
+      },
+      {
+        id: 'B',
+        emoji: { name: 'smile', unicode: '1f604' },
+        title: i18n.t('editor.widgets.answers.answer2')
+      }
+    ],
+    isTitleHidden: false
+  });
+
+  protected [StoryObjectType.QUIZ_MULTIPLE_ANSWERS] = (): QuizMultipleAnswerWidgetParamsType => ({
+    title: i18n.t('editor.widgets.quizMultipleAnswer'),
+    answers: [
+      {
+        id: nanoid(),
+        emoji: { name: 'smile', unicode: '1f604' },
+        title: i18n.t('editor.widgets.answers.answer1')
+      },
+      {
+        id: nanoid(),
+        emoji: { name: 'smile', unicode: '1f604' },
+        title: i18n.t('editor.widgets.answers.answer2')
+      }
+    ],
+    isTitleHidden: false
+  });
+
+  protected [StoryObjectType.QUIZ_MULTIPLE_ANSWER_WITH_IMAGE] = (): QuizMultipleAnswerWithImageWidgetParamsType => ({
+    title: i18n.t('editor.widgets.quizMultipleAnswerWithImage'),
+    answers: [
+      {
+        id: nanoid(),
+        title: i18n.t('editor.widgets.answers.answer1')
+      },
+      {
+        id: nanoid(),
+        title: i18n.t('editor.widgets.answers.answer2')
+      }
+    ],
+    isTitleHidden: false
+  });
+
+  protected [StoryObjectType.QUIZ_RATE] = (): QuizRateWidgetParamsType => ({
+    title: i18n.t('editor.widgets.quizRate'),
+    storeLinks: {
+      ios: '',
+      android: '',
+      web: '',
+      reactNative: ''
+    },
+    isTitleHidden: false
+  });
+
+  protected [StoryObjectType.QUIZ_OPEN_ANSWER] = (): QuizOpenAnswerWidgetParamsType => ({
+    title: i18n.t('editor.widgets.quizOpenAnswer'),
+    isTitleHidden: false
+  });
+
   public getDefaultParams(type: StoryObjectType, font?: string): Widget['content'] {
     switch (type) {
       case StoryObjectType.TIMER:
@@ -183,8 +253,33 @@ class StoryWidgetFactory {
           type: StoryObjectType.CHOOSE_ANSWER,
           params: this[StoryObjectType.CHOOSE_ANSWER]()
         };
+      case StoryObjectType.QUIZ_ONE_ANSWER:
+        return {
+          type: StoryObjectType.QUIZ_ONE_ANSWER,
+          params: this[StoryObjectType.QUIZ_ONE_ANSWER]()
+        };
+      case StoryObjectType.QUIZ_MULTIPLE_ANSWERS:
+        return {
+          type: StoryObjectType.QUIZ_MULTIPLE_ANSWERS,
+          params: this[StoryObjectType.QUIZ_MULTIPLE_ANSWERS]()
+        };
+      case StoryObjectType.QUIZ_MULTIPLE_ANSWER_WITH_IMAGE:
+        return {
+          type: StoryObjectType.QUIZ_MULTIPLE_ANSWER_WITH_IMAGE,
+          params: this[StoryObjectType.QUIZ_MULTIPLE_ANSWER_WITH_IMAGE]()
+        };
+      case StoryObjectType.QUIZ_OPEN_ANSWER:
+        return {
+          type: StoryObjectType.QUIZ_OPEN_ANSWER,
+          params: this[StoryObjectType.QUIZ_OPEN_ANSWER]()
+        };
+      case StoryObjectType.QUIZ_RATE:
+        return {
+          type: StoryObjectType.QUIZ_RATE,
+          params: this[StoryObjectType.QUIZ_RATE]()
+        };
       default:
-        throw new Error('');
+        throw new Error('Unknown widget');
     }
   }
 

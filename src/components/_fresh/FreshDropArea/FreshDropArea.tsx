@@ -1,4 +1,4 @@
-import React, { useState, useRef } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import cn from 'classnames';
 import block from 'bem-cn';
 import { Icon } from '@components';
@@ -7,18 +7,21 @@ import './FreshDropArea.scss';
 
 type PropTypes = {
   className?: string;
-  handleFileChange: (params: any) => void;
   currentImage: string | ArrayBuffer | null;
   theme?: 'dark' | 'light';
   defaultImage?: string;
+  isNoHover?: boolean;
+  isNoDefultImage?: boolean;
+  handleFileChange: (params: any) => void;
 };
 
 export const FreshDropArea: React.FunctionComponent<PropTypes> = ({
   className,
-  handleFileChange,
   currentImage,
-  theme = 'light',
-  defaultImage = '/images/group-default.jpg'
+  isNoHover,
+  defaultImage = '/images/group-default.jpg',
+  isNoDefultImage,
+  handleFileChange
 }) => {
   const b = block('FreshDropArea');
   const [isHighligted, setHighligted] = useState<boolean>(false);
@@ -54,9 +57,24 @@ export const FreshDropArea: React.FunctionComponent<PropTypes> = ({
     }
   };
 
+  const getImage = () => {
+    if (currentImage) {
+      return currentImage as string;
+    }
+
+    if (!isNoDefultImage) {
+      return defaultImage;
+    }
+
+    return undefined;
+  };
+
   return (
     <div
-      className={cn(className?.toString(), `${b({ highligted: isHighligted, theme })}`)}
+      className={cn(
+        className?.toString(),
+        `${b({ noHover: isNoHover, noDefultImage: isNoDefultImage && !currentImage })}`
+      )}
       role="button"
       tabIndex={0}
       onClick={onClick}
@@ -76,7 +94,7 @@ export const FreshDropArea: React.FunctionComponent<PropTypes> = ({
 
       <Icon className={`${b('uploadIcon')}`} name="upload" variant="editor" />
 
-      <img className={b('image')} src={currentImage ? (currentImage as string) : defaultImage} />
+      <img className={b('image')} src={getImage()} />
     </div>
   );
 };

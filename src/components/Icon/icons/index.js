@@ -25,7 +25,6 @@ import IconSettings from './icon-settings';
 import IconCaret from './icon-caret';
 import IconTool from './icon-tool';
 import IconSave from './icon-save';
-// import IconFlagRu from './icon-flag-ru';
 import IconText1 from './icon-text-1';
 import IconText2 from './icon-text-2';
 import IconText3 from './icon-text-3';
@@ -110,6 +109,7 @@ import IconIphoneLarge from './icon-iphone-large';
 import IconStoryPreviewNoMockup from './icon-story-preview-no-mockup';
 import IconStoryPreviewWithMockup from './icon-story-preview-with-mockup';
 import IconPreviewSettings from './icon-preview-settings';
+import IconRateStar from './icon-rate-star';
 
 export {
   IconElementAlignBottom,
@@ -222,5 +222,6 @@ export {
   IconIphoneLarge,
   IconStoryPreviewNoMockup,
   IconStoryPreviewWithMockup,
-  IconPreviewSettings
+  IconPreviewSettings,
+  IconRateStar
 };

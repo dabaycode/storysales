@@ -73,7 +73,7 @@ import {
   IconBackFresh,
   IconPasswordHidden,
   IconSelectArrowFresh,
-  IconResize,
+  IconRateStar,
   IconText3,
   IconPlay,
   IconFlagEn,
@@ -134,7 +134,8 @@ const icons: any = {
   'chevron-down-fresh': IconSelectArrowFresh,
   play: IconPlay,
   hide: IconPasswordHidden,
-  show: IconPasswordShown
+  show: IconPasswordShown,
+  'rate-start': IconRateStar
 };
 
 const flagIcons: any = {

@@ -12,7 +12,7 @@ $theme-colors: (
 );
 
 $fresh-theme-colors: (
-  'black': #2B1E2A, 
+  'black': #2B1E2A,
   'red': #EE2E2E,
   'grey': #A49BA4,
   'pink': #FD19CC,
@@ -27,7 +27,7 @@ $pink: #ff00d0;
 $red: #c13939;
 $green: #32de84;
 $grey-blue: #1A344B;
-$lignt-grey: #AFAFAF;
+$light-grey: #AFAFAF;
 
 @mixin use-dark-scroll {
   &::-webkit-scrollbar {
@@ -70,8 +70,7 @@ $lignt-grey: #AFAFAF;
     border: 5px solid #edf5ff;
   }
 
-  &::-webkit-scrollbar-thumb:hover {
-  }
+  &::-webkit-scrollbar-thumb:hover {}
 
   &::-webkit-scrollbar-track {
     background: #edf5ff;

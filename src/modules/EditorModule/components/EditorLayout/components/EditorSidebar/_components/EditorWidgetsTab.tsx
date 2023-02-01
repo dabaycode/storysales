@@ -6,7 +6,11 @@ import {
   SwipeUpIcon,
   ClickMeWidgetControl,
   TalkAboutWidgetControl,
-  ChooseAnswerControl
+  ChooseAnswerControl,
+  QuizOneAnswerWidgetControl,
+  QuizMultipleAnswerWidgetControl,
+  QuizMultipleAnswerWithImageWidgetControl,
+  QuizRateWidgetControl
 } from '@modules';
 import { RootState, useAppDispatch } from '@store';
 import {
@@ -19,6 +23,8 @@ import {
 import StoryWidgetFactory from '@features/stories/utils/StoryWidgetFactory';
 import { useTranslation } from 'react-i18next';
 import { useSelector } from 'react-redux';
+import { nanoid } from 'nanoid';
+import { QuizOpenAnswerWidgetControl } from '@modules/EditorModule/widgets/QuizOpenAnswerWidget';
 import { EmojiReactionWidgetControl } from '../../../../../widgets/EmojiReactionWidget';
 import { WidgetItem, WidgetList } from './WidgetList/WidgetList';
 import { WIDGET_PARAMS } from './consts';
@@ -278,6 +284,176 @@ export const EditorWidgetsTab = () => {
             ],
             correct: 'A',
             isTitleHidden: false
+          }}
+        />
+      </WidgetItem>
+      <WidgetItem
+        isFilled
+        onClick={createObject(
+          StoryObjectType.QUIZ_ONE_ANSWER,
+          {
+            x: WIDGET_PARAMS[StoryObjectType.QUIZ_ONE_ANSWER].x,
+            y: WIDGET_PARAMS[StoryObjectType.QUIZ_ONE_ANSWER].y,
+            width: WIDGET_PARAMS[StoryObjectType.QUIZ_ONE_ANSWER].width,
+            height: WIDGET_PARAMS[StoryObjectType.QUIZ_ONE_ANSWER].height,
+            realWidth: WIDGET_PARAMS[StoryObjectType.QUIZ_ONE_ANSWER].width,
+            realHeight: WIDGET_PARAMS[StoryObjectType.QUIZ_ONE_ANSWER].height
+          },
+
+          {
+            width: WIDGET_PARAMS[StoryObjectType.QUIZ_ONE_ANSWER].width,
+            height: WIDGET_PARAMS[StoryObjectType.QUIZ_ONE_ANSWER].height
+          }
+        )}
+      >
+        <QuizOneAnswerWidgetControl
+          params={{
+            title: t('editor.widgets.quizOneAnswer'),
+            answers: [
+              {
+                id: 'A',
+                emoji: { name: 'smile', unicode: '1f604' },
+                title: t('editor.widgets.answers.answer1')
+              },
+              {
+                id: 'B',
+                emoji: { name: 'smile', unicode: '1f604' },
+                title: t('editor.widgets.answers.answer2')
+              }
+            ],
+            isTitleHidden: false
+          }}
+        />
+      </WidgetItem>
+      <WidgetItem
+        isFilled
+        onClick={createObject(
+          StoryObjectType.QUIZ_MULTIPLE_ANSWERS,
+          {
+            x: WIDGET_PARAMS[StoryObjectType.QUIZ_MULTIPLE_ANSWERS].x,
+            y: WIDGET_PARAMS[StoryObjectType.QUIZ_MULTIPLE_ANSWERS].y,
+            width: WIDGET_PARAMS[StoryObjectType.QUIZ_MULTIPLE_ANSWERS].width,
+            height: WIDGET_PARAMS[StoryObjectType.QUIZ_MULTIPLE_ANSWERS].height,
+            realWidth: WIDGET_PARAMS[StoryObjectType.QUIZ_MULTIPLE_ANSWERS].width,
+            realHeight: WIDGET_PARAMS[StoryObjectType.QUIZ_MULTIPLE_ANSWERS].height
+          },
+
+          {
+            width: WIDGET_PARAMS[StoryObjectType.QUIZ_MULTIPLE_ANSWERS].width,
+            height: WIDGET_PARAMS[StoryObjectType.QUIZ_MULTIPLE_ANSWERS].height
+          }
+        )}
+      >
+        <QuizMultipleAnswerWidgetControl
+          params={{
+            title: t('editor.widgets.quizMultipleAnswer'),
+            answers: [
+              {
+                id: 'A',
+                emoji: { name: 'smile', unicode: '1f604' },
+                title: t('editor.widgets.answers.answer1')
+              },
+              {
+                id: 'B',
+                emoji: { name: 'smile', unicode: '1f604' },
+                title: t('editor.widgets.answers.answer2')
+              }
+            ],
+            isTitleHidden: false
+          }}
+        />
+      </WidgetItem>
+      <WidgetItem
+        isFilled
+        onClick={createObject(
+          StoryObjectType.QUIZ_MULTIPLE_ANSWER_WITH_IMAGE,
+          {
+            x: WIDGET_PARAMS[StoryObjectType.QUIZ_MULTIPLE_ANSWER_WITH_IMAGE].x,
+            y: WIDGET_PARAMS[StoryObjectType.QUIZ_MULTIPLE_ANSWER_WITH_IMAGE].y,
+            width: WIDGET_PARAMS[StoryObjectType.QUIZ_MULTIPLE_ANSWER_WITH_IMAGE].width,
+            height: WIDGET_PARAMS[StoryObjectType.QUIZ_MULTIPLE_ANSWER_WITH_IMAGE].height,
+            realWidth: WIDGET_PARAMS[StoryObjectType.QUIZ_MULTIPLE_ANSWER_WITH_IMAGE].width,
+            realHeight: WIDGET_PARAMS[StoryObjectType.QUIZ_MULTIPLE_ANSWER_WITH_IMAGE].height
+          },
+
+          {
+            width: WIDGET_PARAMS[StoryObjectType.QUIZ_MULTIPLE_ANSWER_WITH_IMAGE].width,
+            height: WIDGET_PARAMS[StoryObjectType.QUIZ_MULTIPLE_ANSWER_WITH_IMAGE].height
+          }
+        )}
+      >
+        <QuizMultipleAnswerWithImageWidgetControl
+          params={{
+            title: t('editor.widgets.quizMultipleAnswerWithImage'),
+            answers: [
+              {
+                id: nanoid(),
+                title: t('editor.widgets.answers.answer1')
+              },
+              {
+                id: nanoid(),
+                title: t('editor.widgets.answers.answer2')
+              }
+            ],
+            isTitleHidden: false
+          }}
+        />
+      </WidgetItem>
+      <WidgetItem
+        isFilled
+        onClick={createObject(
+          StoryObjectType.QUIZ_OPEN_ANSWER,
+          {
+            x: WIDGET_PARAMS[StoryObjectType.QUIZ_OPEN_ANSWER].x,
+            y: WIDGET_PARAMS[StoryObjectType.QUIZ_OPEN_ANSWER].y,
+            width: WIDGET_PARAMS[StoryObjectType.QUIZ_OPEN_ANSWER].width,
+            height: WIDGET_PARAMS[StoryObjectType.QUIZ_OPEN_ANSWER].height,
+            realWidth: WIDGET_PARAMS[StoryObjectType.QUIZ_OPEN_ANSWER].width,
+            realHeight: WIDGET_PARAMS[StoryObjectType.QUIZ_OPEN_ANSWER].height
+          },
+
+          {
+            width: WIDGET_PARAMS[StoryObjectType.QUIZ_OPEN_ANSWER].width,
+            height: WIDGET_PARAMS[StoryObjectType.QUIZ_OPEN_ANSWER].height
+          }
+        )}
+      >
+        <QuizOpenAnswerWidgetControl
+          params={{
+            title: t('editor.widgets.quizOpenAnswer'),
+            isTitleHidden: false
+          }}
+        />
+      </WidgetItem>
+      <WidgetItem
+        isFilled
+        onClick={createObject(
+          StoryObjectType.QUIZ_RATE,
+          {
+            x: WIDGET_PARAMS[StoryObjectType.QUIZ_RATE].x,
+            y: WIDGET_PARAMS[StoryObjectType.QUIZ_RATE].y,
+            width: WIDGET_PARAMS[StoryObjectType.QUIZ_RATE].width,
+            height: WIDGET_PARAMS[StoryObjectType.QUIZ_RATE].height,
+            realWidth: WIDGET_PARAMS[StoryObjectType.QUIZ_RATE].width,
+            realHeight: WIDGET_PARAMS[StoryObjectType.QUIZ_RATE].height
+          },
+
+          {
+            width: WIDGET_PARAMS[StoryObjectType.QUIZ_RATE].width,
+            height: WIDGET_PARAMS[StoryObjectType.QUIZ_RATE].height
+          }
+        )}
+      >
+        <QuizRateWidgetControl
+          params={{
+            title: t('editor.widgets.quizRate'),
+            isTitleHidden: false,
+            storeLinks: {
+              ios: '',
+              android: '',
+              web: '',
+              reactNative: ''
+            }
           }}
         />
       </WidgetItem>

@@ -6,24 +6,23 @@ import {
 import { useSelector } from 'react-redux';
 import { RootState, useAppDispatch } from '@store';
 import block from 'bem-cn';
-import { ClickMeWidgetParamsType } from '@modules';
 import { useTranslation } from 'react-i18next';
 import React, { useEffect, useState } from 'react';
 import { fetchCreateStory, Story } from '@features';
-import { DateTime } from 'luxon';
 import { useParams } from 'react-router-dom';
 import { useDebounce } from '@hooks';
 import { IconStory, IconUrl } from '@components';
+import { getInitStoryParams } from '@utils';
 import { StoryPreviewIcon } from '../StoryPreviewIcon';
-
 import './LinkAndActionSelect.scss';
 
 const b = block('LinkAndActionSelect');
 
 interface LinkAndActionSelectProps {
-  params: ClickMeWidgetParamsType;
+  params: any;
   isActionFrist?: boolean;
-  onChangeLink: (value: string) => void;
+  isOnlyAction?: boolean;
+  onChangeLink?: (value: string) => void;
   onChangeStoryId: (value: string) => void;
 }
 
@@ -35,6 +34,7 @@ type ValueType = {
 export const LinkAndActionSelect: React.FC<LinkAndActionSelectProps> = ({
   params,
   isActionFrist,
+  isOnlyAction,
   onChangeLink,
   onChangeStoryId
 }) => {
@@ -61,18 +61,7 @@ export const LinkAndActionSelect: React.FC<LinkAndActionSelectProps> = ({
       fetchCreateStory({
         appId,
         groupId,
-        story: {
-          id: 'id',
-          type: 'new',
-          widgets: [],
-          createdAt: DateTime.now().toSQL(),
-          position: Object.values(stories).length + 1,
-          background: {
-            type: 'color',
-            value: '#ffffff',
-            isFilled: true
-          }
-        }
+        story: getInitStoryParams(Object.values(stories).length)
       })
     );
   };
@@ -86,7 +75,7 @@ export const LinkAndActionSelect: React.FC<LinkAndActionSelectProps> = ({
       value: 'story',
       title: t('editor.openStory')
     }
-  ];
+  ].filter((option) => !isOnlyAction || option.value === 'story');
 
   useEffect(() => {
     if (params.actionType === 'link' && params.url) {
@@ -94,14 +83,14 @@ export const LinkAndActionSelect: React.FC<LinkAndActionSelectProps> = ({
         value: params.url,
         type: 'link'
       });
-    } else if (params.actionType === 'story' && params.storyId) {
+    } else if ((params.actionType === 'story' || isOnlyAction) && params.storyId) {
       setCurrentValue({
         value: params.storyId,
         type: 'story'
       });
 
       setSelectedStory(stories[params.storyId]);
-    } else if (isActionFrist) {
+    } else if (isActionFrist || isOnlyAction) {
       setSelectActionType('story');
     } else {
       setSelectActionType('link');
@@ -135,7 +124,7 @@ export const LinkAndActionSelect: React.FC<LinkAndActionSelectProps> = ({
 
   useEffect(() => {
     if (currentValueDebounced) {
-      if (currentValueDebounced.type === 'link') {
+      if (currentValueDebounced.type === 'link' && onChangeLink) {
         onChangeLink(currentValueDebounced.value);
         setSelectActionType(null);
       }
@@ -176,11 +165,11 @@ export const LinkAndActionSelect: React.FC<LinkAndActionSelectProps> = ({
     }
 
     if (slelectActionType === 'link' || (params.url && params.actionType === 'link')) {
-      return <IconUrl className={b('iconUrl')} />;
+      return <IconUrl className={b('iconUrl').toString()} />;
     }
 
     if (slelectActionType === 'story') {
-      return <IconStory className={b('iconStory')} />;
+      return <IconStory className={b('iconStory').toString()} />;
     }
 
     return null;

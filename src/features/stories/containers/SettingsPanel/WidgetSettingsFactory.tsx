@@ -3,6 +3,10 @@ import block from 'bem-cn';
 import { useSelector } from 'react-redux';
 import {
   ChooseAnswerSettings,
+  QuizMultipleAnswerWidgetSettings,
+  QuizMultipleAnswerWithImageWidgetSettings,
+  QuizOneAnswerWidgetSettings,
+  QuizRateWidgetSettings,
   SettingsBox,
   TalkAboutWidgetSettings,
   TimerWidgetSettings
@@ -24,10 +28,10 @@ import { EmojiReactionWidgetSettings } from '@modules/EditorModule/widgets/Emoji
 import { TextWidgetSettings } from '@modules/EditorModule/widgets/TextWidget/_components';
 import { GiphyWidgetSettings } from '@modules/EditorModule/widgets/GiphyWidget/_components/GiphyWidgetSettings';
 import { WidgetsToImage } from '@features/stories/consts';
+import { QuizOpenAnswerWidgetSettings } from '@modules/EditorModule/widgets/QuizOpenAnswerWidget';
 import { StoryGroupTools } from '../StoryGroupTools';
 import StoryTools from '../StoryTools/StoryTools';
 import SkeletonSettings from './SkeletonSettings';
-
 import './WidgetSettingsFactory.scss';
 
 const b = block('WidgetSettingsFactory');
@@ -185,6 +189,66 @@ const renderWidget = (
           positionLimits={positionLimits}
           onChange={handleChangeParams}
           onChangeKeepRatio={handleKeepRationChange}
+          onChangePosition={handleChangePosition}
+        />
+      );
+    case StoryObjectType.QUIZ_ONE_ANSWER:
+      return (
+        <QuizOneAnswerWidgetSettings
+          id={id}
+          key={id}
+          params={params}
+          position={position}
+          positionLimits={positionLimits}
+          onChange={handleChangeParams}
+          onChangePosition={handleChangePosition}
+        />
+      );
+    case StoryObjectType.QUIZ_MULTIPLE_ANSWERS:
+      return (
+        <QuizMultipleAnswerWidgetSettings
+          id={id}
+          key={id}
+          params={params}
+          position={position}
+          positionLimits={positionLimits}
+          onChange={handleChangeParams}
+          onChangePosition={handleChangePosition}
+        />
+      );
+    case StoryObjectType.QUIZ_MULTIPLE_ANSWER_WITH_IMAGE:
+      return (
+        <QuizMultipleAnswerWithImageWidgetSettings
+          id={id}
+          key={id}
+          params={params}
+          position={position}
+          positionLimits={positionLimits}
+          onChange={handleChangeParams}
+          onChangePosition={handleChangePosition}
+        />
+      );
+    case StoryObjectType.QUIZ_OPEN_ANSWER:
+      return (
+        <QuizOpenAnswerWidgetSettings
+          id={id}
+          key={id}
+          params={params}
+          position={position}
+          positionLimits={positionLimits}
+          onChange={handleChangeParams}
+          onChangePosition={handleChangePosition}
+        />
+      );
+    case StoryObjectType.QUIZ_RATE:
+      return (
+        <QuizRateWidgetSettings
+          id={id}
+          key={id}
+          params={params}
+          position={position}
+          positionLimits={positionLimits}
+          onChange={handleChangeParams}
           onChangePosition={handleChangePosition}
         />
       );

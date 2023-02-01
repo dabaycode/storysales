@@ -9,8 +9,9 @@
 
     .custom-control-label {
       cursor: pointer !important;
+
       &::before {
-        background-color: $lignt-grey !important;
+        background-color: $light-grey !important;
         border-radius: 8px !important;
         border: none !important;
         width: 20px !important;
@@ -18,7 +19,7 @@
         top: 0 !important;
         left: 0 !important;
       }
-      
+
       &::after {
         width: 8px !important;
         height: 8px !important;
@@ -35,27 +36,27 @@
       }
     }
 
-    .custom-control-input ~ .custom-control-label::before {
+    .custom-control-input~.custom-control-label::before {
       box-shadow: none !important;
     }
 
-    .custom-control-input:checked ~ .custom-control-label::before {
+    .custom-control-input:checked~.custom-control-label::before {
       color: #fff !important;
       border-color: transparent !important;
       background-color: $pink !important;
     }
 
-    .custom-control-input:disabled ~ .custom-control-label::before  {
-      background-color: $lignt-grey !important;
+    .custom-control-input:disabled~.custom-control-label::before {
+      background-color: $light-grey !important;
     }
-    
+
 
     .custom-control-input {
       width: 20px !important;
       height: 12px !important;
     }
 
-    .custom-control-input:checked ~ .custom-control-label::after {
+    .custom-control-input:checked~.custom-control-label::after {
       transform: translateX(0.5rem) !important;
     }
   }

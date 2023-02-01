@@ -1,7 +1,4 @@
-type EmojiItemType = {
-  name: string;
-  unicode: string;
-};
+import { EmojiItemType } from '@features';
 
 export interface EmojiReactionWidgetParamsType {
   emoji: EmojiItemType[];

@@ -42,14 +42,15 @@
 
     margin: 0;
     color: #AFAFAF;
-    
+
 
     width: 100% !important;
     font-size: 12px !important;
     line-height: 15px !important;
     padding: 9px 0 !important;
 
-    &:hover, &:focus {
+    &:hover,
+    &:focus {
       outline: none;
       box-shadow: none;
       border: none;
@@ -154,5 +155,4 @@
     line-height: 15px;
     text-transform: uppercase;
   }
-
 }

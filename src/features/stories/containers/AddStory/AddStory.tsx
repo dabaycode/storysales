@@ -3,14 +3,11 @@ import block from 'bem-cn';
 import { useSelector } from 'react-redux';
 import { useHistory, useParams } from 'react-router-dom';
 import { RootState, useAppDispatch } from '@store';
-import { API } from '@services';
 import { DateTime } from 'luxon';
-import { GroupsType, informSlice, KB_IN_MB, MAX_FILE_SIZE_KB, MAX_FILE_SIZE_MB } from '@features';
-import { BackgroundBlob } from '@features/stories/types';
-import { nanoid } from 'nanoid';
-import { onUploadProgress } from '@features/inform/utils';
+import { GroupsType } from '@features';
 import { useTranslation } from 'react-i18next';
 import { Icon } from '@components';
+import { getInitStoryParams } from '@utils';
 import { fetchCreateStory } from '../../storiesSlice';
 import './AddStory.scss';
 
@@ -29,25 +26,12 @@ const AddStory: React.FC<Props> = ({ isEditorMode, type }) => {
 
   const { t } = useTranslation();
 
-  const fileInputRef = React.useRef<HTMLInputElement | null>(null);
-
   const handleCreateStory = () => {
     dispatch(
       fetchCreateStory({
         appId,
         groupId,
-        story: {
-          id: 'id',
-          type: 'new',
-          widgets: [],
-          createdAt: DateTime.now().toSQL(),
-          position: Object.values(state.stories).length + 1,
-          background: {
-            type: 'color',
-            value: '#ffffff',
-            isFilled: true
-          }
-        }
+        story: getInitStoryParams(Object.values(state.stories).length)
       })
     );
   };
@@ -57,18 +41,7 @@ const AddStory: React.FC<Props> = ({ isEditorMode, type }) => {
       fetchCreateStory({
         appId,
         groupId,
-        story: {
-          id: 'id',
-          widgets: [],
-          type: 'new',
-          createdAt: DateTime.now().toSQL(),
-          position: Object.values(state.stories).length + 1,
-          background: {
-            type: 'color',
-            value: '#ffffff',
-            isFilled: true
-          }
-        }
+        story: getInitStoryParams(Object.values(state.stories).length)
       })
     ).then(() => {
       history.push({

@@ -10,10 +10,15 @@ import {
   ChooseAnswerControl,
   ClickMeWidgetControl,
   GiphyWidgetControl,
+  QuizMultipleAnswerWidgetControl,
+  QuizMultipleAnswerWithImageWidgetControl,
+  QuizOneAnswerWidgetControl,
+  QuizRateWidgetControl,
   TalkAboutWidgetControl,
   TimerWidgetControl
 } from '@modules';
 import { EmojiReactionWidgetControl } from '@modules/EditorModule/widgets/EmojiReactionWidget';
+import { QuizOpenAnswerWidgetControl } from '@modules/EditorModule/widgets/QuizOpenAnswerWidget';
 
 export function renderWidgetControl(
   content: Widget['content'],
@@ -81,6 +86,46 @@ export function renderWidgetControl(
       );
     case StoryObjectType.GIPHY:
       return <GiphyWidgetControl params={content.params} />;
+    case StoryObjectType.QUIZ_ONE_ANSWER:
+      return (
+        <QuizOneAnswerWidgetControl
+          params={content.params}
+          position={position}
+          positionLimits={positionLimits}
+        />
+      );
+    case StoryObjectType.QUIZ_MULTIPLE_ANSWERS:
+      return (
+        <QuizMultipleAnswerWidgetControl
+          params={content.params}
+          position={position}
+          positionLimits={positionLimits}
+        />
+      );
+    case StoryObjectType.QUIZ_MULTIPLE_ANSWER_WITH_IMAGE:
+      return (
+        <QuizMultipleAnswerWithImageWidgetControl
+          params={content.params}
+          position={position}
+          positionLimits={positionLimits}
+        />
+      );
+    case StoryObjectType.QUIZ_OPEN_ANSWER:
+      return (
+        <QuizOpenAnswerWidgetControl
+          params={content.params}
+          position={position}
+          positionLimits={positionLimits}
+        />
+      );
+    case StoryObjectType.QUIZ_RATE:
+      return (
+        <QuizRateWidgetControl
+          params={content.params}
+          position={position}
+          positionLimits={positionLimits}
+        />
+      );
     default:
       throw new Error('Unknown widget');
   }
