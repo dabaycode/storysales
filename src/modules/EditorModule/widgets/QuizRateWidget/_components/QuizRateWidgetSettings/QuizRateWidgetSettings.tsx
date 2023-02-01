@@ -10,7 +10,8 @@ import {
   WidgetPositionLimitsType,
   getAlignHorizontalPosition,
   getAlignVerticalPosition,
-  STORY_POSITION
+  STORY_POSITION,
+  SettingsInputText
 } from '@features';
 import { useTranslation } from 'react-i18next';
 import { Icon, SwitchGroup } from '@components';
@@ -87,6 +88,15 @@ export const QuizRateWidgetSettings: React.FC<QuizRateWidgetSettingsProps> = (pr
     });
   };
 
+  const handleChangeLink = (field: string) => (value: any) => {
+    onChange({
+      ...params,
+      storeLinks: {
+        [field]: value
+      }
+    });
+  };
+
   return (
     <>
       <SettingsBox.Group>
@@ -154,8 +164,31 @@ export const QuizRateWidgetSettings: React.FC<QuizRateWidgetSettingsProps> = (pr
         />
       </SettingsBox.Group>
 
-      <SettingsBox.Group title={t('editor.storyAfterAnswer')}>
-        <LinkAndActionSelect isOnlyAction params={params} onChangeStoryId={handleChangeStoryId} />
+      <SettingsBox.Group isGap title={t('editor.storeLinks.title')}>
+        <SettingsInputText
+          name="ios"
+          placeholder={t('editor.storeLinks.ios')}
+          value={params.storeLinks.ios}
+          onChange={(fieldName, value) => handleChangeLink(fieldName)(value)}
+        />
+        <SettingsInputText
+          name="android"
+          placeholder={t('editor.storeLinks.android')}
+          value={params.storeLinks.android}
+          onChange={(fieldName, value) => handleChangeLink(fieldName)(value)}
+        />
+        <SettingsInputText
+          name="web"
+          placeholder={t('editor.storeLinks.web')}
+          value={params.storeLinks.web}
+          onChange={(fieldName, value) => handleChangeLink(fieldName)(value)}
+        />
+        <SettingsInputText
+          name="reactNative"
+          placeholder={t('editor.storeLinks.reactNative')}
+          value={params.storeLinks.reactNative}
+          onChange={(fieldName, value) => handleChangeLink(fieldName)(value)}
+        />
       </SettingsBox.Group>
     </>
   );

@@ -53,6 +53,10 @@
     height: auto;
     opacity: 1;
 
+    &_gap {
+      gap: 8px;
+    }
+
     &_hidden {
       height: 0;
       opacity: 0;

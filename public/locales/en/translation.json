@@ -228,6 +228,13 @@
         "position": "Position",
         "buttonColor": "Button color",
         "buttonText": "Button text",
+        "storeLinks": {
+          "title": "Store links",
+          "android": "Android",
+          "ios": "iOS",
+          "web": "Web",
+          "reactNative": "React Native"
+        },
         "title": "Title",
         "answers": "Answers",
         "text": "Text",

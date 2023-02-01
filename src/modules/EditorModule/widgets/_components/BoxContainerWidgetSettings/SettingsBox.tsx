@@ -1,6 +1,6 @@
 import React from 'react';
 import block from 'bem-cn';
-import { SwitchControl, SwitchGroup } from '@components';
+import { SwitchGroup } from '@components';
 import './SettingsBox.scss';
 
 const b = block('SettingsBox');
@@ -8,6 +8,7 @@ const b = block('SettingsBox');
 interface SettingsBoxGroupProps {
   title?: string | React.ReactChild;
   noPadding?: boolean;
+  isGap?: boolean;
 }
 
 interface CollapsibleGroupProps extends SettingsBoxGroupProps {
@@ -29,7 +30,7 @@ export class SettingsBox extends React.Component {
     <div className={b('group', { noPadding: props.noPadding })}>
       {props.title && <div className={b('title')}>{props.title}</div>}
 
-      <div className={b('groupContent')}>{props.children}</div>
+      <div className={b('groupContent', { gap: props.isGap })}>{props.children}</div>
     </div>
   );
 
