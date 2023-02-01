@@ -190,10 +190,6 @@ export const QuizRateWidgetSettings: React.FC<QuizRateWidgetSettingsProps> = (pr
           onChange={(fieldName, value) => handleChangeLink(fieldName)(value)}
         />
       </SettingsBox.Group>
-
-      <SettingsBox.Group title={t('editor.storyAfterAnswer')}>
-        <LinkAndActionSelect isOnlyAction params={params} onChangeStoryId={handleChangeStoryId} />
-      </SettingsBox.Group>
     </>
   );
 };
