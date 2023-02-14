@@ -291,9 +291,14 @@ export const storiesSlice = createSlice({
     },
     updateStoryWidget(
       state,
-      action: PayloadAction<{ widgetId: string; widget: Widget; needToSaveImage?: boolean }>
+      action: PayloadAction<{
+        widgetId: string;
+        widget: Widget;
+        needToSaveImage?: boolean;
+        storyId?: string;
+      }>
     ) {
-      const selectedStoryId = state.editor.selectedStoryId;
+      const selectedStoryId = action.payload.storyId ?? state.editor.selectedStoryId;
 
       if (selectedStoryId) {
         state.stories[selectedStoryId].widgets = state.stories[selectedStoryId].widgets.map(
@@ -308,6 +313,25 @@ export const storiesSlice = createSlice({
             return widget;
           }
         );
+
+        for (const locale in state.stories[selectedStoryId].storyData) {
+          if (
+            Object.prototype.hasOwnProperty.call(state.stories[selectedStoryId].storyData, locale)
+          ) {
+            state.stories[selectedStoryId].storyData[locale].widgets = state.stories[
+              selectedStoryId
+            ].storyData[locale].widgets.map((widget: Widget) => {
+              if (widget.id === action.payload.widgetId) {
+                return {
+                  ...widget,
+                  ...action.payload.widget
+                };
+              }
+
+              return widget;
+            });
+          }
+        }
 
         state.editor.changedObjects = [
           ...state.editor.changedObjects,
@@ -397,7 +421,7 @@ const convertFromRaw = (raw: any, currentLocale: string, type: Story['type']): S
   widgets: raw.story_data[currentLocale]?.widgets
     ? [...raw.story_data[currentLocale].widgets].map((widget) => ({
         ...widget,
-        id: `W${nanoid()}`
+        id: widget.id ?? `W${nanoid()}`
       }))
     : [],
   background: raw.story_data[currentLocale]?.background || {

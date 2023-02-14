@@ -9,8 +9,14 @@ import SimpleBar from 'simplebar-react';
 import { useTranslation } from 'react-i18next';
 import { StoryCardMessage, StoryHiddenMessage, StoryPreview } from '@features/stories/components';
 import { useFetchStories, useIsDefaultLanguageChoosen } from '@features/stories/hooks';
-import { checkIsNotInput, fetchUpdateOnboarding, getReducedValue, GroupsType } from '@features';
-import { SaveStatus, Story, StorySize } from '@features/stories/types';
+import {
+  checkIsNotInput,
+  fetchUpdateOnboarding,
+  getReducedValue,
+  GroupsType,
+  STORY_HEIGHT
+} from '@features';
+import { SaveStatus, Story, StorySize, Widget } from '@features/stories/types';
 import { useCardSize, useDebounce } from '@hooks';
 import { StoryRenderingFallback } from '../../components/StoryRenderingFallback/StoryRenderingFallback';
 import { fetchSaveStory, fetchSaveWidgetImage, storiesSlice } from '../../storiesSlice';
@@ -68,6 +74,10 @@ export const EditorStories: React.FC = () => {
 
   const [storiesSize, setStoriesSize] = useState<StorySize>(
     currentGroup?.settings?.storiesSize ?? StorySize.LARGE
+  );
+
+  const storiesArr = Object.values(stories).sort((storyA, storyB) =>
+    storyA.position < storyB.position ? -1 : 1
   );
 
   useEffect(() => {
@@ -249,6 +259,56 @@ export const EditorStories: React.FC = () => {
     [dispatch]
   );
 
+  const updateWidget = useCallback(
+    (widget: any, storyId: string) => {
+      if (widget.position.y > STORY_HEIGHT) {
+        const newWidget = {
+          ...widget,
+          position: {
+            ...widget.position,
+            y: STORY_HEIGHT - widget.position.origin.height,
+            origin: {
+              ...widget.position.origin,
+              y: STORY_HEIGHT - widget.position.origin.height
+            }
+          }
+        };
+
+        dispatch(
+          storiesSlice.actions.updateStoryWidget({
+            widgetId: newWidget.id,
+            widget: newWidget,
+            storyId,
+            needToSaveImage: false
+          })
+        );
+      }
+    },
+    [dispatch]
+  );
+
+  const handleChangeStoriesSize = (size: StorySize) => {
+    if (size === StorySize.SMALL) {
+      storiesArr.forEach((story) => {
+        story.widgets.forEach((widget: Widget) => {
+          updateWidget(widget, story.id);
+        });
+
+        for (const locale in story.storyData) {
+          if (Object.prototype.hasOwnProperty.call(story.storyData, locale)) {
+            const storyDataWidgets = story.storyData[locale].widgets;
+
+            storyDataWidgets.forEach((widget: Widget) => {
+              updateWidget(widget, story.id);
+            });
+          }
+        }
+      });
+    }
+
+    setStoriesSize(size);
+  };
+
   const renderStory = useCallback(
     (story: Story) => {
       const isSelected = story.id === selectedStoryId;
@@ -268,7 +328,7 @@ export const EditorStories: React.FC = () => {
             isHidden={story.storyData[currentLocale].is_hidden && !onDefaultLocale}
             isShiftPressed={keyPressed === 'SHIFT'}
             storiesSize={storiesSize}
-            onStoriesSizeChange={setStoriesSize}
+            onStoriesSizeChange={handleChangeStoriesSize}
           />
         );
       }
@@ -302,13 +362,11 @@ export const EditorStories: React.FC = () => {
       onDefaultLocale,
       selectedStoryId,
       keyPressed,
-      storiesSize
+      storiesSize,
+      storiesArr
     ]
   );
 
-  const storiesArr = Object.values(stories).sort((storyA, storyB) =>
-    storyA.position < storyB.position ? -1 : 1
-  );
   const storiesCount = useMemo(() => storiesArr.length, [storiesArr.length]);
 
   if (storiesCount === 0 && (status === 'pending' || status === 'idle')) {

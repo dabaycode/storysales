@@ -2,7 +2,7 @@ import { useEffect } from 'react';
 import { useSelector } from 'react-redux';
 import { RootState, useAppDispatch } from '@store';
 import { usePrevious } from '@hooks';
-import { fetchGetStories, storiesSlice } from '../storiesSlice';
+import { fetchGetStories } from '../storiesSlice';
 
 export const useFetchStories = (appId: string, groupId: string, stopFetching?: boolean) => {
   const dispatch = useAppDispatch();
