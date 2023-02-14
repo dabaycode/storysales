@@ -34,6 +34,7 @@ interface StoryEditorProps {
   isLayerMoving?: boolean;
   isHidden?: boolean;
   isShouldShowBorder?: boolean;
+  isReadOnly?: boolean;
   onBoundsChange?: (bounds: BondsType) => void;
   onLayerMoving: (isMoving: boolean) => void;
 }
@@ -51,6 +52,7 @@ const StoryEditorInner: React.FC<StoryEditorProps> = ({
   isLayerMoving,
   isShouldShowBorder,
   isHidden,
+  isReadOnly,
   onBoundsChange,
   onLayerMoving
 }) => {
@@ -344,9 +346,9 @@ const StoryEditorInner: React.FC<StoryEditorProps> = ({
           transform: `scale(${scale})`,
           borderRadius: isLarge ? INNER_BORDER_RADIUS_LARGE : INNER_BORDER_RADIUS_SMALL
         }}
-        onContextMenu={handleOpenContextMenu}
-        onMouseDown={handleMouseDown}
-        onMouseUp={handleMouseUp}
+        onContextMenu={!isReadOnly ? handleOpenContextMenu : undefined}
+        onMouseDown={!isReadOnly ? handleMouseDown : undefined}
+        onMouseUp={!isReadOnly ? handleMouseUp : undefined}
       >
         {storyState?.widgets.map((widget) => {
           const hasSelected = !!selectedWidgetIds.length;
@@ -370,7 +372,7 @@ const StoryEditorInner: React.FC<StoryEditorProps> = ({
           );
         })}
 
-        {!!selectedWidgets?.length && (
+        {!!selectedWidgets?.length && !isReadOnly && (
           <StoryEditorMoveable
             container={editorRef.current}
             groupPosition={widgetsGroupPosition}
@@ -390,7 +392,7 @@ const StoryEditorInner: React.FC<StoryEditorProps> = ({
         )}
       </div>
 
-      {!!contextWidgets?.length && (
+      {!!contextWidgets?.length && !isReadOnly && (
         <WidgetContextMenu
           isFirstLayer={contextWidgetsIdsSorted === firstWidgetsIds}
           isLastLayer={contextWidgetsIdsSorted === lastWidgetsIds}

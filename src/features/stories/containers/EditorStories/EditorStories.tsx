@@ -7,7 +7,7 @@ import { RootState, useAppDispatch } from '@store';
 import { useParams } from 'react-router-dom';
 import SimpleBar from 'simplebar-react';
 import { useTranslation } from 'react-i18next';
-import { StoryCardMessage, StoryHiddenMessage, StoryPreview } from '@features/stories/components';
+import { StoryCardMessage } from '@features/stories/components';
 import { useFetchStories, useIsDefaultLanguageChoosen } from '@features/stories/hooks';
 import {
   checkIsNotInput,
@@ -30,6 +30,7 @@ const CMD_KEY_CODE = 91;
 const CONTROL_KEY_CODE = 17;
 const LARGE_CARD_TOP_INIT = 20;
 const SMALL_CARD_TOP_INIT = 86;
+const EDITOR_RATIO_INDEX = 0.38;
 export const CARD_WIDTH_INIT = 360;
 export const LARGE_WIDTH_SIZE_INDEX = 0.338;
 export const BACKGROUND_HEIGHT_SIZE_INDEX = 0.732;
@@ -309,49 +310,34 @@ export const EditorStories: React.FC = () => {
     setStoriesSize(size);
   };
 
+  const editorSize = useCardSize(EDITOR_RATIO_INDEX);
+
   const renderStory = useCallback(
     (story: Story) => {
       const isSelected = story.id === selectedStoryId;
 
-      if (isSelected) {
-        return (
+      return (
+        <ErrorBoundary FallbackComponent={StoryRenderingFallback}>
           <StoryEditor
             cardHeight={cardSize.height}
             cardTop={cardTop}
             cardWeight={cardSize.width}
+            editorSize={editorSize}
             groupType={type}
             innerClassName={b('card', {
-              noBorderRadius: true,
-              selected: true
+              noBorderRadius: isSelected,
+              selected: isSelected
             })}
             isAltPressed={keyPressed === 'ALT'}
             isHidden={story.storyData[currentLocale].is_hidden && !onDefaultLocale}
+            isReadOnly={!isSelected}
             isShiftPressed={keyPressed === 'SHIFT'}
             storiesSize={storiesSize}
+            story={story}
             onStoriesSizeChange={handleChangeStoriesSize}
+            onToggleStory={handleToggleStory(story)}
           />
-        );
-      }
-
-      return (
-        <button
-          className={b('card')}
-          style={{
-            width: cardSize.width,
-            height: cardSize.height,
-            top: cardTop
-          }}
-          onClick={handleToggleStory(story)}
-        >
-          <ErrorBoundary FallbackComponent={StoryRenderingFallback}>
-            <StoryPreview
-              isLarge={type === GroupsType.ONBOARDING && storiesSize === StorySize.LARGE}
-              story={story}
-            />
-          </ErrorBoundary>
-
-          {story.storyData[currentLocale].is_hidden && !onDefaultLocale && <StoryHiddenMessage />}
-        </button>
+        </ErrorBoundary>
       );
     },
     [
@@ -363,7 +349,8 @@ export const EditorStories: React.FC = () => {
       selectedStoryId,
       keyPressed,
       storiesSize,
-      storiesArr
+      storiesArr,
+      editorSize
     ]
   );
 

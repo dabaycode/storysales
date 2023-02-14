@@ -20,6 +20,10 @@
     height: 100%;
     background: transparent;
     pointer-events: none;
+
+    &_allowEvents {
+      pointer-events: all;
+    }
   }
 
   &__sizeToogle {
