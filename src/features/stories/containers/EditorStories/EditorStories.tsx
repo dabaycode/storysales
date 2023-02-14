@@ -7,10 +7,16 @@ import { RootState, useAppDispatch } from '@store';
 import { useParams } from 'react-router-dom';
 import SimpleBar from 'simplebar-react';
 import { useTranslation } from 'react-i18next';
-import { StoryCardMessage, StoryHiddenMessage, StoryPreview } from '@features/stories/components';
+import { StoryCardMessage } from '@features/stories/components';
 import { useFetchStories, useIsDefaultLanguageChoosen } from '@features/stories/hooks';
-import { checkIsNotInput, fetchUpdateOnboarding, getReducedValue, GroupsType } from '@features';
-import { SaveStatus, Story, StorySize } from '@features/stories/types';
+import {
+  checkIsNotInput,
+  fetchUpdateOnboarding,
+  getReducedValue,
+  GroupsType,
+  STORY_HEIGHT
+} from '@features';
+import { SaveStatus, Story, StorySize, Widget } from '@features/stories/types';
 import { useCardSize, useDebounce } from '@hooks';
 import { StoryRenderingFallback } from '../../components/StoryRenderingFallback/StoryRenderingFallback';
 import { fetchSaveStory, fetchSaveWidgetImage, storiesSlice } from '../../storiesSlice';
@@ -24,6 +30,7 @@ const CMD_KEY_CODE = 91;
 const CONTROL_KEY_CODE = 17;
 const LARGE_CARD_TOP_INIT = 20;
 const SMALL_CARD_TOP_INIT = 86;
+const EDITOR_RATIO_INDEX = 0.38;
 export const CARD_WIDTH_INIT = 360;
 export const LARGE_WIDTH_SIZE_INDEX = 0.338;
 export const BACKGROUND_HEIGHT_SIZE_INDEX = 0.732;
@@ -68,6 +75,10 @@ export const EditorStories: React.FC = () => {
 
   const [storiesSize, setStoriesSize] = useState<StorySize>(
     currentGroup?.settings?.storiesSize ?? StorySize.LARGE
+  );
+
+  const storiesArr = Object.values(stories).sort((storyA, storyB) =>
+    storyA.position < storyB.position ? -1 : 1
   );
 
   useEffect(() => {
@@ -249,49 +260,84 @@ export const EditorStories: React.FC = () => {
     [dispatch]
   );
 
+  const updateWidget = useCallback(
+    (widget: any, storyId: string) => {
+      if (widget.position.y > STORY_HEIGHT) {
+        const newWidget = {
+          ...widget,
+          position: {
+            ...widget.position,
+            y: STORY_HEIGHT - widget.position.origin.height,
+            origin: {
+              ...widget.position.origin,
+              y: STORY_HEIGHT - widget.position.origin.height
+            }
+          }
+        };
+
+        dispatch(
+          storiesSlice.actions.updateStoryWidget({
+            widgetId: newWidget.id,
+            widget: newWidget,
+            storyId,
+            needToSaveImage: false
+          })
+        );
+      }
+    },
+    [dispatch]
+  );
+
+  const handleChangeStoriesSize = (size: StorySize) => {
+    if (size === StorySize.SMALL) {
+      storiesArr.forEach((story) => {
+        story.widgets.forEach((widget: Widget) => {
+          updateWidget(widget, story.id);
+        });
+
+        for (const locale in story.storyData) {
+          if (Object.prototype.hasOwnProperty.call(story.storyData, locale)) {
+            const storyDataWidgets = story.storyData[locale].widgets;
+
+            storyDataWidgets.forEach((widget: Widget) => {
+              updateWidget(widget, story.id);
+            });
+          }
+        }
+      });
+    }
+
+    setStoriesSize(size);
+  };
+
+  const editorSize = useCardSize(EDITOR_RATIO_INDEX);
+
   const renderStory = useCallback(
     (story: Story) => {
       const isSelected = story.id === selectedStoryId;
 
-      if (isSelected) {
-        return (
+      return (
+        <ErrorBoundary FallbackComponent={StoryRenderingFallback}>
           <StoryEditor
             cardHeight={cardSize.height}
             cardTop={cardTop}
             cardWeight={cardSize.width}
+            editorSize={editorSize}
             groupType={type}
             innerClassName={b('card', {
-              noBorderRadius: true,
-              selected: true
+              noBorderRadius: isSelected,
+              selected: isSelected
             })}
             isAltPressed={keyPressed === 'ALT'}
             isHidden={story.storyData[currentLocale].is_hidden && !onDefaultLocale}
+            isReadOnly={!isSelected}
             isShiftPressed={keyPressed === 'SHIFT'}
             storiesSize={storiesSize}
-            onStoriesSizeChange={setStoriesSize}
+            story={story}
+            onStoriesSizeChange={handleChangeStoriesSize}
+            onToggleStory={handleToggleStory(story)}
           />
-        );
-      }
-
-      return (
-        <button
-          className={b('card')}
-          style={{
-            width: cardSize.width,
-            height: cardSize.height,
-            top: cardTop
-          }}
-          onClick={handleToggleStory(story)}
-        >
-          <ErrorBoundary FallbackComponent={StoryRenderingFallback}>
-            <StoryPreview
-              isLarge={type === GroupsType.ONBOARDING && storiesSize === StorySize.LARGE}
-              story={story}
-            />
-          </ErrorBoundary>
-
-          {story.storyData[currentLocale].is_hidden && !onDefaultLocale && <StoryHiddenMessage />}
-        </button>
+        </ErrorBoundary>
       );
     },
     [
@@ -302,13 +348,12 @@ export const EditorStories: React.FC = () => {
       onDefaultLocale,
       selectedStoryId,
       keyPressed,
-      storiesSize
+      storiesSize,
+      storiesArr,
+      editorSize
     ]
   );
 
-  const storiesArr = Object.values(stories).sort((storyA, storyB) =>
-    storyA.position < storyB.position ? -1 : 1
-  );
   const storiesCount = useMemo(() => storiesArr.length, [storiesArr.length]);
 
   if (storiesCount === 0 && (status === 'pending' || status === 'idle')) {

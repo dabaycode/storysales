@@ -1,11 +1,16 @@
 import React, { useRef, useState } from 'react';
 import block from 'bem-cn';
-import { RootState, useAppDispatch } from '@store';
-import { useSelector } from 'react-redux';
+import { useAppDispatch } from '@store';
 import { ErrorBoundary } from 'react-error-boundary';
 import { StoryHiddenMessage, StoryRenderingFallback } from '@features/stories/components';
-import { CARD_WIDTH_INIT, getReducedValue, GroupsType, storiesSlice, StorySize } from '@features';
-import { useCardSize } from '@hooks';
+import {
+  CARD_WIDTH_INIT,
+  getReducedValue,
+  GroupsType,
+  storiesSlice,
+  Story,
+  StorySize
+} from '@features';
 import StoryEditorInner from '../StoryEditorInner/StoryEditorInner';
 import { StoryEditorBackground, StoryEditorSelect, StorySizeToogle } from './_components';
 import './StoryEditor.scss';
@@ -18,6 +23,7 @@ export type BondsType = {
 interface StoryEditorProps {
   cardWeight: number;
   cardHeight: number;
+  story: Story;
   cardTop: number;
   innerClassName?: string;
   isAltPressed: boolean;
@@ -25,10 +31,17 @@ interface StoryEditorProps {
   isHidden: boolean;
   storiesSize: StorySize;
   groupType: GroupsType;
+  isReadOnly?: boolean;
+  editorSize: {
+    width: number;
+    height: number;
+  };
   onStoriesSizeChange: (size: StorySize) => void;
+  onToggleStory?: () => void;
 }
 
-const EDITOR_RATIO_INDEX = 0.38;
+const PREVIEW_BORDER_RADIUS = 8;
+const INIT_BORDER_RADIUS = 65;
 
 const b = block('StoryEditor');
 
@@ -36,19 +49,18 @@ export const StoryEditor: React.FC<StoryEditorProps> = ({
   cardWeight,
   cardHeight,
   cardTop,
+  story,
   isHidden,
   isAltPressed,
   innerClassName,
   isShiftPressed,
   storiesSize,
   groupType,
+  editorSize,
+  isReadOnly,
+  onToggleStory,
   onStoriesSizeChange
 }) => {
-  const selectedStoryId =
-    useSelector(({ stories }: RootState) => stories.editor.selectedStoryId) ?? '';
-  const selectedStory = useSelector(({ stories }: RootState) => stories.stories[selectedStoryId]);
-
-  const editorSize = useCardSize(EDITOR_RATIO_INDEX);
   const storyEditorRef = useRef<HTMLDivElement>(null);
 
   const dispatch = useAppDispatch();
@@ -58,7 +70,7 @@ export const StoryEditor: React.FC<StoryEditorProps> = ({
     dispatch(storiesSlice.actions.setSelectedStoryWidgetIds(ids));
   };
 
-  const hiddenBorderRadius = getReducedValue(65 * cardWeight, CARD_WIDTH_INIT);
+  const hiddenBorderRadius = getReducedValue(INIT_BORDER_RADIUS * cardWeight, CARD_WIDTH_INIT);
 
   const [showBounds, setShowBounds] = useState<BondsType>({ top: false, bottom: false });
 
@@ -67,32 +79,50 @@ export const StoryEditor: React.FC<StoryEditorProps> = ({
       <div
         className={b()}
         style={{
-          width: editorSize.width
+          width: isReadOnly ? cardWeight : editorSize.width,
+          cursor: isReadOnly ? 'pointer' : undefined
         }}
+        onClick={isReadOnly ? onToggleStory : undefined}
       >
-        <StorySizeToogle size={storiesSize} onChange={onStoriesSizeChange} />
+        {!isReadOnly && <StorySizeToogle size={storiesSize} onChange={onStoriesSizeChange} />}
+
         <StoryEditorBackground
+          borderRadius={isReadOnly ? PREVIEW_BORDER_RADIUS : undefined}
           cardHeight={cardHeight}
           cardTop={cardTop}
           cardWeight={cardWeight}
-          isFilled={selectedStory.background.isFilled && groupType === GroupsType.GROUP}
+          isCentered={!isReadOnly}
+          isFilled={story.background.isFilled && groupType === GroupsType.GROUP}
           isSafeZones={groupType === GroupsType.GROUP}
-          selectedStory={selectedStory}
+          selectedStory={story}
           showBounds={showBounds}
         />
-        <div className={b('protector')}>
-          {isHidden && <StoryHiddenMessage borderRadius={hiddenBorderRadius} selected />}
+
+        <div
+          className={b('protector')}
+          style={{
+            top: isReadOnly ? cardTop : 0
+          }}
+        >
+          {isHidden && (
+            <StoryHiddenMessage
+              borderRadius={isReadOnly ? PREVIEW_BORDER_RADIUS : hiddenBorderRadius}
+              selected={!isReadOnly}
+            />
+          )}
         </div>
 
-        <img
-          alt=""
-          className={b('mockup')}
-          src={
-            storiesSize === StorySize.LARGE
-              ? '/images/iphone-mockup-large.png'
-              : '/images/iphone-mockup-small.svg'
-          }
-        />
+        {!isReadOnly && (
+          <img
+            alt=""
+            className={b('mockup')}
+            src={
+              storiesSize === StorySize.LARGE
+                ? '/images/iphone-mockup-large.png'
+                : '/images/iphone-mockup-small.svg'
+            }
+          />
+        )}
 
         <div
           className={innerClassName ?? ''}
@@ -109,9 +139,10 @@ export const StoryEditor: React.FC<StoryEditorProps> = ({
               isHidden={isHidden}
               isLarge={storiesSize === StorySize.LARGE && groupType === GroupsType.ONBOARDING}
               isLayerMoving={isLayerMoving}
+              isReadOnly={isReadOnly}
               isShiftPressed={isShiftPressed}
               isShouldShowBorder={groupType === GroupsType.GROUP}
-              story={selectedStory}
+              story={story}
               onBoundsChange={groupType === GroupsType.GROUP ? setShowBounds : undefined}
               onLayerMoving={setIsLayerMoving}
             />
@@ -119,12 +150,12 @@ export const StoryEditor: React.FC<StoryEditorProps> = ({
         </div>
       </div>
 
-      {!isAltPressed && !isHidden && !isLayerMoving && storyEditorRef.current && (
+      {!isAltPressed && !isHidden && !isLayerMoving && !isReadOnly && storyEditorRef.current && (
         <StoryEditorSelect
           container={storyEditorRef.current}
           isLarge={storiesSize === StorySize.LARGE && groupType === GroupsType.ONBOARDING}
           selectable=".storyObjectComponent"
-          selectedStory={selectedStory}
+          selectedStory={story}
           onChange={handleSelectChange}
         />
       )}

@@ -67,7 +67,7 @@ export const QuizRateWidgetControl = React.memo((props: QuizRateWidgetControlPro
       >
         {Array.from(Array(5)).map(() => (
           <div className={b('starItem')}>
-            <IconRateStar className={b('star')} />
+            <IconRateStar className={b('star').toString()} />
           </div>
         ))}
       </div>

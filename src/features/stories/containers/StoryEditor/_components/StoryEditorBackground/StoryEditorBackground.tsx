@@ -19,6 +19,8 @@ interface StoryEditorBackgroundProps {
   showBounds: BondsType;
   isFilled?: boolean;
   isSafeZones?: boolean;
+  borderRadius?: number;
+  isCentered?: boolean;
 }
 
 const INIT_ELEMENT_STYLES = {
@@ -47,7 +49,9 @@ export const StoryEditorBackground: React.FC<StoryEditorBackgroundProps> = ({
   cardHeight,
   isFilled,
   showBounds,
-  isSafeZones
+  isSafeZones,
+  borderRadius,
+  isCentered
 }) => {
   const backgroundSize = useCardSize(undefined, BACKGROUND_HEIGHT_SIZE_INDEX, true);
   const [isVideoLoading, setVideoLoading] = useState(false);
@@ -122,16 +126,28 @@ export const StoryEditorBackground: React.FC<StoryEditorBackgroundProps> = ({
     }
   }, [selectedStory.background.type]);
 
+  const getBorderRadius = () => {
+    if (isFilled) {
+      return INIT_ELEMENT_STYLES.bakgroundBorderRadius;
+    }
+
+    if (borderRadius) {
+      return borderRadius;
+    }
+
+    return 0;
+  };
+
   return (
     <>
       <div
-        className={b('background')}
+        className={b('background', { centered: isCentered })}
         style={{
           background: renderBackgroundStyles(selectedStory.background),
           width: cardWeight,
           height: isFilled ? backgroundSize.height : cardHeight,
           top: isFilled ? backgroundTop : cardTop,
-          borderRadius: isFilled ? INIT_ELEMENT_STYLES.bakgroundBorderRadius : 0
+          borderRadius: getBorderRadius()
         }}
       >
         {selectedStory.background.type === 'video' && (
