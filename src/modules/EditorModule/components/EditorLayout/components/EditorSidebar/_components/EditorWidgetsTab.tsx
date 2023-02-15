@@ -1,10 +1,7 @@
 import React from 'react';
 import {
   QuestionWidget,
-  ReadOnlyWidgetControl,
   SliderWidget,
-  SwipeUpIcon,
-  ClickMeWidgetControl,
   TalkAboutWidgetControl,
   ChooseAnswerControl,
   QuizOneAnswerWidgetControl,
@@ -13,14 +10,7 @@ import {
   QuizRateWidgetControl
 } from '@modules';
 import { RootState, useAppDispatch } from '@store';
-import {
-  storiesSlice,
-  StoryObjectType,
-  Widget,
-  getScalableValue,
-  DEFAULT_WIDGET_PARAMS
-} from '@features';
-import StoryWidgetFactory from '@features/stories/utils/StoryWidgetFactory';
+import { StoryObjectType, getScalableValue, createObjectWithPosition } from '@features';
 import { useTranslation } from 'react-i18next';
 import { useSelector } from 'react-redux';
 import { nanoid } from 'nanoid';
@@ -29,68 +19,17 @@ import { EmojiReactionWidgetControl } from '../../../../../widgets/EmojiReaction
 import { WidgetItem, WidgetList } from './WidgetList/WidgetList';
 import { WIDGET_PARAMS } from './consts';
 
-const storyWidgetFactory = new StoryWidgetFactory();
-
 export const EditorWidgetsTab = () => {
   const dispatch = useAppDispatch();
 
   const { t } = useTranslation();
   const recentFont = useSelector((store: RootState) => store.fonts.recentFont);
 
-  const createObject = (
-    type: StoryObjectType,
-    position: Partial<Widget['position']>,
-    originPosition?: Partial<Widget['position']['origin']>
-  ) => (e: React.MouseEvent<HTMLButtonElement>) => {
-    dispatch(
-      storiesSlice.actions.addStoryWidget(
-        storyWidgetFactory.makeWithPosition(
-          type,
-          {
-            rotate: 0,
-            x: getScalableValue(DEFAULT_WIDGET_PARAMS.x),
-            y: getScalableValue(DEFAULT_WIDGET_PARAMS.y),
-            width: getScalableValue(DEFAULT_WIDGET_PARAMS.width),
-            height: getScalableValue(DEFAULT_WIDGET_PARAMS.height),
-            realWidth: getScalableValue(DEFAULT_WIDGET_PARAMS.width),
-            realHeight: getScalableValue(DEFAULT_WIDGET_PARAMS.height),
-            origin: {
-              x: getScalableValue(DEFAULT_WIDGET_PARAMS.x),
-              y: getScalableValue(DEFAULT_WIDGET_PARAMS.y),
-              width: getScalableValue(DEFAULT_WIDGET_PARAMS.width),
-              height: getScalableValue(DEFAULT_WIDGET_PARAMS.height),
-              ...originPosition
-            },
-            ...position
-          },
-          recentFont
-        )
-      )
-    );
-    e.currentTarget.blur();
-  };
-
   return (
     <WidgetList>
       <WidgetItem
-        onClick={createObject(
-          StoryObjectType.SWIPE_UP,
-          {
-            width: getScalableValue(WIDGET_PARAMS[StoryObjectType.SWIPE_UP].width),
-            height: getScalableValue(WIDGET_PARAMS[StoryObjectType.SWIPE_UP].height),
-            realWidth: getScalableValue(WIDGET_PARAMS[StoryObjectType.SWIPE_UP].width),
-            realHeight: getScalableValue(WIDGET_PARAMS[StoryObjectType.SWIPE_UP].height)
-          },
-          {
-            width: getScalableValue(WIDGET_PARAMS[StoryObjectType.SWIPE_UP].width),
-            height: getScalableValue(WIDGET_PARAMS[StoryObjectType.SWIPE_UP].height)
-          }
-        )}
-      >
-        <ReadOnlyWidgetControl icon={SwipeUpIcon} isVertical text={t('editor.widgets.swipeUp')} />
-      </WidgetItem>
-      <WidgetItem
-        onClick={createObject(
+        onClick={createObjectWithPosition(
+          dispatch,
           StoryObjectType.SLIDER,
           {
             x: WIDGET_PARAMS[StoryObjectType.SLIDER].x,
@@ -103,7 +42,8 @@ export const EditorWidgetsTab = () => {
           {
             width: WIDGET_PARAMS[StoryObjectType.SLIDER].width,
             height: WIDGET_PARAMS[StoryObjectType.SLIDER].height
-          }
+          },
+          recentFont
         )}
       >
         <SliderWidget
@@ -117,7 +57,8 @@ export const EditorWidgetsTab = () => {
         />
       </WidgetItem>
       <WidgetItem
-        onClick={createObject(
+        onClick={createObjectWithPosition(
+          dispatch,
           StoryObjectType.QUESTION,
           {
             x: WIDGET_PARAMS[StoryObjectType.QUESTION].x,
@@ -130,7 +71,8 @@ export const EditorWidgetsTab = () => {
           {
             width: WIDGET_PARAMS[StoryObjectType.QUESTION].width,
             height: WIDGET_PARAMS[StoryObjectType.QUESTION].height
-          }
+          },
+          recentFont
         )}
       >
         <QuestionWidget
@@ -147,48 +89,8 @@ export const EditorWidgetsTab = () => {
         />
       </WidgetItem>
       <WidgetItem
-        onClick={createObject(
-          StoryObjectType.CLICK_ME,
-          {
-            x: WIDGET_PARAMS[StoryObjectType.CLICK_ME].x,
-            y: WIDGET_PARAMS[StoryObjectType.CLICK_ME].y,
-            width: WIDGET_PARAMS[StoryObjectType.CLICK_ME].width,
-            height: WIDGET_PARAMS[StoryObjectType.CLICK_ME].height,
-            realWidth: WIDGET_PARAMS[StoryObjectType.CLICK_ME].width,
-            realHeight: WIDGET_PARAMS[StoryObjectType.CLICK_ME].height
-          },
-          {
-            width: WIDGET_PARAMS[StoryObjectType.CLICK_ME].width,
-            height: WIDGET_PARAMS[StoryObjectType.CLICK_ME].height
-          }
-        )}
-      >
-        <ClickMeWidgetControl
-          params={{
-            text: t('editor.widgets.clickMe'),
-            actionType: 'link',
-            fontFamily: 'Roboto',
-            fontSize: 16,
-            iconSize: 18,
-            color: { type: 'color', value: '#ffffff' },
-            fontParams: { style: 'normal', weight: 400 },
-            opacity: 100,
-            borderOpacity: 100,
-            borderRadius: 50,
-            backgroundColor: { type: 'color', value: '#9D09E3' },
-            borderWidth: 2,
-            borderColor: { type: 'color', value: '#ffffff' },
-            hasBorder: false,
-            hasIcon: true,
-            url: '',
-            icon: {
-              name: 'ShareLineIcon'
-            }
-          }}
-        />
-      </WidgetItem>
-      <WidgetItem
-        onClick={createObject(
+        onClick={createObjectWithPosition(
+          dispatch,
           StoryObjectType.TALK_ABOUT,
           {
             x: WIDGET_PARAMS[StoryObjectType.TALK_ABOUT].x,
@@ -201,7 +103,8 @@ export const EditorWidgetsTab = () => {
           {
             width: WIDGET_PARAMS[StoryObjectType.TALK_ABOUT].width,
             height: WIDGET_PARAMS[StoryObjectType.TALK_ABOUT].height
-          }
+          },
+          recentFont
         )}
       >
         <TalkAboutWidgetControl
@@ -214,7 +117,8 @@ export const EditorWidgetsTab = () => {
         />
       </WidgetItem>
       <WidgetItem
-        onClick={createObject(
+        onClick={createObjectWithPosition(
+          dispatch,
           StoryObjectType.EMOJI_REACTION,
           {
             width: 'auto',
@@ -225,7 +129,8 @@ export const EditorWidgetsTab = () => {
           {
             width: getScalableValue(WIDGET_PARAMS[StoryObjectType.EMOJI_REACTION].width),
             height: getScalableValue(WIDGET_PARAMS[StoryObjectType.EMOJI_REACTION].height)
-          }
+          },
+          recentFont
         )}
       >
         <EmojiReactionWidgetControl
@@ -256,7 +161,8 @@ export const EditorWidgetsTab = () => {
         />
       </WidgetItem> */}
       <WidgetItem
-        onClick={createObject(
+        onClick={createObjectWithPosition(
+          dispatch,
           StoryObjectType.CHOOSE_ANSWER,
           {
             x: WIDGET_PARAMS[StoryObjectType.CHOOSE_ANSWER].x,
@@ -270,7 +176,8 @@ export const EditorWidgetsTab = () => {
           {
             width: WIDGET_PARAMS[StoryObjectType.CHOOSE_ANSWER].width,
             height: WIDGET_PARAMS[StoryObjectType.CHOOSE_ANSWER].height
-          }
+          },
+          recentFont
         )}
       >
         <ChooseAnswerControl
@@ -289,7 +196,8 @@ export const EditorWidgetsTab = () => {
       </WidgetItem>
       <WidgetItem
         isFilled
-        onClick={createObject(
+        onClick={createObjectWithPosition(
+          dispatch,
           StoryObjectType.QUIZ_ONE_ANSWER,
           {
             x: WIDGET_PARAMS[StoryObjectType.QUIZ_ONE_ANSWER].x,
@@ -299,11 +207,11 @@ export const EditorWidgetsTab = () => {
             realWidth: WIDGET_PARAMS[StoryObjectType.QUIZ_ONE_ANSWER].width,
             realHeight: WIDGET_PARAMS[StoryObjectType.QUIZ_ONE_ANSWER].height
           },
-
           {
             width: WIDGET_PARAMS[StoryObjectType.QUIZ_ONE_ANSWER].width,
             height: WIDGET_PARAMS[StoryObjectType.QUIZ_ONE_ANSWER].height
-          }
+          },
+          recentFont
         )}
       >
         <QuizOneAnswerWidgetControl
@@ -327,7 +235,8 @@ export const EditorWidgetsTab = () => {
       </WidgetItem>
       <WidgetItem
         isFilled
-        onClick={createObject(
+        onClick={createObjectWithPosition(
+          dispatch,
           StoryObjectType.QUIZ_MULTIPLE_ANSWERS,
           {
             x: WIDGET_PARAMS[StoryObjectType.QUIZ_MULTIPLE_ANSWERS].x,
@@ -337,11 +246,11 @@ export const EditorWidgetsTab = () => {
             realWidth: WIDGET_PARAMS[StoryObjectType.QUIZ_MULTIPLE_ANSWERS].width,
             realHeight: WIDGET_PARAMS[StoryObjectType.QUIZ_MULTIPLE_ANSWERS].height
           },
-
           {
             width: WIDGET_PARAMS[StoryObjectType.QUIZ_MULTIPLE_ANSWERS].width,
             height: WIDGET_PARAMS[StoryObjectType.QUIZ_MULTIPLE_ANSWERS].height
-          }
+          },
+          recentFont
         )}
       >
         <QuizMultipleAnswerWidgetControl
@@ -365,7 +274,8 @@ export const EditorWidgetsTab = () => {
       </WidgetItem>
       <WidgetItem
         isFilled
-        onClick={createObject(
+        onClick={createObjectWithPosition(
+          dispatch,
           StoryObjectType.QUIZ_MULTIPLE_ANSWER_WITH_IMAGE,
           {
             x: WIDGET_PARAMS[StoryObjectType.QUIZ_MULTIPLE_ANSWER_WITH_IMAGE].x,
@@ -375,11 +285,11 @@ export const EditorWidgetsTab = () => {
             realWidth: WIDGET_PARAMS[StoryObjectType.QUIZ_MULTIPLE_ANSWER_WITH_IMAGE].width,
             realHeight: WIDGET_PARAMS[StoryObjectType.QUIZ_MULTIPLE_ANSWER_WITH_IMAGE].height
           },
-
           {
             width: WIDGET_PARAMS[StoryObjectType.QUIZ_MULTIPLE_ANSWER_WITH_IMAGE].width,
             height: WIDGET_PARAMS[StoryObjectType.QUIZ_MULTIPLE_ANSWER_WITH_IMAGE].height
-          }
+          },
+          recentFont
         )}
       >
         <QuizMultipleAnswerWithImageWidgetControl
@@ -401,7 +311,8 @@ export const EditorWidgetsTab = () => {
       </WidgetItem>
       <WidgetItem
         isFilled
-        onClick={createObject(
+        onClick={createObjectWithPosition(
+          dispatch,
           StoryObjectType.QUIZ_OPEN_ANSWER,
           {
             x: WIDGET_PARAMS[StoryObjectType.QUIZ_OPEN_ANSWER].x,
@@ -411,11 +322,11 @@ export const EditorWidgetsTab = () => {
             realWidth: WIDGET_PARAMS[StoryObjectType.QUIZ_OPEN_ANSWER].width,
             realHeight: WIDGET_PARAMS[StoryObjectType.QUIZ_OPEN_ANSWER].height
           },
-
           {
             width: WIDGET_PARAMS[StoryObjectType.QUIZ_OPEN_ANSWER].width,
             height: WIDGET_PARAMS[StoryObjectType.QUIZ_OPEN_ANSWER].height
-          }
+          },
+          recentFont
         )}
       >
         <QuizOpenAnswerWidgetControl
@@ -427,7 +338,8 @@ export const EditorWidgetsTab = () => {
       </WidgetItem>
       <WidgetItem
         isFilled
-        onClick={createObject(
+        onClick={createObjectWithPosition(
+          dispatch,
           StoryObjectType.QUIZ_RATE,
           {
             x: WIDGET_PARAMS[StoryObjectType.QUIZ_RATE].x,
@@ -437,11 +349,11 @@ export const EditorWidgetsTab = () => {
             realWidth: WIDGET_PARAMS[StoryObjectType.QUIZ_RATE].width,
             realHeight: WIDGET_PARAMS[StoryObjectType.QUIZ_RATE].height
           },
-
           {
             width: WIDGET_PARAMS[StoryObjectType.QUIZ_RATE].width,
             height: WIDGET_PARAMS[StoryObjectType.QUIZ_RATE].height
-          }
+          },
+          recentFont
         )}
       >
         <QuizRateWidgetControl

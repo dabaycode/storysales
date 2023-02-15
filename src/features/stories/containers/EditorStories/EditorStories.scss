@@ -88,10 +88,6 @@
     &:first-child {
       margin-left: 24px;
     }
-
-    @media screen and (max-height: 800px) {
-      max-height: 560px;
-    }
   }
 
   &__toolbar-wrapper {

@@ -92,8 +92,8 @@ export const StoryEditor: React.FC<StoryEditorProps> = ({
           cardTop={cardTop}
           cardWeight={cardWeight}
           isCentered={!isReadOnly}
-          isFilled={story.background.isFilled && groupType === GroupsType.GROUP}
-          isSafeZones={groupType === GroupsType.GROUP}
+          isFilled={story.background.isFilled && groupType === GroupsType.GROUP && !isReadOnly}
+          isSafeZones={groupType === GroupsType.GROUP && !isReadOnly}
           selectedStory={story}
           showBounds={showBounds}
         />

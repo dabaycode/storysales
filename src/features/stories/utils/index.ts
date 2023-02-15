@@ -14,3 +14,4 @@ export * from './swapArrayElements';
 export * from './sortByString';
 export * from './checkIsInRange';
 export * from './checkWidgetSizeChange';
+export * from './createObjectWithPosition';

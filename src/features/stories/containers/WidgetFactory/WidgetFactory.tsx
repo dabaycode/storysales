@@ -27,7 +27,8 @@ interface WidgetFactoryProps {
 const widgetRememberTypes = [
   StoryObjectType.RECTANGLE,
   StoryObjectType.ELLIPSE,
-  StoryObjectType.TEXT
+  StoryObjectType.TEXT,
+  StoryObjectType.CLICK_ME
 ];
 
 const WidgetFactory: React.FC<WidgetFactoryProps> = (props) => {
