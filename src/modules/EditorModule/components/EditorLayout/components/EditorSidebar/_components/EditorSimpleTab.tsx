@@ -3,6 +3,7 @@ import { EllipseIcon, ImageIcon, ReadOnlyWidgetControl, RectangleIcon, TextIcon 
 import { RootState, useAppDispatch } from '@store';
 import {
   BackgroundBlob,
+  createObjectWithPosition,
   fetchUpdateStoryWidgetBackground,
   getScalableValue,
   informSlice,
@@ -10,7 +11,7 @@ import {
   StoryObjectType
 } from '@features';
 import { useTranslation } from 'react-i18next';
-import { ImageLoaderWrapper } from '@modules/EditorModule/widgets';
+import { ButtonIcon, ImageLoaderWrapper, SwipeUpCircleIcon } from '@modules/EditorModule/widgets';
 import { nanoid } from 'nanoid';
 import { onUploadProgress } from '@features/inform/utils';
 import { useSelector } from 'react-redux';
@@ -27,20 +28,14 @@ export const EditorSimpleTab = () => {
   const appSettings = useSelector((store: RootState) => store.appManager.settings);
   const recentFont = useSelector((store: RootState) => store.fonts.recentFont);
 
-  const createObject = (type: StoryObjectType) => (e: React.MouseEvent<HTMLButtonElement>) => {
-    const content = appSettings?.defaultWidgetsContent
-      ? appSettings.defaultWidgetsContent[type]
-      : undefined;
+  const getContent = (type: StoryObjectType) => appSettings.defaultWidgetsContent?.[type];
 
-    dispatch(storiesSlice.actions.addStoryWidget(storyWidgetFactory.make(type, content)));
+  const createObject = (type: StoryObjectType) => (e: React.MouseEvent<HTMLButtonElement>) => {
+    dispatch(storiesSlice.actions.addStoryWidget(storyWidgetFactory.make(type, getContent(type))));
     e.currentTarget.blur();
   };
 
   const createText = (e: React.MouseEvent<HTMLButtonElement>) => {
-    const content = appSettings?.defaultWidgetsContent
-      ? appSettings.defaultWidgetsContent[StoryObjectType.TEXT]
-      : undefined;
-
     const textParams = storyWidgetFactory.makeWithPosition(
       StoryObjectType.TEXT,
       {
@@ -59,7 +54,7 @@ export const EditorSimpleTab = () => {
         }
       },
       recentFont,
-      content
+      getContent(StoryObjectType.TEXT)
     );
 
     dispatch(storiesSlice.actions.addStoryWidget(textParams));
@@ -111,6 +106,51 @@ export const EditorSimpleTab = () => {
         <ImageLoaderWrapper onLoad={handleLoadImage}>
           <ReadOnlyWidgetControl icon={ImageIcon} justifyStart text={t('editor.widgets.image')} />
         </ImageLoaderWrapper>
+      </WidgetItem>
+      <WidgetItem
+        onClick={createObjectWithPosition(
+          dispatch,
+          StoryObjectType.CLICK_ME,
+          {
+            x: WIDGET_PARAMS[StoryObjectType.CLICK_ME].x,
+            y: WIDGET_PARAMS[StoryObjectType.CLICK_ME].y,
+            width: WIDGET_PARAMS[StoryObjectType.CLICK_ME].width,
+            height: WIDGET_PARAMS[StoryObjectType.CLICK_ME].height,
+            realWidth: WIDGET_PARAMS[StoryObjectType.CLICK_ME].width,
+            realHeight: WIDGET_PARAMS[StoryObjectType.CLICK_ME].height
+          },
+          {
+            width: WIDGET_PARAMS[StoryObjectType.CLICK_ME].width,
+            height: WIDGET_PARAMS[StoryObjectType.CLICK_ME].height
+          },
+          recentFont,
+          getContent(StoryObjectType.CLICK_ME)
+        )}
+      >
+        <ReadOnlyWidgetControl icon={ButtonIcon} justifyStart text={t('editor.widgets.button')} />
+      </WidgetItem>
+      <WidgetItem
+        onClick={createObjectWithPosition(
+          dispatch,
+          StoryObjectType.SWIPE_UP,
+          {
+            width: getScalableValue(WIDGET_PARAMS[StoryObjectType.SWIPE_UP].width),
+            height: getScalableValue(WIDGET_PARAMS[StoryObjectType.SWIPE_UP].height),
+            realWidth: getScalableValue(WIDGET_PARAMS[StoryObjectType.SWIPE_UP].width),
+            realHeight: getScalableValue(WIDGET_PARAMS[StoryObjectType.SWIPE_UP].height)
+          },
+          {
+            width: getScalableValue(WIDGET_PARAMS[StoryObjectType.SWIPE_UP].width),
+            height: getScalableValue(WIDGET_PARAMS[StoryObjectType.SWIPE_UP].height)
+          },
+          recentFont
+        )}
+      >
+        <ReadOnlyWidgetControl
+          icon={SwipeUpCircleIcon}
+          justifyStart
+          text={t('editor.widgets.swipeUp')}
+        />
       </WidgetItem>
     </WidgetList>
   );
