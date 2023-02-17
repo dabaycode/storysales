@@ -38,7 +38,10 @@ class StoryWidgetFactory {
     isTitleHidden: false
   });
 
-  protected [StoryObjectType.CLICK_ME] = (font?: string): ClickMeWidgetParamsType => ({
+  protected [StoryObjectType.CLICK_ME] = (
+    font?: string,
+    nextStoryId?: string
+  ): ClickMeWidgetParamsType => ({
     text: i18n.t('editor.widgets.clickMe'),
     fontFamily: font ?? 'Roboto',
     fontSize: 64,
@@ -54,7 +57,7 @@ class StoryWidgetFactory {
     borderColor: { type: 'color', value: '#ffffff' },
     hasBorder: false,
     url: '',
-    storyId: '',
+    storyId: nextStoryId ?? '',
     actionType: 'link',
     icon: {
       name: 'ShareLineIcon'
@@ -120,11 +123,14 @@ class StoryWidgetFactory {
     }
   });
 
-  protected [StoryObjectType.TALK_ABOUT] = (): TalkAboutWidgetParamsType => ({
+  protected [StoryObjectType.TALK_ABOUT] = (font?: string): TalkAboutWidgetParamsType => ({
     text: i18n.t('editor.widgets.talkAbout'),
     image: null,
     color: 'white',
-    isTitleHidden: false
+    isTitleHidden: false,
+    fontFamily: font ?? 'Roboto',
+    fontParams: { style: 'normal', weight: 400 },
+    fontColor: { type: 'color', value: '#000000' }
   });
 
   protected [StoryObjectType.TEXT] = (font?: string): TextWidgetParamsType => ({
@@ -218,7 +224,11 @@ class StoryWidgetFactory {
     isTitleHidden: false
   });
 
-  public getDefaultParams(type: StoryObjectType, font?: string): Widget['content'] {
+  public getDefaultParams(
+    type: StoryObjectType,
+    font?: string,
+    nextStoryId?: string
+  ): Widget['content'] {
     switch (type) {
       case StoryObjectType.TIMER:
         return { type: StoryObjectType.TIMER, params: this[StoryObjectType.TIMER]() };
@@ -247,7 +257,10 @@ class StoryWidgetFactory {
       case StoryObjectType.ELLIPSE:
         return { type: StoryObjectType.ELLIPSE, params: this[StoryObjectType.ELLIPSE]() };
       case StoryObjectType.CLICK_ME:
-        return { type: StoryObjectType.CLICK_ME, params: this[StoryObjectType.CLICK_ME](font) };
+        return {
+          type: StoryObjectType.CLICK_ME,
+          params: this[StoryObjectType.CLICK_ME](font, nextStoryId)
+        };
       case StoryObjectType.CHOOSE_ANSWER:
         return {
           type: StoryObjectType.CHOOSE_ANSWER,
@@ -382,13 +395,14 @@ class StoryWidgetFactory {
     type: StoryObjectType,
     position: Widget['position'],
     font?: string,
-    content?: any
+    content?: any,
+    nextStoryId?: string
   ): Widget {
     return {
       id: `W${nanoid()}`,
       position,
       positionLimits: getWidgetPositionLimits(type),
-      content: content ?? this.getDefaultParams(type, font)
+      content: content ?? this.getDefaultParams(type, font, nextStoryId)
     };
   }
 }

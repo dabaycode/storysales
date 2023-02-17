@@ -3,6 +3,7 @@ import { EllipseIcon, ImageIcon, ReadOnlyWidgetControl, RectangleIcon, TextIcon 
 import { RootState, useAppDispatch } from '@store';
 import {
   BackgroundBlob,
+  ClickMeState,
   createObjectWithPosition,
   fetchUpdateStoryWidgetBackground,
   getScalableValue,
@@ -27,8 +28,42 @@ export const EditorSimpleTab = () => {
   const { t } = useTranslation();
   const appSettings = useSelector((store: RootState) => store.appManager.settings);
   const recentFont = useSelector((store: RootState) => store.fonts.recentFont);
+  const stories = useSelector((store: RootState) => store.stories.stories);
+  const selectedStoryId = useSelector((store: RootState) => store.stories.editor.selectedStoryId);
+  const storiesArr = Object.values(stories).sort((storyA, storyB) =>
+    storyA.position < storyB.position ? -1 : 1
+  );
 
-  const getContent = (type: StoryObjectType) => appSettings.defaultWidgetsContent?.[type];
+  const getNextStoryId = () => {
+    if (!selectedStoryId) return undefined;
+
+    const selectedStoryPosition = storiesArr.map((story) => story.id).indexOf(selectedStoryId);
+
+    if (selectedStoryPosition !== storiesArr.length - 1) {
+      return storiesArr[selectedStoryPosition + 1].id;
+    }
+
+    return undefined;
+  };
+
+  const nextStoryId = getNextStoryId();
+
+  const getContent = (type: StoryObjectType) => {
+    let content = appSettings.defaultWidgetsContent?.[type];
+
+    if (content && type === StoryObjectType.CLICK_ME) {
+      content = {
+        ...content,
+        params: {
+          ...content.params,
+          actionType: 'story',
+          storyId: nextStoryId ?? ''
+        }
+      } as ClickMeState;
+    }
+
+    return content;
+  };
 
   const createObject = (type: StoryObjectType) => (e: React.MouseEvent<HTMLButtonElement>) => {
     dispatch(storiesSlice.actions.addStoryWidget(storyWidgetFactory.make(type, getContent(type))));
@@ -124,7 +159,8 @@ export const EditorSimpleTab = () => {
             height: WIDGET_PARAMS[StoryObjectType.CLICK_ME].height
           },
           recentFont,
-          getContent(StoryObjectType.CLICK_ME)
+          getContent(StoryObjectType.CLICK_ME),
+          nextStoryId
         )}
       >
         <ReadOnlyWidgetControl icon={ButtonIcon} justifyStart text={t('editor.widgets.button')} />

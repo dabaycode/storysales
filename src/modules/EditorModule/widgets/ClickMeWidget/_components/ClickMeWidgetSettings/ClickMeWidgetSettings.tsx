@@ -329,7 +329,6 @@ export const ClickMeWidgetSettings = React.memo((props: ClickMeWidgetSettingsPro
 
       <SettingsBox.Group title={t('editor.linkAndAction')}>
         <LinkAndActionSelect
-          isActionFrist={type === GroupsType.ONBOARDING}
           params={params}
           onChangeLink={handleChangeLink}
           onChangeStoryId={handleChangeStoryId}

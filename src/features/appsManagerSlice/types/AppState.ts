@@ -1,4 +1,4 @@
-import { Widget } from '@features/stories';
+import { WidgetContentType } from '@features/stories';
 import { GoogleFont } from '@features/stories/editorSettings/components/SettingsFontSelector/SettingsFontSelector';
 import { App } from './App';
 
@@ -12,7 +12,7 @@ export type SettingsType = {
   };
   fonts: GoogleFont[];
   defaultWidgetsContent: {
-    [key: string]: Partial<Widget>;
+    [key: string]: Partial<WidgetContentType>;
   };
 };
 

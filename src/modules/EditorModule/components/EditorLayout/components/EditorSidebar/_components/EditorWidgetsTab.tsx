@@ -112,7 +112,10 @@ export const EditorWidgetsTab = () => {
             text: t('editor.widgets.talkAbout'),
             image: null,
             color: 'white',
-            isTitleHidden: false
+            isTitleHidden: false,
+            fontFamily: 'Roboto',
+            fontParams: { style: 'normal', weight: 400 },
+            fontColor: { type: 'color', value: '#000000' }
           }}
         />
       </WidgetItem>

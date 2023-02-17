@@ -12,6 +12,7 @@ type PropsType = {
 
 export const TextWidgetControl = (props: PropsType) => {
   const { params } = props;
+  const textStyles = renderTextBackgroundStyles({ color: params.color }) as React.CSSProperties;
 
   return (
     <div
@@ -28,8 +29,7 @@ export const TextWidgetControl = (props: PropsType) => {
           fontFamily: params.fontFamily,
           fontSize: `${params.fontSize}px`,
           textAlign: params.align,
-          // @ts-ignore
-          ...renderTextBackgroundStyles({ color: params.color })
+          ...textStyles
         }}
       >
         <span className={b('span')}>{params.text}</span>

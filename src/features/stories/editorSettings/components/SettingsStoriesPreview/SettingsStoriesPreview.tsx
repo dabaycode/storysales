@@ -14,7 +14,7 @@ interface SettingsStoriesPreviewProps {
   onCreateStory(): void;
 }
 
-const CARD_WIDTH = 44;
+const CARD_WIDTH = 43;
 
 export const SettingsStoriesPreview: React.FC<SettingsStoriesPreviewProps> = ({
   stories,

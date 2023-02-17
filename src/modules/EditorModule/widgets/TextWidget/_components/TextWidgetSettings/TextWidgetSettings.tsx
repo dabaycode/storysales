@@ -23,7 +23,7 @@ import { SettingsFontSelector } from '@features/stories/editorSettings/component
 import { useTranslation } from 'react-i18next';
 import { Icon } from '@components';
 
-type Props = {
+type TextWidgetSettingsProps = {
   id: string;
   onChange(params: TextWidgetParamsType): void;
   onChangePosition(params: WidgetPositionType, stopSave?: boolean): void;
@@ -31,7 +31,7 @@ type Props = {
   params: TextWidgetParamsType;
 };
 
-export const TextWidgetSettings: React.FC<Props> = (props) => {
+export const TextWidgetSettings: React.FC<TextWidgetSettingsProps> = (props) => {
   const { params, position, onChangePosition, onChange } = props;
 
   const { t } = useTranslation();

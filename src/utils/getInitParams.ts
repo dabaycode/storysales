@@ -8,8 +8,8 @@ export const getInitStoryParams = (storiesLength: number): Story => ({
   createdAt: DateTime.now().toSQL(),
   position: storiesLength + 1,
   background: {
-    type: 'color',
-    value: '#ffffff',
+    type: 'gradient',
+    value: ['#CE9FFCFF', '#7367F0FF'],
     isFilled: true
   }
 });

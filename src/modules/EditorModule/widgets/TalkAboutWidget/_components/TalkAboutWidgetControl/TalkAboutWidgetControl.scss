@@ -15,7 +15,8 @@
   flex-grow: 1;
   // margin-top: 20px;
 
-  @each $name, $color in $theme-colors {
+  @each $name,
+  $color in $theme-colors {
     &_color_#{$name} {
       background: $color;
     }
@@ -29,9 +30,14 @@
     text-align: center;
     color: #FFFFFF;
     word-break: break-word;
+
+    &_gradient {
+      -webkit-background-clip: text !important;
+      -webkit-text-fill-color: transparent;
+    }
   }
 
-  &_color_white > &__text {
+  &_color_white>&__text {
     color: #05051D;
   }
 

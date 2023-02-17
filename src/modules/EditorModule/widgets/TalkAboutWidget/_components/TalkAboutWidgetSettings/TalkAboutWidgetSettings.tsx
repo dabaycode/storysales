@@ -1,4 +1,4 @@
-import React, { useCallback } from 'react';
+import React, { useCallback, useMemo } from 'react';
 import { API } from '@services';
 import {
   SettingsUploadImage,
@@ -6,21 +6,33 @@ import {
   ControlGroup,
   SettingsInput,
   SettingAlignOnChangeType,
-  SettingsAlign
+  SettingsAlign,
+  SettingsSelect,
+  SettingsFontSelector
 } from '@features/stories/editorSettings/components';
 import {
   WidgetPositionType,
   WidgetPositionLimitsType,
   getAlignHorizontalPosition,
   getAlignVerticalPosition,
-  STORY_POSITION
+  STORY_POSITION,
+  FONT_SIZE_LIMITS,
+  FONT_STYLES
 } from '@features';
 import { useAppDispatch } from '@store';
 import { storiesSlice } from '@features/stories/storiesSlice';
 import { useTranslation } from 'react-i18next';
+import { getChangedOpacityColor, getOpacityFromColor } from '@modules/EditorModule/utils';
 import { Drop } from '@custom';
 import { Icon, SwitchGroup } from '@components';
-import { SettingsBox, WidgetThemes, WidgetThemesColor } from '../../../_components';
+import {
+  ColorPicker,
+  DropIcon,
+  FontSizeIcon,
+  SettingsBox,
+  WidgetThemes,
+  WidgetThemesColor
+} from '../../../_components';
 import './TalkAboutWidgetSettings.scss';
 import { TalkAboutWidgetParamsType } from '../../_types';
 
@@ -47,6 +59,13 @@ export const TalkAboutWidgetSettings: React.FunctionComponent<Props> = (props) =
 
   const handleChangeText = (value: string) => {
     onChange({ ...params, text: value });
+  };
+
+  const handleChange = (field: string) => (value: any) => {
+    onChange({
+      ...params,
+      [field]: value
+    });
   };
 
   const handleFileChange = (files: FileList) => {
@@ -103,6 +122,21 @@ export const TalkAboutWidgetSettings: React.FunctionComponent<Props> = (props) =
     onChange({
       ...params,
       isTitleHidden: !params.isTitleHidden
+    });
+  };
+
+  const fontOpacity = useMemo(() => {
+    if (params.fontColor.type === 'color') {
+      return getOpacityFromColor(params.fontColor.value);
+    }
+
+    return 100;
+  }, [params.fontColor]);
+
+  const handleChangeOpacity = (fieldName: 'fontColor') => (value: number) => {
+    handleChange(fieldName)({
+      type: 'color',
+      value: getChangedOpacityColor(params[fieldName].value as string, value)
     });
   };
 
@@ -172,6 +206,40 @@ export const TalkAboutWidgetSettings: React.FunctionComponent<Props> = (props) =
           label={t('editor.hideTitle')}
           onToggle={handleChangeTitleHide}
         />
+      </SettingsBox.Group>
+
+      <SettingsBox.Group title={t('editor.text')}>
+        <SettingsBox.Field>
+          <SettingsFontSelector value={params.fontFamily} onChange={handleChange('fontFamily')} />
+        </SettingsBox.Field>
+        <SettingsBox.Field>
+          <ControlGroup sub>
+            <SettingsSelect
+              options={FONT_STYLES}
+              value={params.fontParams}
+              onChange={handleChange('fontParams')}
+            />
+          </ControlGroup>
+        </SettingsBox.Field>
+        <SettingsBox.Field>
+          <ControlGroup sub>
+            <ColorPicker
+              value={params.fontColor}
+              withoutImage
+              onChange={handleChange('fontColor')}
+            />
+            <SettingsInput
+              icon={<DropIcon />}
+              max={100}
+              type="number"
+              value={fontOpacity}
+              onChange={handleChangeOpacity('fontColor')}
+            />
+          </ControlGroup>
+        </SettingsBox.Field>
+        {/* <SettingsBox.Field>
+          <SettingsTextAlign value={params.align} onChange={handleChange('align')} />
+        </SettingsBox.Field> */}
       </SettingsBox.Group>
 
       <SettingsBox.Group title={t('editor.image')}>

@@ -2,7 +2,7 @@ import React, { useMemo, useCallback } from 'react';
 import block from 'bem-cn';
 import './TalkAboutWidgetControl.scss';
 import { WidgetPositionType, WidgetPositionLimitsType } from '@features';
-import { calculateElementSize } from '@modules/EditorModule/utils';
+import { calculateElementSize, renderTextBackgroundStyles } from '@modules/EditorModule/utils';
 import { useTranslation } from 'react-i18next';
 import { IconLogoCircle } from '@components/Icon';
 import { TalkAboutWidgetParamsType } from '../../_types';
@@ -86,6 +86,10 @@ export const TalkAboutWidgetControl: React.FunctionComponent<Props> = (props) =>
     [calculate]
   );
 
+  const textStyles = params.fontColor
+    ? (renderTextBackgroundStyles({ color: params.fontColor }) as React.CSSProperties)
+    : undefined;
+
   return (
     <div className={b('container')}>
       <picture className={b('imageWrapper')} style={elementSizes.imageWrapper}>
@@ -100,7 +104,16 @@ export const TalkAboutWidgetControl: React.FunctionComponent<Props> = (props) =>
 
       <div className={b({ color: params.color })} style={elementSizes.widget}>
         {!params.isTitleHidden && (
-          <div className={b('text')} style={elementSizes.text}>
+          <div
+            className={b('text', { gradient: params.fontColor?.type === 'gradient' })}
+            style={{
+              ...elementSizes.text,
+              fontStyle: params.fontParams?.style,
+              fontWeight: params.fontParams?.weight,
+              fontFamily: params.fontFamily,
+              ...textStyles
+            }}
+          >
             {params.text}
           </div>
         )}
