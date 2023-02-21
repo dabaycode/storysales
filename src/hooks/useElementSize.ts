@@ -1,5 +1,5 @@
+import { WidgetPositionType } from '@storysdk/react';
 import { useState, useRef, useEffect } from 'react';
-import { WidgetPositionType } from '@features';
 
 type TempParamsType = {
   width: number;

@@ -3,13 +3,11 @@ import { EllipseIcon, ImageIcon, ReadOnlyWidgetControl, RectangleIcon, TextIcon 
 import { RootState, useAppDispatch } from '@store';
 import {
   BackgroundBlob,
-  ClickMeState,
   createObjectWithPosition,
   fetchUpdateStoryWidgetBackground,
   getScalableValue,
   informSlice,
-  storiesSlice,
-  StoryObjectType
+  storiesSlice
 } from '@features';
 import { useTranslation } from 'react-i18next';
 import { ButtonIcon, ImageLoaderWrapper, SwipeUpCircleIcon } from '@modules/EditorModule/widgets';
@@ -17,6 +15,7 @@ import { nanoid } from 'nanoid';
 import { onUploadProgress } from '@features/inform/utils';
 import { useSelector } from 'react-redux';
 import StoryWidgetFactory from '@features/stories/utils/StoryWidgetFactory';
+import { ClickMeState, WidgetsTypes } from '@storysdk/react';
 import { WidgetItem, WidgetList } from './WidgetList/WidgetList';
 import { WIDGET_PARAMS } from './consts';
 
@@ -48,10 +47,10 @@ export const EditorSimpleTab = () => {
 
   const nextStoryId = getNextStoryId();
 
-  const getContent = (type: StoryObjectType) => {
+  const getContent = (type: WidgetsTypes) => {
     let content = appSettings.defaultWidgetsContent?.[type];
 
-    if (content && type === StoryObjectType.CLICK_ME) {
+    if (content && type === WidgetsTypes.CLICK_ME) {
       content = {
         ...content,
         params: {
@@ -65,31 +64,31 @@ export const EditorSimpleTab = () => {
     return content;
   };
 
-  const createObject = (type: StoryObjectType) => (e: React.MouseEvent<HTMLButtonElement>) => {
+  const createObject = (type: WidgetsTypes) => (e: React.MouseEvent<HTMLButtonElement>) => {
     dispatch(storiesSlice.actions.addStoryWidget(storyWidgetFactory.make(type, getContent(type))));
     e.currentTarget.blur();
   };
 
   const createText = (e: React.MouseEvent<HTMLButtonElement>) => {
     const textParams = storyWidgetFactory.makeWithPosition(
-      StoryObjectType.TEXT,
+      WidgetsTypes.TEXT,
       {
-        x: WIDGET_PARAMS[StoryObjectType.TEXT].x,
-        y: WIDGET_PARAMS[StoryObjectType.TEXT].y,
-        width: WIDGET_PARAMS[StoryObjectType.TEXT].width,
-        height: getScalableValue(WIDGET_PARAMS[StoryObjectType.TEXT].height),
-        realWidth: WIDGET_PARAMS[StoryObjectType.TEXT].width,
-        realHeight: getScalableValue(WIDGET_PARAMS[StoryObjectType.TEXT].height),
+        x: WIDGET_PARAMS[WidgetsTypes.TEXT].x,
+        y: WIDGET_PARAMS[WidgetsTypes.TEXT].y,
+        width: WIDGET_PARAMS[WidgetsTypes.TEXT].width,
+        height: getScalableValue(WIDGET_PARAMS[WidgetsTypes.TEXT].height),
+        realWidth: WIDGET_PARAMS[WidgetsTypes.TEXT].width,
+        realHeight: getScalableValue(WIDGET_PARAMS[WidgetsTypes.TEXT].height),
         rotate: 0,
         origin: {
-          x: WIDGET_PARAMS[StoryObjectType.TEXT].x,
-          y: WIDGET_PARAMS[StoryObjectType.TEXT].y,
-          width: WIDGET_PARAMS[StoryObjectType.TEXT].width,
-          height: getScalableValue(WIDGET_PARAMS[StoryObjectType.TEXT].height)
+          x: WIDGET_PARAMS[WidgetsTypes.TEXT].x,
+          y: WIDGET_PARAMS[WidgetsTypes.TEXT].y,
+          width: WIDGET_PARAMS[WidgetsTypes.TEXT].width,
+          height: getScalableValue(WIDGET_PARAMS[WidgetsTypes.TEXT].height)
         }
       },
       recentFont,
-      getContent(StoryObjectType.TEXT)
+      getContent(WidgetsTypes.TEXT)
     );
 
     dispatch(storiesSlice.actions.addStoryWidget(textParams));
@@ -97,7 +96,7 @@ export const EditorSimpleTab = () => {
   };
 
   const handleLoadImage = async (type: 'image' | 'video', file: Blob) => {
-    const widget = storyWidgetFactory.make(StoryObjectType.RECTANGLE);
+    const widget = storyWidgetFactory.make(WidgetsTypes.RECTANGLE);
     await dispatch(storiesSlice.actions.addStoryWidget(widget));
 
     const newModalId = nanoid(6);
@@ -127,14 +126,14 @@ export const EditorSimpleTab = () => {
       <WidgetItem onClick={createText}>
         <ReadOnlyWidgetControl icon={TextIcon} justifyStart text={t('editor.widgets.text')} />
       </WidgetItem>
-      <WidgetItem onClick={createObject(StoryObjectType.RECTANGLE)}>
+      <WidgetItem onClick={createObject(WidgetsTypes.RECTANGLE)}>
         <ReadOnlyWidgetControl
           icon={RectangleIcon}
           justifyStart
           text={t('editor.widgets.rectangle')}
         />
       </WidgetItem>
-      <WidgetItem onClick={createObject(StoryObjectType.ELLIPSE)}>
+      <WidgetItem onClick={createObject(WidgetsTypes.ELLIPSE)}>
         <ReadOnlyWidgetControl icon={EllipseIcon} justifyStart text={t('editor.widgets.ellipse')} />
       </WidgetItem>
       <WidgetItem>
@@ -145,21 +144,21 @@ export const EditorSimpleTab = () => {
       <WidgetItem
         onClick={createObjectWithPosition(
           dispatch,
-          StoryObjectType.CLICK_ME,
+          WidgetsTypes.CLICK_ME,
           {
-            x: WIDGET_PARAMS[StoryObjectType.CLICK_ME].x,
-            y: WIDGET_PARAMS[StoryObjectType.CLICK_ME].y,
-            width: WIDGET_PARAMS[StoryObjectType.CLICK_ME].width,
-            height: WIDGET_PARAMS[StoryObjectType.CLICK_ME].height,
-            realWidth: WIDGET_PARAMS[StoryObjectType.CLICK_ME].width,
-            realHeight: WIDGET_PARAMS[StoryObjectType.CLICK_ME].height
+            x: WIDGET_PARAMS[WidgetsTypes.CLICK_ME].x,
+            y: WIDGET_PARAMS[WidgetsTypes.CLICK_ME].y,
+            width: WIDGET_PARAMS[WidgetsTypes.CLICK_ME].width,
+            height: WIDGET_PARAMS[WidgetsTypes.CLICK_ME].height,
+            realWidth: WIDGET_PARAMS[WidgetsTypes.CLICK_ME].width,
+            realHeight: WIDGET_PARAMS[WidgetsTypes.CLICK_ME].height
           },
           {
-            width: WIDGET_PARAMS[StoryObjectType.CLICK_ME].width,
-            height: WIDGET_PARAMS[StoryObjectType.CLICK_ME].height
+            width: WIDGET_PARAMS[WidgetsTypes.CLICK_ME].width,
+            height: WIDGET_PARAMS[WidgetsTypes.CLICK_ME].height
           },
           recentFont,
-          getContent(StoryObjectType.CLICK_ME),
+          getContent(WidgetsTypes.CLICK_ME),
           nextStoryId
         )}
       >
@@ -168,16 +167,16 @@ export const EditorSimpleTab = () => {
       <WidgetItem
         onClick={createObjectWithPosition(
           dispatch,
-          StoryObjectType.SWIPE_UP,
+          WidgetsTypes.SWIPE_UP,
           {
-            width: getScalableValue(WIDGET_PARAMS[StoryObjectType.SWIPE_UP].width),
-            height: getScalableValue(WIDGET_PARAMS[StoryObjectType.SWIPE_UP].height),
-            realWidth: getScalableValue(WIDGET_PARAMS[StoryObjectType.SWIPE_UP].width),
-            realHeight: getScalableValue(WIDGET_PARAMS[StoryObjectType.SWIPE_UP].height)
+            width: getScalableValue(WIDGET_PARAMS[WidgetsTypes.SWIPE_UP].width),
+            height: getScalableValue(WIDGET_PARAMS[WidgetsTypes.SWIPE_UP].height),
+            realWidth: getScalableValue(WIDGET_PARAMS[WidgetsTypes.SWIPE_UP].width),
+            realHeight: getScalableValue(WIDGET_PARAMS[WidgetsTypes.SWIPE_UP].height)
           },
           {
-            width: getScalableValue(WIDGET_PARAMS[StoryObjectType.SWIPE_UP].width),
-            height: getScalableValue(WIDGET_PARAMS[StoryObjectType.SWIPE_UP].height)
+            width: getScalableValue(WIDGET_PARAMS[WidgetsTypes.SWIPE_UP].width),
+            height: getScalableValue(WIDGET_PARAMS[WidgetsTypes.SWIPE_UP].height)
           },
           recentFont
         )}

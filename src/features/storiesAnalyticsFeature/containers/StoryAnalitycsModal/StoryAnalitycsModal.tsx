@@ -5,10 +5,9 @@ import { RootState } from '@store';
 import { renderWidgetControl } from '@features/stories/utils';
 import { Swiper, SwiperSlide } from 'swiper/react';
 import SwiperCore, { Navigation } from 'swiper';
-import { Widget } from '@features';
 import { WidgetInitSize } from '@features/stories/consts';
-import { StoryObjectType } from '@features/stories';
 import { useTranslation } from 'react-i18next';
+import { WidgetObjectType, WidgetsTypes } from '@storysdk/react';
 import { IconSliderArrow } from '@components';
 import { FreshModal } from '@components/_fresh';
 import { makeWidgetsUsual, shortEnglishHumanizer } from '@utils';
@@ -43,7 +42,7 @@ export const StoryAnalitycsModal: React.FunctionComponent<Props> = (props) => {
   const navigationPrevRef = useRef(null);
   const navigationNextRef = useRef(null);
 
-  const [widgets, setWidgets] = useState<Widget[]>([]);
+  const [widgets, setWidgets] = useState<WidgetObjectType[]>([]);
   const [activeWidget, setAciveWidget] = useState<any>(null);
 
   const { t } = useTranslation();
@@ -90,7 +89,7 @@ export const StoryAnalitycsModal: React.FunctionComponent<Props> = (props) => {
   };
 
   const renderAnswerVariants = useCallback(
-    (type: StoryObjectType, data: any, params?: any) => {
+    (type: WidgetsTypes, data: any, params?: any) => {
       const input = [];
       let totalCount = 0;
 
@@ -103,7 +102,7 @@ export const StoryAnalitycsModal: React.FunctionComponent<Props> = (props) => {
         }
       }
 
-      if (type === StoryObjectType.SLIDER) {
+      if (type === WidgetsTypes.SLIDER) {
         let left = 0;
         let right = 0;
 
@@ -124,10 +123,10 @@ export const StoryAnalitycsModal: React.FunctionComponent<Props> = (props) => {
       }
 
       if (
-        type === StoryObjectType.SWIPE_UP ||
-        type === StoryObjectType.CLICK_ME ||
-        type === StoryObjectType.CHOOSE_ANSWER ||
-        type === StoryObjectType.QUESTION
+        type === WidgetsTypes.SWIPE_UP ||
+        type === WidgetsTypes.CLICK_ME ||
+        type === WidgetsTypes.CHOOSE_ANSWER ||
+        type === WidgetsTypes.QUESTION
       ) {
         input.forEach((item) => {
           totalCount += item.count;
@@ -139,7 +138,7 @@ export const StoryAnalitycsModal: React.FunctionComponent<Props> = (props) => {
         }));
       }
 
-      if (type === StoryObjectType.EMOJI_REACTION) {
+      if (type === WidgetsTypes.EMOJI_REACTION) {
         input.forEach((item) => {
           totalCount += item.count;
         });
@@ -253,15 +252,15 @@ export const StoryAnalitycsModal: React.FunctionComponent<Props> = (props) => {
                       <div className={b('statListItem')} key={`answer-${item.answer}`}>
                         <span
                           className={b('statListItemTitle', {
-                            emoji: activeWidget.type === StoryObjectType.EMOJI_REACTION
+                            emoji: activeWidget.type === WidgetsTypes.EMOJI_REACTION
                           })}
                         >
-                          {activeWidget.type === StoryObjectType.EMOJI_REACTION
+                          {activeWidget.type === WidgetsTypes.EMOJI_REACTION
                             ? convetEmoji(item.answer)
                             : item.answer}
                         </span>
 
-                        {activeWidget.type !== StoryObjectType.TALK_ABOUT && (
+                        {activeWidget.type !== WidgetsTypes.TALK_ABOUT && (
                           <span className={b('statListItemValue')}>
                             {item.count}{' '}
                             {item.percent && item.count && (

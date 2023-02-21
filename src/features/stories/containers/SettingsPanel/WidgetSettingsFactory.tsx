@@ -2,33 +2,29 @@ import React, { memo } from 'react';
 import block from 'bem-cn';
 import { useSelector } from 'react-redux';
 import {
-  ChooseAnswerSettings,
+  ChooseAnswerWidgetSettings,
+  ClickMeWidgetSettings,
+  EllipseWidgetSettings,
+  EmojiReactionWidgetSettings,
+  GiphyWidgetSettings,
+  QuestionWidgetSettings,
   QuizMultipleAnswerWidgetSettings,
   QuizMultipleAnswerWithImageWidgetSettings,
   QuizOneAnswerWidgetSettings,
   QuizRateWidgetSettings,
+  ReactangleWidgetSettings,
   SettingsBox,
+  SliderWidgetSettings,
+  SwipeUpWidgetSettings,
   TalkAboutWidgetSettings,
-  TimerWidgetSettings
+  TextWidgetSettings,
+  TimerWidgetSettings,
+  QuizOpenAnswerWidgetSettings
 } from '@modules';
 import { RootState, useAppDispatch } from '@store';
-import {
-  storiesSlice,
-  StoryObjectType,
-  WidgetPositionType,
-  WidgetPositionLimitsType
-} from '@features';
-import { SwipeUpWidgetSettings } from '@modules/EditorModule/widgets/SwipeUpWidget/_components';
-import { ReactangleWidgetSettings } from '@modules/EditorModule/widgets/RectangleWidget/_components';
-import { EllipseWidgetSettings } from '@modules/EditorModule/widgets/EllipseWidget/_components';
-import { SliderWidgetSettings } from '@modules/EditorModule/widgets/SliderWidget/_components';
-import { QuestionWidgetSettings } from '@modules/EditorModule/widgets/QuestionWidget/_components';
-import { ClickMeWidgetSettings } from '@modules/EditorModule/widgets/ClickMeWidget/_components/ClickMeWidgetSettings';
-import { EmojiReactionWidgetSettings } from '@modules/EditorModule/widgets/EmojiReactionWidget';
-import { TextWidgetSettings } from '@modules/EditorModule/widgets/TextWidget/_components';
-import { GiphyWidgetSettings } from '@modules/EditorModule/widgets/GiphyWidget/_components/GiphyWidgetSettings';
+import { storiesSlice } from '@features';
 import { WidgetsToImage } from '@features/stories/consts';
-import { QuizOpenAnswerWidgetSettings } from '@modules/EditorModule/widgets/QuizOpenAnswerWidget';
+import { WidgetPositionLimitsType, WidgetPositionType, WidgetsTypes } from '@storysdk/react';
 import { StoryGroupTools } from '../StoryGroupTools';
 import StoryTools from '../StoryTools/StoryTools';
 import SkeletonSettings from './SkeletonSettings';
@@ -37,7 +33,7 @@ import './WidgetSettingsFactory.scss';
 const b = block('WidgetSettingsFactory');
 
 const renderWidget = (
-  type: StoryObjectType,
+  type: WidgetsTypes,
   params: any,
   position: WidgetPositionType,
   id: string,
@@ -48,7 +44,7 @@ const renderWidget = (
   handleKeepRationChange: (isKeeping: boolean) => void
 ) => {
   switch (type) {
-    case StoryObjectType.RECTANGLE:
+    case WidgetsTypes.RECTANGLE:
       return (
         <ReactangleWidgetSettings
           id={id}
@@ -60,7 +56,7 @@ const renderWidget = (
           onChangePosition={handleChangePosition}
         />
       );
-    case StoryObjectType.ELLIPSE:
+    case WidgetsTypes.ELLIPSE:
       return (
         <EllipseWidgetSettings
           id={id}
@@ -72,7 +68,7 @@ const renderWidget = (
           onChangePosition={handleChangePosition}
         />
       );
-    case StoryObjectType.TEXT:
+    case WidgetsTypes.TEXT:
       return (
         <TextWidgetSettings
           id={id}
@@ -82,7 +78,7 @@ const renderWidget = (
           onChangePosition={handleChangePosition}
         />
       );
-    case StoryObjectType.SWIPE_UP:
+    case WidgetsTypes.SWIPE_UP:
       return (
         <SwipeUpWidgetSettings
           params={params}
@@ -92,7 +88,7 @@ const renderWidget = (
           onChangePosition={handleChangePosition}
         />
       );
-    case StoryObjectType.SLIDER:
+    case WidgetsTypes.SLIDER:
       return (
         <SliderWidgetSettings
           id={id}
@@ -104,7 +100,7 @@ const renderWidget = (
           onChangePosition={handleChangePosition}
         />
       );
-    case StoryObjectType.QUESTION:
+    case WidgetsTypes.QUESTION:
       return (
         <QuestionWidgetSettings
           id={id}
@@ -116,7 +112,7 @@ const renderWidget = (
           onChangePosition={handleChangePosition}
         />
       );
-    case StoryObjectType.CLICK_ME:
+    case WidgetsTypes.CLICK_ME:
       return (
         <ClickMeWidgetSettings
           id={id}
@@ -130,7 +126,7 @@ const renderWidget = (
           onChangePosition={handleChangePosition}
         />
       );
-    case StoryObjectType.TALK_ABOUT:
+    case WidgetsTypes.TALK_ABOUT:
       return (
         <TalkAboutWidgetSettings
           id={id}
@@ -142,7 +138,7 @@ const renderWidget = (
           onChangePosition={handleChangePosition}
         />
       );
-    case StoryObjectType.EMOJI_REACTION:
+    case WidgetsTypes.EMOJI_REACTION:
       return (
         <EmojiReactionWidgetSettings
           id={id}
@@ -154,7 +150,7 @@ const renderWidget = (
           onChangePosition={handleChangePosition}
         />
       );
-    case StoryObjectType.TIMER:
+    case WidgetsTypes.TIMER:
       return (
         <TimerWidgetSettings
           id={id}
@@ -166,9 +162,9 @@ const renderWidget = (
           onChangePosition={handleChangePosition}
         />
       );
-    case StoryObjectType.CHOOSE_ANSWER:
+    case WidgetsTypes.CHOOSE_ANSWER:
       return (
-        <ChooseAnswerSettings
+        <ChooseAnswerWidgetSettings
           id={id}
           key={id}
           params={params}
@@ -178,7 +174,7 @@ const renderWidget = (
           onChangePosition={handleChangePosition}
         />
       );
-    case StoryObjectType.GIPHY:
+    case WidgetsTypes.GIPHY:
       return (
         <GiphyWidgetSettings
           id={id}
@@ -192,7 +188,7 @@ const renderWidget = (
           onChangePosition={handleChangePosition}
         />
       );
-    case StoryObjectType.QUIZ_ONE_ANSWER:
+    case WidgetsTypes.QUIZ_ONE_ANSWER:
       return (
         <QuizOneAnswerWidgetSettings
           id={id}
@@ -204,7 +200,7 @@ const renderWidget = (
           onChangePosition={handleChangePosition}
         />
       );
-    case StoryObjectType.QUIZ_MULTIPLE_ANSWERS:
+    case WidgetsTypes.QUIZ_MULTIPLE_ANSWERS:
       return (
         <QuizMultipleAnswerWidgetSettings
           id={id}
@@ -216,7 +212,7 @@ const renderWidget = (
           onChangePosition={handleChangePosition}
         />
       );
-    case StoryObjectType.QUIZ_MULTIPLE_ANSWER_WITH_IMAGE:
+    case WidgetsTypes.QUIZ_MULTIPLE_ANSWER_WITH_IMAGE:
       return (
         <QuizMultipleAnswerWithImageWidgetSettings
           id={id}
@@ -228,7 +224,7 @@ const renderWidget = (
           onChangePosition={handleChangePosition}
         />
       );
-    case StoryObjectType.QUIZ_OPEN_ANSWER:
+    case WidgetsTypes.QUIZ_OPEN_ANSWER:
       return (
         <QuizOpenAnswerWidgetSettings
           id={id}
@@ -240,7 +236,7 @@ const renderWidget = (
           onChangePosition={handleChangePosition}
         />
       );
-    case StoryObjectType.QUIZ_RATE:
+    case WidgetsTypes.QUIZ_RATE:
       return (
         <QuizRateWidgetSettings
           id={id}

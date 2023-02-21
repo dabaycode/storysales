@@ -14,13 +14,7 @@ import {
   fetchUpdateStoryStatus
 } from '@features/stories/storiesSlice';
 import { nanoid } from 'nanoid';
-import {
-  Story,
-  BackgroundBlob,
-  BackgroundType,
-  StoryStatus,
-  StorySize
-} from '@features/stories/types';
+import { Story, BackgroundBlob, StoryStatus, StorySize } from '@features/stories/types';
 import { informSlice } from '@features/inform';
 import { onUploadProgress } from '@features/inform/utils';
 import { useTranslation } from 'react-i18next';
@@ -28,6 +22,7 @@ import { useIsDefaultLanguageChoosen } from '@features/stories/hooks';
 import { useGroupPublish } from '@features/groups/hooks';
 import { COLOR_DEFAULT } from '@modules/EditorModule/widgets/_components/ColorPicker/constants/colorPickerStyles';
 import block from 'bem-cn';
+import { BackgroundType } from '@storysdk/react';
 import { Icon, SwitchGroup } from '@components';
 import { SettingsButton } from '../../editorSettings/components/SettingsButton/SettingsButton';
 import { SettingsSelect } from '../../editorSettings/components/SettingsSelect/SettingsSelect';

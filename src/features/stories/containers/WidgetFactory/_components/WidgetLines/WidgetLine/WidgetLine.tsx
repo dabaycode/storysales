@@ -1,7 +1,7 @@
 import React from 'react';
 import block from 'bem-cn';
-import './WidgetLine.scss';
 import { getScalableValue } from '@features';
+import './WidgetLine.scss';
 
 const b = block('WidgetLine');
 

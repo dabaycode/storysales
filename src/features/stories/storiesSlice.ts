@@ -4,18 +4,17 @@ import { StoryStatus, informSlice, COPY_WIDGET_DEVIATION, makeNewWidgetFromExist
 import { BackgroundType, getTextWidgetLayout } from '@modules';
 import { RootState } from '@store';
 import { nanoid } from 'nanoid';
+import { WidgetObjectType, WidgetsTypes } from '@storysdk/react';
 import i18n from '../../i18n/i18n';
 import {
   StoriesState,
   Story,
   BackgroundBlob,
-  Widget,
   GroupPositionType,
   ElementHorizontalAlign,
   ElementVerticalAlign,
   ChangedObjectsType,
-  SaveStatus,
-  StoryObjectType
+  SaveStatus
 } from './types';
 import { WidgetsToImage } from './consts';
 
@@ -231,7 +230,7 @@ export const storiesSlice = createSlice({
         );
       }
     },
-    addStoryWidget(state, action: PayloadAction<Widget>) {
+    addStoryWidget(state, action: PayloadAction<WidgetObjectType>) {
       const selectedStoryId = state.editor.selectedStoryId;
 
       if (selectedStoryId) {
@@ -250,7 +249,7 @@ export const storiesSlice = createSlice({
         ];
       }
     },
-    addStoryWidgets(state, action: PayloadAction<Widget[]>) {
+    addStoryWidgets(state, action: PayloadAction<WidgetObjectType[]>) {
       const selectedStoryId = state.editor.selectedStoryId;
 
       if (selectedStoryId) {
@@ -282,7 +281,7 @@ export const storiesSlice = createSlice({
         ];
       }
     },
-    updateStoryWidgets(state, action: PayloadAction<Widget[]>) {
+    updateStoryWidgets(state, action: PayloadAction<WidgetObjectType[]>) {
       const selectedStoryId = state.editor.selectedStoryId;
 
       if (selectedStoryId) {
@@ -293,7 +292,7 @@ export const storiesSlice = createSlice({
       state,
       action: PayloadAction<{
         widgetId: string;
-        widget: Widget;
+        widget: WidgetObjectType;
         needToSaveImage?: boolean;
         storyId?: string;
       }>
@@ -320,7 +319,7 @@ export const storiesSlice = createSlice({
           ) {
             state.stories[selectedStoryId].storyData[locale].widgets = state.stories[
               selectedStoryId
-            ].storyData[locale].widgets.map((widget: Widget) => {
+            ].storyData[locale].widgets.map((widget: WidgetObjectType) => {
               if (widget.id === action.payload.widgetId) {
                 return {
                   ...widget,
@@ -567,7 +566,7 @@ export const fetchUpdateStoryWidgetBackground = createAsyncThunk(
   async (
     params: {
       widgetId: string;
-      widgetType: StoryObjectType;
+      widgetType: WidgetsTypes;
       background: BackgroundBlob;
       modalProgressId?: string;
       onUploadProgress?: (value: number, modalProgressId?: string) => void;
@@ -817,7 +816,7 @@ export const fetchSaveWidgetImage = createAsyncThunk(
       appId: string;
       groupId: string;
       story: Story;
-      widget: Widget;
+      widget: WidgetObjectType;
     },
     { dispatch, getState }
   ) => {

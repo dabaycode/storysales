@@ -1,8 +1,8 @@
-import React, { useMemo } from 'react';
+import React from 'react';
 import cn from 'classnames';
-import { BackgroundType } from '@features/stories/types';
 import { renderToString } from 'react-dom/server';
 import { nanoid } from 'nanoid';
+import { BackgroundType } from '@storysdk/react';
 import { MATERIAL_ICONS } from './_constants';
 
 type PropsType = {

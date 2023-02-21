@@ -1,11 +1,12 @@
-import { ElementHorizontalAlign, GroupPositionType, Widget } from '../types';
+import { WidgetObjectType } from '@storysdk/react';
+import { ElementHorizontalAlign, GroupPositionType } from '../types';
 import { getAlignHorizontalPosition } from './getAlignHorizontalPosition';
 
 export const getAlignHorizontalWidgets = (
   align: ElementHorizontalAlign,
-  widgets: Widget[],
+  widgets: WidgetObjectType[],
   container: GroupPositionType
-): Widget[] =>
+): WidgetObjectType[] =>
   widgets.map((widget) => ({
     ...widget,
     position: getAlignHorizontalPosition(align, widget.position, container)

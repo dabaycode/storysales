@@ -26,7 +26,7 @@
   }
 
   &__widget {
-    .QuestionWidgetControl__question {
+    .StorySdk-QuestionWidget__question {
       color: map-get($fresh-theme-colors, 'black');
     }
 

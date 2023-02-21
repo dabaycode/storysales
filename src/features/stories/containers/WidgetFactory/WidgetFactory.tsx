@@ -2,18 +2,18 @@ import React, { useEffect, useState } from 'react';
 import cn from 'classnames';
 import './WidgetFactory.scss';
 import { getWidgetPositionLimits } from '@features/stories/consts';
-import { Widget, StoryObjectType } from '@features/stories/types';
 import { RootState, useAppDispatch } from '@store';
 import { useSelector } from 'react-redux';
 import { fetchUpdateApp } from '@features';
+import { WidgetObjectType, WidgetsTypes } from '@storysdk/react';
 import { useDebounce } from '@hooks';
 import { renderWidgetControl } from '../../utils';
 import { WidgetLines } from './_components/WidgetLines';
 import { WidgetOutline } from './_components/WidgetLines/WidgetOutline';
 
 interface WidgetFactoryProps {
-  widget: Widget;
-  hoveredWidget?: Widget;
+  widget: WidgetObjectType;
+  hoveredWidget?: WidgetObjectType;
   isSelected: boolean;
   isHovered: boolean;
   isGroupMode?: boolean;
@@ -25,10 +25,10 @@ interface WidgetFactoryProps {
 }
 
 const widgetRememberTypes = [
-  StoryObjectType.RECTANGLE,
-  StoryObjectType.ELLIPSE,
-  StoryObjectType.TEXT,
-  StoryObjectType.CLICK_ME
+  WidgetsTypes.RECTANGLE,
+  WidgetsTypes.ELLIPSE,
+  WidgetsTypes.TEXT,
+  WidgetsTypes.CLICK_ME
 ];
 
 const WidgetFactory: React.FC<WidgetFactoryProps> = (props) => {

@@ -1,18 +1,19 @@
 import React, { useEffect, useRef, useState } from 'react';
 import block from 'bem-cn';
-import { GroupPositionType, Widget } from '@features/stories/types';
+import { GroupPositionType } from '@features/stories/types';
 import { STORY_HEIGHT, STORY_WIDTH } from '@features/consts';
 import { getReducedValue, getScalableValue, makeNewWidgetFromExist } from '@features/stories/utils';
 import './WidgetContextMenu.scss';
 import { storiesSlice } from '@features';
 import { useDispatch } from 'react-redux';
+import { WidgetObjectType } from '@storysdk/react';
 
 const b = block('WidgetContextMenu');
 
 interface WidgetContextMenuProps {
   scaleIndex: number;
   widgetGroupPosition?: GroupPositionType;
-  selectedWidgets: Widget[];
+  selectedWidgets: WidgetObjectType[];
   isFirstLayer: boolean;
   isLastLayer: boolean;
   onClose?(): void;
@@ -30,7 +31,7 @@ type PositionType = {
 
 const MENU_MARGIN = 5;
 
-const convertWidgetPosition = (position: Widget['position']) => ({
+const convertWidgetPosition = (position: WidgetObjectType['position']) => ({
   x: position.x,
   y: position.y,
   width: position.realWidth,

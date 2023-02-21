@@ -1,2 +1,1 @@
-export * from './SwipeUpWidget';
-export * from './_types';
+export * from './SwipeUpWidgetSettings';

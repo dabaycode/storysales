@@ -1,17 +1,17 @@
 import hexToRgba from 'hex-to-rgba';
 import hexOpacity from 'hex-opacity';
 import rgb2hex from 'rgb2hex';
-import {
-  BorderType,
-  BackgroundType,
-  WidgetPositionType,
-  WidgetPositionLimitsType,
-  getScalableValue,
-  StoryObjectType
-} from '@features';
+import { getScalableValue } from '@features';
 import React from 'react';
 import parseColor from 'parse-color';
 import { GoogleFont } from '@features/stories/editorSettings/components/SettingsFontSelector/SettingsFontSelector';
+import {
+  BackgroundType,
+  BorderType,
+  WidgetPositionLimitsType,
+  WidgetPositionType,
+  WidgetsTypes
+} from '@storysdk/react';
 import { MaterialIconToString } from '@components';
 
 function renderColor(color: string, opacity?: number) {
@@ -189,7 +189,7 @@ export const utf2Html = (str: any) =>
   [...str].map((char) => (char.codePointAt() > 127 ? `&#${char.codePointAt()};` : char)).join('');
 
 export const getTextWidgetLayout = (
-  widget: StoryObjectType,
+  widget: WidgetsTypes,
   position: any,
   params: any,
   fonts: GoogleFont[]
@@ -198,7 +198,7 @@ export const getTextWidgetLayout = (
   const IMAGE_QUALITY_INDEX = 1;
 
   switch (widget) {
-    case StoryObjectType.TEXT:
+    case WidgetsTypes.TEXT:
       return {
         width: Math.round(position.realWidth * IMAGE_QUALITY_INDEX),
         height: Math.round(position.realHeight * IMAGE_QUALITY_INDEX),
@@ -256,7 +256,7 @@ export const getTextWidgetLayout = (
           z-index: 0;
         }`
       };
-    case StoryObjectType.CLICK_ME:
+    case WidgetsTypes.CLICK_ME:
       return {
         width: Math.round(position.realWidth * IMAGE_QUALITY_INDEX),
         height: Math.round(position.realHeight * IMAGE_QUALITY_INDEX),
@@ -340,7 +340,7 @@ export const getTextWidgetLayout = (
         )};"></div></div>`
       };
 
-    case StoryObjectType.SWIPE_UP:
+    case WidgetsTypes.SWIPE_UP:
       return {
         width: Math.round(position.realWidth * IMAGE_QUALITY_INDEX),
         height: Math.round(position.realHeight * IMAGE_QUALITY_INDEX),
@@ -392,7 +392,7 @@ export const getTextWidgetLayout = (
           size: params.iconSize * IMAGE_QUALITY_INDEX
         })}</div><span class="SwipeUpWidgetControl__text">${params.text}</span></div>`
       };
-    case StoryObjectType.RECTANGLE:
+    case WidgetsTypes.RECTANGLE:
       return {
         width: Math.round(position.realWidth * IMAGE_QUALITY_INDEX),
         height: Math.round(position.realHeight * IMAGE_QUALITY_INDEX),
@@ -432,7 +432,7 @@ export const getTextWidgetLayout = (
           height: 100%;
         }`
       };
-    case StoryObjectType.ELLIPSE:
+    case WidgetsTypes.ELLIPSE:
       return {
         width: Math.round(position.realWidth * IMAGE_QUALITY_INDEX),
         height: Math.round(position.realHeight * IMAGE_QUALITY_INDEX),

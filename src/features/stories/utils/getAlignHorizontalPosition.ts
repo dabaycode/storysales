@@ -1,10 +1,11 @@
-import { ElementHorizontalAlign, GroupPositionType, Widget } from '../types';
+import { WidgetObjectType } from '@storysdk/react';
+import { ElementHorizontalAlign, GroupPositionType } from '../types';
 
 export const getAlignHorizontalPosition = (
   align: ElementHorizontalAlign,
-  position: Widget['position'],
+  position: WidgetObjectType['position'],
   container: GroupPositionType
-): Widget['position'] => {
+): WidgetObjectType['position'] => {
   let newPosition = position;
 
   switch (align) {

@@ -5,11 +5,11 @@
   z-index: auto;
 
   &_dragging {
-    cursor: move;
+    cursor: move !important;
   }
 
   &_isSelected {
-    cursor: move;
+    cursor: move !important;
   }
 
   &_isSelectedTop {
@@ -21,7 +21,7 @@
   // }
 
   &__moveable {
-    display: none!important;
+    display: none !important;
 
     --moveable-color: #ff00d0 !important;
 
@@ -36,7 +36,7 @@
       margin-left: -3.5px !important;
       border-radius: 2px !important;
       background: #fff !important;
-      border: 1px solid #ff00d0 !important; 
+      border: 1px solid #ff00d0 !important;
     }
   }
 
