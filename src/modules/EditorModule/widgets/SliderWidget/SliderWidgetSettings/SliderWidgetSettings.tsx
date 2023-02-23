@@ -1,6 +1,15 @@
-import React, { memo, useCallback } from 'react';
+import React, { memo, useCallback, useMemo } from 'react';
 import { Emoji } from 'emoji-mart';
-import { SettingsBox, WidgetThemes, WidgetThemesColor, EmojiWidget } from '@modules';
+import {
+  SettingsBox,
+  WidgetThemes,
+  WidgetThemesColor,
+  EmojiWidget,
+  ColorPicker,
+  DropIcon,
+  getChangedOpacityColor,
+  getOpacityFromColor
+} from '@modules';
 import { storiesSlice } from '@features/stories/storiesSlice';
 import { useAppDispatch } from '@store';
 import {
@@ -8,9 +17,16 @@ import {
   ControlGroup,
   SettingsInput,
   SettingAlignOnChangeType,
-  SettingsAlign
+  SettingsAlign,
+  SettingsFontSelector,
+  SettingsSelect
 } from '@features/stories/editorSettings/components';
-import { getAlignHorizontalPosition, getAlignVerticalPosition, STORY_POSITION } from '@features';
+import {
+  FONT_STYLES,
+  getAlignHorizontalPosition,
+  getAlignVerticalPosition,
+  STORY_POSITION
+} from '@features';
 import { useTranslation } from 'react-i18next';
 import {
   SliderWidgetParamsType,
@@ -108,6 +124,28 @@ export const SliderWidgetSettings = memo(
       }
     };
 
+    const handleChange = useCallback(
+      (fieldName, value) => {
+        onChange({ ...params, [fieldName]: value });
+      },
+      [params, onChange]
+    );
+
+    const handleChangeOpacity = (fieldName: 'fontColor') => (value: number) => {
+      handleChange(fieldName, {
+        type: 'color',
+        value: getChangedOpacityColor(params[fieldName].value as string, value)
+      });
+    };
+
+    const fontOpacity = useMemo(() => {
+      if (params.fontColor.type === 'color') {
+        return getOpacityFromColor(params.fontColor.value);
+      }
+
+      return 100;
+    }, [params.fontColor]);
+
     return (
       <>
         <SettingsBox.Group>
@@ -189,6 +227,40 @@ export const SliderWidgetSettings = memo(
           >
             <WidgetThemes selectedColor={color} onChange={handleChangeColor} />
           </Drop>
+        </SettingsBox.Group>
+
+        <SettingsBox.Group title={t('editor.text')}>
+          <SettingsBox.Field>
+            <SettingsFontSelector
+              value={params.fontFamily}
+              onChange={(value) => handleChange('fontFamily', value)}
+            />
+          </SettingsBox.Field>
+          <SettingsBox.Field>
+            <ControlGroup sub>
+              <SettingsSelect
+                options={FONT_STYLES}
+                value={params.fontParams}
+                onChange={(value) => handleChange('fontParams', value)}
+              />
+            </ControlGroup>
+          </SettingsBox.Field>
+          <SettingsBox.Field>
+            <ControlGroup sub>
+              <ColorPicker
+                value={params.fontColor}
+                withoutImage
+                onChange={(value) => handleChange('fontColor', value)}
+              />
+              <SettingsInput
+                icon={<DropIcon />}
+                max={100}
+                type="number"
+                value={fontOpacity}
+                onChange={handleChangeOpacity('fontColor')}
+              />
+            </ControlGroup>
+          </SettingsBox.Field>
         </SettingsBox.Group>
       </>
     );

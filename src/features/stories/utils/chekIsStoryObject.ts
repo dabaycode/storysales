@@ -4,7 +4,7 @@ export const chekIsStoryObject = (elem: any) => {
   while (elem.parentNode && elem.parentNode.nodeName.toLowerCase() !== 'body') {
     elem = elem.parentNode;
 
-    if (elem.className.includes('storyObjectComponent')) {
+    if (elem.className.includes('StoryObjectComponent')) {
       isStoryObject = true;
       break;
     }

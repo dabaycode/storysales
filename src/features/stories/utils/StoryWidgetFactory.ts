@@ -89,7 +89,10 @@ class StoryWidgetFactory {
     confirm: i18n.t('form.yes'),
     decline: i18n.t('form.no'),
     color: '#000000',
-    isTitleHidden: false
+    isTitleHidden: false,
+    fontFamily: 'Roboto',
+    fontParams: { style: 'normal', weight: 500 },
+    fontColor: { type: 'color', value: '#FFFFFF' }
   });
 
   protected [WidgetsTypes.RECTANGLE] = (): RectangleWidgetParamsType => ({
@@ -107,7 +110,10 @@ class StoryWidgetFactory {
     value: 50,
     emoji: { name: 'smile', unicode: '1f604' },
     text: i18n.t('editor.widgets.howAreYou'),
-    color: 'white'
+    color: 'white',
+    fontFamily: 'Roboto',
+    fontParams: { style: 'normal', weight: 400 },
+    fontColor: { type: 'color', value: '#000000' }
   });
 
   protected [WidgetsTypes.SWIPE_UP] = (font?: string): SwipeUpWidgetParamsType => ({
@@ -130,7 +136,7 @@ class StoryWidgetFactory {
     color: 'white',
     isTitleHidden: false,
     fontFamily: font ?? 'Roboto',
-    fontParams: { style: 'normal', weight: 400 },
+    fontParams: { style: 'normal', weight: 500 },
     fontColor: { type: 'color', value: '#000000' }
   });
 
@@ -174,7 +180,10 @@ class StoryWidgetFactory {
         title: i18n.t('editor.widgets.answers.answer2')
       }
     ],
-    isTitleHidden: false
+    isTitleHidden: false,
+    fontFamily: 'Roboto',
+    fontParams: { style: 'normal', weight: 500 },
+    fontColor: { type: 'color', value: '#FFFFFF' }
   });
 
   protected [WidgetsTypes.QUIZ_MULTIPLE_ANSWERS] = (): QuizMultipleAnswerWidgetParamsType => ({
@@ -191,7 +200,10 @@ class StoryWidgetFactory {
         title: i18n.t('editor.widgets.answers.answer2')
       }
     ],
-    isTitleHidden: false
+    isTitleHidden: false,
+    fontFamily: 'Roboto',
+    fontParams: { style: 'normal', weight: 500 },
+    fontColor: { type: 'color', value: '#FFFFFF' }
   });
 
   protected [WidgetsTypes.QUIZ_MULTIPLE_ANSWER_WITH_IMAGE] = (): QuizMultipleAnswerWithImageWidgetParamsType => ({
@@ -206,7 +218,10 @@ class StoryWidgetFactory {
         title: i18n.t('editor.widgets.answers.answer2')
       }
     ],
-    isTitleHidden: false
+    isTitleHidden: false,
+    fontFamily: 'Roboto',
+    fontParams: { style: 'normal', weight: 500 },
+    fontColor: { type: 'color', value: '#FFFFFF' }
   });
 
   protected [WidgetsTypes.QUIZ_RATE] = (): QuizRateWidgetParamsType => ({
@@ -217,12 +232,18 @@ class StoryWidgetFactory {
       web: '',
       reactNative: ''
     },
-    isTitleHidden: false
+    isTitleHidden: false,
+    fontFamily: 'Roboto',
+    fontParams: { style: 'normal', weight: 500 },
+    fontColor: { type: 'color', value: '#FFFFFF' }
   });
 
   protected [WidgetsTypes.QUIZ_OPEN_ANSWER] = (): QuizOpenAnswerWidgetParamsType => ({
     title: i18n.t('editor.widgets.quizOpenAnswer'),
-    isTitleHidden: false
+    isTitleHidden: false,
+    fontFamily: 'Roboto',
+    fontParams: { style: 'normal', weight: 500 },
+    fontColor: { type: 'color', value: '#FFFFFF' }
   });
 
   public getDefaultParams(

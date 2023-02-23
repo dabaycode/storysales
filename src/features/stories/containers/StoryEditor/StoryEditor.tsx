@@ -154,7 +154,7 @@ export const StoryEditor: React.FC<StoryEditorProps> = ({
         <StoryEditorSelect
           container={storyEditorRef.current}
           isLarge={storiesSize === StorySize.LARGE && groupType === GroupsType.ONBOARDING}
-          selectable=".storyObjectComponent"
+          selectable=".StoryObjectComponent"
           selectedStory={story}
           onChange={handleSelectChange}
         />

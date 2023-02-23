@@ -1,4 +1,4 @@
-import React, { memo, useCallback } from 'react';
+import React, { memo, useCallback, useMemo } from 'react';
 import block from 'bem-cn';
 import {
   SettingsTextarea,
@@ -6,28 +6,36 @@ import {
   ControlGroup,
   SettingsInput,
   SettingAlignOnChangeType,
-  SettingsAlign
+  SettingsAlign,
+  SettingsFontSelector,
+  SettingsSelect
 } from '@features/stories/editorSettings/components';
-import { getAlignHorizontalPosition, getAlignVerticalPosition, STORY_POSITION } from '@features';
+import {
+  FONT_STYLES,
+  getAlignHorizontalPosition,
+  getAlignVerticalPosition,
+  STORY_POSITION
+} from '@features';
 import { useTranslation } from 'react-i18next';
 import {
   QuestionWidgetParamsType,
   WidgetPositionLimitsType,
   WidgetPositionType
 } from '@storysdk/react';
+import { getChangedOpacityColor, getOpacityFromColor } from '@modules/EditorModule/utils';
 import { Icon, SwitchGroup } from '@components';
-import { SettingsBox } from '../../_components';
+import { ColorPicker, DropIcon, SettingsBox } from '../../_components';
 import './QuestionWidgetSettings.scss';
 
 const b = block('QuestionWidgetSettings');
 
 type QuestionWidgetSettingsPropsType = {
   id: string;
-  onChange: (params: QuestionWidgetParamsType) => void;
   position: WidgetPositionType;
-  onChangePosition(params: WidgetPositionType): void;
   params: QuestionWidgetParamsType;
   positionLimits: WidgetPositionLimitsType;
+  onChange: (params: QuestionWidgetParamsType) => void;
+  onChangePosition(params: WidgetPositionType): void;
 };
 
 export const QuestionWidgetSettings = memo(
@@ -96,6 +104,21 @@ export const QuestionWidgetSettings = memo(
         isTitleHidden: !params.isTitleHidden
       });
     };
+
+    const handleChangeOpacity = (fieldName: 'fontColor') => (value: number) => {
+      handleChange(fieldName, {
+        type: 'color',
+        value: getChangedOpacityColor(params[fieldName].value as string, value)
+      });
+    };
+
+    const fontOpacity = useMemo(() => {
+      if (params.fontColor.type === 'color') {
+        return getOpacityFromColor(params.fontColor.value);
+      }
+
+      return 100;
+    }, [params.fontColor]);
 
     return (
       <>
@@ -178,6 +201,40 @@ export const QuestionWidgetSettings = memo(
             value={decline}
             onChange={handleChange}
           />
+        </SettingsBox.Group>
+
+        <SettingsBox.Group title={t('editor.text')}>
+          <SettingsBox.Field>
+            <SettingsFontSelector
+              value={params.fontFamily}
+              onChange={(value) => handleChange('fontFamily', value)}
+            />
+          </SettingsBox.Field>
+          <SettingsBox.Field>
+            <ControlGroup sub>
+              <SettingsSelect
+                options={FONT_STYLES}
+                value={params.fontParams}
+                onChange={(value) => handleChange('fontParams', value)}
+              />
+            </ControlGroup>
+          </SettingsBox.Field>
+          <SettingsBox.Field>
+            <ControlGroup sub>
+              <ColorPicker
+                value={params.fontColor}
+                withoutImage
+                onChange={(value) => handleChange('fontColor', value)}
+              />
+              <SettingsInput
+                icon={<DropIcon />}
+                max={100}
+                type="number"
+                value={fontOpacity}
+                onChange={handleChangeOpacity('fontColor')}
+              />
+            </ControlGroup>
+          </SettingsBox.Field>
         </SettingsBox.Group>
       </>
     );

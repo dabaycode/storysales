@@ -16,9 +16,6 @@ export const getWidgetPositionLimits = (type: WidgetsTypes): WidgetPositionLimit
     }
     case WidgetsTypes.CLICK_ME: {
       return {
-        minWidth: getScalableValue(196),
-        maxWidth: getScalableValue(370),
-        minHeight: getScalableValue(50),
         isResizableX: true,
         isResizableY: true,
         isRotatable: true
@@ -271,5 +268,13 @@ export const WidgetsToImage = [
   WidgetsTypes.SWIPE_UP,
   WidgetsTypes.ELLIPSE,
   WidgetsTypes.RECTANGLE,
-  WidgetsTypes.TEXT
+  WidgetsTypes.TEXT,
+  WidgetsTypes.TALK_ABOUT
+  // WidgetsTypes.SLIDER,
+  // WidgetsTypes.QUESTION,
+  // WidgetsTypes.QUIZ_MULTIPLE_ANSWERS,
+  // WidgetsTypes.QUIZ_MULTIPLE_ANSWER_WITH_IMAGE,
+  // WidgetsTypes.QUIZ_ONE_ANSWER,
+  // WidgetsTypes.QUIZ_OPEN_ANSWER,
+  // WidgetsTypes.QUIZ_RATE
 ];

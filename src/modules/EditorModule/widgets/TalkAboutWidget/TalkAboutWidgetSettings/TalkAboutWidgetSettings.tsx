@@ -237,9 +237,6 @@ export const TalkAboutWidgetSettings: React.FunctionComponent<Props> = (props) =
             />
           </ControlGroup>
         </SettingsBox.Field>
-        {/* <SettingsBox.Field>
-          <SettingsTextAlign value={params.align} onChange={handleChange('align')} />
-        </SettingsBox.Field> */}
       </SettingsBox.Group>
 
       <SettingsBox.Group title={t('editor.image')}>

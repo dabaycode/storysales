@@ -53,7 +53,10 @@ export const EditorWidgetsTab = () => {
             color: 'white',
             emoji: { name: 'smile', unicode: '1f604' },
             value: 50,
-            text: t('editor.widgets.howAreYou')
+            text: t('editor.widgets.howAreYou'),
+            fontFamily: 'Roboto',
+            fontParams: { style: 'normal', weight: 400 },
+            fontColor: { type: 'color', value: '#000000' }
           }}
           onChangeParams={() => undefined}
         />
@@ -84,7 +87,10 @@ export const EditorWidgetsTab = () => {
             confirm: t('form.yes'),
             decline: t('form.no'),
             color: '#ffffff',
-            isTitleHidden: false
+            isTitleHidden: false,
+            fontFamily: 'Roboto',
+            fontParams: { style: 'normal', weight: 500 },
+            fontColor: { type: 'color', value: '#FFFFFF' }
           }}
           onChange={() => undefined}
           onChangeParams={() => undefined}
@@ -117,7 +123,7 @@ export const EditorWidgetsTab = () => {
             color: 'white',
             isTitleHidden: false,
             fontFamily: 'Roboto',
-            fontParams: { style: 'normal', weight: 400 },
+            fontParams: { style: 'normal', weight: 500 },
             fontColor: { type: 'color', value: '#000000' }
           }}
         />
@@ -198,7 +204,10 @@ export const EditorWidgetsTab = () => {
               { id: 'B', title: t('editor.widgets.answers.answer2') }
             ],
             correct: 'A',
-            isTitleHidden: false
+            isTitleHidden: false,
+            fontFamily: 'Roboto',
+            fontParams: { style: 'normal', weight: 400 },
+            fontColor: { type: 'color', value: '#000000' }
           }}
         />
       </WidgetItem>
@@ -238,7 +247,10 @@ export const EditorWidgetsTab = () => {
                 title: t('editor.widgets.answers.answer2')
               }
             ],
-            isTitleHidden: false
+            isTitleHidden: false,
+            fontFamily: 'Roboto',
+            fontParams: { style: 'normal', weight: 500 },
+            fontColor: { type: 'color', value: '#FFFFFF' }
           }}
         />
       </WidgetItem>
@@ -278,7 +290,10 @@ export const EditorWidgetsTab = () => {
                 title: t('editor.widgets.answers.answer2')
               }
             ],
-            isTitleHidden: false
+            isTitleHidden: false,
+            fontFamily: 'Roboto',
+            fontParams: { style: 'normal', weight: 500 },
+            fontColor: { type: 'color', value: '#FFFFFF' }
           }}
         />
       </WidgetItem>
@@ -316,7 +331,10 @@ export const EditorWidgetsTab = () => {
                 title: t('editor.widgets.answers.answer2')
               }
             ],
-            isTitleHidden: false
+            isTitleHidden: false,
+            fontFamily: 'Roboto',
+            fontParams: { style: 'normal', weight: 500 },
+            fontColor: { type: 'color', value: '#FFFFFF' }
           }}
         />
       </WidgetItem>
@@ -344,7 +362,10 @@ export const EditorWidgetsTab = () => {
           isReadOnly
           params={{
             title: t('editor.widgets.quizOpenAnswer'),
-            isTitleHidden: false
+            isTitleHidden: false,
+            fontFamily: 'Roboto',
+            fontParams: { style: 'normal', weight: 500 },
+            fontColor: { type: 'color', value: '#FFFFFF' }
           }}
         />
       </WidgetItem>
@@ -378,7 +399,10 @@ export const EditorWidgetsTab = () => {
               android: '',
               web: '',
               reactNative: ''
-            }
+            },
+            fontFamily: 'Roboto',
+            fontParams: { style: 'normal', weight: 500 },
+            fontColor: { type: 'color', value: '#FFFFFF' }
           }}
         />
       </WidgetItem>

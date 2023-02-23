@@ -1,5 +1,11 @@
-import React, { useCallback, useState, useEffect, useRef } from 'react';
-import { LinkAndActionSelect, SettingsBox } from '@modules';
+import React, { useCallback, useState, useEffect, useRef, useMemo } from 'react';
+import {
+  ColorPicker,
+  DropIcon,
+  getChangedOpacityColor,
+  getOpacityFromColor,
+  SettingsBox
+} from '@modules';
 import {
   SettingsTextarea,
   ControlGroup,
@@ -15,7 +21,10 @@ import {
   KB_IN_MB,
   informSlice,
   MAX_ANSWER_IMAGE_SIZE_KB,
-  MAX_ANSWER_IMAGE_SIZE_MB
+  MAX_ANSWER_IMAGE_SIZE_MB,
+  SettingsFontSelector,
+  SettingsSelect,
+  FONT_STYLES
 } from '@features';
 import { useAppDispatch } from '@store';
 import { storiesSlice } from '@features/stories/storiesSlice';
@@ -247,12 +256,27 @@ export const QuizMultipleAnswerWithImageWidgetSettings: React.FC<QuizMultipleAns
     });
   };
 
-  const handleChangeStoryId = (id: string) => {
-    onChange({
-      ...params,
-      storyId: id
+  const handleChange = useCallback(
+    (fieldName, value) => {
+      onChange({ ...params, [fieldName]: value });
+    },
+    [params, onChange]
+  );
+
+  const handleChangeOpacity = (fieldName: 'fontColor') => (value: number) => {
+    handleChange(fieldName, {
+      type: 'color',
+      value: getChangedOpacityColor(params[fieldName].value as string, value)
     });
   };
+
+  const fontOpacity = useMemo(() => {
+    if (params.fontColor.type === 'color') {
+      return getOpacityFromColor(params.fontColor.value);
+    }
+
+    return 100;
+  }, [params.fontColor]);
 
   return (
     <>
@@ -343,8 +367,38 @@ export const QuizMultipleAnswerWithImageWidgetSettings: React.FC<QuizMultipleAns
         />
       </SettingsBox.Group>
 
-      <SettingsBox.Group title={t('editor.storyAfterAnswer')}>
-        <LinkAndActionSelect isOnlyAction params={params} onChangeStoryId={handleChangeStoryId} />
+      <SettingsBox.Group title={t('editor.text')}>
+        <SettingsBox.Field>
+          <SettingsFontSelector
+            value={params.fontFamily}
+            onChange={(value) => handleChange('fontFamily', value)}
+          />
+        </SettingsBox.Field>
+        <SettingsBox.Field>
+          <ControlGroup sub>
+            <SettingsSelect
+              options={FONT_STYLES}
+              value={params.fontParams}
+              onChange={(value) => handleChange('fontParams', value)}
+            />
+          </ControlGroup>
+        </SettingsBox.Field>
+        <SettingsBox.Field>
+          <ControlGroup sub>
+            <ColorPicker
+              value={params.fontColor}
+              withoutImage
+              onChange={(value) => handleChange('fontColor', value)}
+            />
+            <SettingsInput
+              icon={<DropIcon />}
+              max={100}
+              type="number"
+              value={fontOpacity}
+              onChange={handleChangeOpacity('fontColor')}
+            />
+          </ControlGroup>
+        </SettingsBox.Field>
       </SettingsBox.Group>
     </>
   );
