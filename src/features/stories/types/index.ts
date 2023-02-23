@@ -66,40 +66,6 @@ export interface GroupPositionType {
   lastAlign?: ElementHorizontalAlign | ElementVerticalAlign | null;
 }
 
-// export interface WidgetPositionType {
-//   x: number;
-//   y: number;
-//   origin: {
-//     x: number;
-//     y: number;
-//     width: number;
-//     height: number;
-//   };
-//   width: number | string;
-//   height: number;
-//   rotate: number;
-//   realWidth: number;
-//   realHeight: number;
-// }
-
-// export interface WidgetPositionLimitsType {
-//   minX?: number;
-//   minY?: number;
-//   maxX?: number;
-//   maxY?: number;
-//   minWidth?: number;
-//   maxWidth?: number;
-//   minHeight?: number;
-//   maxHeight?: number;
-//   isAutoHeight?: boolean;
-//   isAutoWidth?: boolean;
-//   keepRatio?: boolean;
-//   ratioIndex?: number;
-//   isResizableX: boolean;
-//   isResizableY: boolean;
-//   isRotatable: boolean;
-// }
-
 export type WidgetContentType =
   | RectangleState
   | EllipseState
