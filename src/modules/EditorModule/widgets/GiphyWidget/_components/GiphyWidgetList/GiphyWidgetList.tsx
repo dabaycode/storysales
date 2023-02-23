@@ -4,10 +4,11 @@ import { Grid, SearchBar, SearchContextManager, SearchContext } from '@giphy/rea
 import { IGif } from '@giphy/js-types';
 import './GiphyWidgetList.scss';
 import { useAppDispatch } from '@store';
-import { DEFAULT_WIDGET_PARAMS, getScalableValue, storiesSlice, StoryObjectType } from '@features';
+import { DEFAULT_WIDGET_PARAMS, getScalableValue, storiesSlice } from '@features';
 import { nanoid } from 'nanoid';
 import { useTranslation } from 'react-i18next';
 import { getWidgetPositionLimits } from '@features/stories/consts';
+import { WidgetsTypes } from '@storysdk/react';
 
 const b = block('GiphyWidgetList');
 
@@ -36,9 +37,9 @@ const GiphyWidgetListComponent: React.FC = () => {
             height: getScalableValue(DEFAULT_WIDGET_PARAMS.height)
           }
         },
-        positionLimits: getWidgetPositionLimits(StoryObjectType.GIPHY),
+        positionLimits: getWidgetPositionLimits(WidgetsTypes.GIPHY),
         content: {
-          type: StoryObjectType.GIPHY,
+          type: WidgetsTypes.GIPHY,
           params: {
             gif: gif.images.original.webp,
             widgetOpacity: 100,

@@ -1,5 +1,6 @@
 import React, { memo, useCallback } from 'react';
 import cn from 'classnames';
+import { TextWidgetParamsType } from '@storysdk/react';
 import { Select, Button, Input as CustomInput } from '@custom';
 import { SwitchButton, Input } from '@components';
 import { SettingsBox } from '../../../_components/BoxContainerWidgetSettings';
@@ -10,8 +11,6 @@ import {
   LeftAlignIcon,
   RightAlignIcon
 } from '../../../_components';
-import { TextWidgetParamsType } from '../../_types';
-
 import './TextWidgetDropdown.scss';
 
 const CLASS_NAME = 'TextWidgetDropdown';

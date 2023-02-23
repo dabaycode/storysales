@@ -1,4 +1,5 @@
-import { GroupPositionType, SaveStatus, Story, Widget } from '.';
+import { WidgetObjectType } from '@storysdk/react';
+import { GroupPositionType, SaveStatus, Story } from '.';
 
 export type ChangedWidgetType = {
   widgetId: string;
@@ -14,7 +15,7 @@ export type ChangedObjectsType = {
 export interface StoriesState {
   stories: { [storyId: string]: Story };
   editor: {
-    widgetsBuffer: { storyId: string | null; widgets: Widget[] };
+    widgetsBuffer: { storyId: string | null; widgets: WidgetObjectType[] };
     selectedStoryId: string | null;
     selectedWidgetIds: string[];
     group: GroupPositionType | null;

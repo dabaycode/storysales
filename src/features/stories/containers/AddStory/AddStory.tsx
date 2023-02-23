@@ -3,7 +3,6 @@ import block from 'bem-cn';
 import { useSelector } from 'react-redux';
 import { useHistory, useParams } from 'react-router-dom';
 import { RootState, useAppDispatch } from '@store';
-import { DateTime } from 'luxon';
 import { GroupsType } from '@features';
 import { useTranslation } from 'react-i18next';
 import { Icon } from '@components';

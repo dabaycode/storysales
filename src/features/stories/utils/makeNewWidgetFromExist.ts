@@ -1,8 +1,11 @@
 import { COPY_WIDGET_DEVIATION } from '@features/consts';
+import { WidgetObjectType } from '@storysdk/react';
 import { nanoid } from 'nanoid';
-import { Widget } from '../types';
 
-export const makeNewWidgetFromExist = (widget: Widget, copyDeviation = COPY_WIDGET_DEVIATION) => ({
+export const makeNewWidgetFromExist = (
+  widget: WidgetObjectType,
+  copyDeviation = COPY_WIDGET_DEVIATION
+) => ({
   ...widget,
   position: {
     ...widget.position,

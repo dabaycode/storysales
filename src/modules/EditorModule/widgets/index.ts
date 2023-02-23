@@ -15,3 +15,4 @@ export * from './QuizOneAnswerWidget';
 export * from './QuizMultipleAnswerWidget';
 export * from './QuizMultipleAnswerWithImageWidget';
 export * from './QuizRateWidget';
+export * from './QuizOpenAnswerWidget';

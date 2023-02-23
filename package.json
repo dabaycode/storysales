@@ -27,7 +27,7 @@
     "@react-hook/window-size": "^3.0.7",
     "@reduxjs/toolkit": "^1.6.0",
     "@rumess/react-flip-countdown": "^1.2.3",
-    "@storysdk/react": "^0.6.2",
+    "@storysdk/react": "^0.7.0",
     "@testing-library/jest-dom": "5.11.9",
     "@testing-library/react": "11.2.5",
     "@testing-library/user-event": "12.8.1",

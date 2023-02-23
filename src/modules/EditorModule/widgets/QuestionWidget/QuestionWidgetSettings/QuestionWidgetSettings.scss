@@ -1,0 +1,15 @@
+.QuestionWidgetSettings {
+    &__line {
+        display: flex;
+        flex-direction: column;
+    }
+
+    &__input {
+        margin-bottom: 12px;
+
+        &:last-child {
+            margin-bottom: 0;
+        }
+    }
+
+}

@@ -10,3 +10,4 @@ export * from './SettingsTextAlign/SettingsTextAlign';
 export * from './SettingsAlign';
 export * from './SettingsStoriesPreview';
 export * from './SettingsAnswers';
+export * from './SettingsFontSelector';

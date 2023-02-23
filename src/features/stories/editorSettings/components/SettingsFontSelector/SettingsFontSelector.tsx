@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import block from 'bem-cn';
 import SimpleBar from 'simplebar-react';
 import './SettingsFontSelector.scss';
@@ -59,7 +59,7 @@ export const SettingsFontSelector: React.FC<Props> = (props) => {
   const installedFonts = useSelector((store: RootState) => store.fonts).fonts;
   const googleFonts = useSelector((store: RootState) => store.fonts).googleFonts;
   const [searchQuery, setSearchQuery] = React.useState('');
-  const [searchInputFocus, setSearchInputFocus] = React.useState(false);
+  const [_, setSearchInputFocus] = React.useState(false);
   const selectedTitle =
     installedFonts.find((option) => option.family === value)?.family ||
     FONT_FAMILIES.find((option) => option.value === value)?.value;
