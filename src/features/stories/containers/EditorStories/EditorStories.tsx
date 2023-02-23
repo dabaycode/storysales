@@ -16,13 +16,14 @@ import {
   GroupsType,
   STORY_HEIGHT
 } from '@features';
-import { SaveStatus, Story, StorySize, Widget } from '@features/stories/types';
+import { SaveStatus, Story, StorySize } from '@features/stories/types';
+import { WidgetObjectType } from '@storysdk/react';
 import { useCardSize, useDebounce } from '@hooks';
 import { StoryRenderingFallback } from '../../components/StoryRenderingFallback/StoryRenderingFallback';
 import { fetchSaveStory, fetchSaveWidgetImage, storiesSlice } from '../../storiesSlice';
 import AddStory from '../AddStory/AddStory';
-import './EditorStories.scss';
 import { StoryEditor } from '../StoryEditor';
+import './EditorStories.scss';
 
 const b = block('EditorStories');
 
@@ -291,7 +292,7 @@ export const EditorStories: React.FC = () => {
   const handleChangeStoriesSize = (size: StorySize) => {
     if (size === StorySize.SMALL) {
       storiesArr.forEach((story) => {
-        story.widgets.forEach((widget: Widget) => {
+        story.widgets.forEach((widget: WidgetObjectType) => {
           updateWidget(widget, story.id);
         });
 
@@ -299,7 +300,7 @@ export const EditorStories: React.FC = () => {
           if (Object.prototype.hasOwnProperty.call(story.storyData, locale)) {
             const storyDataWidgets = story.storyData[locale].widgets;
 
-            storyDataWidgets.forEach((widget: Widget) => {
+            storyDataWidgets.forEach((widget: WidgetObjectType) => {
               updateWidget(widget, story.id);
             });
           }

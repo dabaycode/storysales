@@ -3,7 +3,7 @@ import { useAppDispatch } from '@store';
 import { userSlice } from '@features';
 import i18n from 'i18next';
 
-export const LocaleWrapper: React.FunctionComponent = (props) => {
+export const LocaleWrapper: React.FC = (props) => {
   const { children } = props;
 
   const dispatch = useAppDispatch();

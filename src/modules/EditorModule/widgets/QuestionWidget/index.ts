@@ -1,2 +1,1 @@
-export * from './QuestionWidget';
-export * from './_types';
+export * from './QuestionWidgetSettings';

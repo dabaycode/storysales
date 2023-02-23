@@ -1,126 +1,135 @@
 import React from 'react';
-import { Widget, StoryObjectType, WidgetPositionType, WidgetPositionLimitsType } from '@features';
-import { RectangleWidgetControl } from '@modules/EditorModule/widgets/RectangleWidget/_components';
-import { EllipseWidgetControl } from '@modules/EditorModule/widgets/EllipseWidget/_components';
-import { TextWidgetControl } from '@modules/EditorModule/widgets/TextWidget/_components';
-import { SwipeUpWidgetControl } from '@modules/EditorModule/widgets/SwipeUpWidget/_components';
-import { SliderWidgetControl } from '@modules/EditorModule/widgets/SliderWidget/_components';
-import { QuestionWidgetControl } from '@modules/EditorModule/widgets/QuestionWidget/_components';
 import {
-  ChooseAnswerControl,
-  ClickMeWidgetControl,
-  GiphyWidgetControl,
-  QuizMultipleAnswerWidgetControl,
-  QuizMultipleAnswerWithImageWidgetControl,
-  QuizOneAnswerWidgetControl,
-  QuizRateWidgetControl,
-  TalkAboutWidgetControl,
-  TimerWidgetControl
-} from '@modules';
-import { EmojiReactionWidgetControl } from '@modules/EditorModule/widgets/EmojiReactionWidget';
-import { QuizOpenAnswerWidgetControl } from '@modules/EditorModule/widgets/QuizOpenAnswerWidget';
+  WidgetsTypes,
+  WidgetPositionType,
+  WidgetPositionLimitsType,
+  ClickMeWidget,
+  EllipseWidget,
+  EmojiReactionWidget,
+  QuestionWidget,
+  RectangleWidget,
+  SliderWidget,
+  SwipeUpWidget,
+  TalkAboutWidget,
+  TextWidget,
+  TimerWidget,
+  ChooseAnswerWidget,
+  QuizOneAnswerWidget,
+  QuizMultipleAnswerWidget,
+  QuizMultipleAnswerWithImageWidget,
+  QuizOpenAnswerWidget,
+  QuizRateWidget,
+  GiphyWidget,
+  WidgetObjectType
+} from '@storysdk/react';
 
 export function renderWidgetControl(
-  content: Widget['content'],
+  content: WidgetObjectType['content'],
   position?: WidgetPositionType,
   positionLimits?: WidgetPositionLimitsType
 ) {
   switch (content.type) {
-    case StoryObjectType.RECTANGLE:
-      return <RectangleWidgetControl params={content.params} />;
-    case StoryObjectType.ELLIPSE:
-      return <EllipseWidgetControl params={content.params} />;
-    case StoryObjectType.TEXT:
-      return <TextWidgetControl params={content.params} />;
-    case StoryObjectType.SWIPE_UP:
-      return <SwipeUpWidgetControl params={content.params} />;
-    case StoryObjectType.SLIDER:
+    case WidgetsTypes.RECTANGLE:
+      return <RectangleWidget params={content.params} />;
+    case WidgetsTypes.ELLIPSE:
+      return <EllipseWidget params={content.params} />;
+    case WidgetsTypes.TEXT:
+      return <TextWidget params={content.params} />;
+    case WidgetsTypes.SWIPE_UP:
+      return <SwipeUpWidget isReadOnly params={content.params} />;
+    case WidgetsTypes.SLIDER:
       return (
-        <SliderWidgetControl
+        <SliderWidget
+          isReadOnly
           params={content.params}
           position={position}
           positionLimits={positionLimits}
         />
       );
-    case StoryObjectType.QUESTION:
+    case WidgetsTypes.QUESTION:
       return (
-        <QuestionWidgetControl
+        <QuestionWidget
+          isReadOnly
           params={content.params}
           position={position}
           positionLimits={positionLimits}
         />
       );
-    case StoryObjectType.CLICK_ME:
-      return <ClickMeWidgetControl params={content.params} />;
-    case StoryObjectType.TALK_ABOUT:
+    case WidgetsTypes.CLICK_ME:
+      return <ClickMeWidget isReadOnly params={content.params} />;
+    case WidgetsTypes.TALK_ABOUT:
       return (
-        <TalkAboutWidgetControl
+        <TalkAboutWidget
+          isReadOnly
           params={content.params}
           position={position}
           positionLimits={positionLimits}
         />
       );
-    case StoryObjectType.EMOJI_REACTION:
+    case WidgetsTypes.EMOJI_REACTION:
       return (
-        <EmojiReactionWidgetControl
+        <EmojiReactionWidget
+          isReadOnly
           params={content.params}
           position={position}
           positionLimits={positionLimits}
         />
       );
-    case StoryObjectType.TIMER:
+    case WidgetsTypes.TIMER:
       return (
-        <TimerWidgetControl
+        <TimerWidget params={content.params} position={position} positionLimits={positionLimits} />
+      );
+    case WidgetsTypes.CHOOSE_ANSWER:
+      return (
+        <ChooseAnswerWidget
+          isReadOnly
           params={content.params}
           position={position}
           positionLimits={positionLimits}
         />
       );
-    case StoryObjectType.CHOOSE_ANSWER:
+    case WidgetsTypes.GIPHY:
+      return <GiphyWidget params={content.params} />;
+    case WidgetsTypes.QUIZ_ONE_ANSWER:
       return (
-        <ChooseAnswerControl
+        <QuizOneAnswerWidget
+          isReadOnly
           params={content.params}
           position={position}
           positionLimits={positionLimits}
         />
       );
-    case StoryObjectType.GIPHY:
-      return <GiphyWidgetControl params={content.params} />;
-    case StoryObjectType.QUIZ_ONE_ANSWER:
+    case WidgetsTypes.QUIZ_MULTIPLE_ANSWERS:
       return (
-        <QuizOneAnswerWidgetControl
+        <QuizMultipleAnswerWidget
+          isReadOnly
           params={content.params}
           position={position}
           positionLimits={positionLimits}
         />
       );
-    case StoryObjectType.QUIZ_MULTIPLE_ANSWERS:
+    case WidgetsTypes.QUIZ_MULTIPLE_ANSWER_WITH_IMAGE:
       return (
-        <QuizMultipleAnswerWidgetControl
+        <QuizMultipleAnswerWithImageWidget
+          isReadOnly
           params={content.params}
           position={position}
           positionLimits={positionLimits}
         />
       );
-    case StoryObjectType.QUIZ_MULTIPLE_ANSWER_WITH_IMAGE:
+    case WidgetsTypes.QUIZ_OPEN_ANSWER:
       return (
-        <QuizMultipleAnswerWithImageWidgetControl
+        <QuizOpenAnswerWidget
+          isReadOnly
           params={content.params}
           position={position}
           positionLimits={positionLimits}
         />
       );
-    case StoryObjectType.QUIZ_OPEN_ANSWER:
+    case WidgetsTypes.QUIZ_RATE:
       return (
-        <QuizOpenAnswerWidgetControl
-          params={content.params}
-          position={position}
-          positionLimits={positionLimits}
-        />
-      );
-    case StoryObjectType.QUIZ_RATE:
-      return (
-        <QuizRateWidgetControl
+        <QuizRateWidget
+          isReadOnly
           params={content.params}
           position={position}
           positionLimits={positionLimits}

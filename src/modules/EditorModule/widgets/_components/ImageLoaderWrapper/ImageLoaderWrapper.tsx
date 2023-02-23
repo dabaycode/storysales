@@ -59,14 +59,13 @@ export const ImageLoaderWrapper: React.FC<Props> = (props) => {
 
   return (
     <>
-      <button className={cn(b().toString(), className)} onClick={onTargetClick}>
+      <div className={cn(b().toString(), className)} onClick={onTargetClick}>
         {children}
-      </button>
+      </div>
 
       <input
-        accept={`image/jpeg,image/png,image/gif,image/webp${
-          withVideo ? ',video/mp4,video/x-m4v,video/webm,video/ogg,video/ogv,video/avi' : ''
-        }`}
+        accept={`image/jpeg,image/png,image/gif,image/webp${withVideo ? ',video/mp4,video/x-m4v,video/webm,video/ogg,video/ogv,video/avi' : ''
+          }`}
         className={b('fileInput')}
         hidden
         ref={fileInputRef}

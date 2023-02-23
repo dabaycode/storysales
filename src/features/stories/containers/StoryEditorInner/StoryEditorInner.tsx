@@ -8,11 +8,11 @@ import {
   getStoryObject,
   GroupPositionType,
   sortByString,
-  Story,
-  Widget
+  Story
 } from '@features';
 import { OnSnap } from 'react-moveable';
 import { WidgetsToImage } from '@features/stories/consts';
+import { WidgetObjectType } from '@storysdk/react';
 import { useCardScale, useDebounce } from '@hooks';
 import StoryObjectComponent from '../WidgetFactory/WidgetFactory';
 import { storiesSlice } from '../../storiesSlice';
@@ -79,7 +79,7 @@ const StoryEditorInner: React.FC<StoryEditorProps> = ({
 
   const scale = useCardScale(isLarge ? LARGE_DEFAULT_WINDOW_HEIGHT : undefined);
 
-  const handleWidgetChange = (payload: Widget, isFirst?: boolean) => {
+  const handleWidgetChange = (payload: WidgetObjectType, isFirst?: boolean) => {
     if (!isChanged && !isFirst) {
       setIsChanged(true);
     }

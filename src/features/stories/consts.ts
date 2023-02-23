@@ -1,9 +1,9 @@
-import { StoryObjectType, WidgetPositionLimitsType } from './types';
+import { WidgetPositionLimitsType, WidgetsTypes } from '@storysdk/react';
 import { getScalableValue } from './utils';
 
-export const getWidgetPositionLimits = (type: StoryObjectType): WidgetPositionLimitsType => {
+export const getWidgetPositionLimits = (type: WidgetsTypes): WidgetPositionLimitsType => {
   switch (type) {
-    case StoryObjectType.CHOOSE_ANSWER: {
+    case WidgetsTypes.CHOOSE_ANSWER: {
       return {
         minWidth: getScalableValue(196),
         maxWidth: getScalableValue(370),
@@ -14,24 +14,21 @@ export const getWidgetPositionLimits = (type: StoryObjectType): WidgetPositionLi
         isRotatable: true
       };
     }
-    case StoryObjectType.CLICK_ME: {
-      return {
-        minWidth: getScalableValue(196),
-        maxWidth: getScalableValue(370),
-        minHeight: getScalableValue(50),
-        isResizableX: true,
-        isResizableY: true,
-        isRotatable: true
-      };
-    }
-    case StoryObjectType.ELLIPSE: {
+    case WidgetsTypes.CLICK_ME: {
       return {
         isResizableX: true,
         isResizableY: true,
         isRotatable: true
       };
     }
-    case StoryObjectType.EMOJI_REACTION: {
+    case WidgetsTypes.ELLIPSE: {
+      return {
+        isResizableX: true,
+        isResizableY: true,
+        isRotatable: true
+      };
+    }
+    case WidgetsTypes.EMOJI_REACTION: {
       return {
         minHeight: getScalableValue(70),
         minWidth: getScalableValue(70),
@@ -42,7 +39,7 @@ export const getWidgetPositionLimits = (type: StoryObjectType): WidgetPositionLi
         isRotatable: true
       };
     }
-    case StoryObjectType.QUESTION: {
+    case WidgetsTypes.QUESTION: {
       return {
         minWidth: getScalableValue(196),
         maxWidth: getScalableValue(370),
@@ -56,14 +53,14 @@ export const getWidgetPositionLimits = (type: StoryObjectType): WidgetPositionLi
         isAutoHeight: true
       };
     }
-    case StoryObjectType.RECTANGLE: {
+    case WidgetsTypes.RECTANGLE: {
       return {
         isResizableX: true,
         isResizableY: true,
         isRotatable: true
       };
     }
-    case StoryObjectType.SLIDER: {
+    case WidgetsTypes.SLIDER: {
       return {
         minWidth: getScalableValue(196),
         maxWidth: getScalableValue(370),
@@ -74,7 +71,7 @@ export const getWidgetPositionLimits = (type: StoryObjectType): WidgetPositionLi
         isAutoHeight: true
       };
     }
-    case StoryObjectType.SWIPE_UP: {
+    case WidgetsTypes.SWIPE_UP: {
       return {
         minWidth: getScalableValue(100),
         maxWidth: getScalableValue(370),
@@ -84,7 +81,7 @@ export const getWidgetPositionLimits = (type: StoryObjectType): WidgetPositionLi
         isRotatable: true
       };
     }
-    case StoryObjectType.TALK_ABOUT: {
+    case WidgetsTypes.TALK_ABOUT: {
       return {
         minWidth: getScalableValue(196),
         maxWidth: getScalableValue(370),
@@ -98,7 +95,7 @@ export const getWidgetPositionLimits = (type: StoryObjectType): WidgetPositionLi
         isRotatable: true
       };
     }
-    case StoryObjectType.TEXT: {
+    case WidgetsTypes.TEXT: {
       return {
         isResizableX: true,
         isResizableY: false,
@@ -106,7 +103,7 @@ export const getWidgetPositionLimits = (type: StoryObjectType): WidgetPositionLi
         isRotatable: true
       };
     }
-    case StoryObjectType.TIMER: {
+    case WidgetsTypes.TIMER: {
       return {
         minWidth: getScalableValue(196),
         minHeight: getScalableValue(100),
@@ -120,7 +117,7 @@ export const getWidgetPositionLimits = (type: StoryObjectType): WidgetPositionLi
         isRotatable: true
       };
     }
-    case StoryObjectType.GIPHY: {
+    case WidgetsTypes.GIPHY: {
       return {
         minWidth: getScalableValue(20),
         minHeight: getScalableValue(20),
@@ -129,7 +126,7 @@ export const getWidgetPositionLimits = (type: StoryObjectType): WidgetPositionLi
         isRotatable: true
       };
     }
-    case StoryObjectType.QUIZ_ONE_ANSWER: {
+    case WidgetsTypes.QUIZ_ONE_ANSWER: {
       return {
         minWidth: getScalableValue(196),
         maxWidth: getScalableValue(370),
@@ -140,7 +137,7 @@ export const getWidgetPositionLimits = (type: StoryObjectType): WidgetPositionLi
         isRotatable: true
       };
     }
-    case StoryObjectType.QUIZ_MULTIPLE_ANSWERS: {
+    case WidgetsTypes.QUIZ_MULTIPLE_ANSWERS: {
       return {
         minWidth: getScalableValue(196),
         maxWidth: getScalableValue(370),
@@ -151,7 +148,7 @@ export const getWidgetPositionLimits = (type: StoryObjectType): WidgetPositionLi
         isRotatable: true
       };
     }
-    case StoryObjectType.QUIZ_MULTIPLE_ANSWER_WITH_IMAGE: {
+    case WidgetsTypes.QUIZ_MULTIPLE_ANSWER_WITH_IMAGE: {
       return {
         minWidth: getScalableValue(196),
         maxWidth: getScalableValue(370),
@@ -162,7 +159,7 @@ export const getWidgetPositionLimits = (type: StoryObjectType): WidgetPositionLi
         isRotatable: true
       };
     }
-    case StoryObjectType.QUIZ_RATE: {
+    case WidgetsTypes.QUIZ_RATE: {
       return {
         minWidth: getScalableValue(196),
         maxWidth: getScalableValue(370),
@@ -173,7 +170,7 @@ export const getWidgetPositionLimits = (type: StoryObjectType): WidgetPositionLi
         isRotatable: true
       };
     }
-    case StoryObjectType.QUIZ_OPEN_ANSWER: {
+    case WidgetsTypes.QUIZ_OPEN_ANSWER: {
       return {
         minWidth: getScalableValue(196),
         maxWidth: getScalableValue(370),
@@ -195,81 +192,89 @@ export const getWidgetPositionLimits = (type: StoryObjectType): WidgetPositionLi
 };
 
 export const WidgetInitSize = {
-  [StoryObjectType.CHOOSE_ANSWER]: {
+  [WidgetsTypes.CHOOSE_ANSWER]: {
     width: 196,
     height: 'auto'
   },
-  [StoryObjectType.CLICK_ME]: {
+  [WidgetsTypes.CLICK_ME]: {
     width: 196,
     height: 'auto'
   },
-  [StoryObjectType.ELLIPSE]: {
+  [WidgetsTypes.ELLIPSE]: {
     width: 90,
     height: 27
   },
-  [StoryObjectType.EMOJI_REACTION]: {
+  [WidgetsTypes.EMOJI_REACTION]: {
     width: 'auto',
     maxWidth: '100%',
     height: 70
   },
-  [StoryObjectType.QUESTION]: {
+  [WidgetsTypes.QUESTION]: {
     width: 196,
     height: 90
   },
-  [StoryObjectType.RECTANGLE]: {
+  [WidgetsTypes.RECTANGLE]: {
     width: 90,
     height: 27
   },
-  [StoryObjectType.SLIDER]: {
+  [WidgetsTypes.SLIDER]: {
     width: 196,
     height: 100
   },
-  [StoryObjectType.SWIPE_UP]: {
+  [WidgetsTypes.SWIPE_UP]: {
     width: 100,
     height: 'auto'
   },
-  [StoryObjectType.TALK_ABOUT]: {
+  [WidgetsTypes.TALK_ABOUT]: {
     width: 196,
     height: 'auto'
   },
-  [StoryObjectType.TEXT]: {
+  [WidgetsTypes.TEXT]: {
     width: 90,
     height: 'auto'
   },
-  [StoryObjectType.TIMER]: {
+  [WidgetsTypes.TIMER]: {
     width: 196,
     height: 'auto'
   },
-  [StoryObjectType.GIPHY]: {
+  [WidgetsTypes.GIPHY]: {
     width: 100,
     height: 100
   },
-  [StoryObjectType.QUIZ_ONE_ANSWER]: {
+  [WidgetsTypes.QUIZ_ONE_ANSWER]: {
     width: 196,
     height: 'auto'
   },
-  [StoryObjectType.QUIZ_MULTIPLE_ANSWERS]: {
+  [WidgetsTypes.QUIZ_MULTIPLE_ANSWERS]: {
     width: 196,
     height: 'auto'
   },
-  [StoryObjectType.QUIZ_MULTIPLE_ANSWER_WITH_IMAGE]: {
+  [WidgetsTypes.QUIZ_MULTIPLE_ANSWER_WITH_IMAGE]: {
     width: 196,
     height: 'auto'
   },
-  [StoryObjectType.QUIZ_RATE]: {
+  [WidgetsTypes.QUIZ_RATE]: {
     width: 196,
     height: 'auto'
   },
-  [StoryObjectType.QUIZ_OPEN_ANSWER]: {
+  [WidgetsTypes.QUIZ_OPEN_ANSWER]: {
     width: 196,
     height: 'auto'
   }
 };
 
 export const WidgetsToImage = [
-  StoryObjectType.CLICK_ME,
-  StoryObjectType.SWIPE_UP,
-  StoryObjectType.ELLIPSE,
-  StoryObjectType.RECTANGLE,
-  StoryObjectType.TEXT
+  WidgetsTypes.CLICK_ME,
+  WidgetsTypes.SWIPE_UP,
+  WidgetsTypes.ELLIPSE,
+  WidgetsTypes.RECTANGLE,
+  WidgetsTypes.TEXT,
+  WidgetsTypes.TALK_ABOUT
+  // WidgetsTypes.SLIDER,
+  // WidgetsTypes.QUESTION,
+  // WidgetsTypes.QUIZ_MULTIPLE_ANSWERS,
+  // WidgetsTypes.QUIZ_MULTIPLE_ANSWER_WITH_IMAGE,
+  // WidgetsTypes.QUIZ_ONE_ANSWER,
+  // WidgetsTypes.QUIZ_OPEN_ANSWER,
+  // WidgetsTypes.QUIZ_RATE
 ];

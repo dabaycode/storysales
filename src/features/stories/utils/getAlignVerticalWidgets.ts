@@ -1,11 +1,12 @@
-import { ElementVerticalAlign, GroupPositionType, Widget } from '../types';
+import { WidgetObjectType } from '@storysdk/react';
+import { ElementVerticalAlign, GroupPositionType } from '../types';
 import { getAlignVerticalPosition } from './getAlignVerticalPosition';
 
 export const getAlignVerticalWidgets = (
   align: ElementVerticalAlign,
-  widgets: Widget[],
+  widgets: WidgetObjectType[],
   container: GroupPositionType
-): Widget[] =>
+): WidgetObjectType[] =>
   widgets.map((widget) => ({
     ...widget,
     position: getAlignVerticalPosition(align, widget.position, container)

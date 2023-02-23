@@ -1,9 +1,10 @@
-import { getReducedValue, Widget } from '@features';
+import { getReducedValue } from '@features';
+import { WidgetObjectType, WidgetsTypes } from '@storysdk/react';
 
-export const makeWidgetsUsual = (widgets: Widget[]) =>
+export const makeWidgetsUsual = (widgets: WidgetObjectType[]) =>
   widgets.map((widget) => {
     switch (widget.content.type) {
-      case 'swipe_up':
+      case WidgetsTypes.SWIPE_UP:
         return {
           ...widget,
           content: {
@@ -15,7 +16,7 @@ export const makeWidgetsUsual = (widgets: Widget[]) =>
             }
           }
         };
-      case 'click_me':
+      case WidgetsTypes.CLICK_ME:
         return {
           ...widget,
           content: {

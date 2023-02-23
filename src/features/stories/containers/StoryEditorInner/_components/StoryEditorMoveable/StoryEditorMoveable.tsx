@@ -6,8 +6,7 @@ import {
   checkIsInRange,
   checkIsNotInput,
   GroupPositionType,
-  storiesSlice,
-  Widget
+  storiesSlice
 } from '@features';
 import { getWidgetPositionLimits } from '@features/stories/consts';
 import Moveable, {
@@ -24,14 +23,14 @@ import Moveable, {
   OnSnap
 } from 'react-moveable';
 import { useAppDispatch } from '@store';
-import { StoryObjectType } from '../../../../types';
 import './StoryEditorMoveable.scss';
+import { WidgetObjectType, WidgetsTypes } from '@storysdk/react';
 
 const b = block('StoryEditorMoveable');
 
 interface StoryEditorMoveableProps {
   widgetIds: string[];
-  widgets: Widget[];
+  widgets: WidgetObjectType[];
   groupPosition: GroupPositionType | null;
   isAltPressed?: boolean;
   isShiftPressed?: boolean;
@@ -42,14 +41,14 @@ interface StoryEditorMoveableProps {
   onBoundsChange?(payload: BondsType): void;
   onSnap?(e: OnSnap): void;
   onChangeGroup(payload: GroupPositionType): void;
-  onChangeWidget(payload: Widget, isFirst?: boolean): void;
+  onChangeWidget(payload: WidgetObjectType, isFirst?: boolean): void;
   onMove(isMoving: boolean): void;
 }
 
 const RENDER_DIRECTIONS = ['nw', 'n', 'ne', 'w', 'e', 'sw', 's', 'se'];
 const CENTER_AREA_GAP = 50;
 const ARROW_BUTTONS = ['ArrowUp', 'ArrowDown', 'ArrowRight', 'ArrowLeft'];
-const NOT_KEEP_RATIO_WIDGETS = [StoryObjectType.TEXT, StoryObjectType.SWIPE_UP];
+const NOT_KEEP_RATIO_WIDGETS = [WidgetsTypes.TEXT, WidgetsTypes.SWIPE_UP];
 
 export const StoryEditorMoveable: React.FC<StoryEditorMoveableProps> = (props) => {
   const {
@@ -76,7 +75,7 @@ export const StoryEditorMoveable: React.FC<StoryEditorMoveableProps> = (props) =
   const [isResizing, setIsResizing] = useState(false);
   const dispatch = useAppDispatch();
 
-  const updateState = (widgetId: string, newPosition: Widget['position']) => {
+  const updateState = (widgetId: string, newPosition: WidgetObjectType['position']) => {
     const changedWidgets = widgets.filter((item) => item.id === widgetId);
 
     if (changedWidgets.length) {
