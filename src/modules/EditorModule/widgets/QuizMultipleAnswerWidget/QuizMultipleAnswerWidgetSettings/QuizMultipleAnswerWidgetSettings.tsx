@@ -48,6 +48,13 @@ export const QuizMultipleAnswerWidgetSettings: React.FC<QuizMultipleAnswerWidget
 ) => {
   const { params, position, positionLimits, onChange, onChangePosition } = props;
 
+  const handleChange = useCallback(
+    (fieldName, value) => {
+      onChange({ ...params, [fieldName]: value });
+    },
+    [params, onChange]
+  );
+
   const handleChangeAnswer = (id: string) => (event: any) => {
     onChange({
       ...params,
