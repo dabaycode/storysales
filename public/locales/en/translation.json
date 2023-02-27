@@ -238,6 +238,8 @@
         "title": "Title",
         "answers": "Answers",
         "text": "Text",
+        "titleStyle": "Title style",
+        "answerStyle": "Answer style",
         "border": "Border",
         "icon": "Icon",
         "link": "Link",
