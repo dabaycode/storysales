@@ -22,7 +22,7 @@ import { useIsDefaultLanguageChoosen } from '@features/stories/hooks';
 import { useGroupPublish } from '@features/groups/hooks';
 import { COLOR_DEFAULT } from '@modules/EditorModule/widgets/_components/ColorPicker/constants/colorPickerStyles';
 import block from 'bem-cn';
-import { BackgroundType } from '@storysdk/react';
+import type { BackgroundType } from '@storysdk/react';
 import { Icon, SwitchGroup } from '@components';
 import { SettingsButton } from '../../editorSettings/components/SettingsButton/SettingsButton';
 import { SettingsSelect } from '../../editorSettings/components/SettingsSelect/SettingsSelect';

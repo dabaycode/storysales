@@ -256,27 +256,39 @@ export const QuizMultipleAnswerWithImageWidgetSettings: React.FC<QuizMultipleAns
     });
   };
 
-  const handleChange = useCallback(
-    (fieldName, value) => {
-      onChange({ ...params, [fieldName]: value });
+  // TEXT STYLES
+
+  const handleChangeTextStyle = useCallback(
+    (fieldType: 'titleFont' | 'answersFont', fieldName, value) => {
+      onChange({ ...params, [fieldType]: { ...params[fieldType], [fieldName]: value } });
     },
     [params, onChange]
   );
 
-  const handleChangeOpacity = (fieldName: 'fontColor') => (value: number) => {
-    handleChange(fieldName, {
+  const handleChangeTextOpacity = (fieldType: 'titleFont' | 'answersFont') => (value: number) => {
+    handleChangeTextStyle(fieldType, 'fontColor', {
       type: 'color',
-      value: getChangedOpacityColor(params[fieldName].value as string, value)
+      value: getChangedOpacityColor(params[fieldType].fontColor.value as string, value)
     });
   };
 
-  const fontOpacity = useMemo(() => {
-    if (params.fontColor.type === 'color') {
-      return getOpacityFromColor(params.fontColor.value);
+  const titleFontOpacity = useMemo(() => {
+    if (params.titleFont.fontColor.type === 'color') {
+      return getOpacityFromColor(params.titleFont.fontColor.value);
     }
 
     return 100;
-  }, [params.fontColor]);
+  }, [params.titleFont.fontColor]);
+
+  const answerFontOpacity = useMemo(() => {
+    if (params.titleFont.fontColor.type === 'color') {
+      return getOpacityFromColor(params.titleFont.fontColor.value);
+    }
+
+    return 100;
+  }, [params.titleFont.fontColor]);
+
+  // END TEXT STYLES
 
   return (
     <>
@@ -367,35 +379,69 @@ export const QuizMultipleAnswerWithImageWidgetSettings: React.FC<QuizMultipleAns
         />
       </SettingsBox.Group>
 
-      <SettingsBox.Group title={t('editor.text')}>
+      <SettingsBox.Group title={t('editor.titleStyle')}>
         <SettingsBox.Field>
           <SettingsFontSelector
-            value={params.fontFamily}
-            onChange={(value) => handleChange('fontFamily', value)}
+            value={params.titleFont.fontFamily}
+            onChange={(value) => handleChangeTextStyle('titleFont', 'fontFamily', value)}
           />
         </SettingsBox.Field>
         <SettingsBox.Field>
           <ControlGroup sub>
             <SettingsSelect
               options={FONT_STYLES}
-              value={params.fontParams}
-              onChange={(value) => handleChange('fontParams', value)}
+              value={params.titleFont.fontParams}
+              onChange={(value) => handleChangeTextStyle('titleFont', 'fontParams', value)}
             />
           </ControlGroup>
         </SettingsBox.Field>
         <SettingsBox.Field>
           <ControlGroup sub>
             <ColorPicker
-              value={params.fontColor}
+              value={params.titleFont.fontColor}
               withoutImage
-              onChange={(value) => handleChange('fontColor', value)}
+              onChange={(value) => handleChangeTextStyle('titleFont', 'fontColor', value)}
             />
             <SettingsInput
               icon={<DropIcon />}
               max={100}
               type="number"
-              value={fontOpacity}
-              onChange={handleChangeOpacity('fontColor')}
+              value={titleFontOpacity}
+              onChange={handleChangeTextOpacity('titleFont')}
+            />
+          </ControlGroup>
+        </SettingsBox.Field>
+      </SettingsBox.Group>
+
+      <SettingsBox.Group title={t('editor.answerStyle')}>
+        <SettingsBox.Field>
+          <SettingsFontSelector
+            value={params.answersFont.fontFamily}
+            onChange={(value) => handleChangeTextStyle('answersFont', 'fontFamily', value)}
+          />
+        </SettingsBox.Field>
+        <SettingsBox.Field>
+          <ControlGroup sub>
+            <SettingsSelect
+              options={FONT_STYLES}
+              value={params.answersFont.fontParams}
+              onChange={(value) => handleChangeTextStyle('answersFont', 'fontParams', value)}
+            />
+          </ControlGroup>
+        </SettingsBox.Field>
+        <SettingsBox.Field>
+          <ControlGroup sub>
+            <ColorPicker
+              value={params.answersFont.fontColor}
+              withoutImage
+              onChange={(value) => handleChangeTextStyle('answersFont', 'fontColor', value)}
+            />
+            <SettingsInput
+              icon={<DropIcon />}
+              max={100}
+              type="number"
+              value={answerFontOpacity}
+              onChange={handleChangeTextOpacity('answersFont')}
             />
           </ControlGroup>
         </SettingsBox.Field>

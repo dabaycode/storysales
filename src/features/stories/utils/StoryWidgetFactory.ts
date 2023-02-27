@@ -181,9 +181,16 @@ class StoryWidgetFactory {
       }
     ],
     isTitleHidden: false,
-    fontFamily: 'Roboto',
-    fontParams: { style: 'normal', weight: 500 },
-    fontColor: { type: 'color', value: '#FFFFFF' }
+    titleFont: {
+      fontFamily: 'Roboto',
+      fontParams: { style: 'normal', weight: 500 },
+      fontColor: { type: 'color', value: '#FFFFFF' }
+    },
+    answersFont: {
+      fontFamily: 'Roboto',
+      fontParams: { style: 'normal', weight: 500 },
+      fontColor: { type: 'color', value: '#000000' }
+    }
   });
 
   protected [WidgetsTypes.QUIZ_MULTIPLE_ANSWERS] = (): QuizMultipleAnswerWidgetParamsType => ({
@@ -201,9 +208,16 @@ class StoryWidgetFactory {
       }
     ],
     isTitleHidden: false,
-    fontFamily: 'Roboto',
-    fontParams: { style: 'normal', weight: 500 },
-    fontColor: { type: 'color', value: '#FFFFFF' }
+    titleFont: {
+      fontFamily: 'Roboto',
+      fontParams: { style: 'normal', weight: 500 },
+      fontColor: { type: 'color', value: '#FFFFFF' }
+    },
+    answersFont: {
+      fontFamily: 'Roboto',
+      fontParams: { style: 'normal', weight: 500 },
+      fontColor: { type: 'color', value: '#000000' }
+    }
   });
 
   protected [WidgetsTypes.QUIZ_MULTIPLE_ANSWER_WITH_IMAGE] = (): QuizMultipleAnswerWithImageWidgetParamsType => ({
@@ -219,9 +233,16 @@ class StoryWidgetFactory {
       }
     ],
     isTitleHidden: false,
-    fontFamily: 'Roboto',
-    fontParams: { style: 'normal', weight: 500 },
-    fontColor: { type: 'color', value: '#FFFFFF' }
+    titleFont: {
+      fontFamily: 'Roboto',
+      fontParams: { style: 'normal', weight: 500 },
+      fontColor: { type: 'color', value: '#FFFFFF' }
+    },
+    answersFont: {
+      fontFamily: 'Roboto',
+      fontParams: { style: 'normal', weight: 500 },
+      fontColor: { type: 'color', value: '#000000' }
+    }
   });
 
   protected [WidgetsTypes.QUIZ_RATE] = (): QuizRateWidgetParamsType => ({

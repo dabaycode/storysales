@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useRef } from 'react';
 import block from 'bem-cn';
 import Cropper from 'react-cropper';
 import { Modal, ModalTitle } from '@components';
@@ -25,7 +25,7 @@ interface Props {
 const b = block('CropImageModal');
 
 export const CropImageModal: React.FunctionComponent<Props> = (props) => {
-  const { isOpen, onClose, onCrop, image } = props;
+  const { isOpen, onClose, onCrop, image, aspectRatio } = props;
   const [buttonDisabled] = useState(false);
 
   const cropperRef = useRef<HTMLImageElement>(null);
@@ -51,7 +51,7 @@ export const CropImageModal: React.FunctionComponent<Props> = (props) => {
       <div className={b()}>
         <ModalTitle centered>Crop image</ModalTitle>
         <Cropper
-          aspectRatio={props.aspectRatio}
+          aspectRatio={aspectRatio}
           background={false}
           className={b('cropContainer')}
           guides={false}

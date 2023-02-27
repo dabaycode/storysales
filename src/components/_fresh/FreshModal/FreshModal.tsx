@@ -1,6 +1,6 @@
-import React from 'react';
+import React, { useCallback, useEffect, useRef } from 'react';
 import block from 'bem-cn';
-import OutsideClickHandler from 'react-outside-click-handler';
+// import OutsideClickHandler from 'react-outside-click-handler';
 import { IconClose } from '@components';
 import './FreshModal.scss';
 
@@ -32,28 +32,46 @@ export const FreshModal: React.FunctionComponent<Props> = (props) => {
     className
   } = props;
 
-  const handleOutsideClick = () => {
-    onClose();
-  };
+  const modalRef = useRef<HTMLDivElement>(null);
+
+  const handleOutsideClick = useCallback(
+    ({ target }: any) => {
+      if (modalRef.current && !modalRef.current.contains(target)) {
+        onClose();
+      }
+    },
+    [onClose]
+  );
+
+  useEffect(() => {
+    document.addEventListener('click', handleOutsideClick);
+
+    return () => {
+      document.removeEventListener('click', handleOutsideClick);
+    };
+  });
 
   return (
     <div className={b({ isOpen })}>
       <div className={b('wrapper', { isOpen, position })}>
-        <OutsideClickHandler onOutsideClick={handleOutsideClick}>
-          <div className={`${b('dialog', { size: size || 'sm', template })} ${className || ''}`}>
-            <button
-              aria-label="Close"
-              className={b('closeBtn')}
-              tabIndex={0}
-              onClick={onClose}
-              onKeyDown={onClose}
-            >
-              <IconClose />
-            </button>
+        {/* <OutsideClickHandler onOutsideClick={handleOutsideClick}> */}
+        <div
+          className={`${b('dialog', { size: size || 'sm', template })} ${className || ''}`}
+          ref={modalRef}
+        >
+          <button
+            aria-label="Close"
+            className={b('closeBtn')}
+            tabIndex={0}
+            onClick={onClose}
+            onKeyDown={onClose}
+          >
+            <IconClose />
+          </button>
 
-            {children}
-          </div>
-        </OutsideClickHandler>
+          {children}
+        </div>
+        {/* </OutsideClickHandler> */}
       </div>
     </div>
   );

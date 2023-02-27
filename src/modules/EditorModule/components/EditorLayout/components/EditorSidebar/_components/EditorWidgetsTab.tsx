@@ -248,9 +248,16 @@ export const EditorWidgetsTab = () => {
               }
             ],
             isTitleHidden: false,
-            fontFamily: 'Roboto',
-            fontParams: { style: 'normal', weight: 500 },
-            fontColor: { type: 'color', value: '#FFFFFF' }
+            titleFont: {
+              fontFamily: 'Roboto',
+              fontParams: { style: 'normal', weight: 500 },
+              fontColor: { type: 'color', value: '#FFFFFF' }
+            },
+            answersFont: {
+              fontFamily: 'Roboto',
+              fontParams: { style: 'normal', weight: 500 },
+              fontColor: { type: 'color', value: '#000000' }
+            }
           }}
         />
       </WidgetItem>
@@ -291,9 +298,16 @@ export const EditorWidgetsTab = () => {
               }
             ],
             isTitleHidden: false,
-            fontFamily: 'Roboto',
-            fontParams: { style: 'normal', weight: 500 },
-            fontColor: { type: 'color', value: '#FFFFFF' }
+            titleFont: {
+              fontFamily: 'Roboto',
+              fontParams: { style: 'normal', weight: 500 },
+              fontColor: { type: 'color', value: '#FFFFFF' }
+            },
+            answersFont: {
+              fontFamily: 'Roboto',
+              fontParams: { style: 'normal', weight: 500 },
+              fontColor: { type: 'color', value: '#000000' }
+            }
           }}
         />
       </WidgetItem>
@@ -332,9 +346,16 @@ export const EditorWidgetsTab = () => {
               }
             ],
             isTitleHidden: false,
-            fontFamily: 'Roboto',
-            fontParams: { style: 'normal', weight: 500 },
-            fontColor: { type: 'color', value: '#FFFFFF' }
+            titleFont: {
+              fontFamily: 'Roboto',
+              fontParams: { style: 'normal', weight: 500 },
+              fontColor: { type: 'color', value: '#FFFFFF' }
+            },
+            answersFont: {
+              fontFamily: 'Roboto',
+              fontParams: { style: 'normal', weight: 500 },
+              fontColor: { type: 'color', value: '#000000' }
+            }
           }}
         />
       </WidgetItem>

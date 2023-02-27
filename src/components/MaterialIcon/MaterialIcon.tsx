@@ -1,7 +1,7 @@
 import React, { memo, useMemo, useCallback } from 'react';
 import cn from 'classnames';
 import { nanoid } from 'nanoid';
-import { BackgroundType } from '@storysdk/react';
+import type { BackgroundType } from '@storysdk/react';
 import { MATERIAL_ICONS } from './_constants';
 import { MaterialIconChangeType } from './_types';
 import './MaterialIcon.scss';
