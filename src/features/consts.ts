@@ -28,3 +28,4 @@ export const STORY_POSITION = {
   center: STORY_CENTER
 };
 export const COPY_WIDGET_DEVIATION = 50;
+export const ALPHABET = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';

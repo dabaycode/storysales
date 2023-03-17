@@ -123,6 +123,27 @@
   &__dropArea {
     width: 18px;
     height: 18px;
-    border-radius: 50%;
+    border-radius: 2px;
+  }
+
+  &__answerIdControl {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    width: 18px;
+    height: 18px;
+    border-radius: 50px;
+    margin-right: 10px;
+    background: none;
+    border: 1px solid #FFFFFF;
+    font-size: 10px;
+    line-height: 12px;
+    color: #FFFFFF;
+    flex-shrink: 0;
+
+    &_checked {
+      border: none;
+    }
   }
 }

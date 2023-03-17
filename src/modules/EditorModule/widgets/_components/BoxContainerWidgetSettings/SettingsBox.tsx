@@ -2,6 +2,7 @@ import React from 'react';
 import block from 'bem-cn';
 import { SwitchGroup } from '@components';
 import './SettingsBox.scss';
+import { EditorModeToggle } from '../EditorModeToggle';
 
 const b = block('SettingsBox');
 
@@ -21,7 +22,7 @@ interface SwitchableGroupProps extends SettingsBoxGroupProps {
   onToggle(): void;
 }
 
-export class SettingsBox extends React.Component {
+export class SettingsBox extends React.Component<{ withToggle?: boolean }> {
   static Title: React.FC<SettingsBoxGroupProps> = (props) => (
     <div className={b('titleMain')}>{props.children}</div>
   );
@@ -58,6 +59,11 @@ export class SettingsBox extends React.Component {
   );
 
   render() {
-    return <div className={b()}>{this.props.children}</div>;
+    return (
+      <div className={b()}>
+        {this.props.withToggle && <EditorModeToggle />}
+        {this.props.children}
+      </div>
+    );
   }
 }

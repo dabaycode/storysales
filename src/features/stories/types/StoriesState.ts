@@ -1,6 +1,11 @@
 import { WidgetObjectType } from '@storysdk/react';
 import { GroupPositionType, SaveStatus, Story } from '.';
 
+export enum EditorMode {
+  DESIGN = 'design',
+  LOGIC = 'logic'
+}
+
 export type ChangedWidgetType = {
   widgetId: string;
   saveStatus: SaveStatus;
@@ -22,6 +27,7 @@ export interface StoriesState {
     isPickerOpen: boolean;
     keepRatio: boolean;
     changedObjects: ChangedObjectsType[];
+    editorMode: EditorMode;
   };
   filter: any;
   status: 'idle' | 'pending' | 'loaded';

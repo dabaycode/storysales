@@ -233,19 +233,21 @@ export const fetchUpdateGroup = createAsyncThunk(
             endDate: data.data.end_time,
             active: data.data.active,
             type: data.data.type,
+            settings: data.data.settings,
             groupData: {
               title: data.data.title,
               image: data.data.image_url
             }
           })
         );
-
-        dispatch(
-          informSlice.actions.addMessage({
-            type: 'success',
-            text: i18n.t('notification.groups.updated')
-          })
-        );
+        if (!params.noNotification) {
+          dispatch(
+            informSlice.actions.addMessage({
+              type: 'success',
+              text: i18n.t('notification.groups.updated')
+            })
+          );
+        }
       } else {
         dispatch(
           informSlice.actions.addMessage({
@@ -282,6 +284,7 @@ export const fetchGroups = createAsyncThunk(
               startDate: group.start_time,
               endDate: group.end_time,
               type: GroupsType.GROUP,
+              settings: group.settings,
               groupData: {
                 title: group.title,
                 image: group.image_url

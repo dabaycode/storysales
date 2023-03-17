@@ -1,4 +1,5 @@
 import { WidgetPositionLimitsType, WidgetsTypes } from '@storysdk/react';
+import { SettingsAnswersType } from './types';
 import { getScalableValue } from './utils';
 
 export const getWidgetPositionLimits = (type: WidgetsTypes): WidgetPositionLimitsType => {
@@ -278,3 +279,17 @@ export const WidgetsToImage = [
   // WidgetsTypes.QUIZ_OPEN_ANSWER,
   // WidgetsTypes.QUIZ_RATE
 ];
+
+export const InteractiveWidgets = [
+  WidgetsTypes.CHOOSE_ANSWER,
+  WidgetsTypes.QUIZ_MULTIPLE_ANSWERS,
+  WidgetsTypes.QUIZ_MULTIPLE_ANSWER_WITH_IMAGE,
+  WidgetsTypes.QUIZ_ONE_ANSWER
+];
+
+export const AnswerTypesMap = {
+  [WidgetsTypes.QUIZ_MULTIPLE_ANSWERS]: SettingsAnswersType.EMOJI,
+  [WidgetsTypes.QUIZ_MULTIPLE_ANSWER_WITH_IMAGE]: SettingsAnswersType.IMAGE,
+  [WidgetsTypes.QUIZ_ONE_ANSWER]: SettingsAnswersType.EMOJI,
+  [WidgetsTypes.CHOOSE_ANSWER]: SettingsAnswersType.ID
+};

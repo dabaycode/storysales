@@ -1,4 +1,3 @@
-/* eslint-disable no-shadow */
 import {
   BackgroundType,
   ChooseAnswerState,
@@ -54,6 +53,17 @@ export enum ElementVerticalAlign {
 export interface ElementSizeType {
   width: number | string;
   height: number | string;
+}
+
+export enum SettingsAnswersType {
+  EMOJI = 'emoji',
+  ID = 'id',
+  IMAGE = 'image'
+}
+
+export enum ScoreType {
+  NUMBERS = 'numbers',
+  LETTERS = 'letters'
 }
 
 export type BackgroundBlob = { type: 'image' | 'video'; value: Blob };

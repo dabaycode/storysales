@@ -1,0 +1,125 @@
+import React from 'react';
+import block from 'bem-cn';
+import { Emoji } from 'emoji-mart';
+import { ScoreType, SettingsAnswersType, storiesSlice } from '@features';
+import { useTranslation } from 'react-i18next';
+import { useDispatch } from 'react-redux';
+import { WidgetObjectType } from '@storysdk/react';
+import { Icon } from '@components';
+import './SettingsScoreAnswers.scss';
+
+const b = block('SettingsScoreAnswers');
+
+interface SettingsAnswersPropsType {
+  answers: any[];
+  widget: WidgetObjectType;
+  type: ScoreType;
+  leftChildType: SettingsAnswersType;
+  correctAnswerId?: string;
+  markCorrectAnswer?: boolean;
+}
+
+export const SettingsScoreAnswers: React.FC<SettingsAnswersPropsType> = ({
+  answers,
+  type,
+  widget,
+  leftChildType,
+  correctAnswerId,
+  markCorrectAnswer
+}) => {
+  const { t } = useTranslation();
+  const dispatch = useDispatch();
+
+  const handleChangeScore = (id: string) => (event: any) => {
+    const value = event.target.value;
+
+    if (
+      (type === ScoreType.LETTERS &&
+        (value.length > 1 || (value.length !== 0 && !value.match('^[a-zA-Z]+$')))) ||
+      (type === ScoreType.NUMBERS &&
+        (value.length > 2 || (value.length !== 0 && !value.match('^[0-9]+$'))))
+    ) {
+      return;
+    }
+
+    dispatch(
+      storiesSlice.actions.updateStoryWidget({
+        widgetId: widget.id,
+        widget: {
+          ...widget,
+          content: {
+            ...widget.content,
+            params: {
+              ...widget.content.params,
+              // @ts-ignore
+              answers: widget.content.params.answers?.map((answer: any) => {
+                if (answer.id === id) {
+                  return {
+                    ...answer,
+                    score: {
+                      letter: type === ScoreType.LETTERS ? value : answer.score.letter,
+                      points: type === ScoreType.NUMBERS ? value : answer.score.points
+                    }
+                  };
+                }
+                return answer;
+              })
+            }
+          }
+        },
+        needToSaveImage: false
+      })
+    );
+  };
+
+  return (
+    <div className={b()}>
+      <div className={b('header')}>
+        <span className={b('headerText', { uppercase: true })}>{t('editor.logic.answers')}</span>
+        <span className={b('scoreText')}>{t('editor.logic.score')}</span>
+      </div>
+      {answers.map((answer) => (
+        <div className={b('answerItem')} key={`answerScore-${answer.id}`}>
+          <div className={b('leftAnswerChild')}>
+            {leftChildType === SettingsAnswersType.EMOJI && answer.emoji && (
+              <Emoji emoji={answer.emoji.name} set="apple" size={18} />
+            )}
+
+            {leftChildType === SettingsAnswersType.IMAGE && (
+              <>
+                {answer.image?.url ? (
+                  <img alt="" className={b('image')} src={answer.image?.url} />
+                ) : (
+                  <div className={b('image', { empty: true })} />
+                )}
+              </>
+            )}
+
+            {leftChildType === SettingsAnswersType.ID && (
+              <div
+                className={b('answerIdControl', {
+                  checked: correctAnswerId === answer.id && markCorrectAnswer
+                })}
+              >
+                {correctAnswerId === answer.id && markCorrectAnswer ? (
+                  <Icon name="check" variant="editor" />
+                ) : (
+                  answer.id
+                )}
+              </div>
+            )}
+          </div>
+          <div className={b('answerContainer')}>
+            <span className={b('answerInput')}>{answer.title}</span>
+            <input
+              className={b('scoreInput')}
+              type="text"
+              value={type === ScoreType.LETTERS ? answer.score.letter : answer.score.points}
+              onChange={handleChangeScore(answer.id)}
+            />
+          </div>
+        </div>
+      ))}
+    </div>
+  );
+};

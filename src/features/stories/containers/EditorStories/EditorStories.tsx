@@ -16,7 +16,7 @@ import {
   GroupsType,
   STORY_HEIGHT
 } from '@features';
-import { SaveStatus, Story, StorySize } from '@features/stories/types';
+import { EditorMode, SaveStatus, Story, StorySize } from '@features/stories/types';
 import { WidgetObjectType } from '@storysdk/react';
 import { useCardSize, useDebounce } from '@hooks';
 import { StoryRenderingFallback } from '../../components/StoryRenderingFallback/StoryRenderingFallback';
@@ -54,6 +54,7 @@ export const EditorStories: React.FC = () => {
   );
   const selectedStoryId = useSelector((store: RootState) => store.stories.editor.selectedStoryId);
   const currentLocale = useSelector((store: RootState) => store.appManager.currentLocale) ?? 'en';
+  const editorMode = useSelector((store: RootState) => store.stories.editor.editorMode);
   const onDefaultLocale = useIsDefaultLanguageChoosen();
 
   const [isBlockFetchStories, setIsBlockFetchStories] = useState(!!Object.values(stories).length);
@@ -331,7 +332,8 @@ export const EditorStories: React.FC = () => {
             })}
             isAltPressed={keyPressed === 'ALT'}
             isHidden={story.storyData[currentLocale].is_hidden && !onDefaultLocale}
-            isReadOnly={!isSelected}
+            isReadOnly={!isSelected || editorMode === EditorMode.LOGIC}
+            isSelected={isSelected}
             isShiftPressed={keyPressed === 'SHIFT'}
             storiesSize={storiesSize}
             story={story}
@@ -367,8 +369,8 @@ export const EditorStories: React.FC = () => {
           </div>
 
           <div className={b('storiesSkeleton')}>
-            {Array.from(Array(4)).map(() => (
-              <div className={b('carousel-item')}>
+            {Array.from(Array(4)).map((_, index) => (
+              <div className={b('carousel-item')} key={`cardSkeler-${index}`}>
                 <div
                   className={b('card', { skeleton: true })}
                   style={{

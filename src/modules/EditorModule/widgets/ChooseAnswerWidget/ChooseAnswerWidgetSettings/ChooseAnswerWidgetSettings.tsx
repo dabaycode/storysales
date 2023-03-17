@@ -6,9 +6,16 @@ import {
   ControlGroup,
   SettingsInput,
   SettingAlignOnChangeType,
-  SettingsAlign
+  SettingsAlign,
+  SettingsAnswers
 } from '@features/stories/editorSettings/components';
-import { getAlignHorizontalPosition, getAlignVerticalPosition, STORY_POSITION } from '@features';
+import {
+  ALPHABET,
+  getAlignHorizontalPosition,
+  getAlignVerticalPosition,
+  SettingsAnswersType,
+  STORY_POSITION
+} from '@features';
 import { useAppDispatch } from '@store';
 import { storiesSlice } from '@features/stories/storiesSlice';
 import { useTranslation } from 'react-i18next';
@@ -23,7 +30,7 @@ import './ChooseAnswerWidgetSettings.scss';
 
 const b = block('ChooseAnswerWidgetSettings');
 
-interface Props {
+interface ChooseAnswerWidgetSettingsProps {
   id: string;
   params: ChooseAnswerWidgetParamsType;
   position: WidgetPositionType;
@@ -32,9 +39,7 @@ interface Props {
   positionLimits: WidgetPositionLimitsType;
 }
 
-const ALPHABET = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
-
-export const ChooseAnswerWidgetSettings: React.FunctionComponent<Props> = (props) => {
+export const ChooseAnswerWidgetSettings: React.FC<ChooseAnswerWidgetSettingsProps> = (props) => {
   const { params, position, positionLimits, onChange, onChangePosition } = props;
 
   const handleChangeAnswer = (id: string) => (event: any) => {
@@ -72,7 +77,14 @@ export const ChooseAnswerWidgetSettings: React.FunctionComponent<Props> = (props
       ...params,
       answers: [
         ...params.answers,
-        { id: ALPHABET[params.answers.length], title: `Answer ${params.answers.length + 1}` }
+        {
+          id: ALPHABET[params.answers.length],
+          title: `Answer ${params.answers.length + 1}`,
+          score: {
+            letter: 'A',
+            points: 0
+          }
+        }
       ]
     });
   };
@@ -210,44 +222,20 @@ export const ChooseAnswerWidgetSettings: React.FunctionComponent<Props> = (props
 
       <SettingsBox.Group title={t('editor.answers')}>
         <div className={b('answersList')}>
-          {params.answers.map((answer) => (
-            <div className={b('answerItem')} key={answer.id}>
-              <button
-                className={b('answerIdControl', {
-                  checked: params.correct === answer.id && params.markCorrectAnswer
-                })}
-                onClick={params.markCorrectAnswer ? handleCheckAnswer(answer.id) : undefined}
-              >
-                {params.correct === answer.id && params.markCorrectAnswer ? (
-                  <Icon name="check" variant="editor" />
-                ) : (
-                  answer.id
-                )}
-              </button>
-              <input
-                className={b('answerInput')}
-                type="text"
-                value={answer.title}
-                onChange={handleChangeAnswer(answer.id)}
-              />
-              {params.answers.length > 1 && (
-                <button className={b('removeBtn')} onClick={handleRemoveAnswer(answer.id)}>
-                  <Icon className={b('remove-icon').toString()} color="#AFAFAF" name="delete" />
-                </button>
-              )}
-            </div>
-          ))}
-          <button
-            className={b('answerItem', { center: true, marginBottomExpand: true })}
-            onClick={handleAddAnswer}
-          >
-            <div className={b('btn')}>
-              <Icon className={b('icon').toString()} name="add" variant="editor" />
-            </div>
-            <span className={b('addText')}>{t('editor.add')}</span>
-          </button>
+          <SettingsAnswers
+            answers={params.answers}
+            correctAnswerId={params.correct}
+            handleAddAnswer={handleAddAnswer}
+            handleChangeAnswer={handleChangeAnswer}
+            handleCheckCorrectAnswer={handleCheckAnswer}
+            handleRemoveAnswer={handleRemoveAnswer}
+            isInputDisabled={false}
+            leftChildType={SettingsAnswersType.ID}
+            markCorrectAnswer={params.markCorrectAnswer}
+          />
 
           <SwitchGroup
+            className={b('markCorrectAnswer')}
             isChecked={params.markCorrectAnswer}
             label={t('editor.markCorrectAnswer')}
             onToggle={handleChangeMark}

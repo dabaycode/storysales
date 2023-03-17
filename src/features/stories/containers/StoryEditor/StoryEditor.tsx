@@ -31,7 +31,9 @@ interface StoryEditorProps {
   isHidden: boolean;
   storiesSize: StorySize;
   groupType: GroupsType;
+  isSelected?: boolean;
   isReadOnly?: boolean;
+  isNoSelectable?: boolean;
   editorSize: {
     width: number;
     height: number;
@@ -56,8 +58,10 @@ export const StoryEditor: React.FC<StoryEditorProps> = ({
   isShiftPressed,
   storiesSize,
   groupType,
+  isSelected,
   editorSize,
   isReadOnly,
+  isNoSelectable,
   onToggleStory,
   onStoriesSizeChange
 }) => {
@@ -79,10 +83,10 @@ export const StoryEditor: React.FC<StoryEditorProps> = ({
       <div
         className={b()}
         style={{
-          width: isReadOnly ? cardWeight : editorSize.width,
-          cursor: isReadOnly ? 'pointer' : undefined
+          width: isReadOnly && !isSelected ? cardWeight : editorSize.width,
+          cursor: isReadOnly && !isNoSelectable ? 'pointer' : undefined
         }}
-        onClick={isReadOnly ? onToggleStory : undefined}
+        onClick={isReadOnly && !isNoSelectable ? onToggleStory : undefined}
       >
         {!isReadOnly && <StorySizeToogle size={storiesSize} onChange={onStoriesSizeChange} />}
 
@@ -91,7 +95,7 @@ export const StoryEditor: React.FC<StoryEditorProps> = ({
           cardHeight={cardHeight}
           cardTop={cardTop}
           cardWeight={cardWeight}
-          isCentered={!isReadOnly}
+          isCentered={!isReadOnly || isSelected}
           isFilled={story.background.isFilled && groupType === GroupsType.GROUP}
           isSafeZones={groupType === GroupsType.GROUP && !isReadOnly}
           selectedStory={story}
@@ -101,18 +105,18 @@ export const StoryEditor: React.FC<StoryEditorProps> = ({
         <div
           className={b('protector')}
           style={{
-            top: isReadOnly ? cardTop : 0
+            top: isReadOnly && !isSelected ? cardTop : 0
           }}
         >
           {isHidden && (
             <StoryHiddenMessage
-              borderRadius={isReadOnly ? PREVIEW_BORDER_RADIUS : hiddenBorderRadius}
-              selected={!isReadOnly}
+              borderRadius={isReadOnly && !isSelected ? PREVIEW_BORDER_RADIUS : hiddenBorderRadius}
+              selected={!isReadOnly || isSelected}
             />
           )}
         </div>
 
-        {!isReadOnly && (
+        {isSelected && (
           <img
             alt=""
             className={b('mockup')}

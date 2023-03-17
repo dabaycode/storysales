@@ -200,10 +200,25 @@
         }
     },
     "editor": {
+        "story": "Story",
         "stories": "stories",
         "header": {
             "back": "Back",
             "preview": "Preview"
+        },
+        "design": "Design",
+        "logics": "Logics",
+        "logic": {
+            "showResult": "Show Result",
+            "chooseStory": "Choose story",
+            "score": "Score",
+            "answers": "Answers",
+            "emptyTitle": "Add interactive widget",
+            "emptyText": "It’s empty. Add one of the interactive widgets to customize the quiz logic",
+            "chooseTypeScore": "Choose type score",
+            "numbersType": "Numbers (0,1,2,3...)",
+            "lettersType": "Letters (A,B,C...)",
+            "maxScore": "Max score"
         },
         "small": "Small",
         "large": "Large",

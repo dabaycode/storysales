@@ -11,3 +11,5 @@ export * from './SettingsAlign';
 export * from './SettingsStoriesPreview';
 export * from './SettingsAnswers';
 export * from './SettingsFontSelector';
+export * from './SettingsCollapse';
+export * from './SettingsScoreAnswers';

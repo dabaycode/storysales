@@ -28,11 +28,11 @@ import { SettingsButton } from '../../editorSettings/components/SettingsButton/S
 import { SettingsSelect } from '../../editorSettings/components/SettingsSelect/SettingsSelect';
 import { ControlGroup } from '../../editorSettings/components/ControlGroup/ControlGroup';
 import { SettingsInput } from '../../editorSettings/components/SettingsInput/SettingsInput';
-import './StoryTools.scss';
+import './StoryDesignTools.scss';
 
-const b = block('StoryTools');
+const b = block('StoryDesignTools');
 
-const StoryTools: React.FC = () => {
+export const StoryDesignTools: React.FC = () => {
   const { appId, groupId, type } = useParams<{
     appId: string;
     groupId: string;
@@ -167,7 +167,7 @@ const StoryTools: React.FC = () => {
   };
 
   return (
-    <SettingsBox>
+    <SettingsBox withToggle>
       <SettingsBox.Title>{t('editor.storySettings')}</SettingsBox.Title>
 
       <SettingsBox.Group title={t('editor.storySize')}>
@@ -242,5 +242,3 @@ const StoryTools: React.FC = () => {
     </SettingsBox>
   );
 };
-
-export default StoryTools;

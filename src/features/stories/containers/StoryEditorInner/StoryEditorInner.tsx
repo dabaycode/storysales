@@ -352,7 +352,8 @@ const StoryEditorInner: React.FC<StoryEditorProps> = ({
       >
         {storyState?.widgets.map((widget) => {
           const hasSelected = !!selectedWidgetIds.length;
-          const isSelected = selectedWidgetIds.length === 1 && selectedWidgetIds[0] === widget.id;
+          const isSelectedWidget =
+            selectedWidgetIds.length === 1 && selectedWidgetIds[0] === widget.id;
           const isHovered = widget.id === hoveredWidgetId;
           const isGroupMode = selectedWidgetIds.length > 1;
 
@@ -364,7 +365,7 @@ const StoryEditorInner: React.FC<StoryEditorProps> = ({
               isGroupMode={isGroupMode}
               isHovered={isHovered}
               isLargeStory={isLarge}
-              isSelected={isSelected}
+              isSelected={isSelectedWidget}
               key={widget.id}
               widget={widget}
               onHover={setHoveredWidgetId}

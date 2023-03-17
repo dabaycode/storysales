@@ -14,7 +14,8 @@ import {
   ElementHorizontalAlign,
   ElementVerticalAlign,
   ChangedObjectsType,
-  SaveStatus
+  SaveStatus,
+  EditorMode
 } from './types';
 import { WidgetsToImage } from './consts';
 
@@ -27,7 +28,8 @@ const initialState: StoriesState = {
     group: null,
     changedObjects: [],
     isPickerOpen: false,
-    keepRatio: false
+    keepRatio: false,
+    editorMode: EditorMode.DESIGN
   },
   filter: 'draft',
   status: 'idle',
@@ -48,10 +50,14 @@ export const storiesSlice = createSlice({
         group: null,
         changedObjects: [],
         isPickerOpen: false,
-        keepRatio: false
+        keepRatio: false,
+        editorMode: EditorMode.DESIGN
       };
       state.status = 'loaded';
       state.creatingStatus = 'created';
+    },
+    setEditorMode(state, action: PayloadAction<EditorMode>) {
+      state.editor.editorMode = action.payload;
     },
     updateStories(state, action: PayloadAction<Story[]>) {
       state.stories = action.payload.reduce((a, story) => ({ ...a, [story.id]: story }), {});
