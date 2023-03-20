@@ -16,7 +16,12 @@ export const StoryGroupTools: React.FC = () => {
 
   const selectedStoryId =
     useSelector((store: RootState) => store.stories.editor.selectedStoryId) ?? '';
-  const selectedStory = useSelector((store: RootState) => store.stories.stories[selectedStoryId]);
+  const selectedLayersGroupId =
+    useSelector((store: RootState) => store.stories.editor.selectedLayersGroupId) ?? '';
+  const selectedStory = useSelector(
+    (store: RootState) => store.stories.stories[selectedLayersGroupId].layers[selectedStoryId]
+  );
+
   const selectedWidgetIds = useSelector(
     (store: RootState) => store.stories.editor.selectedWidgetIds
   );

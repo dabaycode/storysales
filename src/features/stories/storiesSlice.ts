@@ -5,6 +5,7 @@ import { BackgroundType, getTextWidgetLayout } from '@modules';
 import { RootState } from '@store';
 import { nanoid } from 'nanoid';
 import { WidgetObjectType, WidgetsTypes } from '@storysdk/react';
+import { getStoriesFlatterArr } from '@utils';
 import i18n from '../../i18n/i18n';
 import {
   StoriesState,
@@ -15,7 +16,8 @@ import {
   ElementVerticalAlign,
   ChangedObjectsType,
   SaveStatus,
-  EditorMode
+  EditorMode,
+  StoryLayers
 } from './types';
 import { WidgetsToImage } from './consts';
 
@@ -23,6 +25,7 @@ const initialState: StoriesState = {
   stories: {},
   editor: {
     widgetsBuffer: { storyId: null, widgets: [] },
+    selectedLayersGroupId: null,
     selectedStoryId: null,
     selectedWidgetIds: [],
     group: null,
@@ -41,11 +44,15 @@ export const storiesSlice = createSlice({
   initialState,
   reducers: {
     reset: () => initialState,
-    initStories(state, action: PayloadAction<Story[]>) {
-      state.stories = action.payload.reduce((a, story) => ({ ...a, [story.id]: story }), {});
+    initStories(state, action: PayloadAction<StoryLayers>) {
+      const sories = getStoriesFlatterArr(action.payload);
+
+      state.stories = action.payload;
+      // state.stories = action.payload.reduce((a, story) => ({ ...a, [story.id]: story }), {});
       state.editor = {
         widgetsBuffer: { storyId: null, widgets: [] },
-        selectedStoryId: action.payload.length ? action.payload[0].id : null,
+        selectedLayersGroupId: sories.length ? sories[0].layerData.id : null,
+        selectedStoryId: sories.length ? sories[0].id : null,
         selectedWidgetIds: [],
         group: null,
         changedObjects: [],
@@ -59,24 +66,24 @@ export const storiesSlice = createSlice({
     setEditorMode(state, action: PayloadAction<EditorMode>) {
       state.editor.editorMode = action.payload;
     },
-    updateStories(state, action: PayloadAction<Story[]>) {
-      state.stories = action.payload.reduce((a, story) => ({ ...a, [story.id]: story }), {});
+    updateStories(state, action: PayloadAction<{ layers: Story[]; layersGroupId: string }>) {
+      if (state.stories[action.payload.layersGroupId]) {
+        state.stories[action.payload.layersGroupId].layers = action.payload.layers.reduce(
+          (a, story) => ({ ...a, [story.id]: story }),
+          {}
+        );
+      }
     },
     updateStory(state, action: PayloadAction<Story>) {
-      const newStories = Object.values(state.stories).map((item) => {
-        if (item.id === action.payload.id) {
-          return action.payload;
-        }
-
-        return item;
-      });
-
-      state.stories = newStories.reduce((a, story) => ({ ...a, [story.id]: story }), {});
+      if (action.payload.layerData?.id) {
+        state.stories[action.payload.layerData?.id].layers[action.payload.id] = action.payload;
+      }
 
       state.editor.changedObjects = [
         ...state.editor.changedObjects,
         {
           id: nanoid(),
+          layersGroupId: action.payload.layerData.id,
           storyId: action.payload.id,
           saveStatus: SaveStatus.NOT_SAVED
         }
@@ -122,49 +129,76 @@ export const storiesSlice = createSlice({
       state.creatingStatus = action.payload;
     },
     addStory(state, action: PayloadAction<Story>) {
-      state.stories[action.payload.id] = action.payload;
+      if (!state.stories[action.payload.layerData.id]) {
+        state.stories[action.payload.layerData.id] = {
+          id: action.payload.layerData.id,
+          activeLayerId: action.payload.id,
+          position: 1,
+          layers: {
+            [action.payload.id]: action.payload
+          }
+        };
+      } else {
+        state.stories[action.payload.layerData.id].layers[action.payload.id] = action.payload;
+      }
+
       state.creatingStatus = 'created';
     },
-    removeStory(state, action: PayloadAction<Story['id']>) {
-      delete state.stories[action.payload];
+    removeStory(state, action: PayloadAction<{ layersGroupId: string; storyId: string }>) {
+      if (Object.keys(state.stories[action.payload.layersGroupId].layers).length === 1) {
+        delete state.stories[action.payload.layersGroupId];
+      } else {
+        delete state.stories[action.payload.layersGroupId].layers[action.payload.storyId];
+      }
+    },
+    setSelectedLayersGroupId(state, action: PayloadAction<string | null>) {
+      state.editor.selectedLayersGroupId = action.payload;
     },
     setSelectedStoryId(state, action: PayloadAction<string | null>) {
       state.editor.selectedStoryId = action.payload;
     },
     setPosition(state, { payload }: PayloadAction<number>) {
-      const selectedStoryId = state.editor.selectedStoryId;
+      const selectedLayersGroupId = state.editor.selectedLayersGroupId;
+      // const selectedStoryId = state.editor.selectedStoryId;
 
-      if (selectedStoryId) {
-        const duplicatedPosition = Object.values(state.stories).find(
+      if (selectedLayersGroupId) {
+        const stories = getStoriesFlatterArr(state.stories);
+
+        const duplicatedPositionLayer = Object.values(stories).find(
           ({ position }) => position === payload
-        )?.id;
+        );
 
-        if (duplicatedPosition) {
-          state.stories[duplicatedPosition].position = state.stories[selectedStoryId].position;
+        if (duplicatedPositionLayer) {
+          state.stories[duplicatedPositionLayer.layerData.id].layers[
+            duplicatedPositionLayer.id
+          ].position = state.stories[selectedLayersGroupId].layers[0].position;
 
           state.editor.changedObjects = [
             ...state.editor.changedObjects,
             {
               id: nanoid(),
-              storyId: selectedStoryId,
+              layersGroupId: selectedLayersGroupId,
+              storyId: duplicatedPositionLayer.id,
               saveStatus: SaveStatus.NOT_SAVED
             }
           ];
         }
 
-        state.stories[selectedStoryId].position = payload;
+        state.stories[selectedLayersGroupId].layers[0].position = payload;
       }
     },
     setVisibility(
       state,
       action: PayloadAction<{
         id: string;
+        layersGroupId: string;
         isHidden: boolean;
         currentLocale: string;
       }>
     ) {
-      state.stories[action.payload.id].storyData[action.payload.currentLocale].is_hidden =
-        action.payload.isHidden;
+      state.stories[action.payload.layersGroupId].layers[action.payload.id].storyData[
+        action.payload.currentLocale
+      ].is_hidden = action.payload.isHidden;
     },
     setStatus(
       state,
@@ -172,30 +206,42 @@ export const storiesSlice = createSlice({
         id: string;
         status: StoryStatus;
         currentLocale: string;
+        layersGroupId: string;
       }>
     ) {
-      state.stories[action.payload.id].storyData[action.payload.currentLocale].status =
-        action.payload.status;
+      state.stories[action.payload.layersGroupId].layers[action.payload.id].storyData[
+        action.payload.currentLocale
+      ].status = action.payload.status;
     },
-    setBackground(state, action: PayloadAction<{ id: string; background: BackgroundType }>) {
-      state.stories[action.payload.id].background = action.payload.background;
+    setBackground(
+      state,
+      action: PayloadAction<{ id: string; layersGroupId: string; background: BackgroundType }>
+    ) {
+      state.stories[action.payload.layersGroupId].layers[action.payload.id].background =
+        action.payload.background;
 
       state.editor.changedObjects = [
         ...state.editor.changedObjects,
         {
           id: nanoid(),
+          layersGroupId: action.payload.layersGroupId,
           storyId: action.payload.id,
           saveStatus: SaveStatus.NOT_SAVED
         }
       ];
     },
-    setBackgroundFilled(state, action: PayloadAction<{ id: string; isFilled: boolean }>) {
-      state.stories[action.payload.id].background.isFilled = action.payload.isFilled;
+    setBackgroundFilled(
+      state,
+      action: PayloadAction<{ id: string; layersGroupId: string; isFilled: boolean }>
+    ) {
+      state.stories[action.payload.layersGroupId].layers[action.payload.id].background.isFilled =
+        action.payload.isFilled;
 
       state.editor.changedObjects = [
         ...state.editor.changedObjects,
         {
           id: nanoid(),
+          layersGroupId: action.payload.layersGroupId,
           storyId: action.payload.id,
           saveStatus: SaveStatus.NOT_SAVED
         }
@@ -204,24 +250,35 @@ export const storiesSlice = createSlice({
     updateWidgetsBuffer(state, action: PayloadAction<any>) {
       state.editor.widgetsBuffer = action.payload;
     },
-    copyWidgets(state, action: PayloadAction<{ storyId: string; widgetIds: string[] }>) {
+    copyWidgets(
+      state,
+      action: PayloadAction<{ storyId: string; layersGroupId: string; widgetIds: string[] }>
+    ) {
       const selectedStoryId = action.payload.storyId;
       const selectedWidgetIds = action.payload.widgetIds;
+      const selectedLayersGroupId = action.payload.layersGroupId;
 
       if (!selectedWidgetIds.length) {
         return;
       }
 
-      const currentWidgets = state.stories[selectedStoryId].widgets.filter((widget: any) =>
-        selectedWidgetIds.includes(widget.id)
-      );
+      const currentWidgets = state.stories[selectedLayersGroupId].layers[
+        selectedStoryId
+      ].widgets.filter((widget: any) => selectedWidgetIds.includes(widget.id));
 
       if (currentWidgets.length) {
         state.editor.widgetsBuffer = { storyId: selectedStoryId, widgets: currentWidgets };
       }
     },
-    pasteWidgetsFromBuffer(state, action: PayloadAction<string>) {
-      const selectedStoryId = action.payload;
+    pasteWidgetsFromBuffer(
+      state,
+      action: PayloadAction<{
+        storyId: string;
+        layersGroupId: string;
+      }>
+    ) {
+      const selectedStoryId = action.payload.storyId;
+      const selectedLayersGroupId = action.payload.layersGroupId;
 
       if (state.editor.widgetsBuffer.widgets.length) {
         const copyDeviation =
@@ -231,22 +288,24 @@ export const storiesSlice = createSlice({
           makeNewWidgetFromExist(item, copyDeviation)
         );
 
-        state.stories[selectedStoryId].widgets = state.stories[selectedStoryId].widgets.concat(
-          newWidgets
-        );
+        state.stories[selectedLayersGroupId].layers[selectedStoryId].widgets = state.stories[
+          selectedLayersGroupId
+        ].layers[selectedStoryId].widgets.concat(newWidgets);
       }
     },
     addStoryWidget(state, action: PayloadAction<WidgetObjectType>) {
       const selectedStoryId = state.editor.selectedStoryId;
+      const selectedLayersGroupId = state.editor.selectedLayersGroupId;
 
-      if (selectedStoryId) {
-        state.stories[selectedStoryId].widgets.push(action.payload);
+      if (selectedLayersGroupId && selectedStoryId) {
+        state.stories[selectedLayersGroupId].layers[selectedStoryId].widgets.push(action.payload);
 
         state.editor.changedObjects = [
           ...state.editor.changedObjects,
           {
             id: nanoid(),
             storyId: selectedStoryId,
+            layersGroupId: selectedLayersGroupId,
             widgetId: WidgetsToImage.includes(action.payload.content.type)
               ? action.payload.id
               : undefined,
@@ -257,21 +316,23 @@ export const storiesSlice = createSlice({
     },
     addStoryWidgets(state, action: PayloadAction<WidgetObjectType[]>) {
       const selectedStoryId = state.editor.selectedStoryId;
+      const selectedLayersGroupId = state.editor.selectedLayersGroupId;
 
-      if (selectedStoryId) {
-        state.stories[selectedStoryId].widgets = state.stories[selectedStoryId].widgets.concat(
-          action.payload
-        );
+      if (selectedLayersGroupId && selectedStoryId) {
+        state.stories[selectedLayersGroupId].layers[selectedStoryId].widgets = state.stories[
+          selectedLayersGroupId
+        ].layers[selectedStoryId].widgets.concat(action.payload);
       }
     },
     removeStoryWidgets(state) {
       const selectedStoryId = state.editor.selectedStoryId;
       const selectedWidgetIds = state.editor.selectedWidgetIds;
+      const selectedLayersGroupId = state.editor.selectedLayersGroupId;
 
-      if (selectedStoryId && selectedWidgetIds.length) {
-        state.stories[selectedStoryId].widgets = state.stories[selectedStoryId].widgets.filter(
-          ({ id }) => !selectedWidgetIds.includes(id)
-        );
+      if (selectedStoryId && selectedLayersGroupId && selectedWidgetIds.length) {
+        state.stories[selectedLayersGroupId].layers[selectedStoryId].widgets = state.stories[
+          selectedLayersGroupId
+        ].layers[selectedStoryId].widgets.filter(({ id }) => !selectedWidgetIds.includes(id));
 
         state.editor.selectedWidgetIds = state.editor.selectedWidgetIds.filter(
           (id) => !selectedWidgetIds.includes(id)
@@ -282,6 +343,7 @@ export const storiesSlice = createSlice({
           {
             id: nanoid(),
             storyId: selectedStoryId,
+            layersGroupId: selectedLayersGroupId,
             saveStatus: SaveStatus.NOT_SAVED
           }
         ];
@@ -289,9 +351,10 @@ export const storiesSlice = createSlice({
     },
     updateStoryWidgets(state, action: PayloadAction<WidgetObjectType[]>) {
       const selectedStoryId = state.editor.selectedStoryId;
+      const selectedLayersGroupId = state.editor.selectedLayersGroupId;
 
-      if (selectedStoryId) {
-        state.stories[selectedStoryId].widgets = action.payload;
+      if (selectedLayersGroupId && selectedStoryId) {
+        state.stories[selectedLayersGroupId].layers[selectedStoryId].widgets = action.payload;
       }
     },
     updateStoryWidget(
@@ -301,31 +364,40 @@ export const storiesSlice = createSlice({
         widget: WidgetObjectType;
         needToSaveImage?: boolean;
         storyId?: string;
+        layersGroupId?: string;
       }>
     ) {
       const selectedStoryId = action.payload.storyId ?? state.editor.selectedStoryId;
+      const selectedLayersGroupId =
+        action.payload.layersGroupId ?? state.editor.selectedLayersGroupId;
 
-      if (selectedStoryId) {
-        state.stories[selectedStoryId].widgets = state.stories[selectedStoryId].widgets.map(
-          (widget) => {
-            if (widget.id === action.payload.widgetId) {
-              return {
-                ...widget,
-                ...action.payload.widget
-              };
-            }
-
-            return widget;
+      if (selectedLayersGroupId && selectedStoryId) {
+        state.stories[selectedLayersGroupId].layers[selectedStoryId].widgets = state.stories[
+          selectedLayersGroupId
+        ].layers[selectedStoryId].widgets.map((widget) => {
+          if (widget.id === action.payload.widgetId) {
+            return {
+              ...widget,
+              ...action.payload.widget
+            };
           }
-        );
 
-        for (const locale in state.stories[selectedStoryId].storyData) {
+          return widget;
+        });
+
+        for (const locale in state.stories[selectedLayersGroupId].layers[selectedStoryId]
+          .storyData) {
           if (
-            Object.prototype.hasOwnProperty.call(state.stories[selectedStoryId].storyData, locale)
+            Object.prototype.hasOwnProperty.call(
+              state.stories[selectedLayersGroupId].layers[selectedStoryId].storyData,
+              locale
+            )
           ) {
-            state.stories[selectedStoryId].storyData[locale].widgets = state.stories[
-              selectedStoryId
-            ].storyData[locale].widgets.map((widget: WidgetObjectType) => {
+            state.stories[selectedLayersGroupId].layers[selectedStoryId].storyData[
+              locale
+            ].widgets = state.stories[selectedLayersGroupId].layers[selectedStoryId].storyData[
+              locale
+            ].widgets.map((widget: WidgetObjectType) => {
               if (widget.id === action.payload.widgetId) {
                 return {
                   ...widget,
@@ -343,6 +415,7 @@ export const storiesSlice = createSlice({
           {
             id: nanoid(),
             storyId: selectedStoryId,
+            layersGroupId: selectedLayersGroupId,
             widgetId: action.payload.needToSaveImage ? action.payload.widgetId : undefined,
             saveStatus: SaveStatus.NOT_SAVED
           }
@@ -354,32 +427,34 @@ export const storiesSlice = createSlice({
       action: PayloadAction<{ widgetId: string; params: any; needToSaveImage?: boolean }>
     ) {
       const selectedStoryId = state.editor.selectedStoryId;
+      const selectedLayersGroupId = state.editor.selectedLayersGroupId;
 
-      if (selectedStoryId) {
-        state.stories[selectedStoryId].widgets = state.stories[selectedStoryId].widgets.map(
-          (widget) => {
-            if (widget.id === action.payload.widgetId) {
-              return {
-                ...widget,
-                content: {
-                  ...widget.content,
-                  params: {
-                    ...widget.content.params,
-                    ...action.payload.params
-                  }
+      if (selectedLayersGroupId && selectedStoryId) {
+        state.stories[selectedLayersGroupId].layers[selectedStoryId].widgets = state.stories[
+          selectedLayersGroupId
+        ].layers[selectedStoryId].widgets.map((widget) => {
+          if (widget.id === action.payload.widgetId) {
+            return {
+              ...widget,
+              content: {
+                ...widget.content,
+                params: {
+                  ...widget.content.params,
+                  ...action.payload.params
                 }
-              };
-            }
-
-            return widget;
+              }
+            };
           }
-        );
+
+          return widget;
+        });
 
         state.editor.changedObjects = [
           ...state.editor.changedObjects,
           {
             id: nanoid(),
             storyId: selectedStoryId,
+            layersGroupId: selectedLayersGroupId,
             widgetId: action.payload.needToSaveImage ? action.payload.widgetId : undefined,
             saveStatus: SaveStatus.NOT_SAVED
           }
@@ -435,8 +510,30 @@ const convertFromRaw = (raw: any, currentLocale: string, type: Story['type']): S
   },
   type,
   position: raw.position,
-  storyData: raw.story_data
+  storyData: raw.story_data,
+  layerData: raw.layer_data
 });
+
+const getStoriesByLayers = (stories: Story[]): StoryLayers => {
+  const storiesByLayers: StoryLayers = {};
+
+  stories.forEach((item: Story) => {
+    if (item.layerData) {
+      if (!storiesByLayers[item.layerData.id]) {
+        storiesByLayers[item.layerData.id] = {
+          id: item.layerData.id,
+          activeLayerId: item.id,
+          layers: { [item.id]: item },
+          position: item.position
+        };
+      } else if (storiesByLayers[item.layerData.id]?.layers) {
+        storiesByLayers[item.layerData.id].layers[item.id] = item;
+      }
+    }
+  });
+
+  return storiesByLayers;
+};
 
 export const fetchGetStories = createAsyncThunk(
   'stories/fetchGetStories',
@@ -451,11 +548,10 @@ export const fetchGetStories = createAsyncThunk(
     const { data, error } = stories.data;
 
     if (data && !error) {
-      dispatch(
-        storiesSlice.actions.initStories(
-          data.map((item: any) => convertFromRaw(item, currentLocale, 'exist'))
-        )
-      );
+      const rawStories = data.map((item: any) => convertFromRaw(item, currentLocale, 'exist'));
+      const storiesByLayers = getStoriesByLayers(rawStories);
+
+      dispatch(storiesSlice.actions.initStories(storiesByLayers));
     }
   }
 );
@@ -465,6 +561,7 @@ export const fetchUpdateStoryBackground = createAsyncThunk(
   async (
     params: {
       storyId: string;
+      layersGroupId: string;
       background: BackgroundBlob;
       modalProgressId?: string;
       onUploadProgress: (value: number, modalProgressId?: string) => void;
@@ -486,6 +583,7 @@ export const fetchUpdateStoryBackground = createAsyncThunk(
         dispatch(
           storiesSlice.actions.setBackground({
             id: params.storyId,
+            layersGroupId: params.layersGroupId,
             background: {
               type: params.background.type,
               value: storageData.data.data.file_url,
@@ -507,14 +605,14 @@ export const fetchUpdateStoryBackground = createAsyncThunk(
 
 export const fetchChangeStoryVisibility = createAsyncThunk<
   void,
-  { appId: string; groupId: string; storyId: string; isHidden: boolean },
+  { appId: string; groupId: string; storyId: string; layersGroupId: string; isHidden: boolean },
   { state: RootState }
 >('stories/fetchChangeStoryVisibility', async (params, { dispatch, getState }) => {
   const { stories, appManager } = getState();
 
   const currentLocale = appManager.currentLocale || appManager.appLocalization.default;
 
-  const story = stories.stories[params.storyId];
+  const story = stories.stories[params.layersGroupId].layers[params.storyId];
 
   const storyData = {
     ...story,
@@ -537,6 +635,7 @@ export const fetchChangeStoryVisibility = createAsyncThunk<
     dispatch(
       storiesSlice.actions.setVisibility({
         id: params.storyId,
+        layersGroupId: params.layersGroupId,
         isHidden: params.isHidden,
         currentLocale
       })
@@ -641,7 +740,13 @@ export const fetchCreateStory = createAsyncThunk(
 export const fetchRemoveStory = createAsyncThunk(
   'stories/fetchRemoveStory',
   async (
-    params: { appId: string; groupId: string; storyId: string; story?: Story },
+    params: {
+      appId: string;
+      groupId: string;
+      storyId: string;
+      layersGroupId: string;
+      story?: Story;
+    },
     { dispatch }
   ) => {
     const { data, error } = await (await API.stories.remove(params)).data;
@@ -667,7 +772,12 @@ export const fetchRemoveStory = createAsyncThunk(
     }
 
     if (data === 'ok' && !error) {
-      dispatch(storiesSlice.actions.removeStory(params.storyId));
+      dispatch(
+        storiesSlice.actions.removeStory({
+          layersGroupId: params.layersGroupId,
+          storyId: params.storyId
+        })
+      );
 
       dispatch(
         informSlice.actions.addMessage({
@@ -688,14 +798,14 @@ export const fetchRemoveStory = createAsyncThunk(
 
 export const fetchUpdateStoryStatus = createAsyncThunk<
   void,
-  { appId: string; groupId: string; storyId: string; status: StoryStatus },
+  { appId: string; groupId: string; storyId: string; layersGroupId: string; status: StoryStatus },
   { state: RootState }
 >('stories/fetchUpdateStoryStatus', async (params, { dispatch, getState }) => {
   const { stories, appManager } = getState();
 
   const currentLocale = appManager.currentLocale || appManager.appLocalization.default;
 
-  const story = stories.stories[params.storyId];
+  const story = stories.stories[params.layersGroupId].layers[params.storyId];
 
   const storyData = {
     ...story,
@@ -717,6 +827,7 @@ export const fetchUpdateStoryStatus = createAsyncThunk<
     dispatch(
       storiesSlice.actions.setStatus({
         id: params.storyId,
+        layersGroupId: params.layersGroupId,
         status: params.status,
         currentLocale
       })

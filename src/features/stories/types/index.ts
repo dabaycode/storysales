@@ -105,10 +105,16 @@ export interface StoryStatistic {
   views: number;
 }
 
+export interface LayerData {
+  id: string;
+  position: number;
+}
+
 export interface Story {
   id: string;
   createdAt: string;
   storyData?: any;
+  layerData: LayerData;
   type: 'new' | 'exist';
   widgets: WidgetObjectType[];
   background: BackgroundType;
@@ -116,10 +122,21 @@ export interface Story {
   statistic?: StoryStatistic;
 }
 
-export interface FontParamsType {
+export interface StoryLayers {
+  [key: string]: {
+    id: string;
+    activeLayerId: string;
+    position: number;
+    layers: {
+      [key: string]: Story;
+    };
+  };
+}
+
+export type FontParamsType = {
   style: string;
   weight: number;
-}
+};
 
 export type EmojiItemType = {
   name: string;

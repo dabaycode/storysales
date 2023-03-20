@@ -1,7 +1,8 @@
-import { Story } from '@features';
+import { LayerData, Story } from '@features';
 import { DateTime } from 'luxon';
+import { nanoid } from 'nanoid';
 
-export const getInitStoryParams = (storiesLength: number): Story => ({
+export const getInitStoryParams = (storiesLength: number, layerData?: LayerData): Story => ({
   id: 'id',
   type: 'new',
   widgets: [],
@@ -11,5 +12,9 @@ export const getInitStoryParams = (storiesLength: number): Story => ({
     type: 'gradient',
     value: ['#CE9FFCFF', '#7367F0FF'],
     isFilled: true
+  },
+  layerData: layerData ?? {
+    id: nanoid(),
+    position: 1
   }
 });

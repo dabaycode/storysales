@@ -13,10 +13,11 @@ import { useGroupPublish } from '@features/groups/hooks';
 import { GroupsType } from '@features/groups';
 import { StoryCardMessage, StoryPreview } from '@features/stories/components';
 import { Icon } from '@components';
+import { getStoriesFlatterArr } from '@utils';
 import AddStory from '../AddStory/AddStory';
-import './DashboardStories.scss';
 import { fetchCreateStory, fetchRemoveStory, fetchUpdateStoryStatus } from '../../storiesSlice';
 import { StoryRenderingFallback } from '../../components/StoryRenderingFallback/StoryRenderingFallback';
+import './DashboardStories.scss';
 
 const b = block('DashboardStories');
 
@@ -41,7 +42,7 @@ export const DashboardStories: React.FC<PropsType> = ({ isLoading, type }) => {
   const stories = useSelector((store: RootState) => store.stories.stories);
   const filter = useSelector((state: RootState) => state.stories.filter);
   const onDefaultLocale = useIsDefaultLanguageChoosen();
-  const storiesArray = Object.values(stories);
+  const storiesArray = getStoriesFlatterArr(stories);
 
   const positionsValues = storiesArray.map((story: Story, index) => ({
     value: index + 1,
@@ -50,27 +51,37 @@ export const DashboardStories: React.FC<PropsType> = ({ isLoading, type }) => {
 
   const { t } = useTranslation();
 
-  const handleRemove = (storyId: string) => () => {
-    const story = stories[storyId];
-
-    dispatch(fetchRemoveStory({ appId, groupId, storyId, story }));
+  const handleRemove = (story: Story) => () => {
+    dispatch(
+      fetchRemoveStory({
+        appId,
+        groupId,
+        storyId: story.id,
+        layersGroupId: story.layerData.id,
+        story
+      })
+    );
   };
 
-  const handlePublish = (storyId: string) => () => {
-    dispatch(fetchUpdateStoryStatus({ appId, groupId, storyId, status: StoryStatus.ACTIVE }));
+  const handlePublish = (storyId: string, layersGroupId: string) => () => {
+    dispatch(
+      fetchUpdateStoryStatus({ appId, groupId, storyId, layersGroupId, status: StoryStatus.ACTIVE })
+    );
   };
 
-  const handleUnpublish = (storyId: string) => () => {
-    dispatch(fetchUpdateStoryStatus({ appId, groupId, storyId, status: StoryStatus.DRAFT }));
+  const handleUnpublish = (storyId: string, layersGroupId: string) => () => {
+    dispatch(
+      fetchUpdateStoryStatus({ appId, groupId, storyId, layersGroupId, status: StoryStatus.DRAFT })
+    );
   };
 
-  const handleCopyStory = (storyId: string) => () => {
+  const handleCopyStory = (story: Story) => () => {
     dispatch(
       fetchCreateStory({
         appId,
         groupId,
         story: {
-          ...stories[storyId],
+          ...story,
           position: positionsValues[positionsValues.length - 1].value + 1
         }
       })
@@ -106,7 +117,7 @@ export const DashboardStories: React.FC<PropsType> = ({ isLoading, type }) => {
       </div>
 
       {!!app.currentLocale &&
-        Object.values(stories)
+        getStoriesFlatterArr(stories)
           // @ts-ignore
           .filter((story) => story.storyData[app.currentLocale].status === filter)
           .sort((storyA, storyB) => (storyA.position < storyB.position ? -1 : 1))
@@ -130,14 +141,20 @@ export const DashboardStories: React.FC<PropsType> = ({ isLoading, type }) => {
                     </Link>
 
                     {(filter === StoryStatus.DRAFT || filter === StoryStatus.INACTIVE) && (
-                      <button className={b('btn')} onClick={handlePublish(story.id)}>
+                      <button
+                        className={b('btn')}
+                        onClick={handlePublish(story.id, story.layerData.id)}
+                      >
                         <Icon className={b('btn-icon').toString()} name="publish" />
                         {t('dashboard.stories.publish')}
                       </button>
                     )}
 
                     {(filter === StoryStatus.ACTIVE || filter === StoryStatus.INACTIVE) && (
-                      <button className={b('btn')} onClick={handleUnpublish(story.id)}>
+                      <button
+                        className={b('btn')}
+                        onClick={handleUnpublish(story.id, story.layerData.id)}
+                      >
                         <Icon className={b('btn-icon').toString()} name="archive" />
                         {t('dashboard.stories.removeToDraft')}
                       </button>
@@ -146,13 +163,13 @@ export const DashboardStories: React.FC<PropsType> = ({ isLoading, type }) => {
 
                   {onDefaultLocale && (
                     <div className={b('toolBar')}>
-                      <button className={b('toolbarBtn')} onClick={handleCopyStory(story.id)}>
+                      <button className={b('toolbarBtn')} onClick={handleCopyStory(story)}>
                         <Icon
                           className={b('toolbarBtnIcon', { white: true }).toString()}
                           name="copy"
                         />
                       </button>
-                      <button className={b('toolbarBtn')} onClick={handleRemove(story.id)}>
+                      <button className={b('toolbarBtn')} onClick={handleRemove(story)}>
                         <Icon className={b('toolbarBtnIcon').toString()} name="delete-fresh" />
                       </button>
                     </div>

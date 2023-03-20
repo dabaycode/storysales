@@ -24,6 +24,7 @@ import { COLOR_DEFAULT } from '@modules/EditorModule/widgets/_components/ColorPi
 import block from 'bem-cn';
 import { BackgroundType } from '@storysdk/react';
 import { Icon, SwitchGroup } from '@components';
+import { getStoriesFlatterArr } from '@utils';
 import { SettingsButton } from '../../editorSettings/components/SettingsButton/SettingsButton';
 import { SettingsSelect } from '../../editorSettings/components/SettingsSelect/SettingsSelect';
 import { ControlGroup } from '../../editorSettings/components/ControlGroup/ControlGroup';
@@ -42,14 +43,20 @@ export const StoryDesignTools: React.FC = () => {
   const stories = useSelector((store: RootState) => store.stories.stories);
   const selectedStoryId =
     useSelector((store: RootState) => store.stories.editor.selectedStoryId) ?? '';
-  const selectedStory = useSelector((store: RootState) => store.stories.stories[selectedStoryId]);
+  const selectedLayersGroupId =
+    useSelector((store: RootState) => store.stories.editor.selectedLayersGroupId) ?? '';
+  const selectedLayerGroup = useSelector(
+    (store: RootState) => store.stories.stories[selectedLayersGroupId]
+  );
+  const selectedStory = selectedLayerGroup ? selectedLayerGroup.layers[selectedStoryId] : undefined;
+
   const onDefaultLocale = useIsDefaultLanguageChoosen();
   const app = useSelector((store: RootState) => store.appManager);
   const isActive = app.currentLocale && !selectedStory?.storyData[app.currentLocale].is_hidden;
   const isPublished =
     app.currentLocale && selectedStory?.storyData[app.currentLocale].status === StoryStatus.ACTIVE;
 
-  const positionsValues = Object.values(stories).map(({ id }: Story, index) => ({
+  const positionsValues = getStoriesFlatterArr(stories).map(({ id }: Story, index) => ({
     value: index + 1,
     title: `#${index + 1}`
   }));
@@ -80,6 +87,7 @@ export const StoryDesignTools: React.FC = () => {
       dispatch(
         fetchUpdateStoryBackground({
           storyId: selectedStoryId,
+          layersGroupId: selectedLayersGroupId,
           background: background as BackgroundBlob,
           onUploadProgress: onUploadProgress(dispatch),
           modalProgressId: newModalId
@@ -89,6 +97,7 @@ export const StoryDesignTools: React.FC = () => {
       dispatch(
         storiesSlice.actions.setBackground({
           id: selectedStoryId,
+          layersGroupId: selectedLayersGroupId,
           background: {
             ...background,
             isFilled: selectedStory?.background.isFilled ?? false
@@ -102,16 +111,24 @@ export const StoryDesignTools: React.FC = () => {
     dispatch(
       storiesSlice.actions.setBackgroundFilled({
         id: selectedStoryId,
+        layersGroupId: selectedLayersGroupId,
         isFilled
       })
     );
   };
 
   const handleRemoveStory = () => {
-    dispatch(fetchRemoveStory({ appId, groupId, storyId: selectedStoryId })).then(() => {
+    dispatch(
+      fetchRemoveStory({
+        appId,
+        groupId,
+        storyId: selectedStoryId,
+        layersGroupId: selectedLayersGroupId
+      })
+    ).then(() => {
       let i = 0;
 
-      const newStories = Object.values(stories)
+      const newStories = Object.values(stories[selectedLayersGroupId].layers)
         .filter((item) => item.id !== selectedStoryId)
         .sort((storyA, storyB) => (storyA.position < storyB.position ? -1 : 1))
         .map((item) => {
@@ -123,7 +140,12 @@ export const StoryDesignTools: React.FC = () => {
           };
         });
 
-      dispatch(storiesSlice.actions.updateStories(newStories));
+      dispatch(
+        storiesSlice.actions.updateStories({
+          layers: newStories,
+          layersGroupId: selectedLayersGroupId
+        })
+      );
       if (newStories[newStories.length - 1]) {
         dispatch(storiesSlice.actions.setSelectedStoryId(newStories[newStories.length - 1].id));
       } else {
@@ -144,7 +166,7 @@ export const StoryDesignTools: React.FC = () => {
         appId,
         groupId,
         story: {
-          ...stories[selectedStoryId],
+          ...stories[selectedLayersGroupId].layers[selectedStoryId],
           position: positionsValues[positionsValues.length - 1].value + 1
         }
       })
@@ -156,6 +178,7 @@ export const StoryDesignTools: React.FC = () => {
       fetchChangeStoryVisibility({
         appId,
         groupId,
+        layersGroupId: selectedLayersGroupId,
         storyId: selectedStoryId,
         isHidden
       })
@@ -163,7 +186,15 @@ export const StoryDesignTools: React.FC = () => {
   };
 
   const handleChangeSatus = (status: StoryStatus) => {
-    dispatch(fetchUpdateStoryStatus({ appId, groupId, storyId: selectedStoryId, status }));
+    dispatch(
+      fetchUpdateStoryStatus({
+        appId,
+        groupId,
+        layersGroupId: selectedLayersGroupId,
+        storyId: selectedStoryId,
+        status
+      })
+    );
   };
 
   return (

@@ -259,9 +259,16 @@ export const SettingsFactory: React.FC = memo(() => {
     (store: RootState) => store.stories.editor.selectedWidgetIds
   );
   const editorMode = useSelector((store: RootState) => store.stories.editor.editorMode);
+  const selectedLayersGroupId =
+    useSelector((store: RootState) => store.stories.editor.selectedLayersGroupId) ?? '';
   const selectedStoryId =
     useSelector((store: RootState) => store.stories.editor.selectedStoryId) ?? '';
-  const selectedStory = useSelector((store: RootState) => store.stories.stories[selectedStoryId]);
+
+  const selectedLayerGroup = useSelector(
+    (store: RootState) => store.stories.stories[selectedLayersGroupId]
+  );
+  const selectedStory = selectedLayerGroup ? selectedLayerGroup.layers[selectedStoryId] : undefined;
+
   const storyWidgets = selectedStory?.widgets.filter((item) => item.id === selectedWidgetIds[0]);
   const selectedStoryWidget = storyWidgets?.length ? storyWidgets[0] : null;
   const keepRatio = useSelector((store: RootState) => store.stories.editor.keepRatio);

@@ -53,6 +53,9 @@ export const EditorStories: React.FC = () => {
     (store: RootState) => store.stories.editor.selectedWidgetIds
   );
   const selectedStoryId = useSelector((store: RootState) => store.stories.editor.selectedStoryId);
+  const selectedLayersGroupId = useSelector(
+    (store: RootState) => store.stories.editor.selectedStoryId
+  );
   const currentLocale = useSelector((store: RootState) => store.appManager.currentLocale) ?? 'en';
   const editorMode = useSelector((store: RootState) => store.stories.editor.editorMode);
   const onDefaultLocale = useIsDefaultLanguageChoosen();
@@ -79,7 +82,7 @@ export const EditorStories: React.FC = () => {
     currentGroup?.settings?.storiesSize ?? StorySize.LARGE
   );
 
-  const storiesArr = Object.values(stories).sort((storyA, storyB) =>
+  const layerGroupsArr = Object.values(stories).sort((storyA, storyB) =>
     storyA.position < storyB.position ? -1 : 1
   );
 
@@ -116,20 +119,26 @@ export const EditorStories: React.FC = () => {
   useEffect(() => {
     const notSavedStoryObjects = changedObjectsDebounced
       .filter((item) => item.saveStatus === SaveStatus.NOT_SAVED)
-      .reduce((acc: { [storyId: string]: string | null }, item) => {
-        acc[item.storyId] = item.widgetId ?? null;
+      .reduce(
+        (acc: { [layersGroupId: string]: { widgetId: string | null; storyId: string } }, item) => {
+          acc[item.layersGroupId] = {
+            widgetId: item.widgetId ?? null,
+            storyId: item.storyId
+          };
 
-        return acc;
-      }, {});
+          return acc;
+        },
+        {}
+      );
 
-    for (const storyObj in notSavedStoryObjects) {
-      if (Object.prototype.hasOwnProperty.call(notSavedStoryObjects, storyObj)) {
-        const story = stories[storyObj];
+    for (const layersGroupId in notSavedStoryObjects) {
+      if (Object.prototype.hasOwnProperty.call(notSavedStoryObjects, layersGroupId)) {
+        const story = stories[layersGroupId].layers[notSavedStoryObjects[layersGroupId].storyId];
 
-        if (notSavedStoryObjects[storyObj]) {
-          const widget = stories[storyObj].widgets.find(
-            (w) => w.id === notSavedStoryObjects[storyObj]
-          );
+        if (notSavedStoryObjects[layersGroupId].widgetId) {
+          const widget = stories[layersGroupId].layers[
+            notSavedStoryObjects[layersGroupId].storyId
+          ].widgets.find((w) => w.id === notSavedStoryObjects[layersGroupId].widgetId);
 
           if (widget) {
             dispatch(
@@ -157,6 +166,7 @@ export const EditorStories: React.FC = () => {
   const handleToggleStory = useCallback(
     (story: Story) => () => {
       dispatch(storiesSlice.actions.setSelectedStoryId(story.id));
+      dispatch(storiesSlice.actions.setSelectedLayersGroupId(story.layerData.id));
       dispatch(storiesSlice.actions.setSelectedStoryWidgetIds([]));
     },
     []
@@ -194,19 +204,25 @@ export const EditorStories: React.FC = () => {
       if (keyPressed === 'CONTROL' && (activeElement === 'BODY' || activeElement === 'DIV')) {
         switch (event.code) {
           case 'KeyC':
-            if (selectedStoryId && selectedWidgetIds.length) {
+            if (selectedStoryId && selectedLayersGroupId && selectedWidgetIds.length) {
               dispatch(
                 storiesSlice.actions.copyWidgets({
                   storyId: selectedStoryId,
-                  widgetIds: selectedWidgetIds
+                  widgetIds: selectedWidgetIds,
+                  layersGroupId: selectedLayersGroupId
                 })
               );
             }
 
             break;
           case 'KeyV':
-            if (selectedStoryId) {
-              dispatch(storiesSlice.actions.pasteWidgetsFromBuffer(selectedStoryId));
+            if (selectedStoryId && selectedLayersGroupId) {
+              dispatch(
+                storiesSlice.actions.pasteWidgetsFromBuffer({
+                  storyId: selectedStoryId,
+                  layersGroupId: selectedLayersGroupId
+                })
+              );
             }
             break;
         }
@@ -291,18 +307,20 @@ export const EditorStories: React.FC = () => {
   );
 
   const handleChangeStoriesSize = (size: StorySize) => {
-    if (size === StorySize.SMALL) {
-      storiesArr.forEach((story) => {
-        story.widgets.forEach((widget: WidgetObjectType) => {
-          updateWidget(widget, story.id);
+    if (size === StorySize.SMALL && selectedStoryId) {
+      layerGroupsArr.forEach((story) => {
+        story.layers[selectedStoryId].widgets.forEach((widget: WidgetObjectType) => {
+          updateWidget(widget, story.layers[selectedStoryId].id);
         });
 
-        for (const locale in story.storyData) {
-          if (Object.prototype.hasOwnProperty.call(story.storyData, locale)) {
-            const storyDataWidgets = story.storyData[locale].widgets;
+        for (const locale in story.layers[selectedStoryId].storyData) {
+          if (
+            Object.prototype.hasOwnProperty.call(story.layers[selectedStoryId].storyData, locale)
+          ) {
+            const storyDataWidgets = story.layers[selectedStoryId].storyData[locale].widgets;
 
             storyDataWidgets.forEach((widget: WidgetObjectType) => {
-              updateWidget(widget, story.id);
+              updateWidget(widget, story.layers[selectedStoryId].id);
             });
           }
         }
@@ -352,12 +370,12 @@ export const EditorStories: React.FC = () => {
       selectedStoryId,
       keyPressed,
       storiesSize,
-      storiesArr,
+      layerGroupsArr,
       editorSize
     ]
   );
 
-  const storiesCount = useMemo(() => storiesArr.length, [storiesArr.length]);
+  const storiesCount = useMemo(() => layerGroupsArr.length, [layerGroupsArr.length]);
 
   if (storiesCount === 0 && (status === 'pending' || status === 'idle')) {
     return (
@@ -411,9 +429,9 @@ export const EditorStories: React.FC = () => {
           })
         }}
       >
-        {storiesArr.map((story) => (
+        {layerGroupsArr.map((story) => (
           <div className={b('carousel-item')} key={story.id}>
-            {renderStory(story)}
+            {renderStory(story.layers[story.activeLayerId])}
           </div>
         ))}
         <div className={b('carousel-item')}>

@@ -177,8 +177,12 @@ export const API = {
   stories: {
     create(params: { appId: string; groupId: string; story?: Story }, locales: string[]) {
       const data = {
-        position: params.story?.position || 1,
-        story_data: {}
+        position: params.story?.position ?? 1,
+        story_data: {},
+        layer_data: params.story?.layerData ?? {
+          id: nanoid(),
+          position: 1
+        }
       };
 
       locales.forEach((locale: string) => {

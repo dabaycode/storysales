@@ -10,3 +10,4 @@ export * from './LocaleWeapper';
 export * from './logout';
 export * from './transformWidgetParams';
 export * from './getInitParams';
+export * from './getStoriesFlatterArr';

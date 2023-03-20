@@ -6,6 +6,7 @@ import { RootState, useAppDispatch } from '@store';
 import { GroupSelector, LocaleSelector, groupsSlice, GroupsType } from '@features';
 import { CustomGroupControl } from '@storysdk/react';
 import { useTranslation } from 'react-i18next';
+import { getActiveStoriesFlatterArr } from '@utils';
 import { PreviewSettings } from './_components/PreviewSettings';
 import HeaderButton from './_components/HeaderButton/HeaderButton';
 
@@ -82,7 +83,7 @@ export const EditorHeader: React.FC = memo(() => {
                   type: currentGroup.type as any,
                   settings: currentGroup.settings,
                   // @ts-ignore
-                  stories: Object.values(stories)
+                  stories: getActiveStoriesFlatterArr(stories)
                     .filter((item) => currentLocale && !item.storyData[currentLocale].is_hidden)
                     .sort((storyA, storyB) => (storyA.position < storyB.position ? -1 : 1))
                     .map((item) => ({

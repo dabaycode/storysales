@@ -4,6 +4,7 @@ import { useSelector } from 'react-redux';
 import { RootState, useAppDispatch } from '@store';
 import { useTranslation } from 'react-i18next';
 import { FilterControlGroup } from '@components';
+import { getStoriesFlatterArr } from '@utils';
 
 type StoriesFilterProps = {
   type: GroupsType;
@@ -32,17 +33,18 @@ export const StoriesFilter: React.FC<StoriesFilterProps> = ({ className, type })
     };
 
     if (app.currentLocale && stories.status === 'loaded') {
-      // eslint-disable-next-line guard-for-in
-      for (const key in stories.stories) {
-        if (stories.stories[key].storyData[app.currentLocale]) {
-          const currentStatus = stories.stories[key].storyData[app.currentLocale].status;
+      const storiesArray = getStoriesFlatterArr(stories.stories);
+
+      storiesArray.forEach((story) => {
+        if (app.currentLocale && story.storyData[app.currentLocale]) {
+          const currentStatus = story.storyData[app.currentLocale].status;
           // @ts-ignore
           currentCount[currentStatus] += 1;
         }
-      }
+      });
       setCounts(currentCount);
     }
-  }, [app.currentLocale, stories.stories]);
+  }, [app.currentLocale, stories.status, stories.stories]);
 
   const handleSetStatus = (status: StoryStatus) => {
     dispatch(storiesSlice.actions.setFilter(status));

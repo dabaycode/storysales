@@ -38,6 +38,7 @@ export const StoryLogicTools: React.FC = () => {
   const storiesArr = Object.values(stories).sort((storyA, storyB) =>
     storyA.position < storyB.position ? -1 : 1
   );
+  const activeStories = storiesArr.map((story) => story.layers[story.activeLayerId]);
   const groups = useSelector((store: RootState) => store.groups.groups);
   const onboardings = useSelector((store: RootState) => store.onboardings.onboardings);
 
@@ -55,7 +56,11 @@ export const StoryLogicTools: React.FC = () => {
   const currentGroup = groupList.find((group) => group.id === groupId);
 
   const interactiveWidgets = storiesArr.reduce((acc, story) => {
-    const widgets = story.widgets.filter((widget: any) =>
+    const layerWidgets = Object.values(story.layers)
+      .map((layer) => layer.widgets)
+      .flat();
+
+    const widgets = layerWidgets.filter((widget: WidgetObjectType) =>
       InteractiveWidgets.includes(widget.content.type)
     );
 
@@ -154,7 +159,7 @@ export const StoryLogicTools: React.FC = () => {
           <SettingsBox.Title>{t('editor.logic.showResult')}</SettingsBox.Title>
           <SettingsBox.Group title={t('editor.logic.chooseStory')}>
             <SettingsStoriesPreview
-              stories={storiesArr}
+              stories={activeStories}
               onClick={handleStoryChoose}
               onCreateStory={handleCreateStory}
             />
