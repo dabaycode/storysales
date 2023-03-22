@@ -1,5 +1,5 @@
 import { WidgetObjectType } from '@storysdk/react';
-import { GroupPositionType, SaveStatus, Story, StoryLayers } from '.';
+import { GroupPositionType, SaveStatus, StoryLayers } from '.';
 
 export enum EditorMode {
   DESIGN = 'design',
@@ -23,7 +23,6 @@ export interface StoriesState {
   editor: {
     widgetsBuffer: { storyId: string | null; widgets: WidgetObjectType[] };
     selectedLayersGroupId: string | null;
-    selectedStoryId: string | null;
     selectedWidgetIds: string[];
     group: GroupPositionType | null;
     isPickerOpen: boolean;

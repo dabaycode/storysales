@@ -1,10 +1,9 @@
 import React from 'react';
 import block from 'bem-cn';
 import { Emoji } from 'emoji-mart';
-import { ScoreType, SettingsAnswersType, storiesSlice } from '@features';
+import { LayerWidgetObjectType, ScoreType, SettingsAnswersType, storiesSlice } from '@features';
 import { useTranslation } from 'react-i18next';
 import { useDispatch } from 'react-redux';
-import { WidgetObjectType } from '@storysdk/react';
 import { Icon } from '@components';
 import './SettingsScoreAnswers.scss';
 
@@ -12,7 +11,7 @@ const b = block('SettingsScoreAnswers');
 
 interface SettingsAnswersPropsType {
   answers: any[];
-  widget: WidgetObjectType;
+  widget: LayerWidgetObjectType;
   type: ScoreType;
   leftChildType: SettingsAnswersType;
   correctAnswerId?: string;
@@ -45,6 +44,8 @@ export const SettingsScoreAnswers: React.FC<SettingsAnswersPropsType> = ({
     dispatch(
       storiesSlice.actions.updateStoryWidget({
         widgetId: widget.id,
+        storyId: widget.storyId,
+        layersGroupId: widget.layersGroupId,
         widget: {
           ...widget,
           content: {

@@ -106,8 +106,11 @@ export interface StoryStatistic {
 }
 
 export interface LayerData {
-  id: string;
-  position: number;
+  layersGroupId: string;
+  score: {
+    letter: string;
+    points: number;
+  };
 }
 
 export interface Story {
@@ -142,3 +145,8 @@ export type EmojiItemType = {
   name: string;
   unicode: string;
 };
+
+export interface LayerWidgetObjectType extends WidgetObjectType {
+  storyId: string;
+  layersGroupId: string;
+}

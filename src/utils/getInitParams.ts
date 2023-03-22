@@ -14,7 +14,10 @@ export const getInitStoryParams = (storiesLength: number, layerData?: LayerData)
     isFilled: true
   },
   layerData: layerData ?? {
-    id: nanoid(),
-    position: 1
+    layersGroupId: nanoid(),
+    score: {
+      letter: 'A',
+      points: 0
+    }
   }
 });

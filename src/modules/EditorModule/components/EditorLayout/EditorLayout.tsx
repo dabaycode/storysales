@@ -15,7 +15,7 @@ const b = block('EditorLayout');
 
 export const EditorLayout: React.FC = ({ children }) => {
   const isPickerOpen = useSelector((store: RootState) => store.stories.editor.isPickerOpen);
-  const storyId = useSelector((store: RootState) => store.stories.editor.selectedStoryId);
+  const storyId = useSelector((store: RootState) => store.stories.editor.selectedLayersGroupId);
 
   const { appId } = useParams<{ appId: string }>();
 

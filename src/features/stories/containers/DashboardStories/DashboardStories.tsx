@@ -13,7 +13,7 @@ import { useGroupPublish } from '@features/groups/hooks';
 import { GroupsType } from '@features/groups';
 import { StoryCardMessage, StoryPreview } from '@features/stories/components';
 import { Icon } from '@components';
-import { getStoriesFlatterArr } from '@utils';
+import { getActiveStoriesFlatterArr, getStoriesFlatterArr } from '@utils';
 import AddStory from '../AddStory/AddStory';
 import { fetchCreateStory, fetchRemoveStory, fetchUpdateStoryStatus } from '../../storiesSlice';
 import { StoryRenderingFallback } from '../../components/StoryRenderingFallback/StoryRenderingFallback';
@@ -57,7 +57,7 @@ export const DashboardStories: React.FC<PropsType> = ({ isLoading, type }) => {
         appId,
         groupId,
         storyId: story.id,
-        layersGroupId: story.layerData.id,
+        layersGroupId: story.layerData.layersGroupId,
         story
       })
     );
@@ -117,7 +117,7 @@ export const DashboardStories: React.FC<PropsType> = ({ isLoading, type }) => {
       </div>
 
       {!!app.currentLocale &&
-        getStoriesFlatterArr(stories)
+        getActiveStoriesFlatterArr(stories)
           // @ts-ignore
           .filter((story) => story.storyData[app.currentLocale].status === filter)
           .sort((storyA, storyB) => (storyA.position < storyB.position ? -1 : 1))
@@ -143,7 +143,7 @@ export const DashboardStories: React.FC<PropsType> = ({ isLoading, type }) => {
                     {(filter === StoryStatus.DRAFT || filter === StoryStatus.INACTIVE) && (
                       <button
                         className={b('btn')}
-                        onClick={handlePublish(story.id, story.layerData.id)}
+                        onClick={handlePublish(story.id, story.layerData.layersGroupId)}
                       >
                         <Icon className={b('btn-icon').toString()} name="publish" />
                         {t('dashboard.stories.publish')}
@@ -153,7 +153,7 @@ export const DashboardStories: React.FC<PropsType> = ({ isLoading, type }) => {
                     {(filter === StoryStatus.ACTIVE || filter === StoryStatus.INACTIVE) && (
                       <button
                         className={b('btn')}
-                        onClick={handleUnpublish(story.id, story.layerData.id)}
+                        onClick={handleUnpublish(story.id, story.layerData.layersGroupId)}
                       >
                         <Icon className={b('btn-icon').toString()} name="archive" />
                         {t('dashboard.stories.removeToDraft')}

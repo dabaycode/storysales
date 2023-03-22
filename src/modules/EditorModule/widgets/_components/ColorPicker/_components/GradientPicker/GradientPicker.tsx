@@ -22,7 +22,9 @@ const GradientPicker: React.FC<Props> = (props) => {
     second: gradient[1],
     changed: false
   });
-  const selectedStoryId = useSelector((store: RootState) => store.stories.editor.selectedStoryId);
+  const selectedLayersGroupId = useSelector(
+    (store: RootState) => store.stories.editor.selectedLayersGroupId
+  );
 
   useEffect(() => {
     if (isOpen) {
@@ -32,7 +34,7 @@ const GradientPicker: React.FC<Props> = (props) => {
         changed: false
       });
     }
-  }, [isOpen, selectedStoryId]);
+  }, [isOpen, selectedLayersGroupId]);
 
   const handleChangeColor = useCallback(
     (colorParams) => {

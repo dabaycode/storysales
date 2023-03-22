@@ -14,12 +14,13 @@ import { getAlignHorizontalWidgets, getAlignVerticalWidgets, storiesSlice } from
 export const StoryGroupTools: React.FC = () => {
   const dispatch = useAppDispatch();
 
-  const selectedStoryId =
-    useSelector((store: RootState) => store.stories.editor.selectedStoryId) ?? '';
   const selectedLayersGroupId =
     useSelector((store: RootState) => store.stories.editor.selectedLayersGroupId) ?? '';
   const selectedStory = useSelector(
-    (store: RootState) => store.stories.stories[selectedLayersGroupId].layers[selectedStoryId]
+    (store: RootState) =>
+      store.stories.stories[selectedLayersGroupId].layers[
+      store.stories.stories[selectedLayersGroupId].activeLayerId
+      ]
   );
 
   const selectedWidgetIds = useSelector(

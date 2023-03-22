@@ -1,6 +1,6 @@
 import axios from 'axios';
 import { nanoid } from 'nanoid';
-import { GroupsType, Story } from '@features';
+import { GroupsType, LayerData, Story } from '@features';
 import { Auth } from '@utils';
 
 export const API = {
@@ -244,10 +244,12 @@ export const API = {
         background: 'null',
         position: story.position,
         statistic: {},
-        story_data: {} as any
+        story_data: {} as any,
+        layer_data: {} as LayerData
       };
 
       data.story_data = { ...story.storyData };
+      data.layer_data = { ...story.layerData };
 
       if (currentLocale) {
         if (story.type === 'new' && locales) {

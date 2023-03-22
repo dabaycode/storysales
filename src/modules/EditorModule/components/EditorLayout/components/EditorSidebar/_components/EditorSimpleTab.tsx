@@ -28,7 +28,12 @@ export const EditorSimpleTab = () => {
   const appSettings = useSelector((store: RootState) => store.appManager.settings);
   const recentFont = useSelector((store: RootState) => store.fonts.recentFont);
   const stories = useSelector((store: RootState) => store.stories.stories);
-  const selectedStoryId = useSelector((store: RootState) => store.stories.editor.selectedStoryId);
+  const selectedLayersGroupId = useSelector(
+    (store: RootState) => store.stories.editor.selectedLayersGroupId
+  );
+  const selectedStoryId = selectedLayersGroupId
+    ? stories[selectedLayersGroupId].activeLayerId
+    : null;
   const storiesArr = Object.values(stories).sort((storyA, storyB) =>
     storyA.position < storyB.position ? -1 : 1
   );

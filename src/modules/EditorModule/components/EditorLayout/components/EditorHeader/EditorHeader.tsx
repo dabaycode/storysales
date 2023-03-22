@@ -24,7 +24,12 @@ export const EditorHeader: React.FC = memo(() => {
   }>();
   const dispatch = useAppDispatch();
   const stories = useSelector((store: RootState) => store.stories.stories);
-  const selectedStoryId = useSelector((store: RootState) => store.stories.editor.selectedStoryId);
+  const selectedLayersGroupId = useSelector(
+    (store: RootState) => store.stories.editor.selectedLayersGroupId
+  );
+  const selectedStoryId = selectedLayersGroupId
+    ? stories[selectedLayersGroupId].activeLayerId
+    : null;
   const groups = useSelector((store: RootState) => store.groups.groups);
   const onboardings = useSelector((store: RootState) => store.onboardings.onboardings);
   const groupsList = type === GroupsType.GROUP ? groups : onboardings;

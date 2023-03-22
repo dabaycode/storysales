@@ -1,8 +1,8 @@
 import React from 'react';
 import block from 'bem-cn';
 import { SwitchGroup } from '@components';
-import './SettingsBox.scss';
 import { EditorModeToggle } from '../EditorModeToggle';
+import './SettingsBox.scss';
 
 const b = block('SettingsBox');
 
@@ -10,6 +10,7 @@ interface SettingsBoxGroupProps {
   title?: string | React.ReactChild;
   noPadding?: boolean;
   isGap?: boolean;
+  onAction?(): void;
 }
 
 interface CollapsibleGroupProps extends SettingsBoxGroupProps {
@@ -29,7 +30,24 @@ export class SettingsBox extends React.Component<{ withToggle?: boolean }> {
 
   static Group: React.FC<SettingsBoxGroupProps> = (props) => (
     <div className={b('group', { noPadding: props.noPadding })}>
-      {props.title && <div className={b('title')}>{props.title}</div>}
+      {props.title && (
+        <div className={b('titleContainer')}>
+          <span className={b('title')}>{props.title}</span>
+          {props.onAction && (
+            <button className={b('actionBtn')} onClick={props.onAction}>
+              <svg
+                fill="none"
+                height="7"
+                viewBox="0 0 7 7"
+                width="7"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path d="M0 3.5H7M3.5 7V0" stroke="white" />
+              </svg>
+            </button>
+          )}
+        </div>
+      )}
 
       <div className={b('groupContent', { gap: props.isGap })}>{props.children}</div>
     </div>
@@ -49,7 +67,10 @@ export class SettingsBox extends React.Component<{ withToggle?: boolean }> {
 
   static CollapsibleGroup: React.FC<CollapsibleGroupProps> = (props) => (
     <div className={b('group')}>
-      <div className={b('title')}>{props.title}</div>
+      <div className={b('titleContainer')}>
+        <span className={b('title')}>{props.title}</span>
+      </div>
+
       <div className={b('groupContent', { collapsed: props.isCollapse })}>{props.children}</div>
     </div>
   );

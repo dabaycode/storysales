@@ -25,6 +25,7 @@ export interface StoriesGroupSettings {
   isProhibitToClose?: boolean;
   addToStories?: boolean;
   scoreType?: ScoreType;
+  scoreResultStories?: string[];
 }
 
 export interface StoriesGroup extends StoriesGroupBase {

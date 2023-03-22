@@ -13,3 +13,5 @@ export * from './SettingsAnswers';
 export * from './SettingsFontSelector';
 export * from './SettingsCollapse';
 export * from './SettingsScoreAnswers';
+export * from './SettingsOpenSelect';
+export * from './SettingsLayerSelect';

@@ -1,7 +1,13 @@
 import React from 'react';
 import { useParams } from 'react-router-dom';
 import { useSelector } from 'react-redux';
-import { GroupsType, STORY_HEIGHT, STORY_HEIGHT_LARGE, STORY_WIDTH } from '@features';
+import {
+  GroupsType,
+  SettingsOpenSelect,
+  STORY_HEIGHT,
+  STORY_HEIGHT_LARGE,
+  STORY_WIDTH
+} from '@features';
 import { RootState, useAppDispatch } from '@store';
 import { ColorPicker, SettingsBox } from '@modules';
 import {
@@ -24,7 +30,7 @@ import { COLOR_DEFAULT } from '@modules/EditorModule/widgets/_components/ColorPi
 import block from 'bem-cn';
 import { BackgroundType } from '@storysdk/react';
 import { Icon, SwitchGroup } from '@components';
-import { getStoriesFlatterArr } from '@utils';
+import { getInitStoryParams, getStoriesFlatterArr } from '@utils';
 import { SettingsButton } from '../../editorSettings/components/SettingsButton/SettingsButton';
 import { SettingsSelect } from '../../editorSettings/components/SettingsSelect/SettingsSelect';
 import { ControlGroup } from '../../editorSettings/components/ControlGroup/ControlGroup';
@@ -41,13 +47,12 @@ export const StoryDesignTools: React.FC = () => {
   }>();
   const dispatch = useAppDispatch();
   const stories = useSelector((store: RootState) => store.stories.stories);
-  const selectedStoryId =
-    useSelector((store: RootState) => store.stories.editor.selectedStoryId) ?? '';
   const selectedLayersGroupId =
     useSelector((store: RootState) => store.stories.editor.selectedLayersGroupId) ?? '';
   const selectedLayerGroup = useSelector(
     (store: RootState) => store.stories.stories[selectedLayersGroupId]
   );
+  const selectedStoryId = selectedLayerGroup.activeLayerId;
   const selectedStory = selectedLayerGroup ? selectedLayerGroup.layers[selectedStoryId] : undefined;
 
   const onDefaultLocale = useIsDefaultLanguageChoosen();
@@ -147,9 +152,13 @@ export const StoryDesignTools: React.FC = () => {
         })
       );
       if (newStories[newStories.length - 1]) {
-        dispatch(storiesSlice.actions.setSelectedStoryId(newStories[newStories.length - 1].id));
+        dispatch(
+          storiesSlice.actions.setSelectedLayersGroupId(
+            newStories[newStories.length - 1].layerData.layersGroupId
+          )
+        );
       } else {
-        dispatch(storiesSlice.actions.setSelectedStoryId(null));
+        dispatch(storiesSlice.actions.setSelectedLayersGroupId(null));
       }
       dispatch(fetchSaveStories({ appId, groupId, stories: newStories, noNotification: true }));
     });
@@ -167,6 +176,13 @@ export const StoryDesignTools: React.FC = () => {
         groupId,
         story: {
           ...stories[selectedLayersGroupId].layers[selectedStoryId],
+          layerData: {
+            layersGroupId: nanoid(),
+            score: {
+              letter: 'A',
+              points: 0
+            }
+          },
           position: positionsValues[positionsValues.length - 1].value + 1
         }
       })
@@ -197,10 +213,30 @@ export const StoryDesignTools: React.FC = () => {
     );
   };
 
+  const layers = Object.values(selectedLayerGroup.layers).map((layer, index) => ({
+    value: layer.id,
+    title: `${t('editor.layer')} #${index + 1}`
+  }));
+
+  const handleAddLayer = () => {
+    dispatch(
+      fetchCreateStory({
+        appId,
+        groupId,
+        story: getInitStoryParams(
+          stories[selectedLayersGroupId].layers[selectedStoryId].position - 1,
+          stories[selectedLayersGroupId].layers[selectedStoryId].layerData
+        )
+      })
+    );
+  };
+  const handleChangeLayer = (id: string) => {
+    dispatch(storiesSlice.actions.setActiveLayerId(id));
+  };
+
   return (
     <SettingsBox withToggle>
       <SettingsBox.Title>{t('editor.storySettings')}</SettingsBox.Title>
-
       <SettingsBox.Group title={t('editor.storySize')}>
         <ControlGroup isLocked>
           <SettingsInput disabled postfix="px" prefix="W" type="number" value={STORY_WIDTH} />
@@ -216,6 +252,13 @@ export const StoryDesignTools: React.FC = () => {
             }
           />
         </ControlGroup>
+      </SettingsBox.Group>
+      <SettingsBox.Group title={t('editor.layers')} onAction={handleAddLayer}>
+        <SettingsOpenSelect
+          options={layers}
+          value={selectedLayerGroup.activeLayerId}
+          onChange={handleChangeLayer}
+        />
       </SettingsBox.Group>
       <SettingsBox.Group title={t('editor.storyPosition')}>
         <SettingsSelect

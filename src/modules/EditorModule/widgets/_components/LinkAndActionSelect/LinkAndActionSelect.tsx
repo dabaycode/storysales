@@ -42,7 +42,12 @@ export const LinkAndActionSelect: React.FC<LinkAndActionSelectProps> = ({
 
   const stories = useSelector((store: RootState) => store.stories.stories);
   const activeStories = getActiveStories(stories);
-  const selectedStoryId = useSelector((store: RootState) => store.stories.editor.selectedStoryId);
+  const selectedLayersGroupId = useSelector(
+    (store: RootState) => store.stories.editor.selectedLayersGroupId
+  );
+  const selectedStoryId = selectedLayersGroupId
+    ? stories[selectedLayersGroupId].activeLayerId
+    : null;
 
   const [currentValue, setCurrentValue] = useState<ValueType | null>(null);
   const currentValueDebounced = useDebounce(currentValue);

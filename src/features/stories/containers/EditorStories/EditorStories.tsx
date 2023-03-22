@@ -52,13 +52,16 @@ export const EditorStories: React.FC = () => {
   const selectedWidgetIds = useSelector(
     (store: RootState) => store.stories.editor.selectedWidgetIds
   );
-  const selectedStoryId = useSelector((store: RootState) => store.stories.editor.selectedStoryId);
   const selectedLayersGroupId = useSelector(
-    (store: RootState) => store.stories.editor.selectedStoryId
+    (store: RootState) => store.stories.editor.selectedLayersGroupId
   );
   const currentLocale = useSelector((store: RootState) => store.appManager.currentLocale) ?? 'en';
   const editorMode = useSelector((store: RootState) => store.stories.editor.editorMode);
   const onDefaultLocale = useIsDefaultLanguageChoosen();
+
+  const selectedStoryId = selectedLayersGroupId
+    ? stories[selectedLayersGroupId].activeLayerId
+    : null;
 
   const [isBlockFetchStories, setIsBlockFetchStories] = useState(!!Object.values(stories).length);
 
@@ -165,8 +168,7 @@ export const EditorStories: React.FC = () => {
 
   const handleToggleStory = useCallback(
     (story: Story) => () => {
-      dispatch(storiesSlice.actions.setSelectedStoryId(story.id));
-      dispatch(storiesSlice.actions.setSelectedLayersGroupId(story.layerData.id));
+      dispatch(storiesSlice.actions.setSelectedLayersGroupId(story.layerData.layersGroupId));
       dispatch(storiesSlice.actions.setSelectedStoryWidgetIds([]));
     },
     []

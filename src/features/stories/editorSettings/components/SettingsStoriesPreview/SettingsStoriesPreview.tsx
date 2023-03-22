@@ -10,6 +10,7 @@ const b = block('SettingsStoriesPreview');
 
 interface SettingsStoriesPreviewProps {
   stories: Story[];
+  currentStoryId?: string;
   onClick(storyId: string): void;
   onCreateStory(): void;
 }
@@ -18,6 +19,7 @@ const CARD_WIDTH = 43;
 
 export const SettingsStoriesPreview: React.FC<SettingsStoriesPreviewProps> = ({
   stories,
+  currentStoryId,
   onClick,
   onCreateStory
 }) => {
@@ -27,7 +29,13 @@ export const SettingsStoriesPreview: React.FC<SettingsStoriesPreviewProps> = ({
     <div className={b('stories')}>
       <ScrollContainer className={b('storiesContainer').toString()}>
         {stories.map((story) => (
-          <div className={b('card')} key={`preview-${story.id}`} onClick={() => onClick(story.id)}>
+          <div
+            className={b('card', {
+              current: currentStoryId === story.id
+            })}
+            key={`preview-${story.id}`}
+            onClick={() => onClick(story.id)}
+          >
             <StoryPreview className={b('story')} scaleIndex={scaleIndex} story={story} />
           </div>
         ))}

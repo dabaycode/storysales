@@ -103,6 +103,7 @@ export const fetchCreateGroup = createAsyncThunk(
           startDate: data.data.start_time,
           endDate: data.data.end_time,
           type: data.data.type,
+          settings: data.data.settings,
           active: false,
           groupData: {
             title: data.data.title,
@@ -170,6 +171,7 @@ export const fetchChangeGroupPublishStatus = createAsyncThunk(
             endDate: data.data.end_time,
             active: data.data.active,
             type: data.data.type,
+            settings: data.data.settings,
             groupData: {
               title: data.data.title,
               image: data.data.image_url
