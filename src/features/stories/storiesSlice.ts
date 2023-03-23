@@ -132,7 +132,7 @@ export const storiesSlice = createSlice({
         state.stories[action.payload.layerData.layersGroupId] = {
           id: action.payload.layerData.layersGroupId,
           activeLayerId: action.payload.id,
-          position: 1,
+          position: action.payload.position,
           layers: {
             [action.payload.id]: action.payload
           }
@@ -183,9 +183,11 @@ export const storiesSlice = createSlice({
       if (selectedLayersGroupId && selectedStoryId) {
         const stories = getStoriesFlatterArr(state.stories);
 
-        const duplicatedPositionLayer = stories.find(({ position }) => position === payload);
+        const duplicatedPositionLayers = stories.filter(({ position }) => position === payload);
 
-        if (duplicatedPositionLayer) {
+        duplicatedPositionLayers.forEach((duplicatedPositionLayer) => {
+          state.stories[duplicatedPositionLayer.layerData.layersGroupId].position =
+            state.stories[selectedLayersGroupId].layers[selectedStoryId].position;
           state.stories[duplicatedPositionLayer.layerData.layersGroupId].layers[
             duplicatedPositionLayer.id
           ].position = state.stories[selectedLayersGroupId].layers[selectedStoryId].position;
@@ -194,14 +196,29 @@ export const storiesSlice = createSlice({
             ...state.editor.changedObjects,
             {
               id: nanoid(),
-              layersGroupId: selectedLayersGroupId,
+              layersGroupId: duplicatedPositionLayer.layerData.layersGroupId,
               storyId: duplicatedPositionLayer.id,
               saveStatus: SaveStatus.NOT_SAVED
             }
           ];
-        }
+        });
 
-        state.stories[selectedLayersGroupId].layers[selectedStoryId].position = payload;
+        for (const layerId in state.stories[selectedLayersGroupId].layers) {
+          if (state.stories[selectedLayersGroupId].layers[layerId]) {
+            state.stories[selectedLayersGroupId].position = payload;
+            state.stories[selectedLayersGroupId].layers[layerId].position = payload;
+
+            state.editor.changedObjects = [
+              ...state.editor.changedObjects,
+              {
+                id: nanoid(),
+                layersGroupId: selectedLayersGroupId,
+                storyId: layerId,
+                saveStatus: SaveStatus.NOT_SAVED
+              }
+            ];
+          }
+        }
       }
     },
     setVisibility(

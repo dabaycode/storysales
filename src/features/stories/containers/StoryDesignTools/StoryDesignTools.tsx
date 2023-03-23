@@ -30,7 +30,7 @@ import { COLOR_DEFAULT } from '@modules/EditorModule/widgets/_components/ColorPi
 import block from 'bem-cn';
 import { BackgroundType } from '@storysdk/react';
 import { Icon, SwitchGroup } from '@components';
-import { getInitStoryParams, getStoriesFlatterArr } from '@utils';
+import { getActiveStoriesFlatterArr, getInitStoryParams, getStoriesFlatterArr } from '@utils';
 import { SettingsButton } from '../../editorSettings/components/SettingsButton/SettingsButton';
 import { SettingsSelect } from '../../editorSettings/components/SettingsSelect/SettingsSelect';
 import { ControlGroup } from '../../editorSettings/components/ControlGroup/ControlGroup';
@@ -61,7 +61,7 @@ export const StoryDesignTools: React.FC = () => {
   const isPublished =
     app.currentLocale && selectedStory?.storyData[app.currentLocale].status === StoryStatus.ACTIVE;
 
-  const positionsValues = getStoriesFlatterArr(stories).map(({ id }: Story, index) => ({
+  const positionsValues = getActiveStoriesFlatterArr(stories).map((_, index) => ({
     value: index + 1,
     title: `#${index + 1}`
   }));
@@ -122,7 +122,7 @@ export const StoryDesignTools: React.FC = () => {
     );
   };
 
-  const handleRemoveStory = () => {
+  const handleRemoveLayersGroup = () => {
     dispatch(
       fetchRemoveStory({
         appId,
@@ -300,7 +300,7 @@ export const StoryDesignTools: React.FC = () => {
 
         <SettingsBox.Field>
           {onDefaultLocale ? (
-            <SettingsButton icon={<Icon name="delete" />} onClick={handleRemoveStory}>
+            <SettingsButton icon={<Icon name="delete" />} onClick={handleRemoveLayersGroup}>
               {t('editor.delete')}
             </SettingsButton>
           ) : (

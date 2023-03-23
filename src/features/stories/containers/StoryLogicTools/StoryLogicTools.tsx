@@ -40,26 +40,25 @@ export const StoryLogicTools: React.FC = () => {
   const storiesArr = Object.values(stories).sort((storyA, storyB) =>
     storyA.position < storyB.position ? -1 : 1
   );
-  const activeStories = storiesArr.map((story) => story.layers[story.activeLayerId]);
   const groups = useSelector((store: RootState) => store.groups.groups);
   const onboardings = useSelector((store: RootState) => store.onboardings.onboardings);
   const groupList = type === GroupsType.GROUP ? groups : onboardings;
   const currentGroup = groupList.find((group) => group.id === groupId);
 
-  const defaultChoosenStoies = currentGroup?.settings?.scoreResultStories
-    ? storiesArr.filter((layersGroup) => {
-      const layers = Object.values(layersGroup.layers);
-      return layers.some((layer) =>
-        currentGroup?.settings?.scoreResultStories?.includes(layer.id)
-      );
-    })
-    : null;
+  const [selectedLayerId, setSelectedLayerId] = useState<string | null>(null);
+  const [selectedLayersGroupId, setSelectedLayersGroupId] = useState<string | null>(
+    currentGroup?.settings?.scoreResultLayersGroupId ?? null
+  );
+  const [scoreType, setScoreType] = useState<ScoreType>(
+    currentGroup?.settings?.scoreType ?? ScoreType.NUMBERS
+  );
 
-  let defaultChoosenStory = null;
-
-  if (defaultChoosenStoies && defaultChoosenStoies.length > 0) {
-    defaultChoosenStory = defaultChoosenStoies[0].activeLayerId;
-  }
+  const activeStories = storiesArr.map((story) => {
+    if (selectedLayerId && story.layers[selectedLayerId]) {
+      return story.layers[selectedLayerId];
+    }
+    return story.layers[story.activeLayerId];
+  });
 
   const handleCreateStory = () => {
     dispatch(
@@ -91,15 +90,6 @@ export const StoryLogicTools: React.FC = () => {
 
   const { t } = useTranslation();
 
-  const [selectedStoryId, setSelectedStoryId] = useState<string | null>(defaultChoosenStory);
-
-  const [scoreType, setScoreType] = useState<ScoreType>(
-    currentGroup?.settings?.scoreType ?? ScoreType.NUMBERS
-  );
-
-  const [selectedLayerIds, setSelectedLayerIds] = useState<string[]>(
-    currentGroup?.settings?.scoreResultStories ?? []
-  );
   const storyWidgets = Object.values(interactiveWidgets) as LayerWidgetObjectType[][];
 
   const calculatePoints = (widgets: LayerWidgetObjectType[]): number =>
@@ -118,8 +108,7 @@ export const StoryLogicTools: React.FC = () => {
     if (
       currentGroup &&
       (currentGroup.settings?.scoreType !== scoreType ||
-        JSON.stringify(currentGroup.settings?.scoreResultStories) !==
-        JSON.stringify(selectedLayerIds))
+        currentGroup.settings?.scoreResultLayersGroupId !== selectedLayersGroupId)
     ) {
       const params = {
         appId,
@@ -132,7 +121,7 @@ export const StoryLogicTools: React.FC = () => {
         settings: {
           ...currentGroup.settings,
           scoreType,
-          scoreResultStories: selectedLayerIds
+          scoreResultLayersGroupId: selectedLayersGroupId
         }
       };
       if (type === GroupsType.ONBOARDING) {
@@ -141,16 +130,18 @@ export const StoryLogicTools: React.FC = () => {
         dispatch(fetchUpdateGroup(params));
       }
     }
-  }, [type, scoreType, selectedLayerIds]);
+  }, [type, scoreType, selectedLayersGroupId]);
 
-  const handleStoryChoose = (id: string) => {
-    setSelectedStoryId(id);
-    setSelectedLayerIds([]);
+  const handleChooseLayersGroupId = (id: string) => {
+    const layersGroupId =
+      activeStories.find((story) => story.id === id)?.layerData.layersGroupId ?? null;
+    setSelectedLayersGroupId(layersGroupId);
+    setSelectedLayerId(null);
   };
-
-  const layersGroupId = activeStories.find((story) => story.id === selectedStoryId)?.layerData
-    .layersGroupId;
-  const layers = layersGroupId ? stories[layersGroupId].layers : {};
+  const layers =
+    selectedLayersGroupId && stories[selectedLayersGroupId]
+      ? stories[selectedLayersGroupId].layers
+      : {};
   const layersToSelect = Object.values(layers).map((layer, index) => ({
     title: `${t('editor.layer')} #${index + 1}`,
     value: layer.id,
@@ -158,35 +149,35 @@ export const StoryLogicTools: React.FC = () => {
   }));
 
   const handleChangeLayerScore = (layerId: string, value: string) => {
-    if (!layersGroupId) {
+    if (!selectedLayersGroupId) {
       return;
     }
 
     const storyChanged = {
-      ...stories[layersGroupId].layers[layerId],
+      ...stories[selectedLayersGroupId].layers[layerId],
       layerData: {
-        ...stories[layersGroupId].layers[layerId].layerData,
+        ...stories[selectedLayersGroupId].layers[layerId].layerData,
         score: {
           letter:
             scoreType === ScoreType.LETTERS
               ? value
-              : stories[layersGroupId].layers[layerId].layerData.score.letter,
+              : stories[selectedLayersGroupId].layers[layerId].layerData.score.letter,
           points:
             scoreType === ScoreType.NUMBERS
               ? +value
-              : stories[layersGroupId].layers[layerId].layerData.score.points
+              : stories[selectedLayersGroupId].layers[layerId].layerData.score.points
         }
       }
     };
     dispatch(storiesSlice.actions.updateStory(storyChanged));
   };
-  const handleChangeLayers = (layerId: string) => {
-    if (selectedLayerIds?.includes(layerId)) {
-      setSelectedLayerIds(selectedLayerIds.filter((id) => id !== layerId));
-    } else {
-      setSelectedLayerIds([...(selectedLayerIds ?? []), layerId]);
-    }
+  const handleChangeLayer = (layerId: string) => {
+    setSelectedLayerId(layerId);
   };
+
+  const selectedStory = activeStories.find(
+    (story) => story.layerData.layersGroupId === selectedLayersGroupId
+  );
 
   return (
     <SettingsBox withToggle>
@@ -233,20 +224,20 @@ export const StoryLogicTools: React.FC = () => {
           <SettingsBox.Title>{t('editor.logic.showResult')}</SettingsBox.Title>
           <SettingsBox.Group title={t('editor.logic.chooseStory')}>
             <SettingsStoriesPreview
-              currentStoryId={selectedStoryId || undefined}
+              currentStoryId={selectedStory?.id}
               stories={activeStories}
-              onClick={handleStoryChoose}
+              onClick={handleChooseLayersGroupId}
               onCreateStory={handleCreateStory}
             />
           </SettingsBox.Group>
 
-          {selectedStoryId && (
+          {selectedLayersGroupId && (
             <SettingsBox.Group>
               <SettingsLayerSelect
-                currentLayerIds={selectedLayerIds ?? []}
+                currentLayerId={selectedLayerId || undefined}
                 layers={layersToSelect}
                 type={scoreType}
-                onChangeLayer={handleChangeLayers}
+                onChangeLayer={handleChangeLayer}
                 onChangeScore={handleChangeLayerScore}
               />
             </SettingsBox.Group>

@@ -16,7 +16,7 @@ interface SettingsLayerSelectPropsType {
     };
   }>;
   type: ScoreType;
-  currentLayerIds: string[];
+  currentLayerId?: string;
   onChangeLayer(id: string): void;
   onChangeScore(id: string, value: string): void;
 }
@@ -24,7 +24,7 @@ interface SettingsLayerSelectPropsType {
 export const SettingsLayerSelect: React.FC<SettingsLayerSelectPropsType> = ({
   layers,
   type,
-  currentLayerIds,
+  currentLayerId,
   onChangeLayer,
   onChangeScore
 }) => {
@@ -56,7 +56,7 @@ export const SettingsLayerSelect: React.FC<SettingsLayerSelectPropsType> = ({
       <div className={b('layers')}>
         {layers.map((layer) => (
           <div
-            className={b('layerItem', { current: currentLayerIds.includes(layer.value) })}
+            className={b('layerItem', { current: currentLayerId === layer.value })}
             key={`layer-${layer.value}`}
           >
             <span className={b('layerTitle')} onClick={() => onChangeLayer(layer.value)}>
