@@ -45,7 +45,6 @@ export const FreshDatepicker = ({
 }: PropsType) => {
   const datepickerRef = useRef<HTMLInputElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
-  const selectRef = useRef<HTMLDivElement>(null);
 
   const { ref, isVisible, setIsVisible } = useVisible(false);
 
@@ -94,7 +93,7 @@ export const FreshDatepicker = ({
 
   const handleOutsideClick = useCallback(
     ({ target }: any) => {
-      if (selectRef.current && !selectRef.current.contains(target)) {
+      if (datepickerRef.current && !datepickerRef.current.contains(target)) {
         setIsVisible(false);
       }
     },

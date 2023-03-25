@@ -4,7 +4,7 @@ import { useSelector } from 'react-redux';
 import { RootState, useAppDispatch } from '@store';
 import { useTranslation } from 'react-i18next';
 import { FilterControlGroup } from '@components';
-import { getStoriesFlatterArr } from '@utils';
+import { getActiveStoriesFlatterArr } from '@utils';
 
 type StoriesFilterProps = {
   type: GroupsType;
@@ -33,7 +33,7 @@ export const StoriesFilter: React.FC<StoriesFilterProps> = ({ className, type })
     };
 
     if (app.currentLocale && stories.status === 'loaded') {
-      const storiesArray = getStoriesFlatterArr(stories.stories);
+      const storiesArray = getActiveStoriesFlatterArr(stories.stories);
 
       storiesArray.forEach((story) => {
         if (app.currentLocale && story.storyData[app.currentLocale]) {

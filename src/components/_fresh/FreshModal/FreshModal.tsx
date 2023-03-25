@@ -5,7 +5,7 @@ import './FreshModal.scss';
 
 const b = block('FreshModal');
 
-interface Props {
+interface FreshModalProps {
   isOpen: boolean;
   position?: 'left' | 'center' | 'right';
   onClose(): void;
@@ -20,7 +20,7 @@ export const FreshModalTitle: React.FC<{ centered?: true }> = (props) => {
   return <div className={b('title', { centered })}>{children}</div>;
 };
 
-export const FreshModal: React.FC<Props> = (props) => {
+export const FreshModal: React.FC<FreshModalProps> = (props) => {
   const {
     isOpen,
     onClose,
@@ -35,7 +35,7 @@ export const FreshModal: React.FC<Props> = (props) => {
 
   const handleOutsideClick = useCallback(
     ({ target }: any) => {
-      if (modalRef.current && !modalRef.current.contains(target)) {
+      if (isOpen && modalRef.current && !modalRef.current.contains(target)) {
         onClose();
       }
     },

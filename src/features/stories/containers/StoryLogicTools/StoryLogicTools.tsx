@@ -65,7 +65,7 @@ export const StoryLogicTools: React.FC = () => {
       fetchCreateStory({
         appId,
         groupId,
-        story: getInitStoryParams(Object.keys(stories).length)
+        story: getInitStoryParams()
       })
     );
   };

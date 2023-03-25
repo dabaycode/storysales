@@ -5,7 +5,7 @@ import { BackgroundType, getTextWidgetLayout } from '@modules';
 import { RootState } from '@store';
 import { nanoid } from 'nanoid';
 import { WidgetObjectType, WidgetsTypes } from '@storysdk/react';
-import { getStoriesFlatterArr } from '@utils';
+import { asyncForEach, getStoriesFlatterArr } from '@utils';
 import i18n from '../../i18n/i18n';
 import {
   StoriesState,
@@ -146,8 +146,47 @@ export const storiesSlice = createSlice({
     },
     removeStory(state, action: PayloadAction<{ layersGroupId: string; storyId: string }>) {
       if (Object.keys(state.stories[action.payload.layersGroupId].layers).length === 1) {
-        state.editor.selectedLayersGroupId = null;
+        let lastPosition = 0;
+        let prevLayerIndex = 0;
+        const storiesSorted = Object.values(state.stories).sort((a, b) => a.position - b.position);
+
+        storiesSorted.forEach((layersGroup, index) => {
+          if (layersGroup.id === action.payload.layersGroupId) {
+            prevLayerIndex = index - 1;
+          }
+          if (layersGroup.position > lastPosition) {
+            lastPosition = layersGroup.position;
+          }
+        });
+
+        const isLastPosition =
+          state.stories[action.payload.layersGroupId].position === lastPosition;
+
+        state.editor.selectedLayersGroupId =
+          prevLayerIndex > -1 ? storiesSorted[prevLayerIndex].id : null;
         delete state.stories[action.payload.layersGroupId];
+
+        if (!isLastPosition) {
+          Object.values(state.stories)
+            .sort((a, b) => a.position - b.position)
+            .forEach((layersGroup, index) => {
+              state.stories[layersGroup.id].position = index + 1;
+
+              Object.values(state.stories[layersGroup.id].layers).forEach((layer) => {
+                state.stories[layersGroup.id].layers[layer.id].position = index + 1;
+
+                state.editor.changedObjects = [
+                  ...state.editor.changedObjects,
+                  {
+                    id: nanoid(),
+                    layersGroupId: layersGroup.id,
+                    storyId: layer.id,
+                    saveStatus: SaveStatus.NOT_SAVED
+                  }
+                ];
+              });
+            });
+        }
       } else {
         const layersGroups = state.stories[action.payload.layersGroupId];
 
@@ -578,20 +617,22 @@ const convertFromRaw = (raw: any, currentLocale: string, type: Story['type']): S
 const getStoriesByLayers = (stories: Story[]): StoryLayers => {
   const storiesByLayers: StoryLayers = {};
 
-  stories.forEach((item: Story) => {
-    if (item.layerData) {
-      if (!storiesByLayers[item.layerData.layersGroupId]) {
-        storiesByLayers[item.layerData.layersGroupId] = {
-          id: item.layerData.layersGroupId,
-          activeLayerId: item.id,
-          layers: { [item.id]: item },
-          position: item.position
-        };
-      } else if (storiesByLayers[item.layerData.layersGroupId]?.layers) {
-        storiesByLayers[item.layerData.layersGroupId].layers[item.id] = item;
+  stories
+    .sort((layerA, layerB) => layerA.layerData.positionInGroup - layerB.layerData.positionInGroup)
+    .forEach((item: Story) => {
+      if (item.layerData) {
+        if (!storiesByLayers[item.layerData.layersGroupId]) {
+          storiesByLayers[item.layerData.layersGroupId] = {
+            id: item.layerData.layersGroupId,
+            activeLayerId: item.id,
+            layers: { [item.id]: item },
+            position: item.position
+          };
+        } else if (storiesByLayers[item.layerData.layersGroupId]?.layers) {
+          storiesByLayers[item.layerData.layersGroupId].layers[item.id] = item;
+        }
       }
-    }
-  });
+    });
 
   return storiesByLayers;
 };
@@ -616,49 +657,6 @@ export const fetchGetStories = createAsyncThunk(
     }
   }
 );
-
-// export const fetchUpdateStoryLayerData = createAsyncThunk<
-//   void,
-//   {
-//     appId: string;
-//     groupId: string;
-//     storyId: string;
-//     layersGroupId: string;
-//     layerData: Story['layerData'];
-//   },
-//   { state: RootState }
-// >('stories/fetchUpdateStoryLayerData', async (params, { dispatch, getState }) => {
-//   const { stories } = getState();
-
-//   const story = stories.stories[params.layersGroupId].layers[params.storyId];
-//   const storyData = {
-//     ...story,
-//     layerData: params.layerData
-//   };
-
-//   const { data } = await API.stories.update({
-//     appId: params.appId,
-//     groupId: params.groupId,
-//     story: storyData
-//   });
-
-//   if (data.data && !data.error) {
-//     dispatch(
-//       storiesSlice.actions.setLayerData({
-//         id: params.storyId,
-//         layersGroupId: params.layersGroupId,
-//         layerData: data.data.layer_data
-//       })
-//     );
-//   } else {
-//     dispatch(
-//       informSlice.actions.addMessage({
-//         type: 'error',
-//         text: i18n.t('notification.files.uploadeError')
-//       })
-//     );
-//   }
-// });
 
 export const fetchUpdateStoryBackground = createAsyncThunk(
   'stories/fetchUpdateStoryBackground',
@@ -821,7 +819,10 @@ export const fetchUpdateStoryWidgetBackground = createAsyncThunk(
 
 export const fetchCreateStory = createAsyncThunk(
   'stories/fetchCreateStory',
-  async (params: { appId: string; groupId: string; story?: Story }, { dispatch, getState }) => {
+  async (
+    params: { appId: string; groupId: string; story?: Story; isEditor?: boolean },
+    { dispatch, getState }
+  ) => {
     dispatch(storiesSlice.actions.setCreatingStatus('creating'));
 
     const state = getState() as any;
@@ -836,7 +837,11 @@ export const fetchCreateStory = createAsyncThunk(
     ).data;
 
     if (data && !error) {
-      dispatch(storiesSlice.actions.addStory(convertFromRaw(data, currentLocale, 'new')));
+      const story = convertFromRaw(data, currentLocale, 'new');
+      dispatch(storiesSlice.actions.addStory(story));
+      if (params.isEditor) {
+        dispatch(storiesSlice.actions.setSelectedLayersGroupId(story.layerData.layersGroupId));
+      }
     }
   }
 );
@@ -899,6 +904,159 @@ export const fetchRemoveStory = createAsyncThunk(
     }
   }
 );
+
+export const fetchRemoveLayersGroup = createAsyncThunk(
+  'stories/fetchRemoveLayersGroup',
+  async (
+    params: {
+      appId: string;
+      groupId: string;
+      layersGroupId: string;
+    },
+    { dispatch, getState }
+  ) => {
+    const state = getState() as any;
+    const layers = Object.values(state.stories.stories[params.layersGroupId].layers);
+    let isRemoved = false;
+    const removedStories: string[] = [];
+
+    await asyncForEach(layers, async (layer: Story) => {
+      const { data, error } = await (await API.stories.remove({ ...params, storyId: layer.id }))
+        .data;
+
+      if (data === 'ok' && !error) {
+        isRemoved = true;
+
+        removedStories.push(layer.id);
+
+        // @ts-ignore
+        if (layer.background.fileId) {
+          // @ts-ignore
+          API.storage.remove({ fileId: layer.background.fileId });
+        }
+
+        if (layer.widgets.length) {
+          layer.widgets.forEach((widget) => {
+            // @ts-ignore
+            if (widget.content.params.fillColor && widget.content.params.fillColor.fileId) {
+              API.storage.remove({
+                // @ts-ignore
+                fileId: widget.content.params.fillColor.fileId
+              });
+            }
+          });
+        }
+      }
+    });
+
+    if (isRemoved) {
+      removedStories.forEach((storyId) => {
+        dispatch(
+          storiesSlice.actions.removeStory({
+            layersGroupId: params.layersGroupId,
+            storyId
+          })
+        );
+      });
+
+      dispatch(
+        informSlice.actions.addMessage({
+          type: 'success',
+          text: i18n.t('notification.stories.removed')
+        })
+      );
+    } else {
+      dispatch(
+        informSlice.actions.addMessage({
+          type: 'error',
+          text: i18n.t('notification.stories.removeError')
+        })
+      );
+    }
+  }
+);
+
+export const fetchUpdateLayersGroupStatus = createAsyncThunk<
+  void,
+  { appId: string; groupId: string; layersGroupId: string; status: StoryStatus },
+  { state: RootState }
+>('stories/fetchUpdateLayersGroupStatus', async (params, { dispatch, getState }) => {
+  const { stories, appManager } = getState();
+
+  const currentLocale = appManager.currentLocale || appManager.appLocalization.default;
+
+  const layers = Object.values(stories.stories[params.layersGroupId].layers);
+
+  let isSuccessful = false;
+
+  await asyncForEach(layers, async (story: Story) => {
+    const storyData = {
+      ...story,
+      storyData: {
+        ...story.storyData,
+        [currentLocale]: {
+          ...story.storyData[currentLocale],
+          status: params.status
+        }
+      }
+    };
+
+    const { data } = await API.stories.update({
+      ...params,
+      story: storyData
+    });
+
+    if (data.data && !data.error) {
+      isSuccessful = true;
+      dispatch(
+        storiesSlice.actions.setStatus({
+          id: story.id,
+          layersGroupId: story.layerData.layersGroupId,
+          status: params.status,
+          currentLocale
+        })
+      );
+    }
+  });
+
+  if (isSuccessful) {
+    switch (params.status) {
+      case StoryStatus.ACTIVE:
+        dispatch(
+          informSlice.actions.addMessage({
+            type: 'success',
+            text: i18n.t('notification.stories.published')
+          })
+        );
+
+        break;
+      case StoryStatus.DRAFT:
+        dispatch(
+          informSlice.actions.addMessage({
+            type: 'success',
+            text: i18n.t('notification.stories.drafted')
+          })
+        );
+        break;
+
+      case StoryStatus.INACTIVE:
+        dispatch(
+          informSlice.actions.addMessage({
+            type: 'success',
+            text: i18n.t('notification.stories.archived')
+          })
+        );
+        break;
+    }
+  } else {
+    dispatch(
+      informSlice.actions.addMessage({
+        type: 'error',
+        text: i18n.t('notification.stories.updateError')
+      })
+    );
+  }
+});
 
 export const fetchUpdateStoryStatus = createAsyncThunk<
   void,

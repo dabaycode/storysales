@@ -69,7 +69,7 @@ export const LinkAndActionSelect: React.FC<LinkAndActionSelectProps> = ({
       fetchCreateStory({
         appId,
         groupId,
-        story: getInitStoryParams(Object.values(stories).length)
+        story: getInitStoryParams()
       })
     );
   };

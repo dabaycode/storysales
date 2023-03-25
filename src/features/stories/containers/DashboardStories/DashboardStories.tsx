@@ -12,10 +12,15 @@ import { useIsDefaultLanguageChoosen } from '@features/stories/hooks';
 import { useGroupPublish } from '@features/groups/hooks';
 import { GroupsType } from '@features/groups';
 import { StoryCardMessage, StoryPreview } from '@features/stories/components';
+import { nanoid } from 'nanoid';
 import { Icon } from '@components';
-import { getActiveStoriesFlatterArr, getStoriesFlatterArr } from '@utils';
+import { getActiveStoriesFlatterArr } from '@utils';
 import AddStory from '../AddStory/AddStory';
-import { fetchCreateStory, fetchRemoveStory, fetchUpdateStoryStatus } from '../../storiesSlice';
+import {
+  fetchCreateStory,
+  fetchRemoveLayersGroup,
+  fetchUpdateLayersGroupStatus
+} from '../../storiesSlice';
 import { StoryRenderingFallback } from '../../components/StoryRenderingFallback/StoryRenderingFallback';
 import './DashboardStories.scss';
 
@@ -42,50 +47,67 @@ export const DashboardStories: React.FC<PropsType> = ({ isLoading, type }) => {
   const stories = useSelector((store: RootState) => store.stories.stories);
   const filter = useSelector((state: RootState) => state.stories.filter);
   const onDefaultLocale = useIsDefaultLanguageChoosen();
-  const storiesArray = getStoriesFlatterArr(stories);
 
-  const positionsValues = storiesArray.map((story: Story, index) => ({
-    value: index + 1,
-    title: `#${index + 1}`
-  }));
+  let lastLayersGroupPosition = 0;
+
+  Object.values(stories).forEach((story) => {
+    if (story.position > lastLayersGroupPosition) {
+      lastLayersGroupPosition = story.position;
+    }
+  });
 
   const { t } = useTranslation();
 
-  const handleRemove = (story: Story) => () => {
+  const handleRemove = (layersGroupId: string) => () => {
     dispatch(
-      fetchRemoveStory({
+      fetchRemoveLayersGroup({
         appId,
         groupId,
-        storyId: story.id,
-        layersGroupId: story.layerData.layersGroupId,
-        story
+        layersGroupId
       })
     );
   };
 
-  const handlePublish = (storyId: string, layersGroupId: string) => () => {
+  const handlePublish = (layersGroupId: string) => () => {
     dispatch(
-      fetchUpdateStoryStatus({ appId, groupId, storyId, layersGroupId, status: StoryStatus.ACTIVE })
+      fetchUpdateLayersGroupStatus({ appId, groupId, layersGroupId, status: StoryStatus.ACTIVE })
     );
   };
 
-  const handleUnpublish = (storyId: string, layersGroupId: string) => () => {
+  const handleUnpublish = (layersGroupId: string) => () => {
     dispatch(
-      fetchUpdateStoryStatus({ appId, groupId, storyId, layersGroupId, status: StoryStatus.DRAFT })
+      fetchUpdateLayersGroupStatus({ appId, groupId, layersGroupId, status: StoryStatus.DRAFT })
     );
   };
 
-  const handleCopyStory = (story: Story) => () => {
-    dispatch(
-      fetchCreateStory({
-        appId,
-        groupId,
-        story: {
-          ...story,
-          position: positionsValues[positionsValues.length - 1].value + 1
-        }
-      })
-    );
+  const handleCopyLayersGroup = (story: Story) => {
+    const layerData = {
+      layersGroupId: nanoid(),
+      score: {
+        letter: 'A',
+        points: 0
+      }
+    };
+
+    for (const layerId in stories[story.layerData.layersGroupId].layers) {
+      if (stories[story.layerData.layersGroupId].layers[layerId]) {
+        dispatch(
+          fetchCreateStory({
+            appId,
+            groupId,
+            story: {
+              ...stories[story.layerData.layersGroupId].layers[layerId],
+              layerData: {
+                ...layerData,
+                positionInGroup:
+                  stories[story.layerData.layersGroupId].layers[layerId].layerData.positionInGroup
+              },
+              position: lastLayersGroupPosition + 1
+            }
+          })
+        );
+      }
+    }
   };
 
   if (isLoading) {
@@ -143,7 +165,7 @@ export const DashboardStories: React.FC<PropsType> = ({ isLoading, type }) => {
                     {(filter === StoryStatus.DRAFT || filter === StoryStatus.INACTIVE) && (
                       <button
                         className={b('btn')}
-                        onClick={handlePublish(story.id, story.layerData.layersGroupId)}
+                        onClick={handlePublish(story.layerData.layersGroupId)}
                       >
                         <Icon className={b('btn-icon').toString()} name="publish" />
                         {t('dashboard.stories.publish')}
@@ -153,7 +175,7 @@ export const DashboardStories: React.FC<PropsType> = ({ isLoading, type }) => {
                     {(filter === StoryStatus.ACTIVE || filter === StoryStatus.INACTIVE) && (
                       <button
                         className={b('btn')}
-                        onClick={handleUnpublish(story.id, story.layerData.layersGroupId)}
+                        onClick={handleUnpublish(story.layerData.layersGroupId)}
                       >
                         <Icon className={b('btn-icon').toString()} name="archive" />
                         {t('dashboard.stories.removeToDraft')}
@@ -163,13 +185,19 @@ export const DashboardStories: React.FC<PropsType> = ({ isLoading, type }) => {
 
                   {onDefaultLocale && (
                     <div className={b('toolBar')}>
-                      <button className={b('toolbarBtn')} onClick={handleCopyStory(story)}>
+                      <button
+                        className={b('toolbarBtn')}
+                        onClick={() => handleCopyLayersGroup(story)}
+                      >
                         <Icon
                           className={b('toolbarBtnIcon', { white: true }).toString()}
                           name="copy"
                         />
                       </button>
-                      <button className={b('toolbarBtn')} onClick={handleRemove(story)}>
+                      <button
+                        className={b('toolbarBtn')}
+                        onClick={handleRemove(story.layerData.layersGroupId)}
+                      >
                         <Icon className={b('toolbarBtnIcon').toString()} name="delete-fresh" />
                       </button>
                     </div>

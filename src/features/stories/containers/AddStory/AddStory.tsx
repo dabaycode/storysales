@@ -12,12 +12,12 @@ import './AddStory.scss';
 
 const b = block('AddStory');
 
-interface Props {
+interface AddStoryProps {
   type: GroupsType;
   isEditorMode?: boolean;
 }
 
-const AddStory: React.FC<Props> = ({ isEditorMode, type }) => {
+const AddStory: React.FC<AddStoryProps> = ({ isEditorMode, type }) => {
   const history = useHistory();
   const state = useSelector((store: RootState) => store.stories);
   const { appId, groupId } = useParams<{ appId: string; groupId: string }>();
@@ -25,12 +25,21 @@ const AddStory: React.FC<Props> = ({ isEditorMode, type }) => {
 
   const { t } = useTranslation();
 
+  let lastLayersGroupPosition = 0;
+
+  Object.values(state.stories).forEach((story) => {
+    if (story.position > lastLayersGroupPosition) {
+      lastLayersGroupPosition = story.position;
+    }
+  });
+
   const handleCreateStory = () => {
     dispatch(
       fetchCreateStory({
         appId,
         groupId,
-        story: getInitStoryParams(Object.values(state.stories).length)
+        story: getInitStoryParams(lastLayersGroupPosition + 1),
+        isEditor: true
       })
     );
   };
@@ -40,7 +49,7 @@ const AddStory: React.FC<Props> = ({ isEditorMode, type }) => {
       fetchCreateStory({
         appId,
         groupId,
-        story: getInitStoryParams(Object.values(state.stories).length)
+        story: getInitStoryParams(lastLayersGroupPosition + 1)
       })
     ).then(() => {
       history.push({
