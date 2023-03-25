@@ -19,6 +19,7 @@ export const getInitStoryParams = (position: number = 1, layerData?: LayerData):
     score: {
       letter: 'A',
       points: 0
-    }
+    },
+    isActiveLayer: true
   }
 });

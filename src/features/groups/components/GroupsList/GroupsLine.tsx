@@ -78,8 +78,11 @@ export const GroupsLine: React.FC<GroupsLineProps> = ({
     return (
       <div className={b({ showed: !!appId })}>
         <div className={b('groupsList')}>
-          {Array.from(Array(5)).map(() => (
-            <GroupsLineLoadItem isSquared={type === GroupsType.ONBOARDING} />
+          {Array.from(Array(5)).map((_, index) => (
+            <GroupsLineLoadItem
+              isSquared={type === GroupsType.ONBOARDING}
+              key={`groupLoad-${index}`}
+            />
           ))}
         </div>
       </div>

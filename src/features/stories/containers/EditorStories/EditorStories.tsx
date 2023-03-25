@@ -311,11 +311,11 @@ export const EditorStories: React.FC = () => {
   const handleChangeStoriesSize = (size: StorySize) => {
     if (size === StorySize.SMALL && selectedStoryId) {
       layerGroupsArr.forEach((story) => {
-        story.layers[selectedStoryId].widgets.forEach((widget: WidgetObjectType) => {
+        story.layers[selectedStoryId]?.widgets?.forEach((widget: WidgetObjectType) => {
           updateWidget(widget, story.layers[selectedStoryId].id);
         });
 
-        for (const locale in story.layers[selectedStoryId].storyData) {
+        for (const locale in story.layers[selectedStoryId]?.storyData) {
           if (
             Object.prototype.hasOwnProperty.call(story.layers[selectedStoryId].storyData, locale)
           ) {

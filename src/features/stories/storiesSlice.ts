@@ -5,7 +5,7 @@ import { BackgroundType, getTextWidgetLayout } from '@modules';
 import { RootState } from '@store';
 import { nanoid } from 'nanoid';
 import { WidgetObjectType, WidgetsTypes } from '@storysdk/react';
-import { asyncForEach, getStoriesFlatterArr } from '@utils';
+import { asyncForEach, getStoriesByLayers, getStoriesFlatterArr } from '@utils';
 import i18n from '../../i18n/i18n';
 import {
   StoriesState,
@@ -45,12 +45,12 @@ export const storiesSlice = createSlice({
   reducers: {
     reset: () => initialState,
     initStories(state, action: PayloadAction<StoryLayers>) {
-      const sories = getStoriesFlatterArr(action.payload);
+      const stories = getStoriesFlatterArr(action.payload);
 
       state.stories = action.payload;
       state.editor = {
         widgetsBuffer: { storyId: null, widgets: [] },
-        selectedLayersGroupId: sories.length ? sories[0].layerData.layersGroupId : null,
+        selectedLayersGroupId: stories.length ? stories[0].layerData.layersGroupId : null,
         selectedWidgetIds: [],
         group: null,
         changedObjects: [],
@@ -148,11 +148,16 @@ export const storiesSlice = createSlice({
       if (Object.keys(state.stories[action.payload.layersGroupId].layers).length === 1) {
         let lastPosition = 0;
         let prevLayerIndex = 0;
+        let nextLayerIndex = -1;
         const storiesSorted = Object.values(state.stories).sort((a, b) => a.position - b.position);
 
         storiesSorted.forEach((layersGroup, index) => {
           if (layersGroup.id === action.payload.layersGroupId) {
             prevLayerIndex = index - 1;
+
+            if (storiesSorted[index + 1]) {
+              nextLayerIndex = index + 1;
+            }
           }
           if (layersGroup.position > lastPosition) {
             lastPosition = layersGroup.position;
@@ -162,8 +167,14 @@ export const storiesSlice = createSlice({
         const isLastPosition =
           state.stories[action.payload.layersGroupId].position === lastPosition;
 
-        state.editor.selectedLayersGroupId =
-          prevLayerIndex > -1 ? storiesSorted[prevLayerIndex].id : null;
+        if (prevLayerIndex > -1) {
+          state.editor.selectedLayersGroupId = storiesSorted[prevLayerIndex].id;
+        } else if (nextLayerIndex > -1) {
+          state.editor.selectedLayersGroupId = storiesSorted[nextLayerIndex].id;
+        } else {
+          state.editor.selectedLayersGroupId = null;
+        }
+
         delete state.stories[action.payload.layersGroupId];
 
         if (!isLastPosition) {
@@ -211,6 +222,37 @@ export const storiesSlice = createSlice({
 
       if (selectedLayersGroupId) {
         state.stories[selectedLayersGroupId].activeLayerId = action.payload;
+
+        for (const layerId in state.stories[selectedLayersGroupId].layers) {
+          if (
+            layerId !== action.payload &&
+            state.stories[selectedLayersGroupId].layers[layerId]?.layerData.isActiveLayer
+          ) {
+            state.stories[selectedLayersGroupId].layers[layerId].layerData.isActiveLayer = false;
+
+            state.editor.changedObjects = [
+              ...state.editor.changedObjects,
+              {
+                id: nanoid(),
+                layersGroupId: selectedLayersGroupId,
+                storyId: layerId,
+                saveStatus: SaveStatus.NOT_SAVED
+              }
+            ];
+          }
+        }
+
+        state.stories[selectedLayersGroupId].layers[action.payload].layerData.isActiveLayer = true;
+
+        state.editor.changedObjects = [
+          ...state.editor.changedObjects,
+          {
+            id: nanoid(),
+            layersGroupId: selectedLayersGroupId,
+            storyId: action.payload,
+            saveStatus: SaveStatus.NOT_SAVED
+          }
+        ];
       }
     },
     setPosition(state, { payload }: PayloadAction<number>) {
@@ -614,29 +656,6 @@ const convertFromRaw = (raw: any, currentLocale: string, type: Story['type']): S
   layerData: raw.layer_data
 });
 
-const getStoriesByLayers = (stories: Story[]): StoryLayers => {
-  const storiesByLayers: StoryLayers = {};
-
-  stories
-    .sort((layerA, layerB) => layerA.layerData.positionInGroup - layerB.layerData.positionInGroup)
-    .forEach((item: Story) => {
-      if (item.layerData) {
-        if (!storiesByLayers[item.layerData.layersGroupId]) {
-          storiesByLayers[item.layerData.layersGroupId] = {
-            id: item.layerData.layersGroupId,
-            activeLayerId: item.id,
-            layers: { [item.id]: item },
-            position: item.position
-          };
-        } else if (storiesByLayers[item.layerData.layersGroupId]?.layers) {
-          storiesByLayers[item.layerData.layersGroupId].layers[item.id] = item;
-        }
-      }
-    });
-
-  return storiesByLayers;
-};
-
 export const fetchGetStories = createAsyncThunk(
   'stories/fetchGetStories',
   async (params: { appId: string; groupId: string }, { dispatch, getState }) => {
@@ -652,7 +671,6 @@ export const fetchGetStories = createAsyncThunk(
     if (data && !error) {
       const rawStories = data.map((item: any) => convertFromRaw(item, currentLocale, 'exist'));
       const storiesByLayers = getStoriesByLayers(rawStories);
-
       dispatch(storiesSlice.actions.initStories(storiesByLayers));
     }
   }
@@ -916,9 +934,18 @@ export const fetchRemoveLayersGroup = createAsyncThunk(
     { dispatch, getState }
   ) => {
     const state = getState() as any;
-    const layers = Object.values(state.stories.stories[params.layersGroupId].layers);
+    const layers = Object.values(state.stories.stories[params.layersGroupId].layers) as Story[];
+    const removedStories = layers.map((layer) => layer.id);
     let isRemoved = false;
-    const removedStories: string[] = [];
+
+    removedStories.forEach((storyId) => {
+      dispatch(
+        storiesSlice.actions.removeStory({
+          layersGroupId: params.layersGroupId,
+          storyId
+        })
+      );
+    });
 
     await asyncForEach(layers, async (layer: Story) => {
       const { data, error } = await (await API.stories.remove({ ...params, storyId: layer.id }))
@@ -926,9 +953,6 @@ export const fetchRemoveLayersGroup = createAsyncThunk(
 
       if (data === 'ok' && !error) {
         isRemoved = true;
-
-        removedStories.push(layer.id);
-
         // @ts-ignore
         if (layer.background.fileId) {
           // @ts-ignore
@@ -950,15 +974,6 @@ export const fetchRemoveLayersGroup = createAsyncThunk(
     });
 
     if (isRemoved) {
-      removedStories.forEach((storyId) => {
-        dispatch(
-          storiesSlice.actions.removeStory({
-            layersGroupId: params.layersGroupId,
-            storyId
-          })
-        );
-      });
-
       dispatch(
         informSlice.actions.addMessage({
           type: 'success',

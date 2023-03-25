@@ -51,6 +51,7 @@ export const StoryDesignTools: React.FC = () => {
   const selectedLayerGroup = useSelector(
     (store: RootState) => store.stories.stories[selectedLayersGroupId]
   );
+  const creatingStoryStatus = useSelector((store: RootState) => store.stories.creatingStatus);
   const selectedStoryId = selectedLayerGroup.activeLayerId;
   const selectedStory = selectedLayerGroup ? selectedLayerGroup.layers[selectedStoryId] : undefined;
 
@@ -162,6 +163,8 @@ export const StoryDesignTools: React.FC = () => {
               ...stories[selectedLayersGroupId].layers[layerId],
               layerData: {
                 ...layerData,
+                isActiveLayer:
+                  stories[selectedLayersGroupId].layers[layerId].layerData.isActiveLayer,
                 positionInGroup:
                   stories[selectedLayersGroupId].layers[layerId].layerData.positionInGroup
               },
@@ -199,9 +202,7 @@ export const StoryDesignTools: React.FC = () => {
   let lastLayerInGroupPosition = 0;
 
   const layers = Object.values(selectedLayerGroup.layers)
-    .sort((layerA, layerB) =>
-      layerA.layerData.positionInGroup < layerB.layerData.positionInGroup ? -1 : 1
-    )
+    .sort((layerA, layerB) => layerA.layerData.positionInGroup - layerB.layerData.positionInGroup)
     .map((layer) => {
       if (layer.layerData.positionInGroup > lastLayerInGroupPosition) {
         lastLayerInGroupPosition = layer.layerData.positionInGroup;
@@ -214,17 +215,21 @@ export const StoryDesignTools: React.FC = () => {
     });
 
   const handleAddLayer = () => {
-    dispatch(
-      fetchCreateStory({
-        appId,
-        groupId,
-        story: getInitStoryParams(stories[selectedLayersGroupId].position, {
-          ...stories[selectedLayersGroupId].layers[selectedStoryId].layerData,
-          positionInGroup: lastLayerInGroupPosition + 1
+    if (creatingStoryStatus !== 'creating') {
+      dispatch(
+        fetchCreateStory({
+          appId,
+          groupId,
+          story: getInitStoryParams(stories[selectedLayersGroupId].position, {
+            ...stories[selectedLayersGroupId].layers[selectedStoryId].layerData,
+            positionInGroup: lastLayerInGroupPosition + 1,
+            isActiveLayer: false
+          })
         })
-      })
-    );
+      );
+    }
   };
+
   const handleChangeLayer = (id: string) => {
     dispatch(storiesSlice.actions.setActiveLayerId(id));
   };

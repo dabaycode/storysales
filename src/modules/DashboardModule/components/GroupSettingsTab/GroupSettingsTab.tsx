@@ -191,7 +191,7 @@ export const GroupSettingsTab: React.FC = () => {
                 invalid={!formData.name}
                 placeholder={t(`dashboard.groups.groupName`)}
                 type="text"
-                value={formData.name as string}
+                value={formData.name ?? undefined}
                 onChange={handleChangeName}
               />
             </div>

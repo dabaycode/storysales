@@ -108,6 +108,7 @@ export interface StoryStatistic {
 export interface LayerData {
   layersGroupId: string;
   positionInGroup: number;
+  isActiveLayer: boolean;
   score: {
     letter: string;
     points: number;

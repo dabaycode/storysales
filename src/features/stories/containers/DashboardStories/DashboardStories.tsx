@@ -99,6 +99,8 @@ export const DashboardStories: React.FC<PropsType> = ({ isLoading, type }) => {
               ...stories[story.layerData.layersGroupId].layers[layerId],
               layerData: {
                 ...layerData,
+                isActiveLayer:
+                  stories[story.layerData.layersGroupId].layers[layerId].layerData.isActiveLayer,
                 positionInGroup:
                   stories[story.layerData.layersGroupId].layers[layerId].layerData.positionInGroup
               },
@@ -113,8 +115,8 @@ export const DashboardStories: React.FC<PropsType> = ({ isLoading, type }) => {
   if (isLoading) {
     return (
       <div className={b()}>
-        {Array.from(Array(4)).map(() => (
-          <div className={b('storyItem')}>
+        {Array.from(Array(4)).map((_, index) => (
+          <div className={b('storyItem')} key={`storyMock-${index}`}>
             <Skeleton
               height={MOCK_STYLE.height}
               style={{ borderRadius: MOCK_STYLE.borderRadius }}
