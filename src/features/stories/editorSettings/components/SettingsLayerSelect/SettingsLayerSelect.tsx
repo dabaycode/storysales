@@ -51,7 +51,9 @@ export const SettingsLayerSelect: React.FC<SettingsLayerSelectPropsType> = ({
         <span className={b('headerText', { uppercase: true })}>
           {t('editor.logic.chooseLayers')}
         </span>
-        <span className={b('scoreText')}>{t('editor.logic.minScore')}</span>
+        <span className={b('scoreText')}>
+          {type === ScoreType.NUMBERS ? t('editor.logic.minScore') : t('editor.logic.totalScore')}
+        </span>
       </div>
       <div className={b('layers')}>
         {layers.map((layer) => (

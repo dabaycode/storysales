@@ -214,6 +214,7 @@
             "score": "Score",
             "chooseLayers": "Choose layers",
             "minScore": "Min score",
+            "totalScore": "Total score",
             "answers": "Answers",
             "emptyTitle": "Add interactive widget",
             "emptyText": "It’s empty. Add one of the interactive widgets to customize the quiz logic",

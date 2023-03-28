@@ -740,6 +740,7 @@ export const fetchChangeStoryVisibility = createAsyncThunk<
       ...story.storyData,
       [currentLocale]: {
         ...story.storyData[currentLocale],
+        widgets: story.widgets,
         is_hidden: params.isHidden
       }
     }
@@ -1011,6 +1012,7 @@ export const fetchUpdateLayersGroupStatus = createAsyncThunk<
         ...story.storyData,
         [currentLocale]: {
           ...story.storyData[currentLocale],
+          widgets: story.widgets,
           status: params.status
         }
       }
@@ -1090,6 +1092,7 @@ export const fetchUpdateStoryStatus = createAsyncThunk<
       ...story.storyData,
       [currentLocale]: {
         ...story.storyData[currentLocale],
+        widgets: story.widgets,
         status: params.status
       }
     }

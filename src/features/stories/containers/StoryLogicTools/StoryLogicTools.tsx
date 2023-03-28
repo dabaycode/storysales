@@ -22,12 +22,19 @@ import {
   storiesSlice
 } from '@features';
 import { useParams } from 'react-router-dom';
+import { WidgetsTypes } from '@storysdk/react';
 import { getInitStoryParams } from '@utils';
 import { StoryLogicEmptyMessage } from './_components/StoryLogicEmptyMessage';
-
 import './StoryLogicTools.scss';
 
 const b = block('StoryLogicTools');
+
+const WidgetAnswersCount = {
+  [WidgetsTypes.CHOOSE_ANSWER]: 'one',
+  [WidgetsTypes.QUIZ_MULTIPLE_ANSWERS]: 'any',
+  [WidgetsTypes.QUIZ_MULTIPLE_ANSWER_WITH_IMAGE]: 'any',
+  [WidgetsTypes.QUIZ_ONE_ANSWER]: 'one'
+};
 
 export const StoryLogicTools: React.FC = () => {
   const dispatch = useAppDispatch();
@@ -95,11 +102,22 @@ export const StoryLogicTools: React.FC = () => {
   const calculatePoints = (widgets: LayerWidgetObjectType[]): number =>
     widgets.reduce(
       (acc, widget) =>
+        acc +
         // @ts-ignore
-        (widget.content.params.answers ?? []).reduce(
+        +(widget.content.params.answers ?? []).reduce(
           // @ts-ignore
-          (pointsAcc, answer) => pointsAcc + +answer.score.points,
-          acc
+          (pointsAcc, answer) => {
+            // @ts-ignore
+            if (WidgetAnswersCount[widget.content.type] === 'any') {
+              return pointsAcc + +answer.score.points;
+            }
+            if (pointsAcc < +answer.score.points) {
+              return +answer.score.points;
+            }
+
+            return pointsAcc;
+          },
+          0
         ),
       0
     );
@@ -135,13 +153,21 @@ export const StoryLogicTools: React.FC = () => {
   const handleChooseLayersGroupId = (id: string) => {
     const layersGroupId =
       activeStories.find((story) => story.id === id)?.layerData.layersGroupId ?? null;
-    setSelectedLayersGroupId(layersGroupId);
+
+    if (selectedLayersGroupId === layersGroupId) {
+      setSelectedLayersGroupId(null);
+    } else {
+      setSelectedLayersGroupId(layersGroupId);
+    }
+
     setSelectedLayerId(null);
   };
+
   const layers =
     selectedLayersGroupId && stories[selectedLayersGroupId]
       ? stories[selectedLayersGroupId].layers
       : {};
+
   const layersToSelect = Object.values(layers).map((layer, index) => ({
     title: `${t('editor.layer')} #${index + 1}`,
     value: layer.id,

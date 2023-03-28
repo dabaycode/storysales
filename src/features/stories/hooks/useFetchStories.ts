@@ -15,8 +15,6 @@ export const useFetchStories = (appId: string, groupId: string, stopFetching?: b
       (appId && groupId && storiesStatus !== 'pending' && !stopFetching) ||
       (currentLocale && prevLocale && currentLocale !== prevLocale)
     ) {
-      console.log('fetchGetStories');
-
       dispatch(fetchGetStories({ appId, groupId }));
     }
   }, [groupId, dispatch, appId, currentLocale, prevLocale, stopFetching]);

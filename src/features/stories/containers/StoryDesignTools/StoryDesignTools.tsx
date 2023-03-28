@@ -161,6 +161,10 @@ export const StoryDesignTools: React.FC = () => {
             groupId,
             story: {
               ...stories[selectedLayersGroupId].layers[layerId],
+              widgets: stories[selectedLayersGroupId].layers[layerId].widgets.map((widget) => ({
+                ...widget,
+                id: nanoid()
+              })),
               layerData: {
                 ...layerData,
                 isActiveLayer:

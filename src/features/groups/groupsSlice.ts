@@ -24,7 +24,6 @@ export const groupsSlice = createSlice({
     reset: () => initialState,
     init: (state, action: PayloadAction<{ groups: StoriesGroup[]; appId: string }>) => {
       state.groups = action.payload.groups;
-
       const newCurrent = action.payload.groups.find((group) => group.id === state.current);
 
       if (newCurrent) {
@@ -273,25 +272,27 @@ export const fetchGroups = createAsyncThunk(
     const { data } = await API.groups.getList(params);
 
     if (data.data && !data.error) {
+      const groups = data.data
+        .filter((item: any) => item.type === GroupsType.GROUP)
+        .map((group: any) => ({
+          id: group.id,
+          title: group.title[currentLocale],
+          image: group.image_url[currentLocale],
+          active: group.active,
+          startDate: group.start_time,
+          endDate: group.end_time,
+          type: GroupsType.GROUP,
+          settings: group.settings,
+          groupData: {
+            title: group.title,
+            image: group.image_url
+          }
+        }));
+
       dispatch(
         groupsSlice.actions.init({
           appId: params.appId,
-          groups: data.data
-            .filter((item: any) => item.type === GroupsType.GROUP)
-            .map((group: any) => ({
-              id: group.id,
-              title: group.title[currentLocale],
-              image: group.image_url[currentLocale],
-              active: group.active,
-              startDate: group.start_time,
-              endDate: group.end_time,
-              type: GroupsType.GROUP,
-              settings: group.settings,
-              groupData: {
-                title: group.title,
-                image: group.image_url
-              }
-            }))
+          groups
         })
       );
     }
