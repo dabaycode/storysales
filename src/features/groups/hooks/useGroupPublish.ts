@@ -2,6 +2,7 @@ import { StoryStatus } from '@features/stories';
 import { RootState, useAppDispatch } from '@store';
 import { useEffect } from 'react';
 import { useSelector } from 'react-redux';
+import { getStoriesFlatterArr } from '@utils';
 import { fetchChangeGroupPublishStatus } from '../groupsSlice';
 import { GroupsType } from '../types';
 import { useGroup } from './useGroup';
@@ -18,7 +19,7 @@ export const useGroupPublish = (
 
   useEffect(() => {
     let isGroupShouldBePublished = false;
-    const storiesArray = Object.values(stories);
+    const storiesArray = getStoriesFlatterArr(stories);
 
     storiesArray.forEach((storyItem) => {
       const storyDataArray = Object.values(storyItem.storyData);

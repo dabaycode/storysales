@@ -17,7 +17,7 @@ import {
   getAlignVerticalPosition,
   STORY_POSITION,
   EmojiItemType,
-  SettingsAnswersLeftChild,
+  SettingsAnswersType,
   SettingsFontSelector,
   FONT_STYLES,
   SettingsSelect
@@ -74,7 +74,11 @@ export const QuizOneAnswerWidgetSettings: React.FC<QuizOneAnswerWidgetSettingsPr
         {
           id: nanoid(),
           title: `Answer ${params.answers.length + 1}`,
-          emoji: { name: 'smile', unicode: '1f604' }
+          emoji: { name: 'smile', unicode: '1f604' },
+          score: {
+            letter: 'A',
+            points: 0
+          }
         }
       ]
     });
@@ -269,7 +273,7 @@ export const QuizOneAnswerWidgetSettings: React.FC<QuizOneAnswerWidgetSettingsPr
           handleDropChangeOpen={handleDropChangeOpen}
           handleRemoveAnswer={handleRemoveAnswer}
           isInputDisabled={false}
-          leftChildType={SettingsAnswersLeftChild.EMOJI}
+          leftChildType={SettingsAnswersType.EMOJI}
         />
       </SettingsBox.Group>
 

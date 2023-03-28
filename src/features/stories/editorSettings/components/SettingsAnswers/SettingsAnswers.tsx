@@ -1,27 +1,23 @@
-/* eslint-disable no-shadow */
 import React from 'react';
 import block from 'bem-cn';
 import { useTranslation } from 'react-i18next';
 import { Emoji, EmojiData } from 'emoji-mart';
 import { EmojiWidget } from '@modules';
+import { SettingsAnswersType } from '@features';
 import { Icon } from '@components';
 import { Drop } from '@custom';
-import './SettingsAnswers.scss';
 import { FreshDropArea } from '@components/_fresh';
+import './SettingsAnswers.scss';
 
 const b = block('SettingsAnswers');
-
-export enum SettingsAnswersLeftChild {
-  EMOJI = 'emoji',
-  ID = 'id',
-  IMAGE = 'image'
-}
-
 interface SettingsAnswersPropsType {
   answers: any[];
   isInputDisabled: boolean;
-  leftChildType: SettingsAnswersLeftChild;
+  leftChildType: SettingsAnswersType;
+  correctAnswerId?: string;
+  markCorrectAnswer?: boolean;
   handleDropChangeOpen?: (isOpen: boolean) => void;
+  handleCheckCorrectAnswer?: (id: string) => () => void;
   handleChangeAnswer?: (id: string) => (event: any) => void;
   handleChangeEmoji?: (index: number) => (emoji: EmojiData) => void;
   handleRemoveAnswer: (id: any) => () => void;
@@ -33,6 +29,9 @@ export const SettingsAnswers: React.FC<SettingsAnswersPropsType> = ({
   answers,
   isInputDisabled,
   leftChildType,
+  correctAnswerId,
+  markCorrectAnswer,
+  handleCheckCorrectAnswer,
   handleChangeAnswer,
   handleRemoveAnswer,
   handleAddAnswer,
@@ -47,7 +46,7 @@ export const SettingsAnswers: React.FC<SettingsAnswersPropsType> = ({
       {answers.map((answer, index) => (
         <div className={b('answerItem')} key={`answer-${answer.id}`}>
           <div className={b('leftAnswerChild')}>
-            {leftChildType === SettingsAnswersLeftChild.EMOJI && (
+            {leftChildType === SettingsAnswersType.EMOJI && (
               <>
                 {answer.emoji && handleChangeEmoji && (
                   <Drop
@@ -60,7 +59,7 @@ export const SettingsAnswers: React.FC<SettingsAnswersPropsType> = ({
               </>
             )}
 
-            {leftChildType === SettingsAnswersLeftChild.IMAGE && handleImageChange && (
+            {leftChildType === SettingsAnswersType.IMAGE && handleImageChange && (
               <FreshDropArea
                 className={`${b('dropArea')}`}
                 currentImage={answer.image?.url}
@@ -68,6 +67,21 @@ export const SettingsAnswers: React.FC<SettingsAnswersPropsType> = ({
                 isNoDefultImage
                 isNoHover
               />
+            )}
+
+            {leftChildType === SettingsAnswersType.ID && handleCheckCorrectAnswer && (
+              <button
+                className={b('answerIdControl', {
+                  checked: correctAnswerId === answer.id && markCorrectAnswer
+                })}
+                onClick={markCorrectAnswer ? handleCheckCorrectAnswer(answer.id) : undefined}
+              >
+                {correctAnswerId === answer.id && markCorrectAnswer ? (
+                  <Icon name="check" variant="editor" />
+                ) : (
+                  answer.id
+                )}
+              </button>
             )}
           </div>
           <input

@@ -38,7 +38,8 @@
     transition: 0.3s all ease-in-out;
     border: 1px solid transparent;
 
-    &:hover {
+    &:hover,
+    &_current {
       border: 1px solid #FD19CC;
       cursor: pointer;
 

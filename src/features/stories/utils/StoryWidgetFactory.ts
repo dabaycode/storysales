@@ -32,8 +32,22 @@ class StoryWidgetFactory {
     color: 'black',
     markCorrectAnswer: false,
     answers: [
-      { id: 'A', title: i18n.t('editor.widgets.answers.answer1') },
-      { id: 'B', title: i18n.t('editor.widgets.answers.answer2') }
+      {
+        id: 'A',
+        title: i18n.t('editor.widgets.answers.answer1'),
+        score: {
+          letter: 'A',
+          points: 0
+        }
+      },
+      {
+        id: 'B',
+        title: i18n.t('editor.widgets.answers.answer2'),
+        score: {
+          letter: 'A',
+          points: 0
+        }
+      }
     ],
     correct: 'A',
     isTitleHidden: false
@@ -172,12 +186,20 @@ class StoryWidgetFactory {
       {
         id: 'A',
         emoji: { name: 'smile', unicode: '1f604' },
-        title: i18n.t('editor.widgets.answers.answer1')
+        title: i18n.t('editor.widgets.answers.answer1'),
+        score: {
+          letter: 'A',
+          points: 0
+        }
       },
       {
         id: 'B',
         emoji: { name: 'smile', unicode: '1f604' },
-        title: i18n.t('editor.widgets.answers.answer2')
+        title: i18n.t('editor.widgets.answers.answer2'),
+        score: {
+          letter: 'A',
+          points: 0
+        }
       }
     ],
     isTitleHidden: false,
@@ -199,12 +221,20 @@ class StoryWidgetFactory {
       {
         id: nanoid(),
         emoji: { name: 'smile', unicode: '1f604' },
-        title: i18n.t('editor.widgets.answers.answer1')
+        title: i18n.t('editor.widgets.answers.answer1'),
+        score: {
+          letter: 'A',
+          points: 0
+        }
       },
       {
         id: nanoid(),
         emoji: { name: 'smile', unicode: '1f604' },
-        title: i18n.t('editor.widgets.answers.answer2')
+        title: i18n.t('editor.widgets.answers.answer2'),
+        score: {
+          letter: 'A',
+          points: 0
+        }
       }
     ],
     isTitleHidden: false,
@@ -225,11 +255,19 @@ class StoryWidgetFactory {
     answers: [
       {
         id: nanoid(),
-        title: i18n.t('editor.widgets.answers.answer1')
+        title: i18n.t('editor.widgets.answers.answer1'),
+        score: {
+          letter: 'A',
+          points: 0
+        }
       },
       {
         id: nanoid(),
-        title: i18n.t('editor.widgets.answers.answer2')
+        title: i18n.t('editor.widgets.answers.answer2'),
+        score: {
+          letter: 'A',
+          points: 0
+        }
       }
     ],
     isTitleHidden: false,

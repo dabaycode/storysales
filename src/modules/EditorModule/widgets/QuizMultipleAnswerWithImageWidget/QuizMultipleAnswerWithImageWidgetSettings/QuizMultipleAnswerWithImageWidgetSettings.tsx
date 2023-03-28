@@ -17,7 +17,7 @@ import {
   getAlignVerticalPosition,
   STORY_POSITION,
   EmojiItemType,
-  SettingsAnswersLeftChild,
+  SettingsAnswersType,
   KB_IN_MB,
   informSlice,
   MAX_ANSWER_IMAGE_SIZE_KB,
@@ -141,6 +141,10 @@ export const QuizMultipleAnswerWithImageWidgetSettings: React.FC<QuizMultipleAns
                 image: {
                   url: imageUrl,
                   fileId
+                },
+                score: {
+                  letter: 'A',
+                  points: 0
                 }
               }
             ]
@@ -367,7 +371,7 @@ export const QuizMultipleAnswerWithImageWidgetSettings: React.FC<QuizMultipleAns
           handleImageChange={handleImageChange}
           handleRemoveAnswer={handleRemoveAnswer}
           isInputDisabled={false}
-          leftChildType={SettingsAnswersLeftChild.IMAGE}
+          leftChildType={SettingsAnswersType.IMAGE}
         />
 
         <input

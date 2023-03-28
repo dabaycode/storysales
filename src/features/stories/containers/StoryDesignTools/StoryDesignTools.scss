@@ -1,4 +1,4 @@
-.StoryTools {
+.StoryDesignTools {
   display: flex;
   justify-content: space-between;
 
@@ -16,8 +16,8 @@
   }
 
   &__btn {
-    & svg > path {
-      stroke: #FFFFFF!important;
+    & svg>path {
+      stroke: #FFFFFF !important;
     }
 
     &_margin-right {
@@ -28,8 +28,8 @@
       margin-right: 10px;
     }
 
-    &_positionBtn svg > path {
-      fill: #FFFFFF!important;
+    &_positionBtn svg>path {
+      fill: #FFFFFF !important;
     }
 
     &:not(&:last-child) {

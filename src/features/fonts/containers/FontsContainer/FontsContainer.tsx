@@ -1,11 +1,10 @@
 import React from 'react';
-import { useParams } from 'react-router-dom';
 import { RootState, useAppDispatch } from '@store';
 import { fetchGetFonts } from '@features/fonts';
 import { useSelector } from 'react-redux';
 import { GoogleFont } from '@features/stories/editorSettings/components/SettingsFontSelector/SettingsFontSelector';
 
-function createLinkElement() {
+const createLinkElement = () => {
   const headID = document.getElementsByTagName('head')[0];
   const link = document.createElement('link');
   link.type = 'text/css';
@@ -14,24 +13,26 @@ function createLinkElement() {
   headID.appendChild(link);
 
   return link;
-}
+};
 
-function updateLinkHref(link: any, fonts: GoogleFont[]) {
+const updateLinkHref = (link: any, fonts: GoogleFont[]) => {
+  if (fonts.length === 0) return;
+
   link.href = `https://fonts.googleapis.com/css2?family=${fonts
     .map((font) => font.family.split(' ').join('+'))
     .join('&family=')}`;
-}
+};
 
-function loadFontsToPage(fonts: GoogleFont[]) {
+const loadFontsToPage = (fonts: GoogleFont[]) => {
   const googleFontsLink = document.getElementById('googleFonts');
 
-  if (googleFontsLink) {
+  if (googleFontsLink && fonts.length) {
     updateLinkHref(googleFontsLink, fonts);
     return;
   }
 
   updateLinkHref(createLinkElement(), fonts);
-}
+};
 
 export const FontsContainer: React.FC = () => {
   const appManager = useSelector((store: RootState) => store.appManager);

@@ -6,6 +6,7 @@ import { RootState, useAppDispatch } from '@store';
 import { GroupSelector, LocaleSelector, groupsSlice, GroupsType } from '@features';
 import { CustomGroupControl } from '@storysdk/react';
 import { useTranslation } from 'react-i18next';
+import { getStoriesFlatterArr } from '@utils';
 import { PreviewSettings } from './_components/PreviewSettings';
 import HeaderButton from './_components/HeaderButton/HeaderButton';
 
@@ -23,7 +24,12 @@ export const EditorHeader: React.FC = memo(() => {
   }>();
   const dispatch = useAppDispatch();
   const stories = useSelector((store: RootState) => store.stories.stories);
-  const selectedStoryId = useSelector((store: RootState) => store.stories.editor.selectedStoryId);
+  const selectedLayersGroupId = useSelector(
+    (store: RootState) => store.stories.editor.selectedLayersGroupId
+  );
+  const selectedStoryId = selectedLayersGroupId
+    ? stories[selectedLayersGroupId].activeLayerId
+    : null;
   const groups = useSelector((store: RootState) => store.groups.groups);
   const onboardings = useSelector((store: RootState) => store.onboardings.onboardings);
   const groupsList = type === GroupsType.GROUP ? groups : onboardings;
@@ -82,7 +88,7 @@ export const EditorHeader: React.FC = memo(() => {
                   type: currentGroup.type as any,
                   settings: currentGroup.settings,
                   // @ts-ignore
-                  stories: Object.values(stories)
+                  stories: getStoriesFlatterArr(stories)
                     .filter((item) => currentLocale && !item.storyData[currentLocale].is_hidden)
                     .sort((storyA, storyB) => (storyA.position < storyB.position ? -1 : 1))
                     .map((item) => ({

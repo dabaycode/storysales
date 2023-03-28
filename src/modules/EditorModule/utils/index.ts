@@ -78,8 +78,8 @@ export const getOpacityFromColor = (color: string) => {
   return Math.round(parsed.rgba[parsed.rgba.length - 1] * 100);
 };
 
-export const getRealElementSize = (id: string) => {
-  const element = document.querySelector(`#${id}`);
+export const getRealElementSize = (selector: string) => {
+  const element = document.querySelector(selector);
 
   if (element) {
     return { realWidth: element.clientWidth, realHeight: element.clientHeight };

@@ -12,11 +12,17 @@ import { useIsDefaultLanguageChoosen } from '@features/stories/hooks';
 import { useGroupPublish } from '@features/groups/hooks';
 import { GroupsType } from '@features/groups';
 import { StoryCardMessage, StoryPreview } from '@features/stories/components';
+import { nanoid } from 'nanoid';
 import { Icon } from '@components';
+import { getActiveStoriesFlatterArr } from '@utils';
 import AddStory from '../AddStory/AddStory';
-import './DashboardStories.scss';
-import { fetchCreateStory, fetchRemoveStory, fetchUpdateStoryStatus } from '../../storiesSlice';
+import {
+  fetchCreateStory,
+  fetchRemoveLayersGroup,
+  fetchUpdateLayersGroupStatus
+} from '../../storiesSlice';
 import { StoryRenderingFallback } from '../../components/StoryRenderingFallback/StoryRenderingFallback';
+import './DashboardStories.scss';
 
 const b = block('DashboardStories');
 
@@ -41,47 +47,76 @@ export const DashboardStories: React.FC<PropsType> = ({ isLoading, type }) => {
   const stories = useSelector((store: RootState) => store.stories.stories);
   const filter = useSelector((state: RootState) => state.stories.filter);
   const onDefaultLocale = useIsDefaultLanguageChoosen();
-  const storiesArray = Object.values(stories);
 
-  const positionsValues = storiesArray.map((story: Story, index) => ({
-    value: index + 1,
-    title: `#${index + 1}`
-  }));
+  let lastLayersGroupPosition = 0;
+
+  Object.values(stories).forEach((story) => {
+    if (story.position > lastLayersGroupPosition) {
+      lastLayersGroupPosition = story.position;
+    }
+  });
 
   const { t } = useTranslation();
 
-  const handleRemove = (storyId: string) => () => {
-    const story = stories[storyId];
-
-    dispatch(fetchRemoveStory({ appId, groupId, storyId, story }));
-  };
-
-  const handlePublish = (storyId: string) => () => {
-    dispatch(fetchUpdateStoryStatus({ appId, groupId, storyId, status: StoryStatus.ACTIVE }));
-  };
-
-  const handleUnpublish = (storyId: string) => () => {
-    dispatch(fetchUpdateStoryStatus({ appId, groupId, storyId, status: StoryStatus.DRAFT }));
-  };
-
-  const handleCopyStory = (storyId: string) => () => {
+  const handleRemove = (layersGroupId: string) => () => {
     dispatch(
-      fetchCreateStory({
+      fetchRemoveLayersGroup({
         appId,
         groupId,
-        story: {
-          ...stories[storyId],
-          position: positionsValues[positionsValues.length - 1].value + 1
-        }
+        layersGroupId
       })
     );
+  };
+
+  const handlePublish = (layersGroupId: string) => () => {
+    dispatch(
+      fetchUpdateLayersGroupStatus({ appId, groupId, layersGroupId, status: StoryStatus.ACTIVE })
+    );
+  };
+
+  const handleUnpublish = (layersGroupId: string) => () => {
+    dispatch(
+      fetchUpdateLayersGroupStatus({ appId, groupId, layersGroupId, status: StoryStatus.DRAFT })
+    );
+  };
+
+  const handleCopyLayersGroup = (story: Story) => {
+    const layerData = {
+      layersGroupId: nanoid(),
+      score: {
+        letter: 'A',
+        points: 0
+      }
+    };
+
+    for (const layerId in stories[story.layerData.layersGroupId].layers) {
+      if (stories[story.layerData.layersGroupId].layers[layerId]) {
+        dispatch(
+          fetchCreateStory({
+            appId,
+            groupId,
+            story: {
+              ...stories[story.layerData.layersGroupId].layers[layerId],
+              layerData: {
+                ...layerData,
+                isActiveLayer:
+                  stories[story.layerData.layersGroupId].layers[layerId].layerData.isActiveLayer,
+                positionInGroup:
+                  stories[story.layerData.layersGroupId].layers[layerId].layerData.positionInGroup
+              },
+              position: lastLayersGroupPosition + 1
+            }
+          })
+        );
+      }
+    }
   };
 
   if (isLoading) {
     return (
       <div className={b()}>
-        {Array.from(Array(4)).map(() => (
-          <div className={b('storyItem')}>
+        {Array.from(Array(4)).map((_, index) => (
+          <div className={b('storyItem')} key={`storyMock-${index}`}>
             <Skeleton
               height={MOCK_STYLE.height}
               style={{ borderRadius: MOCK_STYLE.borderRadius }}
@@ -106,7 +141,7 @@ export const DashboardStories: React.FC<PropsType> = ({ isLoading, type }) => {
       </div>
 
       {!!app.currentLocale &&
-        Object.values(stories)
+        getActiveStoriesFlatterArr(stories)
           // @ts-ignore
           .filter((story) => story.storyData[app.currentLocale].status === filter)
           .sort((storyA, storyB) => (storyA.position < storyB.position ? -1 : 1))
@@ -130,14 +165,20 @@ export const DashboardStories: React.FC<PropsType> = ({ isLoading, type }) => {
                     </Link>
 
                     {(filter === StoryStatus.DRAFT || filter === StoryStatus.INACTIVE) && (
-                      <button className={b('btn')} onClick={handlePublish(story.id)}>
+                      <button
+                        className={b('btn')}
+                        onClick={handlePublish(story.layerData.layersGroupId)}
+                      >
                         <Icon className={b('btn-icon').toString()} name="publish" />
                         {t('dashboard.stories.publish')}
                       </button>
                     )}
 
                     {(filter === StoryStatus.ACTIVE || filter === StoryStatus.INACTIVE) && (
-                      <button className={b('btn')} onClick={handleUnpublish(story.id)}>
+                      <button
+                        className={b('btn')}
+                        onClick={handleUnpublish(story.layerData.layersGroupId)}
+                      >
                         <Icon className={b('btn-icon').toString()} name="archive" />
                         {t('dashboard.stories.removeToDraft')}
                       </button>
@@ -146,13 +187,19 @@ export const DashboardStories: React.FC<PropsType> = ({ isLoading, type }) => {
 
                   {onDefaultLocale && (
                     <div className={b('toolBar')}>
-                      <button className={b('toolbarBtn')} onClick={handleCopyStory(story.id)}>
+                      <button
+                        className={b('toolbarBtn')}
+                        onClick={() => handleCopyLayersGroup(story)}
+                      >
                         <Icon
                           className={b('toolbarBtnIcon', { white: true }).toString()}
                           name="copy"
                         />
                       </button>
-                      <button className={b('toolbarBtn')} onClick={handleRemove(story.id)}>
+                      <button
+                        className={b('toolbarBtn')}
+                        onClick={handleRemove(story.layerData.layersGroupId)}
+                      >
                         <Icon className={b('toolbarBtnIcon').toString()} name="delete-fresh" />
                       </button>
                     </div>

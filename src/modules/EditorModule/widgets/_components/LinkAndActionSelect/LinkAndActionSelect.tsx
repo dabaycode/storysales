@@ -12,7 +12,7 @@ import { fetchCreateStory, Story } from '@features';
 import { useParams } from 'react-router-dom';
 import { useDebounce } from '@hooks';
 import { IconStory, IconUrl } from '@components';
-import { getInitStoryParams } from '@utils';
+import { getActiveStories, getInitStoryParams } from '@utils';
 import { StoryPreviewIcon } from '../StoryPreviewIcon';
 import './LinkAndActionSelect.scss';
 
@@ -41,12 +41,20 @@ export const LinkAndActionSelect: React.FC<LinkAndActionSelectProps> = ({
   const dispatch = useAppDispatch();
 
   const stories = useSelector((store: RootState) => store.stories.stories);
-  const selectedStoryId = useSelector((store: RootState) => store.stories.editor.selectedStoryId);
+  const activeStories = getActiveStories(stories);
+  const selectedLayersGroupId = useSelector(
+    (store: RootState) => store.stories.editor.selectedLayersGroupId
+  );
+  const selectedStoryId = selectedLayersGroupId
+    ? stories[selectedLayersGroupId].activeLayerId
+    : null;
 
   const [currentValue, setCurrentValue] = useState<ValueType | null>(null);
   const currentValueDebounced = useDebounce(currentValue);
 
-  const storiesToSelect = Object.values(stories).filter((story) => story.id !== selectedStoryId);
+  const storiesToSelect = Object.values(activeStories).filter(
+    (story) => story.id !== selectedStoryId
+  );
   const [selectedStory, setSelectedStory] = useState<Story | null>(null);
 
   const { t } = useTranslation();
@@ -61,7 +69,7 @@ export const LinkAndActionSelect: React.FC<LinkAndActionSelectProps> = ({
       fetchCreateStory({
         appId,
         groupId,
-        story: getInitStoryParams(Object.values(stories).length)
+        story: getInitStoryParams()
       })
     );
   };
@@ -89,7 +97,7 @@ export const LinkAndActionSelect: React.FC<LinkAndActionSelectProps> = ({
         type: 'story'
       });
 
-      setSelectedStory(stories[params.storyId]);
+      setSelectedStory(activeStories[params.storyId]);
     } else if (isActionFrist || isOnlyAction) {
       setSelectActionType('story');
     } else {
@@ -111,7 +119,7 @@ export const LinkAndActionSelect: React.FC<LinkAndActionSelectProps> = ({
       type: 'story'
     });
 
-    setSelectedStory(stories[storyId]);
+    setSelectedStory(activeStories[storyId]);
     setSelectActionType(null);
   };
 

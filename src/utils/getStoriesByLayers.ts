@@ -1,0 +1,27 @@
+import { Story, StoryLayers } from '@features';
+
+export const getStoriesByLayers = (stories: Story[]): StoryLayers => {
+  const storiesByLayers: StoryLayers = {};
+
+  stories
+    .sort((layerA, layerB) => layerA.layerData?.positionInGroup - layerB.layerData?.positionInGroup)
+    .forEach((item: Story) => {
+      if (item.layerData) {
+        if (!storiesByLayers[item.layerData.layersGroupId]) {
+          storiesByLayers[item.layerData.layersGroupId] = {
+            id: item.layerData.layersGroupId,
+            activeLayerId: item.id,
+            layers: { [item.id]: item },
+            position: item.position
+          };
+        } else if (storiesByLayers[item.layerData.layersGroupId]?.layers) {
+          if (item.layerData.isActiveLayer) {
+            storiesByLayers[item.layerData.layersGroupId].activeLayerId = item.id;
+          }
+          storiesByLayers[item.layerData.layersGroupId].layers[item.id] = item;
+        }
+      }
+    });
+
+  return storiesByLayers;
+};

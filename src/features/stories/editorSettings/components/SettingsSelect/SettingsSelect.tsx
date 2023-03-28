@@ -13,7 +13,7 @@ interface SettingsSelectProps {
   options: Array<{ value: any; title: string }>;
   className?: string;
   titleClassName?: string;
-  onChange(value: string | number): void;
+  onChange(value: any): void;
 }
 
 export const SettingsSelect: React.FC<SettingsSelectProps> = (props) => {

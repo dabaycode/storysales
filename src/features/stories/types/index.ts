@@ -1,4 +1,3 @@
-/* eslint-disable no-shadow */
 import {
   BackgroundType,
   ChooseAnswerState,
@@ -56,6 +55,17 @@ export interface ElementSizeType {
   height: number | string;
 }
 
+export enum SettingsAnswersType {
+  EMOJI = 'emoji',
+  ID = 'id',
+  IMAGE = 'image'
+}
+
+export enum ScoreType {
+  NUMBERS = 'numbers',
+  LETTERS = 'letters'
+}
+
 export type BackgroundBlob = { type: 'image' | 'video'; value: Blob };
 export interface GroupPositionType {
   x: number;
@@ -95,10 +105,21 @@ export interface StoryStatistic {
   views: number;
 }
 
+export interface LayerData {
+  layersGroupId: string;
+  positionInGroup: number;
+  isActiveLayer: boolean;
+  score: {
+    letter: string;
+    points: number;
+  };
+}
+
 export interface Story {
   id: string;
   createdAt: string;
   storyData?: any;
+  layerData: LayerData;
   type: 'new' | 'exist';
   widgets: WidgetObjectType[];
   background: BackgroundType;
@@ -106,12 +127,28 @@ export interface Story {
   statistic?: StoryStatistic;
 }
 
-export interface FontParamsType {
+export interface StoryLayers {
+  [key: string]: {
+    id: string;
+    activeLayerId: string;
+    position: number;
+    layers: {
+      [key: string]: Story;
+    };
+  };
+}
+
+export type FontParamsType = {
   style: string;
   weight: number;
-}
+};
 
 export type EmojiItemType = {
   name: string;
   unicode: string;
 };
+
+export interface LayerWidgetObjectType extends WidgetObjectType {
+  storyId: string;
+  layersGroupId: string;
+}

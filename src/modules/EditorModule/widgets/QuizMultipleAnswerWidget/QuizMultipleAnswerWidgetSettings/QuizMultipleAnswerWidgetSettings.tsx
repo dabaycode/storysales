@@ -17,7 +17,7 @@ import {
   getAlignVerticalPosition,
   STORY_POSITION,
   EmojiItemType,
-  SettingsAnswersLeftChild,
+  SettingsAnswersType,
   SettingsFontSelector,
   SettingsSelect,
   FONT_STYLES
@@ -48,13 +48,6 @@ export const QuizMultipleAnswerWidgetSettings: React.FC<QuizMultipleAnswerWidget
 ) => {
   const { params, position, positionLimits, onChange, onChangePosition } = props;
 
-  const handleChange = useCallback(
-    (fieldName, value) => {
-      onChange({ ...params, [fieldName]: value });
-    },
-    [params, onChange]
-  );
-
   const handleChangeAnswer = (id: string) => (event: any) => {
     onChange({
       ...params,
@@ -83,7 +76,11 @@ export const QuizMultipleAnswerWidgetSettings: React.FC<QuizMultipleAnswerWidget
         {
           id: nanoid(),
           title: `Answer ${params.answers.length + 1}`,
-          emoji: { name: 'smile', unicode: '1f604' }
+          emoji: { name: 'smile', unicode: '1f604' },
+          score: {
+            letter: 'A',
+            points: 0
+          }
         }
       ]
     });
@@ -278,7 +275,7 @@ export const QuizMultipleAnswerWidgetSettings: React.FC<QuizMultipleAnswerWidget
           handleDropChangeOpen={handleDropChangeOpen}
           handleRemoveAnswer={handleRemoveAnswer}
           isInputDisabled={false}
-          leftChildType={SettingsAnswersLeftChild.EMOJI}
+          leftChildType={SettingsAnswersType.EMOJI}
         />
       </SettingsBox.Group>
 

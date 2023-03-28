@@ -1,20 +1,25 @@
 import React from 'react';
 import { useParams } from 'react-router-dom';
 import { useSelector } from 'react-redux';
-import { GroupsType, STORY_HEIGHT, STORY_HEIGHT_LARGE, STORY_WIDTH } from '@features';
+import {
+  GroupsType,
+  SettingsOpenSelect,
+  STORY_HEIGHT,
+  STORY_HEIGHT_LARGE,
+  STORY_WIDTH
+} from '@features';
 import { RootState, useAppDispatch } from '@store';
 import { ColorPicker, SettingsBox } from '@modules';
 import {
   fetchCreateStory,
-  fetchRemoveStory,
   storiesSlice,
-  fetchSaveStories,
   fetchUpdateStoryBackground,
   fetchChangeStoryVisibility,
-  fetchUpdateStoryStatus
+  fetchRemoveLayersGroup,
+  fetchUpdateLayersGroupStatus
 } from '@features/stories/storiesSlice';
 import { nanoid } from 'nanoid';
-import { Story, BackgroundBlob, StoryStatus, StorySize } from '@features/stories/types';
+import { BackgroundBlob, StoryStatus, StorySize } from '@features/stories/types';
 import { informSlice } from '@features/inform';
 import { onUploadProgress } from '@features/inform/utils';
 import { useTranslation } from 'react-i18next';
@@ -24,15 +29,16 @@ import { COLOR_DEFAULT } from '@modules/EditorModule/widgets/_components/ColorPi
 import block from 'bem-cn';
 import { BackgroundType } from '@storysdk/react';
 import { Icon, SwitchGroup } from '@components';
+import { getActiveStoriesFlatterArr, getInitStoryParams } from '@utils';
 import { SettingsButton } from '../../editorSettings/components/SettingsButton/SettingsButton';
 import { SettingsSelect } from '../../editorSettings/components/SettingsSelect/SettingsSelect';
 import { ControlGroup } from '../../editorSettings/components/ControlGroup/ControlGroup';
 import { SettingsInput } from '../../editorSettings/components/SettingsInput/SettingsInput';
-import './StoryTools.scss';
+import './StoryDesignTools.scss';
 
-const b = block('StoryTools');
+const b = block('StoryDesignTools');
 
-const StoryTools: React.FC = () => {
+export const StoryDesignTools: React.FC = () => {
   const { appId, groupId, type } = useParams<{
     appId: string;
     groupId: string;
@@ -40,16 +46,22 @@ const StoryTools: React.FC = () => {
   }>();
   const dispatch = useAppDispatch();
   const stories = useSelector((store: RootState) => store.stories.stories);
-  const selectedStoryId =
-    useSelector((store: RootState) => store.stories.editor.selectedStoryId) ?? '';
-  const selectedStory = useSelector((store: RootState) => store.stories.stories[selectedStoryId]);
+  const selectedLayersGroupId =
+    useSelector((store: RootState) => store.stories.editor.selectedLayersGroupId) ?? '';
+  const selectedLayerGroup = useSelector(
+    (store: RootState) => store.stories.stories[selectedLayersGroupId]
+  );
+  const creatingStoryStatus = useSelector((store: RootState) => store.stories.creatingStatus);
+  const selectedStoryId = selectedLayerGroup.activeLayerId;
+  const selectedStory = selectedLayerGroup ? selectedLayerGroup.layers[selectedStoryId] : undefined;
+
   const onDefaultLocale = useIsDefaultLanguageChoosen();
   const app = useSelector((store: RootState) => store.appManager);
   const isActive = app.currentLocale && !selectedStory?.storyData[app.currentLocale].is_hidden;
   const isPublished =
     app.currentLocale && selectedStory?.storyData[app.currentLocale].status === StoryStatus.ACTIVE;
 
-  const positionsValues = Object.values(stories).map(({ id }: Story, index) => ({
+  const positionsValues = getActiveStoriesFlatterArr(stories).map((_, index) => ({
     value: index + 1,
     title: `#${index + 1}`
   }));
@@ -59,6 +71,14 @@ const StoryTools: React.FC = () => {
 
   const groupList = type === GroupsType.GROUP ? groups : onboardings;
   const currentGroup = groupList.find((group) => group.id === groupId);
+
+  let lastLayersGroupPosition = 0;
+
+  Object.values(stories).forEach((story) => {
+    if (story.position > lastLayersGroupPosition) {
+      lastLayersGroupPosition = story.position;
+    }
+  });
 
   const { t } = useTranslation();
 
@@ -80,6 +100,7 @@ const StoryTools: React.FC = () => {
       dispatch(
         fetchUpdateStoryBackground({
           storyId: selectedStoryId,
+          layersGroupId: selectedLayersGroupId,
           background: background as BackgroundBlob,
           onUploadProgress: onUploadProgress(dispatch),
           modalProgressId: newModalId
@@ -89,6 +110,7 @@ const StoryTools: React.FC = () => {
       dispatch(
         storiesSlice.actions.setBackground({
           id: selectedStoryId,
+          layersGroupId: selectedLayersGroupId,
           background: {
             ...background,
             isFilled: selectedStory?.background.isFilled ?? false
@@ -102,53 +124,60 @@ const StoryTools: React.FC = () => {
     dispatch(
       storiesSlice.actions.setBackgroundFilled({
         id: selectedStoryId,
+        layersGroupId: selectedLayersGroupId,
         isFilled
       })
     );
   };
 
-  const handleRemoveStory = () => {
-    dispatch(fetchRemoveStory({ appId, groupId, storyId: selectedStoryId })).then(() => {
-      let i = 0;
-
-      const newStories = Object.values(stories)
-        .filter((item) => item.id !== selectedStoryId)
-        .sort((storyA, storyB) => (storyA.position < storyB.position ? -1 : 1))
-        .map((item) => {
-          i += 1;
-
-          return {
-            ...item,
-            position: i
-          };
-        });
-
-      dispatch(storiesSlice.actions.updateStories(newStories));
-      if (newStories[newStories.length - 1]) {
-        dispatch(storiesSlice.actions.setSelectedStoryId(newStories[newStories.length - 1].id));
-      } else {
-        dispatch(storiesSlice.actions.setSelectedStoryId(null));
-      }
-      dispatch(fetchSaveStories({ appId, groupId, stories: newStories, noNotification: true }));
-    });
+  const handleRemoveLayersGroup = () => {
+    dispatch(
+      fetchRemoveLayersGroup({
+        appId,
+        groupId,
+        layersGroupId: selectedLayersGroupId
+      })
+    );
   };
 
   const handleChangePosition = (position: number) => {
     dispatch(storiesSlice.actions.setPosition(position));
   };
 
-  // TODO: Дописать проверку на дубликат позиции
-  const handleCopyStory = () => {
-    dispatch(
-      fetchCreateStory({
-        appId,
-        groupId,
-        story: {
-          ...stories[selectedStoryId],
-          position: positionsValues[positionsValues.length - 1].value + 1
-        }
-      })
-    );
+  const handleCopyLayersGroup = () => {
+    const layerData = {
+      layersGroupId: nanoid(),
+      score: {
+        letter: 'A',
+        points: 0
+      }
+    };
+
+    for (const layerId in stories[selectedLayersGroupId].layers) {
+      if (stories[selectedLayersGroupId].layers[layerId]) {
+        dispatch(
+          fetchCreateStory({
+            appId,
+            groupId,
+            story: {
+              ...stories[selectedLayersGroupId].layers[layerId],
+              widgets: stories[selectedLayersGroupId].layers[layerId].widgets.map((widget) => ({
+                ...widget,
+                id: nanoid()
+              })),
+              layerData: {
+                ...layerData,
+                isActiveLayer:
+                  stories[selectedLayersGroupId].layers[layerId].layerData.isActiveLayer,
+                positionInGroup:
+                  stories[selectedLayersGroupId].layers[layerId].layerData.positionInGroup
+              },
+              position: lastLayersGroupPosition + 1
+            }
+          })
+        );
+      }
+    }
   };
 
   const handleChangeVisibility = (isHidden: boolean) => {
@@ -156,6 +185,7 @@ const StoryTools: React.FC = () => {
       fetchChangeStoryVisibility({
         appId,
         groupId,
+        layersGroupId: selectedLayersGroupId,
         storyId: selectedStoryId,
         isHidden
       })
@@ -163,13 +193,54 @@ const StoryTools: React.FC = () => {
   };
 
   const handleChangeSatus = (status: StoryStatus) => {
-    dispatch(fetchUpdateStoryStatus({ appId, groupId, storyId: selectedStoryId, status }));
+    dispatch(
+      fetchUpdateLayersGroupStatus({
+        appId,
+        groupId,
+        layersGroupId: selectedLayersGroupId,
+        status
+      })
+    );
+  };
+
+  let lastLayerInGroupPosition = 0;
+
+  const layers = Object.values(selectedLayerGroup.layers)
+    .sort((layerA, layerB) => layerA.layerData.positionInGroup - layerB.layerData.positionInGroup)
+    .map((layer) => {
+      if (layer.layerData.positionInGroup > lastLayerInGroupPosition) {
+        lastLayerInGroupPosition = layer.layerData.positionInGroup;
+      }
+
+      return {
+        value: layer.id,
+        title: `${t('editor.layer')} #${layer.layerData.positionInGroup}`
+      };
+    });
+
+  const handleAddLayer = () => {
+    if (creatingStoryStatus !== 'creating') {
+      dispatch(
+        fetchCreateStory({
+          appId,
+          groupId,
+          story: getInitStoryParams(stories[selectedLayersGroupId].position, {
+            ...stories[selectedLayersGroupId].layers[selectedStoryId].layerData,
+            positionInGroup: lastLayerInGroupPosition + 1,
+            isActiveLayer: false
+          })
+        })
+      );
+    }
+  };
+
+  const handleChangeLayer = (id: string) => {
+    dispatch(storiesSlice.actions.setActiveLayerId(id));
   };
 
   return (
-    <SettingsBox>
+    <SettingsBox withToggle>
       <SettingsBox.Title>{t('editor.storySettings')}</SettingsBox.Title>
-
       <SettingsBox.Group title={t('editor.storySize')}>
         <ControlGroup isLocked>
           <SettingsInput disabled postfix="px" prefix="W" type="number" value={STORY_WIDTH} />
@@ -185,6 +256,13 @@ const StoryTools: React.FC = () => {
             }
           />
         </ControlGroup>
+      </SettingsBox.Group>
+      <SettingsBox.Group title={t('editor.layers')} onAction={handleAddLayer}>
+        <SettingsOpenSelect
+          options={layers}
+          value={selectedLayerGroup.activeLayerId}
+          onChange={handleChangeLayer}
+        />
       </SettingsBox.Group>
       <SettingsBox.Group title={t('editor.storyPosition')}>
         <SettingsSelect
@@ -210,7 +288,7 @@ const StoryTools: React.FC = () => {
       <SettingsBox.Group>
         {onDefaultLocale && (
           <SettingsBox.Field>
-            <SettingsButton icon={<Icon name="copy" />} onClick={handleCopyStory}>
+            <SettingsButton icon={<Icon name="copy" />} onClick={handleCopyLayersGroup}>
               {t('editor.duplicate')}
             </SettingsButton>
           </SettingsBox.Field>
@@ -226,7 +304,7 @@ const StoryTools: React.FC = () => {
 
         <SettingsBox.Field>
           {onDefaultLocale ? (
-            <SettingsButton icon={<Icon name="delete" />} onClick={handleRemoveStory}>
+            <SettingsButton icon={<Icon name="delete" />} onClick={handleRemoveLayersGroup}>
               {t('editor.delete')}
             </SettingsButton>
           ) : (
@@ -242,5 +320,3 @@ const StoryTools: React.FC = () => {
     </SettingsBox>
   );
 };
-
-export default StoryTools;

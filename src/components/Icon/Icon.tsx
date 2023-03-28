@@ -234,7 +234,7 @@ interface Props {
   color?: string;
 }
 
-export const Icon: React.FunctionComponent<Props> = (props) => {
+export const Icon: React.FC<Props> = (props) => {
   const { name, variant = variants.DEFAULT, className } = props;
 
   const nameClassName = !!name && `icon-${name}`;

@@ -10,3 +10,4 @@ export * from './WidgetThemes';
 export * from './ImageLoaderWrapper';
 export * from './LinkAndActionSelect';
 export * from './StoryPreviewIcon';
+export * from './EditorModeToggle';

@@ -1,6 +1,5 @@
-import { StorySize } from '@features/stories';
+import { StorySize, ScoreType } from '@features/stories';
 
-/* eslint-disable no-shadow */
 export interface StoriesGroupAnalytic {
   click: number;
   duration: number;
@@ -25,6 +24,8 @@ export interface StoriesGroupSettings {
   isProgressHidden?: boolean;
   isProhibitToClose?: boolean;
   addToStories?: boolean;
+  scoreType?: ScoreType;
+  scoreResultLayersGroupId?: string;
 }
 
 export interface StoriesGroup extends StoriesGroupBase {

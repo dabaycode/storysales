@@ -4,9 +4,8 @@ import { useSelector } from 'react-redux';
 import { RootState } from '@store';
 import SimpleBar from 'simplebar-react';
 import { useParams } from 'react-router-dom';
-import { useFetchApps, useSelectApp } from '@features';
+import { useFetchApps, useSelectApp, SettingsFactory } from '@features';
 import { useAuth } from '@hooks';
-import WidgetSettingsFactory from '../../../../features/stories/containers/SettingsPanel/WidgetSettingsFactory';
 import { EditorHeader, EditorSidebar } from './components';
 
 import 'simplebar-react/dist/simplebar.min.css';
@@ -16,7 +15,7 @@ const b = block('EditorLayout');
 
 export const EditorLayout: React.FC = ({ children }) => {
   const isPickerOpen = useSelector((store: RootState) => store.stories.editor.isPickerOpen);
-  const storyId = useSelector((store: RootState) => store.stories.editor.selectedStoryId);
+  const storyId = useSelector((store: RootState) => store.stories.editor.selectedLayersGroupId);
 
   const { appId } = useParams<{ appId: string }>();
 
@@ -45,7 +44,7 @@ export const EditorLayout: React.FC = ({ children }) => {
             scrollableNodeProps={{ className: b('settingsContentWrapper') }}
           >
             <div className={b('settings')}>
-              <WidgetSettingsFactory />
+              <SettingsFactory />
             </div>
           </SimpleBar>
         )}

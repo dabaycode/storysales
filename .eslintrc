@@ -35,6 +35,7 @@
       "error",
       "never"
     ],
+    "no-shadow": ["warn"],
     "import/no-unresolved": 0,
     "import/no-extraneous-dependencies": [
       "error",

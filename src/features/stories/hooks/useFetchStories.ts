@@ -6,14 +6,13 @@ import { fetchGetStories } from '../storiesSlice';
 
 export const useFetchStories = (appId: string, groupId: string, stopFetching?: boolean) => {
   const dispatch = useAppDispatch();
-  const app = useSelector((store: RootState) => store.appManager);
-  const stories = useSelector((store: RootState) => store.stories);
-  const currentLocale = app.currentLocale;
+  const currentLocale = useSelector((store: RootState) => store.appManager.currentLocale);
+  const storiesStatus = useSelector((store: RootState) => store.stories.status);
   const prevLocale = usePrevious(currentLocale);
 
   useEffect(() => {
     if (
-      (appId && groupId && stories.status !== 'pending' && !stopFetching) ||
+      (appId && groupId && storiesStatus !== 'pending' && !stopFetching) ||
       (currentLocale && prevLocale && currentLocale !== prevLocale)
     ) {
       dispatch(fetchGetStories({ appId, groupId }));

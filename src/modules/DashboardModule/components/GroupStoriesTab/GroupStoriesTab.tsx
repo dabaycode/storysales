@@ -1,6 +1,5 @@
 import React from 'react';
 import block from 'bem-cn';
-import './GroupStoriesTab.scss';
 import { useParams, Link } from 'react-router-dom';
 import { useSelector } from 'react-redux';
 import { DashboardStories, GroupsType, StoriesFilter } from '@features';
@@ -10,6 +9,7 @@ import { useTranslation } from 'react-i18next';
 import { useFetchStories } from '@features/stories/hooks';
 import { useGroup } from '@features/groups/hooks';
 import { IconEditFresh } from '@components';
+import './GroupStoriesTab.scss';
 
 const b = block('GroupStoriesTab');
 

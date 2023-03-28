@@ -74,7 +74,7 @@ export const DropArea: React.FunctionComponent<PropTypes> = ({
         onChange={inputChangeHandler}
       />
 
-      {currentImage && <img className={b('image')} src={currentImage as string} />}
+      {currentImage && <img alt="" className={b('image')} src={currentImage as string} />}
     </div>
   );
 };
