@@ -20,6 +20,6 @@ export const getInitStoryParams = (position: number = 1, layerData?: LayerData):
       letter: 'A',
       points: 0
     },
-    isActiveLayer: true
+    isDefaultLayer: true
   }
 });

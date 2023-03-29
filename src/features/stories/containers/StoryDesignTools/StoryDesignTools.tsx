@@ -3,7 +3,7 @@ import { useParams } from 'react-router-dom';
 import { useSelector } from 'react-redux';
 import {
   GroupsType,
-  SettingsOpenSelect,
+  SettingsOpenLayerSelect,
   STORY_HEIGHT,
   STORY_HEIGHT_LARGE,
   STORY_WIDTH
@@ -16,7 +16,8 @@ import {
   fetchUpdateStoryBackground,
   fetchChangeStoryVisibility,
   fetchRemoveLayersGroup,
-  fetchUpdateLayersGroupStatus
+  fetchUpdateLayersGroupStatus,
+  fetchRemoveStory
 } from '@features/stories/storiesSlice';
 import { nanoid } from 'nanoid';
 import { BackgroundBlob, StoryStatus, StorySize } from '@features/stories/types';
@@ -167,8 +168,8 @@ export const StoryDesignTools: React.FC = () => {
               })),
               layerData: {
                 ...layerData,
-                isActiveLayer:
-                  stories[selectedLayersGroupId].layers[layerId].layerData.isActiveLayer,
+                isDefaultLayer:
+                  stories[selectedLayersGroupId].layers[layerId].layerData.isDefaultLayer,
                 positionInGroup:
                   stories[selectedLayersGroupId].layers[layerId].layerData.positionInGroup
               },
@@ -214,7 +215,8 @@ export const StoryDesignTools: React.FC = () => {
 
       return {
         value: layer.id,
-        title: `${t('editor.layer')} #${layer.layerData.positionInGroup}`
+        title: `${t('editor.layer')} #${layer.layerData.positionInGroup} ${layer.layerData.isDefaultLayer ? `(${t('editor.default')})` : ''
+          }`
       };
     });
 
@@ -227,7 +229,8 @@ export const StoryDesignTools: React.FC = () => {
           story: getInitStoryParams(stories[selectedLayersGroupId].position, {
             ...stories[selectedLayersGroupId].layers[selectedStoryId].layerData,
             positionInGroup: lastLayerInGroupPosition + 1,
-            isActiveLayer: false
+            isActiveLayerInEditor: true,
+            isDefaultLayer: false
           })
         })
       );
@@ -236,6 +239,26 @@ export const StoryDesignTools: React.FC = () => {
 
   const handleChangeLayer = (id: string) => {
     dispatch(storiesSlice.actions.setActiveLayerId(id));
+  };
+
+  const handleChangeDefaultLayerId = (id: string) => {
+    dispatch(storiesSlice.actions.setDefaultLayerId(id));
+  };
+
+  const handleRemoveLayer = (id: string) => {
+    const newDefaultId = layers.find((layer) => layer.value !== id)?.value;
+    if (selectedLayerGroup.defaultLayerId === id && newDefaultId) {
+      dispatch(storiesSlice.actions.setDefaultLayerId(newDefaultId));
+    }
+
+    dispatch(
+      fetchRemoveStory({
+        appId,
+        groupId,
+        storyId: id,
+        layersGroupId: selectedLayersGroupId
+      })
+    );
   };
 
   return (
@@ -258,10 +281,13 @@ export const StoryDesignTools: React.FC = () => {
         </ControlGroup>
       </SettingsBox.Group>
       <SettingsBox.Group title={t('editor.layers')} onAction={handleAddLayer}>
-        <SettingsOpenSelect
+        <SettingsOpenLayerSelect
+          defaultId={selectedLayerGroup.defaultLayerId}
           options={layers}
           value={selectedLayerGroup.activeLayerId}
           onChange={handleChangeLayer}
+          onChangeDefaultId={handleChangeDefaultLayerId}
+          onRemoveLayer={handleRemoveLayer}
         />
       </SettingsBox.Group>
       <SettingsBox.Group title={t('editor.storyPosition')}>

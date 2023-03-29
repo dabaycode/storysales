@@ -242,6 +242,7 @@
         "showPhone": "Show phone",
         "storyPosition": "Story order",
         "layer": "Layer",
+        "default": "Default",
         "layers": "Layers",
         "background": "Background",
         "storyAfterAnswer": "Select action",

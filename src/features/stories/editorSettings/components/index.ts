@@ -15,3 +15,4 @@ export * from './SettingsCollapse';
 export * from './SettingsScoreAnswers';
 export * from './SettingsOpenSelect';
 export * from './SettingsLayerSelect';
+export * from './SettingsOpenLayerSelect';

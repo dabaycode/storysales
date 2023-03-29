@@ -132,6 +132,7 @@ export const storiesSlice = createSlice({
         state.stories[action.payload.layerData.layersGroupId] = {
           id: action.payload.layerData.layersGroupId,
           activeLayerId: action.payload.id,
+          defaultLayerId: action.payload.id,
           position: action.payload.position,
           layers: {
             [action.payload.id]: action.payload
@@ -144,7 +145,10 @@ export const storiesSlice = createSlice({
 
       state.creatingStatus = 'created';
     },
-    removeStory(state, action: PayloadAction<{ layersGroupId: string; storyId: string }>) {
+    removeStory(
+      state,
+      action: PayloadAction<{ layersGroupId: string; storyId: string; updatePositions?: boolean }>
+    ) {
       if (Object.keys(state.stories[action.payload.layersGroupId].layers).length === 1) {
         let lastPosition = 0;
         let prevLayerIndex = 0;
@@ -200,11 +204,30 @@ export const storiesSlice = createSlice({
         }
       } else {
         const layersGroups = state.stories[action.payload.layersGroupId];
+        const layers = Object.values(layersGroups.layers).sort(
+          (layerA, layerB) => layerA.layerData.positionInGroup - layerB.layerData.positionInGroup
+        );
+
+        if (action.payload.updatePositions) {
+          const newLayers = layers.filter(({ id }) => id !== action.payload.storyId);
+          newLayers.forEach((item, index) => {
+            state.stories[action.payload.layersGroupId].layers[item.id].layerData.positionInGroup =
+              index + 1;
+
+            state.editor.changedObjects = [
+              ...state.editor.changedObjects,
+              {
+                id: nanoid(),
+                layersGroupId: item.layerData.layersGroupId,
+                storyId: item.id,
+                saveStatus: SaveStatus.NOT_SAVED
+              }
+            ];
+          });
+        }
 
         if (layersGroups.activeLayerId === action.payload.storyId) {
-          const nextLayer = Object.values(layersGroups.layers).find(
-            ({ id }) => id !== action.payload.storyId
-          );
+          const nextLayer = layers.find(({ id }) => id !== action.payload.storyId);
 
           if (nextLayer) {
             state.stories[action.payload.layersGroupId].activeLayerId = nextLayer.id;
@@ -226,9 +249,31 @@ export const storiesSlice = createSlice({
         for (const layerId in state.stories[selectedLayersGroupId].layers) {
           if (
             layerId !== action.payload &&
-            state.stories[selectedLayersGroupId].layers[layerId]?.layerData.isActiveLayer
+            state.stories[selectedLayersGroupId].layers[layerId]?.layerData.isActiveLayerInEditor
           ) {
-            state.stories[selectedLayersGroupId].layers[layerId].layerData.isActiveLayer = false;
+            state.stories[selectedLayersGroupId].layers[
+              layerId
+            ].layerData.isActiveLayerInEditor = false;
+          }
+        }
+
+        state.stories[selectedLayersGroupId].layers[
+          action.payload
+        ].layerData.isActiveLayerInEditor = true;
+      }
+    },
+    setDefaultLayerId(state, action: PayloadAction<string>) {
+      const selectedLayersGroupId = state.editor.selectedLayersGroupId;
+
+      if (selectedLayersGroupId) {
+        state.stories[selectedLayersGroupId].defaultLayerId = action.payload;
+
+        for (const layerId in state.stories[selectedLayersGroupId].layers) {
+          if (
+            layerId !== action.payload &&
+            state.stories[selectedLayersGroupId].layers[layerId]?.layerData.isDefaultLayer
+          ) {
+            state.stories[selectedLayersGroupId].layers[layerId].layerData.isDefaultLayer = false;
 
             state.editor.changedObjects = [
               ...state.editor.changedObjects,
@@ -242,7 +287,7 @@ export const storiesSlice = createSlice({
           }
         }
 
-        state.stories[selectedLayersGroupId].layers[action.payload].layerData.isActiveLayer = true;
+        state.stories[selectedLayersGroupId].layers[action.payload].layerData.isDefaultLayer = true;
 
         state.editor.changedObjects = [
           ...state.editor.changedObjects,
@@ -903,7 +948,8 @@ export const fetchRemoveStory = createAsyncThunk(
       dispatch(
         storiesSlice.actions.removeStory({
           layersGroupId: params.layersGroupId,
-          storyId: params.storyId
+          storyId: params.storyId,
+          updatePositions: true
         })
       );
 
