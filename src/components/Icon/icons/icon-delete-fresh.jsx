@@ -4,7 +4,6 @@ import PropTypes from 'prop-types';
 const IconDeleteFresh = ({ className }) => (
   <svg
     className={className}
-    fill="none"
     fill="white"
     height="22"
     viewBox="0 0 22 22"

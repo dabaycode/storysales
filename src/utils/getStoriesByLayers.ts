@@ -11,12 +11,14 @@ export const getStoriesByLayers = (stories: Story[]): StoryLayers => {
           storiesByLayers[item.layerData.layersGroupId] = {
             id: item.layerData.layersGroupId,
             activeLayerId: item.id,
+            defaultLayerId: item.id,
             layers: { [item.id]: item },
             position: item.position
           };
         } else if (storiesByLayers[item.layerData.layersGroupId]?.layers) {
-          if (item.layerData.isActiveLayer) {
+          if (item.layerData.isDefaultLayer) {
             storiesByLayers[item.layerData.layersGroupId].activeLayerId = item.id;
+            storiesByLayers[item.layerData.layersGroupId].defaultLayerId = item.id;
           }
           storiesByLayers[item.layerData.layersGroupId].layers[item.id] = item;
         }

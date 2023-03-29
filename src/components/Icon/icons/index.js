@@ -110,6 +110,8 @@ import IconStoryPreviewNoMockup from './icon-story-preview-no-mockup';
 import IconStoryPreviewWithMockup from './icon-story-preview-with-mockup';
 import IconPreviewSettings from './icon-preview-settings';
 import IconRateStar from './icon-rate-star';
+import IconCheckCircleSmall from './icon-check-circle-small';
+import IconCheckCircleSmallFilled from './icon-check-circle-small-filled';
 
 export {
   IconElementAlignBottom,
@@ -223,5 +225,7 @@ export {
   IconStoryPreviewNoMockup,
   IconStoryPreviewWithMockup,
   IconPreviewSettings,
-  IconRateStar
+  IconRateStar,
+  IconCheckCircleSmall,
+  IconCheckCircleSmallFilled
 };

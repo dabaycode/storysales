@@ -99,8 +99,8 @@ export const DashboardStories: React.FC<PropsType> = ({ isLoading, type }) => {
               ...stories[story.layerData.layersGroupId].layers[layerId],
               layerData: {
                 ...layerData,
-                isActiveLayer:
-                  stories[story.layerData.layersGroupId].layers[layerId].layerData.isActiveLayer,
+                isDefaultLayer:
+                  stories[story.layerData.layersGroupId].layers[layerId].layerData.isDefaultLayer,
                 positionInGroup:
                   stories[story.layerData.layersGroupId].layers[layerId].layerData.positionInGroup
               },
