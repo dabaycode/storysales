@@ -4,6 +4,7 @@ import { useAppDispatch } from '@store';
 import { ErrorBoundary } from 'react-error-boundary';
 import { StoryHiddenMessage, StoryRenderingFallback } from '@features/stories/components';
 import {
+  BACKGROUND_HEIGHT_SIZE_INDEX,
   CARD_WIDTH_INIT,
   getReducedValue,
   GroupsType,
@@ -11,6 +12,7 @@ import {
   Story,
   StorySize
 } from '@features';
+import { useCardSize } from '@hooks';
 import StoryEditorInner from '../StoryEditorInner/StoryEditorInner';
 import { StoryEditorBackground, StoryEditorSelect, StorySizeToogle } from './_components';
 import './StoryEditor.scss';
@@ -44,6 +46,7 @@ interface StoryEditorProps {
 
 const PREVIEW_BORDER_RADIUS = 8;
 const INIT_BORDER_RADIUS = 65;
+const INIT_BACKGROUND_TOP = 20;
 
 const b = block('StoryEditor');
 
@@ -75,8 +78,30 @@ export const StoryEditor: React.FC<StoryEditorProps> = ({
   };
 
   const hiddenBorderRadius = getReducedValue(INIT_BORDER_RADIUS * cardWeight, CARD_WIDTH_INIT);
+  const backgroundSize = useCardSize(undefined, BACKGROUND_HEIGHT_SIZE_INDEX, true);
+  const backgroundTop = getReducedValue(
+    INIT_BACKGROUND_TOP * backgroundSize.width,
+    CARD_WIDTH_INIT
+  );
 
   const [showBounds, setShowBounds] = useState<BondsType>({ top: false, bottom: false });
+
+  const getProtectorTop = () => {
+    if (
+      isReadOnly &&
+      !isSelected &&
+      (groupType === GroupsType.ONBOARDING ||
+        (groupType === GroupsType.GROUP && !story.background.isFilled))
+    ) {
+      return cardTop;
+    }
+
+    if (isReadOnly && !isSelected && groupType === GroupsType.GROUP) {
+      return backgroundTop;
+    }
+
+    return 0;
+  };
 
   return (
     <>
@@ -84,6 +109,10 @@ export const StoryEditor: React.FC<StoryEditorProps> = ({
         className={b()}
         style={{
           width: isReadOnly && !isSelected ? cardWeight : editorSize.width,
+          height:
+            isReadOnly && !isSelected && groupType === GroupsType.GROUP && story.background.isFilled
+              ? backgroundSize.height
+              : 'auto',
           cursor: isReadOnly && !isNoSelectable ? 'pointer' : undefined
         }}
         onClick={isReadOnly && !isNoSelectable ? onToggleStory : undefined}
@@ -105,7 +134,7 @@ export const StoryEditor: React.FC<StoryEditorProps> = ({
         <div
           className={b('protector')}
           style={{
-            top: isReadOnly && !isSelected ? cardTop : 0
+            top: getProtectorTop()
           }}
         >
           {isHidden && (

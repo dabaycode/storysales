@@ -8,7 +8,11 @@ import { useParams } from 'react-router-dom';
 import SimpleBar from 'simplebar-react';
 import { useTranslation } from 'react-i18next';
 import { StoryCardMessage } from '@features/stories/components';
-import { useFetchStories, useIsDefaultLanguageChoosen } from '@features/stories/hooks';
+import {
+  useFetchStories,
+  useIsDefaultLanguageChoosen,
+  useLogicModeOff
+} from '@features/stories/hooks';
 import {
   checkIsNotInput,
   fetchUpdateOnboarding,
@@ -331,6 +335,13 @@ export const EditorStories: React.FC = () => {
 
     setStoriesSize(size);
   };
+
+  useLogicModeOff({
+    appId,
+    currentGroup,
+    selectedLayersGroupId,
+    selectedStoryId
+  });
 
   const editorSize = useCardSize(EDITOR_RATIO_INDEX);
 

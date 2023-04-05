@@ -30,7 +30,10 @@ export const SettingsOpenLayerSelect: React.FC<SettingsOpenLayerSelectProps> = (
     <div className={`${b()} ${className ?? ''}`}>
       <>
         {options.map((option) => (
-          <div className={b('option', { current: option.value === value })}>
+          <div
+            className={b('option', { current: option.value === value })}
+            key={`layerToSelect-${option.value}`}
+          >
             <span className={b('optionText')} onClick={() => onChange(option.value)}>
               {option.title}
             </span>

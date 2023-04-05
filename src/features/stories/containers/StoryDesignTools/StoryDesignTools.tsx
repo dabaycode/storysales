@@ -14,10 +14,10 @@ import {
   fetchCreateStory,
   storiesSlice,
   fetchUpdateStoryBackground,
-  fetchChangeStoryVisibility,
   fetchRemoveLayersGroup,
   fetchUpdateLayersGroupStatus,
-  fetchRemoveStory
+  fetchRemoveStory,
+  fetchChangeStoriesLayerVisibility
 } from '@features/stories/storiesSlice';
 import { nanoid } from 'nanoid';
 import { BackgroundBlob, StoryStatus, StorySize } from '@features/stories/types';
@@ -183,11 +183,10 @@ export const StoryDesignTools: React.FC = () => {
 
   const handleChangeVisibility = (isHidden: boolean) => {
     dispatch(
-      fetchChangeStoryVisibility({
+      fetchChangeStoriesLayerVisibility({
         appId,
         groupId,
         layersGroupId: selectedLayersGroupId,
-        storyId: selectedStoryId,
         isHidden
       })
     );
