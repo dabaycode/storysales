@@ -20,7 +20,7 @@ import {
   StoryLayers,
   LayerData
 } from './types';
-import { WidgetsToImage } from './consts';
+import { InteractiveWidgets, WidgetsToImage } from './consts';
 
 const initialState: StoriesState = {
   stories: {},
@@ -506,25 +506,27 @@ export const storiesSlice = createSlice({
         : null;
       const selectedWidgetIds = state.editor.selectedWidgetIds;
 
-      if (selectedStoryId && selectedLayersGroupId && selectedWidgetIds.length) {
-        state.stories[selectedLayersGroupId].layers[selectedStoryId].widgets = state.stories[
-          selectedLayersGroupId
-        ].layers[selectedStoryId].widgets.filter(({ id }) => !selectedWidgetIds.includes(id));
-
-        state.editor.selectedWidgetIds = state.editor.selectedWidgetIds.filter(
-          (id) => !selectedWidgetIds.includes(id)
-        );
-
-        state.editor.changedObjects = [
-          ...state.editor.changedObjects,
-          {
-            id: nanoid(),
-            storyId: selectedStoryId,
-            layersGroupId: selectedLayersGroupId,
-            saveStatus: SaveStatus.NOT_SAVED
-          }
-        ];
+      if (!(selectedStoryId && selectedLayersGroupId && selectedWidgetIds.length)) {
+        return;
       }
+
+      state.stories[selectedLayersGroupId].layers[selectedStoryId].widgets = state.stories[
+        selectedLayersGroupId
+      ].layers[selectedStoryId].widgets.filter(({ id }) => !selectedWidgetIds.includes(id));
+
+      state.editor.selectedWidgetIds = state.editor.selectedWidgetIds.filter(
+        (id) => !selectedWidgetIds.includes(id)
+      );
+
+      state.editor.changedObjects = [
+        ...state.editor.changedObjects,
+        {
+          id: nanoid(),
+          storyId: selectedStoryId,
+          layersGroupId: selectedLayersGroupId,
+          saveStatus: SaveStatus.NOT_SAVED
+        }
+      ];
     },
     updateStoryWidgets(state, action: PayloadAction<WidgetObjectType[]>) {
       const selectedLayersGroupId = state.editor.selectedLayersGroupId;
@@ -767,6 +769,77 @@ export const fetchUpdateStoryBackground = createAsyncThunk(
     }
   }
 );
+
+export const fetchChangeStoriesLayerVisibility = createAsyncThunk<
+  void,
+  { appId: string; groupId: string; layersGroupId: string; isHidden: boolean },
+  { state: RootState }
+>('stories/fetchUpdateLayersGroupStatus', async (params, { dispatch, getState }) => {
+  const { stories, appManager } = getState();
+
+  const currentLocale = appManager.currentLocale || appManager.appLocalization.default;
+
+  const layers = Object.values(stories.stories[params.layersGroupId].layers);
+
+  let isSuccessful = false;
+
+  await asyncForEach(layers, async (story: Story) => {
+    const storyData = {
+      ...story,
+      storyData: {
+        ...story.storyData,
+        [currentLocale]: {
+          ...story.storyData[currentLocale],
+          widgets: story.widgets,
+          is_hidden: params.isHidden
+        }
+      }
+    };
+
+    const { data } = await API.stories.update({
+      appId: params.appId,
+      groupId: params.groupId,
+      story: storyData
+    });
+
+    if (data.data && !data.error) {
+      isSuccessful = true;
+      dispatch(
+        storiesSlice.actions.setVisibility({
+          id: story.id,
+          layersGroupId: params.layersGroupId,
+          isHidden: params.isHidden,
+          currentLocale
+        })
+      );
+    }
+  });
+
+  if (isSuccessful) {
+    if (!params.isHidden) {
+      dispatch(
+        informSlice.actions.addMessage({
+          type: 'success',
+          text: i18n.t('notification.stories.shown')
+        })
+      );
+    } else {
+      dispatch(
+        informSlice.actions.addMessage({
+          type: 'success',
+          text: i18n.t('notification.stories.hidden')
+        })
+      );
+    }
+  } else {
+    dispatch(
+      informSlice.actions.addMessage({
+        type: 'error',
+        text: i18n.t('notification.stories.updateError')
+      })
+    );
+  }
+});
 
 export const fetchChangeStoryVisibility = createAsyncThunk<
   void,
