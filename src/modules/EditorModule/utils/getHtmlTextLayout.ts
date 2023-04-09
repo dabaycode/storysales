@@ -1,0 +1,71 @@
+import { GoogleFont } from '@features';
+import { TextWidgetParamsType } from '@storysdk/react';
+import { getFontLink, renderTextBackgroundStyles, renderBackgroundStyles } from '.';
+
+export const getHtmlTextLayout = (
+  width: number,
+  height: number,
+  params: TextWidgetParamsType,
+  fonts: GoogleFont[]
+) => {
+  const fontLink = getFontLink(fonts);
+  const IMAGE_QUALITY_INDEX = 1;
+
+  return {
+    width: Math.round(width * IMAGE_QUALITY_INDEX),
+    height: Math.round(height * IMAGE_QUALITY_INDEX),
+    head: fontLink || '',
+    body: `<div class="TextWidgetControl" style="opacity: ${
+      params.widgetOpacity ? +params.widgetOpacity / 100 : 1
+    };" ><div class="TextWidgetControl__container ${
+      params.color.type === 'gradient' ? 'TextWidgetControl__container_gradient' : ''
+    }" style="font-style: ${params.fontParams.style}; font-weight: ${
+      params.fontParams.weight
+    }; font-family: ${params.fontFamily}; font-size: ${Math.round(
+      params.fontSize * IMAGE_QUALITY_INDEX
+    )}px; text-align: ${params.align}; ${renderTextBackgroundStyles({
+      color: params.color,
+      returnType: 'string'
+    })}"><span class="TextWidgetControl__span">${params.text}</span></div>${
+      params.withFill
+        ? `<div class="TextWidgetControl__background" style="background: ${renderBackgroundStyles(
+            params.backgroundColor
+          )}"></div>`
+        : ''
+    }</div>`,
+    css: `
+    html, body {
+      margin: 0;
+      padding: 0;
+    }
+    * {
+      box-sizing: border-box;
+    }
+    .TextWidgetControl {
+      position: relative;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    .TextWidgetControl__container {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+    }
+    .TextWidgetControl__container_gradient {
+      -webkit-background-clip: text !important;
+      -webkit-text-fill-color: transparent;
+    }
+    .TextWidgetControl__span {
+      word-break: break-word;
+    }
+    .TextWidgetControl__background {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+    }`
+  };
+};

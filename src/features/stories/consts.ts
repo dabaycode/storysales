@@ -270,14 +270,14 @@ export const WidgetsToImage = [
   WidgetsTypes.ELLIPSE,
   WidgetsTypes.RECTANGLE,
   WidgetsTypes.TEXT,
-  WidgetsTypes.TALK_ABOUT
-  // WidgetsTypes.SLIDER,
-  // WidgetsTypes.QUESTION,
-  // WidgetsTypes.QUIZ_MULTIPLE_ANSWERS,
-  // WidgetsTypes.QUIZ_MULTIPLE_ANSWER_WITH_IMAGE,
-  // WidgetsTypes.QUIZ_ONE_ANSWER,
-  // WidgetsTypes.QUIZ_OPEN_ANSWER,
-  // WidgetsTypes.QUIZ_RATE
+  WidgetsTypes.TALK_ABOUT,
+  WidgetsTypes.SLIDER,
+  WidgetsTypes.QUESTION,
+  WidgetsTypes.QUIZ_MULTIPLE_ANSWERS,
+  WidgetsTypes.QUIZ_MULTIPLE_ANSWER_WITH_IMAGE,
+  WidgetsTypes.QUIZ_ONE_ANSWER,
+  WidgetsTypes.QUIZ_OPEN_ANSWER,
+  WidgetsTypes.QUIZ_RATE
 ];
 
 export const InteractiveWidgets = [

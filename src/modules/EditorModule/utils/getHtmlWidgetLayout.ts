@@ -1,11 +1,11 @@
 import { GoogleFont } from '@features';
-import { WidgetsTypes } from '@storysdk/react';
+import { WidgetPositionType, WidgetsTypes } from '@storysdk/react';
 import { MaterialIconToString } from '@components';
 import { getFontLink, renderTextBackgroundStyles, renderBackgroundStyles } from '.';
 
-export const getTextWidgetLayout = (
+export const getHtmlWidgetLayout = (
   widget: WidgetsTypes,
-  position: any,
+  position: WidgetPositionType,
   params: any,
   fonts: GoogleFont[]
 ) => {

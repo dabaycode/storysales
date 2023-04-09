@@ -22,6 +22,7 @@ import {
 } from '@features';
 import { EditorMode, SaveStatus, Story, StorySize } from '@features/stories/types';
 import { WidgetObjectType } from '@storysdk/react';
+import { WidgetsToImage } from '@features/stories/consts';
 import { useCardSize, useDebounce } from '@hooks';
 import { StoryRenderingFallback } from '../../components/StoryRenderingFallback/StoryRenderingFallback';
 import { fetchSaveStory, fetchSaveWidgetImage, storiesSlice } from '../../storiesSlice';
@@ -123,6 +124,7 @@ export const EditorStories: React.FC = () => {
     }
   }, [currentGroup]);
 
+  // TODO: перенеси в hoc
   useEffect(() => {
     const notSavedStoryObjects = changedObjectsDebounced
       .filter((item) => item.saveStatus === SaveStatus.NOT_SAVED)
@@ -148,12 +150,42 @@ export const EditorStories: React.FC = () => {
           ].widgets.find((w) => w.id === notSavedStoryObjects[layersGroupId].widgetId);
 
           if (widget) {
+            let sizes;
+            if (WidgetsToImage.includes(widget.content.type)) {
+              const widgetElement = document.querySelector(`#${widget.id}`);
+
+              if (widgetElement) {
+                const title = widgetElement.querySelector('.StorySdk-widgetTitle') as HTMLElement;
+                const answer = widgetElement.querySelector(
+                  '.StorySdk-widgetAnswerTitle'
+                ) as HTMLElement;
+
+                sizes = {
+                  widget: {
+                    width: widgetElement.clientWidth,
+                    height: widgetElement.clientHeight
+                  },
+                  title: {
+                    width: title ? title.clientWidth : 0,
+                    height: title ? title.clientHeight : 0,
+                    fontSize: title ? parseInt(title.style.fontSize, 10) : 0
+                  },
+                  answer: {
+                    width: answer ? answer.clientWidth : 0,
+                    height: answer ? answer.clientHeight : 0,
+                    fontSize: answer ? parseInt(answer.style.fontSize, 10) : 0
+                  }
+                };
+              }
+            }
+
             dispatch(
               fetchSaveWidgetImage({
                 appId,
                 groupId,
                 story,
-                widget
+                widget,
+                sizes
               })
             );
           }
