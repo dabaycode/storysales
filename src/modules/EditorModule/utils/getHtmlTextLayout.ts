@@ -45,6 +45,9 @@ export const getHtmlTextLayout = (
     }
     .TextWidgetControl {
       position: relative;
+    } 
+    .TextWidgetControl__span {
+      width: 100%;
     }
     .TextWidgetControl__container {
       position: relative;
