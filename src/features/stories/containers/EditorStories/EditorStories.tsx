@@ -130,7 +130,6 @@ export const EditorStories: React.FC = () => {
     }
   }, [currentGroup]);
 
-  // TODO: перенеси в hoc
   useEffect(() => {
     const notSavedStoryObjects = changedObjectsDebounced
       .filter((item) => item.saveStatus === SaveStatus.NOT_SAVED)
