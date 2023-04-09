@@ -1,7 +1,13 @@
 import { createAsyncThunk, createSlice, PayloadAction } from '@reduxjs/toolkit';
 import { API } from '@services';
 import { StoryStatus, informSlice, COPY_WIDGET_DEVIATION, makeNewWidgetFromExist } from '@features';
-import { BackgroundType, getTextWidgetLayout } from '@modules';
+import {
+  BackgroundType,
+  getHtmlTextLayout,
+  getHtmlWidgetLayout,
+  getWidgetImageParts,
+  getAdaptedTextParams
+} from '@modules';
 import { RootState } from '@store';
 import { nanoid } from 'nanoid';
 import { WidgetObjectType, WidgetsTypes } from '@storysdk/react';
@@ -18,9 +24,10 @@ import {
   SaveStatus,
   EditorMode,
   StoryLayers,
-  LayerData
+  LayerData,
+  WidgetElemetsSizes
 } from './types';
-import { InteractiveWidgets, WidgetsToImage } from './consts';
+import { WidgetsToImage } from './consts';
 
 const initialState: StoriesState = {
   stories: {},
@@ -1333,6 +1340,7 @@ export const fetchSaveWidgetImage = createAsyncThunk(
       groupId: string;
       story: Story;
       widget: WidgetObjectType;
+      sizes?: WidgetElemetsSizes;
     },
     { dispatch, getState }
   ) => {
@@ -1340,19 +1348,24 @@ export const fetchSaveWidgetImage = createAsyncThunk(
 
     const state = getState() as any;
 
-    const layoutData = getTextWidgetLayout(
-      params.widget.content.type,
-      params.widget.position,
-      params.widget.content.params,
-      state.fonts
-    );
+    const newStory = {
+      ...params.story
+    };
 
-    const { data } = await API.stories.html2img({ js: '', ...layoutData });
+    const imageParts = getWidgetImageParts(params.widget.content.type);
 
-    if (data && !data.error) {
-      const newStory = {
-        ...params.story,
-        widgets: params.story.widgets.map((widget) => {
+    if (imageParts.widget) {
+      const widgetLayoutData = getHtmlWidgetLayout(
+        params.widget.content.type,
+        params.widget.position,
+        params.widget.content.params,
+        state.fonts.fonts
+      );
+
+      const { data } = await API.stories.html2img({ js: '', ...widgetLayoutData });
+
+      if (data && !data.error) {
+        newStory.widgets = newStory.widgets.map((widget) => {
           if (widget.id === params.widget.id) {
             return {
               ...widget,
@@ -1364,13 +1377,107 @@ export const fetchSaveWidgetImage = createAsyncThunk(
           }
 
           return widget;
-        })
-      };
-
-      const currentLocale = state.appManager.currentLocale;
-      const locales = state.appManager.appLocalization.languages.map((lang: any) => lang.shortName);
-
-      await API.stories.update({ ...params, story: newStory, currentLocale, locales });
+        });
+      }
     }
+
+    if (imageParts.title && params.sizes?.title) {
+      const textParams = getAdaptedTextParams(
+        params.widget.content.type,
+        params.widget.content.params,
+        'title',
+        params.sizes?.title.fontSize
+      );
+
+      if (!textParams) return;
+
+      const titleLayoutData = getHtmlTextLayout(
+        params.sizes?.title.width,
+        params.sizes?.title.height,
+        textParams,
+        state.fonts.fonts
+      );
+
+      const { data } = await API.stories.html2img({ js: '', ...titleLayoutData });
+
+      if (data && !data.error) {
+        newStory.widgets = newStory.widgets.map((widget) => {
+          if (widget.id === params.widget.id) {
+            return {
+              ...widget,
+              content: {
+                ...widget.content,
+                widgetTitleImage: data.data
+              }
+            };
+          }
+          return widget;
+        });
+      }
+    }
+
+    if (imageParts.answers && params.sizes?.answers) {
+      // @ts-ignore
+      const answersParams = params.widget.content.params.answers
+        .map((answer: any) => ({
+          id: answer.id,
+          params: getAdaptedTextParams(
+            params.widget.content.type,
+            params.widget.content.params,
+            'answer',
+            params.sizes?.answers?.[answer.id].fontSize,
+            answer.title
+          )
+        }))
+        .filter((answerParams: any) => !!answerParams);
+
+      if (!answersParams.length) return;
+
+      await asyncForEach(answersParams, async (answer: any) => {
+        const answerLayoutData = getHtmlTextLayout(
+          params.sizes?.answers?.[answer.id].width ?? 0,
+          params.sizes?.answers?.[answer.id].height ?? 0,
+          answer.params,
+          state.fonts.fonts
+        );
+
+        const { data } = await API.stories.html2img({ js: '', ...answerLayoutData });
+
+        if (data && !data.error) {
+          // @ts-ignore
+          newStory.widgets = newStory.widgets.map((widget) => {
+            if (widget.id === params.widget.id) {
+              return {
+                ...widget,
+                content: {
+                  ...widget.content,
+                  params: {
+                    ...widget.content.params,
+                    // @ts-ignore
+                    answers: widget.content.params.answers.map((answerItem: any) => {
+                      if (answerItem.id === answer.id) {
+                        return {
+                          ...answerItem,
+                          answerTitleImage: data.data
+                        };
+                      }
+
+                      return answerItem;
+                    })
+                  }
+                }
+              };
+            }
+
+            return widget;
+          });
+        }
+      });
+    }
+
+    const currentLocale = state.appManager.currentLocale;
+    const locales = state.appManager.appLocalization.languages.map((lang: any) => lang.shortName);
+
+    await API.stories.update({ ...params, story: newStory, currentLocale, locales });
   }
 );

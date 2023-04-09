@@ -12,7 +12,10 @@ import {
   WidgetPositionType
 } from '@storysdk/react';
 
-export * from './getTextWidgetLayout';
+export * from './getHtmlWidgetLayout';
+export * from './getWidgetImageParts';
+export * from './getHtmlTextLayout';
+export * from './getAdaptedTextParams';
 
 function renderColor(color: string, opacity?: number) {
   if (color.includes('#') && opacity) {

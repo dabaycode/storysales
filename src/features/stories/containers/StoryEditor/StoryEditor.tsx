@@ -45,7 +45,7 @@ interface StoryEditorProps {
 }
 
 const PREVIEW_BORDER_RADIUS = 8;
-const INIT_BORDER_RADIUS = 65;
+const INIT_BORDER_RADIUS = 60;
 const INIT_BACKGROUND_TOP = 20;
 
 const b = block('StoryEditor');

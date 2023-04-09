@@ -154,3 +154,22 @@ export interface LayerWidgetObjectType extends WidgetObjectType {
   storyId: string;
   layersGroupId: string;
 }
+
+export type WidgetElemetsSizes = {
+  widget?: {
+    width: number;
+    height: number;
+  };
+  title?: {
+    width: number;
+    height: number;
+    fontSize: number;
+  };
+  answers?: {
+    [key: string]: {
+      width: number;
+      height: number;
+      fontSize: number;
+    };
+  };
+};

@@ -1,11 +1,11 @@
-import React, { useEffect, useState } from 'react';
-import cn from 'classnames';
+import React, { useEffect, useState, useMemo, memo } from 'react';
 import { getWidgetPositionLimits } from '@features/stories/consts';
 import { RootState, useAppDispatch } from '@store';
 import { useSelector } from 'react-redux';
-import { fetchUpdateApp } from '@features';
+import { fetchUpdateApp, storiesSlice } from '@features';
 import { WidgetObjectType, WidgetsTypes } from '@storysdk/react';
 import block from 'bem-cn';
+import { getWidgetImageParts } from '@modules';
 import { useDebounce } from '@hooks';
 import { renderWidgetControl } from '../../utils';
 import { WidgetLines } from './_components/WidgetLines';
@@ -34,7 +34,7 @@ const widgetRememberTypes = [
   WidgetsTypes.CLICK_ME
 ];
 
-const WidgetFactory: React.FC<WidgetFactoryProps> = (props) => {
+const WidgetFactory: React.FC<WidgetFactoryProps> = memo((props) => {
   const {
     widget,
     hoveredWidget,
@@ -55,6 +55,22 @@ const WidgetFactory: React.FC<WidgetFactoryProps> = (props) => {
 
   const positionLimits = getWidgetPositionLimits(widget.content.type);
   const [isFirst, setIsFirst] = useState(true);
+  const [widgetSizes, setWidgetSizes] = useState({
+    widget: {
+      width: 0,
+      height: 0
+    },
+    title: {
+      width: 0,
+      height: 0,
+      fontSize: 0
+    },
+    answer: {
+      width: 0,
+      height: 0,
+      fontSize: 0
+    }
+  });
 
   const handleHoverObject = () => {
     onHover(id);
@@ -130,6 +146,6 @@ const WidgetFactory: React.FC<WidgetFactoryProps> = (props) => {
       )}
     </div>
   );
-};
+});
 
 export default WidgetFactory;
