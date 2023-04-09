@@ -24,7 +24,8 @@ import {
   SaveStatus,
   EditorMode,
   StoryLayers,
-  LayerData
+  LayerData,
+  WidgetElemetsSizes
 } from './types';
 import { WidgetsToImage } from './consts';
 
@@ -1339,7 +1340,7 @@ export const fetchSaveWidgetImage = createAsyncThunk(
       groupId: string;
       story: Story;
       widget: WidgetObjectType;
-      sizes?: any;
+      sizes?: WidgetElemetsSizes;
     },
     { dispatch, getState }
   ) => {
@@ -1358,7 +1359,7 @@ export const fetchSaveWidgetImage = createAsyncThunk(
         params.widget.content.type,
         params.widget.position,
         params.widget.content.params,
-        state.fonts
+        state.fonts.fonts
       );
 
       const { data } = await API.stories.html2img({ js: '', ...widgetLayoutData });
@@ -1394,7 +1395,7 @@ export const fetchSaveWidgetImage = createAsyncThunk(
         params.sizes?.title.width,
         params.sizes?.title.height,
         textParams,
-        state.fonts
+        state.fonts.fonts
       );
 
       const { data } = await API.stories.html2img({ js: '', ...titleLayoutData });
@@ -1415,7 +1416,7 @@ export const fetchSaveWidgetImage = createAsyncThunk(
       }
     }
 
-    if (imageParts.answers && params.sizes?.answer) {
+    if (imageParts.answers && params.sizes?.answers) {
       // @ts-ignore
       const answersParams = params.widget.content.params.answers
         .map((answer: any) => ({
@@ -1424,7 +1425,7 @@ export const fetchSaveWidgetImage = createAsyncThunk(
             params.widget.content.type,
             params.widget.content.params,
             'answer',
-            params.sizes?.answer.fontSize,
+            params.sizes?.answers?.[answer.id].fontSize,
             answer.title
           )
         }))
@@ -1434,10 +1435,10 @@ export const fetchSaveWidgetImage = createAsyncThunk(
 
       await asyncForEach(answersParams, async (answer: any) => {
         const answerLayoutData = getHtmlTextLayout(
-          params.sizes?.answer.width,
-          params.sizes?.answer.height,
+          params.sizes?.answers?.[answer.id].width ?? 0,
+          params.sizes?.answers?.[answer.id].height ?? 0,
           answer.params,
-          state.fonts
+          state.fonts.fonts
         );
 
         const { data } = await API.stories.html2img({ js: '', ...answerLayoutData });

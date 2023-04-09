@@ -9,7 +9,7 @@ export const getAdaptedTextParams = (
 ): TextWidgetParamsType | undefined => {
   const adaptedParams = {
     fontSize: fontSize || 0,
-    align: 'center',
+    align: contentType === 'title' ? 'center' : 'left',
     widgetOpacity: 100,
     backgroundOpacity: 1,
     withFill: false

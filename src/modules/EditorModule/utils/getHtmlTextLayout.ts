@@ -40,24 +40,23 @@ export const getHtmlTextLayout = (
     }
     * {
       box-sizing: border-box;
+      margin: 0;
+      padding: 0;
     }
     .TextWidgetControl {
       position: relative;
-      border-radius: 8px;
-      overflow: hidden;
     }
     .TextWidgetControl__container {
       position: relative;
       width: 100%;
       height: 100%;
       z-index: 1;
+      display: flex;
+      align-items: center;
     }
     .TextWidgetControl__container_gradient {
       -webkit-background-clip: text !important;
       -webkit-text-fill-color: transparent;
-    }
-    .TextWidgetControl__span {
-      word-break: break-word;
     }
     .TextWidgetControl__background {
       position: absolute;

@@ -19,12 +19,12 @@ export const getWidgetImageParts = (type: WidgetsTypes) => {
     case WidgetsTypes.SLIDER:
     case WidgetsTypes.QUESTION:
     case WidgetsTypes.QUIZ_RATE:
+    case WidgetsTypes.QUIZ_OPEN_ANSWER:
       parts.title = true;
       break;
     case WidgetsTypes.QUIZ_MULTIPLE_ANSWERS:
     case WidgetsTypes.QUIZ_MULTIPLE_ANSWER_WITH_IMAGE:
     case WidgetsTypes.QUIZ_ONE_ANSWER:
-    case WidgetsTypes.QUIZ_OPEN_ANSWER:
       parts.title = true;
       parts.answers = true;
       break;

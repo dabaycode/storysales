@@ -20,7 +20,13 @@ import {
   GroupsType,
   STORY_HEIGHT
 } from '@features';
-import { EditorMode, SaveStatus, Story, StorySize } from '@features/stories/types';
+import {
+  EditorMode,
+  SaveStatus,
+  Story,
+  StorySize,
+  WidgetElemetsSizes
+} from '@features/stories/types';
 import { WidgetObjectType } from '@storysdk/react';
 import { WidgetsToImage } from '@features/stories/consts';
 import { useCardSize, useDebounce } from '@hooks';
@@ -150,15 +156,15 @@ export const EditorStories: React.FC = () => {
           ].widgets.find((w) => w.id === notSavedStoryObjects[layersGroupId].widgetId);
 
           if (widget) {
-            let sizes;
+            let sizes: WidgetElemetsSizes | undefined;
             if (WidgetsToImage.includes(widget.content.type)) {
               const widgetElement = document.querySelector(`#${widget.id}`);
 
               if (widgetElement) {
                 const title = widgetElement.querySelector('.StorySdk-widgetTitle') as HTMLElement;
-                const answer = widgetElement.querySelector(
+                const answers = widgetElement.querySelectorAll(
                   '.StorySdk-widgetAnswerTitle'
-                ) as HTMLElement;
+                ) as NodeListOf<HTMLElement>;
 
                 sizes = {
                   widget: {
@@ -169,13 +175,22 @@ export const EditorStories: React.FC = () => {
                     width: title ? title.clientWidth : 0,
                     height: title ? title.clientHeight : 0,
                     fontSize: title ? parseInt(title.style.fontSize, 10) : 0
-                  },
-                  answer: {
-                    width: answer ? answer.clientWidth : 0,
-                    height: answer ? answer.clientHeight : 0,
-                    fontSize: answer ? parseInt(answer.style.fontSize, 10) : 0
                   }
                 };
+
+                answers.forEach((answer) => {
+                  const answerId = answer.dataset.id;
+
+                  if (!answerId || !sizes) return;
+
+                  sizes.answers = sizes.answers || {};
+
+                  sizes.answers[answerId] = {
+                    width: answer.clientWidth,
+                    height: answer.clientHeight,
+                    fontSize: parseInt(answer.style.fontSize, 10)
+                  };
+                });
               }
             }
 
