@@ -1,11 +1,11 @@
-import React from 'react';
+import React, { useState } from 'react';
 import block from 'bem-cn';
 import { IconPasswordHidden, IconPasswordShown } from '@components';
 import './Input.scss';
 
 const b = block('Input');
 
-interface Props {
+interface InputProps {
   input: Partial<React.InputHTMLAttributes<HTMLInputElement>>;
   icon?: React.ReactNode;
   controls?: React.ReactNode;
@@ -16,7 +16,7 @@ interface Props {
   fieldName?: string;
 }
 
-const Input: React.FC<Props> = (props) => {
+const Input: React.FC<InputProps> = (props) => {
   const {
     input,
     icon,
@@ -29,7 +29,7 @@ const Input: React.FC<Props> = (props) => {
   } = props;
   const { type, ...rest } = input;
 
-  const [stateType, setType] = React.useState(type);
+  const [stateType, setType] = useState(type);
   const handleToggleType = () => setType(stateType === 'password' ? 'text' : 'password');
 
   return (

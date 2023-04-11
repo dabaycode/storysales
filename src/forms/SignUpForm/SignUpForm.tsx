@@ -2,8 +2,8 @@ import React from 'react';
 import { Field, reduxForm } from 'redux-form';
 import block from 'bem-cn';
 import { useTranslation } from 'react-i18next';
-import { validators, renderField, renderLightField } from '@utils';
-import { FormGroup, Checkbox } from '@components';
+import { validators, renderLightField } from '@utils';
+import { FormGroup } from '@components';
 import { FreshButton, FreshCheckbox } from '@components/_fresh';
 import i18n from '../../i18n/i18n';
 
@@ -54,12 +54,7 @@ export const SignUpForm = reduxForm({
         name="password"
         placeholder={t('auth.passwordPlaceholder')}
         type="password"
-        validate={[
-          validators.required,
-          validators.password,
-          validators.minLength(8),
-          validators.maxLength(256)
-        ]}
+        validate={[validators.required, validators.password]}
       />
       <Field
         className={b('privacy')}

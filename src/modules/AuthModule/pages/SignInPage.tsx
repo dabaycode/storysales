@@ -86,7 +86,8 @@ export const SignInPage: React.FunctionComponent = () => {
               },
               {
                 title: t('auth.help'),
-                href: 'https://docs.storysdk.com/'
+                href: 'https://docs.storysdk.com/',
+                isExternal: true
               }
             ]}
           />

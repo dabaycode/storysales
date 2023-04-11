@@ -1,6 +1,5 @@
 import React from 'react';
 import axios from 'axios';
-// eslint-disable-next-line import/named
 import { FormSubmitHandler } from 'redux-form';
 import { useHistory } from 'react-router-dom';
 import { SignUpForm } from '@forms';
@@ -64,7 +63,8 @@ export const SignUpPage: React.FunctionComponent = (props) => {
               },
               {
                 title: t('auth.help'),
-                href: 'https://docs.storysdk.com/'
+                href: 'https://docs.storysdk.com/',
+                isExternal: true
               }
             ]}
           />
