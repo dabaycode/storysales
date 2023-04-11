@@ -22,17 +22,17 @@ export const GroupStoriesTab: React.FC<StoriesTabType> = ({ type }) => {
   useFetchStories(appId, groupId);
 
   const groupsList = useSelector((store: RootState) => store.groups);
+  const storiesStatus = useSelector((store: RootState) => store.stories.status);
   const storiesGroup = useGroup(groupId, type);
 
   const { t } = useTranslation();
 
-  if (groupsList.status === 'pending') {
+  if (groupsList.status === 'pending' || storiesStatus === 'pending') {
     return (
       <div className={b()}>
         <div className={b('header')}>
           <div className={b('headerContainer')}>
             <Skeleton height={40} style={{ marginRight: 20, borderRadius: 12 }} width={138} />
-
             <Skeleton height={36} style={{ borderRadius: 12 }} width={84} />
           </div>
         </div>

@@ -76,9 +76,9 @@ export const getAdaptedTextParams = (
     case WidgetsTypes.QUIZ_OPEN_ANSWER:
       if (contentType === 'title' && !params.isTitleHidden) {
         adaptedParams.text = text || params.title;
-        adaptedParams.color = params.titleFont.fontColor;
-        adaptedParams.fontFamily = params.titleFont.fontFamily;
-        adaptedParams.fontParams = params.titleFont.fontParams;
+        adaptedParams.color = params.fontColor;
+        adaptedParams.fontFamily = params.fontFamily;
+        adaptedParams.fontParams = params.fontParams;
       } else {
         return undefined;
       }

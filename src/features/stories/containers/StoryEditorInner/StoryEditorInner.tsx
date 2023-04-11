@@ -13,6 +13,7 @@ import {
 import { OnSnap } from 'react-moveable';
 import { WidgetsToImage } from '@features/stories/consts';
 import { WidgetObjectType } from '@storysdk/react';
+import _ from 'lodash';
 import { useCardScale, useDebounce } from '@hooks';
 import StoryObjectComponent from '../WidgetFactory/WidgetFactory';
 import { storiesSlice } from '../../storiesSlice';
@@ -130,7 +131,7 @@ const StoryEditorInner: React.FC<StoryEditorProps> = ({
       storyState.widgets.forEach((widget) => {
         const prevWidget = story.widgets.find((w) => w.id === widget.id);
 
-        if (prevWidget && JSON.stringify(widget) !== JSON.stringify(prevWidget)) {
+        if (prevWidget && !_.isEqual(widget, prevWidget)) {
           dispatch(
             storiesSlice.actions.updateStoryWidget({
               widgetId: widget.id,

@@ -15,14 +15,12 @@ import { InteractionsTab } from './_components/InteractionsTab/InteractionsTab';
 
 const b = block('AppAnalyticsRoute');
 
-interface Props { }
-
 type RangeType = {
   from: any;
   to: any;
 };
 
-export const AppAnalyticsRoute: React.FunctionComponent<Props> = (props) => {
+export const AppAnalyticsRoute: React.FC = () => {
   const { appId, groupId } = useParams<{ appId: string; groupId?: string }>();
 
   const history = useHistory();

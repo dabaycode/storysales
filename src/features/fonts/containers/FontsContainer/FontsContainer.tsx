@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { RootState, useAppDispatch } from '@store';
 import { fetchGetFonts } from '@features/fonts';
 import { useSelector } from 'react-redux';
@@ -39,13 +39,13 @@ export const FontsContainer: React.FC = () => {
   const fonts = useSelector((store: RootState) => store.fonts).fonts;
   const dispatch = useAppDispatch();
 
-  React.useEffect(() => {
+  useEffect(() => {
     if (appManager.appsList.length && appManager.current) {
       dispatch(fetchGetFonts(appManager.current));
     }
   }, [appManager.current]);
 
-  React.useEffect(() => {
+  useEffect(() => {
     loadFontsToPage(fonts);
   }, [fonts]);
 

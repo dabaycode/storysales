@@ -12,3 +12,4 @@ export * from './transformWidgetParams';
 export * from './getInitParams';
 export * from './getStoriesFlatterArr';
 export * from './getStoriesByLayers';
+export * from './getDifferencesBetweenObjects';

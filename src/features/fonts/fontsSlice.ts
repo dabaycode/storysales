@@ -2,6 +2,7 @@ import { createAsyncThunk, createSlice, PayloadAction } from '@reduxjs/toolkit';
 import { API } from '@services';
 import { GoogleFont } from '@features/stories/editorSettings/components/SettingsFontSelector/SettingsFontSelector';
 import { RootState } from '@store';
+import { appsManagerSlice } from '@features/appsManagerSlice';
 
 interface State {
   fonts: GoogleFont[];
@@ -81,12 +82,31 @@ export const fetchInstallFont = createAsyncThunk<
   if (state.fonts.appId) {
     const app = state.appManager.appsList.filter((item) => item.id === state.fonts.appId)[0];
 
-    await API.apps.update({
+    const { data } = await API.apps.update({
       ...app,
       settings: {
         ...app.settings,
         fonts: [...state.fonts.fonts, font]
       }
     });
+
+    if (data.data && !data.error) {
+      dispatch(
+        appsManagerSlice.actions.setSettings({
+          ...app.settings,
+          fonts: [...state.fonts.fonts, font]
+        })
+      );
+
+      dispatch(
+        appsManagerSlice.actions.updateApp({
+          ...app,
+          settings: {
+            ...app.settings,
+            fonts: [...state.fonts.fonts, font]
+          }
+        })
+      );
+    }
   }
 });
