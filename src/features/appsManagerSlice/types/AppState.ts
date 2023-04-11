@@ -21,6 +21,8 @@ export type LocaleType = {
   icon: string;
   shortName: string;
 };
+
+export type SavingStatus = 'not_saved' | 'saving' | 'saved';
 export interface AppState {
   appsList: App[];
   currentLocale?: string;
@@ -28,6 +30,7 @@ export interface AppState {
   current: App['id'] | null;
   title: string;
   status: string;
+  savingStatus: SavingStatus;
   sdkToken: string;
   iosAppId?: string;
   androidAppId?: string;

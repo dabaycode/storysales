@@ -34,8 +34,7 @@ export const InteractionsTab = () => {
   );
   const appsState = useSelector((store: RootState) => store.appManager);
   const appLoadStatus = appsState.status;
-
-  const groups = useSelector((store: RootState) => store.groups.groups);
+  const groups = useSelector((store: RootState) => store.groupsAnalytic.data);
   const groupStatus = useSelector((store: RootState) => store.groups.status);
   const range = useSelector((store: RootState) => store.storiesAnalyticsGroup.range);
 

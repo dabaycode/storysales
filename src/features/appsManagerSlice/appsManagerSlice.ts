@@ -2,11 +2,12 @@ import { createAsyncThunk, createSlice, PayloadAction } from '@reduxjs/toolkit';
 import { API } from '@services';
 import { groupsSlice, informSlice } from '@features';
 import i18n from '../../i18n/i18n';
-import { App, FormState, AppState, LocaleType, SettingsType } from './types';
+import { App, FormState, AppState, LocaleType, SettingsType, SavingStatus } from './types';
 
 const initialState: AppState = {
   appsList: [],
   status: 'idle',
+  savingStatus: 'saved',
   current: null,
   appLocalization: null,
   currentLocale: undefined,
@@ -86,6 +87,9 @@ export const appsManagerSlice = createSlice({
     setStatus: (state, action: PayloadAction<string>) => {
       state.status = action.payload;
     },
+    setSavingStatus: (state, action: PayloadAction<SavingStatus>) => {
+      state.savingStatus = action.payload;
+    },
     selectApp: (state, action: PayloadAction<App>) => {
       state.current = action.payload.id;
       state.title = action.payload.title as string;
@@ -100,13 +104,12 @@ export const appsManagerSlice = createSlice({
     },
     createApp: (state, action: PayloadAction<App>) => {
       state.appsList = state.appsList.concat([action.payload]);
-
-      state.status = 'loaded';
     },
     updateApp: (state, action: PayloadAction<App>) => {
       state.appsList = state.appsList.map((app) =>
         app.id === action.payload.id ? { ...app, ...action.payload } : app
       );
+      state.savingStatus = 'saved';
     },
     removeApp: (state, action: PayloadAction<string>) => {
       const findIndex = state.appsList.findIndex(({ id }) => id === action.payload);
@@ -168,9 +171,9 @@ export const fetchUpdateApp = createAsyncThunk(
     },
     { dispatch, getState }
   ) => {
+    dispatch(appsManagerSlice.actions.setSavingStatus('saving'));
     const state = getState() as any;
     const app = state.appManager.appsList.filter((item: App) => item.id === params.id)[0];
-
     const { data } = await API.apps.update({ ...app, ...params });
 
     if (data.data && !data.error) {

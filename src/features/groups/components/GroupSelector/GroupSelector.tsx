@@ -5,6 +5,7 @@ import { useSelector } from 'react-redux';
 import { RootState, useAppDispatch } from '@store';
 import { useParams } from 'react-router-dom';
 import { fetchGroups, fetchOnboardings, GroupsType } from '@features';
+import Skeleton, { SkeletonTheme } from 'react-loading-skeleton';
 import { Drop } from '@custom';
 import { Icon } from '@components';
 
@@ -39,10 +40,21 @@ export const GroupSelector: React.FC<Props> = memo(({ onChange }) => {
   const control = (
     <div className={b('btn')}>
       <span className={b('title')}>
-        <img alt="" className={b('img', { current: true })} src={currentGroup?.image} />
-        <span className={b('text')}>{currentGroup?.title}</span>
+        {currentGroup ? (
+          <>
+            <img alt="" className={b('img', { current: true })} src={currentGroup?.image} />
+            <span className={b('text')}>{currentGroup?.title}</span>
+          </>
+        ) : (
+          <SkeletonTheme baseColor="#18182E" highlightColor="#0e0e2a">
+            <Skeleton height={20} style={{ marginRight: 8, borderRadius: '50%' }} width={20} />
+            <Skeleton height={20} style={{ borderRadius: 5 }} width={140} />
+          </SkeletonTheme>
+        )}
       </span>
-      <Icon className={b('chevron').toString()} name="chevron-down-fresh" variant="icons" />
+      {groupList.length > 1 && (
+        <Icon className={b('chevron').toString()} name="chevron-down-fresh" variant="icons" />
+      )}
     </div>
   );
 
