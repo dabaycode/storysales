@@ -6,15 +6,23 @@ import './FooterLinks.scss';
 const b = block('FooterLinks');
 
 type PropTypes = {
-  links: Array<{ href: string; title: string }>;
+  links: Array<{ href: string; title: string; isExternal?: boolean }>;
 };
 
 export const FooterLinks = ({ links }: PropTypes) => (
   <section className={b()}>
     {links.map((link) => (
-      <Link className={b('link')} to={link.href}>
-        {link.title}
-      </Link>
+      <>
+        {link.isExternal ? (
+          <a className={b('link')} href={link.href} target="_blank">
+            {link.title}
+          </a>
+        ) : (
+          <Link className={b('link')} to={link.href}>
+            {link.title}
+          </Link>
+        )}
+      </>
     ))}
   </section>
 );

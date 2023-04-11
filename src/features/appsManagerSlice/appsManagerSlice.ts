@@ -121,7 +121,6 @@ export const appsManagerSlice = createSlice({
 export const fetchCreateApp = createAsyncThunk(
   'appsManager/fetchCreateApp',
   async (form: FormState, { dispatch, getState }) => {
-    dispatch(appsManagerSlice.actions.setStatus('pending'));
     const { data } = await API.apps.create(form);
     const state = getState();
 

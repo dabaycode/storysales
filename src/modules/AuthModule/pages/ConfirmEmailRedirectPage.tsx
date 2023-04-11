@@ -3,7 +3,6 @@ import { useHistory, useParams } from 'react-router-dom';
 import { useSelector } from 'react-redux';
 import { RootState } from '@store';
 import axios from 'axios';
-import { rest } from 'lodash';
 import { Auth } from '@utils';
 
 export const ConfirmEmailRedirectPage: React.FunctionComponent = () => {

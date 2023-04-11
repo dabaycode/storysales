@@ -31,7 +31,7 @@ export const SignInForm = reduxForm({
         name="password"
         placeholder={t('auth.password')}
         type="password"
-        validate={[validators.required, validators.password]}
+        validate={[validators.required]}
       />
       <FreshButton
         className={b('btn').toString()}
