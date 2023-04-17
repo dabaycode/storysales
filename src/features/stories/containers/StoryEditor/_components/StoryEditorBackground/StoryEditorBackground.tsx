@@ -37,7 +37,9 @@ const INIT_ELEMENT_STYLES = {
   mockIconCellularWidth: 17,
   mockIconWifiWidth: 15,
   mockIconBatteryWidth: 25,
-  mockIconHeight: 17
+  mockIconHeight: 17,
+  safeZoneBorderRadius: 35,
+  safeZoneSideMargin: 5
 };
 
 const b = block('StoryEditorBackground');
@@ -117,7 +119,10 @@ export const StoryEditorBackground: React.FC<StoryEditorBackgroundProps> = ({
     INIT_ELEMENT_STYLES.paddingTopMockBottom * backgroundSize.width,
     CARD_WIDTH_INIT
   );
-
+  const borderRadiusSafeZone = getReducedValue(
+    INIT_ELEMENT_STYLES.safeZoneBorderRadius * backgroundSize.width,
+    CARD_WIDTH_INIT
+  );
   const { t } = useTranslation();
 
   useEffect(() => {
@@ -174,7 +179,9 @@ export const StoryEditorBackground: React.FC<StoryEditorBackgroundProps> = ({
               height: cardTop - tooltipPostition,
               paddingLeft: paddingSideMockTop,
               paddingRight: paddingSideMockTop,
-              paddingBottom: paddingBottomMockTop
+              paddingBottom: paddingBottomMockTop,
+              borderTopLeftRadius: borderRadiusSafeZone,
+              borderTopRightRadius: borderRadiusSafeZone
             }}
           >
             {showBounds.top && (
@@ -245,7 +252,9 @@ export const StoryEditorBackground: React.FC<StoryEditorBackgroundProps> = ({
               paddingTop: paddingTopMockBottom,
               paddingLeft: paddingSideMockBottom,
               paddingRight: paddingSideMockBottom,
-              paddingBottom: paddingBottomMockBottom
+              paddingBottom: paddingBottomMockBottom,
+              borderBottomLeftRadius: borderRadiusSafeZone,
+              borderBottomRightRadius: borderRadiusSafeZone
             }}
           >
             {showBounds.bottom ? (
