@@ -100,6 +100,7 @@ export const EditorHeader: React.FC = memo(() => {
                 handleCloseModal={handleClosePreviewModal}
                 handleNextGroup={() => undefined}
                 handlePrevGroup={() => undefined}
+                isCacheDisabled
                 isFirstGroup
                 isForceCloseAvailable
                 isLastGroup
