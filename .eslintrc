@@ -151,6 +151,14 @@
             "@utils",
             "./src/utils"
           ],
+          [
+            "@hocs",
+            "./src/hocs"
+          ],
+          [
+            "@mocks",
+            "./src/mocks"
+          ]
         ],
         "extensions": [
           ".ts",

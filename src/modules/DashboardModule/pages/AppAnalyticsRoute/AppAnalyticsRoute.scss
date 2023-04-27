@@ -8,7 +8,12 @@
     margin-bottom: 40px;
   }
 
-  &__headetTitle {
+  &__headerContainer {
+    display: flex;
+    align-items: center;
+  }
+
+  &__headerTitle {
     font-weight: 600;
     font-size: 30px;
     line-height: 40px;

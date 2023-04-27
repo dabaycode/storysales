@@ -5,8 +5,7 @@
   width: 100%;
   overflow-x: auto;
   margin: 0;
-  // margin-bottom: -10px;
-  // padding-bottom: 10px;
+  @include use-light-scroll;
 
   &__story {
     position: relative;
@@ -62,7 +61,7 @@
     line-height: 20px;
     color: map-get($fresh-theme-colors, 'black');
     background: #FFFFFF;
-    border-radius: 12px;    
+    border-radius: 12px;
     transition: .225s all ease-in-out;
 
     &:hover {
@@ -142,7 +141,7 @@
       border-right: none;
     }
   }
-  
+
   &__storyParams {
     display: flex;
     justify-content: center;

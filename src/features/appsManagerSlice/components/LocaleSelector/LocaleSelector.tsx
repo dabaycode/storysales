@@ -1,11 +1,10 @@
-import React, { memo, useEffect, useMemo } from 'react';
+import React, { memo, useMemo } from 'react';
 import block from 'bem-cn';
 import './LocaleSelector.scss';
 import { useSelector } from 'react-redux';
 import { RootState, useAppDispatch } from '@store';
 import { useParams, Link } from 'react-router-dom';
 import { appsManagerSlice } from '@features';
-import axios from 'axios';
 import { useTranslation } from 'react-i18next';
 import { Drop } from '@custom';
 import { Icon, IconExtLink, IconCheckDown } from '@components';
@@ -35,10 +34,6 @@ export const LocaleSelector: React.FC<Props> = memo(({ theme = 'dark', isRight }
 
     return null;
   }, [app]);
-
-  useEffect(() => {
-    axios.defaults.headers.common['Accept-Language'] = currentLocale?.shortName || 'en';
-  }, [currentLocale]);
 
   const control = (
     <div className={b('btn', { theme })}>

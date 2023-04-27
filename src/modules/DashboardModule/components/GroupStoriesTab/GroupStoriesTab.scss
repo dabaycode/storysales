@@ -52,9 +52,9 @@
     &:hover {
       background: map-get($fresh-theme-colors, 'pink');
       color: #FFFFFF;
-      text-decoration: none;  
-      
-      .StoriesTab__btnIcon {
+      text-decoration: none;
+
+      .GroupStoriesTab__btnIcon {
         stroke: #FFFFFF;
       }
     }
@@ -86,7 +86,7 @@
     align-items: center;
     justify-content: center;
     padding: 20px;
-  
+
     overflow: hidden;
     border: 1px dashed #D2CDD1;
   }

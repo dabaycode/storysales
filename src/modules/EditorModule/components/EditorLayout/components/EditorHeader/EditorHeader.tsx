@@ -7,9 +7,8 @@ import { GroupSelector, LocaleSelector, groupsSlice, GroupsType } from '@feature
 import { CustomGroupControl } from '@storysdk/react';
 import { useTranslation } from 'react-i18next';
 import { getStoriesFlatterArr } from '@utils';
+import { HeaderButton } from '@components';
 import { PreviewSettings } from './_components/PreviewSettings';
-import HeaderButton from './_components/HeaderButton/HeaderButton';
-
 import './EditorHeader.scss';
 import '@storysdk/react/dist/bundle.css';
 

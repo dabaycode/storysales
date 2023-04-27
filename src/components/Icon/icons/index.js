@@ -112,6 +112,7 @@ import IconPreviewSettings from './icon-preview-settings';
 import IconRateStar from './icon-rate-star';
 import IconCheckCircleSmall from './icon-check-circle-small';
 import IconCheckCircleSmallFilled from './icon-check-circle-small-filled';
+import IconMoreSquare from './icon-more-square';
 
 export {
   IconElementAlignBottom,
@@ -227,5 +228,6 @@ export {
   IconPreviewSettings,
   IconRateStar,
   IconCheckCircleSmall,
-  IconCheckCircleSmallFilled
+  IconCheckCircleSmallFilled,
+  IconMoreSquare
 };

@@ -1,12 +1,13 @@
 import { Story } from '@features';
+import { WidgetsTypes } from '@storysdk/react';
 
-export interface StoriesGroupBase {
+export interface AnalitycsStoriesGroupBase {
   id: string;
   title: string;
   image: string;
 }
 
-export interface StoriesGroup extends StoriesGroupBase {
+export interface AnalitycsStoriesGroup extends AnalitycsStoriesGroupBase {
   stories: Story[];
   startDate: string;
   endDate: string;
@@ -18,15 +19,44 @@ export interface RangeType {
   to: number | null;
 }
 
-export interface StoriesGroupState {
-  data: StoriesGroup | null;
+export interface AnalitycsStoriesGroupState {
+  data: AnalitycsStoriesGroup | null;
   currentStory: Story | null;
+  stories: { [key: string]: Story };
   status: string;
   storyStatus: string;
   range: RangeType;
+  storiesLoadingStatuses: { [key: string]: boolean };
 }
 
-export interface CropProps {
-  dataUrl: string | null;
-  blob: Blob | null;
-}
+export type OutputAnswerItemType = {
+  answer: {
+    title: string;
+    emoji?: string;
+  };
+  count?: number;
+  percent?: number;
+};
+
+export const STAT_WIDGETS_TYPES = [
+  WidgetsTypes.SWIPE_UP,
+  WidgetsTypes.SLIDER,
+  WidgetsTypes.QUESTION,
+  WidgetsTypes.CLICK_ME,
+  WidgetsTypes.TALK_ABOUT,
+  WidgetsTypes.EMOJI_REACTION,
+  WidgetsTypes.CHOOSE_ANSWER,
+  WidgetsTypes.QUIZ_MULTIPLE_ANSWERS,
+  WidgetsTypes.QUIZ_MULTIPLE_ANSWER_WITH_IMAGE,
+  WidgetsTypes.QUIZ_ONE_ANSWER,
+  WidgetsTypes.QUIZ_OPEN_ANSWER
+];
+
+export const WIDGETS_WITH_BACKGROUND = [
+  WidgetsTypes.QUESTION,
+  WidgetsTypes.CLICK_ME,
+  WidgetsTypes.QUIZ_MULTIPLE_ANSWERS,
+  WidgetsTypes.QUIZ_MULTIPLE_ANSWER_WITH_IMAGE,
+  WidgetsTypes.QUIZ_ONE_ANSWER,
+  WidgetsTypes.QUIZ_OPEN_ANSWER
+];

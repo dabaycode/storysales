@@ -71,8 +71,8 @@
 
   &__stories {
     display: flex;
-    padding-top: 40px;
     overflow-x: auto;
+    @include use-light-scroll;
   }
 
   &__story {

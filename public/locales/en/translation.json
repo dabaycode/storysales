@@ -178,6 +178,15 @@
             "statistics": "Statistics",
             "views": "views",
             "more": "More",
+            "emptyTitle": "Empty",
+            "emptyText": "Add interactive widgets in your story",
+            "names": {
+                "answers": "Answers",
+                "button": "Button",
+                "link": "Link",
+                "clicks": "Clicks",
+                "swipes": "Swipes"
+            },
             "groups": {
                 "title": "Story group",
                 "open": "Open",

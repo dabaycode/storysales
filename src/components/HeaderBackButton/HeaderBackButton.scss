@@ -1,0 +1,9 @@
+@import 'src/variables.scss';
+
+.HeaderBackButton {
+  display: flex;
+  align-items: center;
+  padding-right: 24px;
+  margin-right: 24px;
+  border-right: 1px solid map-get($fresh-theme-colors, 'grey-light');
+}

@@ -14,6 +14,8 @@ module.exports = override(
     '@features': path.resolve(__dirname, `./src/features`),
     '@forms': path.resolve(__dirname, `./src/forms`),
     '@modules': path.resolve(__dirname, `./src/modules`),
-    '@store': path.resolve(__dirname, `./src/store`)
+    '@store': path.resolve(__dirname, `./src/store`),
+    '@hocs': path.resolve(__dirname, `./src/hocs`),
+    '@mocks': path.resolve(__dirname, `./src/mocks`)
   })
 );
