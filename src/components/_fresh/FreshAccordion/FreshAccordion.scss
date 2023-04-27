@@ -28,7 +28,7 @@
   &__title {
     font-size: 14px;
     line-height: 20px;
-    color: map-get($fresh-theme-colors, 'black')
+    color: map-get($fresh-theme-colors, 'black');
   }
 
   &__icon {
@@ -47,6 +47,7 @@
   &__switch {
     .custom-control-label {
       cursor: pointer !important;
+
       &::before {
         background-color: map-get($theme-colors, 'black') !important;
         border-radius: 17px !important;
@@ -55,7 +56,7 @@
         height: 24px !important;
         top: 0 !important;
       }
-      
+
       &::after {
         width: 20px !important;
         height: 20px !important;
@@ -65,15 +66,15 @@
       }
     }
 
-    .custom-control-input ~ .custom-control-label::before {
+    .custom-control-input~.custom-control-label::before {
       box-shadow: none !important;
     }
 
-    .custom-control-input:checked ~ .custom-control-label::before {
+    .custom-control-input:checked~.custom-control-label::before {
       color: #fff !important;
       border-color: transparent !important;
       background-color: $pink !important;
     }
- 
+
   }
 }

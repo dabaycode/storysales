@@ -1,9 +1,8 @@
-// import { Story, StoryStatus } from '@features';
 import { createAsyncThunk, createSlice, PayloadAction } from '@reduxjs/toolkit';
 import { API } from '@services';
 import { DateTime } from 'luxon';
 import { Story } from '../stories/types';
-import { StoriesGroup, StoriesGroupState, RangeType } from './types';
+import { AnalitycsStoriesGroup, RangeType, AnalitycsStoriesGroupState } from './types';
 
 const convertFromRaw = (raw: any, locale: string): Story => ({
   id: raw.id,
@@ -16,11 +15,13 @@ const convertFromRaw = (raw: any, locale: string): Story => ({
   layerData: raw.layer_data
 });
 
-const initialState: StoriesGroupState = {
+const initialState: AnalitycsStoriesGroupState = {
   data: null,
   currentStory: null,
   status: 'idle',
   storyStatus: 'idle',
+  stories: {},
+  storiesLoadingStatuses: {},
   range: {
     from: null,
     to: null
@@ -32,7 +33,7 @@ export const storiesAnalyticsGroupSlice = createSlice({
   initialState,
   reducers: {
     reset: () => initialState,
-    init: (state, action: PayloadAction<StoriesGroup | null>) => {
+    init: (state, action: PayloadAction<AnalitycsStoriesGroup | null>) => {
       state.data = action.payload;
       state.status = 'loaded';
     },
@@ -42,8 +43,21 @@ export const storiesAnalyticsGroupSlice = createSlice({
     setRange: (state, action: PayloadAction<RangeType>) => {
       state.range = action.payload;
     },
+    setLoadingStory: (state, action: PayloadAction<string>) => {
+      state.storiesLoadingStatuses[action.payload] = true;
+    },
+    removeLoadingStory: (state, action: PayloadAction<string>) => {
+      delete state.storiesLoadingStatuses[action.payload];
+    },
     setStoryStatus: (state, action: PayloadAction<string>) => {
       state.storyStatus = action.payload;
+    },
+    setStory: (state, action: PayloadAction<Story>) => {
+      state.stories[action.payload.id] = action.payload;
+      delete state.storiesLoadingStatuses[action.payload.id];
+    },
+    unsetStory: (state, action: PayloadAction<Story>) => {
+      delete state.stories[action.payload.id];
     },
     setCurrentStory: (state, action: PayloadAction<Story | null>) => {
       state.currentStory = action.payload;
@@ -107,6 +121,24 @@ export const fetchAnalyticsStory = createAsyncThunk(
       dispatch(
         storiesAnalyticsGroupSlice.actions.setCurrentStory(convertFromRaw(story, currentLocale))
       );
+    }
+  }
+);
+
+export const fetchAnalyticsStoryById = createAsyncThunk(
+  'storiesAnalyticsGroup/fetchAnalyticsStoryById',
+  async (params: { appId: string; groupId: string; storyId: string }, { dispatch, getState }) => {
+    dispatch(storiesAnalyticsGroupSlice.actions.setLoadingStory(params.storyId));
+
+    const state = getState() as any;
+    const currentLocale = state.appManager.currentLocale;
+
+    const storyResponse = await API.stories.getStory({ ...params, reqStatistic: true });
+
+    if (storyResponse.data.data) {
+      const story = storyResponse.data.data;
+
+      dispatch(storiesAnalyticsGroupSlice.actions.setStory(convertFromRaw(story, currentLocale)));
     }
   }
 );

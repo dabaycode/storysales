@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState, useCallback } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import block from 'bem-cn';
 import { useSelector } from 'react-redux';
 import { RootState } from '@store';
@@ -8,15 +8,17 @@ import SwiperCore, { Navigation } from 'swiper';
 import { WidgetInitSize } from '@features/stories/consts';
 import { useTranslation } from 'react-i18next';
 import { WidgetObjectType, WidgetsTypes } from '@storysdk/react';
+import { OutputAnswerItemType, STAT_WIDGETS_TYPES, WIDGETS_WITH_BACKGROUND } from '@features';
+import { getAnswer, isShowPercent } from '@features/storiesAnalyticsFeature/utils';
 import { IconSliderArrow } from '@components';
 import { FreshModal } from '@components/_fresh';
-import { makeWidgetsUsual, shortEnglishHumanizer } from '@utils';
-import './StoryAnalitycsModal.scss';
+import { getAnswerVariantsData, makeWidgetsUsual, shortEnglishHumanizer } from '@utils';
+import './StoryAnalyticsModal.scss';
 import 'swiper/swiper.scss';
 
-const b = block('StoryAnalitycsModal');
+const b = block('StoryAnalyticsModal');
 
-interface Props {
+interface StoryAnalyticsModalProps {
   isOpen: boolean;
   loadStatus: string;
   onClose(): void;
@@ -24,17 +26,7 @@ interface Props {
 
 SwiperCore.use([Navigation]);
 
-const STAT_WIGETS_TYPES = [
-  'swipe_up',
-  'slider',
-  'question',
-  'click_me',
-  'talk_about',
-  'emoji_reaction',
-  'choose_answer'
-];
-
-export const StoryAnalitycsModal: React.FunctionComponent<Props> = (props) => {
+export const StoryAnalyticsModal: React.FC<StoryAnalyticsModalProps> = (props) => {
   const { isOpen, onClose } = props;
 
   const storyData = useSelector((store: RootState) => store.storiesAnalyticsGroup.currentStory);
@@ -50,7 +42,7 @@ export const StoryAnalitycsModal: React.FunctionComponent<Props> = (props) => {
   useEffect(() => {
     if (storyData && storyData.widgets.length) {
       const widgetsFiltered = [...storyData.widgets].filter((widget) =>
-        STAT_WIGETS_TYPES.find((type) => type === widget.content.type)
+        STAT_WIDGETS_TYPES.find((type) => type === widget.content.type)
       );
 
       setWidgets(makeWidgetsUsual(widgetsFiltered));
@@ -60,7 +52,9 @@ export const StoryAnalitycsModal: React.FunctionComponent<Props> = (props) => {
           id: widgetsFiltered[0].id,
           type: widgetsFiltered[0].content.type,
           params: widgetsFiltered[0].content.params,
-          statistic: storyData.statistic.interactions[widgetsFiltered[0].id]
+          statistic: storyData.statistic.interactions
+            ? storyData.statistic.interactions[widgetsFiltered[0].id]
+            : null
         });
       }
     }
@@ -72,98 +66,12 @@ export const StoryAnalitycsModal: React.FunctionComponent<Props> = (props) => {
         id: widgets[index].id,
         type: widgets[index].content.type,
         params: widgets[index].content.params,
-        statistic: storyData.statistic.interactions[widgets[index].id]
+        statistic: storyData.statistic.interactions
+          ? storyData.statistic.interactions[widgets[index].id]
+          : null
       });
     }
   };
-
-  const getPercent = useCallback(
-    (value: number, total: number) => `${Math.round((value / total) * 100)}%`,
-    []
-  );
-
-  type OutputAnswerItemType = {
-    answer: string;
-    count: number;
-    percent?: string;
-  };
-
-  const renderAnswerVariants = useCallback(
-    (type: WidgetsTypes, data: any, params?: any) => {
-      const input = [];
-      let totalCount = 0;
-
-      for (const key in data) {
-        if (data[key]) {
-          input.push({
-            answer: key,
-            count: data[key]
-          });
-        }
-      }
-
-      if (type === WidgetsTypes.SLIDER) {
-        let left = 0;
-        let right = 0;
-
-        totalCount = input.length;
-
-        input.forEach((item) => {
-          if (+item.answer <= 50) {
-            left += 1;
-          } else {
-            right += 1;
-          }
-        });
-
-        return [
-          { answer: 'Left', count: left, percent: getPercent(left, input.length) },
-          { answer: 'Right', count: right, percent: getPercent(right, input.length) }
-        ];
-      }
-
-      if (
-        type === WidgetsTypes.SWIPE_UP ||
-        type === WidgetsTypes.CLICK_ME ||
-        type === WidgetsTypes.CHOOSE_ANSWER ||
-        type === WidgetsTypes.QUESTION
-      ) {
-        input.forEach((item) => {
-          totalCount += item.count;
-        });
-
-        return input.map((item: OutputAnswerItemType) => ({
-          ...item,
-          percent: getPercent(item.count, totalCount)
-        }));
-      }
-
-      if (type === WidgetsTypes.EMOJI_REACTION) {
-        input.forEach((item) => {
-          totalCount += item.count;
-        });
-
-        return input.map((item: OutputAnswerItemType) => ({
-          ...item,
-          answer: item.answer,
-          percent: getPercent(item.count, totalCount)
-        }));
-      }
-
-      return input;
-    },
-    [getPercent]
-  );
-
-  const convetEmoji = useCallback((input: string) => {
-    const charcode = parseInt(input, 16);
-
-    if (!isNaN(charcode)) {
-      return String.fromCodePoint(charcode);
-    }
-
-    return input;
-  }, []);
 
   return (
     <>
@@ -204,7 +112,11 @@ export const StoryAnalitycsModal: React.FunctionComponent<Props> = (props) => {
                   >
                     {widgets.map((widget) => (
                       <SwiperSlide key={widget.id}>
-                        <div className={b('widgetContainer')}>
+                        <div
+                          className={b('widgetContainer', {
+                            background: WIDGETS_WITH_BACKGROUND.includes(widget.content.type)
+                          })}
+                        >
                           <div className={b('widget')} style={WidgetInitSize[widget.content.type]}>
                             {renderWidgetControl(widget.content)}
                           </div>
@@ -244,34 +156,36 @@ export const StoryAnalitycsModal: React.FunctionComponent<Props> = (props) => {
 
                 {activeWidget && activeWidget.statistic && activeWidget.statistic.variants && (
                   <div className={b('statList')}>
-                    {renderAnswerVariants(
+                    {getAnswerVariantsData(
                       activeWidget.type,
                       activeWidget.statistic.variants,
                       activeWidget.params
-                    ).map((item: OutputAnswerItemType) => (
-                      <div className={b('statListItem')} key={`answer-${item.answer}`}>
-                        <span
-                          className={b('statListItemTitle', {
-                            emoji: activeWidget.type === WidgetsTypes.EMOJI_REACTION
-                          })}
-                        >
-                          {activeWidget.type === WidgetsTypes.EMOJI_REACTION
-                            ? convetEmoji(item.answer)
-                            : item.answer}
-                        </span>
+                    ).map((item: OutputAnswerItemType) => {
+                      const answerInfo = getAnswer(activeWidget.type, item.answer, t);
 
-                        {activeWidget.type !== WidgetsTypes.TALK_ABOUT && (
-                          <span className={b('statListItemValue')}>
-                            {item.count}{' '}
-                            {item.percent && item.count && (
-                              <span className={b('statListItemValueAdditional')}>
-                                ({item.percent})
+                      return (
+                        <div className={b('statListItem')} key={`answer-${item.answer.title}`}>
+                          <div className={b('statListItemTitleContainer')}>
+                            {answerInfo.emoji && (
+                              <span className={b('statListItemEmoji')}>{answerInfo.emoji}</span>
+                            )}
+                            <span className={b('statListItemTitle')}>{answerInfo.title}</span>
+                          </div>
+
+                          {activeWidget.type !== WidgetsTypes.TALK_ABOUT &&
+                            activeWidget.type !== WidgetsTypes.QUIZ_OPEN_ANSWER && (
+                              <span className={b('statListItemValue')}>
+                                {item.count}{' '}
+                                {item.percent && item.count && isShowPercent(activeWidget.type) && (
+                                  <span className={b('statListItemValueAdditional')}>
+                                    ({item.percent}%)
+                                  </span>
+                                )}
                               </span>
                             )}
-                          </span>
-                        )}
-                      </div>
-                    ))}
+                        </div>
+                      );
+                    })}
                   </div>
                 )}
               </div>

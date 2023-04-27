@@ -29,6 +29,12 @@
       "@features": [
         "./features"
       ],
+      "@hocs": [
+        "./hocs"
+      ],
+      "@mocks": [
+        "./mocks"
+      ],
       "@features/*": [
         "./features/*"
       ],

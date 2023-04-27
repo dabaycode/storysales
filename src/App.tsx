@@ -6,7 +6,8 @@ import { parse, stringify } from 'query-string';
 import { BrowserRouter as Router } from 'react-router-dom';
 import { AuthModule, DashboardModule, EditorModule, AccountModule } from '@modules';
 import { FontsContainer } from '@features';
-import { Auth, LocaleWrapper } from '@utils';
+import { LocaleWrapper } from '@hocs';
+import { Auth } from '@utils';
 import { MessagesContainer } from './features/inform/index';
 import reduxStore from './store';
 

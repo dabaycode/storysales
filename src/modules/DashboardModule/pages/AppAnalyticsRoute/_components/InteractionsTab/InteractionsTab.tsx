@@ -1,23 +1,19 @@
 import React, { useEffect, useState } from 'react';
 import './InteractionsTab.scss';
 import block from 'bem-cn';
-import { useParams, NavLink } from 'react-router-dom';
+import { useParams } from 'react-router-dom';
 import { RootState, useAppDispatch } from '@store';
 import { useSelector } from 'react-redux';
 import {
   storiesAnalyticsGroupSlice,
   fetchAnalyticsStoriesGroup,
   fetchAnalyticsStory,
-  StoryPreview
+  StoryAnalyticsCard,
+  StoryAnalyticsModal
 } from '@features';
-import { ErrorBoundary } from 'react-error-boundary';
-import { StoryRenderingFallback } from '@features/stories/components/StoryRenderingFallback/StoryRenderingFallback';
-import { StoryAnalitycsModal } from '@features/storiesAnalyticsFeature/containers/StoryAnalitycsModal/StoryAnalitycsModal';
-import Skeleton from 'react-loading-skeleton';
-import { DateTime } from 'luxon';
 import cn from 'classnames';
 import { useTranslation } from 'react-i18next';
-import { IconChartFresh } from '@components';
+import { StoryMock } from '@mocks';
 
 const b = block('InteractionsTab');
 const d = block('DashboardStories');
@@ -33,9 +29,6 @@ export const InteractionsTab = () => {
     (store: RootState) => store.storiesAnalyticsGroup.storyStatus
   );
   const appsState = useSelector((store: RootState) => store.appManager);
-  const appLoadStatus = appsState.status;
-  const groups = useSelector((store: RootState) => store.groupsAnalytic.data);
-  const groupStatus = useSelector((store: RootState) => store.groups.status);
   const range = useSelector((store: RootState) => store.storiesAnalyticsGroup.range);
 
   const { t } = useTranslation();
@@ -72,41 +65,10 @@ export const InteractionsTab = () => {
 
   return (
     <div className={b()}>
-      {appLoadStatus === 'pending' || groupStatus === 'pending' ? (
-        <div className={b('controls')}>
-          {Array.from(Array(4)).map(() => (
-            <Skeleton height={48} style={{ borderRadius: 12, marginRight: 12 }} width={133} />
-          ))}
-        </div>
-      ) : (
-        <>
-          {groupData ? (
-            <>
-              <div className={b('controls')}>
-                {groups.map((group) => (
-                  <NavLink
-                    activeClassName={b('controlItem', { background: 'pink' })}
-                    className={b('controlItem', {
-                      marginRight: true
-                    })}
-                    to={`/dashboard/${appId}/analytics/${group.id}`}
-                  >
-                    <img className={b('groupImg')} src={group.image} />
-                    <p className={b('groupTitle')}>{group.title}</p>
-                  </NavLink>
-                ))}
-              </div>
-            </>
-          ) : null}
-        </>
-      )}
-
       {loadStatus === 'pending' ? (
         <div className={b('stories')}>
           {Array.from(Array(4)).map(() => (
-            <div className={cn(d('storyItem').toString(), b('storyItem').toString())}>
-              <Skeleton height={416} style={{ borderRadius: 12 }} width={234} />
-            </div>
+            <StoryAnalyticsCard isLoading story={StoryMock} />
           ))}
         </div>
       ) : (
@@ -117,71 +79,11 @@ export const InteractionsTab = () => {
                 {[...groupData.stories]
                   .sort((storyA, storyB) => (storyA.position < storyB.position ? -1 : 1))
                   .map((story) => (
-                    <div
-                      className={cn(d('storyItem').toString(), b('storyItem').toString())}
-                      key={story.id}
-                    >
-                      <div className={d('story')}>
-                        <ErrorBoundary FallbackComponent={StoryRenderingFallback}>
-                          <StoryPreview dashboardVariant story={story} />
-                        </ErrorBoundary>
-
-                        <div className={b('storyStat')}>
-                          <div className={b('storyStatGeneral')}>
-                            <div className={b('storyStatGeneralItem')}>
-                              <p className={b('storyStatGeneralItemTitle')}>
-                                {t('dashboard.analitycs.interactions')}
-                              </p>
-                              <p className={b('storyStatGeneralItemNumber')}>
-                                {story.statistic?.actions || 0}
-                              </p>
-                              <p className={b('storyStatGeneralItemDesc')}>
-                                {t('dashboard.analitycs.actions')}
-                              </p>
-                            </div>
-
-                            <div className={b('storyStatGeneralItem')}>
-                              <p className={b('storyStatGeneralItemTitle')}>
-                                {t('dashboard.analitycs.statistics')}
-                              </p>
-                              <p className={b('storyStatGeneralItemNumber')}>
-                                {story.statistic?.views || 0}
-                              </p>
-                              <p className={b('storyStatGeneralItemDesc')}>
-                                {t('dashboard.analitycs.views')}
-                              </p>
-                            </div>
-                          </div>
-
-                          <div className={b('storyStatButtonContainer')}>
-                            <button
-                              className={b('storyStatButton')}
-                              onClick={() => handleMoreOpen(story.id)}
-                            >
-                              <IconChartFresh className={b('storyStatButtonIcon')} />
-                              <span className={b('storyStatButtonText')}>
-                                {t('dashboard.analitycs.more')}
-                              </span>
-                            </button>
-                          </div>
-                        </div>
-                      </div>
-                      <div className={d('storyParams')}>
-                        <div className={d('storyParamsItem')}>
-                          {DateTime.fromISO(story.createdAt)
-                            .toLocaleString({
-                              day: 'numeric',
-                              month: 'numeric',
-                              year: '2-digit'
-                            })
-                            .replaceAll('/', '.')}
-                        </div>
-                      </div>
-                    </div>
+                    <StoryAnalyticsCard story={story} onOpenModal={handleMoreOpen} />
                   ))}
               </div>
 
-              <StoryAnalitycsModal
+              <StoryAnalyticsModal
                 isOpen={isMoreOpen}
                 loadStatus={storyLoadStatus}
                 onClose={handleMoreClose}

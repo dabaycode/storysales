@@ -694,6 +694,7 @@ export const storiesSlice = createSlice({
 const convertFromRaw = (raw: any, currentLocale: string, type: Story['type']): Story => ({
   id: raw.id,
   createdAt: raw.created_at,
+  statistic: raw.statistic,
   widgets: raw.story_data[currentLocale]?.widgets
     ? [...raw.story_data[currentLocale].widgets].map((widget) => ({
         ...widget,

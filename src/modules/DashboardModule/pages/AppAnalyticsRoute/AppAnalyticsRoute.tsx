@@ -7,7 +7,7 @@ import { useSelector } from 'react-redux';
 import Skeleton from 'react-loading-skeleton';
 import { DateTime } from 'luxon';
 import { useTranslation } from 'react-i18next';
-import { Tabs, TabType } from '@components';
+import { HeaderBackButton, Tabs, TabType } from '@components';
 import { FreshDatepicker } from '@components/_fresh';
 import './AppAnalyticsRoute.scss';
 import { StoryGroupsTab } from './_components/StoryGroupsTab/StoryGroupsTab';
@@ -115,7 +115,10 @@ export const AppAnalyticsRoute: React.FC = () => {
                 </>
               ) : (
                 <>
-                  <h1 className={b('headetTitle')}>{app.title}</h1>
+                  <div className={b('headerContainer')}>
+                    <HeaderBackButton />
+                    <h1 className={b('headerTitle')}>{app.title}</h1>
+                  </div>
                   <FreshDatepicker
                     dropdownPosition="left"
                     id="TimerWidgetSettings"

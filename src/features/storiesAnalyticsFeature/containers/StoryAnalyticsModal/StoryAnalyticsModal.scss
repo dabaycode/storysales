@@ -1,10 +1,6 @@
 @import '/src/variables.scss';
 
-.StoryAnalitycsModal {
-  // &__modal {
-  //   min-height: 98.6vh;
-  // }
-
+.StoryAnalyticsModal {
   &__title {
     color: map-get($fresh-theme-colors, 'black');
     font-weight: 600;
@@ -23,6 +19,12 @@
     margin: 0 auto;
     padding-top: 3px;
     padding-bottom: 3px;
+
+    &_background {
+      background: linear-gradient(rgb(206, 159, 252) 0%, rgb(115, 103, 240) 100%);
+      padding: 10px 0;
+      border-radius: 16px;
+    }
   }
 
   &__widget {
@@ -84,6 +86,18 @@
     &:last-child {
       margin-bottom: 0;
     }
+  }
+
+  &__statListItemEmoji {
+    font-size: 24px;
+    line-height: 24px;
+    margin-right: 8px;
+  }
+
+  &__statListItemTitleContainer {
+    display: flex;
+    align-items: center;
+    margin-right: 8px;
   }
 
   &__statListItemTitle {
