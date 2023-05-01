@@ -1,6 +1,67 @@
 import { WidgetsTypes } from '@storysdk/react';
 import { getPercent } from './getPercent';
 
+const noDataAnswer = {
+  answer: { title: 'No data' },
+  count: 0
+};
+
+const getEmptyAnswers = (type: WidgetsTypes, params?: any) => {
+  switch (type) {
+    case WidgetsTypes.SLIDER:
+      return [
+        {
+          answer: { title: 'Left' },
+          count: 0
+        },
+        {
+          answer: { title: 'Right' },
+          count: 0
+        }
+      ];
+    case WidgetsTypes.QUESTION:
+      return [
+        {
+          answer: { title: 'Confirm' },
+          count: 0
+        },
+        {
+          answer: { title: 'Decline' },
+          count: 0
+        }
+      ];
+
+    case WidgetsTypes.CLICK_ME:
+    case WidgetsTypes.SWIPE_UP:
+    case WidgetsTypes.CHOOSE_ANSWER:
+    case WidgetsTypes.QUIZ_MULTIPLE_ANSWERS:
+    case WidgetsTypes.QUIZ_MULTIPLE_ANSWER_WITH_IMAGE:
+    case WidgetsTypes.QUIZ_ONE_ANSWER:
+      return (
+        params?.answers?.map((answer: any) => ({
+          answer: { title: answer.title, emoji: answer.emoji?.unicode },
+          count: 0,
+          percent: 0
+        })) ?? [noDataAnswer]
+      );
+
+    case WidgetsTypes.EMOJI_REACTION:
+      return (
+        params?.emoji?.map((answer: any) => ({
+          answer: {
+            title: answer.name,
+            emoji: answer.unicode
+          },
+          count: 0,
+          percent: 0
+        })) ?? [noDataAnswer]
+      );
+
+    default:
+      return [noDataAnswer];
+  }
+};
+
 export const getAnswerVariantsData = (type: WidgetsTypes, data: any, params?: any) => {
   const input = [];
   let totalCount = 0;
@@ -15,12 +76,7 @@ export const getAnswerVariantsData = (type: WidgetsTypes, data: any, params?: an
   }
 
   if (!input.length) {
-    input.push({
-      answer: { title: 'No data' },
-      count: 0
-    });
-
-    return input;
+    return getEmptyAnswers(type, params);
   }
 
   input.sort((a: any, b: any) => b.count - a.count);

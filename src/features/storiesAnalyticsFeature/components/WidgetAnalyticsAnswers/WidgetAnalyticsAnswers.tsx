@@ -65,9 +65,11 @@ export const WidgetAnalyticsAnswers: React.FC<WidgetAnalyticsAnswersProps> = ({
                   <span className={b('statListItemTitle')}>{answerInfo.title}</span>
                 </div>
 
-                {item.percent && item.count && isShowPercent(widget.content.type) && (
-                  <span className={b('statListItemValueAdditional')}>{`${item.percent}%`}</span>
-                )}
+                {item.percent !== undefined &&
+                  item.count !== undefined &&
+                  isShowPercent(widget.content.type) && (
+                    <span className={b('statListItemValueAdditional')}>{`${item.percent}%`}</span>
+                  )}
               </div>
 
               {widget.content.type !== WidgetsTypes.TALK_ABOUT &&
@@ -78,16 +80,19 @@ export const WidgetAnalyticsAnswers: React.FC<WidgetAnalyticsAnswersProps> = ({
                 )}
             </div>
 
-            {item.percent && item.count && isShowPercent(widget.content.type) && (
-              <div className={b('statListItemBottomContainer')}>
-                <div className={b('statPercentLine')}>
-                  <div
-                    className={b('statPercentLineValue')}
-                    style={{ width: `${item.percent}%` }}
-                  />
+            {item.percent !== undefined &&
+              item.percent > 0 &&
+              item.count !== undefined &&
+              isShowPercent(widget.content.type) && (
+                <div className={b('statListItemBottomContainer')}>
+                  <div className={b('statPercentLine')}>
+                    <div
+                      className={b('statPercentLineValue')}
+                      style={{ width: `${item.percent}%` }}
+                    />
+                  </div>
                 </div>
-              </div>
-            )}
+              )}
           </div>
         );
       })}
