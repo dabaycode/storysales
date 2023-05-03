@@ -70,10 +70,12 @@ export const DashboardStories: React.FC<PropsType> = ({ isLoading, type }) => {
     );
   };
 
-  const handlePublish = (layersGroupId: string) => () => {
+  const handlePublish = (layersGroupId: string, story: Story) => () => {
     dispatch(
       fetchUpdateLayersGroupStatus({ appId, groupId, layersGroupId, status: StoryStatus.ACTIVE })
-    );
+    ).then(() => {
+      setActiveStory(story);
+    });
   };
 
   const handleUnpublish = (layersGroupId: string) => () => {
@@ -186,7 +188,7 @@ export const DashboardStories: React.FC<PropsType> = ({ isLoading, type }) => {
                     {(filter === StoryStatus.DRAFT || filter === StoryStatus.INACTIVE) && (
                       <button
                         className={b('btn')}
-                        onClick={handlePublish(story.layerData.layersGroupId)}
+                        onClick={handlePublish(story.layerData.layersGroupId, story)}
                       >
                         <Icon className={b('btn-icon').toString()} name="publish" />
                         {t('dashboard.stories.publish')}
