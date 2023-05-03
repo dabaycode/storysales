@@ -29,6 +29,7 @@ export interface StoriesState {
     keepRatio: boolean;
     changedObjects: ChangedObjectsType[];
     editorMode: EditorMode;
+    scheduleLayersGroupId: string | null;
   };
   filter: any;
   status: 'idle' | 'pending' | 'loaded';

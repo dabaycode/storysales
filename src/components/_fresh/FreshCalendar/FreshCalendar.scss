@@ -12,12 +12,20 @@
   margin-bottom: 20px;
   margin-right: 20px;
 
+  &_theme {
+    &_dark {
+      background: map-get($theme-colors, 'black');
+      border: 1px solid map-get($theme-colors, 'black');
+      color: #FFFFFF;
+    }
+  }
+
 
   width: 284px;
   box-sizing: border-box;
   // height: 320px;
 
-  &--withTime {
+  &_withTime {
     display: flex;
     flex-direction: column;
 
@@ -35,21 +43,27 @@
     font-weight: 600;
     font-size: 14px;
     line-height: 20px;
+
+    &_theme {
+      &_dark {
+        color: #FFFFFF;
+      }
+    }
   }
 
   &__bottomBtnContainer {
     justify-content: center;
     align-items: center;
     padding: 0 16px 16px;
-   }
- 
+  }
+
 
   &__timeContainer {
-   display: grid;
-   grid-template-columns: 116px 20px 116px;
-   justify-content: center;
-   align-items: center;
-   padding: 0 16px 16px;
+    display: grid;
+    grid-template-columns: 116px 20px 116px;
+    justify-content: center;
+    align-items: center;
+    padding: 0 16px 16px;
   }
 
   &__timeContainerDots {
@@ -57,6 +71,12 @@
     font-size: 14px;
     line-height: 20px;
     color: map-get($fresh-theme-colors, 'black');
+
+    &_theme {
+      &_dark {
+        color: #FFFFFF;
+      }
+    }
   }
 
   &__timeInput {
@@ -65,6 +85,7 @@
       border-radius: 8px;
       font-size: 14px;
       line-height: 20px;
+      border: 1px solid map-get($fresh-theme-colors, 'grey-light');
     }
   }
 
@@ -99,10 +120,6 @@
       font-weight: 600;
       font-size: 12px;
       line-height: 18px;
-
-      // &-end {
-      //   color: rgba(#d1cfd7, 0.4);
-      // }
     }
   }
 

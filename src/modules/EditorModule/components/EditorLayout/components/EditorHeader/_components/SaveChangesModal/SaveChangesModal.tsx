@@ -20,7 +20,7 @@ const SaveChangesModal: React.FunctionComponent<Props> = (props) => {
   const { t } = useTranslation();
 
   return (
-    <FreshModal isOpen={isOpen} size="lg" template="dark" onClose={onClose}>
+    <FreshModal isOpen={isOpen} size="lg" theme="dark" onClose={onClose}>
       <FreshModalTitle>{t('editor.saveChangesModal.question')}</FreshModalTitle>
       <div className={b('btnContainer')}>
         <FreshButton

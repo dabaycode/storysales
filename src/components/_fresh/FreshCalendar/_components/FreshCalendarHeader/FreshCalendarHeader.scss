@@ -44,5 +44,12 @@
     padding: 0 8px;
     text-align: center;
     width: 200px;
+    color: map-get($fresh-theme-colors, 'black');
+
+    &_theme {
+      &_dark {
+        color: #FFFFFF;
+      }
+    }
   }
 }

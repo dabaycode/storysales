@@ -2,12 +2,15 @@ import React, { useCallback, useEffect, useMemo, useRef } from 'react';
 import { FormGroup } from 'reactstrap';
 import { DateTime } from 'luxon';
 import { useTranslation } from 'react-i18next';
+import block from 'bem-cn';
+import classNames from 'classnames';
 import { IconCalendarFresh } from '@components';
 import { FreshInput, FreshCalendar } from '@components/_fresh';
-import './FreshDatepicker.scss';
 import { useVisible } from '@hooks';
+import './FreshDatepicker.scss';
 
-const CLASS_NAME = 'FreshDatepicker';
+const b = block('FreshDatepicker');
+const cn = classNames;
 
 type RangeType = {
   from: number;
@@ -36,7 +39,7 @@ export const FreshDatepicker = ({
   onChange,
   lang = 'en',
   withTime,
-  theme = 'dark',
+  theme = 'light',
   className = '',
   dropdownPosition = 'right',
   type = 'single',
@@ -105,15 +108,27 @@ export const FreshDatepicker = ({
   }, [isVisible, setIsVisible]);
 
   return (
-    <div className={`${CLASS_NAME} ${className}`} ref={datepickerRef}>
+    <div className={cn(b().toString(), className)} ref={datepickerRef}>
       <FormGroup style={{ marginBottom: '0' }}>
-        {label && <p className={`${CLASS_NAME}__label`}>{label}</p>}
+        {label && (
+          <p
+            className={b('label', {
+              theme
+            })}
+          >
+            {label}
+          </p>
+        )}
 
-        <div className={`${CLASS_NAME}__input ${CLASS_NAME}__input_${type}`} ref={inputRef}>
+        <div className={b('input', { type })} ref={inputRef}>
           <FreshInput
-            iconClassName={`${CLASS_NAME}__icon ${inputValue !== t('form.withoutDate') ? `${CLASS_NAME}__icon_pink` : ''
-              }`}
+            iconClassName={b('icon', {
+              icon: {
+                pink: inputValue !== t('form.withoutDate')
+              }
+            })}
             rightIcon={IconCalendarFresh}
+            theme={theme}
             type="text"
             value={inputValue}
             onClick={handleOpenClick}
@@ -122,12 +137,15 @@ export const FreshDatepicker = ({
       </FormGroup>
       {isVisible && (
         <div
-          className={`${CLASS_NAME}__dropdown ${CLASS_NAME}__dropdown_${dropdownPosition}`}
+          className={b('dropdown', {
+            dropdownPosition
+          })}
           ref={ref}
         >
           <FreshCalendar
             canBeEmpty={canBeEmpty}
             id={id}
+            theme={theme}
             type={type}
             value={value}
             withTime={withTime}

@@ -1,8 +1,6 @@
 @import '/src/variables.scss';
 
 .FreshCalendarDayView {
-  // position: relative;
-
   align-items: center;
   background-color: transparent;
   font-size: 14px;
@@ -18,12 +16,23 @@
   border-radius: 8px;
   color: map-get($fresh-theme-colors, 'black');
 
+
+
   margin: 2px;
 
   &:hover {
-    
     background: map-get($fresh-theme-colors, 'grey-background');
     cursor: pointer;
+  }
+
+  &_theme {
+    &_dark {
+      color: #FFFFFF;
+
+      &:hover {
+        color: map-get($fresh-theme-colors, 'black');
+      }
+    }
   }
 
   &_select {
@@ -37,7 +46,8 @@
 
   }
 
-  &_first, &_last {
+  &_first,
+  &_last {
     font-weight: 600;
 
     color: #FFFFFF;
@@ -46,6 +56,7 @@
 
     &:hover {
       background: map-get($fresh-theme-colors, 'pink');
+      color: #FFFFFF;
     }
   }
 

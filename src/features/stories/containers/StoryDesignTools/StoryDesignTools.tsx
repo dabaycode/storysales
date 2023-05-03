@@ -201,6 +201,10 @@ export const StoryDesignTools: React.FC = () => {
         status
       })
     );
+
+    if (status === StoryStatus.ACTIVE) {
+      dispatch(storiesSlice.actions.setScheduleLayersGroupId(selectedLayersGroupId));
+    }
   };
 
   let lastLayerInGroupPosition = 0;
@@ -260,6 +264,10 @@ export const StoryDesignTools: React.FC = () => {
     );
   };
 
+  const handleScheduleClick = () => {
+    dispatch(storiesSlice.actions.setScheduleLayersGroupId(selectedLayersGroupId));
+  };
+
   return (
     <SettingsBox withToggle>
       <SettingsBox.Title>{t('editor.storySettings')}</SettingsBox.Title>
@@ -311,13 +319,6 @@ export const StoryDesignTools: React.FC = () => {
         />
       </SettingsBox.Group>
       <SettingsBox.Group>
-        {onDefaultLocale && (
-          <SettingsBox.Field>
-            <SettingsButton icon={<Icon name="copy" />} onClick={handleCopyLayersGroup}>
-              {t('editor.duplicate')}
-            </SettingsButton>
-          </SettingsBox.Field>
-        )}
         <SettingsBox.Field>
           <SettingsButton
             icon={<Icon name={isPublished ? 'archive' : 'publish'} />}
@@ -326,6 +327,20 @@ export const StoryDesignTools: React.FC = () => {
             {isPublished ? t('dashboard.stories.removeToDraft') : t('dashboard.stories.publish')}
           </SettingsButton>
         </SettingsBox.Field>
+
+        <SettingsBox.Field>
+          <SettingsButton icon={<Icon name="calendar-fresh" />} onClick={handleScheduleClick}>
+            {t('dashboard.stories.schedule')}
+          </SettingsButton>
+        </SettingsBox.Field>
+
+        {onDefaultLocale && (
+          <SettingsBox.Field>
+            <SettingsButton icon={<Icon name="copy" />} onClick={handleCopyLayersGroup}>
+              {t('editor.duplicate')}
+            </SettingsButton>
+          </SettingsBox.Field>
+        )}
 
         <SettingsBox.Field>
           {onDefaultLocale ? (

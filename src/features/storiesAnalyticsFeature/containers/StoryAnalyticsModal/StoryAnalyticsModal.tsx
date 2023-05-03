@@ -81,7 +81,6 @@ export const StoryAnalyticsModal: React.FC<StoryAnalyticsModalProps> = (props) =
           isOpen={isOpen}
           position="right"
           size="md"
-          template="light"
           onClose={onClose}
         >
           <div className={b()}>

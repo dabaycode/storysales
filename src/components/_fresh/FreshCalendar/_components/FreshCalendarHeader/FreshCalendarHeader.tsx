@@ -1,28 +1,27 @@
 import React, { memo } from 'react';
-import classNames from 'classnames/bind';
+import block from 'bem-cn';
 import { IconSliderArrow } from '@components';
-import { IconArrow } from './_components';
 import './FreshCalendarHeader.scss';
 
-const CLASS_NAME = 'FreshCalendarHeader';
-const cn = classNames;
+const b = block('FreshCalendarHeader');
 
 type PropsType = {
   month: string;
+  theme?: 'light' | 'dark';
   onPrevMonth: () => void;
   onNextMonth: () => void;
 };
 
-export const FreshCalendarHeader = memo(({ month, onPrevMonth, onNextMonth }: PropsType) => (
-  <div className={cn(`${CLASS_NAME}`)}>
-    <button className={cn(`${CLASS_NAME}__icon`)} type="button" onClick={onPrevMonth}>
-      <IconSliderArrow className={cn(`${CLASS_NAME}__arrow`)} />
+export const FreshCalendarHeader = memo(({ month, theme, onPrevMonth, onNextMonth }: PropsType) => (
+  <div className={b({ theme })}>
+    <button className={b('icon')} type="button" onClick={onPrevMonth}>
+      <IconSliderArrow className={b('arrow')} />
     </button>
 
-    <span className={cn(`${CLASS_NAME}__month-name`)}>{month}</span>
+    <span className={b('month-name', { theme })}>{month}</span>
 
-    <button className={cn(`${CLASS_NAME}__icon`)} type="button" onClick={onNextMonth}>
-      <IconSliderArrow className={cn(`${CLASS_NAME}__arrow`, `${CLASS_NAME}__arrow_next`)} />
+    <button className={b('icon')} type="button" onClick={onNextMonth}>
+      <IconSliderArrow className={b('arrow', { next: true })} />
     </button>
   </div>
 ));

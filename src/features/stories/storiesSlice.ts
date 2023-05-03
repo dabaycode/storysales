@@ -40,7 +40,8 @@ const initialState: StoriesState = {
     changedObjects: [],
     isPickerOpen: false,
     keepRatio: false,
-    editorMode: EditorMode.DESIGN
+    editorMode: EditorMode.DESIGN,
+    scheduleLayersGroupId: null
   },
   filter: 'draft',
   status: 'idle',
@@ -64,7 +65,8 @@ export const storiesSlice = createSlice({
         changedObjects: [],
         isPickerOpen: false,
         keepRatio: false,
-        editorMode: EditorMode.DESIGN
+        editorMode: EditorMode.DESIGN,
+        scheduleLayersGroupId: null
       };
       state.status = 'loaded';
       state.creatingStatus = 'created';
@@ -98,6 +100,9 @@ export const storiesSlice = createSlice({
     },
     setChangedObjects(state, action: PayloadAction<ChangedObjectsType[]>) {
       state.editor.changedObjects = action.payload;
+    },
+    setScheduleLayersGroupId(state, action: PayloadAction<string | null>) {
+      state.editor.scheduleLayersGroupId = action.payload;
     },
     setLoadingStatus(state, action: PayloadAction<StoriesState['status']>) {
       state.status = action.payload;
