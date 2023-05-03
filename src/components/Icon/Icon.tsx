@@ -78,7 +78,8 @@ import {
   IconPlay,
   IconFlagEn,
   IconFlagEs,
-  IconPasswordShown
+  IconPasswordShown,
+  IconSchedule
 } from './icons';
 
 const icons: any = {
@@ -135,7 +136,8 @@ const icons: any = {
   play: IconPlay,
   hide: IconPasswordHidden,
   show: IconPasswordShown,
-  'rate-start': IconRateStar
+  'rate-start': IconRateStar,
+  schedule: IconSchedule
 };
 
 const flagIcons: any = {

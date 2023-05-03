@@ -6,7 +6,7 @@ export const getInitStoryParams = (position: number = 1, layerData?: LayerData):
   id: 'id',
   type: 'new',
   widgets: [],
-  createdAt: DateTime.now().toSQL(),
+  createdAt: DateTime.now().toISO(),
   position,
   background: {
     type: 'gradient',

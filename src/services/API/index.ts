@@ -1,6 +1,7 @@
 import axios from 'axios';
 import { nanoid } from 'nanoid';
 import { GroupsType, LayerData, Story } from '@features';
+import { DateTime } from 'luxon';
 import { Auth } from '@utils';
 
 export const API = {
@@ -239,7 +240,8 @@ export const API = {
         // @ts-ignore
         data.story_data[locale] = {
           status: 'draft',
-          active: true,
+          is_hidden: false,
+          start_time: DateTime.now().toISO(),
           background: params.story?.background || '',
           widgets: params.story?.widgets || []
         };

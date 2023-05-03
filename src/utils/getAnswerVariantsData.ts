@@ -2,7 +2,7 @@ import { WidgetsTypes } from '@storysdk/react';
 import { getPercent } from './getPercent';
 
 const noDataAnswer = {
-  answer: { title: 'No data' },
+  answer: { title: '—' },
   count: 0
 };
 

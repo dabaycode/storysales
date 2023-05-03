@@ -20,7 +20,7 @@ type PropsType = {
   lang?: string;
   value: number | RangeType | null;
   withTime?: boolean;
-  onChange: (params: { date: any }) => void;
+  onChange: (params: { value: number | null }) => void;
   theme: 'dark' | 'light';
   className?: string;
   dropdownPosition?: 'left' | 'right';
@@ -104,13 +104,6 @@ export const FreshDatepicker = ({
     setIsVisible(!isVisible);
   }, [isVisible, setIsVisible]);
 
-  const handleSelect = useCallback(
-    (date) => {
-      onChange(date);
-    },
-    [onChange]
-  );
-
   return (
     <div className={`${CLASS_NAME} ${className}`} ref={datepickerRef}>
       <FormGroup style={{ marginBottom: '0' }}>
@@ -138,7 +131,7 @@ export const FreshDatepicker = ({
             type={type}
             value={value}
             withTime={withTime}
-            onChange={handleSelect}
+            onChange={onChange}
           />
         </div>
       )}

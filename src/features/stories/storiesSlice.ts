@@ -25,7 +25,8 @@ import {
   EditorMode,
   StoryLayers,
   LayerData,
-  WidgetElemetsSizes
+  WidgetElemetsSizes,
+  ScheduleTimeType
 } from './types';
 import { WidgetsToImage } from './consts';
 
@@ -390,6 +391,25 @@ export const storiesSlice = createSlice({
       state.stories[action.payload.layersGroupId].layers[action.payload.id].storyData[
         action.payload.currentLocale
       ].status = action.payload.status;
+    },
+    setScheduleTime(
+      state,
+      action: PayloadAction<{
+        id: string;
+        time: ScheduleTimeType;
+        currentLocale: string;
+        layersGroupId: string;
+      }>
+    ) {
+      state.stories[action.payload.layersGroupId].layers[action.payload.id].storyData[
+        action.payload.currentLocale
+      ] = {
+        ...state.stories[action.payload.layersGroupId].layers[action.payload.id].storyData[
+          action.payload.currentLocale
+        ],
+        start_time: action.payload.time.startTime,
+        end_time: action.payload.time.endTime
+      };
     },
     setBackground(
       state,
@@ -1118,6 +1138,68 @@ export const fetchRemoveLayersGroup = createAsyncThunk(
     }
   }
 );
+
+export const fetchUpdateLayersGroupSchedule = createAsyncThunk<
+  void,
+  { appId: string; groupId: string; layersGroupId: string; time: ScheduleTimeType },
+  { state: RootState }
+>('stories/fetchUpdateLayersGroupSchedule', async (params, { dispatch, getState }) => {
+  const { stories, appManager } = getState();
+
+  const currentLocale = appManager.currentLocale || appManager.appLocalization.default;
+
+  const layers = Object.values(stories.stories[params.layersGroupId].layers);
+
+  let isSuccessful = false;
+
+  await asyncForEach(layers, async (story: Story) => {
+    const storyData = {
+      ...story,
+      storyData: {
+        ...story.storyData,
+        [currentLocale]: {
+          ...story.storyData[currentLocale],
+          widgets: story.widgets,
+          start_time: params.time.startTime,
+          end_time: params.time.endTime
+        }
+      }
+    };
+
+    const { data } = await API.stories.update({
+      ...params,
+      story: storyData
+    });
+
+    if (data.data && !data.error) {
+      isSuccessful = true;
+      dispatch(
+        storiesSlice.actions.setScheduleTime({
+          id: story.id,
+          layersGroupId: story.layerData.layersGroupId,
+          time: params.time,
+          currentLocale
+        })
+      );
+    }
+  });
+
+  if (isSuccessful) {
+    dispatch(
+      informSlice.actions.addMessage({
+        type: 'success',
+        text: i18n.t('notification.stories.saved')
+      })
+    );
+  } else {
+    dispatch(
+      informSlice.actions.addMessage({
+        type: 'error',
+        text: i18n.t('notification.stories.updateError')
+      })
+    );
+  }
+});
 
 export const fetchUpdateLayersGroupStatus = createAsyncThunk<
   void,
