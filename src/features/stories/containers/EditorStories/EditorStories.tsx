@@ -7,7 +7,7 @@ import { RootState, useAppDispatch } from '@store';
 import { useParams } from 'react-router-dom';
 import SimpleBar from 'simplebar-react';
 import { useTranslation } from 'react-i18next';
-import { StoryCardMessage } from '@features/stories/components';
+import { StoryCardMessage, StoryScheduleModal } from '@features/stories/components';
 import {
   useFetchStories,
   useIsDefaultLanguageChoosen,
@@ -23,6 +23,7 @@ import {
 import {
   EditorMode,
   SaveStatus,
+  ScheduleTimeType,
   Story,
   StorySize,
   WidgetElemetsSizes
@@ -31,7 +32,12 @@ import { WidgetObjectType } from '@storysdk/react';
 import { WidgetsToImage } from '@features/stories/consts';
 import { useCardSize, useDebounce } from '@hooks';
 import { StoryRenderingFallback } from '../../components/StoryRenderingFallback/StoryRenderingFallback';
-import { fetchSaveStory, fetchSaveWidgetImage, storiesSlice } from '../../storiesSlice';
+import {
+  fetchSaveStory,
+  fetchSaveWidgetImage,
+  fetchUpdateLayersGroupSchedule,
+  storiesSlice
+} from '../../storiesSlice';
 import AddStory from '../AddStory/AddStory';
 import { StoryEditor } from '../StoryEditor';
 import './EditorStories.scss';
@@ -68,6 +74,9 @@ export const EditorStories: React.FC = () => {
   );
   const currentLocale = useSelector((store: RootState) => store.appManager.currentLocale) ?? 'en';
   const editorMode = useSelector((store: RootState) => store.stories.editor.editorMode);
+  const scheduleLayersGroupId = useSelector(
+    (store: RootState) => store.stories.editor.scheduleLayersGroupId
+  );
   const onDefaultLocale = useIsDefaultLanguageChoosen();
 
   const selectedStoryId = selectedLayersGroupId
@@ -75,6 +84,14 @@ export const EditorStories: React.FC = () => {
     : null;
 
   const [isBlockFetchStories, setIsBlockFetchStories] = useState(!!Object.values(stories).length);
+
+  const activeLayer = useMemo(() => {
+    if (selectedLayersGroupId && selectedStoryId) {
+      return stories[selectedLayersGroupId].layers[selectedStoryId];
+    }
+
+    return null;
+  }, [selectedLayersGroupId, selectedStoryId]);
 
   useFetchStories(appId, groupId, isBlockFetchStories);
 
@@ -467,50 +484,81 @@ export const EditorStories: React.FC = () => {
 
   const isShowTitle = !(selectedStoryId && type === GroupsType.ONBOARDING);
 
-  return (
-    <section className={b()} onMouseDown={handleEditorClick}>
-      {isShowTitle && (
-        <div className={b('titleContainer')}>
-          <p className={b('title')}>{currentGroup?.title}</p>
-          <span className={b('counter')}>
-            {storiesCount} {t('editor.stories')}
-          </span>
-        </div>
-      )}
+  const handleSaveSchedule = (layersGroupId: string, time: ScheduleTimeType) => {
+    dispatch(
+      fetchUpdateLayersGroupSchedule({
+        appId,
+        groupId,
+        layersGroupId,
+        time
+      })
+    );
 
-      <SimpleBar
-        className={b('storiesContainer', {
-          noTitle: !isShowTitle
-        })}
-        scrollableNodeProps={{
-          className: b('stories-carousel', {
-            pending: stories && status === 'pending'
-          })
-        }}
-      >
-        {layerGroupsArr.map((story) => (
-          <div className={b('carousel-item')} key={story.id}>
-            {renderStory(story.layers[story.activeLayerId])}
+    dispatch(storiesSlice.actions.setScheduleLayersGroupId(null));
+  };
+
+  const handleCloseScheduleClick = () => {
+    dispatch(storiesSlice.actions.setScheduleLayersGroupId(null));
+  };
+
+  return (
+    <>
+      <section className={b()} onMouseDown={handleEditorClick}>
+        {isShowTitle && (
+          <div className={b('titleContainer')}>
+            <p className={b('title')}>{currentGroup?.title}</p>
+            <span className={b('counter')}>
+              {storiesCount} {t('editor.stories')}
+            </span>
           </div>
-        ))}
-        <div className={b('carousel-item')}>
-          <div
-            className={b('card')}
-            style={{
-              width: cardSize.width,
-              height: cardSize.height,
-              top: cardTop
-            }}
-          >
-            {onDefaultLocale ? (
-              <AddStory isEditorMode type={type} />
-            ) : (
-              <StoryCardMessage text={t('editor.noCreateStories')} />
-            )}
+        )}
+
+        <SimpleBar
+          className={b('storiesContainer', {
+            noTitle: !isShowTitle
+          })}
+          scrollableNodeProps={{
+            className: b('stories-carousel', {
+              pending: stories && status === 'pending'
+            })
+          }}
+        >
+          {layerGroupsArr.map((story) => (
+            <div className={b('carousel-item')} key={story.id}>
+              {renderStory(story.layers[story.activeLayerId])}
+            </div>
+          ))}
+          <div className={b('carousel-item')}>
+            <div
+              className={b('card')}
+              style={{
+                width: cardSize.width,
+                height: cardSize.height,
+                top: cardTop
+              }}
+            >
+              {onDefaultLocale ? (
+                <AddStory isEditorMode type={type} />
+              ) : (
+                <StoryCardMessage text={t('editor.noCreateStories')} />
+              )}
+            </div>
           </div>
-        </div>
-      </SimpleBar>
-    </section>
+        </SimpleBar>
+      </section>
+
+      {!!activeLayer && selectedLayersGroupId && scheduleLayersGroupId && (
+        <StoryScheduleModal
+          endTime={activeLayer.storyData[currentLocale].end_time}
+          handleSaveSchedule={handleSaveSchedule}
+          isOpen={!!scheduleLayersGroupId}
+          layersGroupId={selectedLayersGroupId}
+          startTime={activeLayer.storyData[currentLocale].start_time}
+          theme="dark"
+          onClose={handleCloseScheduleClick}
+        />
+      )}
+    </>
   );
 };
 

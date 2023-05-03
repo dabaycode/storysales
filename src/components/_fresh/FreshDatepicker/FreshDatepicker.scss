@@ -24,5 +24,11 @@
     line-height: 20px;
     margin-bottom: 12px;
     color: map-get($fresh-theme-colors, 'black');
+
+    &_theme {
+      &_dark {
+        color: #FFFFFF;
+      }
+    }
   }
 }

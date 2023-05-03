@@ -10,7 +10,7 @@ interface FreshModalProps {
   position?: 'left' | 'center' | 'right';
   onClose(): void;
   size?: 'sm' | 'md' | 'lg';
-  template?: 'dark' | 'light';
+  theme?: 'dark' | 'light';
   className?: string;
 }
 
@@ -27,7 +27,7 @@ export const FreshModal: React.FC<FreshModalProps> = (props) => {
     size = 'sm',
     children,
     position = 'center',
-    template = 'light',
+    theme = 'light',
     className
   } = props;
 
@@ -53,7 +53,10 @@ export const FreshModal: React.FC<FreshModalProps> = (props) => {
   return (
     <div className={b({ isOpen })}>
       <div className={b('wrapper', { isOpen, position })}>
-        <div className={`${b('dialog', { size, template })} ${className || ''}`} ref={modalRef}>
+        <div
+          className={`${b('dialog', { size, template: theme })} ${className || ''}`}
+          ref={modalRef}
+        >
           <button
             aria-label="Close"
             className={b('closeBtn')}
@@ -61,7 +64,7 @@ export const FreshModal: React.FC<FreshModalProps> = (props) => {
             onClick={onClose}
             onKeyDown={onClose}
           >
-            <IconClose className={b('closeBtnIcon')} />
+            <IconClose className={b('closeBtnIcon').toString()} />
           </button>
 
           {children}

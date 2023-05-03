@@ -50,6 +50,8 @@ export const DashboardStories: React.FC<PropsType> = ({ isLoading, type }) => {
   const onDefaultLocale = useIsDefaultLanguageChoosen();
   const [activeStory, setActiveStory] = useState<Story | null>(null);
 
+  const currentLocale = useSelector((store: RootState) => store.appManager.currentLocale) ?? 'en';
+
   let lastLayersGroupPosition = 0;
 
   Object.values(stories).forEach((story) => {
@@ -252,9 +254,11 @@ export const DashboardStories: React.FC<PropsType> = ({ isLoading, type }) => {
 
       {!!activeStory && (
         <StoryScheduleModal
+          endTime={activeStory.storyData[currentLocale].end_time}
           handleSaveSchedule={handleSaveSchedule}
           isOpen={!!activeStory}
-          story={activeStory}
+          layersGroupId={activeStory.layerData.layersGroupId}
+          startTime={activeStory.storyData[currentLocale].start_time}
           onClose={() => setActiveStory(null)}
         />
       )}

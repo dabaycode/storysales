@@ -1,9 +1,9 @@
 import React from 'react';
-import PropTypes from 'prop-types';
 
-const IconDelete = ({ className, width, height, color = '#AFAFAF' }) => (
+const IconDelete = ({ className, color = '#AFAFAF' }) => (
   <svg
     className={className}
+    fill="none"
     height="18"
     viewBox="0 0 16 18"
     width="16"

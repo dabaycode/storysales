@@ -124,7 +124,8 @@
             "expired": "Expired",
             "add": "Add new story",
             "blankStory": "Blank story",
-            "uploadImage": "Upload image"
+            "uploadImage": "Upload image",
+            "schedule": "Schedule"
         },
         "groups": {
             "identificator": "Identificator",

@@ -4,6 +4,7 @@ import cn from 'classnames';
 import './FreshInput.scss';
 
 type PropsType = {
+  theme?: 'dark' | 'light';
   className?: string;
   invalid?: boolean;
   value: any;
@@ -23,6 +24,7 @@ export const FreshInput = ({
   className,
   value,
   type,
+  theme = 'light',
   placeholder,
   fieldName,
   invalid,
@@ -45,10 +47,13 @@ export const FreshInput = ({
   );
 
   return (
-    <div className={cn(b().toString(), className)}>
+    <div className={cn(b().toString(), className?.toString())}>
       {LeftIcon && <LeftIcon className={cn(b('icon').toString(), iconClassName)} />}
       <input
-        className={b('input', { icon: (!!LeftIcon && 'left') || (!!RightIcon && 'right') })}
+        className={b('input', {
+          icon: (!!LeftIcon && 'left') || (!!RightIcon && 'right'),
+          theme
+        })}
         placeholder={placeholder}
         type={type}
         value={value}

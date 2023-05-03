@@ -1,20 +1,20 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
-import classNames from 'classnames/bind';
 import { DateTime } from 'luxon';
 import { useTranslation } from 'react-i18next';
+import block from 'bem-cn';
 import { FreshInput } from '@components/_fresh';
 import { getWeekDays, getMonthName, getAllDaysInMonth, getDaysOfNextMonth } from './_utils';
 import { FreshCalendarHeader } from './_components/FreshCalendarHeader';
 import { FreshCalendarDayView } from './_components/FreshCalendarDayView';
 import './FreshCalendar.scss';
 
-const CLASS_NAME = 'FreshCalendar';
-const cn = classNames;
+const b = block('FreshCalendar');
 
 type PropsType = {
   lang?: any;
   disabled?: boolean;
   id: string;
+  theme?: 'dark' | 'light';
   onChange(params: { value: number | null }): void;
   value: any;
   withTime?: boolean;
@@ -30,6 +30,7 @@ export const FreshCalendar = ({
   value,
   withTime = false,
   type,
+  theme = 'light',
   canBeEmpty
 }: PropsType) => {
   const nowDateTime = useMemo(() => DateTime.now().startOf('day').toSeconds(), []);
@@ -58,7 +59,6 @@ export const FreshCalendar = ({
         minutes: value ? DateTime.fromSeconds(value).toFormat('mm') : '00'
       });
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [type]);
 
   const month: string = useMemo(
@@ -123,37 +123,37 @@ export const FreshCalendar = ({
       });
       onChange({ value: newDate.toSeconds() });
     }
-
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [time]);
 
   return (
     <div
-      className={cn(CLASS_NAME, {
-        [`${CLASS_NAME}--withTime`]: withTime
+      className={b({
+        theme,
+        withTime
       })}
       id={id}
     >
       <div
-        className={cn(`${CLASS_NAME}__month`, {
-          [`${CLASS_NAME}__month--withTime`]: withTime
+        className={b('month', {
+          withTime
         })}
       >
         <FreshCalendarHeader
           month={month}
+          theme={theme}
           onNextMonth={handleNextMonth}
           onPrevMonth={handlePrevMonth}
         />
         <div
-          className={cn(`${CLASS_NAME}__content`, {
-            [`${CLASS_NAME}__content_withTime`]: withTime && value
+          className={b('content', {
+            withTime: withTime && !!value
           })}
         >
-          <div className={cn(`${CLASS_NAME}__week`)}>
+          <div className={b('week')}>
             {weekDays.map((dayName, key) => (
               <span
-                className={cn(`${CLASS_NAME}__week-name`, {
-                  [`${CLASS_NAME}__week-name-end`]: key >= 5
+                className={b('week-name', {
+                  end: key >= 5
                 })}
                 key={`w${dayName}`}
               >
@@ -161,26 +161,25 @@ export const FreshCalendar = ({
               </span>
             ))}
           </div>
-          <div className={cn(`${CLASS_NAME}__days`)}>
+          <div className={b('days')}>
             {prevFirstDayOnWeek.map((el, index) => (
-              <button className={cn(`${CLASS_NAME}__day-empty`)} key={el} type="button">
+              <button className={b('day-empty')} key={el} type="button">
                 {prevLastDayPrevMonth.day - (prevFirstDayOnWeek.length - index - 1)}
               </button>
             ))}
-            {allDaysInMonth.map((day, index) => (
+            {allDaysInMonth.map((day) => (
               <FreshCalendarDayView
                 day={day.toSeconds()}
                 disabled={disabled}
-                index={index}
                 key={day.toISODate()}
-                length={allDaysInMonth.length}
+                theme={theme}
                 type={type}
                 value={value}
                 onClick={onChange}
               />
             ))}
             {firstWeelOfNextMonth.map((el, index) => (
-              <button className={cn(`${CLASS_NAME}__day-empty`)} key={el} type="button">
+              <button className={b('day-empty')} key={el} type="button">
                 {index + 1}
               </button>
             ))}
@@ -189,18 +188,20 @@ export const FreshCalendar = ({
       </div>
 
       {withTime && value && (
-        <div className={cn(`${CLASS_NAME}__timeContainer`)}>
+        <div className={b('timeContainer')}>
           <FreshInput
-            className={`${CLASS_NAME}__timeInput`}
+            className={b('timeInput')}
             fieldName="hours"
+            theme={theme}
             type="text"
             value={time.hours}
             onChange={handleChangeTime}
           />
-          <span className={cn(`${CLASS_NAME}__timeContainerDots`)}>:</span>
+          <span className={b('timeContainerDots', { theme })}>:</span>
           <FreshInput
-            className={`${CLASS_NAME}__timeInput`}
+            className={b('timeInput')}
             fieldName="minutes"
+            theme={theme}
             type="text"
             value={time.minutes}
             onChange={handleChangeTime}
@@ -209,9 +210,9 @@ export const FreshCalendar = ({
       )}
 
       {canBeEmpty && (
-        <div className={cn(`${CLASS_NAME}__bottomBtnContainer`)}>
+        <div className={b('bottomBtnContainer')}>
           <button
-            className={cn(`${CLASS_NAME}__withoutBtn`)}
+            className={b('withoutBtn', { theme })}
             onClick={(e) => {
               e.preventDefault();
               onChange({ value: null });
