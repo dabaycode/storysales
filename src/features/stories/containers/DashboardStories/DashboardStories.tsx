@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import block from 'bem-cn';
 import { ErrorBoundary } from 'react-error-boundary';
 import { useSelector } from 'react-redux';
@@ -6,12 +6,12 @@ import { Link, useParams } from 'react-router-dom';
 import { RootState, useAppDispatch } from '@store';
 import { DateTime } from 'luxon';
 import Skeleton from 'react-loading-skeleton';
-import { Story, StoryStatus } from '@features/stories/types';
+import { ScheduleTimeType, Story, StoryStatus } from '@features/stories/types';
 import { useTranslation } from 'react-i18next';
 import { useIsDefaultLanguageChoosen } from '@features/stories/hooks';
 import { useGroupPublish } from '@features/groups/hooks';
 import { GroupsType } from '@features/groups';
-import { StoryCardMessage, StoryPreview } from '@features/stories/components';
+import { StoryCardMessage, StoryPreview, StoryScheduleModal } from '@features/stories/components';
 import { nanoid } from 'nanoid';
 import { Icon } from '@components';
 import { getActiveStoriesFlatterArr } from '@utils';
@@ -19,6 +19,7 @@ import AddStory from '../AddStory/AddStory';
 import {
   fetchCreateStory,
   fetchRemoveLayersGroup,
+  fetchUpdateLayersGroupSchedule,
   fetchUpdateLayersGroupStatus
 } from '../../storiesSlice';
 import { StoryRenderingFallback } from '../../components/StoryRenderingFallback/StoryRenderingFallback';
@@ -47,6 +48,7 @@ export const DashboardStories: React.FC<PropsType> = ({ isLoading, type }) => {
   const stories = useSelector((store: RootState) => store.stories.stories);
   const filter = useSelector((state: RootState) => state.stories.filter);
   const onDefaultLocale = useIsDefaultLanguageChoosen();
+  const [activeStory, setActiveStory] = useState<Story | null>(null);
 
   let lastLayersGroupPosition = 0;
 
@@ -68,10 +70,12 @@ export const DashboardStories: React.FC<PropsType> = ({ isLoading, type }) => {
     );
   };
 
-  const handlePublish = (layersGroupId: string) => () => {
+  const handlePublish = (layersGroupId: string, story: Story) => () => {
     dispatch(
       fetchUpdateLayersGroupStatus({ appId, groupId, layersGroupId, status: StoryStatus.ACTIVE })
-    );
+    ).then(() => {
+      setActiveStory(story);
+    });
   };
 
   const handleUnpublish = (layersGroupId: string) => () => {
@@ -110,6 +114,23 @@ export const DashboardStories: React.FC<PropsType> = ({ isLoading, type }) => {
         );
       }
     }
+  };
+
+  const handleSaveSchedule = (layersGroupId: string, time: ScheduleTimeType) => {
+    dispatch(
+      fetchUpdateLayersGroupSchedule({
+        appId,
+        groupId,
+        layersGroupId,
+        time
+      })
+    );
+
+    setActiveStory(null);
+  };
+
+  const openScheduleModal = (story: Story) => {
+    setActiveStory(story);
   };
 
   if (isLoading) {
@@ -167,7 +188,7 @@ export const DashboardStories: React.FC<PropsType> = ({ isLoading, type }) => {
                     {(filter === StoryStatus.DRAFT || filter === StoryStatus.INACTIVE) && (
                       <button
                         className={b('btn')}
-                        onClick={handlePublish(story.layerData.layersGroupId)}
+                        onClick={handlePublish(story.layerData.layersGroupId, story)}
                       >
                         <Icon className={b('btn-icon').toString()} name="publish" />
                         {t('dashboard.stories.publish')}
@@ -184,26 +205,34 @@ export const DashboardStories: React.FC<PropsType> = ({ isLoading, type }) => {
                       </button>
                     )}
                   </div>
+                  <div className={b('toolBar')}>
+                    <button className={b('toolbarBtn')} onClick={() => openScheduleModal(story)}>
+                      <Icon
+                        className={b('toolbarBtnIcon', { white: true }).toString()}
+                        name="calendar-fresh"
+                      />
+                    </button>
 
-                  {onDefaultLocale && (
-                    <div className={b('toolBar')}>
-                      <button
-                        className={b('toolbarBtn')}
-                        onClick={() => handleCopyLayersGroup(story)}
-                      >
-                        <Icon
-                          className={b('toolbarBtnIcon', { white: true }).toString()}
-                          name="copy"
-                        />
-                      </button>
-                      <button
-                        className={b('toolbarBtn')}
-                        onClick={handleRemove(story.layerData.layersGroupId)}
-                      >
-                        <Icon className={b('toolbarBtnIcon').toString()} name="delete-fresh" />
-                      </button>
-                    </div>
-                  )}
+                    {onDefaultLocale && (
+                      <>
+                        <button
+                          className={b('toolbarBtn')}
+                          onClick={() => handleCopyLayersGroup(story)}
+                        >
+                          <Icon
+                            className={b('toolbarBtnIcon', { white: true }).toString()}
+                            name="copy"
+                          />
+                        </button>
+                        <button
+                          className={b('toolbarBtn')}
+                          onClick={handleRemove(story.layerData.layersGroupId)}
+                        >
+                          <Icon className={b('toolbarBtnIcon').toString()} name="delete-fresh" />
+                        </button>
+                      </>
+                    )}
+                  </div>
                 </div>
               </div>
 
@@ -220,6 +249,15 @@ export const DashboardStories: React.FC<PropsType> = ({ isLoading, type }) => {
               </div>
             </div>
           ))}
+
+      {!!activeStory && (
+        <StoryScheduleModal
+          handleSaveSchedule={handleSaveSchedule}
+          isOpen={!!activeStory}
+          story={activeStory}
+          onClose={() => setActiveStory(null)}
+        />
+      )}
     </div>
   );
 };

@@ -69,6 +69,13 @@
             "backToProjects": "Back to projects"
         },
         "modals": {
+            "schedule": {
+                "title": "Setting publication dates",
+                "startDate": "Start date",
+                "endDate": "End date",
+                "desc": "Your story  will be live starting from the Start Date. If you wish to give a due date for your group, you can give an End Date.",
+                "saveBtn": "Schedule a post"
+            },
             "deleteApp": {
                 "title": "Delete",
                 "cancel": "Cancel",
@@ -127,7 +134,7 @@
             "displayPeriod": "Display period",
             "startDate": "Start date",
             "endDate": "End date",
-            "dateDesc": "Your story group will be live starting from the Start Date. If you wish to give a due date for your group, you can give an End Date.",
+            "dateDesc": "Your story will be live starting from the Start Date. If you wish to give a due date for your story, you can give an End Date.",
             "publishedGroup": "Published group",
             "deleteGroup": "Delete group"
         },
@@ -341,6 +348,7 @@
             "deleteError": "An error has occurred. The group has not been deleted."
         },
         "stories": {
+            "updated": "Stories has been updated.",
             "removed": "The story has been removed.",
             "removeError": "An error has occurred. The story has not been deleted.",
             "published": "The story has been published.",

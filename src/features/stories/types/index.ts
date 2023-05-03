@@ -173,3 +173,8 @@ export type WidgetElemetsSizes = {
     };
   };
 };
+
+export type ScheduleTimeType = {
+  startTime: string;
+  endTime: string | null;
+};

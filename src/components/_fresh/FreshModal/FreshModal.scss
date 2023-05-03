@@ -51,20 +51,15 @@
     border-radius: 16px;
     width: 440px;
 
-    // &_size {
-    //   &_sm {
-    //     width: 440px;
-    //   }
+    &_size {
+      &_sm {
+        width: 440px;
+      }
 
-    //   &_md {
-    //     width: 442px;
-    //     padding: 16px 20px;
-    //   }
-
-    //   &_lg {
-    //     width: 790px;
-    //   }
-    // }
+      &_md {
+        width: 560px;
+      }
+    }
 
     &_template {
       &_light {
@@ -102,6 +97,11 @@
     }
   }
 
+  &__closeBtnIcon {
+    stroke: #ffffff;
+    transition: 0.2s ease all;
+  }
+
   &__closeBtn {
     display: flex;
     justify-content: center;
@@ -112,10 +112,15 @@
     top: 16px;
     right: 16px;
     border: none;
-    background: #F8F7F8;
+    background: #05051D;
     text-decoration: none;
     cursor: pointer;
     padding: 0;
     border-radius: 50%;
+    transition: 0.2s ease all;
+
+    &:hover {
+      background: map-get($fresh-theme-colors, 'pink-dark');
+    }
   }
 }

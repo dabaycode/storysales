@@ -13,6 +13,7 @@ import { RootState, useAppDispatch } from '@store';
 import { t } from 'i18next';
 import { useSelector } from 'react-redux';
 import Skeleton from 'react-loading-skeleton';
+import { checkIsInteractiveWidgetsExists } from '@features/storiesAnalyticsFeature/utils';
 import { getAnswerVariantsData } from '@utils';
 import './StoryAnalyticsCard.scss';
 
@@ -98,8 +99,7 @@ export const StoryAnalyticsCard: React.FC<StoryAnalyticsCardProps> = ({
           </>
         ) : (
           <>
-            {storyData?.statistic?.interactions &&
-              Object.keys(storyData?.statistic?.interactions).length > 0 ? (
+            {checkIsInteractiveWidgetsExists(widgets) ? (
               <>
                 {widgets.map((widget) => (
                   <WidgetAnalyticsAnswers

@@ -197,37 +197,6 @@ export const GroupSettingsTab: React.FC = () => {
             </div>
           </div>
 
-          <h2 className={b('subTitle')}>{t('dashboard.groups.displayPeriod')}</h2>
-
-          <div className={b('filedSet', { col: 'twoEqualDesc' })}>
-            <FreshDatepicker
-              className={b('datepicker')}
-              id="StartDatePicker"
-              label={t('dashboard.groups.startDate')}
-              theme="light"
-              value={
-                formData.startDate
-                  ? DateTime.fromMillis(formData.startDate).toSeconds()
-                  : DateTime.now().toSeconds()
-              }
-              withTime
-              onChange={(date) => handleChangeDate(date, 'startDate')}
-            />
-
-            <FreshDatepicker
-              canBeEmpty
-              className={b('datepicker')}
-              id="EndDatePicker"
-              label={t('dashboard.groups.endDate')}
-              theme="light"
-              value={formData.endDate ? DateTime.fromMillis(formData.endDate).toSeconds() : null}
-              withTime
-              onChange={(date) => handleChangeDate(date, 'endDate')}
-            />
-
-            <p className={b('filedSetDesc')}>{t('dashboard.groups.dateDesc')}</p>
-          </div>
-
           <div className={b('filedSet', { flex: 'between' })}>
             <p className={b('fieldLabel', { noMargin: true })}>
               {t('dashboard.groups.publishedGroup')}

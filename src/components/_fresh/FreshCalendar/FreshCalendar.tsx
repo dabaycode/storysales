@@ -15,7 +15,7 @@ type PropsType = {
   lang?: any;
   disabled?: boolean;
   id: string;
-  onChange: any;
+  onChange(params: { value: number | null }): void;
   value: any;
   withTime?: boolean;
   type: 'single' | 'range';
