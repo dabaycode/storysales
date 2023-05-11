@@ -11,7 +11,7 @@ DockerImage:
   services:
     - docker:dind
   script:
-    - docker login -u gitlab-ci-token -p ${CI_BUILD_TOKEN} ${CI_REGISTRY}
+    - docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD $CI_REGISTRY
     - docker build -t $(./docker-image-name.sh) .
     - docker push $(./docker-image-name.sh)
     - echo $(ONLY_VERSION=true ./docker-image-name.sh)  >| .dockerimagetag_$CI_BUILD_REF
