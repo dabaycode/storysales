@@ -117,8 +117,8 @@ export const StoryAnalyticsCard: React.FC<StoryAnalyticsCardProps> = ({
               </>
             ) : (
               <div className={b('noData')}>
-                <p className={b('noDataTitle')}>{t('dashboard.analitycs.emptyTitle')}</p>
-                <p className={b('noDataText')}>{t('dashboard.analitycs.emptyText')}</p>
+                <p className={b('noDataTitle')}>{t('dashboard.analytics.emptyTitle')}</p>
+                <p className={b('noDataText')}>{t('dashboard.analytics.emptyText')}</p>
               </div>
             )}
           </>

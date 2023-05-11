@@ -6,14 +6,18 @@ import './HeaderBackButton.scss';
 
 const b = block('HeaderBackButton');
 
-export const HeaderBackButton: React.FC = () => {
+interface HeaderBackButtonProps {
+  link?: string;
+}
+
+export const HeaderBackButton: React.FC<HeaderBackButtonProps> = ({ link }) => {
   const history = useHistory();
 
   return (
     <button
       className={b()}
       onClick={() => {
-        history.goBack();
+        link ? history.push(link) : history.goBack();
       }}
     >
       <Icon className={b('icon').toString()} name="back-fresh" variant="editor" />

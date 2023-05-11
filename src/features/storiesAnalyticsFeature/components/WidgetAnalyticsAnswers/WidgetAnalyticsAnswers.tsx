@@ -22,17 +22,17 @@ export const WidgetAnalyticsAnswers: React.FC<WidgetAnalyticsAnswersProps> = ({
   widgetNumber
 }) => {
   const widgetsTitleMap = {
-    [WidgetsTypes.SWIPE_UP]: t('dashboard.analitycs.names.link'),
-    [WidgetsTypes.SLIDER]: t('dashboard.analitycs.names.answers'),
-    [WidgetsTypes.QUESTION]: t('dashboard.analitycs.names.answers'),
-    [WidgetsTypes.CLICK_ME]: t('dashboard.analitycs.names.button'),
-    [WidgetsTypes.TALK_ABOUT]: t('dashboard.analitycs.names.answers'),
-    [WidgetsTypes.EMOJI_REACTION]: t('dashboard.analitycs.names.answers'),
-    [WidgetsTypes.CHOOSE_ANSWER]: t('dashboard.analitycs.names.answers'),
-    [WidgetsTypes.QUIZ_MULTIPLE_ANSWERS]: t('dashboard.analitycs.names.answers'),
-    [WidgetsTypes.QUIZ_MULTIPLE_ANSWER_WITH_IMAGE]: t('dashboard.analitycs.names.answers'),
-    [WidgetsTypes.QUIZ_ONE_ANSWER]: t('dashboard.analitycs.names.answers'),
-    [WidgetsTypes.QUIZ_OPEN_ANSWER]: t('dashboard.analitycs.names.answers')
+    [WidgetsTypes.SWIPE_UP]: t('dashboard.analytics.names.link'),
+    [WidgetsTypes.SLIDER]: t('dashboard.analytics.names.answers'),
+    [WidgetsTypes.QUESTION]: t('dashboard.analytics.names.answers'),
+    [WidgetsTypes.CLICK_ME]: t('dashboard.analytics.names.button'),
+    [WidgetsTypes.TALK_ABOUT]: t('dashboard.analytics.names.answers'),
+    [WidgetsTypes.EMOJI_REACTION]: t('dashboard.analytics.names.answers'),
+    [WidgetsTypes.CHOOSE_ANSWER]: t('dashboard.analytics.names.answers'),
+    [WidgetsTypes.QUIZ_MULTIPLE_ANSWERS]: t('dashboard.analytics.names.answers'),
+    [WidgetsTypes.QUIZ_MULTIPLE_ANSWER_WITH_IMAGE]: t('dashboard.analytics.names.answers'),
+    [WidgetsTypes.QUIZ_ONE_ANSWER]: t('dashboard.analytics.names.answers'),
+    [WidgetsTypes.QUIZ_OPEN_ANSWER]: t('dashboard.analytics.names.answers')
   };
 
   const widgetTitle = getWidgetTitle(widget);

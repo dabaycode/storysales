@@ -1,0 +1,10 @@
+@import '/src/variables.scss';
+
+.AnalyticsLogicsTab {
+  &__storyPreview {
+    width: 18px;
+    height: 32px;
+    border-radius: 2px;
+    overflow: hidden;
+  }
+}

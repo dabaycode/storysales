@@ -1,0 +1,46 @@
+@import "/src/variables.scss";
+
+.AnalyticsStoryGroupsTab {
+  &__tableText {
+
+    font-size: 14px;
+    line-height: 20px;
+    position: relative;
+    z-index: 2;
+    color: map-get($fresh-theme-colors, 'black');
+    margin: 0;
+
+    &_bold {
+      font-weight: 600;
+    }
+  }
+
+  &__tableCol {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    &_first {
+      justify-content: flex-start;
+      position: relative;
+    }
+
+    &_link {
+      cursor: pointer;
+      text-decoration: none;
+
+      &:hover {
+        text-decoration: none;
+      }
+    }
+  }
+
+  &__tableGroupImg {
+    border-radius: 50%;
+    width: 32px;
+    height: 32px;
+    margin-right: 16px;
+    position: relative;
+    z-index: 2;
+  }
+}

@@ -4,13 +4,13 @@
   padding-right: 24px;
 
   &__separator {
-    background:  map-get($fresh-theme-colors, 'grey-light');
+    background: map-get($fresh-theme-colors, 'grey-light');
     height: 10px;
     width: 1px;
     margin: 0 24px;
   }
 
-  &__container{
+  &__container {
     display: flex;
     justify-content: space-between;
     width: 100%;
@@ -47,7 +47,6 @@
   &__authControl {
     display: flex;
     align-items: center;
-    background: #FFFFFF;
     border: none;
     color: map-get($fresh-theme-colors, 'grey');
     font-weight: 600;
@@ -88,9 +87,9 @@
   }
 
   &__authDropdown {
-   
+
     background: #18182E;
-    border: 1px solid  map-get($theme-colors, 'black');
+    border: 1px solid map-get($theme-colors, 'black');
     border-radius: 12px;
   }
 
@@ -105,7 +104,7 @@
   }
 
   &__authControlDropdownItem {
-    color:  map-get($fresh-theme-colors, 'black');
+    color: map-get($fresh-theme-colors, 'black');
     padding: 12px;
     cursor: pointer;
     width: 100%;
@@ -127,7 +126,8 @@
       border-bottom-right-radius: 12px;
     }
 
-    &:hover, &:focus {
+    &:hover,
+    &:focus {
       background-color: #F8F7F8;
       color: map-get($fresh-theme-colors, 'black');
       text-decoration: none;

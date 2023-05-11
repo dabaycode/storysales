@@ -10,3 +10,4 @@ export * from './FreshModal';
 export * from './FreshAccordion';
 export * from './FreshCalendar';
 export * from './FreshDropInput';
+export * from './FreshTable';

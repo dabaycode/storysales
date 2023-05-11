@@ -1,12 +1,10 @@
-import React, { useEffect, useState } from 'react';
-import './InteractionsTab.scss';
+import React, { useState } from 'react';
 import block from 'bem-cn';
 import { useParams } from 'react-router-dom';
 import { RootState, useAppDispatch } from '@store';
 import { useSelector } from 'react-redux';
 import {
   storiesAnalyticsGroupSlice,
-  fetchAnalyticsStoriesGroup,
   fetchAnalyticsStory,
   StoryAnalyticsCard,
   StoryAnalyticsModal
@@ -14,11 +12,12 @@ import {
 import cn from 'classnames';
 import { useTranslation } from 'react-i18next';
 import { StoryMock } from '@mocks';
+import './AnalyticsInteractionsTab.scss';
 
-const b = block('InteractionsTab');
+const b = block('AnalyticsInteractionsTab');
 const d = block('DashboardStories');
 
-export const InteractionsTab = () => {
+export const AnalyticsInteractionsTab = () => {
   const dispatch = useAppDispatch();
 
   const { appId, groupId } = useParams<{ appId: string; groupId?: string }>();
@@ -28,8 +27,6 @@ export const InteractionsTab = () => {
   const storyLoadStatus = useSelector(
     (store: RootState) => store.storiesAnalyticsGroup.storyStatus
   );
-  const appsState = useSelector((store: RootState) => store.appManager);
-  const range = useSelector((store: RootState) => store.storiesAnalyticsGroup.range);
 
   const { t } = useTranslation();
 
@@ -38,10 +35,8 @@ export const InteractionsTab = () => {
   const handleMoreOpen = (storyId: string) => {
     setMoreOpen(true);
 
-    if (groupData && groupData.stories.length) {
-      if (appId && groupId && groupId !== 'all') {
-        dispatch(fetchAnalyticsStory({ appId, groupId, storyId }));
-      }
+    if (groupData && groupData.stories.length && appId && groupId && groupId !== 'all') {
+      dispatch(fetchAnalyticsStory({ appId, groupId, storyId }));
     }
   };
 
@@ -50,25 +45,12 @@ export const InteractionsTab = () => {
     dispatch(storiesAnalyticsGroupSlice.actions.setCurrentStory(null));
   };
 
-  useEffect(() => {
-    if (
-      appId &&
-      groupId &&
-      groupId !== 'all' &&
-      range.from &&
-      range.to &&
-      appsState.status === 'loaded'
-    ) {
-      dispatch(fetchAnalyticsStoriesGroup({ appId, groupId, range }));
-    }
-  }, [appId, dispatch, groupId, range, appsState]);
-
   return (
     <div className={b()}>
       {loadStatus === 'pending' ? (
         <div className={b('stories')}>
-          {Array.from(Array(4)).map(() => (
-            <StoryAnalyticsCard isLoading story={StoryMock} />
+          {Array.from(Array(4)).map((_, index) => (
+            <StoryAnalyticsCard isLoading key={`mock-analytic-card-${index}`} story={StoryMock} />
           ))}
         </div>
       ) : (
@@ -79,7 +61,11 @@ export const InteractionsTab = () => {
                 {[...groupData.stories]
                   .sort((storyA, storyB) => (storyA.position < storyB.position ? -1 : 1))
                   .map((story) => (
-                    <StoryAnalyticsCard story={story} onOpenModal={handleMoreOpen} />
+                    <StoryAnalyticsCard
+                      key={`story-analytic-card-${story.id}`}
+                      story={story}
+                      onOpenModal={handleMoreOpen}
+                    />
                   ))}
               </div>
 
@@ -93,7 +79,7 @@ export const InteractionsTab = () => {
             <div className={b('stories')}>
               <div className={cn(d('storyItem').toString(), b('storyItem').toString())}>
                 <div className={b('emptyStory')}>
-                  <p className={b('emptyStoryTitle')}>{t('dashboard.analitycs.groups.noData')}</p>
+                  <p className={b('emptyStoryTitle')}>{t('dashboard.analytics.groups.noData')}</p>
                 </div>
               </div>
             </div>

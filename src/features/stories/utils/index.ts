@@ -15,3 +15,4 @@ export * from './sortByString';
 export * from './checkIsInRange';
 export * from './checkWidgetSizeChange';
 export * from './createObjectWithPosition';
+export * from './groupStatisticDataAdapter';

@@ -4,6 +4,7 @@ import { DateTime } from 'luxon';
 import { useTranslation } from 'react-i18next';
 import block from 'bem-cn';
 import classNames from 'classnames';
+import { RangeType } from '@features';
 import { IconCalendarFresh } from '@components';
 import { FreshInput, FreshCalendar } from '@components/_fresh';
 import { useVisible } from '@hooks';
@@ -11,11 +12,6 @@ import './FreshDatepicker.scss';
 
 const b = block('FreshDatepicker');
 const cn = classNames;
-
-type RangeType = {
-  from: number;
-  to: number;
-};
 
 type PropsType = {
   id: string;
@@ -75,9 +71,13 @@ export const FreshDatepicker = ({
       } else if (type === 'range') {
         const rangeVal = value as RangeType;
 
-        formatedValue = `${DateTime.fromSeconds(rangeVal.from).toFormat(
-          'dd MMM'
-        )} - ${DateTime.fromSeconds(rangeVal.to).toFormat('dd MMM y')}`;
+        if (!rangeVal.from || !rangeVal.to) {
+          formatedValue = t('form.withoutDate');
+        } else {
+          formatedValue = `${DateTime.fromSeconds(rangeVal.from).toFormat(
+            'dd MMM'
+          )} - ${DateTime.fromSeconds(rangeVal.to).toFormat('dd MMM y')}`;
+        }
       }
     } else {
       formatedValue = t('form.withoutDate');

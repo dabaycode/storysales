@@ -3,3 +3,8 @@ export * from './DashboardLayout';
 export * from './GroupStoriesTab';
 export * from './GroupSettingsTab';
 export * from './OnboardingSettingsTab';
+export * from './AnalyticsHeader';
+export * from './AnalyticsInteractionsTab';
+export * from './AnalyticsStoryGroupsTab';
+export * from './AnalyticsLogicsTab';
+export * from './GroupGeneralAnalytics';

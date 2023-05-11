@@ -1,6 +1,6 @@
 import { createAsyncThunk, createSlice, PayloadAction } from '@reduxjs/toolkit';
 import { API } from '@services';
-import { StoriesGroupBase } from '@features';
+import { groupStatisticDataAdapter, storiesAnalyticsGroupSlice, StoriesGroupBase } from '@features';
 import { RangeType } from '@features/storiesAnalyticsFeature/types';
 import { DateTime } from 'luxon';
 
@@ -53,6 +53,10 @@ export const fetchGroupsAnalytic = createAsyncThunk(
     if (groupsResponse.data.data) {
       const groups = groupsResponse.data.data;
 
+      if (!groups.length) {
+        dispatch(storiesAnalyticsGroupSlice.actions.reset());
+      }
+
       dispatch(
         groupsAnalyticsFeature.actions.init({
           appId: params.appId,
@@ -60,7 +64,7 @@ export const fetchGroupsAnalytic = createAsyncThunk(
             id: group.id,
             title: group.title[currentLocale],
             image: group.image_url[currentLocale],
-            statistic: group.statistic
+            statistic: groupStatisticDataAdapter(group.statistic)
           }))
         })
       );

@@ -1,0 +1,64 @@
+@import 'src/variables.scss';
+
+.ResultLayerAnalytics {
+  border-right: 1px solid map-get($fresh-theme-colors, 'grey-light');
+  display: flex;
+  gap: 20px;
+  width: 335px;
+  padding: 0 32px;
+  flex-shrink: 0;
+
+  &:last-child {
+    border: none;
+  }
+
+  &__previewContainer {
+    position: relative;
+    width: 68px;
+    height: 120px;
+    border-radius: 12px;
+    overflow: hidden;
+    flex-shrink: 0;
+    border: 1px solid map-get($fresh-theme-colors, 'grey-light');
+
+    &_isLoading {
+      font-size: 0;
+    }
+  }
+
+  &__previewMoreBtnText {
+    margin: 0;
+    font-weight: 400;
+    font-size: 12px;
+    line-height: 18px;
+    color: #FFFFFF;
+  }
+
+  &__analytics {
+    width: 100%;
+    padding-top: 10px;
+  }
+
+  &__analyticsItem {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+  }
+
+  &__analyticsItemTitle {
+    font-weight: 600;
+    font-size: 14px;
+    line-height: 20px;
+    color: map-get($fresh-theme-colors, 'grey');
+    text-transform: capitalize;
+  }
+
+  &__analyticsItemCount {
+    font-weight: 600;
+    font-size: 14px;
+    line-height: 18px;
+    color: map-get($theme-colors, 'black');
+    margin-left: 20px;
+  }
+
+}
