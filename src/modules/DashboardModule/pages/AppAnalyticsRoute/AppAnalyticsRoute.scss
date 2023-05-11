@@ -1,42 +1,6 @@
-@import './src/variables.scss';
-
 .AppAnalyticsRoute {
-  &__header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 40px;
-  }
-
-  &__headerContainer {
-    display: flex;
-    align-items: center;
-  }
-
-  &__headerTitle {
-    font-weight: 600;
-    font-size: 30px;
-    line-height: 40px;
-    color: map-get($fresh-theme-colors, 'black');
-    margin: 0;
-  }
-
-  &__tabs {
-    padding-right: 24px;
-  }
-
-  &__headerContent {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 20px 20px 68px;
-  }
-
-  &__headerContentTitle {
-    color: #fff;
-    margin: 0;
-    font-size: 18px;
-    line-height: 22px;
-    font-weight: 700;
-  }
+  background-color: #ffffff;
+  padding: 24px;
+  margin-right: 24px;
+  border-radius: 16px;
 }

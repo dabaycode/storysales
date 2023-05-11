@@ -1,9 +1,11 @@
-import { Story } from '@features';
+import { StoriesGroupSettings, Story, StoriesGroupAnalytic } from '@features';
 import { WidgetsTypes } from '@storysdk/react';
 
 export interface AnalitycsStoriesGroupBase {
   id: string;
-  title: string;
+  title: {
+    [key: string]: string;
+  };
   image: string;
 }
 
@@ -12,6 +14,8 @@ export interface AnalitycsStoriesGroup extends AnalitycsStoriesGroupBase {
   startDate: string;
   endDate: string;
   active: boolean;
+  settings?: StoriesGroupSettings;
+  statistic?: StoriesGroupAnalytic;
 }
 
 export interface RangeType {
@@ -27,6 +31,7 @@ export interface AnalitycsStoriesGroupState {
   storyStatus: string;
   range: RangeType;
   storiesLoadingStatuses: { [key: string]: boolean };
+  settings?: StoriesGroupSettings;
 }
 
 export type OutputAnswerItemType = {

@@ -57,6 +57,9 @@ export const StoryAnalyticsModal: React.FC<StoryAnalyticsModalProps> = (props) =
             : null
         });
       }
+    } else {
+      setWidgets([]);
+      setAciveWidget(null);
     }
   }, [storyData]);
 
@@ -86,7 +89,7 @@ export const StoryAnalyticsModal: React.FC<StoryAnalyticsModalProps> = (props) =
           <div className={b()}>
             {widgets.length ? (
               <div className={b('widgetsStat')}>
-                <p className={b('title')}>{t('dashboard.analitycs.storyModal.title')}</p>
+                <p className={b('title')}>{t('dashboard.analytics.storyModal.title')}</p>
                 <div className={b('widgetsContainer')}>
                   <Swiper
                     centeredSlides
@@ -149,7 +152,7 @@ export const StoryAnalyticsModal: React.FC<StoryAnalyticsModalProps> = (props) =
                     {activeWidget?.statistic?.reactions || 0}
                   </p>
                   <p className={b('mainIndicatorDesc')}>
-                    {t('dashboard.analitycs.storyModal.reactions')}
+                    {t('dashboard.analytics.storyModal.reactions')}
                   </p>
                 </div>
 
@@ -191,17 +194,17 @@ export const StoryAnalyticsModal: React.FC<StoryAnalyticsModalProps> = (props) =
             ) : null}
 
             <div className={b('storyStat')}>
-              <p className={b('title')}>{t('dashboard.analitycs.storyModal.statistics')}</p>
+              <p className={b('title')}>{t('dashboard.analytics.storyModal.statistics')}</p>
 
               <div className={b('mainIndicatorContainer')}>
                 <p className={b('mainIndicatorValue')}>{storyData.statistic?.views || 0}</p>
-                <p className={b('mainIndicatorDesc')}>{t('dashboard.analitycs.storyModal.show')}</p>
+                <p className={b('mainIndicatorDesc')}>{t('dashboard.analytics.storyModal.show')}</p>
               </div>
 
               <div className={b('statList')}>
                 <div className={b('statListItem')}>
                   <span className={b('statListItemTitle', { bold: true })}>
-                    {t('dashboard.analitycs.storyModal.navigation')}
+                    {t('dashboard.analytics.storyModal.navigation')}
                   </span>
                   <span className={b('statListItemValue', { bold: true })}>
                     {(storyData.statistic?.back || 0) +
@@ -212,7 +215,7 @@ export const StoryAnalyticsModal: React.FC<StoryAnalyticsModalProps> = (props) =
 
                 <div className={b('statListItem')}>
                   <span className={b('statListItemTitle', { thin: true, grey: true })}>
-                    {t('dashboard.analitycs.storyModal.nextStory')}
+                    {t('dashboard.analytics.storyModal.nextStory')}
                   </span>
                   <span className={b('statListItemValue', { thin: true, grey: true })}>
                     {storyData.statistic?.next || 0}
@@ -221,7 +224,7 @@ export const StoryAnalyticsModal: React.FC<StoryAnalyticsModalProps> = (props) =
 
                 <div className={b('statListItem')}>
                   <span className={b('statListItemTitle', { thin: true, grey: true })}>
-                    {t('dashboard.analitycs.storyModal.back')}
+                    {t('dashboard.analytics.storyModal.back')}
                   </span>
                   <span className={b('statListItemValue', { thin: true, grey: true })}>
                     {storyData.statistic?.back || 0}
@@ -230,7 +233,7 @@ export const StoryAnalyticsModal: React.FC<StoryAnalyticsModalProps> = (props) =
 
                 <div className={b('statListItem')}>
                   <span className={b('statListItemTitle', { thin: true, grey: true })}>
-                    {t('dashboard.analitycs.storyModal.close')}
+                    {t('dashboard.analytics.storyModal.close')}
                   </span>
                   <span className={b('statListItemValue', { thin: true, grey: true })}>
                     {storyData.statistic?.close || 0}
@@ -239,7 +242,7 @@ export const StoryAnalyticsModal: React.FC<StoryAnalyticsModalProps> = (props) =
 
                 <div className={b('statListItem')}>
                   <span className={b('statListItemTitle', { bold: true })}>
-                    {t('dashboard.analitycs.storyModal.averageTime')}
+                    {t('dashboard.analytics.storyModal.averageTime')}
                   </span>
                   <span className={b('statListItemValue', { bold: true })}>
                     {storyData.statistic?.duration

@@ -48,14 +48,14 @@ export const getAnswer = (
   if (widgetType === WidgetsTypes.CLICK_ME) {
     return {
       emoji: null,
-      title: t('dashboard.analitycs.names.clicks')
+      title: t('dashboard.analytics.names.clicks')
     };
   }
 
   if (widgetType === WidgetsTypes.SWIPE_UP) {
     return {
       emoji: null,
-      title: t('dashboard.analitycs.names.swipes')
+      title: t('dashboard.analytics.names.swipes')
     };
   }
 

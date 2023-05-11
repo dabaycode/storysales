@@ -2,9 +2,13 @@ import { StorySize, ScoreType } from '@features/stories';
 
 export interface StoriesGroupAnalytic {
   click: number;
+  completionRate: number;
   duration: number;
+  finish: number;
   impression: number;
   open: number;
+  start: number;
+  timeOfCompletion: number;
 }
 
 export interface StoriesGroupBase {

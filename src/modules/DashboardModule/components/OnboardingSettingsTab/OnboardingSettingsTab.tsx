@@ -8,13 +8,7 @@ import { DateTime } from 'luxon';
 import { RootState, useAppDispatch } from '@store';
 import { useTranslation } from 'react-i18next';
 import { useGroup } from '@features/groups/hooks';
-import {
-  FreshButton,
-  FreshInput,
-  FreshDatepicker,
-  FreshSwitchControl,
-  FreshOutput
-} from '@components/_fresh';
+import { FreshButton, FreshInput, FreshSwitchControl, FreshOutput } from '@components/_fresh';
 import { IconSaveFresh } from '@components/Icon/icons';
 
 interface FormProps {
@@ -86,20 +80,6 @@ export const OnboardingSettingsTab: React.FC = () => {
       ...prevState,
       addToStories: !prevState.addToStories
     }));
-  };
-
-  const handleChangeDate = ({ value }: any, dateType: string) => {
-    const time = value ? DateTime.fromSeconds(value).toMillis() : null;
-
-    switch (dateType) {
-      case 'startDate':
-        setFormData((prevState) => ({ ...prevState, startDate: time }));
-        break;
-
-      case 'endDate':
-        setFormData((prevState) => ({ ...prevState, endDate: time }));
-        break;
-    }
   };
 
   const handleSubmit = (e: any) => {
@@ -177,37 +157,6 @@ export const OnboardingSettingsTab: React.FC = () => {
 
               <p className={b('desc')}>{t('dashboard.onboardings.identificatorDesc')}</p>
             </div>
-          </div>
-
-          <h2 className={b('subTitle')}>{t('dashboard.onboardings.displayPeriod')}</h2>
-
-          <div className={b('filedSet', { col: 'twoEqualDesc' })}>
-            <FreshDatepicker
-              className={b('datepicker')}
-              id="StartDatePicker"
-              label={t('dashboard.groups.startDate')}
-              theme="light"
-              value={
-                formData.startDate
-                  ? DateTime.fromMillis(formData.startDate).toSeconds()
-                  : DateTime.now().toSeconds()
-              }
-              withTime
-              onChange={(date) => handleChangeDate(date, 'startDate')}
-            />
-
-            <FreshDatepicker
-              canBeEmpty
-              className={b('datepicker')}
-              id="EndDatePicker"
-              label={t('dashboard.groups.endDate')}
-              theme="light"
-              value={formData.endDate ? DateTime.fromMillis(formData.endDate).toSeconds() : null}
-              withTime
-              onChange={(date) => handleChangeDate(date, 'endDate')}
-            />
-
-            <p className={b('filedSetDesc')}>{t('dashboard.groups.dateDesc')}</p>
           </div>
 
           <div className={b('filedSet', { flex: 'between' })}>

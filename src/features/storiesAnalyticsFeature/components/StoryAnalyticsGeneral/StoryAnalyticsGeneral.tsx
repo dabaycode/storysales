@@ -49,16 +49,16 @@ export const StoryAnalyticsGeneral: React.FC<StoryAnalyticsGeneralProps> = ({
         <StoryPreview className={b('story')} scaleIndex={scaleIndex} story={story} />
         <div className={b('previewMoreBtn')} onClick={onMoreClick}>
           <IconMoreSquare className={b('previewMoreBtnIcon').toString()} />
-          <p className={b('previewMoreBtnText')}>{t('dashboard.analitycs.more')}</p>
+          <p className={b('previewMoreBtnText')}>{t('dashboard.analytics.more')}</p>
         </div>
       </div>
       <div className={b('analytics')}>
         <div className={b('analyticsItem')}>
-          <p className={b('analyticsItemTitle')}>{t('dashboard.analitycs.views')}</p>
+          <p className={b('analyticsItemTitle')}>{t('dashboard.analytics.views')}</p>
           <p className={b('analyticsItemCount')}>{story.statistic?.views || 0}</p>
         </div>
         <div className={b('analyticsItem')}>
-          <p className={b('analyticsItemTitle')}>{t('dashboard.analitycs.interactions')}</p>
+          <p className={b('analyticsItemTitle')}>{t('dashboard.analytics.interactions')}</p>
           <p className={b('analyticsItemCount')}>{story.statistic?.actions || 0}</p>
         </div>
       </div>

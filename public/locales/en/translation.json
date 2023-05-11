@@ -179,15 +179,28 @@
             },
             "addFirstApp": "Welcome! Add your first app"
         },
-        "analitycs": {
+        "analytics": {
+            "title": "Analytics",
             "storyGroup": "Story group",
             "interactions": "Interactions",
+            "proportion": "Proportion",
             "actions": "actions",
             "statistics": "Statistics",
             "views": "views",
             "more": "More",
             "emptyTitle": "Empty",
+            "storiesTitle": "Stories",
+            "logics": "Logics",
+            "quiz": "Quiz",
             "emptyText": "Add interactive widgets in your story",
+            "resultLayers": "Result Layers",
+            "stories": {
+                "story": "Story",
+                "views": "Views",
+                "action": "Action",
+                "cr": "CR",
+                "time": "Time"
+            },
             "names": {
                 "answers": "Answers",
                 "button": "Button",
@@ -198,6 +211,11 @@
             "groups": {
                 "title": "Story group",
                 "open": "Open",
+                "views": "Views",
+                "starts": "Starts",
+                "finish": "Finish",
+                "completionRate": "Completion rate",
+                "timeForComplete": "Time for complete",
                 "impression": "Impression",
                 "duration": "Duration",
                 "clicks": "Clicks",

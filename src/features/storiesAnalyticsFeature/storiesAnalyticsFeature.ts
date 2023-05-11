@@ -1,6 +1,7 @@
 import { createAsyncThunk, createSlice, PayloadAction } from '@reduxjs/toolkit';
 import { API } from '@services';
 import { DateTime } from 'luxon';
+import { groupStatisticDataAdapter } from '@features/stories/utils';
 import { Story } from '../stories/types';
 import { AnalitycsStoriesGroup, RangeType, AnalitycsStoriesGroupState } from './types';
 
@@ -77,7 +78,7 @@ export const fetchAnalyticsStoriesGroup = createAsyncThunk(
     const dateFrom = params.range.from ? DateTime.fromSeconds(params.range.from).toJSON() : '';
     const dateTo = params.range.to ? DateTime.fromSeconds(params.range.to).toJSON() : '';
 
-    const groupResponse = await API.groups.get(params);
+    const groupResponse = await API.groups.get({ ...params, reqStatistic: true });
     const storiesResponse = await API.stories.getList({
       appId: params.appId,
       groupId: params.groupId,
@@ -95,10 +96,12 @@ export const fetchAnalyticsStoriesGroup = createAsyncThunk(
           id: group.id,
           title: group.title,
           image: group.image_url,
+          settings: group.settings,
           stories: stories.map((item: any) => convertFromRaw(item, currentLocale)),
           startDate: group.start_time,
           endDate: group.end_time,
-          active: group.active
+          active: group.active,
+          statistic: groupStatisticDataAdapter(group.statistic)
         })
       );
     }
