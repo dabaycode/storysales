@@ -1,14 +1,14 @@
 import { createAsyncThunk, createSlice, PayloadAction } from '@reduxjs/toolkit';
 import { API } from '@services';
 import { DateTime } from 'luxon';
-import { groupStatisticDataAdapter } from '@features/stories/utils';
+import { groupStatisticDataAdapter, storyStatisticDataAdapter } from '@features/stories/utils';
 import { Story } from '../stories/types';
 import { AnalitycsStoriesGroup, RangeType, AnalitycsStoriesGroupState } from './types';
 
 const convertFromRaw = (raw: any, locale: string): Story => ({
   id: raw.id,
   createdAt: raw.created_at,
-  statistic: raw.statistic,
+  statistic: storyStatisticDataAdapter(raw.statistic),
   widgets: raw.story_data[locale].widgets ? [...raw.story_data[locale].widgets] : [],
   background: raw.story_data[locale].background || { type: 'color', value: '#ffffff' },
   type: 'exist',

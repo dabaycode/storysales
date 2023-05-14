@@ -1,6 +1,12 @@
 import { createAsyncThunk, createSlice, PayloadAction } from '@reduxjs/toolkit';
 import { API } from '@services';
-import { StoryStatus, informSlice, COPY_WIDGET_DEVIATION, makeNewWidgetFromExist } from '@features';
+import {
+  StoryStatus,
+  informSlice,
+  COPY_WIDGET_DEVIATION,
+  makeNewWidgetFromExist,
+  storyStatisticDataAdapter
+} from '@features';
 import {
   BackgroundType,
   getHtmlTextLayout,
@@ -719,7 +725,7 @@ export const storiesSlice = createSlice({
 const convertFromRaw = (raw: any, currentLocale: string, type: Story['type']): Story => ({
   id: raw.id,
   createdAt: raw.created_at,
-  statistic: raw.statistic,
+  statistic: storyStatisticDataAdapter(raw.statistic),
   widgets: raw.story_data[currentLocale]?.widgets
     ? [...raw.story_data[currentLocale].widgets].map((widget) => ({
         ...widget,

@@ -103,6 +103,10 @@ export interface StoryStatistic {
   duration?: number;
   next: number;
   views: number;
+  timeOfCompletion: number;
+  start: number;
+  finish: number;
+  completionRate: number;
 }
 
 export interface LayerData {

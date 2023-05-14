@@ -138,7 +138,7 @@ export const FreshDatepicker = ({
       {isVisible && (
         <div
           className={b('dropdown', {
-            dropdownPosition
+            left: dropdownPosition === 'left'
           })}
           ref={ref}
         >

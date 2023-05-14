@@ -9,6 +9,8 @@ import { RootState, useAppDispatch } from '../../../../store';
 
 const b = block('MessagesContainer');
 
+const MAX_NOTIFICATION_COUNT = 3;
+
 export const MessagesContainer: React.FunctionComponent = () => {
   const storeMessages = useSelector((store: RootState) => store.inform.messages);
   const dispatch = useAppDispatch();
@@ -24,7 +26,7 @@ export const MessagesContainer: React.FunctionComponent = () => {
     let timeout: NodeJS.Timeout;
 
     if (storeMessages.length) {
-      if (storeMessages.length > 5) {
+      if (storeMessages.length > MAX_NOTIFICATION_COUNT) {
         dispatch(
           informSlice.actions.removeAllButOne(storeMessages[storeMessages.length - 1].id as string)
         );

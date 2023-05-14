@@ -16,3 +16,4 @@ export * from './checkIsInRange';
 export * from './checkWidgetSizeChange';
 export * from './createObjectWithPosition';
 export * from './groupStatisticDataAdapter';
+export * from './storyStatisticDataAdapter';
