@@ -11,6 +11,7 @@ import {
   WidgetPositionLimitsType,
   WidgetPositionType
 } from '@storysdk/react';
+import _ from 'lodash';
 
 export * from './getHtmlWidgetLayout';
 export * from './getWidgetImageParts';
@@ -64,6 +65,10 @@ export const renderColorFromRgba = (color: string) => {
 export const roundToPercent = (value?: number) => (value ? Math.round(value * 100) : 0);
 
 export const getChangedOpacityColor = (color: string, opacity: number) => {
+  if (_.isNaN(opacity)) {
+    return color;
+  }
+
   const parsedColor = parseColor(color);
 
   const newColor = `rgba(${parsedColor.rgba[0]}, ${parsedColor.rgba[1]}, ${parsedColor.rgba[2]}, ${
