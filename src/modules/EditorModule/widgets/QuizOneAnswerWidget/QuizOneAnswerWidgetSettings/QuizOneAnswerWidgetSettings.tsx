@@ -188,12 +188,12 @@ export const QuizOneAnswerWidgetSettings: React.FC<QuizOneAnswerWidgetSettingsPr
   }, [params.titleFont.fontColor]);
 
   const answerFontOpacity = useMemo(() => {
-    if (params.titleFont.fontColor.type === 'color') {
-      return getOpacityFromColor(params.titleFont.fontColor.value);
+    if (params.answersFont.fontColor.type === 'color') {
+      return getOpacityFromColor(params.answersFont.fontColor.value);
     }
 
     return 100;
-  }, [params.titleFont.fontColor]);
+  }, [params.answersFont.fontColor]);
 
   // END TEXT STYLES
 
