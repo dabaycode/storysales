@@ -14,8 +14,13 @@ import './DashboardLayout.scss';
 
 const b = block('DashboardLayout');
 
-export const DashboardLayout: React.FC = (props) => {
-  const { children } = props;
+interface DashboardLayoutProps {
+  children?: React.ReactNode;
+  isNoRedirect?: boolean;
+}
+
+export const DashboardLayout: React.FC<DashboardLayoutProps> = (props) => {
+  const { children, isNoRedirect } = props;
   const { appId } = useParams<{ appId: string }>();
   const userState = useSelector((store: RootState) => store.user);
   const app = useSelector((store: RootState) => store.appManager);
@@ -31,7 +36,7 @@ export const DashboardLayout: React.FC = (props) => {
   }, [userState]);
 
   useAuth();
-  useFetchApps(!appId);
+  useFetchApps(!appId && !isNoRedirect);
   useSelectApp(appId);
 
   return (

@@ -57,6 +57,7 @@
     "dashboard": {
         "sideMenu": {
             "stories": "Stories",
+            "templates": "Templates",
             "analytics": "Analytics",
             "onboarding": "Onboarding",
             "settings": "Settings"

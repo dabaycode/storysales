@@ -6,6 +6,7 @@ import { AppAnalyticsRoute } from './pages/AppAnalyticsRoute/AppAnalyticsRoute';
 import { DashboardLayout } from './components/DashboardLayout';
 import { AppOnboardingRoute } from './pages/AppOnboardingRoute';
 import { AppAnalyticsStoriesRoute } from './pages/AppAnalyticsStoriesRoute';
+import { StoryTemplatesRoute } from './pages/StoryTemplatesRoute';
 
 export const DashboardModule: React.FC = () => (
   <Switch>
@@ -22,6 +23,16 @@ export const DashboardModule: React.FC = () => (
     <Route exact path="/dashboard/:appId/stories/:groupId">
       <DashboardLayout>
         <AppStoriesRoute />
+      </DashboardLayout>
+    </Route>
+    <Route exact path="/dashboard/templates">
+      <DashboardLayout isNoRedirect>
+        <StoryTemplatesRoute />
+      </DashboardLayout>
+    </Route>
+    <Route exact path="/dashboard/templates/:templateId">
+      <DashboardLayout isNoRedirect>
+        <StoryTemplatesRoute />
       </DashboardLayout>
     </Route>
     <Route exact path="/dashboard/:appId/onboarding">

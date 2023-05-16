@@ -62,7 +62,6 @@ export const AppStoriesRoute: React.FC = () => {
 
     dispatch(groupsSlice.actions.select(id));
   };
-
   return (
     <div className={b()}>
       <div className={b('groups')}>

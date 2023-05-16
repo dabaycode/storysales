@@ -1,4 +1,4 @@
-export * from './AppSideNav/AppSideNav';
+export * from './AppSideNav';
 export * from './DashboardLayout';
 export * from './GroupStoriesTab';
 export * from './GroupSettingsTab';
