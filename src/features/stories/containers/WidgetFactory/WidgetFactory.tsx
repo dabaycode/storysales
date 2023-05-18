@@ -100,6 +100,7 @@ const WidgetFactory: React.FC<WidgetFactoryProps> = memo((props) => {
 
   useEffect(() => {
     if (!elementsSizeDebounce) return;
+
     // @ts-ignore
     onChangeWidget({ ...widget, elementsSize: elementsSizeDebounce });
   }, [elementsSizeDebounce]);
