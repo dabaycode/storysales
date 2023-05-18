@@ -1,12 +1,11 @@
-import React, { useEffect, useState, useMemo, memo } from 'react';
+import React, { useEffect, useState, memo } from 'react';
 import { getWidgetPositionLimits } from '@features/stories/consts';
 import { RootState, useAppDispatch } from '@store';
 import { useSelector } from 'react-redux';
-import { fetchUpdateApp, storiesSlice } from '@features';
+import { fetchUpdateApp } from '@features';
 import { WidgetObjectType, WidgetsTypes } from '@storysdk/react';
 import block from 'bem-cn';
-import { getWidgetImageParts } from '@modules';
-import { useDebounce } from '@hooks';
+import { useDebounce, useWidgetElementsSize } from '@hooks';
 import { renderWidgetControl } from '../../utils';
 import { WidgetLines } from './_components/WidgetLines';
 import { WidgetOutline } from './_components/WidgetLines/WidgetOutline';
@@ -23,6 +22,7 @@ interface WidgetFactoryProps {
   isAltPressed?: boolean;
   hasSelected?: boolean;
   isLargeStory?: boolean;
+  onChangeWidget(payload: WidgetObjectType, isFirst?: boolean): void;
   onHover(id: string | null): void;
   onRightClick?(id: string | null): void;
 }
@@ -44,6 +44,7 @@ const WidgetFactory: React.FC<WidgetFactoryProps> = memo((props) => {
     isAltPressed,
     isGroupMode,
     isLargeStory,
+    onChangeWidget,
     onHover,
     onRightClick
   } = props;
@@ -55,22 +56,6 @@ const WidgetFactory: React.FC<WidgetFactoryProps> = memo((props) => {
 
   const positionLimits = getWidgetPositionLimits(widget.content.type);
   const [isFirst, setIsFirst] = useState(true);
-  const [widgetSizes, setWidgetSizes] = useState({
-    widget: {
-      width: 0,
-      height: 0
-    },
-    title: {
-      width: 0,
-      height: 0,
-      fontSize: 0
-    },
-    answer: {
-      width: 0,
-      height: 0,
-      fontSize: 0
-    }
-  });
 
   const handleHoverObject = () => {
     onHover(id);
@@ -109,6 +94,16 @@ const WidgetFactory: React.FC<WidgetFactoryProps> = memo((props) => {
       setIsFirst(false);
     }
   }, [widgetChanged]);
+
+  const elementsSize = useWidgetElementsSize(widget);
+  const elementsSizeDebounce = useDebounce(elementsSize);
+
+  useEffect(() => {
+    if (!elementsSizeDebounce) return;
+
+    // @ts-ignore
+    onChangeWidget({ ...widget, elementsSize: elementsSizeDebounce });
+  }, [elementsSizeDebounce]);
 
   return (
     <div

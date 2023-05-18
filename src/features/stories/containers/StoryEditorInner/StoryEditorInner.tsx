@@ -369,6 +369,7 @@ const StoryEditorInner: React.FC<StoryEditorProps> = ({
               isSelected={isSelectedWidget}
               key={widget.id}
               widget={widget}
+              onChangeWidget={handleWidgetChange}
               onHover={setHoveredWidgetId}
             />
           );

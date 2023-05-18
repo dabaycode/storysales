@@ -39,7 +39,7 @@ export const SettingsUploadImage: React.FC<Props> = ({ onChange, image }) => {
           {image ? (
             <img alt="" className={b('uploadImg')} src={image} />
           ) : (
-            <IconLogoCircle className={b('emptyImuploadImgIcon')} />
+            <IconLogoCircle className={b('emptyImuploadImgIcon').toString()} />
           )}
           <Icon className={b('iconEdit').toString()} name="upload" variant="editor" />
         </div>
