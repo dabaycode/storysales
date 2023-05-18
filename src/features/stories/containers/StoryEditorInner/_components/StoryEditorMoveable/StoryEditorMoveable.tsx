@@ -76,10 +76,10 @@ export const StoryEditorMoveable: React.FC<StoryEditorMoveableProps> = (props) =
   const dispatch = useAppDispatch();
 
   const updateState = (widgetId: string, newPosition: WidgetObjectType['position']) => {
-    const changedWidgets = widgets.filter((item) => item.id === widgetId);
+    const changedWidget = widgets.find((item) => item.id === widgetId);
 
-    if (changedWidgets.length) {
-      onChangeWidget({ ...changedWidgets[0], position: newPosition });
+    if (changedWidget) {
+      onChangeWidget({ ...changedWidget, position: newPosition });
     }
   };
 
