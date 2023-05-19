@@ -6,7 +6,7 @@ import { fetchUpdateApp } from '@features';
 import { WidgetObjectType, WidgetsTypes } from '@storysdk/react';
 import block from 'bem-cn';
 import { useDebounce, useWidgetElementsSize } from '@hooks';
-import { renderWidgetControl } from '../../utils';
+import { WidgetElementsSizes, renderWidgetControl } from '../../utils';
 import { WidgetLines } from './_components/WidgetLines';
 import { WidgetOutline } from './_components/WidgetLines/WidgetOutline';
 import './WidgetFactory.scss';
@@ -101,9 +101,10 @@ const WidgetFactory: React.FC<WidgetFactoryProps> = memo((props) => {
   useEffect(() => {
     if (!elementsSizeDebounce) return;
 
-    // @ts-ignore
     onChangeWidget({ ...widget, elementsSize: elementsSizeDebounce });
   }, [elementsSizeDebounce]);
+
+  if (widget.content.type in WidgetElementsSizes && !elementsSize) return null;
 
   return (
     <div
@@ -125,7 +126,9 @@ const WidgetFactory: React.FC<WidgetFactoryProps> = memo((props) => {
       onMouseEnter={handleHoverObject}
       onMouseLeave={handleUnhoverObject}
     >
-      <div className={b('wrapper')}>{renderWidgetControl(content, position, positionLimits)}</div>
+      <div className={b('wrapper')}>
+        {renderWidgetControl(content, position, positionLimits, elementsSize)}
+      </div>
       {isAltPressed && !isGroupMode && (
         <>
           {isSelected ? (
