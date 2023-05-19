@@ -5,8 +5,8 @@ import { useSelector } from 'react-redux';
 import { fetchUpdateApp } from '@features';
 import { WidgetObjectType, WidgetsTypes } from '@storysdk/react';
 import block from 'bem-cn';
-import { useDebounce } from '@hooks';
-import { renderWidgetControl } from '../../utils';
+import { useDebounce, useWidgetElementsSize } from '@hooks';
+import { WidgetElementsSizes, renderWidgetControl } from '../../utils';
 import { WidgetLines } from './_components/WidgetLines';
 import { WidgetOutline } from './_components/WidgetLines/WidgetOutline';
 import './WidgetFactory.scss';
@@ -22,6 +22,7 @@ interface WidgetFactoryProps {
   isAltPressed?: boolean;
   hasSelected?: boolean;
   isLargeStory?: boolean;
+  onChangeWidget(payload: WidgetObjectType, isFirst?: boolean): void;
   onHover(id: string | null): void;
   onRightClick?(id: string | null): void;
 }
@@ -43,6 +44,7 @@ const WidgetFactory: React.FC<WidgetFactoryProps> = memo((props) => {
     isAltPressed,
     isGroupMode,
     isLargeStory,
+    onChangeWidget,
     onHover,
     onRightClick
   } = props;
@@ -93,6 +95,17 @@ const WidgetFactory: React.FC<WidgetFactoryProps> = memo((props) => {
     }
   }, [widgetChanged]);
 
+  const elementsSize = useWidgetElementsSize(widget);
+  const elementsSizeDebounce = useDebounce(elementsSize);
+
+  useEffect(() => {
+    if (!elementsSizeDebounce) return;
+
+    onChangeWidget({ ...widget, elementsSize: elementsSizeDebounce });
+  }, [elementsSizeDebounce]);
+
+  if (widget.content.type in WidgetElementsSizes && !elementsSize) return null;
+
   return (
     <div
       className={b({
@@ -113,7 +126,9 @@ const WidgetFactory: React.FC<WidgetFactoryProps> = memo((props) => {
       onMouseEnter={handleHoverObject}
       onMouseLeave={handleUnhoverObject}
     >
-      <div className={b('wrapper')}>{renderWidgetControl(content, position, positionLimits)}</div>
+      <div className={b('wrapper')}>
+        {renderWidgetControl(content, position, positionLimits, elementsSize)}
+      </div>
       {isAltPressed && !isGroupMode && (
         <>
           {isSelected ? (
