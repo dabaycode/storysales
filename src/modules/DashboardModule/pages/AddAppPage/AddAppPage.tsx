@@ -6,15 +6,12 @@ import './AddAppPage.scss';
 
 const b = block('AddAppPage');
 
-export const AddAppPage = () => {
+export const AddAppPage: React.FC = () => {
   const { t } = useTranslation();
 
   return (
     <div className={b()}>
-      <CreateAppContainer
-        className={b('container').toString()}
-        title={t('dashboard.apps.addFirstApp')}
-      />
+      <CreateAppContainer className={b('container')} title={t('dashboard.apps.addFirstApp')} />
     </div>
   );
 };

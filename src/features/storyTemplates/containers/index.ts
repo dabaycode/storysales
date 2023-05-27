@@ -1,1 +1,2 @@
-export * from './StoryTemplatesContainer';
+export * from './StoriesTemplatesContainer';
+export * from './StoriesTemplatesItemContainer';

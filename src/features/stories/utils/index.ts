@@ -18,3 +18,4 @@ export * from './createObjectWithPosition';
 export * from './groupStatisticDataAdapter';
 export * from './storyStatisticDataAdapter';
 export * from './widgetElementsSizes';
+export * from './getGroupImage';

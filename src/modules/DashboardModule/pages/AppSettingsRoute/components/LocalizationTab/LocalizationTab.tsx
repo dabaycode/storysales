@@ -49,7 +49,7 @@ export const LocalizationTab = () => {
         </div>
 
         <FreshButton
-          leftIcon={IconSaveFresh}
+          leftIcon={<IconSaveFresh />}
           size="md"
           text={t('form.saveSettings')}
           type="submit"

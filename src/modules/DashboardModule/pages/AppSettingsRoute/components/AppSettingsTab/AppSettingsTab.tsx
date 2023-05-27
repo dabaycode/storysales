@@ -82,7 +82,7 @@ export const AppSettingsTab = () => {
 
           <FreshButton
             disabled={!formData.title}
-            leftIcon={IconSaveFresh}
+            leftIcon={<IconSaveFresh />}
             size="md"
             text={t('form.saveSettings')}
             type="submit"

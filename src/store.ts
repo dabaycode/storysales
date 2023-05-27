@@ -9,6 +9,7 @@ import { groupsSlice, onboardingsSlice } from './features/groups';
 import { appsManagerSlice } from './features/appsManagerSlice';
 import { storiesSlice } from './features/stories';
 import { userSlice } from './features/user';
+import { templatesSlice } from './features/storyTemplates';
 
 const store = configureStore({
   reducer: {
@@ -18,6 +19,7 @@ const store = configureStore({
     appManager: appsManagerSlice.reducer,
     groups: groupsSlice.reducer,
     onboardings: onboardingsSlice.reducer,
+    templates: templatesSlice.reducer,
     storiesAnalyticsGroup: storiesAnalyticsGroupSlice.reducer,
     groupsAnalytic: groupsAnalyticsFeature.reducer,
     // collaborators: collaboratorsSlice.reducer,

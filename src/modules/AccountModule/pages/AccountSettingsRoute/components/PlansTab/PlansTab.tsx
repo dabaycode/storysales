@@ -15,7 +15,7 @@ export const PlansTab: React.FunctionComponent = () => (
 
       {/* TODO: Uncomment when user info can be changed */}
 
-      <FreshButton leftIcon={IconSwitch} size="md" text="Switch to Monthly" type="submit" />
+      <FreshButton leftIcon={<IconSwitch />} size="md" text="Switch to Monthly" type="submit" />
     </div>
     <div className={b()}>11</div>
   </div>

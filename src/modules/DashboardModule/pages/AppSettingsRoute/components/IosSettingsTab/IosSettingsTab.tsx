@@ -68,7 +68,7 @@ export const IosSettingsTab = () => {
 
         <FreshButton
           disabled={!formData.id}
-          leftIcon={IconSaveFresh}
+          leftIcon={<IconSaveFresh />}
           size="md"
           text="Save settings"
           type="submit"

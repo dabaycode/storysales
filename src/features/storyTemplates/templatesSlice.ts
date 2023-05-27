@@ -1,0 +1,296 @@
+import { createAsyncThunk, createSlice, PayloadAction } from '@reduxjs/toolkit';
+import { API } from '@services';
+import { GroupsType, informSlice, StoriesGroup } from '@features';
+import i18n from '../../i18n/i18n';
+
+interface State {
+  templates: StoriesGroup[];
+  current: StoriesGroup['id'] | null;
+  status: string;
+}
+
+const initialState: State = {
+  templates: [],
+  current: null,
+  status: 'idle'
+};
+
+export const templatesSlice = createSlice({
+  name: 'templates',
+  initialState,
+  reducers: {
+    reset: () => initialState,
+    init: (state, action: PayloadAction<{ templates: StoriesGroup[] }>) => {
+      state.templates = action.payload.templates;
+      const newCurrent = action.payload.templates.find((template) => template.id === state.current);
+
+      if (newCurrent) {
+        state.current = newCurrent.id;
+      } else {
+        state.current = action.payload.templates.length ? action.payload.templates[0].id : null;
+      }
+
+      state.status = 'loaded';
+    },
+    setStatus: (state, action: PayloadAction<string>) => {
+      state.status = action.payload;
+    },
+    create: (state, action: PayloadAction<StoriesGroup>) => {
+      state.templates.push(action.payload);
+
+      if (state.templates.length === 1) {
+        state.current = action.payload.id;
+      }
+    },
+    select: (state, action: PayloadAction<string>) => {
+      state.current = action.payload;
+    },
+    remove: (state, action: PayloadAction<string>) => {
+      const findIndex = state.templates.findIndex(({ id }) => id === action.payload);
+      state.templates.splice(findIndex, 1);
+    },
+    update: (state, action: PayloadAction<StoriesGroup>) => {
+      state.templates = state.templates.map((template) =>
+        template.id === action.payload.id ? action.payload : template
+      );
+    }
+  }
+});
+
+export const fetchCreateTemplate = createAsyncThunk(
+  'templates/fetchCreateTemplate',
+  async (
+    params: { name: string; image: Blob | null; appId: string; startTime: string },
+    { dispatch, getState }
+  ) => {
+    const state = getState() as any;
+    const languages = state.appManager.locales;
+    const currentLocale = state.appManager.currentLocale;
+
+    let imageUrl = `${process.env.REACT_APP_SITE_URL}/images/group-default.jpg`;
+    let fileId;
+
+    if (params.image) {
+      const storageData = await API.storage.create({ file: params.image });
+
+      if (storageData && storageData.data && !storageData.data.error) {
+        imageUrl = storageData.data.data.image_url;
+        fileId = storageData.data.data.id;
+      }
+    }
+
+    const { data } = await API.groups.create({
+      appId: params.appId,
+      image: imageUrl,
+      type: GroupsType.TEMPLATE,
+      fileId,
+      name: params.name,
+      startTime: params.startTime,
+      languages: languages.map((item: any) => item.shortName)
+    });
+
+    if (data.data && !data.error) {
+      dispatch(
+        templatesSlice.actions.create({
+          id: data.data.id,
+          title: data.data.title[currentLocale],
+          image: data.data.image_url[currentLocale],
+          fileId: data.data.file_id,
+          startDate: data.data.start_time,
+          endDate: data.data.end_time,
+          type: data.data.type,
+          settings: data.data.settings,
+          active: false,
+          groupData: {
+            title: data.data.title,
+            image: data.data.image
+          }
+        })
+      );
+    }
+  }
+);
+
+export const fetchDeleteTemplate = createAsyncThunk(
+  'templates/fetchDeleteTemplate',
+  async (params: { groupId: string; appId: string }, { dispatch }) => {
+    const { data } = await API.groups.remove(params);
+
+    if (data.data && !data.error) {
+      dispatch(templatesSlice.actions.remove(params.groupId));
+      dispatch(
+        informSlice.actions.addMessage({
+          type: 'success',
+          text: i18n.t('notification.groups.deleted')
+        })
+      );
+    } else {
+      dispatch(
+        informSlice.actions.addMessage({
+          type: 'error',
+          text: i18n.t('notification.groups.deleteError')
+        })
+      );
+    }
+  }
+);
+
+export const fetchChangeTemplatePublishStatus = createAsyncThunk(
+  'templates/fetchChangeTemplatePublishStatus',
+  async (params: { groupId: string; appId: string; active: boolean }, { dispatch, getState }) => {
+    const state = getState() as any;
+    const currentLocale = state.appManager.currentLocale;
+    const currentGroup = state.groups.groups.find(
+      (item: StoriesGroup) => item.id === params.groupId
+    );
+
+    if (currentGroup) {
+      const reqParams = { ...currentGroup, active: params.active };
+
+      reqParams.type = GroupsType.TEMPLATE;
+      reqParams.title = currentGroup.groupData.title;
+      reqParams.image = currentGroup.groupData.image;
+      reqParams.groupId = currentGroup.id;
+      reqParams.startTime = currentGroup.startDate;
+      reqParams.endTime = currentGroup.endDate;
+      reqParams.appId = params.appId;
+
+      const { data } = await API.groups.update(reqParams);
+
+      if (data.data && !data.error) {
+        dispatch(
+          templatesSlice.actions.update({
+            id: data.data.id,
+            title: data.data.title[currentLocale],
+            image: data.data.image_url[currentLocale],
+            startDate: data.data.start_time,
+            endDate: data.data.end_time,
+            active: data.data.active,
+            type: data.data.type,
+            settings: data.data.settings,
+            groupData: {
+              title: data.data.title,
+              image: data.data.image_url
+            }
+          })
+        );
+      } else {
+        dispatch(
+          informSlice.actions.addMessage({
+            type: 'error',
+            text: i18n.t('notification.groups.updateError')
+          })
+        );
+      }
+    }
+  }
+);
+
+export const fetchUpdateTemplate = createAsyncThunk(
+  'templates/fetchUpdateTemplate',
+  async (params: any, { dispatch, getState }) => {
+    const state = getState() as any;
+    const currentLocale = state.appManager.currentLocale;
+    const currentGroup = state.groups.groups.find(
+      (item: StoriesGroup) => item.id === params.groupId
+    );
+
+    let storageData;
+
+    if (params.image) {
+      storageData = await API.storage.create({ file: params.image });
+    }
+
+    if (
+      ((storageData && storageData.data && !storageData.data.error) || !params.image) &&
+      currentGroup
+    ) {
+      const reqParams = { ...params };
+      let image = null;
+
+      reqParams.title = { ...currentGroup.groupData.title, [currentLocale]: params.title };
+
+      if (storageData && storageData.data) {
+        image = storageData.data.data.file_url;
+        reqParams.image = { ...currentGroup.groupData.image, [currentLocale]: image };
+      } else {
+        reqParams.image = currentGroup.groupData.image;
+      }
+
+      reqParams.type = GroupsType.TEMPLATE;
+
+      const { data } = await API.groups.update(reqParams);
+
+      if (data.data && !data.error) {
+        dispatch(
+          templatesSlice.actions.update({
+            id: data.data.id,
+            title: data.data.title[currentLocale],
+            image: data.data.image_url[currentLocale],
+            startDate: data.data.start_time,
+            endDate: data.data.end_time,
+            active: data.data.active,
+            type: data.data.type,
+            settings: data.data.settings,
+            groupData: {
+              title: data.data.title,
+              image: data.data.image_url
+            }
+          })
+        );
+        if (!params.noNotification) {
+          dispatch(
+            informSlice.actions.addMessage({
+              type: 'success',
+              text: i18n.t('notification.groups.updated')
+            })
+          );
+        }
+      } else {
+        dispatch(
+          informSlice.actions.addMessage({
+            type: 'error',
+            text: i18n.t('notification.groups.updateError')
+          })
+        );
+      }
+    }
+  }
+);
+
+export const fetchTemplates = createAsyncThunk(
+  'templates/fetchTemplates',
+  async (params: { appId: string }, { dispatch, getState }) => {
+    dispatch(templatesSlice.actions.setStatus('pending'));
+
+    const state = getState() as any;
+    const currentLocale = state.appManager.currentLocale;
+
+    const { data } = await API.groups.getList(params);
+
+    if (data.data && !data.error) {
+      const groups = data.data
+        .filter((item: any) => item.type === GroupsType.TEMPLATE)
+        .map((group: any) => ({
+          id: group.id,
+          title: group.title[currentLocale],
+          image: group.image_url[currentLocale],
+          active: group.active,
+          startDate: group.start_time,
+          endDate: group.end_time,
+          type: GroupsType.TEMPLATE,
+          settings: group.settings,
+          groupData: {
+            title: group.title,
+            image: group.image_url
+          }
+        }));
+
+      dispatch(
+        templatesSlice.actions.init({
+          templates: groups
+        })
+      );
+    }
+  }
+);

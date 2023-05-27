@@ -8,3 +8,5 @@ export * from './AnalyticsInteractionsTab';
 export * from './AnalyticsStoryGroupsTab';
 export * from './AnalyticsLogicsTab';
 export * from './GroupGeneralAnalytics';
+export * from './StartUseLayout';
+export * from './StartStepsHeader';

@@ -3,8 +3,8 @@ import block from 'bem-cn';
 import { useParams, useHistory } from 'react-router-dom';
 import { useSelector } from 'react-redux';
 import { useTranslation } from 'react-i18next';
-import { CropProps, GroupsType, StoriesGroup } from '@features';
-import { Icon, GroupAvatar } from '@components';
+import { CropProps, GroupItem, GroupsType, StoriesGroup } from '@features';
+import { Icon } from '@components';
 import { CreateGroupModal } from '../CreateGroupModal/CreateGroupModal';
 import { RootState, useAppDispatch } from '../../../../store';
 import { CreateOnboardingModal } from '../CreateOnboardingModal';
@@ -89,17 +89,6 @@ export const GroupsLine: React.FC<GroupsLineProps> = ({
     );
   }
 
-  const getGroupImage = (currentGroup: StoriesGroup, groupsType: GroupsType, image: string) => {
-    if (groupsType === GroupsType.ONBOARDING) {
-      if (currentGroup.id === groupId || hoveringGroup === currentGroup.id) {
-        return `${process.env.REACT_APP_SITE_URL}/images/onboarding-active.svg`;
-      }
-      return `${process.env.REACT_APP_SITE_URL}/images/onboarding-default.svg`;
-    }
-
-    return image;
-  };
-
   return (
     <>
       <div className={b({ showed: !!appId })}>
@@ -116,26 +105,15 @@ export const GroupsLine: React.FC<GroupsLineProps> = ({
           </button>
           {loadStatus === 'loaded' &&
             groups.map((group) => (
-              <div
-                className={b('groupItem', {
-                  active: group.id === groupId
-                })}
-                key={group.id}
-                role="button"
-                tabIndex={0}
-                onClick={() => onSelect(group.id)}
-                onKeyDown={() => onSelect(group.id)}
-              >
-                <GroupAvatar
-                  current={group.id === groupId}
-                  image={getGroupImage(group, type, group.image)}
-                  isSquared={type === GroupsType.ONBOARDING}
-                  size="lg"
-                  onMouseEnter={() => setHoveringGroup(group.id)}
-                  onMouseLeave={() => setHoveringGroup(null)}
-                />
-                <div className={b('groupTitle')}>{group.title}</div>
-              </div>
+              <GroupItem
+                group={group}
+                groupId={groupId}
+                hoveringGroup={hoveringGroup}
+                isActive={groupId === group.id}
+                key={`group-${group.id}`}
+                setHoveringGroup={setHoveringGroup}
+                onSelect={onSelect}
+              />
             ))}
         </div>
       </div>

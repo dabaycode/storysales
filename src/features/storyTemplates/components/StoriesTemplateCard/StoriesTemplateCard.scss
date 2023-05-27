@@ -1,0 +1,58 @@
+@import './src/variables.scss';
+
+.StoriesTemplateCard {
+  background: #FFFFFF;
+  border: 1px solid #E9E6E9;
+  border-radius: 16px;
+  padding: 16px;
+
+  &__preview {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+
+  &__previewItem {
+    width: 96px;
+    height: 170px;
+    overflow: hidden;
+    border-radius: 8px;
+  }
+
+  &__title {
+    font-weight: 600;
+    font-size: 14px;
+    line-height: 20px;
+    color: map-get($fresh-theme-colors, 'black');
+    margin-bottom: 4px;
+    cursor: pointer;
+
+    &:hover {
+      text-decoration: none;
+      color: map-get($fresh-theme-colors, 'black');
+    }
+  }
+
+  &__desc {
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 20px;
+    color: map-get($fresh-theme-colors, 'grey');
+    margin-bottom: 12px;
+  }
+
+  &__btnContainer {
+    display: flex;
+    gap: 12px;
+  }
+
+  &__btn {
+    font-size: 12px;
+    line-height: 18px;
+    padding: 10px 14px;
+  }
+
+  &__btnIcon {
+    stroke: #ffffff;
+  }
+}

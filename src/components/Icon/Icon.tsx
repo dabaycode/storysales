@@ -79,7 +79,8 @@ import {
   IconFlagEn,
   IconFlagEs,
   IconPasswordShown,
-  IconSchedule
+  IconSchedule,
+  IconIphoneSmallBlack
 } from './icons';
 
 const icons: any = {
@@ -137,7 +138,8 @@ const icons: any = {
   hide: IconPasswordHidden,
   show: IconPasswordShown,
   'rate-start': IconRateStar,
-  schedule: IconSchedule
+  schedule: IconSchedule,
+  'iphone-small-black': IconIphoneSmallBlack
 };
 
 const flagIcons: any = {

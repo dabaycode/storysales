@@ -110,7 +110,11 @@ export const fetchCreateGroup = createAsyncThunk(
           }
         })
       );
+
+      return data.data.id;
     }
+
+    return null;
   }
 );
 

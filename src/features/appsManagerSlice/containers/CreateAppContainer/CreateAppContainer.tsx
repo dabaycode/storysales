@@ -3,9 +3,10 @@ import block from 'bem-cn';
 import './CreateAppContainer.scss';
 import { useTranslation } from 'react-i18next';
 import { useHistory } from 'react-router-dom';
+import { RootState, useAppDispatch } from '@store';
+import { useSelector } from 'react-redux';
 import { FormGroup, FormLabel } from '@components';
 import { FreshModalTitle, FreshInput, FreshButton } from '@components/_fresh';
-import { useAppDispatch } from '../../../../store';
 import { fetchCreateApp } from '../../appsManagerSlice';
 import { FormState } from '../../types';
 
@@ -32,6 +33,8 @@ export const CreateAppContainer: React.FC<Props> = (props) => {
   const [formState, setFormState] = useState<FormState>(initFormState);
   const [buttonDisabled, setButtonDisabled] = useState(true);
 
+  const isFirstUsing = useSelector((store: RootState) => store.appManager.isFirstUsing);
+
   const history = useHistory();
   const { t } = useTranslation();
 
@@ -52,6 +55,10 @@ export const CreateAppContainer: React.FC<Props> = (props) => {
     dispatch(fetchCreateApp(formState))
       .unwrap()
       .then((appId) => {
+        if (isFirstUsing) {
+          return;
+        }
+
         if (appId) {
           history.push(`/dashboard/${appId}/stories`);
         } else {

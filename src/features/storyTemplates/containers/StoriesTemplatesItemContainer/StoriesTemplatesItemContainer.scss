@@ -1,0 +1,53 @@
+@import './src/variables.scss';
+
+.StoriesTemplatesItemContainer {
+  background: #FFFFFF;
+  border-radius: 16px;
+  padding: 24px;
+  padding-bottom: 40px;
+
+  &__header {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    margin-bottom: 24px;
+  }
+
+  &__headerContainer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  &__title {
+    font-weight: 600;
+    font-size: 14px;
+    line-height: 20px;
+    color: map-get($fresh-theme-colors, 'black');
+  }
+
+  &__btnContainer {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  &__desc {
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 20px;
+    color: map-get($fresh-theme-colors, 'grey');
+    text-align: center;
+    margin: 0;
+  }
+
+  &__storiesContainer {
+    display: flex;
+    width: 100%;
+    gap: 17px;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    @include use-light-scroll;
+    padding-bottom: 24px;
+  }
+}

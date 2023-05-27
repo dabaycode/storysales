@@ -66,6 +66,7 @@ export const EditorStories: React.FC = () => {
   const status = useSelector((store: RootState) => store.stories.status);
   const changedObjects = useSelector((store: RootState) => store.stories.editor.changedObjects);
   const stories = useSelector((store: RootState) => store.stories.stories);
+
   const selectedWidgetIds = useSelector(
     (store: RootState) => store.stories.editor.selectedWidgetIds
   );

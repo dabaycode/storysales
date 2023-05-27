@@ -69,6 +69,11 @@
             "manageLocalization": "Manage localization",
             "backToProjects": "Back to projects"
         },
+        "start": {
+            "addNewApp":"Add new app",
+            "addGroup": "Add group",
+            "addStories": "Add stories"
+        },
         "modals": {
             "schedule": {
                 "title": "Setting publication dates",
@@ -153,6 +158,14 @@
             "prohibitClose": "Prohibit close",
             "addToStories": "Add to Stories",
             "deleteGroup": "Delete onboarding"
+        },
+        "templates": {
+            "title": "Choose stories for your app",
+            "chooseAll": "Choose all",
+            "continue": "Continue",
+            "desc": "A series of stories to present your project",
+            "choose": "Choose",
+            "unchoose": "Unchoose"
         },
         "apps": {
             "nav": {
