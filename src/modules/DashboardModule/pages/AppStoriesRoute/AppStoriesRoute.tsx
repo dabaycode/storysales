@@ -15,9 +15,7 @@ const b = block('AppStoriesRoute');
 
 export const AppStoriesRoute: React.FC = () => {
   const { appId, groupId } = useParams<{ appId: string; groupId: string }>();
-
   const groupsList = useSelector((store: RootState) => store.groups);
-
   const storiesGroup = useGroup(groupId, GroupsType.GROUP);
   const dispatch = useAppDispatch();
   const history = useHistory();

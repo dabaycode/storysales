@@ -232,7 +232,7 @@ export const API = {
         position: params.story?.position ?? 1,
         story_data: {},
         layer_data: params.story?.layerData ?? {
-          id: nanoid()
+          layersGroupId: nanoid()
         }
       };
 

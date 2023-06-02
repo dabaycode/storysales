@@ -160,9 +160,12 @@
             "deleteGroup": "Delete onboarding"
         },
         "templates": {
-            "title": "Choose stories for your app",
+            "title": "Templates",
+            "newTitle": "Choose stories for your first app",
             "chooseAll": "Choose all",
             "continue": "Continue",
+            "skip": "Skip",
+            "skipStep": "Skip step",
             "desc": "A series of stories to present your project",
             "choose": "Choose",
             "unchoose": "Unchoose"

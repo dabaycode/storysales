@@ -1,5 +1,4 @@
 import React from 'react';
-import block from 'bem-cn';
 import { useParams } from 'react-router-dom';
 import { FormGroup, FormLabel, Input, Modal, ModalTitle } from '@components';
 import { Button } from '@custom';

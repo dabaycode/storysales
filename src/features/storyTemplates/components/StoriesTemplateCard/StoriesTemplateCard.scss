@@ -2,9 +2,15 @@
 
 .StoriesTemplateCard {
   background: #FFFFFF;
-  border: 1px solid #E9E6E9;
+  border: 1px solid map-get($fresh-theme-colors, 'grey-light');
   border-radius: 16px;
   padding: 16px;
+  transition: .225s ease all;
+
+  &_choosen {
+    border: 1px solid map-get($fresh-theme-colors, 'pink');
+    background: map-get($fresh-theme-colors, 'grey-background');
+  }
 
   &__preview {
     display: flex;
@@ -17,6 +23,16 @@
     height: 170px;
     overflow: hidden;
     border-radius: 8px;
+    position: relative;
+  }
+
+  &__previewCheckbox {
+    position: absolute;
+    top: 4px;
+    right: 4px;
+    z-index: 1;
+    width: 18px;
+    height: 18px;
   }
 
   &__title {
@@ -38,10 +54,11 @@
     font-size: 14px;
     line-height: 20px;
     color: map-get($fresh-theme-colors, 'grey');
-    margin-bottom: 12px;
+    margin: 0;
   }
 
   &__btnContainer {
+    margin-top: 12px;
     display: flex;
     gap: 12px;
   }

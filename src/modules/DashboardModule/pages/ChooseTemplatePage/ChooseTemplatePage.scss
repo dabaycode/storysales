@@ -9,8 +9,19 @@
   &__header {
     display: flex;
     align-items: center;
+    justify-content: space-between;
     width: 100%;
     max-width: 1116px;
+  }
+
+  &__btn {
+    width: 240px;
+  }
+
+  &__btnsContainer {
+    display: flex;
+    gap: 16px;
+    align-items: center;
   }
 
   &__container {

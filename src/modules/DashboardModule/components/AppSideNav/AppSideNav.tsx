@@ -3,7 +3,6 @@ import { Link, useLocation } from 'react-router-dom';
 import block from 'bem-cn';
 import cn from 'classnames';
 import { useTranslation } from 'react-i18next';
-import './AppSideNav.scss';
 import { useSelector } from 'react-redux';
 import { RootState } from '@store';
 import {
@@ -11,8 +10,10 @@ import {
   IconDashboardAnalytics,
   IconDashboardStories,
   IconDashboardSettings,
-  IconDashboardOnboarding
+  IconDashboardOnboarding,
+  IconDashboardTemplates
 } from '@components';
+import './AppSideNav.scss';
 
 const b = block('AppSideNav');
 
@@ -27,6 +28,7 @@ export const AppSideNav: React.FC<AppSideNavProps> = (props) => {
   const location = useLocation();
   const currentAppId = useSelector((store: RootState) => store.appManager.current);
 
+  const module = location.pathname.split('/')[2];
   const tab = location.pathname.split('/')[3];
 
   const { t } = useTranslation();
@@ -41,7 +43,7 @@ export const AppSideNav: React.FC<AppSideNavProps> = (props) => {
         <div className={b('linkContainer')}>
           <Link
             className={b('link', {
-              current: tab === 'stories'
+              current: module !== 'templates' && tab === 'stories'
             })}
             to={`/dashboard/${currentAppId}/stories`}
           >
@@ -50,7 +52,7 @@ export const AppSideNav: React.FC<AppSideNavProps> = (props) => {
           </Link>
           <Link
             className={b('link', {
-              current: tab === 'onboarding'
+              current: module !== 'templates' && tab === 'onboarding'
             })}
             to={`/dashboard/${currentAppId}/onboarding`}
           >
@@ -63,11 +65,15 @@ export const AppSideNav: React.FC<AppSideNavProps> = (props) => {
           </Link>
           <Link
             className={b('link', {
-              current: location.pathname.split('/')[2] === 'templates'
+              current: module === 'templates'
             })}
-            to="/dashboard/templates"
+            to="/dashboard/templates/stories"
           >
-            <IconDashboardStories className={b('icon').toString()} />
+            <IconDashboardTemplates
+              className={b('icon', {
+                filled: true
+              }).toString()}
+            />
             {t('dashboard.sideMenu.templates')}
           </Link>
           <Link

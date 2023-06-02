@@ -19,6 +19,7 @@ export const StartUseLayout: React.FC = () => {
   const { appId } = useParams<{ appId: string }>();
   const appsState = useSelector((store: RootState) => store.appManager);
   const currentGroupId = useSelector((store: RootState) => store.groups.current);
+  const [currentTemplateId, setCurrentTemplateId] = useState<string>();
   const [completedSteps, setCompletedSteps] = useState<StartStep[]>([]);
 
   useAuth();
@@ -60,7 +61,7 @@ export const StartUseLayout: React.FC = () => {
   };
 
   const handleSelectTemplate = (templateId: string) => {
-    console.log(templateId);
+    setCurrentTemplateId(templateId);
   };
 
   return (
@@ -80,6 +81,7 @@ export const StartUseLayout: React.FC = () => {
           {step === StartStep.STORIES && currentGroup && (
             <ChooseTemplatePage
               currentGroup={currentGroup}
+              templateId={currentTemplateId}
               onSelectTemplate={handleSelectTemplate}
             />
           )}

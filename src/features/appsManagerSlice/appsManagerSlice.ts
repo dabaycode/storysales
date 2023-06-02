@@ -291,6 +291,8 @@ export const fetchRemoveApp = createAsyncThunk(
 
       const leftApps = state.appManager.appsList.filter((item: any) => item.id !== params.id);
 
+      dispatch(groupsSlice.actions.reset());
+
       if (leftApps.length) {
         dispatch(appsManagerSlice.actions.selectApp(leftApps[0]));
       } else {

@@ -52,6 +52,8 @@ export const CreateAppContainer: React.FC<Props> = (props) => {
     setFormState({ ...formState, [fieldName]: value });
 
   const handleCreate = () => {
+    setButtonDisabled(true);
+
     dispatch(fetchCreateApp(formState))
       .unwrap()
       .then((appId) => {
@@ -64,9 +66,9 @@ export const CreateAppContainer: React.FC<Props> = (props) => {
         } else {
           history.push(`/dashboard`);
         }
+
+        setFormState(initFormState);
       });
-    setFormState(initFormState);
-    setButtonDisabled(true);
 
     if (setOpenModal) {
       setOpenModal(false);

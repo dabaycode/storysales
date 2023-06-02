@@ -70,6 +70,7 @@ export const CreateGroupContainer: React.FC<CreateGroupContainerProps> = (props)
 
   const handleCreateGroup = () => {
     if (currentImage) {
+      setButtonDisabled(true);
       dispatch(
         fetchCreateGroup({
           appId: currentAppId || appId,
@@ -81,6 +82,7 @@ export const CreateGroupContainer: React.FC<CreateGroupContainerProps> = (props)
         .unwrap()
         .then((groupId) => {
           setGroupForm(initialState);
+          setButtonDisabled(false);
           clearCurrentImage();
           onClose && onClose(groupId || '');
         });

@@ -1,8 +1,9 @@
 import React from 'react';
 import block from 'bem-cn';
-import './StoriesTemplatesContainer.scss';
 import { useTranslation } from 'react-i18next';
-import { StoriesTemplateCard } from '@features';
+import { StoriesTemplateCard, Story } from '@features';
+import { nanoid } from 'nanoid';
+import './StoriesTemplatesContainer.scss';
 
 const b = block('StoriesTemplatesContainer');
 
@@ -78,21 +79,35 @@ const template = {
 };
 
 interface StoriesTemplatesContainerProps {
+  choosenTemplateId?: string;
   onSelectTemplate?: (templateId: string) => void;
+  onChooseTemplate?: (templateId: string, stories: Story[]) => void;
 }
 
 export const StoriesTemplatesContainer: React.FC<StoriesTemplatesContainerProps> = ({
-  onSelectTemplate
+  choosenTemplateId,
+  onSelectTemplate,
+  onChooseTemplate
 }) => {
   const { t } = useTranslation();
 
   return (
     <div className={b()}>
-      <h1 className={b('title')}>{t('dashboard.templates.title')}</h1>
+      <h1 className={b('title')}>{t('dashboard.templates.newTitle')}</h1>
       <div className={b('container')}>
-        {Array.from({ length: 10 }).map((_, index) => (
-          <StoriesTemplateCard template={template as any} onSelectTemplate={onSelectTemplate} />
-        ))}
+        {Array.from({ length: 10 }).map((_, index) => {
+          const id = index.toString();
+
+          return (
+            <StoriesTemplateCard
+              isChoosen={choosenTemplateId === id}
+              isPreviewAvailable
+              template={{ ...(template as any), id }}
+              onChooseTemplate={onChooseTemplate}
+              onSelectTemplate={onSelectTemplate}
+            />
+          );
+        })}
       </div>
     </div>
   );

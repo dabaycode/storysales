@@ -19,15 +19,22 @@ export const FreshCheckbox: React.FunctionComponent<Props> = (props) => {
 
   return (
     // eslint-disable-next-line jsx-a11y/label-has-associated-control
-    <label className={`${b().toString()} ${className || ''}`}>
+    <label
+      className={`${b({
+        disabled: !onChange
+      }).toString()} ${className || ''}`}
+    >
       <input
         checked={value}
-        className={b('checkbox')}
+        className={b('checkbox', {
+          disabled: !onChange
+        })}
+        disabled={!onChange}
         name={name}
         type="checkbox"
         onChange={onChange}
       />
-      <div className={b('customCheckbox', { checked: value, invalid, type })}>
+      <div className={b('customCheckbox', { checked: value, invalid, type, disabled: !onChange })}>
         {value && (
           <>
             {type === 'round' ? (

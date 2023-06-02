@@ -14,6 +14,16 @@ export const DashboardModule: React.FC = () => (
     <Route exact path="/dashboard">
       <StartUseLayout />
     </Route>
+    <Route exact path="/dashboard/templates/:tab?">
+      <DashboardLayout isNoRedirect>
+        <StoryTemplatesRoute />
+      </DashboardLayout>
+    </Route>
+    <Route exact path="/dashboard/templates/:tab/:templateId">
+      <DashboardLayout isNoRedirect>
+        <StoryTemplatesRoute />
+      </DashboardLayout>
+    </Route>
     <Route exact path="/dashboard/:appId/stories">
       <DashboardLayout>
         <AppStoriesRoute />
@@ -22,16 +32,6 @@ export const DashboardModule: React.FC = () => (
     <Route exact path="/dashboard/:appId/stories/:groupId">
       <DashboardLayout>
         <AppStoriesRoute />
-      </DashboardLayout>
-    </Route>
-    <Route exact path="/dashboard/templates">
-      <DashboardLayout isNoRedirect>
-        <StoryTemplatesRoute />
-      </DashboardLayout>
-    </Route>
-    <Route exact path="/dashboard/templates/:templateId">
-      <DashboardLayout isNoRedirect>
-        <StoryTemplatesRoute />
       </DashboardLayout>
     </Route>
     <Route exact path="/dashboard/:appId/onboarding">

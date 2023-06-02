@@ -118,6 +118,8 @@ import IconIphoneSmallBlack from './icon-iphone-small-black';
 import IconGroups from './icon-groups';
 import IconSeparatorStart from './icon-start-separator';
 import IconStartStories from './icon-start-stories';
+import IconDashboardTemplates from './icon-dashboard-templates';
+import IconCart from './icon-cart';
 
 export {
   IconElementAlignBottom,
@@ -239,5 +241,7 @@ export {
   IconIphoneSmallBlack,
   IconGroups,
   IconSeparatorStart,
-  IconStartStories
+  IconStartStories,
+  IconDashboardTemplates,
+  IconCart
 };
