@@ -11,3 +11,4 @@ export * from './useForceUpdate';
 export * from './useSetState';
 export * from './useWidgetElementsSize';
 export * from './useCreateStoriesFromTemplate';
+export * from './useIsAdmin';

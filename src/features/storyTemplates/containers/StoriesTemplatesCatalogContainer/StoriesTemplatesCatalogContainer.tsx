@@ -6,6 +6,7 @@ import { Link } from 'react-router-dom';
 import './StoriesTemplatesCatalogContainer.scss';
 import { FreshButton } from '@components/_fresh';
 import { IconCart, IconDashboardOnboarding, IconDashboardStories } from '@components';
+import { useIsAdmin } from '@hooks';
 
 const b = block('StoriesTemplatesCatalogContainer');
 
@@ -95,6 +96,8 @@ export const StoriesTemplatesCatalogContainer: React.FC<StoriesTemplatesCatalogC
 }) => {
   const { t } = useTranslation();
 
+  const isAdmin = useIsAdmin();
+
   return (
     <div className={b()}>
       <div className={b('header')}>
@@ -121,12 +124,23 @@ export const StoriesTemplatesCatalogContainer: React.FC<StoriesTemplatesCatalogC
           </Link>
         </div>
 
-        <FreshButton
-          className={b('btn').toString()}
-          leftIcon={<IconCart className={b('btnIcon').toString()} />}
-          size="md"
-          text={t('dashboard.templates.continue')}
-        />
+        <div className={b('btnsContainer')}>
+          {isAdmin && (
+            <FreshButton
+              className={b('btn').toString()}
+              color="transparent-grey"
+              size="md"
+              text={t('dashboard.templates.createTemplate')}
+            />
+          )}
+
+          <FreshButton
+            className={b('btn').toString()}
+            leftIcon={<IconCart className={b('btnIcon').toString()} />}
+            size="md"
+            text={t('dashboard.templates.continue')}
+          />
+        </div>
       </div>
 
       <div className={b('container')}>

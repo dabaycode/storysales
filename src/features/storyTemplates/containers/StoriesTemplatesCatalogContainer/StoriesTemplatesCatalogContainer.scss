@@ -85,4 +85,10 @@
       fill: map-get($fresh-theme-colors, 'grey');
     }
   }
+
+  &__btnsContainer {
+    display: flex;
+    align-content: center;
+    gap: 16px
+  }
 }

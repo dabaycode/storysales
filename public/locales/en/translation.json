@@ -114,6 +114,14 @@
                 "onboardingName": "Onboarding name",
                 "onboardingNamePlaceholder": "Enter onboarding name",
                 "addBtn": "Add onboarding"
+            },
+            "addNewTemplate": {
+                "title": "Add new template",
+                "templateName": "Template name",
+                "templateNamePlaceholder": "Enter template name",
+                "templateDescription": "Template description",
+                "templateDescriptionPlaceholder": "Enter template description",
+                "addBtn": "Add template"
             }
         },
         "stories": {
@@ -164,6 +172,7 @@
             "newTitle": "Choose stories for your first app",
             "chooseAll": "Choose all",
             "continue": "Continue",
+            "createTemplate": "Create template",
             "skip": "Skip",
             "skipStep": "Skip step",
             "desc": "A series of stories to present your project",
