@@ -151,17 +151,6 @@ export const SettingsFontSelector: React.FC<Props> = (props) => {
                     </button>
                   ))
                   .reverse()}
-                {FONT_FAMILIES.map((font) => (
-                  <button
-                    className={b('option', { current: font.value === value })}
-                    key={font.value}
-                    style={{ fontFamily: font.value }}
-                    onClick={handleSelect(font.value)}
-                  >
-                    {font.value}
-                    {font.value === value && <CheckIcon />}
-                  </button>
-                ))}
               </div>
             </SimpleBar>
           </div>
