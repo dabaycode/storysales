@@ -1456,22 +1456,26 @@ export const fetchSaveWidgetImage = createAsyncThunk(
         state.fonts.fonts
       );
 
-      const { data } = await API.stories.html2img({ js: '', ...widgetLayoutData });
+      try {
+        const { data } = await API.stories.html2img({ js: '', ...widgetLayoutData });
 
-      if (data && !data.error) {
-        newStory.widgets = newStory.widgets.map((widget) => {
-          if (widget.id === params.widget.id) {
-            return {
-              ...widget,
-              content: {
-                ...widget.content,
-                widgetImage: data.data
-              }
-            };
-          }
+        if (data && !data.error) {
+          newStory.widgets = newStory.widgets.map((widget) => {
+            if (widget.id === params.widget.id) {
+              return {
+                ...widget,
+                content: {
+                  ...widget.content,
+                  widgetImage: data.data
+                }
+              };
+            }
 
-          return widget;
-        });
+            return widget;
+          });
+        }
+      } catch (e) {
+        console.error(e);
       }
     }
 
@@ -1483,30 +1487,36 @@ export const fetchSaveWidgetImage = createAsyncThunk(
         params.sizes?.title.fontSize
       );
 
-      if (!textParams) return;
+      if (textParams) {
+        const titleLayoutData = getHtmlTextLayout(
+          params.sizes?.title.width,
+          params.sizes?.title.height,
+          textParams,
+          state.fonts.fonts
+        );
 
-      const titleLayoutData = getHtmlTextLayout(
-        params.sizes?.title.width,
-        params.sizes?.title.height,
-        textParams,
-        state.fonts.fonts
-      );
+        if (titleLayoutData) {
+          try {
+            const { data } = await API.stories.html2img({ js: '', ...titleLayoutData });
 
-      const { data } = await API.stories.html2img({ js: '', ...titleLayoutData });
-
-      if (data && !data.error) {
-        newStory.widgets = newStory.widgets.map((widget) => {
-          if (widget.id === params.widget.id) {
-            return {
-              ...widget,
-              content: {
-                ...widget.content,
-                widgetTitleImage: data.data
-              }
-            };
+            if (data && !data.error) {
+              newStory.widgets = newStory.widgets.map((widget) => {
+                if (widget.id === params.widget.id) {
+                  return {
+                    ...widget,
+                    content: {
+                      ...widget.content,
+                      widgetTitleImage: data.data
+                    }
+                  };
+                }
+                return widget;
+              });
+            }
+          } catch (e) {
+            console.error(e);
           }
-          return widget;
-        });
+        }
       }
     }
 
@@ -1525,8 +1535,6 @@ export const fetchSaveWidgetImage = createAsyncThunk(
         }))
         .filter((answerParams: any) => !!answerParams);
 
-      if (!answersParams.length) return;
-
       await asyncForEach(answersParams, async (answer: any) => {
         const answerLayoutData = getHtmlTextLayout(
           params.sizes?.answers?.[answer.id].width ?? 0,
@@ -1535,36 +1543,42 @@ export const fetchSaveWidgetImage = createAsyncThunk(
           state.fonts.fonts
         );
 
-        const { data } = await API.stories.html2img({ js: '', ...answerLayoutData });
+        if (answerLayoutData) {
+          try {
+            const { data } = await API.stories.html2img({ js: '', ...answerLayoutData });
 
-        if (data && !data.error) {
-          // @ts-ignore
-          newStory.widgets = newStory.widgets.map((widget) => {
-            if (widget.id === params.widget.id) {
-              return {
-                ...widget,
-                content: {
-                  ...widget.content,
-                  params: {
-                    ...widget.content.params,
-                    // @ts-ignore
-                    answers: widget.content.params.answers.map((answerItem: any) => {
-                      if (answerItem.id === answer.id) {
-                        return {
-                          ...answerItem,
-                          answerTitleImage: data.data
-                        };
+            if (data && !data.error) {
+              // @ts-ignore
+              newStory.widgets = newStory.widgets.map((widget) => {
+                if (widget.id === params.widget.id) {
+                  return {
+                    ...widget,
+                    content: {
+                      ...widget.content,
+                      params: {
+                        ...widget.content.params,
+                        // @ts-ignore
+                        answers: widget.content.params.answers.map((answerItem: any) => {
+                          if (answerItem.id === answer.id) {
+                            return {
+                              ...answerItem,
+                              answerTitleImage: data.data
+                            };
+                          }
+
+                          return answerItem;
+                        })
                       }
-
-                      return answerItem;
-                    })
-                  }
+                    }
+                  };
                 }
-              };
-            }
 
-            return widget;
-          });
+                return widget;
+              });
+            }
+          } catch (e) {
+            console.error(e);
+          }
         }
       });
     }

@@ -2,12 +2,18 @@ import { GoogleFont } from '@features';
 import { TextWidgetParamsType } from '@storysdk/react';
 import { getFontLink, renderTextBackgroundStyles, renderBackgroundStyles } from '.';
 
+const EXCLUDE_FONT_FAMILY = ['Roboto'];
+
 export const getHtmlTextLayout = (
   width: number,
   height: number,
   params: TextWidgetParamsType,
   fonts: GoogleFont[]
 ) => {
+  if (EXCLUDE_FONT_FAMILY.includes(params.fontFamily)) {
+    return null;
+  }
+
   const fontLink = getFontLink(fonts);
   const IMAGE_QUALITY_INDEX = 1;
 
