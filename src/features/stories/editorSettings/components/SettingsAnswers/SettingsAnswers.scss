@@ -124,6 +124,10 @@
     width: 18px;
     height: 18px;
     border-radius: 2px;
+
+    .FreshDropArea__image {
+      border-radius: 2px;
+    }
   }
 
   &__answerIdControl {
