@@ -2,11 +2,7 @@ import React from 'react';
 import { GiphyWidgetList } from '@modules';
 import { WidgetList } from './WidgetList/WidgetList';
 
-type PropsType = {
-  className?: string;
-};
-
-export const EditorEmojiTab = ({ className = '' }: PropsType) => (
+export const EditorEmojiTab = () => (
   <WidgetList>
     <GiphyWidgetList />
   </WidgetList>

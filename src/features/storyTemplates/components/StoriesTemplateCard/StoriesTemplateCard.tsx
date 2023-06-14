@@ -1,28 +1,33 @@
-import React, { useCallback, useState } from 'react';
+import React, { useCallback, useMemo, useState } from 'react';
 import block from 'bem-cn';
-import { STORY_WIDTH, StoriesTemplateBase, Story, StoryPreview } from '@features';
+import { STORY_WIDTH, StoriesTemplateBase, Story, StoryPreview, Templates } from '@features';
 import { useTranslation } from 'react-i18next';
 import { useHistory } from 'react-router-dom';
 import { CustomGroupControl, GroupType } from '@storysdk/react';
+import Skeleton from 'react-loading-skeleton';
 import { FreshButton, FreshCheckbox } from '@components/_fresh';
 import { IconPlay } from '@components';
 import './StoriesTemplateCard.scss';
+import { getInitStoryParams } from '@utils';
 
 const b = block('StoriesTemplateCard');
 
 interface StoriesTemplateCardProps {
-  template: StoriesTemplateBase;
+  template?: StoriesTemplateBase;
   isPreviewAvailable?: boolean;
   isChoosen?: boolean;
+  isLoading?: boolean;
   onChooseTemplate?: (templateId: string, stories: Story[]) => void;
   onSelectTemplate?: (templateId: string) => void;
 }
 
 const CARD_WIDTH = 96;
+const PREVIEW_STORIES_COUNT = 3;
 
 export const StoriesTemplateCard: React.FC<StoriesTemplateCardProps> = ({
   template,
   isChoosen,
+  isLoading,
   isPreviewAvailable,
   onChooseTemplate,
   onSelectTemplate
@@ -33,35 +38,72 @@ export const StoriesTemplateCard: React.FC<StoriesTemplateCardProps> = ({
   const history = useHistory();
 
   const onClick = useCallback(() => {
+    if (!template) return;
+
     if (onSelectTemplate) {
       onSelectTemplate(template.id);
     } else {
-      history.push(`/dashboard/templates/stories/${template.id}`);
+      history.push(
+        `/dashboard/templates/${template.category === Templates.Category.STORIES ? 'stories' : 'onboarding'
+        }/${template.id}`
+      );
     }
-  }, [history, onSelectTemplate, template.id]);
+  }, [history, onSelectTemplate, template?.id, template?.category]);
 
   const [isPreviewOpen, setIsPreviewOpen] = useState<boolean>(false);
+
+  const storiesFromTemplate = useMemo(
+    () =>
+      template?.stories
+        .slice(0, PREVIEW_STORIES_COUNT)
+        .sort((storyA, storyB) => storyA.position - storyB.position),
+    [template?.stories]
+  );
+
+  const storiesToRender = useMemo(
+    () =>
+      storiesFromTemplate?.concat(
+        Array.from({ length: PREVIEW_STORIES_COUNT - storiesFromTemplate.length }).map(() =>
+          getInitStoryParams(undefined, undefined, true)
+        )
+      ),
+    [storiesFromTemplate]
+  );
+
+  if (isLoading || !template) {
+    return (
+      <div className={b()}>
+        <div className={b('preview')}>
+          {Array.from({ length: 3 }).map((_, index) => (
+            <div className={b('previewItem')} key={`story-load-card-${index}`}>
+              <Skeleton height="100%" />
+            </div>
+          ))}
+        </div>
+
+        <Skeleton className={b('title').toString()} height={20} />
+        <Skeleton className={b('desc').toString()} height={20} />
+      </div>
+    );
+  }
 
   return (
     <div className={b({ choosen: isChoosen })}>
       <div className={b('preview')}>
-        {template.stories
-          .sort((storyA, storyB) => storyA.position - storyB.position)
-          .slice(0, 3)
-          .map((story) => (
-            <div className={b('previewItem')} key={`story-previw-card-${story.id}`}>
-              {isChoosen && (
-                <FreshCheckbox
-                  className={b('previewCheckbox').toString()}
-                  name={`choose-checkbox-${story.id}`}
-                  type="round"
-                  value
-                />
-              )}
+        {storiesToRender?.map((story) => (
+          <div className={b('previewItem')} key={`story-preveiw-card-${story.id}`}>
+            {isChoosen && (
+              <FreshCheckbox
+                className={b('previewCheckbox').toString()}
+                name={`choose-checkbox-${story.id}`}
+                type="round"
+                value
+              />
+            )}
 
-              <StoryPreview scaleIndex={scaleIndex} story={story} />
-            </div>
-          ))}
+            <StoryPreview scaleIndex={scaleIndex} story={story} />
+          </div>
+        ))}
       </div>
 
       <a className={b('title')} onClick={onClick}>

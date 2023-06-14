@@ -118,6 +118,7 @@
             "addNewTemplate": {
                 "title": "Add new template",
                 "templateName": "Template name",
+                "templateType": "Template type",
                 "templateNamePlaceholder": "Enter template name",
                 "templateDescription": "Template description",
                 "templateDescriptionPlaceholder": "Enter template description",

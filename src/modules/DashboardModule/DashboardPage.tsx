@@ -14,12 +14,12 @@ export const DashboardModule: React.FC = () => (
     <Route exact path="/dashboard">
       <StartUseLayout />
     </Route>
-    <Route exact path="/dashboard/templates/:tab?">
+    <Route exact path="/dashboard/templates/:category?">
       <DashboardLayout isNoRedirect>
         <StoryTemplatesRoute />
       </DashboardLayout>
     </Route>
-    <Route exact path="/dashboard/templates/:tab/:templateId">
+    <Route exact path="/dashboard/templates/:category/:templateId">
       <DashboardLayout isNoRedirect>
         <StoryTemplatesRoute />
       </DashboardLayout>

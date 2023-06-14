@@ -2,17 +2,22 @@ import React from 'react';
 import { useParams } from 'react-router-dom';
 import { useSelector } from 'react-redux';
 import {
+  fetchChangeTemplateStoriesLayerVisibility,
+  fetchCreateTemplateStory,
+  fetchRemoveTemplateLayersGroup,
+  fetchRemoveTemplateStory,
+  fetchUpdateTemplateLayersGroupStatus,
   GroupsType,
   SettingsOpenLayerSelect,
   STORY_HEIGHT,
   STORY_HEIGHT_LARGE,
-  STORY_WIDTH
+  STORY_WIDTH,
+  Templates
 } from '@features';
 import { RootState, useAppDispatch } from '@store';
 import { ColorPicker, SettingsBox } from '@modules';
 import {
   fetchCreateStory,
-  storiesSlice,
   fetchUpdateStoryBackground,
   fetchRemoveLayersGroup,
   fetchUpdateLayersGroupStatus,
@@ -24,13 +29,18 @@ import { BackgroundBlob, StoryStatus, StorySize } from '@features/stories/types'
 import { informSlice } from '@features/inform';
 import { onUploadProgress } from '@features/inform/utils';
 import { useTranslation } from 'react-i18next';
-import { useIsDefaultLanguageChoosen } from '@features/stories/hooks';
+import {
+  useCurrentStoriesSlice,
+  useCurrentStoriesType,
+  useGetCurrentGroup,
+  useIsDefaultLanguageChoosen
+} from '@features/stories/hooks';
 import { useGroupPublish } from '@features/groups/hooks';
 import { COLOR_DEFAULT } from '@modules/EditorModule/widgets/_components/ColorPicker/constants/colorPickerStyles';
 import block from 'bem-cn';
 import { BackgroundType } from '@storysdk/react';
 import { Icon, SwitchGroup } from '@components';
-import { getActiveStoriesFlatterArr, getInitStoryParams } from '@utils';
+import { getActiveStoriesFlattenedArr, getInitStoryParams } from '@utils';
 import { SettingsButton } from '../../editorSettings/components/SettingsButton/SettingsButton';
 import { SettingsSelect } from '../../editorSettings/components/SettingsSelect/SettingsSelect';
 import { ControlGroup } from '../../editorSettings/components/ControlGroup/ControlGroup';
@@ -40,19 +50,27 @@ import './StoryDesignTools.scss';
 const b = block('StoryDesignTools');
 
 export const StoryDesignTools: React.FC = () => {
-  const { appId, groupId, type } = useParams<{
-    appId: string;
-    groupId: string;
+  const { appId, groupId, templateId, type, category } = useParams<{
+    appId?: string;
+    groupId?: string;
+    templateId?: string;
     type: GroupsType;
+    category?: Templates.Category;
   }>();
   const dispatch = useAppDispatch();
-  const stories = useSelector((store: RootState) => store.stories.stories);
+
+  const currentStoriesType = useCurrentStoriesType(type);
+  const currentStoriesSlice = useCurrentStoriesSlice(type);
+
+  const stories = useSelector((store: RootState) => store[currentStoriesType].stories);
   const selectedLayersGroupId =
-    useSelector((store: RootState) => store.stories.editor.selectedLayersGroupId) ?? '';
+    useSelector((store: RootState) => store[currentStoriesType].editor.selectedLayersGroupId) ?? '';
   const selectedLayerGroup = useSelector(
-    (store: RootState) => store.stories.stories[selectedLayersGroupId]
+    (store: RootState) => store[currentStoriesType].stories[selectedLayersGroupId]
   );
-  const creatingStoryStatus = useSelector((store: RootState) => store.stories.creatingStatus);
+  const creatingStoryStatus = useSelector(
+    (store: RootState) => store[currentStoriesType].creatingStatus
+  );
   const selectedStoryId = selectedLayerGroup.activeLayerId;
   const selectedStory = selectedLayerGroup ? selectedLayerGroup.layers[selectedStoryId] : undefined;
 
@@ -62,16 +80,12 @@ export const StoryDesignTools: React.FC = () => {
   const isPublished =
     app.currentLocale && selectedStory?.storyData[app.currentLocale].status === StoryStatus.ACTIVE;
 
-  const positionsValues = getActiveStoriesFlatterArr(stories).map((_, index) => ({
+  const positionsValues = getActiveStoriesFlattenedArr(stories).map((_, index) => ({
     value: index + 1,
     title: `#${index + 1}`
   }));
 
-  const groups = useSelector((store: RootState) => store.groups.groups);
-  const onboardings = useSelector((store: RootState) => store.onboardings.onboardings);
-
-  const groupList = type === GroupsType.GROUP ? groups : onboardings;
-  const currentGroup = groupList.find((group) => group.id === groupId);
+  const currentGroup = useGetCurrentGroup(type, templateId ?? groupId, !!templateId);
 
   let lastLayersGroupPosition = 0;
 
@@ -109,7 +123,7 @@ export const StoryDesignTools: React.FC = () => {
       );
     } else {
       dispatch(
-        storiesSlice.actions.setBackground({
+        currentStoriesSlice.actions.setBackground({
           id: selectedStoryId,
           layersGroupId: selectedLayersGroupId,
           background: {
@@ -123,7 +137,7 @@ export const StoryDesignTools: React.FC = () => {
 
   const handleChangeBackgroundFilled = (isFilled: boolean) => {
     dispatch(
-      storiesSlice.actions.setBackgroundFilled({
+      currentStoriesSlice.actions.setBackgroundFilled({
         id: selectedStoryId,
         layersGroupId: selectedLayersGroupId,
         isFilled
@@ -132,17 +146,26 @@ export const StoryDesignTools: React.FC = () => {
   };
 
   const handleRemoveLayersGroup = () => {
-    dispatch(
-      fetchRemoveLayersGroup({
-        appId,
-        groupId,
-        layersGroupId: selectedLayersGroupId
-      })
-    );
+    if (type === GroupsType.TEMPLATE && templateId) {
+      dispatch(
+        fetchRemoveTemplateLayersGroup({
+          templateId,
+          layersGroupId: selectedLayersGroupId
+        })
+      );
+    } else if (appId && groupId) {
+      dispatch(
+        fetchRemoveLayersGroup({
+          appId,
+          groupId,
+          layersGroupId: selectedLayersGroupId
+        })
+      );
+    }
   };
 
   const handleChangePosition = (position: number) => {
-    dispatch(storiesSlice.actions.setPosition(position));
+    dispatch(currentStoriesSlice.actions.setPosition(position));
   };
 
   const handleCopyLayersGroup = () => {
@@ -156,54 +179,97 @@ export const StoryDesignTools: React.FC = () => {
 
     for (const layerId in stories[selectedLayersGroupId].layers) {
       if (stories[selectedLayersGroupId].layers[layerId]) {
-        dispatch(
-          fetchCreateStory({
-            appId,
-            groupId,
-            story: {
-              ...stories[selectedLayersGroupId].layers[layerId],
-              widgets: stories[selectedLayersGroupId].layers[layerId].widgets.map((widget) => ({
-                ...widget,
-                id: nanoid()
-              })),
-              layerData: {
-                ...layerData,
-                isDefaultLayer:
-                  stories[selectedLayersGroupId].layers[layerId].layerData.isDefaultLayer,
-                positionInGroup:
-                  stories[selectedLayersGroupId].layers[layerId].layerData.positionInGroup
-              },
-              position: lastLayersGroupPosition + 1
-            }
-          })
-        );
+        if (type === GroupsType.TEMPLATE && templateId) {
+          dispatch(
+            fetchCreateTemplateStory({
+              templateId,
+              story: {
+                ...stories[selectedLayersGroupId].layers[layerId],
+                widgets: stories[selectedLayersGroupId].layers[layerId].widgets.map((widget) => ({
+                  ...widget,
+                  id: nanoid()
+                })),
+                layerData: {
+                  ...layerData,
+                  isDefaultLayer:
+                    stories[selectedLayersGroupId].layers[layerId].layerData.isDefaultLayer,
+                  positionInGroup:
+                    stories[selectedLayersGroupId].layers[layerId].layerData.positionInGroup
+                },
+                position: lastLayersGroupPosition + 1
+              }
+            })
+          );
+        } else if (appId && groupId) {
+          dispatch(
+            fetchCreateStory({
+              appId,
+              groupId,
+              story: {
+                ...stories[selectedLayersGroupId].layers[layerId],
+                widgets: stories[selectedLayersGroupId].layers[layerId].widgets.map((widget) => ({
+                  ...widget,
+                  id: nanoid()
+                })),
+                layerData: {
+                  ...layerData,
+                  isDefaultLayer:
+                    stories[selectedLayersGroupId].layers[layerId].layerData.isDefaultLayer,
+                  positionInGroup:
+                    stories[selectedLayersGroupId].layers[layerId].layerData.positionInGroup
+                },
+                position: lastLayersGroupPosition + 1
+              }
+            })
+          );
+        }
       }
     }
   };
 
   const handleChangeVisibility = (isHidden: boolean) => {
-    dispatch(
-      fetchChangeStoriesLayerVisibility({
-        appId,
-        groupId,
-        layersGroupId: selectedLayersGroupId,
-        isHidden
-      })
-    );
+    if (type === GroupsType.TEMPLATE && templateId) {
+      dispatch(
+        fetchChangeTemplateStoriesLayerVisibility({
+          templateId,
+          layersGroupId: selectedLayersGroupId,
+          isHidden
+        })
+      );
+    } else if (appId && groupId) {
+      dispatch(
+        fetchChangeStoriesLayerVisibility({
+          appId,
+          groupId,
+          layersGroupId: selectedLayersGroupId,
+          isHidden
+        })
+      );
+    }
   };
 
   const handleChangeSatus = (status: StoryStatus) => {
-    dispatch(
-      fetchUpdateLayersGroupStatus({
-        appId,
-        groupId,
-        layersGroupId: selectedLayersGroupId,
-        status
-      })
-    );
+    if (type === GroupsType.TEMPLATE && templateId) {
+      dispatch(
+        fetchUpdateTemplateLayersGroupStatus({
+          templateId,
+          layersGroupId: selectedLayersGroupId,
+          status
+        })
+      );
+    } else if (appId && groupId) {
+      dispatch(
+        fetchUpdateLayersGroupStatus({
+          appId,
+          groupId,
+          layersGroupId: selectedLayersGroupId,
+          status
+        })
+      );
+    }
 
     if (status === StoryStatus.ACTIVE) {
-      dispatch(storiesSlice.actions.setScheduleLayersGroupId(selectedLayersGroupId));
+      dispatch(currentStoriesSlice.actions.setScheduleLayersGroupId(selectedLayersGroupId));
     }
   };
 
@@ -225,47 +291,71 @@ export const StoryDesignTools: React.FC = () => {
 
   const handleAddLayer = () => {
     if (creatingStoryStatus !== 'creating') {
-      dispatch(
-        fetchCreateStory({
-          appId,
-          groupId,
-          story: getInitStoryParams(stories[selectedLayersGroupId].position, {
-            ...stories[selectedLayersGroupId].layers[selectedStoryId].layerData,
-            positionInGroup: lastLayerInGroupPosition + 1,
-            isActiveLayerInEditor: true,
-            isDefaultLayer: false
+      if (type === GroupsType.TEMPLATE && templateId) {
+        dispatch(
+          fetchCreateTemplateStory({
+            templateId,
+            story: getInitStoryParams(stories[selectedLayersGroupId].position, {
+              ...stories[selectedLayersGroupId].layers[selectedStoryId].layerData,
+              positionInGroup: lastLayerInGroupPosition + 1,
+              isActiveLayerInEditor: true,
+              isDefaultLayer: false
+            })
           })
-        })
-      );
+        );
+      } else if (appId && groupId) {
+        dispatch(
+          fetchCreateStory({
+            appId,
+            groupId,
+            story: getInitStoryParams(stories[selectedLayersGroupId].position, {
+              ...stories[selectedLayersGroupId].layers[selectedStoryId].layerData,
+              positionInGroup: lastLayerInGroupPosition + 1,
+              isActiveLayerInEditor: true,
+              isDefaultLayer: false
+            })
+          })
+        );
+      }
     }
   };
 
   const handleChangeLayer = (id: string) => {
-    dispatch(storiesSlice.actions.setActiveLayerId(id));
+    dispatch(currentStoriesSlice.actions.setActiveLayerId(id));
   };
 
   const handleChangeDefaultLayerId = (id: string) => {
-    dispatch(storiesSlice.actions.setDefaultLayerId(id));
+    dispatch(currentStoriesSlice.actions.setDefaultLayerId(id));
   };
 
   const handleRemoveLayer = (id: string) => {
     const newDefaultId = layers.find((layer) => layer.value !== id)?.value;
     if (selectedLayerGroup.defaultLayerId === id && newDefaultId) {
-      dispatch(storiesSlice.actions.setDefaultLayerId(newDefaultId));
+      dispatch(currentStoriesSlice.actions.setDefaultLayerId(newDefaultId));
     }
 
-    dispatch(
-      fetchRemoveStory({
-        appId,
-        groupId,
-        storyId: id,
-        layersGroupId: selectedLayersGroupId
-      })
-    );
+    if (type === GroupsType.TEMPLATE && templateId) {
+      dispatch(
+        fetchRemoveTemplateStory({
+          templateId,
+          storyId: id,
+          layersGroupId: selectedLayersGroupId
+        })
+      );
+    } else if (appId && groupId) {
+      dispatch(
+        fetchRemoveStory({
+          appId,
+          groupId,
+          storyId: id,
+          layersGroupId: selectedLayersGroupId
+        })
+      );
+    }
   };
 
   const handleScheduleClick = () => {
-    dispatch(storiesSlice.actions.setScheduleLayersGroupId(selectedLayersGroupId));
+    dispatch(currentStoriesSlice.actions.setScheduleLayersGroupId(selectedLayersGroupId));
   };
 
   return (
@@ -313,7 +403,10 @@ export const StoryDesignTools: React.FC = () => {
         />
         <SwitchGroup
           isChecked={!!selectedStory?.background.isFilled}
-          isDisabled={currentGroup?.type === GroupsType.ONBOARDING}
+          isDisabled={
+            currentGroup?.type === GroupsType.ONBOARDING ||
+            (type === GroupsType.TEMPLATE && category === Templates.Category.ONBOARDING)
+          }
           label={t('editor.fillBackground')}
           onToggle={() => handleChangeBackgroundFilled(!selectedStory?.background.isFilled)}
         />
@@ -328,11 +421,13 @@ export const StoryDesignTools: React.FC = () => {
           </SettingsButton>
         </SettingsBox.Field>
 
-        <SettingsBox.Field>
-          <SettingsButton icon={<Icon name="calendar-fresh" />} onClick={handleScheduleClick}>
-            {t('dashboard.stories.schedule')}
-          </SettingsButton>
-        </SettingsBox.Field>
+        {type !== GroupsType.TEMPLATE && (
+          <SettingsBox.Field>
+            <SettingsButton icon={<Icon name="calendar-fresh" />} onClick={handleScheduleClick}>
+              {t('dashboard.stories.schedule')}
+            </SettingsButton>
+          </SettingsBox.Field>
+        )}
 
         {onDefaultLocale && (
           <SettingsBox.Field>

@@ -1,39 +1,20 @@
-import React, { memo, useEffect } from 'react';
+import React, { memo } from 'react';
 import block from 'bem-cn';
-import './GroupSelector.scss';
-import { useSelector } from 'react-redux';
-import { RootState, useAppDispatch } from '@store';
-import { useParams } from 'react-router-dom';
-import { fetchGroups, fetchOnboardings, GroupsType } from '@features';
 import Skeleton, { SkeletonTheme } from 'react-loading-skeleton';
 import { Drop } from '@custom';
 import { Icon } from '@components';
+import './GroupSelector.scss';
 
 const b = block('GroupSelector');
 
 interface Props {
+  currentId?: string;
+  groups: any[];
   onChange(groupId: string): void;
 }
 
-export const GroupSelector: React.FC<Props> = memo(({ onChange }) => {
-  const dispatch = useAppDispatch();
-  const { groupId, appId, type } = useParams<{
-    groupId: string;
-    appId: string;
-    type: GroupsType;
-  }>();
-
-  const currentLocale = useSelector((store: RootState) => store.appManager.currentLocale);
-  const groups = useSelector((store: RootState) => store.groups.groups);
-  const onboardings = useSelector((store: RootState) => store.onboardings.onboardings);
-  const groupList = type === GroupsType.GROUP ? groups : onboardings;
-  const currentGroup = groupList.find((group) => group.id === groupId);
-
-  useEffect(() => {
-    if (currentLocale && !groupList.length) {
-      dispatch(type === GroupsType.GROUP ? fetchGroups({ appId }) : fetchOnboardings({ appId }));
-    }
-  }, [appId, dispatch, groupList.length, groupId, currentLocale]);
+export const GroupSelector: React.FC<Props> = memo(({ currentId, groups, onChange }) => {
+  const currentGroup = groups.find((group: any) => group.id === currentId);
 
   const handleChange = (id: string) => () => onChange(id);
 
@@ -52,7 +33,7 @@ export const GroupSelector: React.FC<Props> = memo(({ onChange }) => {
           </SkeletonTheme>
         )}
       </span>
-      {groupList.length > 1 && (
+      {groups.length > 1 && (
         <Icon className={b('chevron').toString()} name="chevron-down-fresh" variant="icons" />
       )}
     </div>
@@ -62,15 +43,15 @@ export const GroupSelector: React.FC<Props> = memo(({ onChange }) => {
     <div className={b()}>
       <Drop control={control}>
         <div className={b('menu')}>
-          {groupList.map((group) => (
+          {groups.map((group: any) => (
             <button
-              className={b('group', { current: group.id === groupId })}
+              className={b('group', { current: group.id === currentId })}
               key={group.id}
               onClick={handleChange(group.id)}
             >
               <img
                 alt=""
-                className={b('img', { current: group.id === groupId })}
+                className={b('img', { current: group.id === currentId })}
                 src={group.image}
               />
               {group.title}

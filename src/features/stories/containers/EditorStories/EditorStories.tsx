@@ -9,35 +9,27 @@ import SimpleBar from 'simplebar-react';
 import { useTranslation } from 'react-i18next';
 import { StoryCardMessage, StoryScheduleModal } from '@features/stories/components';
 import {
+  useCurrentStoriesSlice,
   useFetchStories,
+  useGetCurrentGroup,
+  useGetStoriesParams,
   useIsDefaultLanguageChoosen,
-  useLogicModeOff
+  useLogicModeOff,
+  useSaveChanges,
+  useStoriesSize
 } from '@features/stories/hooks';
-import {
-  checkIsNotInput,
-  fetchUpdateOnboarding,
-  getReducedValue,
-  GroupsType,
-  STORY_HEIGHT
-} from '@features';
+import { checkIsNotInput, getReducedValue, GroupsType, STORY_HEIGHT, Templates } from '@features';
 import {
   EditorMode,
-  SaveStatus,
+  EditorStoriesMode,
   ScheduleTimeType,
   Story,
-  StorySize,
-  WidgetElemetsSizes
+  StorySize
 } from '@features/stories/types';
 import { WidgetObjectType } from '@storysdk/react';
-import { WidgetsToImage } from '@features/stories/consts';
-import { useCardSize, useDebounce } from '@hooks';
+import { useCardSize } from '@hooks';
 import { StoryRenderingFallback } from '../../components/StoryRenderingFallback/StoryRenderingFallback';
-import {
-  fetchSaveStory,
-  fetchSaveWidgetImage,
-  fetchUpdateLayersGroupSchedule,
-  storiesSlice
-} from '../../storiesSlice';
+import { fetchUpdateLayersGroupSchedule } from '../../storiesSlice';
 import AddStory from '../AddStory/AddStory';
 import { StoryEditor } from '../StoryEditor';
 import './EditorStories.scss';
@@ -53,38 +45,51 @@ export const CARD_WIDTH_INIT = 360;
 export const LARGE_WIDTH_SIZE_INDEX = 0.338;
 export const BACKGROUND_HEIGHT_SIZE_INDEX = 0.732;
 
-export const EditorStories: React.FC = () => {
+interface EditorStoriesProps {
+  mode?: EditorStoriesMode;
+}
+
+export const EditorStories: React.FC<EditorStoriesProps> = () => {
   const dispatch = useAppDispatch();
-  const { appId, groupId, type } = useParams<{
-    groupId: string;
-    appId: string;
+
+  const { appId, groupId, templateId, type, category } = useParams<{
+    groupId?: string;
+    templateId?: string;
+    appId?: string;
+    category?: Templates.Category;
     type: GroupsType;
   }>();
 
   const { t } = useTranslation();
 
-  const status = useSelector((store: RootState) => store.stories.status);
-  const changedObjects = useSelector((store: RootState) => store.stories.editor.changedObjects);
-  const stories = useSelector((store: RootState) => store.stories.stories);
+  const {
+    status,
+    changedObjects,
+    stories,
+    selectedWidgetIds,
+    selectedLayersGroupId,
+    editorMode,
+    scheduleLayersGroupId
+  } = useGetStoriesParams(type);
 
-  const selectedWidgetIds = useSelector(
-    (store: RootState) => store.stories.editor.selectedWidgetIds
-  );
-  const selectedLayersGroupId = useSelector(
-    (store: RootState) => store.stories.editor.selectedLayersGroupId
-  );
-  const currentLocale = useSelector((store: RootState) => store.appManager.currentLocale) ?? 'en';
-  const editorMode = useSelector((store: RootState) => store.stories.editor.editorMode);
-  const scheduleLayersGroupId = useSelector(
-    (store: RootState) => store.stories.editor.scheduleLayersGroupId
-  );
-  const onDefaultLocale = useIsDefaultLanguageChoosen();
+  const currentGroup = useGetCurrentGroup(type, templateId ?? groupId, !!templateId);
+  const [storiesSize, setStoriesSize] = useStoriesSize(currentGroup, appId, templateId);
 
   const selectedStoryId = selectedLayersGroupId
     ? stories[selectedLayersGroupId].activeLayerId
     : null;
 
-  const [isBlockFetchStories, setIsBlockFetchStories] = useState(!!Object.values(stories).length);
+  const currentLocale = useSelector((store: RootState) => store.appManager.currentLocale) ?? 'en';
+  const onDefaultLocale = useIsDefaultLanguageChoosen();
+
+  useFetchStories({ type, appId, groupId, templateId });
+  useSaveChanges(changedObjects, stories, appId, groupId, templateId);
+  useLogicModeOff({
+    appId,
+    currentGroup,
+    selectedLayersGroupId,
+    selectedStoryId
+  });
 
   const activeLayer = useMemo(() => {
     if (selectedLayersGroupId && selectedStoryId) {
@@ -94,164 +99,32 @@ export const EditorStories: React.FC = () => {
     return null;
   }, [selectedLayersGroupId, selectedStoryId]);
 
-  useFetchStories(appId, groupId, isBlockFetchStories);
-
-  useEffect(() => {
-    setTimeout(() => {
-      setIsBlockFetchStories(false);
-    }, 0);
-  }, []);
-
-  const changedObjectsDebounced = useDebounce(changedObjects, 100);
-
-  const groups = useSelector((store: RootState) => store.groups.groups);
-  const onboardings = useSelector((store: RootState) => store.onboardings.onboardings);
-
-  const groupList = type === GroupsType.GROUP ? groups : onboardings;
-  const currentGroup = groupList.find((group) => group.id === groupId);
-
-  const [storiesSize, setStoriesSize] = useState<StorySize>(
-    currentGroup?.settings?.storiesSize ?? StorySize.LARGE
-  );
-
   const layerGroupsArr = Object.values(stories).sort((storyA, storyB) =>
     storyA.position < storyB.position ? -1 : 1
   );
 
-  useEffect(() => {
-    if (
-      type === GroupsType.ONBOARDING &&
-      currentGroup &&
-      currentGroup.settings?.storiesSize !== storiesSize
-    ) {
-      dispatch(
-        fetchUpdateOnboarding({
-          appId,
-          groupId,
-          active: true,
-          title: currentGroup.title,
-          startTime: currentGroup.startDate,
-          endTime: currentGroup.endDate,
-          noNotification: true,
-          settings: {
-            ...currentGroup.settings,
-            storiesSize
-          }
-        })
-      );
-    }
-  }, [type, storiesSize]);
-
-  useEffect(() => {
-    if (currentGroup && currentGroup.settings?.storiesSize !== storiesSize) {
-      setStoriesSize(currentGroup?.settings?.storiesSize ?? StorySize.LARGE);
-    }
-  }, [currentGroup]);
-
-  useEffect(() => {
-    const notSavedStoryObjects = changedObjectsDebounced
-      .filter((item) => item.saveStatus === SaveStatus.NOT_SAVED)
-      .reduce(
-        (acc: { [layersGroupId: string]: { widgetId: string | null; storyId: string } }, item) => {
-          acc[item.layersGroupId] = {
-            widgetId: item.widgetId ?? null,
-            storyId: item.storyId
-          };
-
-          return acc;
-        },
-        {}
-      );
-
-    for (const layersGroupId in notSavedStoryObjects) {
-      if (Object.prototype.hasOwnProperty.call(notSavedStoryObjects, layersGroupId)) {
-        const story = stories[layersGroupId].layers[notSavedStoryObjects[layersGroupId].storyId];
-
-        if (notSavedStoryObjects[layersGroupId].widgetId) {
-          const widget = stories[layersGroupId].layers[
-            notSavedStoryObjects[layersGroupId].storyId
-          ].widgets.find((w) => w.id === notSavedStoryObjects[layersGroupId].widgetId);
-
-          if (widget) {
-            let sizes: WidgetElemetsSizes | undefined;
-            if (WidgetsToImage.includes(widget.content.type)) {
-              const widgetElement = document.querySelector(`#${widget.id}`);
-
-              if (widgetElement) {
-                const title = widgetElement.querySelector('.StorySdk-widgetTitle') as HTMLElement;
-                const answers = widgetElement.querySelectorAll(
-                  '.StorySdk-widgetAnswerTitle'
-                ) as NodeListOf<HTMLElement>;
-
-                sizes = {
-                  widget: {
-                    width: widgetElement.clientWidth,
-                    height: widgetElement.clientHeight
-                  },
-                  title: {
-                    width: title ? title.clientWidth : 0,
-                    height: title ? title.clientHeight : 0,
-                    fontSize: title ? parseInt(title.style.fontSize, 10) : 0
-                  }
-                };
-
-                answers.forEach((answer) => {
-                  const answerId = answer.dataset.id;
-
-                  if (!answerId || !sizes) return;
-
-                  sizes.answers = sizes.answers || {};
-
-                  sizes.answers[answerId] = {
-                    width: answer.clientWidth,
-                    height: answer.clientHeight,
-                    fontSize: parseInt(answer.style.fontSize, 10)
-                  };
-                });
-              }
-            }
-
-            dispatch(
-              fetchSaveWidgetImage({
-                appId,
-                groupId,
-                story,
-                widget,
-                sizes
-              })
-            );
-          }
-        } else {
-          dispatch(
-            fetchSaveStory({
-              appId,
-              groupId,
-              story
-            })
-          );
-        }
-      }
-    }
-  }, [changedObjectsDebounced]);
+  const currentStoriesSlice = useCurrentStoriesSlice(type);
 
   const handleToggleStory = useCallback(
     (story: Story) => () => {
-      dispatch(storiesSlice.actions.setSelectedLayersGroupId(story.layerData.layersGroupId));
-      dispatch(storiesSlice.actions.setSelectedStoryWidgetIds([]));
+      dispatch(currentStoriesSlice.actions.setSelectedLayersGroupId(story.layerData.layersGroupId));
+      dispatch(currentStoriesSlice.actions.setSelectedStoryWidgetIds([]));
     },
     []
   );
 
   const cardSize = useCardSize(
     storiesSize === StorySize.LARGE ? LARGE_WIDTH_SIZE_INDEX : undefined,
-    storiesSize === StorySize.LARGE && type === GroupsType.ONBOARDING
+    storiesSize === StorySize.LARGE &&
+      (type === GroupsType.ONBOARDING || category === Templates.Category.ONBOARDING)
       ? BACKGROUND_HEIGHT_SIZE_INDEX
       : undefined,
     storiesSize === StorySize.LARGE
   );
 
   const cardTop = getReducedValue(
-    (storiesSize === StorySize.LARGE && type === GroupsType.ONBOARDING
+    (storiesSize === StorySize.LARGE &&
+      (type === GroupsType.ONBOARDING || category === Templates.Category.ONBOARDING)
       ? LARGE_CARD_TOP_INIT
       : SMALL_CARD_TOP_INIT) * cardSize.width,
     CARD_WIDTH_INIT
@@ -276,7 +149,7 @@ export const EditorStories: React.FC = () => {
           case 'KeyC':
             if (selectedStoryId && selectedLayersGroupId && selectedWidgetIds.length) {
               dispatch(
-                storiesSlice.actions.copyWidgets({
+                currentStoriesSlice.actions.copyWidgets({
                   storyId: selectedStoryId,
                   widgetIds: selectedWidgetIds,
                   layersGroupId: selectedLayersGroupId
@@ -288,7 +161,7 @@ export const EditorStories: React.FC = () => {
           case 'KeyV':
             if (selectedStoryId && selectedLayersGroupId) {
               dispatch(
-                storiesSlice.actions.pasteWidgetsFromBuffer({
+                currentStoriesSlice.actions.pasteWidgetsFromBuffer({
                   storyId: selectedStoryId,
                   layersGroupId: selectedLayersGroupId
                 })
@@ -300,7 +173,7 @@ export const EditorStories: React.FC = () => {
         (event.code === 'Backspace' || event.code === 'Delete') &&
         checkIsNotInput(event)
       ) {
-        dispatch(storiesSlice.actions.removeStoryWidgets());
+        dispatch(currentStoriesSlice.actions.removeStoryWidgets());
       }
     },
     [dispatch, keyPressed, selectedStoryId, selectedWidgetIds]
@@ -342,7 +215,7 @@ export const EditorStories: React.FC = () => {
               item.classList.contains('EditorStories__card'))
         )
       ) {
-        dispatch(storiesSlice.actions.setSelectedStoryWidgetIds([]));
+        dispatch(currentStoriesSlice.actions.setSelectedStoryWidgetIds([]));
       }
     },
     [dispatch]
@@ -364,7 +237,7 @@ export const EditorStories: React.FC = () => {
         };
 
         dispatch(
-          storiesSlice.actions.updateStoryWidget({
+          currentStoriesSlice.actions.updateStoryWidget({
             widgetId: newWidget.id,
             widget: newWidget,
             storyId,
@@ -400,13 +273,6 @@ export const EditorStories: React.FC = () => {
     setStoriesSize(size);
   };
 
-  useLogicModeOff({
-    appId,
-    currentGroup,
-    selectedLayersGroupId,
-    selectedStoryId
-  });
-
   const editorSize = useCardSize(EDITOR_RATIO_INDEX);
 
   const renderStory = useCallback(
@@ -432,6 +298,7 @@ export const EditorStories: React.FC = () => {
             isShiftPressed={keyPressed === 'SHIFT'}
             storiesSize={storiesSize}
             story={story}
+            templateCategory={category}
             onStoriesSizeChange={handleChangeStoriesSize}
             onToggleStory={handleToggleStory(story)}
           />
@@ -483,9 +350,16 @@ export const EditorStories: React.FC = () => {
     );
   }
 
-  const isShowTitle = !(selectedStoryId && type === GroupsType.ONBOARDING);
+  const isShowTitle = !(
+    selectedStoryId &&
+    (type === GroupsType.ONBOARDING || category === Templates.Category.ONBOARDING)
+  );
 
   const handleSaveSchedule = (layersGroupId: string, time: ScheduleTimeType) => {
+    if (!appId || !groupId) {
+      return;
+    }
+
     dispatch(
       fetchUpdateLayersGroupSchedule({
         appId,
@@ -495,11 +369,11 @@ export const EditorStories: React.FC = () => {
       })
     );
 
-    dispatch(storiesSlice.actions.setScheduleLayersGroupId(null));
+    dispatch(currentStoriesSlice.actions.setScheduleLayersGroupId(null));
   };
 
   const handleCloseScheduleClick = () => {
-    dispatch(storiesSlice.actions.setScheduleLayersGroupId(null));
+    dispatch(currentStoriesSlice.actions.setScheduleLayersGroupId(null));
   };
 
   return (

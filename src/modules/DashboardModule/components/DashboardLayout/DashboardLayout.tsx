@@ -27,8 +27,6 @@ export const DashboardLayout: React.FC<DashboardLayoutProps> = (props) => {
 
   const [isConfirmOpen, setIsConfrimOpen] = useState(false);
 
-  const { t } = useTranslation();
-
   useEffect(() => {
     if (userState.status === 'loaded' && userState.user.email && !userState.user.isEmailConfirmed) {
       setIsConfrimOpen(true);
@@ -43,13 +41,7 @@ export const DashboardLayout: React.FC<DashboardLayoutProps> = (props) => {
     <div className={b({ noNav: !app.current })}>
       <Header
         className={`${b('header')}`}
-        leftNav={
-          app.current ? (
-            <ChooseAppContainer />
-          ) : (
-            <div className={b('addAppText')}>{t('dashboard.header.addNewApp')}</div>
-          )
-        }
+        leftNav={app.current ? <ChooseAppContainer /> : undefined}
         withLogo={false}
       />
 

@@ -3,7 +3,7 @@ import block from 'bem-cn';
 import { useSelector } from 'react-redux';
 import { useHistory, useParams } from 'react-router-dom';
 import { RootState, useAppDispatch } from '@store';
-import { GroupsType } from '@features';
+import { GroupsType, Templates, fetchCreateTemplateStory } from '@features';
 import { useTranslation } from 'react-i18next';
 import { Icon } from '@components';
 import { getInitStoryParams } from '@utils';
@@ -20,7 +20,12 @@ interface AddStoryProps {
 const AddStory: React.FC<AddStoryProps> = ({ isEditorMode, type }) => {
   const history = useHistory();
   const state = useSelector((store: RootState) => store.stories);
-  const { appId, groupId } = useParams<{ appId: string; groupId: string }>();
+  const { appId, groupId, templateId, category } = useParams<{
+    appId: string;
+    groupId: string;
+    templateId?: string;
+    category?: Templates.Category;
+  }>();
   const dispatch = useAppDispatch();
 
   const { t } = useTranslation();
@@ -34,36 +39,41 @@ const AddStory: React.FC<AddStoryProps> = ({ isEditorMode, type }) => {
   });
 
   const handleCreateStory = () => {
-    dispatch(
-      fetchCreateStory({
-        appId,
-        groupId,
-        story: getInitStoryParams(lastLayersGroupPosition + 1),
-        isEditor: true
-      })
-    );
-  };
+    if (templateId && type === GroupsType.TEMPLATE) {
+      dispatch(
+        fetchCreateTemplateStory({
+          templateId,
+          story: getInitStoryParams(lastLayersGroupPosition + 1),
+          isEditor: isEditorMode
+        })
+      );
+    } else {
+      dispatch(
+        fetchCreateStory({
+          appId,
+          groupId,
+          story: getInitStoryParams(lastLayersGroupPosition + 1),
+          isEditor: isEditorMode
+        })
+      );
+    }
 
-  const handleCreateStoryFromDashboard = () => {
-    dispatch(
-      fetchCreateStory({
-        appId,
-        groupId,
-        story: getInitStoryParams(lastLayersGroupPosition + 1)
-      })
-    ).then(() => {
-      history.push({
-        pathname: `/editor/${appId}/${type}/${groupId}`
-      });
-    });
+    if (!isEditorMode) {
+      if (type === GroupsType.TEMPLATE) {
+        history.push({
+          pathname: `/editor/template/${templateId}/${category}`
+        });
+      } else {
+        history.push({
+          pathname: `/editor/${appId}/${type}/${groupId}`
+        });
+      }
+    }
   };
 
   return (
     <>
-      <button
-        className={b({ editorVariant: isEditorMode })}
-        onClick={isEditorMode ? handleCreateStory : handleCreateStoryFromDashboard}
-      >
+      <button className={b({ editorVariant: isEditorMode })} onClick={handleCreateStory}>
         <div className={b('circle')}>
           {isEditorMode ? (
             <Icon className={b('plus-icon').toString()} name="add" variant="editor" />

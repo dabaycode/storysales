@@ -10,7 +10,7 @@ import { useSelector } from 'react-redux';
 import { InteractiveWidgets } from '../consts';
 
 interface LogicModeOffParams {
-  appId: string;
+  appId?: string;
   currentGroup?: StoriesGroup;
   selectedLayersGroupId: string | null;
   selectedStoryId: string | null;

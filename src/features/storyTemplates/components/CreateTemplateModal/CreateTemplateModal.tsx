@@ -1,12 +1,17 @@
 import React, { useState, useEffect } from 'react';
 import block from 'bem-cn';
-import { useParams } from 'react-router-dom';
-import { DateTime } from 'luxon';
 import { useTranslation } from 'react-i18next';
-import { CropProps, fetchCreateOnboarding } from '@features';
-import { FormGroup, FormLabel } from '@components';
-import { FreshModal, FreshModalTitle, FreshButton, FreshInput } from '@components/_fresh';
-import { useAppDispatch } from '../../../../store';
+import { useAppDispatch } from '@store';
+import { Templates, fetchCreateTemplate } from '@features';
+import { FormGroup, FormLabel, IconSelectArrowFresh } from '@components';
+import {
+  FreshModal,
+  FreshModalTitle,
+  FreshButton,
+  FreshInput,
+  FreshTextarea,
+  FreshDrop
+} from '@components/_fresh';
 import './CreateTemplateModal.scss';
 
 const b = block('CreateTemplateModal');
@@ -14,30 +19,34 @@ const b = block('CreateTemplateModal');
 interface Props {
   isOpen: boolean;
   onClose(): void;
-  currentImage: CropProps;
-  clearCurrentImage(): void;
 }
 
 interface State {
   name: string;
-  image: string | null;
+  description: string;
+  category: Templates.Category;
 }
 
-const initialState: State = {
-  name: '',
-  image: null
-};
-
 export const CreateTemplateModal: React.FC<Props> = (props) => {
-  const { isOpen, currentImage, onClose, clearCurrentImage } = props;
+  const { isOpen, onClose } = props;
   const dispatch = useAppDispatch();
-  const { appId } = useParams<{ appId: string }>();
 
   const { t } = useTranslation();
+
+  const initialState: State = {
+    name: '',
+    description: '',
+    category: Templates.Category.STORIES
+  };
 
   const [isInvalid, setInvalid] = useState(false);
   const [buttonDisabled, setButtonDisabled] = useState(true);
   const [groupForm, setGroupForm] = useState(initialState);
+
+  const templateCategoriesMap = {
+    [Templates.Category.STORIES]: t('dashboard.sideMenu.stories'),
+    [Templates.Category.ONBOARDING]: t('dashboard.sideMenu.onboarding')
+  };
 
   useEffect(() => {
     if (groupForm.name.trim().length !== 0) {
@@ -45,7 +54,7 @@ export const CreateTemplateModal: React.FC<Props> = (props) => {
     } else {
       setButtonDisabled(true);
     }
-  }, [groupForm, currentImage]);
+  }, [groupForm]);
 
   const handleChangeName = ({ value }: { value: string }) => {
     if (value) {
@@ -56,21 +65,26 @@ export const CreateTemplateModal: React.FC<Props> = (props) => {
     setGroupForm({ ...groupForm, name: value });
   };
 
-  const handleCreateGroup = () => {
-    if (currentImage) {
-      dispatch(
-        fetchCreateOnboarding({
-          appId,
-          name: groupForm.name,
-          image: null,
-          startTime: DateTime.now().set({ hour: 0, minute: 0 }).toMillis().toString()
-        })
-      );
+  const handleChangeDesc = (value: string) => {
+    setGroupForm({ ...groupForm, description: value });
+  };
 
-      setGroupForm(initialState);
-      clearCurrentImage();
-      onClose();
+  const handleCreateTemplate = () => {
+    if (isInvalid) {
+      return;
     }
+
+    dispatch(
+      fetchCreateTemplate({
+        description: groupForm.description,
+        name: groupForm.name,
+        category: groupForm.category,
+        image: null
+      })
+    );
+
+    setGroupForm(initialState);
+    onClose();
   };
 
   return (
@@ -78,13 +92,6 @@ export const CreateTemplateModal: React.FC<Props> = (props) => {
       <FreshModal isOpen={isOpen} onClose={onClose}>
         <div className={b()}>
           <FreshModalTitle>{t('dashboard.modals.addNewTemplate.title')}</FreshModalTitle>
-          <div className={b('imageContainer')}>
-            <img
-              alt=""
-              className={b('image')}
-              src={`${process.env.REACT_APP_SITE_URL}/images/onboarding-active.svg`}
-            />
-          </div>
           <FormGroup>
             <FormLabel invalid={isInvalid} isBlack>
               {t('dashboard.modals.addNewTemplate.templateName')}
@@ -99,23 +106,49 @@ export const CreateTemplateModal: React.FC<Props> = (props) => {
             />
           </FormGroup>
           <FormGroup>
+            <FormLabel invalid={isInvalid} isBlack>
+              {t('dashboard.modals.addNewTemplate.templateType')}
+            </FormLabel>
+            <FreshDrop
+              control={
+                <FreshInput
+                  isDisabled
+                  rightIcon={IconSelectArrowFresh}
+                  type="text"
+                  value={templateCategoriesMap[groupForm.category]}
+                />
+              }
+            >
+              <div className={b('drop')}>
+                {Object.keys(templateCategoriesMap).map((key) => (
+                  <div
+                    className={b('dropItem')}
+                    key={key}
+                    onClick={() =>
+                      setGroupForm({ ...groupForm, category: key as Templates.Category })
+                    }
+                  >
+                    <span>{templateCategoriesMap[key as Templates.Category]}</span>
+                  </div>
+                ))}
+              </div>
+            </FreshDrop>
+          </FormGroup>
+          <FormGroup>
             <FormLabel isBlack>
               {t('dashboard.modals.addNewTemplate.templateDescription')}
             </FormLabel>
-            <FreshInput
-              fieldName="name"
-              invalid={isInvalid}
+            <FreshTextarea
               placeholder={t('dashboard.modals.addNewTemplate.templateDescriptionPlaceholder')}
-              type="text"
-              value={groupForm.name}
-              onChange={handleChangeName}
+              value={groupForm.description}
+              onChange={handleChangeDesc}
             />
           </FormGroup>
           <FreshButton
             className={b('btn')}
             disabled={buttonDisabled}
             text={t('dashboard.modals.addNewTemplate.addBtn')}
-            onClick={handleCreateGroup}
+            onClick={handleCreateTemplate}
           />
         </div>
       </FreshModal>

@@ -29,3 +29,8 @@ export const STORY_POSITION = {
 };
 export const COPY_WIDGET_DEVIATION = 50;
 export const ALPHABET = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+export const MOCK_STORY_STYLE = {
+  width: 234,
+  height: 416,
+  borderRadius: 12
+};

@@ -97,6 +97,7 @@ export const ChooseTemplatePage: React.FC<ChooseTemplatePageProps> = ({
         ) : (
           <StoriesTemplatesItemContainer
             choosenStoriesInit={choosenStories}
+            templateId={templateId}
             onBack={() => onSelectTemplate('')}
             onChoose={setChoosenStories}
           />

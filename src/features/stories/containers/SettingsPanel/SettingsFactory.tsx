@@ -22,9 +22,11 @@ import {
   QuizOpenAnswerWidgetSettings
 } from '@modules';
 import { RootState, useAppDispatch } from '@store';
-import { EditorMode, storiesSlice, StoryLogicTools } from '@features';
+import { EditorMode, GroupsType, StoryLogicTools } from '@features';
 import { WidgetsToImage } from '@features/stories/consts';
 import { WidgetPositionLimitsType, WidgetPositionType, WidgetsTypes } from '@storysdk/react';
+import { useParams } from 'react-router-dom';
+import { useCurrentStoriesSlice, useCurrentStoriesType } from '@features/stories/hooks';
 import { StoryGroupTools } from '../StoryGroupTools';
 import { StoryDesignTools } from '../StoryDesignTools';
 import SkeletonSettings from './SkeletonSettings';
@@ -255,15 +257,22 @@ const renderWidget = (
 
 export const SettingsFactory: React.FC = memo(() => {
   const dispatch = useAppDispatch();
+
+  const { type } = useParams<{
+    type: GroupsType;
+  }>();
+  const currentStoriesSlice = useCurrentStoriesSlice(type);
+  const currentStoriesType = useCurrentStoriesType(type);
+
   const selectedWidgetIds = useSelector(
-    (store: RootState) => store.stories.editor.selectedWidgetIds
+    (store: RootState) => store[currentStoriesType].editor.selectedWidgetIds
   );
-  const editorMode = useSelector((store: RootState) => store.stories.editor.editorMode);
+  const editorMode = useSelector((store: RootState) => store[currentStoriesType].editor.editorMode);
   const selectedLayersGroupId =
-    useSelector((store: RootState) => store.stories.editor.selectedLayersGroupId) ?? '';
+    useSelector((store: RootState) => store[currentStoriesType].editor.selectedLayersGroupId) ?? '';
 
   const selectedLayerGroup = useSelector(
-    (store: RootState) => store.stories.stories[selectedLayersGroupId]
+    (store: RootState) => store[currentStoriesType].stories[selectedLayersGroupId]
   );
   const selectedStory = selectedLayerGroup
     ? selectedLayerGroup.layers[selectedLayerGroup.activeLayerId]
@@ -271,9 +280,9 @@ export const SettingsFactory: React.FC = memo(() => {
 
   const storyWidgets = selectedStory?.widgets.filter((item) => item.id === selectedWidgetIds[0]);
   const selectedStoryWidget = storyWidgets?.length ? storyWidgets[0] : null;
-  const keepRatio = useSelector((store: RootState) => store.stories.editor.keepRatio);
+  const keepRatio = useSelector((store: RootState) => store[currentStoriesType].editor.keepRatio);
 
-  const status = useSelector((store: RootState) => store.stories.status);
+  const status = useSelector((store: RootState) => store[currentStoriesType].status);
 
   if (status === 'pending') {
     return <SkeletonSettings />;
@@ -293,7 +302,7 @@ export const SettingsFactory: React.FC = memo(() => {
 
   const handleChangeParams = (params: any, stopSaveImage?: boolean) => {
     dispatch(
-      storiesSlice.actions.updateStoryWidget({
+      currentStoriesSlice.actions.updateStoryWidget({
         widgetId: selectedStoryWidget.id,
         widget: {
           ...selectedStoryWidget,
@@ -309,7 +318,7 @@ export const SettingsFactory: React.FC = memo(() => {
 
   const handleChangePosition = (params: WidgetPositionType, stopSaveImage?: boolean) => {
     dispatch(
-      storiesSlice.actions.updateStoryWidget({
+      currentStoriesSlice.actions.updateStoryWidget({
         widgetId: selectedStoryWidget.id,
         widget: {
           ...selectedStoryWidget,
@@ -321,7 +330,7 @@ export const SettingsFactory: React.FC = memo(() => {
   };
 
   const handleKeepRationChange = (isKeeping: boolean) => {
-    dispatch(storiesSlice.actions.setKeepRatio(isKeeping));
+    dispatch(currentStoriesSlice.actions.setKeepRatio(isKeeping));
   };
 
   return (

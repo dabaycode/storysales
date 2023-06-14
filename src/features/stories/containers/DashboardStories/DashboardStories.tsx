@@ -13,8 +13,9 @@ import { useGroupPublish } from '@features/groups/hooks';
 import { GroupsType } from '@features/groups';
 import { StoryCardMessage, StoryPreview, StoryScheduleModal } from '@features/stories/components';
 import { nanoid } from 'nanoid';
+import { MOCK_STORY_STYLE } from '@features/consts';
 import { Icon } from '@components';
-import { getActiveStoriesFlatterArr } from '@utils';
+import { getActiveStoriesFlattenedArr } from '@utils';
 import AddStory from '../AddStory/AddStory';
 import {
   fetchCreateStory,
@@ -30,12 +31,6 @@ const b = block('DashboardStories');
 type PropsType = {
   type: GroupsType;
   isLoading?: boolean;
-};
-
-const MOCK_STYLE = {
-  width: 234,
-  height: 416,
-  borderRadius: 12
 };
 
 export const DashboardStories: React.FC<PropsType> = ({ isLoading, type }) => {
@@ -138,12 +133,12 @@ export const DashboardStories: React.FC<PropsType> = ({ isLoading, type }) => {
   if (isLoading) {
     return (
       <div className={b()}>
-        {Array.from(Array(4)).map((_, index) => (
+        {Array.from({ length: 4 }).map((_, index) => (
           <div className={b('storyItem')} key={`storyMock-${index}`}>
             <Skeleton
-              height={MOCK_STYLE.height}
-              style={{ borderRadius: MOCK_STYLE.borderRadius }}
-              width={MOCK_STYLE.width}
+              height={MOCK_STORY_STYLE.height}
+              style={{ borderRadius: MOCK_STORY_STYLE.borderRadius }}
+              width={MOCK_STORY_STYLE.width}
             />
           </div>
         ))}
@@ -164,7 +159,7 @@ export const DashboardStories: React.FC<PropsType> = ({ isLoading, type }) => {
       </div>
 
       {!!app.currentLocale &&
-        getActiveStoriesFlatterArr(stories)
+        getActiveStoriesFlattenedArr(stories)
           // @ts-ignore
           .filter((story) => story.storyData[app.currentLocale].status === filter)
           .sort((storyA, storyB) => (storyA.position < storyB.position ? -1 : 1))

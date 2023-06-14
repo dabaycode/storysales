@@ -7,6 +7,7 @@ import {
   checkWidgetSizeChange,
   getStoryObject,
   GroupPositionType,
+  GroupsType,
   sortByString,
   Story
 } from '@features';
@@ -14,12 +15,14 @@ import { OnSnap } from 'react-moveable';
 import { WidgetsToImage } from '@features/stories/consts';
 import { WidgetObjectType } from '@storysdk/react';
 import _ from 'lodash';
+import { useParams } from 'react-router-dom';
+import { useCurrentStoriesSlice, useCurrentStoriesType } from '@features/stories/hooks';
 import { useCardScale, useDebounce } from '@hooks';
 import StoryObjectComponent from '../WidgetFactory/WidgetFactory';
-import { storiesSlice } from '../../storiesSlice';
 import { StoryEditorMoveable } from './_components/StoryEditorMoveable';
-import './StoryEditorInner.scss';
 import { WidgetContextMenu } from './_components/WidgetContextMenu';
+
+import './StoryEditorInner.scss';
 
 const b = block('StoryEditorInner');
 
@@ -59,11 +62,19 @@ const StoryEditorInner: React.FC<StoryEditorProps> = ({
 }) => {
   const dispatch = useAppDispatch();
 
+  const { type } = useParams<{
+    type: GroupsType;
+  }>();
+  const currentStoriesSlice = useCurrentStoriesSlice(type);
+  const currentStoriesType = useCurrentStoriesType(type);
+
   const selectedWidgetIds = useSelector(
-    ({ stories }: RootState) => stories.editor.selectedWidgetIds
+    (state: RootState) => state[currentStoriesType].editor.selectedWidgetIds
   );
-  const keepRatio = useSelector(({ stories }: RootState) => stories.editor.keepRatio);
-  const widgetsGroupPosition = useSelector(({ stories }: RootState) => stories.editor.group);
+  const keepRatio = useSelector((state: RootState) => state[currentStoriesType].editor.keepRatio);
+  const widgetsGroupPosition = useSelector(
+    (state: RootState) => state[currentStoriesType].editor.group
+  );
   const [hoveredWidgetId, setHoveredWidgetId] = useState<string | null>(null);
   const [storyState, setStoryState] = useState<StoryStateType>(story);
   const [groupState, setGroupState] = useState<GroupPositionType | null>(null);
@@ -133,7 +144,7 @@ const StoryEditorInner: React.FC<StoryEditorProps> = ({
 
         if (prevWidget && !_.isEqual(widget, prevWidget)) {
           dispatch(
-            storiesSlice.actions.updateStoryWidget({
+            currentStoriesSlice.actions.updateStoryWidget({
               widgetId: widget.id,
               widget,
               needToSaveImage:
@@ -145,17 +156,17 @@ const StoryEditorInner: React.FC<StoryEditorProps> = ({
       });
     } else if (storyChanged.isOrderChanged) {
       delete storyChanged.isOrderChanged;
-      dispatch(storiesSlice.actions.updateStory(storyChanged));
+      dispatch(currentStoriesSlice.actions.updateStory(storyChanged));
     }
   }, [storyChanged, isChanged]);
 
   useEffect(() => {
-    dispatch(storiesSlice.actions.setSelectedGroup(groupChanged));
+    dispatch(currentStoriesSlice.actions.setSelectedGroup(groupChanged));
   }, [groupChanged]);
 
   useEffect(() => {
     if (isShiftPressed !== undefined) {
-      dispatch(storiesSlice.actions.setKeepRatio(isShiftPressed));
+      dispatch(currentStoriesSlice.actions.setKeepRatio(isShiftPressed));
     }
   }, [isShiftPressed]);
 
@@ -166,7 +177,7 @@ const StoryEditorInner: React.FC<StoryEditorProps> = ({
     );
 
     if (!widgetsInGroup || widgetsInGroup.length < 2) {
-      dispatch(storiesSlice.actions.setSelectedGroup(null));
+      dispatch(currentStoriesSlice.actions.setSelectedGroup(null));
       return;
     }
 
@@ -226,14 +237,14 @@ const StoryEditorInner: React.FC<StoryEditorProps> = ({
     if (storyObject) {
       onLayerMoving(true);
       if (isShiftPressed) {
-        dispatch(storiesSlice.actions.addSelectedStoryWidgetId(storyObject.id));
+        dispatch(currentStoriesSlice.actions.addSelectedStoryWidgetId(storyObject.id));
       } else {
-        dispatch(storiesSlice.actions.setSelectedStoryWidgetIds([storyObject.id]));
+        dispatch(currentStoriesSlice.actions.setSelectedStoryWidgetIds([storyObject.id]));
       }
     } else if (e.target?.className.includes('moveable-area')) {
       onLayerMoving(true);
     } else {
-      dispatch(storiesSlice.actions.setSelectedStoryWidgetIds([]));
+      dispatch(currentStoriesSlice.actions.setSelectedStoryWidgetIds([]));
     }
 
     if (e.target !== contextMenuRef.current) {

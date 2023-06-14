@@ -1,5 +1,5 @@
 import { BorderType } from '@storysdk/react';
-import { BackgroundType } from '../../ColorPicker';
+import { BackgroundType } from '../_components';
 
 export type ShapeWidgetParamsType = {
   fillColor: BackgroundType;

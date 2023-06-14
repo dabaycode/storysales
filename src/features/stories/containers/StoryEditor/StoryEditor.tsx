@@ -8,10 +8,12 @@ import {
   CARD_WIDTH_INIT,
   getReducedValue,
   GroupsType,
-  storiesSlice,
   Story,
-  StorySize
+  StorySize,
+  Templates
 } from '@features';
+import { useParams } from 'react-router-dom';
+import { useCurrentStoriesSlice } from '@features/stories/hooks';
 import { useCardSize } from '@hooks';
 import StoryEditorInner from '../StoryEditorInner/StoryEditorInner';
 import { StoryEditorBackground, StoryEditorSelect, StorySizeToogle } from './_components';
@@ -33,6 +35,7 @@ interface StoryEditorProps {
   isHidden: boolean;
   storiesSize: StorySize;
   groupType: GroupsType;
+  templateCategory?: Templates.Category;
   isSelected?: boolean;
   isReadOnly?: boolean;
   isNoSelectable?: boolean;
@@ -64,17 +67,26 @@ export const StoryEditor: React.FC<StoryEditorProps> = ({
   isSelected,
   editorSize,
   isReadOnly,
+  templateCategory,
   isNoSelectable,
   onToggleStory,
   onStoriesSizeChange
 }) => {
   const storyEditorRef = useRef<HTMLDivElement>(null);
 
+  const { type } = useParams<{
+    type: GroupsType;
+  }>();
+  const currentStoriesSlice = useCurrentStoriesSlice(type);
+
+  const isOnboarding =
+    groupType === GroupsType.ONBOARDING || templateCategory === Templates.Category.ONBOARDING;
+
   const dispatch = useAppDispatch();
   const [isLayerMoving, setIsLayerMoving] = useState(false);
 
   const handleSelectChange = (ids: string[]) => {
-    dispatch(storiesSlice.actions.setSelectedStoryWidgetIds(ids));
+    dispatch(currentStoriesSlice.actions.setSelectedStoryWidgetIds(ids));
   };
 
   const hiddenBorderRadius = getReducedValue(INIT_BORDER_RADIUS * cardWeight, CARD_WIDTH_INIT);
@@ -90,13 +102,12 @@ export const StoryEditor: React.FC<StoryEditorProps> = ({
     if (
       isReadOnly &&
       !isSelected &&
-      (groupType === GroupsType.ONBOARDING ||
-        (groupType === GroupsType.GROUP && !story.background.isFilled))
+      (isOnboarding || (!isOnboarding && !story.background.isFilled))
     ) {
       return cardTop;
     }
 
-    if (isReadOnly && !isSelected && groupType === GroupsType.GROUP) {
+    if (isReadOnly && !isSelected && !isOnboarding) {
       return backgroundTop;
     }
 
@@ -110,14 +121,16 @@ export const StoryEditor: React.FC<StoryEditorProps> = ({
         style={{
           width: isReadOnly && !isSelected ? cardWeight : editorSize.width,
           height:
-            isReadOnly && !isSelected && groupType === GroupsType.GROUP && story.background.isFilled
+            isReadOnly && !isSelected && !isOnboarding && story.background.isFilled
               ? backgroundSize.height
               : 'auto',
           cursor: isReadOnly && !isNoSelectable ? 'pointer' : undefined
         }}
         onClick={isReadOnly && !isNoSelectable ? onToggleStory : undefined}
       >
-        {!isReadOnly && <StorySizeToogle size={storiesSize} onChange={onStoriesSizeChange} />}
+        {!isReadOnly && isOnboarding && (
+          <StorySizeToogle size={storiesSize} onChange={onStoriesSizeChange} />
+        )}
 
         <StoryEditorBackground
           borderRadius={isReadOnly ? PREVIEW_BORDER_RADIUS : undefined}
@@ -125,8 +138,8 @@ export const StoryEditor: React.FC<StoryEditorProps> = ({
           cardTop={cardTop}
           cardWeight={cardWeight}
           isCentered={!isReadOnly || isSelected}
-          isFilled={story.background.isFilled && groupType === GroupsType.GROUP}
-          isSafeZones={groupType === GroupsType.GROUP && !isReadOnly}
+          isFilled={story.background.isFilled && !isOnboarding}
+          isSafeZones={!isOnboarding && !isReadOnly}
           selectedStory={story}
           showBounds={showBounds}
         />
@@ -170,13 +183,13 @@ export const StoryEditor: React.FC<StoryEditorProps> = ({
               editorRef={storyEditorRef}
               isAltPressed={isAltPressed}
               isHidden={isHidden}
-              isLarge={storiesSize === StorySize.LARGE && groupType === GroupsType.ONBOARDING}
+              isLarge={storiesSize === StorySize.LARGE && isOnboarding}
               isLayerMoving={isLayerMoving}
               isReadOnly={isReadOnly}
               isShiftPressed={isShiftPressed}
-              isShouldShowBorder={groupType === GroupsType.GROUP}
+              isShouldShowBorder={!isOnboarding}
               story={story}
-              onBoundsChange={groupType === GroupsType.GROUP ? setShowBounds : undefined}
+              onBoundsChange={!isOnboarding ? setShowBounds : undefined}
               onLayerMoving={setIsLayerMoving}
             />
           </ErrorBoundary>
@@ -186,7 +199,7 @@ export const StoryEditor: React.FC<StoryEditorProps> = ({
       {!isAltPressed && !isHidden && !isLayerMoving && !isReadOnly && storyEditorRef.current && (
         <StoryEditorSelect
           container={storyEditorRef.current}
-          isLarge={storiesSize === StorySize.LARGE && groupType === GroupsType.ONBOARDING}
+          isLarge={storiesSize === StorySize.LARGE && isOnboarding}
           selectable=".StoryObjectComponent"
           selectedStory={story}
           onChange={handleSelectChange}

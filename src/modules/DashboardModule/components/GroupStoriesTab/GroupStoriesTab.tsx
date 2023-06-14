@@ -19,7 +19,7 @@ interface StoriesTabType {
 
 export const GroupStoriesTab: React.FC<StoriesTabType> = ({ type }) => {
   const { appId, groupId } = useParams<{ appId: string; groupId: string }>();
-  useFetchStories(appId, groupId);
+  useFetchStories({ type, appId, groupId });
 
   const groupsList = useSelector((store: RootState) => store.groups);
   const storiesStatus = useSelector((store: RootState) => store.stories.status);

@@ -1,49 +1,34 @@
 import React, { useEffect } from 'react';
 import block from 'bem-cn';
 import { useHistory, useParams } from 'react-router-dom';
-import { GroupsLine, StoriesTemplatesItemContainer, fetchGroups, groupsSlice } from '@features';
-import { useTranslation } from 'react-i18next';
-import { useSelector } from 'react-redux';
-import { RootState, useAppDispatch } from '@store';
+import { StoriesTemplatesItemContainer, Templates, useFetchTemplates } from '@features';
 import { StoriesTemplatesCatalogContainer } from '@features/storyTemplates/containers/StoriesTemplatesCatalogContainer';
 import './StoryTemplatesRoute.scss';
 
 const b = block('StoryTemplatesRoute');
 
 export const StoryTemplatesRoute: React.FC = () => {
-  const { appId, tab, templateId } = useParams<{
-    appId?: string;
-    tab?: 'stories' | 'onboarding';
+  const { category, templateId } = useParams<{
+    category: Templates.Category;
     templateId?: string;
   }>();
-  const groupsList = useSelector((store: RootState) => store.groups);
-  const dispatch = useAppDispatch();
+
   const history = useHistory();
 
-  const { t } = useTranslation();
-
   useEffect(() => {
-    if (!tab) {
+    if (!category) {
       history.push(`/dashboard/templates/stories`);
     }
-  }, [history, tab]);
+  }, [history, category]);
 
-  const handleGroupsLoad = (id: string) => {
-    dispatch(fetchGroups({ appId: id }));
-  };
-
-  const handleGroupSelect = (id: string) => {
-    history.push(`/dashboard/${appId}/stories/${id}`);
-
-    dispatch(groupsSlice.actions.select(id));
-  };
+  useFetchTemplates(category);
 
   return (
     <div className={b()}>
       {!templateId ? (
-        <StoriesTemplatesCatalogContainer tab={tab} />
+        <StoriesTemplatesCatalogContainer category={category} />
       ) : (
-        <StoriesTemplatesItemContainer />
+        <StoriesTemplatesItemContainer templateId={templateId} />
       )}
     </div>
   );

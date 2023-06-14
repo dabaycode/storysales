@@ -9,24 +9,37 @@ import {
   SettingsAlign,
   SettingsInput
 } from '@features/stories/editorSettings/components';
-import { getAlignHorizontalWidgets, getAlignVerticalWidgets, storiesSlice } from '@features';
+import {
+  GroupsType,
+  getAlignHorizontalWidgets,
+  getAlignVerticalWidgets,
+  storiesSlice
+} from '@features';
+import { useParams } from 'react-router-dom';
+import { useCurrentStoriesSlice, useCurrentStoriesType } from '@features/stories/hooks';
 
 export const StoryGroupTools: React.FC = () => {
   const dispatch = useAppDispatch();
 
+  const { type } = useParams<{
+    type: GroupsType;
+  }>();
+  const currentStoriesSlice = useCurrentStoriesSlice(type);
+  const currentStoriesType = useCurrentStoriesType(type);
+
   const selectedLayersGroupId =
-    useSelector((store: RootState) => store.stories.editor.selectedLayersGroupId) ?? '';
+    useSelector((store: RootState) => store[currentStoriesType].editor.selectedLayersGroupId) ?? '';
   const selectedStory = useSelector(
     (store: RootState) =>
-      store.stories.stories[selectedLayersGroupId].layers[
-      store.stories.stories[selectedLayersGroupId].activeLayerId
+      store[currentStoriesType].stories[selectedLayersGroupId].layers[
+      store[currentStoriesType].stories[selectedLayersGroupId].activeLayerId
       ]
   );
 
   const selectedWidgetIds = useSelector(
-    (store: RootState) => store.stories.editor.selectedWidgetIds
+    (store: RootState) => store[currentStoriesType].editor.selectedWidgetIds
   );
-  const groupPosition = useSelector((store: RootState) => store.stories.editor.group);
+  const groupPosition = useSelector((store: RootState) => store[currentStoriesType].editor.group);
 
   const { t } = useTranslation();
 
@@ -37,7 +50,7 @@ export const StoryGroupTools: React.FC = () => {
       const newWidgets = getAlignHorizontalWidgets(params.horizontal, widgets, groupPosition);
 
       newWidgets.forEach((widget) => {
-        dispatch(storiesSlice.actions.updateStoryWidget({ widgetId: widget.id, widget }));
+        dispatch(currentStoriesSlice.actions.updateStoryWidget({ widgetId: widget.id, widget }));
       });
 
       dispatch(storiesSlice.actions.setSelectedGroupAlign(params.horizontal));
@@ -45,10 +58,10 @@ export const StoryGroupTools: React.FC = () => {
       const newWidgets = getAlignVerticalWidgets(params.vertical, widgets, groupPosition);
 
       newWidgets.forEach((widget) => {
-        dispatch(storiesSlice.actions.updateStoryWidget({ widgetId: widget.id, widget }));
+        dispatch(currentStoriesSlice.actions.updateStoryWidget({ widgetId: widget.id, widget }));
       });
 
-      dispatch(storiesSlice.actions.setSelectedGroupAlign(params.vertical));
+      dispatch(currentStoriesSlice.actions.setSelectedGroupAlign(params.vertical));
     }
   };
 

@@ -1,18 +1,25 @@
 import { createAsyncThunk, createSlice, PayloadAction } from '@reduxjs/toolkit';
 import { API } from '@services';
-import { GroupsType, informSlice, StoriesGroup } from '@features';
+import {
+  GroupsType,
+  informSlice,
+  StoriesGroup,
+  StoriesTemplateBase,
+  StorySize,
+  Templates
+} from '@features';
 import i18n from '../../i18n/i18n';
 
 interface State {
-  templates: StoriesGroup[];
-  current: StoriesGroup['id'] | null;
+  templates: StoriesTemplateBase[];
   status: string;
+  current: string | null;
 }
 
 const initialState: State = {
   templates: [],
-  current: null,
-  status: 'idle'
+  status: 'idle',
+  current: null
 };
 
 export const templatesSlice = createSlice({
@@ -20,27 +27,16 @@ export const templatesSlice = createSlice({
   initialState,
   reducers: {
     reset: () => initialState,
-    init: (state, action: PayloadAction<{ templates: StoriesGroup[] }>) => {
+    init: (state, action: PayloadAction<{ templates: StoriesTemplateBase[] }>) => {
       state.templates = action.payload.templates;
-      const newCurrent = action.payload.templates.find((template) => template.id === state.current);
-
-      if (newCurrent) {
-        state.current = newCurrent.id;
-      } else {
-        state.current = action.payload.templates.length ? action.payload.templates[0].id : null;
-      }
 
       state.status = 'loaded';
     },
     setStatus: (state, action: PayloadAction<string>) => {
       state.status = action.payload;
     },
-    create: (state, action: PayloadAction<StoriesGroup>) => {
+    create: (state, action: PayloadAction<StoriesTemplateBase>) => {
       state.templates.push(action.payload);
-
-      if (state.templates.length === 1) {
-        state.current = action.payload.id;
-      }
     },
     select: (state, action: PayloadAction<string>) => {
       state.current = action.payload;
@@ -49,7 +45,7 @@ export const templatesSlice = createSlice({
       const findIndex = state.templates.findIndex(({ id }) => id === action.payload);
       state.templates.splice(findIndex, 1);
     },
-    update: (state, action: PayloadAction<StoriesGroup>) => {
+    update: (state, action: PayloadAction<StoriesTemplateBase>) => {
       state.templates = state.templates.map((template) =>
         template.id === action.payload.id ? action.payload : template
       );
@@ -60,7 +56,12 @@ export const templatesSlice = createSlice({
 export const fetchCreateTemplate = createAsyncThunk(
   'templates/fetchCreateTemplate',
   async (
-    params: { name: string; image: Blob | null; appId: string; startTime: string },
+    params: {
+      name: string;
+      image?: Blob | null;
+      description: string;
+      category: Templates.Category;
+    },
     { dispatch, getState }
   ) => {
     const state = getState() as any;
@@ -79,15 +80,21 @@ export const fetchCreateTemplate = createAsyncThunk(
       }
     }
 
-    const { data } = await API.groups.create({
-      appId: params.appId,
+    const reqParams = {
+      description: params.description,
       image: imageUrl,
-      type: GroupsType.TEMPLATE,
       fileId,
+      category: params.category,
+      type: GroupsType.TEMPLATE,
       name: params.name,
-      startTime: params.startTime,
-      languages: languages.map((item: any) => item.shortName)
-    });
+      languages: languages.map((item: any) => item.shortName),
+      settings: {
+        storiesSize:
+          params.category === Templates.Category.ONBOARDING ? StorySize.LARGE : StorySize.SMALL
+      }
+    };
+
+    const { data } = await API.templates.create(reqParams);
 
     if (data.data && !data.error) {
       dispatch(
@@ -95,13 +102,14 @@ export const fetchCreateTemplate = createAsyncThunk(
           id: data.data.id,
           title: data.data.title[currentLocale],
           image: data.data.image_url[currentLocale],
+          description: data.data.description[currentLocale],
           fileId: data.data.file_id,
-          startDate: data.data.start_time,
-          endDate: data.data.end_time,
           type: data.data.type,
           settings: data.data.settings,
+          category: data.data.category,
           active: false,
-          groupData: {
+          stories: [],
+          templateData: {
             title: data.data.title,
             image: data.data.image
           }
@@ -147,7 +155,7 @@ export const fetchChangeTemplatePublishStatus = createAsyncThunk(
     if (currentGroup) {
       const reqParams = { ...currentGroup, active: params.active };
 
-      reqParams.type = GroupsType.TEMPLATE;
+      reqParams.type = GroupsType.GROUP;
       reqParams.title = currentGroup.groupData.title;
       reqParams.image = currentGroup.groupData.image;
       reqParams.groupId = currentGroup.id;
@@ -163,15 +171,16 @@ export const fetchChangeTemplatePublishStatus = createAsyncThunk(
             id: data.data.id,
             title: data.data.title[currentLocale],
             image: data.data.image_url[currentLocale],
-            startDate: data.data.start_time,
-            endDate: data.data.end_time,
             active: data.data.active,
+            category: data.data.category,
             type: data.data.type,
             settings: data.data.settings,
-            groupData: {
+            templateData: {
               title: data.data.title,
               image: data.data.image_url
-            }
+            },
+            description: data.data.description,
+            stories: []
           })
         );
       } else {
@@ -190,9 +199,10 @@ export const fetchUpdateTemplate = createAsyncThunk(
   'templates/fetchUpdateTemplate',
   async (params: any, { dispatch, getState }) => {
     const state = getState() as any;
+
     const currentLocale = state.appManager.currentLocale;
-    const currentGroup = state.groups.groups.find(
-      (item: StoriesGroup) => item.id === params.groupId
+    const currentGroup = state.templates.templates.find(
+      (item: StoriesTemplateBase) => item.id === params.templateId
     );
 
     let storageData;
@@ -208,18 +218,22 @@ export const fetchUpdateTemplate = createAsyncThunk(
       const reqParams = { ...params };
       let image = null;
 
-      reqParams.title = { ...currentGroup.groupData.title, [currentLocale]: params.title };
+      reqParams.title = { ...currentGroup.templateData.title, [currentLocale]: params.title };
+      reqParams.description = {
+        ...currentGroup.templateData.description,
+        [currentLocale]: params.description
+      };
 
       if (storageData && storageData.data) {
         image = storageData.data.data.file_url;
-        reqParams.image = { ...currentGroup.groupData.image, [currentLocale]: image };
+        reqParams.image = { ...currentGroup.templateData.image, [currentLocale]: image };
       } else {
-        reqParams.image = currentGroup.groupData.image;
+        reqParams.image = currentGroup.templateData.image;
       }
 
       reqParams.type = GroupsType.TEMPLATE;
 
-      const { data } = await API.groups.update(reqParams);
+      const { data } = await API.templates.update(reqParams);
 
       if (data.data && !data.error) {
         dispatch(
@@ -227,15 +241,16 @@ export const fetchUpdateTemplate = createAsyncThunk(
             id: data.data.id,
             title: data.data.title[currentLocale],
             image: data.data.image_url[currentLocale],
-            startDate: data.data.start_time,
-            endDate: data.data.end_time,
             active: data.data.active,
             type: data.data.type,
+            category: data.data.category,
             settings: data.data.settings,
-            groupData: {
+            templateData: {
               title: data.data.title,
               image: data.data.image_url
-            }
+            },
+            description: data.data.description,
+            stories: []
           })
         );
         if (!params.noNotification) {
@@ -260,35 +275,36 @@ export const fetchUpdateTemplate = createAsyncThunk(
 
 export const fetchTemplates = createAsyncThunk(
   'templates/fetchTemplates',
-  async (params: { appId: string }, { dispatch, getState }) => {
+  async (params: { category: Templates.Category }, { dispatch, getState }) => {
     dispatch(templatesSlice.actions.setStatus('pending'));
 
     const state = getState() as any;
     const currentLocale = state.appManager.currentLocale;
 
-    const { data } = await API.groups.getList(params);
+    const { data } = await API.templates.getList();
 
     if (data.data && !data.error) {
-      const groups = data.data
-        .filter((item: any) => item.type === GroupsType.TEMPLATE)
-        .map((group: any) => ({
-          id: group.id,
-          title: group.title[currentLocale],
-          image: group.image_url[currentLocale],
-          active: group.active,
-          startDate: group.start_time,
-          endDate: group.end_time,
-          type: GroupsType.TEMPLATE,
-          settings: group.settings,
-          groupData: {
-            title: group.title,
-            image: group.image_url
+      const templates = data.data
+        .filter((currentTemplate: any) => currentTemplate.category === params.category)
+        .map((currentTemplate: any) => ({
+          id: currentTemplate.id,
+          title: currentTemplate.title[currentLocale],
+          image: currentTemplate.image_url[currentLocale],
+          description: currentTemplate.description[currentLocale],
+          active: currentTemplate.active,
+          type: currentTemplate.type,
+          settings: currentTemplate.settings,
+          category: currentTemplate.category,
+          stories: [],
+          templateData: {
+            title: currentTemplate.title,
+            image: currentTemplate.image_url
           }
         }));
 
       dispatch(
         templatesSlice.actions.init({
-          templates: groups
+          templates
         })
       );
     }
