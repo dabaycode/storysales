@@ -5,15 +5,9 @@ import {
   informSlice,
   COPY_WIDGET_DEVIATION,
   makeNewWidgetFromExist,
-  storyStatisticDataAdapter
+  convertStoryFromRaw
 } from '@features';
-import {
-  BackgroundType,
-  getHtmlTextLayout,
-  getHtmlWidgetLayout,
-  getWidgetImageParts,
-  getAdaptedTextParams
-} from '@modules';
+import { BackgroundType } from '@modules';
 import { RootState } from '@store';
 import { nanoid } from 'nanoid';
 import { WidgetObjectType, WidgetsTypes } from '@storysdk/react';
@@ -32,7 +26,6 @@ import {
   EditorMode,
   StoryLayers,
   LayerData,
-  WidgetElemetsSizes,
   ScheduleTimeType
 } from '../stories/types';
 
@@ -722,26 +715,6 @@ export const templateStoriesSlice = createSlice({
   }
 });
 
-const convertFromRaw = (raw: any, currentLocale: string, type: Story['type']): Story => ({
-  id: raw.id,
-  createdAt: raw.created_at,
-  statistic: storyStatisticDataAdapter(raw.statistic),
-  widgets: raw.story_data[currentLocale]?.widgets
-    ? [...raw.story_data[currentLocale].widgets].map((widget) => ({
-        ...widget,
-        id: widget.id ?? `W${nanoid()}`
-      }))
-    : [],
-  background: raw.story_data[currentLocale]?.background || {
-    type: 'color',
-    value: '#ffffff'
-  },
-  type,
-  position: raw.position,
-  storyData: raw.story_data,
-  layerData: raw.layer_data
-});
-
 export const fetchGetTemplateStories = createAsyncThunk(
   'templateStories/fetchGetStories',
   async (params: { templateId: string }, { dispatch, getState }) => {
@@ -755,7 +728,7 @@ export const fetchGetTemplateStories = createAsyncThunk(
     const { data, error } = stories.data;
 
     if (data && !error) {
-      const rawStories = data.map((item: any) => convertFromRaw(item, currentLocale, 'exist'));
+      const rawStories = data.map((item: any) => convertStoryFromRaw(item, currentLocale, 'exist'));
       const storiesByLayers = getStoriesByLayers(rawStories);
       dispatch(templateStoriesSlice.actions.initStories(storiesByLayers));
     }
@@ -1011,7 +984,7 @@ export const fetchCreateTemplateStory = createAsyncThunk(
     ).data;
 
     if (data && !error) {
-      const story = convertFromRaw(data, currentLocale, 'new');
+      const story = convertStoryFromRaw(data, currentLocale, 'new');
       dispatch(templateStoriesSlice.actions.addStory(story));
       if (params.isEditor) {
         dispatch(
@@ -1091,7 +1064,9 @@ export const fetchRemoveTemplateLayersGroup = createAsyncThunk(
     { dispatch, getState }
   ) => {
     const state = getState() as any;
-    const layers = Object.values(state.stories.stories[params.layersGroupId].layers) as Story[];
+    const layers = Object.values(
+      state.templateStories.stories[params.layersGroupId].layers
+    ) as Story[];
     const removedStories = layers.map((layer) => layer.id);
     let isRemoved = false;
 

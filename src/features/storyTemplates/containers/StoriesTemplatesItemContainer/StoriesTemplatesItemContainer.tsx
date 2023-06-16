@@ -167,15 +167,17 @@ export const StoriesTemplatesItemContainer: React.FC<StoriesTemplatesItemContain
             </>
           ) : (
             <>
-              {currentStories.length > 0 ? (
+              {currentStories.length > 0 && currentTemplate ? (
                 currentStories.map((story) => (
                   <StoryChoosePreview
                     handleChoose={chooseStory}
                     isChoosen={
                       !!choosenStories.find((currentStory) => currentStory.id === story.id)
                     }
-                    story={story as Story}
-                    template={currentTemplate as any}
+                    key={`story-card-preview-${story.id}`}
+                    stories={currentStories}
+                    story={story}
+                    template={currentTemplate}
                   />
                 ))
               ) : (

@@ -49,6 +49,11 @@
     transition: 0.2s ease all;
     padding: 0 24px;
 
+    &_disabled {
+      cursor: auto;
+      pointer-events: none;
+    }
+
     &_active {
       color: map-get($fresh-theme-colors, 'black');
 

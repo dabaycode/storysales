@@ -163,7 +163,7 @@ export const API = {
         category: params.category,
         description: {} as { [index: string]: string },
         image_url: {} as { [index: string]: string },
-        active: true,
+        active: false,
         settings: params.settings ?? {}
       };
 
@@ -204,6 +204,12 @@ export const API = {
       return axios({
         method: 'get',
         url: '/group_templates'
+      });
+    },
+    remove(params: { templateId: string }) {
+      return axios({
+        method: 'delete',
+        url: `/group_templates/${params.templateId}`
       });
     }
   },

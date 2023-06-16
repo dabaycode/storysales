@@ -261,6 +261,7 @@ export const SettingsFactory: React.FC = memo(() => {
   const { type } = useParams<{
     type: GroupsType;
   }>();
+
   const currentStoriesSlice = useCurrentStoriesSlice(type);
   const currentStoriesType = useCurrentStoriesType(type);
 

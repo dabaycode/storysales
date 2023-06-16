@@ -13,6 +13,7 @@ import './StoryChoosePreview.scss';
 interface StoryChoosePreviewProps {
   template: StoriesTemplateBase;
   story: Story;
+  stories: Story[];
   handleChoose: (story: Story) => void;
   isChoosen?: boolean;
 }
@@ -24,6 +25,7 @@ const CARD_WIDTH = 174;
 export const StoryChoosePreview: React.FC<StoryChoosePreviewProps> = ({
   story,
   template,
+  stories,
   handleChoose,
   isChoosen
 }) => {
@@ -74,7 +76,7 @@ export const StoryChoosePreview: React.FC<StoryChoosePreviewProps> = ({
           title: template.title,
           type: GroupType.GROUP,
           settings: {},
-          stories: template.stories
+          stories: stories
             .sort((storyA, storyB) => storyA.position - storyB.position)
             .map((item) => ({
               ...item,

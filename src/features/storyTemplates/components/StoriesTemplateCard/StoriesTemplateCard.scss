@@ -73,4 +73,11 @@
   &__btnIcon {
     stroke: #ffffff;
   }
+
+  &__actionsContainer {
+    margin-top: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
 }

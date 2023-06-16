@@ -1,13 +1,14 @@
 import { createAsyncThunk, createSlice, PayloadAction } from '@reduxjs/toolkit';
 import { API } from '@services';
 import {
+  convertStoryFromRaw,
   GroupsType,
   informSlice,
-  StoriesGroup,
   StoriesTemplateBase,
   StorySize,
   Templates
 } from '@features';
+import { asyncForEach, getActiveStoriesFlattenedArr, getStoriesByLayers } from '@utils';
 import i18n from '../../i18n/i18n';
 
 interface State {
@@ -111,7 +112,8 @@ export const fetchCreateTemplate = createAsyncThunk(
           stories: [],
           templateData: {
             title: data.data.title,
-            image: data.data.image
+            image: data.data.image,
+            description: data.data.description
           }
         })
       );
@@ -121,11 +123,11 @@ export const fetchCreateTemplate = createAsyncThunk(
 
 export const fetchDeleteTemplate = createAsyncThunk(
   'templates/fetchDeleteTemplate',
-  async (params: { groupId: string; appId: string }, { dispatch }) => {
-    const { data } = await API.groups.remove(params);
+  async (params: { templateId: string }, { dispatch }) => {
+    const { data } = await API.templates.remove(params);
 
     if (data.data && !data.error) {
-      dispatch(templatesSlice.actions.remove(params.groupId));
+      dispatch(templatesSlice.actions.remove(params.templateId));
       dispatch(
         informSlice.actions.addMessage({
           type: 'success',
@@ -145,42 +147,41 @@ export const fetchDeleteTemplate = createAsyncThunk(
 
 export const fetchChangeTemplatePublishStatus = createAsyncThunk(
   'templates/fetchChangeTemplatePublishStatus',
-  async (params: { groupId: string; appId: string; active: boolean }, { dispatch, getState }) => {
+  async (params: { templateId: string; active: boolean }, { dispatch, getState }) => {
     const state = getState() as any;
     const currentLocale = state.appManager.currentLocale;
-    const currentGroup = state.groups.groups.find(
-      (item: StoriesGroup) => item.id === params.groupId
+    const currentGroup = state.templates.templates.find(
+      (item: StoriesTemplateBase) => item.id === params.templateId
     );
 
     if (currentGroup) {
       const reqParams = { ...currentGroup, active: params.active };
 
-      reqParams.type = GroupsType.GROUP;
-      reqParams.title = currentGroup.groupData.title;
-      reqParams.image = currentGroup.groupData.image;
-      reqParams.groupId = currentGroup.id;
-      reqParams.startTime = currentGroup.startDate;
-      reqParams.endTime = currentGroup.endDate;
-      reqParams.appId = params.appId;
+      reqParams.type = GroupsType.TEMPLATE;
+      reqParams.title = currentGroup.templateData.title;
+      reqParams.description = currentGroup.templateData.description;
+      reqParams.image = currentGroup.templateData.image;
+      reqParams.templateId = currentGroup.id;
 
-      const { data } = await API.groups.update(reqParams);
+      const { data } = await API.templates.update(reqParams);
 
       if (data.data && !data.error) {
         dispatch(
           templatesSlice.actions.update({
             id: data.data.id,
             title: data.data.title[currentLocale],
-            image: data.data.image_url[currentLocale],
+            image: data.data.image_url?.[currentLocale],
             active: data.data.active,
             category: data.data.category,
             type: data.data.type,
             settings: data.data.settings,
             templateData: {
               title: data.data.title,
-              image: data.data.image_url
+              image: data.data.image_url,
+              description: data.data.description
             },
-            description: data.data.description,
-            stories: []
+            description: data.data.description?.[currentLocale],
+            stories: currentGroup.stories
           })
         );
       } else {
@@ -240,17 +241,18 @@ export const fetchUpdateTemplate = createAsyncThunk(
           templatesSlice.actions.update({
             id: data.data.id,
             title: data.data.title[currentLocale],
-            image: data.data.image_url[currentLocale],
+            image: data.data.image_url?.[currentLocale],
             active: data.data.active,
             type: data.data.type,
             category: data.data.category,
             settings: data.data.settings,
             templateData: {
               title: data.data.title,
-              image: data.data.image_url
+              image: data.data.image_url,
+              description: data.data.description
             },
-            description: data.data.description,
-            stories: []
+            description: data.data.description?.[currentLocale],
+            stories: currentGroup.stories
           })
         );
         if (!params.noNotification) {
@@ -275,7 +277,10 @@ export const fetchUpdateTemplate = createAsyncThunk(
 
 export const fetchTemplates = createAsyncThunk(
   'templates/fetchTemplates',
-  async (params: { category: Templates.Category }, { dispatch, getState }) => {
+  async (
+    params: { category: Templates.Category; isWithStories?: boolean; isOnlyActive?: boolean },
+    { dispatch, getState }
+  ) => {
     dispatch(templatesSlice.actions.setStatus('pending'));
 
     const state = getState() as any;
@@ -284,27 +289,68 @@ export const fetchTemplates = createAsyncThunk(
     const { data } = await API.templates.getList();
 
     if (data.data && !data.error) {
-      const templates = data.data
-        .filter((currentTemplate: any) => currentTemplate.category === params.category)
-        .map((currentTemplate: any) => ({
-          id: currentTemplate.id,
-          title: currentTemplate.title[currentLocale],
-          image: currentTemplate.image_url[currentLocale],
-          description: currentTemplate.description[currentLocale],
-          active: currentTemplate.active,
-          type: currentTemplate.type,
-          settings: currentTemplate.settings,
-          category: currentTemplate.category,
-          stories: [],
-          templateData: {
-            title: currentTemplate.title,
-            image: currentTemplate.image_url
+      const templates = data.data.filter(
+        (currentTemplate: any) => currentTemplate.category === params.category
+      );
+
+      let result: StoriesTemplateBase[] = [];
+
+      if (params.isWithStories) {
+        await asyncForEach(templates, async (currentTemplate: any) => {
+          const storiesResponse = await API.templateStories.getList({
+            templateId: currentTemplate.id
+          });
+
+          if (storiesResponse.data.data && !storiesResponse.data.error) {
+            const rawStories = storiesResponse.data.data.map((item: any) =>
+              convertStoryFromRaw(item, currentLocale, 'exist')
+            );
+            const storiesByLayers = getStoriesByLayers(rawStories);
+
+            result.push({
+              id: currentTemplate.id,
+              title: currentTemplate.title[currentLocale],
+              image: currentTemplate.image_url?.[currentLocale],
+              description: currentTemplate.description?.[currentLocale],
+              active: currentTemplate.active,
+              type: currentTemplate.type,
+              settings: currentTemplate.settings,
+              category: currentTemplate.category,
+              stories: getActiveStoriesFlattenedArr(storiesByLayers),
+              templateData: {
+                title: currentTemplate.title,
+                image: currentTemplate.image_url
+              }
+            });
           }
-        }));
+        });
+      } else {
+        templates.forEach((currentTemplate: any) => {
+          result.push({
+            id: currentTemplate.id,
+            title: currentTemplate.title[currentLocale],
+            image: currentTemplate.image_url?.[currentLocale],
+            description: currentTemplate.description?.[currentLocale],
+            active: currentTemplate.active,
+            type: currentTemplate.type,
+            settings: currentTemplate.settings,
+            category: currentTemplate.category,
+            stories: [],
+            templateData: {
+              title: currentTemplate.title,
+              image: currentTemplate.image_url
+            }
+          });
+        });
+      }
+
+      if (params.isOnlyActive) {
+        result = result.filter((item: any) => item.active);
+      }
 
       dispatch(
         templatesSlice.actions.init({
-          templates
+          templates: result
         })
       );
     }

@@ -22,7 +22,7 @@ export const useFetchStories = (params: {
   const templateStatus = useSelector((store: RootState) => store.templates.status);
   const storiesStatus = useSelector((store: RootState) => store.stories.status);
   const templateStoriesStatus = useSelector((store: RootState) => store.templateStories.status);
-  const appStatus = useSelector((store: RootState) => store.appManager.status);
+  const appLoadingStatus = useSelector((store: RootState) => store.appManager.status);
   const prevLocale = usePrevious(currentLocale);
 
   const getGroupLoadingStatus = () => {
@@ -42,7 +42,7 @@ export const useFetchStories = (params: {
   const storiesLoadingStatus = type === GroupsType.TEMPLATE ? templateStoriesStatus : storiesStatus;
 
   useEffect(() => {
-    if (groupLoadingStatus !== 'loaded' || appStatus !== 'loaded' || stopFetching) return;
+    if (groupLoadingStatus !== 'loaded' || appLoadingStatus !== 'loaded' || stopFetching) return;
 
     if (
       storiesLoadingStatus !== 'pending' ||
@@ -61,7 +61,7 @@ export const useFetchStories = (params: {
     currentLocale,
     prevLocale,
     groupLoadingStatus,
-    appStatus,
+    appLoadingStatus,
     stopFetching,
     templateId
   ]);

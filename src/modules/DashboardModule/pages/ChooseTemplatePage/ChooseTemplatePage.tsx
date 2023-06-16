@@ -4,7 +4,9 @@ import {
   StoriesGroup,
   StoriesTemplatesContainer,
   StoriesTemplatesItemContainer,
-  Story
+  Story,
+  Templates,
+  useFetchTemplates
 } from '@features';
 import block from 'bem-cn';
 import { useTranslation } from 'react-i18next';
@@ -30,13 +32,20 @@ export const ChooseTemplatePage: React.FC<ChooseTemplatePageProps> = ({
 }) => {
   const { t } = useTranslation();
 
+  useFetchTemplates({
+    category: Templates.Category.STORIES,
+    isWithStories: true,
+    isOnlyActive: true
+  });
+
   const currentAppId = useSelector((store: RootState) => store.appManager.current) ?? '';
   const currentGroupId = useSelector((store: RootState) => store.groups.current) ?? '';
 
   const [choosenStories, setChoosenStories] = React.useState<Story[]>([]);
   const [choosenTemplateId, setChoosenTemplateId] = React.useState<string>('');
-
   const [isContinueDisabled, setIsContinueDisabled] = React.useState<boolean>(false);
+
+  const templates = useSelector((store: RootState) => store.templates);
 
   const history = useHistory();
 
@@ -89,6 +98,8 @@ export const ChooseTemplatePage: React.FC<ChooseTemplatePageProps> = ({
         {!templateId ? (
           <StoriesTemplatesContainer
             choosenTemplateId={choosenTemplateId}
+            isLoading={templates.status === 'pending' || templates.status === 'idle'}
+            templates={templates.templates}
             onChooseTemplate={(currentTemplateId: string, stories: Story[]) => {
               chooseTemplate(currentTemplateId, stories);
             }}

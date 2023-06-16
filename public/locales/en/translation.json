@@ -92,6 +92,11 @@
                 "cancel": "Cancel",
                 "delete": "Delete group"
             },
+            "deleteTemplate": {
+                "title": "Delete",
+                "cancel": "Cancel",
+                "delete": "Delete template"
+            },
             "deleteOnboarding": {
                 "title": "Delete",
                 "cancel": "Cancel",
@@ -131,6 +136,8 @@
             "emptyText": "No stories. No data.",
             "openEditor": "Open editor",
             "publish": "Publish",
+            "remove": "Remove",
+            "delete": "Delete",
             "removeToDraft": "Remove to draft",
             "openInEditor": "Open in editor",
             "draft": "Draft",
