@@ -1,4 +1,4 @@
-export * from './AppSideNav/AppSideNav';
+export * from './AppSideNav';
 export * from './DashboardLayout';
 export * from './GroupStoriesTab';
 export * from './GroupSettingsTab';
@@ -8,3 +8,5 @@ export * from './AnalyticsInteractionsTab';
 export * from './AnalyticsStoryGroupsTab';
 export * from './AnalyticsLogicsTab';
 export * from './GroupGeneralAnalytics';
+export * from './StartUseLayout';
+export * from './StartStepsHeader';

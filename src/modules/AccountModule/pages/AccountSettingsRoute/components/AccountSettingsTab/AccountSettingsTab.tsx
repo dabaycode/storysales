@@ -105,7 +105,7 @@ export const AccountSettingsTab: React.FunctionComponent = () => {
 
           <FreshButton
             disabled={!formData.name}
-            leftIcon={IconSaveFresh}
+            leftIcon={<IconSaveFresh />}
             size="md"
             text={t('form.saveSettings')}
             type="submit"

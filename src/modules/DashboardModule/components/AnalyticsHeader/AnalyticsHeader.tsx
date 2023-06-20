@@ -2,13 +2,13 @@ import React, { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import Skeleton from 'react-loading-skeleton';
 import block from 'bem-cn';
-import './AnalyticsHeader.scss';
 import { useAppDispatch } from '@store';
 import { RangeType, storiesAnalyticsGroupSlice } from '@features';
 import { DateTime } from 'luxon';
 import { Link } from 'react-router-dom';
 import { FreshDatepicker } from '@components/_fresh';
 import { HeaderBackButton } from '@components';
+import './AnalyticsHeader.scss';
 
 const b = block('AnalyticsHeader');
 

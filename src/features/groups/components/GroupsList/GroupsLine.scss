@@ -11,15 +11,11 @@
     width: 100%;
     overflow-x: auto;
 
-    // body::-webkit-scrollbar {
-    //   width: 12px;              
-    // }
-    body::-webkit-scrollbar-thumb {
-      background-color: $pink;  
-      border-radius: 10px;    
-      border: 1px solid $pink; 
-    }
+    @include use-light-scroll;
 
+    &::-webkit-scrollbar-thumb {
+      border: 5px solid map-get($fresh-theme-colors, 'grey-background');
+    }
   }
 
   &__groupsList {

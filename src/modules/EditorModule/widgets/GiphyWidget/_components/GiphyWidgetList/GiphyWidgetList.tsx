@@ -4,11 +4,13 @@ import { Grid, SearchBar, SearchContextManager, SearchContext } from '@giphy/rea
 import { IGif } from '@giphy/js-types';
 import './GiphyWidgetList.scss';
 import { useAppDispatch } from '@store';
-import { DEFAULT_WIDGET_PARAMS, getScalableValue, storiesSlice } from '@features';
+import { DEFAULT_WIDGET_PARAMS, GroupsType, getScalableValue, storiesSlice } from '@features';
 import { nanoid } from 'nanoid';
 import { useTranslation } from 'react-i18next';
 import { getWidgetPositionLimits } from '@features/stories/consts';
 import { WidgetsTypes } from '@storysdk/react';
+import { useParams } from 'react-router-dom';
+import { useCurrentStoriesSlice } from '@features/stories/hooks';
 
 const b = block('GiphyWidgetList');
 
@@ -16,11 +18,17 @@ const GiphyWidgetListComponent: React.FC = () => {
   const dispatch = useAppDispatch();
   const { fetchGifs, searchKey } = React.useContext(SearchContext);
 
+  const { type } = useParams<{
+    type: GroupsType;
+  }>();
+
   const { t } = useTranslation();
+
+  const currentStoriesSlice = useCurrentStoriesSlice(type);
 
   const handleGifClick = (gif: IGif) => {
     dispatch(
-      storiesSlice.actions.addStoryWidget({
+      currentStoriesSlice.actions.addStoryWidget({
         id: `WG${nanoid()}`,
         position: {
           rotate: 0,

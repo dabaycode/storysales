@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { fetchGetApps, fetchGetLocales } from '@features';
+import { appsManagerSlice, fetchGetApps, fetchGetLocales } from '@features';
 import { useSelector } from 'react-redux';
 import { RootState, useAppDispatch } from '@store';
 import { useHistory } from 'react-router-dom';
@@ -20,6 +20,8 @@ export const useFetchApps = (redirectToDashboard?: boolean) => {
       });
     } else if (appsState.status === 'loaded' && appsState.current && redirectToDashboard) {
       history.push(`/dashboard/${appsState.current}/stories`);
+    } else if (appsState.status === 'loaded' && !appsState.current) {
+      dispatch(appsManagerSlice.actions.setIsFirstUsing(true));
     }
   }, [dispatch, appsState.status, history, redirectToDashboard]);
 };

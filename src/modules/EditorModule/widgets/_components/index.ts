@@ -5,7 +5,6 @@ export * from './icons';
 export * from './Input';
 export * from './MaterialIconsPicker';
 export * from './ReadOnlyWidgetControl';
-export * from './ShapeWidgetDropdown';
 export * from './WidgetThemes';
 export * from './ImageLoaderWrapper';
 export * from './LinkAndActionSelect';

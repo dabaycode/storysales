@@ -1,18 +1,23 @@
 import { LayerData, Story } from '@features';
+import { BackgroundType } from '@modules';
 import { DateTime } from 'luxon';
 import { nanoid } from 'nanoid';
 
-export const getInitStoryParams = (position: number = 1, layerData?: LayerData): Story => ({
-  id: 'id',
+export const getInitStoryParams = (
+  position: number = 1,
+  layerData?: LayerData,
+  isGreyBackground?: boolean
+): Story => ({
+  id: nanoid(),
   type: 'new',
   widgets: [],
   createdAt: DateTime.now().toISO(),
   position,
   background: {
-    type: 'gradient',
-    value: ['#CE9FFCFF', '#7367F0FF'],
+    type: isGreyBackground ? 'color' : 'gradient',
+    value: isGreyBackground ? '#ebebebff' : ['#CE9FFCFF', '#7367F0FF'],
     isFilled: true
-  },
+  } as BackgroundType,
   layerData: layerData ?? {
     layersGroupId: nanoid(),
     positionInGroup: 1,

@@ -7,10 +7,18 @@
   cursor: pointer;
   margin: 0;
 
+  &_disabled {
+    cursor: auto;
+  }
+
   &__checkbox {
     opacity: 0;
     position: absolute;
     cursor: pointer;
+
+    &_disabled {
+      cursor: auto;
+    }
   }
 
   &__customCheckbox {
@@ -23,15 +31,34 @@
     background: map-get($fresh-theme-colors, 'grey-light');
     cursor: pointer;
 
+    &_disabled {
+      cursor: auto;
+    }
+
+    &_type {
+      &_round {
+        width: 18px;
+        height: 18px;
+        background: rgba(24, 24, 46, 0.5);
+        border: 1px solid #FFFFFF;
+        border-radius: 50%;
+      }
+    }
+
     &_invalid {
       border: 1px solid map-get($fresh-theme-colors, 'red');
     }
 
     &_checked {
       background: map-get($fresh-theme-colors, 'pink');
+
+      &.FreshCheckbox__customCheckbox_type_round {
+        background: #00CC66;
+        border: none;
+      }
     }
 
-    & > svg {
+    &>svg {
       font-size: 14px;
     }
   }
@@ -40,7 +67,7 @@
     margin-left: 14px;
     font-size: 14px;
     line-height: 20px;
-    
+
     color: map-get($fresh-theme-colors, 'black');
 
     a {

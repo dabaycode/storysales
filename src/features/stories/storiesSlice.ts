@@ -5,7 +5,8 @@ import {
   informSlice,
   COPY_WIDGET_DEVIATION,
   makeNewWidgetFromExist,
-  storyStatisticDataAdapter
+  storyStatisticDataAdapter,
+  convertStoryFromRaw
 } from '@features';
 import {
   BackgroundType,
@@ -17,7 +18,7 @@ import {
 import { RootState } from '@store';
 import { nanoid } from 'nanoid';
 import { WidgetObjectType, WidgetsTypes } from '@storysdk/react';
-import { asyncForEach, getStoriesByLayers, getStoriesFlatterArr } from '@utils';
+import { asyncForEach, getStoriesByLayers, getStoriesFlattenedArr } from '@utils';
 import i18n from '../../i18n/i18n';
 import {
   StoriesState,
@@ -60,7 +61,7 @@ export const storiesSlice = createSlice({
   reducers: {
     reset: () => initialState,
     initStories(state, action: PayloadAction<StoryLayers>) {
-      const stories = getStoriesFlatterArr(action.payload);
+      const stories = getStoriesFlattenedArr(action.payload);
 
       state.stories = action.payload;
       state.editor = {
@@ -326,7 +327,7 @@ export const storiesSlice = createSlice({
         : null;
 
       if (selectedLayersGroupId && selectedStoryId) {
-        const stories = getStoriesFlatterArr(state.stories);
+        const stories = getStoriesFlattenedArr(state.stories);
 
         const duplicatedPositionLayers = stories.filter(({ position }) => position === payload);
 
@@ -722,26 +723,6 @@ export const storiesSlice = createSlice({
   }
 });
 
-const convertFromRaw = (raw: any, currentLocale: string, type: Story['type']): Story => ({
-  id: raw.id,
-  createdAt: raw.created_at,
-  statistic: storyStatisticDataAdapter(raw.statistic),
-  widgets: raw.story_data[currentLocale]?.widgets
-    ? [...raw.story_data[currentLocale].widgets].map((widget) => ({
-        ...widget,
-        id: widget.id ?? `W${nanoid()}`
-      }))
-    : [],
-  background: raw.story_data[currentLocale]?.background || {
-    type: 'color',
-    value: '#ffffff'
-  },
-  type,
-  position: raw.position,
-  storyData: raw.story_data,
-  layerData: raw.layer_data
-});
-
 export const fetchGetStories = createAsyncThunk(
   'stories/fetchGetStories',
   async (params: { appId: string; groupId: string }, { dispatch, getState }) => {
@@ -755,7 +736,7 @@ export const fetchGetStories = createAsyncThunk(
     const { data, error } = stories.data;
 
     if (data && !error) {
-      const rawStories = data.map((item: any) => convertFromRaw(item, currentLocale, 'exist'));
+      const rawStories = data.map((item: any) => convertStoryFromRaw(item, currentLocale, 'exist'));
       const storiesByLayers = getStoriesByLayers(rawStories);
       dispatch(storiesSlice.actions.initStories(storiesByLayers));
     }
@@ -1013,7 +994,7 @@ export const fetchCreateStory = createAsyncThunk(
     ).data;
 
     if (data && !error) {
-      const story = convertFromRaw(data, currentLocale, 'new');
+      const story = convertStoryFromRaw(data, currentLocale, 'new');
       dispatch(storiesSlice.actions.addStory(story));
       if (params.isEditor) {
         dispatch(storiesSlice.actions.setSelectedLayersGroupId(story.layerData.layersGroupId));
@@ -1410,8 +1391,9 @@ export const fetchSaveStory = createAsyncThunk(
   'stories/fetchSaveStory',
   async (
     params: {
-      appId: string;
-      groupId: string;
+      appId?: string;
+      groupId?: string;
+      templateId?: string;
       story: Story;
     },
     { dispatch, getState }
@@ -1422,7 +1404,22 @@ export const fetchSaveStory = createAsyncThunk(
     const currentLocale = state.appManager.currentLocale;
     const locales = state.appManager.appLocalization.languages.map((lang: any) => lang.shortName);
 
-    await API.stories.update({ ...params, currentLocale, locales });
+    if (params.appId && params.groupId) {
+      await API.stories.update({
+        ...params,
+        appId: params.appId,
+        groupId: params.groupId,
+        currentLocale,
+        locales
+      });
+    } else if (params.templateId) {
+      await API.templateStories.update({
+        ...params,
+        templateId: params.templateId,
+        currentLocale,
+        locales
+      });
+    }
   }
 );
 
@@ -1430,8 +1427,9 @@ export const fetchSaveWidgetImage = createAsyncThunk(
   'stories/fetchSaveWidgetImage',
   async (
     params: {
-      appId: string;
-      groupId: string;
+      appId?: string;
+      groupId?: string;
+      templateId?: string;
       story: Story;
       widget: WidgetObjectType;
       sizes?: WidgetElemetsSizes;
@@ -1586,6 +1584,23 @@ export const fetchSaveWidgetImage = createAsyncThunk(
     const currentLocale = state.appManager.currentLocale;
     const locales = state.appManager.appLocalization.languages.map((lang: any) => lang.shortName);
 
-    await API.stories.update({ ...params, story: newStory, currentLocale, locales });
+    if (params.appId && params.groupId) {
+      await API.stories.update({
+        ...params,
+        appId: params.appId,
+        groupId: params.groupId,
+        story: newStory,
+        currentLocale,
+        locales
+      });
+    } else if (params.templateId) {
+      await API.templateStories.update({
+        ...params,
+        templateId: params.templateId,
+        story: newStory,
+        currentLocale,
+        locales
+      });
+    }
   }
 );

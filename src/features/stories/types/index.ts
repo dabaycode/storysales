@@ -132,16 +132,18 @@ export interface Story {
   statistic?: StoryStatistic;
 }
 
-export interface StoryLayers {
-  [key: string]: {
-    id: string;
-    activeLayerId: string;
-    defaultLayerId: string;
-    position: number;
-    layers: {
-      [key: string]: Story;
-    };
+export interface StoryLayer {
+  id: string;
+  activeLayerId: string;
+  defaultLayerId: string;
+  position: number;
+  layers: {
+    [key: string]: Story;
   };
+}
+
+export interface StoryLayers {
+  [key: string]: StoryLayer;
 }
 
 export type FontParamsType = {

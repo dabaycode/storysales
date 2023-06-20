@@ -3,7 +3,6 @@ import block from 'bem-cn';
 import { useParams } from 'react-router-dom';
 import { useSelector } from 'react-redux';
 import { ConfirmEmailModal } from '@modules/AuthModule/_components';
-import { useTranslation } from 'react-i18next';
 import { AddAppPage } from '@modules';
 import { useFetchApps, useSelectApp, ChooseAppContainer } from '@features';
 import { Header } from '@components';
@@ -14,15 +13,18 @@ import './DashboardLayout.scss';
 
 const b = block('DashboardLayout');
 
-export const DashboardLayout: React.FC = (props) => {
-  const { children } = props;
+interface DashboardLayoutProps {
+  children?: React.ReactNode;
+  isNoRedirect?: boolean;
+}
+
+export const DashboardLayout: React.FC<DashboardLayoutProps> = (props) => {
+  const { children, isNoRedirect } = props;
   const { appId } = useParams<{ appId: string }>();
   const userState = useSelector((store: RootState) => store.user);
   const app = useSelector((store: RootState) => store.appManager);
 
   const [isConfirmOpen, setIsConfrimOpen] = useState(false);
-
-  const { t } = useTranslation();
 
   useEffect(() => {
     if (userState.status === 'loaded' && userState.user.email && !userState.user.isEmailConfirmed) {
@@ -31,20 +33,14 @@ export const DashboardLayout: React.FC = (props) => {
   }, [userState]);
 
   useAuth();
-  useFetchApps(!appId);
+  useFetchApps(!appId && !isNoRedirect);
   useSelectApp(appId);
 
   return (
     <div className={b({ noNav: !app.current })}>
       <Header
         className={`${b('header')}`}
-        leftNav={
-          app.current ? (
-            <ChooseAppContainer />
-          ) : (
-            <div className={b('addAppText')}>{t('dashboard.header.addNewApp')}</div>
-          )
-        }
+        leftNav={app.current ? <ChooseAppContainer /> : undefined}
         withLogo={false}
       />
 

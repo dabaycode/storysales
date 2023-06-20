@@ -15,9 +15,7 @@ const b = block('AppStoriesRoute');
 
 export const AppStoriesRoute: React.FC = () => {
   const { appId, groupId } = useParams<{ appId: string; groupId: string }>();
-
   const groupsList = useSelector((store: RootState) => store.groups);
-
   const storiesGroup = useGroup(groupId, GroupsType.GROUP);
   const dispatch = useAppDispatch();
   const history = useHistory();
@@ -62,7 +60,6 @@ export const AppStoriesRoute: React.FC = () => {
 
     dispatch(groupsSlice.actions.select(id));
   };
-
   return (
     <div className={b()}>
       <div className={b('groups')}>

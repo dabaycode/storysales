@@ -114,6 +114,13 @@ import IconCheckCircleSmall from './icon-check-circle-small';
 import IconCheckCircleSmallFilled from './icon-check-circle-small-filled';
 import IconMoreSquare from './icon-more-square';
 import IconSchedule from './icon-schedule';
+import IconIphoneSmallBlack from './icon-iphone-small-black';
+import IconGroups from './icon-groups';
+import IconSeparatorStart from './icon-start-separator';
+import IconStartStories from './icon-start-stories';
+import IconDashboardTemplates from './icon-dashboard-templates';
+import IconCart from './icon-cart';
+import IconCheckArrow from './icon-check-arrow';
 
 export {
   IconElementAlignBottom,
@@ -231,5 +238,12 @@ export {
   IconCheckCircleSmall,
   IconCheckCircleSmallFilled,
   IconMoreSquare,
-  IconSchedule
+  IconSchedule,
+  IconIphoneSmallBlack,
+  IconGroups,
+  IconSeparatorStart,
+  IconStartStories,
+  IconDashboardTemplates,
+  IconCart,
+  IconCheckArrow
 };

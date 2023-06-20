@@ -4,21 +4,17 @@ import cn from 'classnames';
 import { useSelector } from 'react-redux';
 import { useHistory } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
+import { RootState, useAppDispatch } from '@store';
+import { fetchUpdateApp, fetchRemoveApp } from '@features/appsManagerSlice/appsManagerSlice';
+import { DeleteAppModal } from '@features/appsManagerSlice/components/DeleteAppModal/DeleteAppModal';
 import { IconSaveFresh } from '@components';
 import { FreshButton, FreshInput, FreshOutput } from '@components/_fresh';
-import { RootState, useAppDispatch } from '../../../../../../store';
-import {
-  fetchUpdateApp,
-  fetchRemoveApp
-} from '../../../../../../features/appsManagerSlice/appsManagerSlice';
-import { DeleteAppModal } from '../../../../../../features/appsManagerSlice/components/DeleteAppModal/DeleteAppModal';
 import './AppSettingsTab.scss';
 
 interface FormProps {
   title: string | null;
 }
 
-const b = block('AppSettingsTab');
 const s = block('GroupSettingsTab');
 
 export const AppSettingsTab = () => {
@@ -82,7 +78,7 @@ export const AppSettingsTab = () => {
 
           <FreshButton
             disabled={!formData.title}
-            leftIcon={IconSaveFresh}
+            leftIcon={<IconSaveFresh />}
             size="md"
             text={t('form.saveSettings')}
             type="submit"

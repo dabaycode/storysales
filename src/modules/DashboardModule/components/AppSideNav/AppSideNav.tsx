@@ -3,27 +3,32 @@ import { Link, useLocation } from 'react-router-dom';
 import block from 'bem-cn';
 import cn from 'classnames';
 import { useTranslation } from 'react-i18next';
-import './AppSideNav.scss';
+import { useSelector } from 'react-redux';
+import { RootState } from '@store';
 import {
   Logo,
   IconDashboardAnalytics,
   IconDashboardStories,
   IconDashboardSettings,
-  IconDashboardOnboarding
+  IconDashboardOnboarding,
+  IconDashboardTemplates
 } from '@components';
+import './AppSideNav.scss';
 
 const b = block('AppSideNav');
 
-interface Props {
+interface AppSideNavProps {
   appId: string;
   onlyLogo?: boolean;
   className?: string;
 }
 
-export const AppSideNav: React.FC<Props> = (props) => {
-  const { appId, className, onlyLogo } = props;
+export const AppSideNav: React.FC<AppSideNavProps> = (props) => {
+  const { className, onlyLogo } = props;
   const location = useLocation();
+  const currentAppId = useSelector((store: RootState) => store.appManager.current);
 
+  const module = location.pathname.split('/')[2];
   const tab = location.pathname.split('/')[3];
 
   const { t } = useTranslation();
@@ -38,18 +43,18 @@ export const AppSideNav: React.FC<Props> = (props) => {
         <div className={b('linkContainer')}>
           <Link
             className={b('link', {
-              current: tab === 'stories'
+              current: module !== 'templates' && tab === 'stories'
             })}
-            to={`/dashboard/${appId}/stories`}
+            to={`/dashboard/${currentAppId}/stories`}
           >
             <IconDashboardStories className={b('icon').toString()} />
             {t('dashboard.sideMenu.stories')}
           </Link>
           <Link
             className={b('link', {
-              current: tab === 'onboarding'
+              current: module !== 'templates' && tab === 'onboarding'
             })}
-            to={`/dashboard/${appId}/onboarding`}
+            to={`/dashboard/${currentAppId}/onboarding`}
           >
             <IconDashboardOnboarding
               className={b('icon', {
@@ -60,9 +65,22 @@ export const AppSideNav: React.FC<Props> = (props) => {
           </Link>
           <Link
             className={b('link', {
+              current: module === 'templates'
+            })}
+            to="/dashboard/templates/stories"
+          >
+            <IconDashboardTemplates
+              className={b('icon', {
+                filled: true
+              }).toString()}
+            />
+            {t('dashboard.sideMenu.templates')}
+          </Link>
+          <Link
+            className={b('link', {
               current: tab === 'analytics'
             })}
-            to={`/dashboard/${appId}/analytics`}
+            to={`/dashboard/${currentAppId}/analytics`}
           >
             <IconDashboardAnalytics className={b('icon').toString()} />
             {t('dashboard.sideMenu.analytics')}
@@ -71,7 +89,7 @@ export const AppSideNav: React.FC<Props> = (props) => {
             className={b('link', {
               current: tab === 'settings'
             })}
-            to={`/dashboard/${appId}/settings`}
+            to={`/dashboard/${currentAppId}/settings`}
           >
             <IconDashboardSettings className={b('icon').toString()} />
             {t('dashboard.sideMenu.settings')}

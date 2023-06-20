@@ -3,11 +3,11 @@ import { EllipseIcon, ImageIcon, ReadOnlyWidgetControl, RectangleIcon, TextIcon 
 import { RootState, useAppDispatch } from '@store';
 import {
   BackgroundBlob,
+  GroupsType,
   createObjectWithPosition,
   fetchUpdateStoryWidgetBackground,
   getScalableValue,
-  informSlice,
-  storiesSlice
+  informSlice
 } from '@features';
 import { useTranslation } from 'react-i18next';
 import { ButtonIcon, ImageLoaderWrapper, SwipeUpCircleIcon } from '@modules/EditorModule/widgets';
@@ -16,20 +16,30 @@ import { onUploadProgress } from '@features/inform/utils';
 import { useSelector } from 'react-redux';
 import StoryWidgetFactory from '@features/stories/utils/StoryWidgetFactory';
 import { ClickMeState, WidgetsTypes } from '@storysdk/react';
+import { useCurrentStoriesSlice, useCurrentStoriesType } from '@features/stories/hooks';
+import { useParams } from 'react-router-dom';
 import { WidgetItem, WidgetList } from './WidgetList/WidgetList';
 import { WIDGET_PARAMS } from './consts';
 
 const storyWidgetFactory = new StoryWidgetFactory();
 
 export const EditorSimpleTab = () => {
-  const dispatch = useAppDispatch();
+  const { type } = useParams<{
+    type: GroupsType;
+  }>();
 
   const { t } = useTranslation();
+
+  const dispatch = useAppDispatch();
+
+  const currentStoriesType = useCurrentStoriesType(type);
+  const currentStoriesSlice = useCurrentStoriesSlice(type);
+
   const appSettings = useSelector((store: RootState) => store.appManager.settings);
   const recentFont = useSelector((store: RootState) => store.fonts.recentFont);
-  const stories = useSelector((store: RootState) => store.stories.stories);
+  const stories = useSelector((store: RootState) => store[currentStoriesType].stories);
   const selectedLayersGroupId = useSelector(
-    (store: RootState) => store.stories.editor.selectedLayersGroupId
+    (store: RootState) => store[currentStoriesType].editor.selectedLayersGroupId
   );
   const selectedStoryId = selectedLayersGroupId
     ? stories[selectedLayersGroupId].activeLayerId
@@ -70,7 +80,9 @@ export const EditorSimpleTab = () => {
   };
 
   const createObject = (type: WidgetsTypes) => (e: React.MouseEvent<HTMLButtonElement>) => {
-    dispatch(storiesSlice.actions.addStoryWidget(storyWidgetFactory.make(type, getContent(type))));
+    dispatch(
+      currentStoriesSlice.actions.addStoryWidget(storyWidgetFactory.make(type, getContent(type)))
+    );
     e.currentTarget.blur();
   };
 
@@ -96,13 +108,13 @@ export const EditorSimpleTab = () => {
       getContent(WidgetsTypes.TEXT)
     );
 
-    dispatch(storiesSlice.actions.addStoryWidget(textParams));
+    dispatch(currentStoriesSlice.actions.addStoryWidget(textParams));
     e.currentTarget.blur();
   };
 
   const handleLoadImage = async (type: 'image' | 'video', file: Blob) => {
     const widget = storyWidgetFactory.make(WidgetsTypes.RECTANGLE);
-    await dispatch(storiesSlice.actions.addStoryWidget(widget));
+    await dispatch(currentStoriesSlice.actions.addStoryWidget(widget));
 
     const newModalId = nanoid(6);
 
@@ -149,6 +161,7 @@ export const EditorSimpleTab = () => {
       <WidgetItem
         onClick={createObjectWithPosition(
           dispatch,
+          currentStoriesSlice,
           WidgetsTypes.CLICK_ME,
           {
             x: WIDGET_PARAMS[WidgetsTypes.CLICK_ME].x,
@@ -172,6 +185,7 @@ export const EditorSimpleTab = () => {
       <WidgetItem
         onClick={createObjectWithPosition(
           dispatch,
+          currentStoriesSlice,
           WidgetsTypes.SWIPE_UP,
           {
             width: getScalableValue(WIDGET_PARAMS[WidgetsTypes.SWIPE_UP].width),

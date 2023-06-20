@@ -76,7 +76,7 @@ export const StyleTab = () => {
         <h1 className={s('formHeaderTitle')}>{t('dashboard.apps.styles.title')}</h1>
 
         <FreshButton
-          leftIcon={IconSaveFresh}
+          leftIcon={<IconSaveFresh />}
           size="md"
           text={t('form.saveSettings')}
           type="button"

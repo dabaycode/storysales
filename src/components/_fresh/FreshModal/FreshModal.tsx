@@ -8,10 +8,11 @@ const b = block('FreshModal');
 interface FreshModalProps {
   isOpen: boolean;
   position?: 'left' | 'center' | 'right';
-  onClose(): void;
   size?: 'sm' | 'md' | 'lg';
   theme?: 'dark' | 'light';
   className?: string;
+  isProhibitedOutsideClick?: boolean;
+  onClose(): void;
 }
 
 export const FreshModalTitle: React.FC<{ centered?: true }> = (props) => {
@@ -28,14 +29,20 @@ export const FreshModal: React.FC<FreshModalProps> = (props) => {
     children,
     position = 'center',
     theme = 'light',
-    className
+    className,
+    isProhibitedOutsideClick
   } = props;
 
   const modalRef = useRef<HTMLDivElement>(null);
 
   const handleOutsideClick = useCallback(
     ({ target }: any) => {
-      if (isOpen && modalRef.current && !modalRef.current.contains(target)) {
+      if (
+        isOpen &&
+        !isProhibitedOutsideClick &&
+        modalRef.current &&
+        !modalRef.current.contains(target)
+      ) {
         onClose();
       }
     },

@@ -15,7 +15,7 @@ import { Auth, logout } from '@utils';
 import { Drop } from '@custom';
 import './Header.scss';
 
-type Props = {
+type HeaderProps = {
   leftNav?: React.ReactElement;
   centerNav?: React.ReactElement;
   className?: string;
@@ -24,7 +24,7 @@ type Props = {
 
 const b = block('Header');
 
-export const Header: React.FC<Props> = (props) => {
+export const Header: React.FC<HeaderProps> = (props) => {
   const { leftNav, centerNav, className, withLogo = true } = props;
 
   const dispatch = useDispatch();
@@ -43,7 +43,7 @@ export const Header: React.FC<Props> = (props) => {
         <div className={b('col')}>
           {withLogo && (
             <Link className={b('brand')} to="/">
-              <Logo />
+              <Logo color="black" />
             </Link>
           )}
           <div className={b('nav')}>{leftNav}</div>

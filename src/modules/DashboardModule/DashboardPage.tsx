@@ -6,12 +6,22 @@ import { AppAnalyticsRoute } from './pages/AppAnalyticsRoute/AppAnalyticsRoute';
 import { DashboardLayout } from './components/DashboardLayout';
 import { AppOnboardingRoute } from './pages/AppOnboardingRoute';
 import { AppAnalyticsStoriesRoute } from './pages/AppAnalyticsStoriesRoute';
+import { StoryTemplatesRoute } from './pages/StoryTemplatesRoute';
+import { StartUseLayout } from './components';
 
 export const DashboardModule: React.FC = () => (
   <Switch>
     <Route exact path="/dashboard">
-      <DashboardLayout>
-        <AppStoriesRoute />
+      <StartUseLayout />
+    </Route>
+    <Route exact path="/dashboard/templates/:category?">
+      <DashboardLayout isNoRedirect>
+        <StoryTemplatesRoute />
+      </DashboardLayout>
+    </Route>
+    <Route exact path="/dashboard/templates/:category/:templateId">
+      <DashboardLayout isNoRedirect>
+        <StoryTemplatesRoute />
       </DashboardLayout>
     </Route>
     <Route exact path="/dashboard/:appId/stories">

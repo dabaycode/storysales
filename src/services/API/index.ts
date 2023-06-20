@@ -1,6 +1,6 @@
 import axios from 'axios';
 import { nanoid } from 'nanoid';
-import { GroupsType, LayerData, Story } from '@features';
+import { GroupsType, LayerData, Story, Templates } from '@features';
 import { DateTime } from 'luxon';
 import { Auth } from '@utils';
 
@@ -146,6 +146,73 @@ export const API = {
       });
     }
   },
+  templates: {
+    create(params: {
+      name: string;
+      description: string;
+      image?: string;
+      type: string;
+      category: Templates.Category;
+      fileId?: string;
+      languages?: string[];
+      settings?: any;
+    }) {
+      const reqParams = {
+        title: {} as { [index: string]: string },
+        type: params.type,
+        category: params.category,
+        description: {} as { [index: string]: string },
+        image_url: {} as { [index: string]: string },
+        active: false,
+        settings: params.settings ?? {}
+      };
+
+      if (params.languages) {
+        params.languages.forEach((lang: string) => {
+          reqParams.title[lang] = params.name;
+          reqParams.description[lang] = params.description;
+          if (params.image) {
+            reqParams.image_url[lang] = params.image;
+          }
+        });
+      }
+
+      return axios({
+        method: 'post',
+        url: `/group_templates`,
+        data: reqParams
+      });
+    },
+    update(params: any) {
+      const reqParams = {
+        title: params.title,
+        type: params.type,
+        category: params.category,
+        description: params.description,
+        image_url: params.image,
+        active: params.active,
+        settings: params.settings
+      };
+
+      return axios({
+        method: 'put',
+        url: `/group_templates/${params.templateId}`,
+        data: reqParams
+      });
+    },
+    getList() {
+      return axios({
+        method: 'get',
+        url: '/group_templates'
+      });
+    },
+    remove(params: { templateId: string }) {
+      return axios({
+        method: 'delete',
+        url: `/group_templates/${params.templateId}`
+      });
+    }
+  },
   groups: {
     create(params: {
       appId: string;
@@ -226,13 +293,102 @@ export const API = {
       });
     }
   },
+  templateStories: {
+    create(params: { templateId: string; story?: Story }, locales: string[]) {
+      const data = {
+        position: params.story?.position ?? 1,
+        story_data: {},
+        layer_data: params.story?.layerData ?? {
+          layersGroupId: nanoid()
+        }
+      };
+
+      locales.forEach((locale: string) => {
+        // @ts-ignore
+        data.story_data[locale] = {
+          status: 'draft',
+          is_hidden: false,
+          start_time: DateTime.now().toISO(),
+          background: params.story?.background || '',
+          widgets: params.story?.widgets || []
+        };
+      });
+
+      return axios({
+        method: 'post',
+        url: `/group_templates/${params.templateId}/group_template_stories`,
+        data
+      });
+    },
+    getList(params: { templateId: string }) {
+      return axios({
+        method: 'get',
+        url: `/group_templates/${params.templateId}/group_template_stories`
+      });
+    },
+    getStory(params: { templateId: string; storyId: string }) {
+      return axios({
+        method: 'get',
+        url: `/group_templates/${params.templateId}/group_template_stories/${params.storyId}`
+      });
+    },
+    remove(params: { templateId: string; storyId: string }) {
+      return axios({
+        method: 'delete',
+        url: `/group_templates/${params.templateId}/group_template_stories/${params.storyId}`
+      });
+    },
+    update(params: {
+      templateId: string;
+      story: Story;
+      currentLocale?: string;
+      locales?: string[];
+    }) {
+      const { templateId, story, currentLocale, locales } = params;
+
+      const data = {
+        background: 'null',
+        position: story.position,
+        statistic: {},
+        story_data: {} as any,
+        layer_data: {} as LayerData
+      };
+
+      data.story_data = { ...story.storyData };
+      data.layer_data = { ...story.layerData };
+
+      if (currentLocale) {
+        if (story.type === 'new' && locales) {
+          locales.forEach((locale: string) => {
+            data.story_data[locale] = {
+              ...story.storyData[locale],
+              widgets: story.widgets,
+              background: story.background
+            };
+          });
+        }
+
+        data.story_data[currentLocale] = {
+          ...story.storyData[currentLocale],
+          widgets: story.widgets,
+          background: story.background
+        };
+      }
+
+      return axios({
+        method: 'put',
+        url: `/group_templates/${templateId}/group_template_stories/${story.id}`,
+        data
+      });
+    }
+  },
   stories: {
     create(params: { appId: string; groupId: string; story?: Story }, locales: string[]) {
       const data = {
         position: params.story?.position ?? 1,
         story_data: {},
         layer_data: params.story?.layerData ?? {
-          id: nanoid()
+          layersGroupId: nanoid()
         }
       };
 

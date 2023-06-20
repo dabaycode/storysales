@@ -169,7 +169,7 @@ export const GroupSettingsTab: React.FC = () => {
 
           <FreshButton
             disabled={!formData.name}
-            leftIcon={IconSaveFresh}
+            leftIcon={<IconSaveFresh />}
             size="md"
             text={t('form.saveSettings')}
             type="submit"

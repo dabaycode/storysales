@@ -25,6 +25,7 @@ export type LocaleType = {
 export type SavingStatus = 'not_saved' | 'saving' | 'saved';
 export interface AppState {
   appsList: App[];
+  isFirstUsing?: boolean;
   currentLocale?: string;
   appLocalization: App['appLocalization'];
   current: App['id'] | null;

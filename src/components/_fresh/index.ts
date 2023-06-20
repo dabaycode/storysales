@@ -11,3 +11,4 @@ export * from './FreshAccordion';
 export * from './FreshCalendar';
 export * from './FreshDropInput';
 export * from './FreshTable';
+export * from './FreshTextarea';

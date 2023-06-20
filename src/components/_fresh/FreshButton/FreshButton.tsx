@@ -7,9 +7,9 @@ import './FreshButton.scss';
 type PropTypes = {
   className?: string;
   disabled?: boolean;
-  color?: 'pink' | 'grey' | 'black' | 'white';
+  color?: 'pink' | 'grey' | 'black' | 'white' | 'dark-grey' | 'transparent-grey';
   type?: ButtonType;
-  leftIcon?: React.ElementType;
+  leftIcon?: React.ReactElement;
   size?: 'lg' | 'md' | 'sm';
   text: string;
   onClick?: (params: any) => void;
@@ -33,7 +33,7 @@ export const FreshButton = ({
     type={type}
     onClick={onClick}
   >
-    {LeftIcon && <LeftIcon />}
+    {LeftIcon}
     {text && <span className={b('text', { marginLeft: !!LeftIcon })}>{text}</span>}
   </button>
 );

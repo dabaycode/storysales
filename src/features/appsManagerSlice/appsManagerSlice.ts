@@ -7,6 +7,7 @@ import { App, FormState, AppState, LocaleType, SettingsType, SavingStatus } from
 const initialState: AppState = {
   appsList: [],
   status: 'idle',
+  isFirstUsing: false,
   savingStatus: 'saved',
   current: null,
   appLocalization: null,
@@ -74,6 +75,9 @@ export const appsManagerSlice = createSlice({
     setDefaultLanguage: (state, action: PayloadAction<string>) => {
       state.appLocalization.default = action.payload;
       state.currentLocale = action.payload;
+    },
+    setIsFirstUsing: (state, action: PayloadAction<boolean>) => {
+      state.isFirstUsing = action.payload;
     },
     setCurrentLocale: (state, action: PayloadAction<string>) => {
       state.currentLocale = action.payload;
@@ -286,6 +290,8 @@ export const fetchRemoveApp = createAsyncThunk(
       dispatch(appsManagerSlice.actions.removeApp(params.id));
 
       const leftApps = state.appManager.appsList.filter((item: any) => item.id !== params.id);
+
+      dispatch(groupsSlice.actions.reset());
 
       if (leftApps.length) {
         dispatch(appsManagerSlice.actions.selectApp(leftApps[0]));

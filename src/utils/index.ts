@@ -9,7 +9,7 @@ export * from './asyncForEach';
 export * from './logout';
 export * from './transformWidgetParams';
 export * from './getInitParams';
-export * from './getStoriesFlatterArr';
+export * from './getStoriesFlattenedArr';
 export * from './getStoriesByLayers';
 export * from './getDifferencesBetweenObjects';
 export * from './convertEmoji';

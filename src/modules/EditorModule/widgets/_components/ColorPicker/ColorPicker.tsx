@@ -3,8 +3,10 @@ import block from 'bem-cn';
 import { ColorChangeHandler } from 'react-color';
 import hexOpacity from 'hex-opacity';
 import { useAppDispatch } from '@store';
-import { storiesSlice } from '@features/stories/storiesSlice';
 import { BackgroundBlob } from '@features/stories/types';
+import { useParams } from 'react-router-dom';
+import { GroupsType } from '@features';
+import { useCurrentStoriesSlice } from '@features/stories/hooks';
 import { useVisible } from '@hooks';
 import { renderBackgroundStyles, renderColorFromRgba } from '../../../utils';
 import GradientPicker from './_components/GradientPicker/GradientPicker';
@@ -60,6 +62,11 @@ export const ColorPicker = ({
 
   const { ref, isVisible, setIsVisible } = useVisible(false);
 
+  const { type } = useParams<{
+    type: GroupsType;
+  }>();
+  const currentStoriesSlice = useCurrentStoriesSlice(type);
+
   useEffect(() => {
     setTab(value.type);
   }, [value.type]);
@@ -69,7 +76,7 @@ export const ColorPicker = ({
   };
 
   useEffect(() => {
-    dispatch(storiesSlice.actions.setIsPickerOpen(isVisible));
+    dispatch(currentStoriesSlice.actions.setIsPickerOpen(isVisible));
   }, [isVisible, dispatch]);
 
   const handleChangeColor: ColorChangeHandler = (params) => {

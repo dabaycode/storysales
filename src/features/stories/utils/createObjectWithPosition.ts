@@ -1,8 +1,7 @@
 import { DEFAULT_WIDGET_PARAMS } from '@features/consts';
-import { AnyAction, ThunkDispatch } from '@reduxjs/toolkit';
+import { AnyAction, Slice, ThunkDispatch } from '@reduxjs/toolkit';
 import { RootState } from '@store';
 import { WidgetObjectType, WidgetsTypes } from '@storysdk/react';
-import { storiesSlice } from '../storiesSlice';
 import { WidgetContentType } from '../types';
 import { getScalableValue } from './calculateWidgetsValues';
 import StoryWidgetFactory from './StoryWidgetFactory';
@@ -11,6 +10,7 @@ const storyWidgetFactory = new StoryWidgetFactory();
 
 export const createObjectWithPosition = (
   dispatch: ThunkDispatch<RootState, void, AnyAction>,
+  slice: Slice<any>,
   type: WidgetsTypes,
   position?: Partial<WidgetObjectType['position']>,
   originPosition?: Partial<WidgetObjectType['position']['origin']>,
@@ -19,7 +19,7 @@ export const createObjectWithPosition = (
   nextStoryId?: string
 ) => (e: React.MouseEvent<HTMLButtonElement>) => {
   dispatch(
-    storiesSlice.actions.addStoryWidget(
+    slice.actions.addStoryWidget(
       storyWidgetFactory.makeWithPosition(
         type,
         {

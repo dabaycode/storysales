@@ -6,6 +6,11 @@ export enum EditorMode {
   LOGIC = 'logic'
 }
 
+export enum EditorStoriesMode {
+  STORIES = 'stories',
+  TEMPLATES = 'templates'
+}
+
 export type ChangedWidgetType = {
   widgetId: string;
   saveStatus: SaveStatus;

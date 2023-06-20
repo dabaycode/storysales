@@ -11,6 +11,7 @@ type PropsType = {
   fieldName?: string;
   type: string;
   iconClassName?: string;
+  isDisabled?: boolean;
   onClick?: () => void;
   leftIcon?: React.ElementType;
   rightIcon?: React.ElementType;
@@ -28,6 +29,7 @@ export const FreshInput = ({
   placeholder,
   fieldName,
   invalid,
+  isDisabled,
   iconClassName,
   leftIcon: LeftIcon,
   rightIcon: RightIcon,
@@ -54,6 +56,7 @@ export const FreshInput = ({
           icon: (!!LeftIcon && 'left') || (!!RightIcon && 'right'),
           theme
         })}
+        disabled={isDisabled}
         placeholder={placeholder}
         type={type}
         value={value}

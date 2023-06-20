@@ -14,8 +14,10 @@ import {
 } from '@features/stories/editorSettings';
 import {
   fetchCreateStory,
+  fetchCreateTemplateStory,
   fetchUpdateGroup,
   fetchUpdateOnboarding,
+  fetchUpdateTemplate,
   GroupsType,
   LayerWidgetObjectType,
   ScoreType,
@@ -23,6 +25,7 @@ import {
 } from '@features';
 import { useParams } from 'react-router-dom';
 import { WidgetsTypes } from '@storysdk/react';
+import { useGetCurrentGroup } from '@features/stories/hooks';
 import { getInitStoryParams } from '@utils';
 import { StoryLogicEmptyMessage } from './_components/StoryLogicEmptyMessage';
 import './StoryLogicTools.scss';
@@ -38,19 +41,18 @@ const WidgetAnswersCount = {
 
 export const StoryLogicTools: React.FC = () => {
   const dispatch = useAppDispatch();
-  const { appId, groupId, type } = useParams<{
-    groupId: string;
-    appId: string;
+  const { appId, groupId, templateId, type } = useParams<{
+    groupId?: string;
+    appId?: string;
+    templateId?: string;
     type: GroupsType;
   }>();
   const stories = useSelector((store: RootState) => store.stories.stories);
   const storiesArr = Object.values(stories).sort((storyA, storyB) =>
     storyA.position < storyB.position ? -1 : 1
   );
-  const groups = useSelector((store: RootState) => store.groups.groups);
-  const onboardings = useSelector((store: RootState) => store.onboardings.onboardings);
-  const groupList = type === GroupsType.GROUP ? groups : onboardings;
-  const currentGroup = groupList.find((group) => group.id === groupId);
+
+  const currentGroup = useGetCurrentGroup(type, templateId ?? groupId, !!templateId);
 
   const [selectedLayerId, setSelectedLayerId] = useState<string | null>(null);
   const [selectedLayersGroupId, setSelectedLayersGroupId] = useState<string | null>(
@@ -68,13 +70,22 @@ export const StoryLogicTools: React.FC = () => {
   });
 
   const handleCreateStory = () => {
-    dispatch(
-      fetchCreateStory({
-        appId,
-        groupId,
-        story: getInitStoryParams()
-      })
-    );
+    if (type === GroupsType.TEMPLATE && templateId) {
+      dispatch(
+        fetchCreateTemplateStory({
+          templateId,
+          story: getInitStoryParams()
+        })
+      );
+    } else if (appId && groupId) {
+      dispatch(
+        fetchCreateStory({
+          appId,
+          groupId,
+          story: getInitStoryParams()
+        })
+      );
+    }
   };
 
   const interactiveWidgets = storiesArr.reduce((acc, story) => {
@@ -133,6 +144,7 @@ export const StoryLogicTools: React.FC = () => {
         groupId,
         active: true,
         title: currentGroup.title,
+        description: currentGroup.description,
         startTime: currentGroup.startDate,
         endTime: currentGroup.endDate,
         noNotification: true,
@@ -146,6 +158,8 @@ export const StoryLogicTools: React.FC = () => {
         dispatch(fetchUpdateOnboarding(params));
       } else if (type === GroupsType.GROUP) {
         dispatch(fetchUpdateGroup(params));
+      } else if (type === GroupsType.TEMPLATE) {
+        dispatch(fetchUpdateTemplate(params));
       }
     }
   }, [type, scoreType, selectedLayersGroupId]);

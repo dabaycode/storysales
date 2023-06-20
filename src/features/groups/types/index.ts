@@ -51,5 +51,6 @@ export interface CropProps {
 
 export enum GroupsType {
   GROUP = 'group',
-  ONBOARDING = 'onboarding'
+  ONBOARDING = 'onboarding',
+  TEMPLATE = 'template'
 }

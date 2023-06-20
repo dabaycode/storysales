@@ -34,7 +34,18 @@
       color: map-get($fresh-theme-colors, 'black');
 
       &:hover {
-        background: #A49BA4;
+        background: map-get($fresh-theme-colors, 'grey');
+      }
+    }
+
+    &_transparent-grey {
+      background: transparent;
+      color: map-get($fresh-theme-colors, 'grey');
+      border: 1px solid map-get($fresh-theme-colors, 'grey');
+
+      &:hover {
+        color: #ffffff;
+        background: map-get($fresh-theme-colors, 'grey');
       }
     }
 
@@ -43,27 +54,41 @@
       color: #ffffff;
     }
 
+    &_dark-grey {
+      background: map-get($fresh-theme-colors, 'grey');
+      color: #ffffff;
+
+      &:hover {
+        background: map-get($fresh-theme-colors, 'black');
+      }
+    }
+
     &_white {
       background: #F8F7F8;
       color: map-get($fresh-theme-colors, 'black');
 
       &:hover {
-        background: #A49BA4;
+        background: map-get($fresh-theme-colors, 'grey');
       }
     }
   }
-
-
 
   &_size {
     &_md {
       width: auto;
     }
+
+    &_sm {
+      width: auto;
+      font-size: 12px;
+      line-height: 16px;
+      padding: 8px 14px;
+    }
   }
 
   &__text {
     &_marginLeft {
-      margin-left: 12px;
+      margin-left: 8px;
     }
   }
 }

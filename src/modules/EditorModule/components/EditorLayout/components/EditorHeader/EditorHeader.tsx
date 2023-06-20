@@ -3,10 +3,18 @@ import { useHistory, useParams } from 'react-router-dom';
 import { useSelector } from 'react-redux';
 import block from 'bem-cn';
 import { RootState, useAppDispatch } from '@store';
-import { GroupSelector, LocaleSelector, groupsSlice, GroupsType } from '@features';
+import {
+  GroupSelector,
+  LocaleSelector,
+  groupsSlice,
+  GroupsType,
+  Templates,
+  templatesSlice
+} from '@features';
 import { CustomGroupControl } from '@storysdk/react';
 import { useTranslation } from 'react-i18next';
-import { getStoriesFlatterArr } from '@utils';
+import { useCurrentStoriesType } from '@features/stories/hooks';
+import { getStoriesFlattenedArr } from '@utils';
 import { HeaderButton } from '@components';
 import { PreviewSettings } from './_components/PreviewSettings';
 import './EditorHeader.scss';
@@ -16,43 +24,73 @@ const b = block('EditorHeader');
 
 export const EditorHeader: React.FC = memo(() => {
   const history = useHistory();
-  const { appId, groupId, type } = useParams<{
-    appId: string;
-    groupId: string;
+  const { appId, groupId, templateId, type, category } = useParams<{
+    appId?: string;
+    groupId?: string;
+    templateId?: string;
     type: GroupsType;
+    category?: Templates.Category;
   }>();
+
   const dispatch = useAppDispatch();
-  const stories = useSelector((store: RootState) => store.stories.stories);
+  const { t } = useTranslation();
+
+  const currentStoriesType = useCurrentStoriesType(type);
+
+  const stories = useSelector((store: RootState) => store[currentStoriesType].stories);
   const selectedLayersGroupId = useSelector(
-    (store: RootState) => store.stories.editor.selectedLayersGroupId
+    (store: RootState) => store[currentStoriesType].editor.selectedLayersGroupId
   );
   const selectedStoryId = selectedLayersGroupId
     ? stories[selectedLayersGroupId].activeLayerId
     : null;
+
   const groups = useSelector((store: RootState) => store.groups.groups);
   const onboardings = useSelector((store: RootState) => store.onboardings.onboardings);
-  const groupsList = type === GroupsType.GROUP ? groups : onboardings;
-  const currentGroup = groupsList.find((group) => group.id === groupId);
+  const templates = useSelector((store: RootState) => store.templates.templates);
+
+  const getGroups = () => {
+    switch (type) {
+      case GroupsType.GROUP:
+        return groups;
+      case GroupsType.ONBOARDING:
+        return onboardings;
+      case GroupsType.TEMPLATE:
+        return templates;
+      default:
+        return [];
+    }
+  };
+
+  const groupList = getGroups() as any;
+  const currentId = type === GroupsType.TEMPLATE ? templateId : groupId;
+  const currentGroup = groupList.find((group: any) => group.id === currentId);
+
   const [isPreviewOpen, setIsPreviewOpen] = useState<boolean>(false);
-  const dashboardURL = useMemo(
-    () => `/dashboard/${appId}/${type === GroupsType.GROUP ? 'stories' : 'onboarding'}/${groupId}`,
-    [appId, groupId]
-  );
   const currentLocale = useSelector((store: RootState) => store.appManager.currentLocale);
   const [isShowMockup, setIsShowMockup] = useState<boolean>(true);
 
-  const { t } = useTranslation();
+  const dashboardGroupsUrl = useMemo(
+    () => `/dashboard/${appId}/${type === GroupsType.GROUP ? 'stories' : 'onboarding'}/${groupId}`,
+    [appId, groupId, type]
+  );
+  const dashboardTemplatesUrl = useMemo(() => `/dashboard/templates/${category}`, [category]);
 
   const handleGoBack = useCallback(() => {
-    history.push(dashboardURL);
-  }, [dashboardURL]);
+    history.push(type === GroupsType.TEMPLATE ? dashboardTemplatesUrl : dashboardGroupsUrl);
+  }, [dashboardGroupsUrl, dashboardTemplatesUrl, history, type]);
 
   const handleSelectGroup = useCallback(
     (newGroupId: string) => {
-      history.push(`/editor/${appId}/${type}/${newGroupId}`);
-      dispatch(groupsSlice.actions.select(newGroupId));
+      if (type === GroupsType.TEMPLATE) {
+        history.push(`/templateEditor/template/${category}/${newGroupId}`);
+        dispatch(templatesSlice.actions.select(newGroupId));
+      } else {
+        history.push(`/editor/${appId}/${type}/${newGroupId}`);
+        dispatch(groupsSlice.actions.select(newGroupId));
+      }
     },
-    [appId]
+    [appId, category, dispatch, history, type]
   );
 
   const handleClosePreviewModal = () => {
@@ -74,7 +112,7 @@ export const EditorHeader: React.FC = memo(() => {
           <LocaleSelector />
         </div>
         <div className={b('column')}>
-          <GroupSelector onChange={handleSelectGroup} />
+          <GroupSelector currentId={currentId} groups={groupList} onChange={handleSelectGroup} />
         </div>
         <div className={b('column', { right: true })}>
           {Object.values(stories).length > 0 && currentGroup && (
@@ -87,7 +125,7 @@ export const EditorHeader: React.FC = memo(() => {
                   type: currentGroup.type as any,
                   settings: currentGroup.settings,
                   // @ts-ignore
-                  stories: getStoriesFlatterArr(stories)
+                  stories: getStoriesFlattenedArr(stories)
                     .filter((item) => currentLocale && !item.storyData[currentLocale].is_hidden)
                     .sort((storyA, storyB) => (storyA.position < storyB.position ? -1 : 1))
                     .map((item) => ({

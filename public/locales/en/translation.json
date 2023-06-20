@@ -57,6 +57,7 @@
     "dashboard": {
         "sideMenu": {
             "stories": "Stories",
+            "templates": "Templates",
             "analytics": "Analytics",
             "onboarding": "Onboarding",
             "settings": "Settings"
@@ -67,6 +68,11 @@
             "addOnboarding": "Add Onboarding",
             "manageLocalization": "Manage localization",
             "backToProjects": "Back to projects"
+        },
+        "start": {
+            "addNewApp":"Add new app",
+            "addGroup": "Add group",
+            "addStories": "Add stories"
         },
         "modals": {
             "schedule": {
@@ -85,6 +91,11 @@
                 "title": "Delete",
                 "cancel": "Cancel",
                 "delete": "Delete group"
+            },
+            "deleteTemplate": {
+                "title": "Delete",
+                "cancel": "Cancel",
+                "delete": "Delete template"
             },
             "deleteOnboarding": {
                 "title": "Delete",
@@ -108,6 +119,23 @@
                 "onboardingName": "Onboarding name",
                 "onboardingNamePlaceholder": "Enter onboarding name",
                 "addBtn": "Add onboarding"
+            },
+            "addNewTemplate": {
+                "title": "Add new template",
+                "templateName": "Template name",
+                "templateType": "Template type",
+                "templateNamePlaceholder": "Enter template name",
+                "templateDescription": "Template description",
+                "templateDescriptionPlaceholder": "Enter template description",
+                "addBtn": "Add template"
+            },
+            "addTemplate": {
+                "chooseGroup": "Choose group",
+                "chooseOnboarding": "Choose onboarding",
+                "chooseTemplatesStep": " 1. You choose templates:",
+                "chooseGroupStep": "2. Choose group for templates:",
+                "chooseOnboardingStep": "3. Choose onboarding for templates:",
+                "addTemplates": "Add templates"
             }
         },
         "stories": {
@@ -116,6 +144,8 @@
             "emptyText": "No stories. No data.",
             "openEditor": "Open editor",
             "publish": "Publish",
+            "remove": "Remove",
+            "delete": "Delete",
             "removeToDraft": "Remove to draft",
             "openInEditor": "Open in editor",
             "draft": "Draft",
@@ -152,6 +182,18 @@
             "prohibitClose": "Prohibit close",
             "addToStories": "Add to Stories",
             "deleteGroup": "Delete onboarding"
+        },
+        "templates": {
+            "title": "Templates",
+            "newTitle": "Choose stories for your first app",
+            "chooseAll": "Choose all",
+            "continue": "Continue",
+            "createTemplate": "Create template",
+            "skip": "Skip",
+            "skipStep": "Skip step",
+            "desc": "A series of stories to present your project",
+            "choose": "Choose",
+            "unchoose": "Unchoose"
         },
         "apps": {
             "nav": {

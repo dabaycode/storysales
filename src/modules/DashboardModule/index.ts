@@ -1,2 +1,4 @@
 export * from './DashboardPage';
-export * from './pages/AddAppPage/AddAppPage';
+export * from './pages/AddAppPage';
+export * from './pages/AddGroupPage';
+export * from './pages/ChooseTemplatePage';

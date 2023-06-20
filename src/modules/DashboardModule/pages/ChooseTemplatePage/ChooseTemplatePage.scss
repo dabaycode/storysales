@@ -1,0 +1,34 @@
+.ChooseTemplatePage {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+
+  &__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    max-width: 1116px;
+  }
+
+  &__btn {
+    width: 240px;
+  }
+
+  &__btnsContainer {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+  }
+
+  &__container {
+    width: 100%;
+    max-width: 1116px;
+    background: #FFFFFF;
+    border-radius: 16px;
+    margin-right: 24px;
+  }
+}

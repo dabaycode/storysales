@@ -3,6 +3,11 @@ type uiLocale = {
   name: string;
 };
 
+export enum UserRole {
+  ADMIN = 'admin',
+  MEMBER = 'member'
+}
+
 export interface State {
   uiLocales: uiLocale[];
   user: {
@@ -11,6 +16,7 @@ export interface State {
     email: string | null;
     isEmailConfirmed: boolean;
     locale: string;
+    role: UserRole;
   };
   status: 'idle' | 'loading' | 'loaded';
 }
