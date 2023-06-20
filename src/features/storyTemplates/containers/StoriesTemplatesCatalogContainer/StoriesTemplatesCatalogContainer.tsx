@@ -212,6 +212,7 @@ export const StoriesTemplatesCatalogContainer: React.FC<StoriesTemplatesCatalogC
       />
 
       <AddTemplatesModal
+        appId={currentAppId ?? ''}
         category={category}
         groups={category === Templates.Category.STORIES ? groups : onboardings}
         isOpen={isAddTemplateOpen}

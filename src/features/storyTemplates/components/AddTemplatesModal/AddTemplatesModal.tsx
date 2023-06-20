@@ -1,7 +1,6 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import block from 'bem-cn';
 import { useTranslation } from 'react-i18next';
-import { useAppDispatch } from '@store';
 import {
   GroupChooseItems,
   GroupsType,
@@ -11,13 +10,16 @@ import {
   StoryLayer,
   Templates
 } from '@features';
+import { useHistory } from 'react-router-dom';
 import { FreshButton, FreshModal, FreshModalTitle } from '@components/_fresh';
 import { getActiveStoriesFlattenedArrFromLayersArr } from '@utils';
+import { useCreateStoriesFromTemplate } from '@hooks';
 import './AddTemplatesModal.scss';
 
 const b = block('AddTemplatesModal');
 
 interface AddTemplatesModalProps {
+  appId: string;
   stories: StoryLayer[];
   category: Templates.Category;
   groups: StoriesGroup[];
@@ -28,8 +30,16 @@ interface AddTemplatesModalProps {
 }
 
 export const AddTemplatesModal: React.FC<AddTemplatesModalProps> = (props) => {
-  const { isOpen, category, groups, isProhibitedOutsideClick, onOpenAddModal, onClose } = props;
-  const dispatch = useAppDispatch();
+  const {
+    isOpen,
+    appId,
+    category,
+    groups,
+    isProhibitedOutsideClick,
+    onOpenAddModal,
+    onClose
+  } = props;
+  const history = useHistory();
 
   const { t } = useTranslation();
 
@@ -38,6 +48,7 @@ export const AddTemplatesModal: React.FC<AddTemplatesModalProps> = (props) => {
     activeStories.map((story) => story.layerData.layersGroupId)
   );
   const [chosenGroup, setChosenGroup] = useState<string>(groups.length ? groups[0].id : '');
+  const [isAddBtnDisabled, setIsAddBtnDisabled] = useState<boolean>(true);
 
   const handleChooseStory = (story: Story) => {
     if (chosenStories.includes(story.layerData.layersGroupId)) {
@@ -46,6 +57,24 @@ export const AddTemplatesModal: React.FC<AddTemplatesModalProps> = (props) => {
       setChosenStories([...chosenStories, story.layerData.layersGroupId]);
     }
   };
+
+  useEffect(() => {
+    setIsAddBtnDisabled(!chosenStories.length || !chosenGroup);
+  }, [chosenStories.length, chosenGroup]);
+
+  const handleGoToEditor = () => {
+    history.push(
+      `/editor/${props.appId}/${category === Templates.Category.STORIES ? 'group' : 'onboarding'
+      }/${chosenGroup}`
+    );
+  };
+
+  const createFromTemplate = useCreateStoriesFromTemplate({
+    currentAppId: appId,
+    currentGroupId: chosenGroup,
+    onBeforeCreating: () => setIsAddBtnDisabled(true),
+    onAfterCreating: handleGoToEditor
+  });
 
   const handleChooseGroup = (groupId: string) => {
     if (chosenGroup === groupId) {
@@ -61,6 +90,12 @@ export const AddTemplatesModal: React.FC<AddTemplatesModalProps> = (props) => {
     } else if (type === GroupsType.ONBOARDING) {
       onOpenAddModal && onOpenAddModal(Templates.Category.ONBOARDING);
     }
+  };
+
+  const createFromTemplates = () => {
+    const selectedStories = props.stories.filter((story) => chosenStories.includes(story.id));
+
+    createFromTemplate(selectedStories);
   };
 
   return (
@@ -115,8 +150,9 @@ export const AddTemplatesModal: React.FC<AddTemplatesModalProps> = (props) => {
           </div>
 
           <FreshButton
-            disabled={!chosenStories.length || !chosenGroup}
+            disabled={isAddBtnDisabled}
             text={`${t('dashboard.modals.addTemplate.addTemplates')} (${chosenStories.length})`}
+            onClick={createFromTemplates}
           />
         </div>
       </FreshModal>

@@ -52,7 +52,7 @@ export const useStoriesSize = (
           templateId,
           title: currentGroup.title,
           category: currentGroup.category,
-          desctiption: currentGroup.description,
+          description: currentGroup.description,
           noNotification: true,
           settings: {
             ...currentGroup.settings,

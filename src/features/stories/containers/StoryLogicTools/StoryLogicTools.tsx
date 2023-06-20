@@ -144,6 +144,7 @@ export const StoryLogicTools: React.FC = () => {
         groupId,
         active: true,
         title: currentGroup.title,
+        description: currentGroup.description,
         startTime: currentGroup.startDate,
         endTime: currentGroup.endDate,
         noNotification: true,

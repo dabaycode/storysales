@@ -1,7 +1,7 @@
-import { Story, StoryLayer, fetchCreateStory } from '@features';
-import { nanoid } from 'nanoid';
 import React, { useCallback } from 'react';
 import { useAppDispatch } from '@store';
+import { Story, StoryLayer, fetchCreateStory } from '@features';
+import { nanoid } from 'nanoid';
 import { asyncForEach } from '@utils';
 
 interface UseCreateStoriesFromTemplateProps {
@@ -27,14 +27,35 @@ export const useCreateStoriesFromTemplate = ({
 
       onBeforeCreating && onBeforeCreating();
 
-      const currentStories = stories.map((story) => Object.values(story.layers)).flat();
+      const newStories = [...stories];
 
-      const newStories = currentStories.map((story) => ({
-        ...story,
-        id: nanoid()
-      }));
+      const newLayers = newStories.map((story) => {
+        const newLayersGroupId = nanoid();
 
-      await asyncForEach(newStories, async (story: Story) => {
+        const storyLayes = { ...story.layers };
+
+        for (const key in storyLayes) {
+          if (Object.prototype.hasOwnProperty.call(storyLayes, key)) {
+            const layer = { ...storyLayes[key] };
+            layer.id = nanoid();
+            const layerData = { ...layer.layerData };
+            layerData.layersGroupId = newLayersGroupId;
+            layer.layerData = layerData;
+            layer.widgets.forEach((widget) => {
+              const newWidget = { ...widget };
+              newWidget.id = `W${nanoid()}`;
+              widget = newWidget;
+            });
+            storyLayes[key] = layer;
+          }
+        }
+
+        return storyLayes;
+      });
+
+      const currentStories = newLayers.map((layer) => Object.values(layer)).flat();
+
+      await asyncForEach(currentStories, async (story: Story) => {
         dispatch(
           fetchCreateStory({
             appId: currentAppId,

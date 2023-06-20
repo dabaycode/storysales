@@ -89,10 +89,12 @@ export const fetchCreateTemplate = createAsyncThunk(
       type: GroupsType.TEMPLATE,
       name: params.name,
       languages: languages.map((item: any) => item.shortName),
-      settings: {
-        storiesSize:
-          params.category === Templates.Category.ONBOARDING ? StorySize.LARGE : StorySize.SMALL
-      }
+      settings:
+        params.category === Templates.Category.ONBOARDING
+          ? {
+              storiesSize: StorySize.LARGE
+            }
+          : undefined
     };
 
     const { data } = await API.templates.create(reqParams);
@@ -214,16 +216,20 @@ export const fetchUpdateTemplate = createAsyncThunk(
 
     if (
       ((storageData && storageData.data && !storageData.data.error) || !params.image) &&
-      currentGroup
+      currentGroup &&
+      currentLocale
     ) {
       const reqParams = { ...params };
       let image = null;
 
       reqParams.title = { ...currentGroup.templateData.title, [currentLocale]: params.title };
-      reqParams.description = {
-        ...currentGroup.templateData.description,
-        [currentLocale]: params.description
-      };
+
+      if (params.description) {
+        reqParams.description = {
+          ...currentGroup.templateData.description,
+          [currentLocale]: params.description
+        };
+      }
 
       if (storageData && storageData.data) {
         image = storageData.data.data.file_url;
