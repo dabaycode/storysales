@@ -3,7 +3,6 @@ import block from 'bem-cn';
 import { useParams } from 'react-router-dom';
 import { useSelector } from 'react-redux';
 import { ConfirmEmailModal } from '@modules/AuthModule/_components';
-import { useTranslation } from 'react-i18next';
 import { AddAppPage } from '@modules';
 import { useFetchApps, useSelectApp, ChooseAppContainer } from '@features';
 import { Header } from '@components';

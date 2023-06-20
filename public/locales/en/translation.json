@@ -128,6 +128,14 @@
                 "templateDescription": "Template description",
                 "templateDescriptionPlaceholder": "Enter template description",
                 "addBtn": "Add template"
+            },
+            "addTemplate": {
+                "chooseGroup": "Choose group",
+                "chooseOnboarding": "Choose onboarding",
+                "chooseTemplatesStep": " 1. You choose templates:",
+                "chooseGroupStep": "2. Choose group for templates:",
+                "chooseOnboardingStep": "3. Choose onboarding for templates:",
+                "addTemplates": "Add templates"
             }
         },
         "stories": {

@@ -120,6 +120,7 @@ import IconSeparatorStart from './icon-start-separator';
 import IconStartStories from './icon-start-stories';
 import IconDashboardTemplates from './icon-dashboard-templates';
 import IconCart from './icon-cart';
+import IconCheckArrow from './icon-check-arrow';
 
 export {
   IconElementAlignBottom,
@@ -243,5 +244,6 @@ export {
   IconSeparatorStart,
   IconStartStories,
   IconDashboardTemplates,
-  IconCart
+  IconCart,
+  IconCheckArrow
 };

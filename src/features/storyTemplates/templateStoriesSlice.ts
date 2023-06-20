@@ -26,11 +26,15 @@ import {
   EditorMode,
   StoryLayers,
   LayerData,
-  ScheduleTimeType
+  ScheduleTimeType,
+  StoryLayer
 } from '../stories/types';
+import { Templates, TemplateStoriesState } from './types';
 
-const initialState: StoriesState = {
+const initialState: TemplateStoriesState = {
   stories: {},
+  selectedStoryLayers: [],
+  selectedStoriesCategory: null,
   editor: {
     widgetsBuffer: { storyId: null, widgets: [] },
     selectedLayersGroupId: null,
@@ -54,7 +58,6 @@ export const templateStoriesSlice = createSlice({
     reset: () => initialState,
     initStories(state, action: PayloadAction<StoryLayers>) {
       const stories = getStoriesFlattenedArr(action.payload);
-
       state.stories = action.payload;
       state.editor = {
         widgetsBuffer: { storyId: null, widgets: [] },
@@ -99,6 +102,31 @@ export const templateStoriesSlice = createSlice({
     },
     setChangedObjects(state, action: PayloadAction<ChangedObjectsType[]>) {
       state.editor.changedObjects = action.payload;
+    },
+    setSelectedStories(
+      state,
+      action: PayloadAction<{ layers: StoryLayer[]; category: Templates.Category | null }>
+    ) {
+      state.selectedStoryLayers = action.payload.layers;
+      state.selectedStoriesCategory = action.payload.category;
+    },
+    addSelectedStory(
+      state,
+      action: PayloadAction<{ layer: StoryLayer; category: Templates.Category }>
+    ) {
+      state.selectedStoryLayers = [...state.selectedStoryLayers, action.payload.layer];
+      state.selectedStoriesCategory = action.payload.category;
+    },
+    removeSelectedStory(state, action: PayloadAction<string>) {
+      const filteredLayers = state.selectedStoryLayers.filter(
+        (layer) => layer.id !== action.payload
+      );
+
+      state.selectedStoryLayers = filteredLayers;
+
+      if (filteredLayers.length === 0) {
+        state.selectedStoriesCategory = null;
+      }
     },
     setScheduleLayersGroupId(state, action: PayloadAction<string | null>) {
       state.editor.scheduleLayersGroupId = action.payload;

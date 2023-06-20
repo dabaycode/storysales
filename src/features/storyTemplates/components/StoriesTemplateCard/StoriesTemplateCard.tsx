@@ -1,21 +1,14 @@
 import React, { useCallback, useMemo, useState } from 'react';
 import block from 'bem-cn';
-import {
-  DeleteTemplateModal,
-  STORY_WIDTH,
-  StoriesTemplateBase,
-  Story,
-  StoryPreview,
-  Templates
-} from '@features';
+import { STORY_WIDTH, StoriesTemplateBase, StoryLayers, StoryPreview, Templates } from '@features';
 import { useTranslation } from 'react-i18next';
 import { useHistory } from 'react-router-dom';
 import { CustomGroupControl, GroupType } from '@storysdk/react';
 import Skeleton from 'react-loading-skeleton';
 import { FreshButton, FreshCheckbox } from '@components/_fresh';
-import { Icon, IconPlay } from '@components';
+import { IconPlay } from '@components';
+import { getActiveStoriesFlattenedArr, getInitStoryParams } from '@utils';
 import './StoriesTemplateCard.scss';
-import { getInitStoryParams } from '@utils';
 
 const b = block('StoriesTemplateCard');
 
@@ -28,7 +21,7 @@ interface StoriesTemplateCardProps {
   onPublish?: (id: string) => void;
   onUnpublish?: (id: string) => void;
   onRemove?: (id: string) => void;
-  onChooseTemplate?: (templateId: string, stories: Story[]) => void;
+  onChooseTemplate?: (templateId: string, stories: StoryLayers) => void;
   onSelectTemplate?: (templateId: string) => void;
 }
 
@@ -52,8 +45,6 @@ export const StoriesTemplateCard: React.FC<StoriesTemplateCardProps> = ({
 
   const history = useHistory();
 
-  const [isDeleteModalOpen, setIsDeleteModalOpen] = useState<boolean>(false);
-
   const onClick = useCallback(() => {
     if (!template) return;
 
@@ -69,12 +60,16 @@ export const StoriesTemplateCard: React.FC<StoriesTemplateCardProps> = ({
 
   const [isPreviewOpen, setIsPreviewOpen] = useState<boolean>(false);
 
+  const activeStories = useMemo(() => getActiveStoriesFlattenedArr(template?.stories ?? {}), [
+    template?.stories
+  ]);
+
   const storiesFromTemplate = useMemo(
     () =>
-      template?.stories
+      activeStories
         .slice(0, PREVIEW_STORIES_COUNT)
         .sort((storyA, storyB) => storyA.position - storyB.position),
-    [template?.stories]
+    [activeStories]
   );
 
   const storiesToRender = useMemo(
@@ -129,7 +124,7 @@ export const StoriesTemplateCard: React.FC<StoriesTemplateCardProps> = ({
         </a>
         <p className={b('desc')}>{template.description}</p>
 
-        {isPreviewAvailable && onChooseTemplate && template.stories.length > 0 && (
+        {isPreviewAvailable && onChooseTemplate && activeStories.length > 0 && (
           <div className={b('btnContainer')}>
             <FreshButton
               className={b('btn')}
@@ -144,7 +139,7 @@ export const StoriesTemplateCard: React.FC<StoriesTemplateCardProps> = ({
                 title: template.title,
                 type: GroupType.GROUP,
                 settings: {},
-                stories: [...template.stories]
+                stories: [...activeStories]
                   .sort((storyA, storyB) => storyA.position - storyB.position)
                   .map((item) => ({
                     ...item,
@@ -201,19 +196,12 @@ export const StoriesTemplateCard: React.FC<StoriesTemplateCardProps> = ({
                 color="transparent-grey"
                 size="sm"
                 text={t('dashboard.stories.delete')}
-                onClick={() => setIsDeleteModalOpen(true)}
+                onClick={() => onRemove(template.id)}
               />
             )}
           </div>
         )}
       </div>
-
-      <DeleteTemplateModal
-        handleDeleteTemplate={() => onRemove && onRemove(template.id)}
-        isOpen={isDeleteModalOpen}
-        title={template.title}
-        onClose={() => setIsDeleteModalOpen(false)}
-      />
     </>
   );
 };

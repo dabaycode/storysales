@@ -4,19 +4,21 @@ import { FreshModal } from '@components/_fresh';
 
 interface Props {
   isOpen: boolean;
-  onClose(): void;
   currentImage: CropProps;
+  currentAppId?: string;
+  onClose(): void;
   clearCurrentImage(): void;
   onImageLoaded(params: CropProps): void;
 }
 
 export const CreateGroupModal: React.FC<Props> = (props) => {
-  const { isOpen, currentImage, onClose, onImageLoaded, clearCurrentImage } = props;
+  const { isOpen, currentImage, currentAppId, onClose, onImageLoaded, clearCurrentImage } = props;
 
   return (
     <FreshModal isOpen={isOpen} onClose={onClose}>
       <CreateGroupContainer
         clearCurrentImage={clearCurrentImage}
+        currentAppId={currentAppId}
         currentImage={currentImage}
         onClose={onClose}
         onImageLoaded={onImageLoaded}

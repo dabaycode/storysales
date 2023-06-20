@@ -1,7 +1,7 @@
 import React from 'react';
 import block from 'bem-cn';
 import { useTranslation } from 'react-i18next';
-import { StoriesTemplateBase, StoriesTemplateCard, Story } from '@features';
+import { StoriesTemplateBase, StoriesTemplateCard, StoryLayers } from '@features';
 import './StoriesTemplatesContainer.scss';
 
 const b = block('StoriesTemplatesContainer');
@@ -11,7 +11,7 @@ interface StoriesTemplatesContainerProps {
   templates: StoriesTemplateBase[];
   isLoading?: boolean;
   onSelectTemplate?: (templateId: string) => void;
-  onChooseTemplate?: (templateId: string, stories: Story[]) => void;
+  onChooseTemplate?: (templateId: string, stories: StoryLayers) => void;
 }
 
 export const StoriesTemplatesContainer: React.FC<StoriesTemplatesContainerProps> = ({

@@ -13,8 +13,9 @@ const b = block('CreateOnboardingModal');
 
 interface Props {
   isOpen: boolean;
-  onClose(): void;
+  currentAppId?: string;
   currentImage: CropProps;
+  onClose(): void;
   clearCurrentImage(): void;
 }
 
@@ -29,7 +30,7 @@ const initialState: State = {
 };
 
 export const CreateOnboardingModal: React.FC<Props> = (props) => {
-  const { isOpen, currentImage, onClose, clearCurrentImage } = props;
+  const { isOpen, currentImage, currentAppId, onClose, clearCurrentImage } = props;
   const dispatch = useAppDispatch();
   const { appId } = useParams<{ appId: string }>();
 
@@ -60,7 +61,7 @@ export const CreateOnboardingModal: React.FC<Props> = (props) => {
     if (currentImage) {
       dispatch(
         fetchCreateOnboarding({
-          appId,
+          appId: currentAppId ?? appId,
           name: groupForm.name,
           image: null,
           startTime: DateTime.now().set({ hour: 0, minute: 0 }).toMillis().toString()

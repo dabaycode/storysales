@@ -1,9 +1,9 @@
-import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import React, { useCallback, useEffect, useMemo } from 'react';
 import block from 'bem-cn';
 import { useTranslation } from 'react-i18next';
 import { useHistory } from 'react-router-dom';
 import './StoriesTemplatesItemContainer.scss';
-import { Story, StoryChoosePreview, useFetchTemplateStories } from '@features';
+import { Story, StoryChoosePreview, Templates, useFetchTemplateStories } from '@features';
 import { useSelector } from 'react-redux';
 import { RootState } from '@store';
 import Skeleton from 'react-loading-skeleton';
@@ -16,8 +16,10 @@ const b = block('StoriesTemplatesItemContainer');
 
 interface StoriesTemplatesItemContainerProps {
   templateId: string;
-  choosenStoriesInit?: Story[];
-  onChoose?: (stories: Story[]) => void;
+  category?: Templates.Category;
+  choosenStories: Story[];
+  onChooseStory: (story: Story) => void;
+  onChooseAllStories: () => void;
   onBack?: () => void;
 }
 
@@ -29,9 +31,11 @@ const MOCK_STORY_STYLE = {
 
 export const StoriesTemplatesItemContainer: React.FC<StoriesTemplatesItemContainerProps> = ({
   templateId,
-  choosenStoriesInit,
+  choosenStories,
+  category,
   onBack,
-  onChoose
+  onChooseStory,
+  onChooseAllStories
 }) => {
   const { t } = useTranslation();
 
@@ -57,8 +61,8 @@ export const StoriesTemplatesItemContainer: React.FC<StoriesTemplatesItemContain
       return;
     }
 
-    history.push('/dashboard/templates/stories');
-  }, [history, onBack]);
+    history.push(`/dashboard/templates/${category}`);
+  }, [category, history, onBack]);
 
   const isLoading = useMemo(
     () =>
@@ -73,35 +77,6 @@ export const StoriesTemplatesItemContainer: React.FC<StoriesTemplatesItemContain
       handleGoBack();
     }
   }, [currentTemplate, handleGoBack, templates.status]);
-
-  const [choosenStories, setChoosenStories] = useState<Story[]>(choosenStoriesInit ?? []);
-
-  useEffect(() => {
-    if (onChoose) {
-      onChoose(choosenStories);
-    }
-  }, [choosenStories, onChoose]);
-
-  const chooseStory = useCallback(
-    (story: Story) => {
-      if (choosenStories.find((currentStory) => currentStory.id === story.id)) {
-        setChoosenStories((prev) => prev.filter((prevStory) => prevStory.id !== story.id));
-        return;
-      }
-
-      setChoosenStories((prev) => [...prev, story]);
-    },
-    [choosenStories]
-  );
-
-  const chooseAllStories = useCallback(() => {
-    if (choosenStories.length) {
-      setChoosenStories([]);
-      return;
-    }
-
-    setChoosenStories(currentTemplate?.stories as Story[]);
-  }, [choosenStories.length]);
 
   const currentStories = getActiveStoriesFlattenedArr(templateStories.stories);
 
@@ -142,7 +117,7 @@ export const StoriesTemplatesItemContainer: React.FC<StoriesTemplatesItemContain
                 color="dark-grey"
                 size="sm"
                 text={t('dashboard.templates.chooseAll')}
-                onClick={chooseAllStories}
+                onClick={onChooseAllStories}
               />
             )}
           </div>
@@ -170,10 +145,12 @@ export const StoriesTemplatesItemContainer: React.FC<StoriesTemplatesItemContain
               {currentStories.length > 0 && currentTemplate ? (
                 currentStories.map((story) => (
                   <StoryChoosePreview
-                    handleChoose={chooseStory}
+                    handleChoose={onChooseStory}
                     isChoosen={
                       !!choosenStories.find((currentStory) => currentStory.id === story.id)
                     }
+                    isFilled
+                    isWithActions
                     key={`story-card-preview-${story.id}`}
                     stories={currentStories}
                     story={story}

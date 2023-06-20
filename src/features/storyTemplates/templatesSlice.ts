@@ -8,7 +8,7 @@ import {
   StorySize,
   Templates
 } from '@features';
-import { asyncForEach, getActiveStoriesFlattenedArr, getStoriesByLayers } from '@utils';
+import { asyncForEach, getStoriesByLayers } from '@utils';
 import i18n from '../../i18n/i18n';
 
 interface State {
@@ -109,7 +109,7 @@ export const fetchCreateTemplate = createAsyncThunk(
           settings: data.data.settings,
           category: data.data.category,
           active: false,
-          stories: [],
+          stories: {},
           templateData: {
             title: data.data.title,
             image: data.data.image,
@@ -316,10 +316,11 @@ export const fetchTemplates = createAsyncThunk(
               type: currentTemplate.type,
               settings: currentTemplate.settings,
               category: currentTemplate.category,
-              stories: getActiveStoriesFlattenedArr(storiesByLayers),
+              stories: storiesByLayers,
               templateData: {
                 title: currentTemplate.title,
-                image: currentTemplate.image_url
+                image: currentTemplate.image_url,
+                description: currentTemplate.description
               }
             });
           }
@@ -335,10 +336,11 @@ export const fetchTemplates = createAsyncThunk(
             type: currentTemplate.type,
             settings: currentTemplate.settings,
             category: currentTemplate.category,
-            stories: [],
+            stories: {},
             templateData: {
               title: currentTemplate.title,
-              image: currentTemplate.image_url
+              image: currentTemplate.image_url,
+              description: currentTemplate.description
             }
           });
         });

@@ -1,4 +1,4 @@
-import { Story, StoryLayers } from '@features';
+import { Story, StoryLayer, StoryLayers } from '@features';
 
 export const getStoriesFlattenedArr = (stories: StoryLayers) =>
   Object.values(stories)
@@ -7,6 +7,9 @@ export const getStoriesFlattenedArr = (stories: StoryLayers) =>
 
 export const getActiveStoriesFlattenedArr = (stories: StoryLayers) =>
   Object.values(stories).map((story) => story.layers[story.activeLayerId]);
+
+export const getActiveStoriesFlattenedArrFromLayersArr = (stories: StoryLayer[]) =>
+  stories.map((story) => story.layers[story.activeLayerId]);
 
 export const getActiveStories = (stories: StoryLayers) =>
   Object.values(stories).reduce((acc: { [index: string]: Story }, story) => {

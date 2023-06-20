@@ -1,6 +1,14 @@
-import { Templates } from '@features';
-import { Story } from '@features/stories';
+import { StoryLayers } from '@features/stories';
 import { GroupType } from '@storysdk/react';
+
+export * from './TemplateStoriesState';
+
+export namespace Templates {
+  export enum Category {
+    ONBOARDING = 'onboarding',
+    STORIES = 'stories'
+  }
+}
 
 export interface StoriesTemplateBase {
   id: string;
@@ -8,7 +16,7 @@ export interface StoriesTemplateBase {
   image: string;
   fileId?: string;
   description: string;
-  stories: Story[];
+  stories: StoryLayers;
   category: Templates.Category;
   type: GroupType;
   active: boolean;
