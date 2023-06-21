@@ -2,22 +2,24 @@ import React from 'react';
 import block from 'bem-cn';
 import { useSelector } from 'react-redux';
 import { RootState, useAppDispatch } from '@store';
-import { EditorMode, GroupsType, storiesSlice } from '@features';
+import { EditorMode, GroupsType } from '@features';
 import { useTranslation } from 'react-i18next';
-import './EditorModeToggle.scss';
 import { useParams } from 'react-router-dom';
-import { useCurrentStoriesSlice } from '@features/stories/hooks';
+import { useCurrentStoriesSlice, useCurrentStoriesType } from '@features/stories/hooks';
+import './EditorModeToggle.scss';
 
 const b = block('EditorModeToggle');
 
 export const EditorModeToggle: React.FC = () => {
-  const editorMode = useSelector((store: RootState) => store.stories.editor.editorMode);
-  const dispatch = useAppDispatch();
-  const { t } = useTranslation();
-
   const { type } = useParams<{
     type: GroupsType;
   }>();
+
+  const storiesType = useCurrentStoriesType(type);
+  const editorMode = useSelector((store: RootState) => store[storiesType].editor.editorMode);
+  const dispatch = useAppDispatch();
+  const { t } = useTranslation();
+
   const currentStoriesSlice = useCurrentStoriesSlice(type);
 
   const handleChangeMode = (mode: EditorMode) => {

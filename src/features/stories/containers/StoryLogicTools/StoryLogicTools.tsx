@@ -20,12 +20,15 @@ import {
   fetchUpdateTemplate,
   GroupsType,
   LayerWidgetObjectType,
-  ScoreType,
-  storiesSlice
+  ScoreType
 } from '@features';
 import { useParams } from 'react-router-dom';
 import { WidgetsTypes } from '@storysdk/react';
-import { useGetCurrentGroup } from '@features/stories/hooks';
+import {
+  useCurrentStoriesSlice,
+  useCurrentStoriesType,
+  useGetCurrentGroup
+} from '@features/stories/hooks';
 import { getInitStoryParams } from '@utils';
 import { StoryLogicEmptyMessage } from './_components/StoryLogicEmptyMessage';
 import './StoryLogicTools.scss';
@@ -47,7 +50,11 @@ export const StoryLogicTools: React.FC = () => {
     templateId?: string;
     type: GroupsType;
   }>();
-  const stories = useSelector((store: RootState) => store.stories.stories);
+
+  const storiesType = useCurrentStoriesType(type);
+  const currentStoriesSlice = useCurrentStoriesSlice(type);
+
+  const stories = useSelector((store: RootState) => store[storiesType].stories);
   const storiesArr = Object.values(stories).sort((storyA, storyB) =>
     storyA.position < storyB.position ? -1 : 1
   );
@@ -139,10 +146,30 @@ export const StoryLogicTools: React.FC = () => {
       (currentGroup.settings?.scoreType !== scoreType ||
         currentGroup.settings?.scoreResultLayersGroupId !== selectedLayersGroupId)
     ) {
+      if (type === GroupsType.TEMPLATE) {
+        const templateParams = {
+          templateId,
+          active: currentGroup.active,
+          title: currentGroup.title,
+          description: currentGroup.description,
+          type: currentGroup.type,
+          category: currentGroup.category,
+          noNotification: true,
+          settings: {
+            ...currentGroup.settings,
+            scoreType,
+            scoreResultLayersGroupId: selectedLayersGroupId
+          }
+        };
+
+        dispatch(fetchUpdateTemplate(templateParams));
+        return;
+      }
+
       const params = {
         appId,
         groupId,
-        active: true,
+        active: currentGroup.active,
         title: currentGroup.title,
         description: currentGroup.description,
         startTime: currentGroup.startDate,
@@ -154,15 +181,14 @@ export const StoryLogicTools: React.FC = () => {
           scoreResultLayersGroupId: selectedLayersGroupId
         }
       };
+
       if (type === GroupsType.ONBOARDING) {
         dispatch(fetchUpdateOnboarding(params));
       } else if (type === GroupsType.GROUP) {
         dispatch(fetchUpdateGroup(params));
-      } else if (type === GroupsType.TEMPLATE) {
-        dispatch(fetchUpdateTemplate(params));
       }
     }
-  }, [type, scoreType, selectedLayersGroupId]);
+  }, [type, scoreType, selectedLayersGroupId, currentGroup]);
 
   const handleChooseLayersGroupId = (id: string) => {
     const layersGroupId =
@@ -209,7 +235,7 @@ export const StoryLogicTools: React.FC = () => {
         }
       }
     };
-    dispatch(storiesSlice.actions.updateStory(storyChanged));
+    dispatch(currentStoriesSlice.actions.updateStory(storyChanged));
   };
   const handleChangeLayer = (layerId: string) => {
     setSelectedLayerId(layerId);

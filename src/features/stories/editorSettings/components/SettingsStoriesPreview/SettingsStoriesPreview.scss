@@ -2,13 +2,19 @@
 
 .SettingsStoriesPreview {
   &__stories {
-    padding: 8px;
     border-radius: 8px;
+    padding-bottom: 4px;
     background-color: map-get($theme-colors, 'black');
   }
 
   &__storiesContainer {
     display: flex;
+    overflow-x: auto;
+    gap: 8px;
+    padding: 8px;
+    padding-bottom: 4px;
+
+    @include use-dark-scroll;
   }
 
   &__circle {
@@ -31,7 +37,6 @@
   &__card {
     width: 44px;
     height: 78px;
-    margin-right: 8px;
     border-radius: 4px;
     overflow: hidden;
     flex-shrink: 0;
