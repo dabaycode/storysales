@@ -122,7 +122,7 @@ export const EditorHeader: React.FC = memo(() => {
                   id: currentGroup?.id,
                   imageUrl: currentGroup?.image,
                   title: currentGroup?.title,
-                  type: currentGroup.type as any,
+                  type: currentGroup.type,
                   settings: currentGroup.settings,
                   // @ts-ignore
                   stories: getStoriesFlattenedArr(stories)

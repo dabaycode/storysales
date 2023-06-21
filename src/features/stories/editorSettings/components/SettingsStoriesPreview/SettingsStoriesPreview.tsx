@@ -27,7 +27,7 @@ export const SettingsStoriesPreview: React.FC<SettingsStoriesPreviewProps> = ({
 
   return (
     <div className={b('stories')}>
-      <ScrollContainer className={b('storiesContainer').toString()}>
+      <div className={b('storiesContainer')}>
         {stories.map((story) => (
           <div
             className={b('card', {
@@ -47,7 +47,7 @@ export const SettingsStoriesPreview: React.FC<SettingsStoriesPreviewProps> = ({
             </div>
           </div>
         )}
-      </ScrollContainer>
+      </div>
     </div>
   );
 };
