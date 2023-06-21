@@ -6,6 +6,7 @@ import {
   Story,
   Templates,
   templateStoriesSlice,
+  templatesSlice,
   useFetchTemplates
 } from '@features';
 import { StoriesTemplatesCatalogContainer } from '@features/storyTemplates/containers/StoriesTemplatesCatalogContainer';
@@ -36,6 +37,8 @@ export const StoryTemplatesRoute: React.FC = () => {
   const templateStories = useSelector((store: RootState) => store.templateStories);
   const selectedStoryLayers = templateStories.selectedStoryLayers;
   const allStoriesArr = Object.values(templateStories.stories);
+  const templates = useSelector((store: RootState) => store.templates);
+  const currentTemplate = templates.templates.find((template) => template.id === templateId);
 
   const selectedStories = useMemo(() => {
     const activeStoriesArr = getActiveStoriesFlattenedArr(templateStories.stories);
@@ -68,6 +71,17 @@ export const StoryTemplatesRoute: React.FC = () => {
     }
   }, [allStoriesArr, category, dispatch, selectedStoryLayers.length]);
 
+  const handleChooseAllStories = useCallback(
+    (isAllChosen: boolean) => {
+      if (currentTemplate?.settings?.scoreResultLayersGroupId && isAllChosen) {
+        dispatch(templateStoriesSlice.actions.setSelectedGroupSettings(currentTemplate?.settings));
+      } else {
+        dispatch(templateStoriesSlice.actions.setSelectedGroupSettings(null));
+      }
+    },
+    [currentTemplate?.settings, dispatch]
+  );
+
   useFetchTemplates({
     category,
     isWithStories: true,
@@ -81,8 +95,9 @@ export const StoryTemplatesRoute: React.FC = () => {
       ) : (
         <StoriesTemplatesItemContainer
           category={category}
-          choosenStories={selectedStories}
+          chosenStories={selectedStories}
           templateId={templateId}
+          onAfterChooseAllStories={handleChooseAllStories}
           onChooseAllStories={chooseAllStories}
           onChooseStory={chooseStory}
         />

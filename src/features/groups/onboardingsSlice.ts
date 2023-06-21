@@ -110,6 +110,7 @@ export const fetchCreateOnboarding = createAsyncThunk(
           endDate: data.data.end_time,
           type: data.data.type,
           active: false,
+          settings: data.data.settings,
           groupData: {
             title: data.data.title,
             image: data.data.image

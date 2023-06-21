@@ -35,6 +35,7 @@ const initialState: TemplateStoriesState = {
   stories: {},
   selectedStoryLayers: [],
   selectedStoriesCategory: null,
+  selectedGroupSettings: null,
   editor: {
     widgetsBuffer: { storyId: null, widgets: [] },
     selectedLayersGroupId: null,
@@ -109,6 +110,9 @@ export const templateStoriesSlice = createSlice({
     ) {
       state.selectedStoryLayers = action.payload.layers;
       state.selectedStoriesCategory = action.payload.category;
+    },
+    setSelectedGroupSettings(state, action: PayloadAction<any>) {
+      state.selectedGroupSettings = action.payload;
     },
     addSelectedStory(
       state,

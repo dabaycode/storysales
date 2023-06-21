@@ -1,5 +1,5 @@
 import { GroupsType, fetchUpdateOnboarding } from '@features/groups';
-import { fetchUpdateTemplate } from '@features/storyTemplates';
+import { Templates, fetchUpdateTemplate } from '@features/storyTemplates';
 import { useAppDispatch } from '@store';
 import { StorySize } from '@storysdk/react';
 import { Dispatch, SetStateAction, useEffect, useState } from 'react';
@@ -24,6 +24,7 @@ export const useStoriesSize = (
   useEffect(() => {
     if (
       appId &&
+      storiesSize &&
       currentGroup?.type === GroupsType.ONBOARDING &&
       currentGroup?.settings?.storiesSize !== storiesSize
     ) {
@@ -44,7 +45,9 @@ export const useStoriesSize = (
       );
     } else if (
       templateId &&
+      storiesSize &&
       currentGroup?.type === GroupsType.TEMPLATE &&
+      currentGroup?.category === Templates.Category.ONBOARDING &&
       currentGroup?.settings?.storiesSize !== storiesSize
     ) {
       dispatch(

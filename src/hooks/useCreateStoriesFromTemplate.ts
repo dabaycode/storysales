@@ -1,19 +1,29 @@
 import React, { useCallback } from 'react';
 import { useAppDispatch } from '@store';
-import { Story, StoryLayer, fetchCreateStory } from '@features';
+import {
+  GroupsType,
+  StoriesGroup,
+  Story,
+  StoryLayer,
+  fetchCreateStory,
+  fetchUpdateGroup,
+  fetchUpdateOnboarding
+} from '@features';
 import { nanoid } from 'nanoid';
 import { asyncForEach } from '@utils';
 
 interface UseCreateStoriesFromTemplateProps {
   currentAppId: string;
-  currentGroupId: string;
+  currentGroup?: StoriesGroup;
+  templateSettings?: any;
   onBeforeCreating?: () => void;
   onAfterCreating?: () => void;
 }
 
 export const useCreateStoriesFromTemplate = ({
   currentAppId,
-  currentGroupId,
+  currentGroup,
+  templateSettings,
   onBeforeCreating,
   onAfterCreating
 }: UseCreateStoriesFromTemplateProps) => {
@@ -21,11 +31,13 @@ export const useCreateStoriesFromTemplate = ({
 
   const create = useCallback(
     async (stories: StoryLayer[]) => {
-      if (!currentAppId || !currentGroupId) {
+      if (!currentAppId || !currentGroup) {
         return;
       }
 
       onBeforeCreating && onBeforeCreating();
+
+      let scoreResultLayersGroupId = templateSettings?.scoreResultLayersGroupId;
 
       const newStories = [...stories];
 
@@ -37,8 +49,14 @@ export const useCreateStoriesFromTemplate = ({
         for (const key in storyLayes) {
           if (Object.prototype.hasOwnProperty.call(storyLayes, key)) {
             const layer = { ...storyLayes[key] };
+
             layer.id = nanoid();
             const layerData = { ...layer.layerData };
+
+            if (layerData.layersGroupId === scoreResultLayersGroupId) {
+              scoreResultLayersGroupId = newLayersGroupId;
+            }
+
             layerData.layersGroupId = newLayersGroupId;
             layer.layerData = layerData;
             layer.widgets.forEach((widget) => {
@@ -59,15 +77,40 @@ export const useCreateStoriesFromTemplate = ({
         dispatch(
           fetchCreateStory({
             appId: currentAppId,
-            groupId: currentGroupId,
+            groupId: currentGroup.id,
             story
           })
         );
       });
 
+      if (
+        scoreResultLayersGroupId &&
+        currentStories.some((story) => story.layerData.layersGroupId === scoreResultLayersGroupId)
+      ) {
+        const params = {
+          appId: currentAppId,
+          groupId: currentGroup.id,
+          active: currentGroup.active,
+          title: currentGroup.title,
+          startTime: currentGroup.startDate,
+          endTime: currentGroup.endDate,
+          noNotification: true,
+          settings: {
+            ...currentGroup.settings,
+            scoreResultLayersGroupId
+          }
+        };
+
+        if (currentGroup.type === GroupsType.GROUP) {
+          dispatch(fetchUpdateGroup(params));
+        } else if (currentGroup.type === GroupsType.ONBOARDING) {
+          dispatch(fetchUpdateOnboarding(params));
+        }
+      }
+
       onAfterCreating && onAfterCreating();
     },
-    [currentAppId, currentGroupId, onBeforeCreating, onAfterCreating, dispatch]
+    [currentAppId, currentGroup, onBeforeCreating, templateSettings, onAfterCreating, dispatch]
   );
 
   return (stories: StoryLayer[]) => create(stories);

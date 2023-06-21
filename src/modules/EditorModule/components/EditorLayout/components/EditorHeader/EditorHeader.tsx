@@ -17,8 +17,8 @@ import { useCurrentStoriesType } from '@features/stories/hooks';
 import { getStoriesFlattenedArr } from '@utils';
 import { HeaderButton } from '@components';
 import { PreviewSettings } from './_components/PreviewSettings';
-import './EditorHeader.scss';
 import '@storysdk/react/dist/bundle.css';
+import './EditorHeader.scss';
 
 const b = block('EditorHeader');
 

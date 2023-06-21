@@ -24,6 +24,8 @@ export const DashboardLayout: React.FC<DashboardLayoutProps> = (props) => {
   const userState = useSelector((store: RootState) => store.user);
   const app = useSelector((store: RootState) => store.appManager);
 
+  const onboarding = useSelector((store: RootState) => store.onboardings);
+
   const [isConfirmOpen, setIsConfrimOpen] = useState(false);
 
   useEffect(() => {

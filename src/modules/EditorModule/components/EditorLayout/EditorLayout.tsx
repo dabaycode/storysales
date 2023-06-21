@@ -35,7 +35,7 @@ export const EditorLayout: React.FC = ({ children }) => {
   useSelectApp(appId);
   useFetchGroups({
     appId,
-    isTemplates: type === GroupsType.TEMPLATE,
+    type,
     templateCategory: category
   });
 

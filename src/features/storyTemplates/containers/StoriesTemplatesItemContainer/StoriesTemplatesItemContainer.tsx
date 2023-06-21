@@ -17,10 +17,11 @@ const b = block('StoriesTemplatesItemContainer');
 interface StoriesTemplatesItemContainerProps {
   templateId: string;
   category?: Templates.Category;
-  choosenStories: Story[];
+  chosenStories: Story[];
   onChooseStory: (story: Story) => void;
   onChooseAllStories: () => void;
   onBack?: () => void;
+  onAfterChooseAllStories?(isAllChosen: boolean): void;
 }
 
 const MOCK_STORY_STYLE = {
@@ -31,11 +32,12 @@ const MOCK_STORY_STYLE = {
 
 export const StoriesTemplatesItemContainer: React.FC<StoriesTemplatesItemContainerProps> = ({
   templateId,
-  choosenStories,
+  chosenStories,
   category,
   onBack,
   onChooseStory,
-  onChooseAllStories
+  onChooseAllStories,
+  onAfterChooseAllStories
 }) => {
   const { t } = useTranslation();
 
@@ -83,6 +85,20 @@ export const StoriesTemplatesItemContainer: React.FC<StoriesTemplatesItemContain
   const openEditor = useCallback(() => {
     history.push(`/templateEditor/template/${currentTemplate?.category}/${templateId}`);
   }, [history, templateId, currentTemplate]);
+
+  useEffect(() => {
+    if (chosenStories.length === 0) {
+      return;
+    }
+
+    const isAllChoosen = chosenStories.every((story) =>
+      currentStories.find((currentStory) => currentStory.id === story.id)
+    );
+
+    if (onAfterChooseAllStories) {
+      onAfterChooseAllStories(isAllChoosen);
+    }
+  }, [chosenStories, currentStories, onAfterChooseAllStories]);
 
   return (
     <div className={b()}>
@@ -146,9 +162,7 @@ export const StoriesTemplatesItemContainer: React.FC<StoriesTemplatesItemContain
                 currentStories.map((story) => (
                   <StoryChoosePreview
                     handleChoose={onChooseStory}
-                    isChoosen={
-                      !!choosenStories.find((currentStory) => currentStory.id === story.id)
-                    }
+                    isChoosen={!!chosenStories.find((currentStory) => currentStory.id === story.id)}
                     isFilled
                     isWithActions
                     key={`story-card-preview-${story.id}`}
