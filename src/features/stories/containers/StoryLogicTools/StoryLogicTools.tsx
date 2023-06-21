@@ -275,6 +275,7 @@ export const StoryLogicTools: React.FC = () => {
                 <SettingsScoreAnswers
                   // @ts-ignore
                   answers={widget.content.params.answers ?? []}
+                  groupType={type}
                   key={`score-${widget.id}`}
                   // @ts-ignore
                   leftChildType={AnswerTypesMap[widget.content.type]}

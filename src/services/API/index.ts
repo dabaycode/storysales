@@ -233,7 +233,7 @@ export const API = {
         image_url: {},
         start_time: params.startTime ? `${params.startTime}` : '',
         end_time: params.endTime ? `${params.endTime}` : '',
-        active: true,
+        active: false,
         settings: params.settings ?? {}
       };
 

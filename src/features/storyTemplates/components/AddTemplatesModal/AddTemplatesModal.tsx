@@ -11,6 +11,8 @@ import {
   Templates
 } from '@features';
 import { useHistory } from 'react-router-dom';
+import { RootState } from '@store';
+import { useSelector } from 'react-redux';
 import { FreshButton, FreshModal, FreshModalTitle } from '@components/_fresh';
 import { getActiveStoriesFlattenedArrFromLayersArr } from '@utils';
 import { useCreateStoriesFromTemplate } from '@hooks';
@@ -43,12 +45,18 @@ export const AddTemplatesModal: React.FC<AddTemplatesModalProps> = (props) => {
 
   const { t } = useTranslation();
 
+  const templateSettings = useSelector(
+    (store: RootState) => store.templateStories.selectedGroupSettings
+  );
+
   const activeStories = getActiveStoriesFlattenedArrFromLayersArr(props.stories);
   const [chosenStories, setChosenStories] = useState<string[]>(
     activeStories.map((story) => story.layerData.layersGroupId)
   );
   const [chosenGroup, setChosenGroup] = useState<string>(groups.length ? groups[0].id : '');
   const [isAddBtnDisabled, setIsAddBtnDisabled] = useState<boolean>(true);
+
+  const currentGroup = groups.find((group) => group.id === chosenGroup);
 
   const handleChooseStory = (story: Story) => {
     if (chosenStories.includes(story.layerData.layersGroupId)) {
@@ -62,7 +70,7 @@ export const AddTemplatesModal: React.FC<AddTemplatesModalProps> = (props) => {
     setIsAddBtnDisabled(!chosenStories.length || !chosenGroup);
   }, [chosenStories.length, chosenGroup]);
 
-  const handleGoToEditor = () => {
+  const handleAfterCreating = () => {
     history.push(
       `/editor/${props.appId}/${category === Templates.Category.STORIES ? 'group' : 'onboarding'
       }/${chosenGroup}`
@@ -71,9 +79,10 @@ export const AddTemplatesModal: React.FC<AddTemplatesModalProps> = (props) => {
 
   const createFromTemplate = useCreateStoriesFromTemplate({
     currentAppId: appId,
-    currentGroupId: chosenGroup,
+    currentGroup,
     onBeforeCreating: () => setIsAddBtnDisabled(true),
-    onAfterCreating: handleGoToEditor
+    onAfterCreating: handleAfterCreating,
+    templateSettings
   });
 
   const handleChooseGroup = (groupId: string) => {

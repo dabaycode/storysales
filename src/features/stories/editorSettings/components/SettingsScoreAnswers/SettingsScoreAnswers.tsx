@@ -1,9 +1,16 @@
 import React from 'react';
 import block from 'bem-cn';
 import { Emoji } from 'emoji-mart';
-import { LayerWidgetObjectType, ScoreType, SettingsAnswersType, storiesSlice } from '@features';
+import {
+  GroupsType,
+  LayerWidgetObjectType,
+  ScoreType,
+  SettingsAnswersType,
+  storiesSlice
+} from '@features';
 import { useTranslation } from 'react-i18next';
 import { useDispatch } from 'react-redux';
+import { useCurrentStoriesSlice } from '@features/stories/hooks';
 import { Icon } from '@components';
 import './SettingsScoreAnswers.scss';
 
@@ -14,6 +21,7 @@ interface SettingsAnswersPropsType {
   widget: LayerWidgetObjectType;
   type: ScoreType;
   leftChildType: SettingsAnswersType;
+  groupType: GroupsType;
   correctAnswerId?: string;
   markCorrectAnswer?: boolean;
 }
@@ -22,12 +30,15 @@ export const SettingsScoreAnswers: React.FC<SettingsAnswersPropsType> = ({
   answers,
   type,
   widget,
+  groupType,
   leftChildType,
   correctAnswerId,
   markCorrectAnswer
 }) => {
   const { t } = useTranslation();
   const dispatch = useDispatch();
+
+  const currentStorySlice = useCurrentStoriesSlice(groupType);
 
   const handleChangeScore = (id: string) => (event: any) => {
     const value = event.target.value;
@@ -42,7 +53,7 @@ export const SettingsScoreAnswers: React.FC<SettingsAnswersPropsType> = ({
     }
 
     dispatch(
-      storiesSlice.actions.updateStoryWidget({
+      currentStorySlice.actions.updateStoryWidget({
         widgetId: widget.id,
         storyId: widget.storyId,
         layersGroupId: widget.layersGroupId,

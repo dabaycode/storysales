@@ -1,7 +1,8 @@
-import React, { useCallback } from 'react';
+import React, { useCallback, useEffect } from 'react';
 import {
   GroupItem,
   StoriesGroup,
+  StoriesTemplateBase,
   StoriesTemplatesContainer,
   StoriesTemplatesItemContainer,
   Story,
@@ -43,12 +44,22 @@ export const ChooseTemplatePage: React.FC<ChooseTemplatePageProps> = ({
   const currentAppId = useSelector((store: RootState) => store.appManager.current) ?? '';
   const currentGroupId = useSelector((store: RootState) => store.groups.current) ?? '';
 
-  const [choosenStories, setChoosenStories] = React.useState<StoryLayer[]>([]);
-  const [choosenTemplateId, setChoosenTemplateId] = React.useState<string>('');
+  const [currentTemplate, setCurrentTemplate] = React.useState<StoriesTemplateBase | null>(null);
+
+  const [chosenStories, setChosenStories] = React.useState<StoryLayer[]>([]);
   const [isContinueDisabled, setIsContinueDisabled] = React.useState<boolean>(false);
 
   const templates = useSelector((store: RootState) => store.templates);
-  const currentTemplate = templates.templates.find((template) => template.id === templateId);
+
+  useEffect(() => {
+    if (templateId) {
+      setCurrentTemplate(
+        templates.templates.find((template) => template.id === templateId) ?? null
+      );
+    } else {
+      setCurrentTemplate(null);
+    }
+  }, [templateId, templates.templates]);
 
   const history = useHistory();
 
@@ -56,32 +67,33 @@ export const ChooseTemplatePage: React.FC<ChooseTemplatePageProps> = ({
     history.push(`/dashboard/${currentAppId}/stories/${currentGroupId}`);
   }, [currentAppId, currentGroupId, history]);
 
+  const chooseTemplate = useCallback(
+    (templateID, stories) => {
+      if (currentTemplate?.id === templateID) {
+        setChosenStories([]);
+        setCurrentTemplate(null);
+      } else {
+        setChosenStories(stories);
+        setCurrentTemplate(
+          templates.templates.find((template) => template.id === templateID) ?? null
+        );
+      }
+    },
+    [currentTemplate, templates.templates]
+  );
+
   const createFromTemplate = useCreateStoriesFromTemplate({
     currentAppId,
-    currentGroupId,
+    currentGroup,
+    templateSettings: currentTemplate?.settings,
     onBeforeCreating: () => setIsContinueDisabled(true),
     onAfterCreating: handleGoToDashboard
   });
 
-  const chooseTemplate = useCallback(
-    (templateID, stories) => {
-      if (choosenTemplateId === templateID) {
-        setChoosenTemplateId('');
-        setChoosenStories([]);
-      } else {
-        setChoosenTemplateId(templateID);
-        setChoosenStories(stories);
-      }
-    },
-    [choosenTemplateId]
-  );
-
   const chooseStory = useCallback(
     (story: Story) => {
-      if (
-        choosenStories.find((currentStory) => currentStory.id === story.layerData.layersGroupId)
-      ) {
-        setChoosenStories((prev) =>
+      if (chosenStories.find((currentStory) => currentStory.id === story.layerData.layersGroupId)) {
+        setChosenStories((prev) =>
           prev.filter((prevStory) => prevStory.id !== story.layerData.layersGroupId)
         );
       } else if (currentTemplate) {
@@ -93,19 +105,19 @@ export const ChooseTemplatePage: React.FC<ChooseTemplatePageProps> = ({
           return;
         }
 
-        setChoosenStories((prev) => [...prev, storyLayer]);
+        setChosenStories((prev) => [...prev, storyLayer]);
       }
     },
-    [choosenStories, currentTemplate]
+    [chosenStories, currentTemplate]
   );
 
   const chooseAllStories = useCallback(() => {
-    if (choosenStories.length) {
-      setChoosenStories([]);
+    if (chosenStories.length) {
+      setChosenStories([]);
     } else if (currentTemplate) {
-      setChoosenStories(Object.values(currentTemplate.stories));
+      setChosenStories(Object.values(currentTemplate.stories));
     }
-  }, [choosenStories.length, currentTemplate]);
+  }, [chosenStories.length, currentTemplate]);
 
   return (
     <div className={b()}>
@@ -121,17 +133,17 @@ export const ChooseTemplatePage: React.FC<ChooseTemplatePageProps> = ({
           />
           <FreshButton
             className={b('btn').toString()}
-            disabled={!choosenStories.length || isContinueDisabled}
+            disabled={!chosenStories.length || isContinueDisabled}
             size="lg"
-            text={`${t('dashboard.templates.continue')} (${choosenStories.length})`}
-            onClick={() => createFromTemplate(choosenStories)}
+            text={`${t('dashboard.templates.continue')} (${chosenStories.length})`}
+            onClick={() => createFromTemplate(chosenStories)}
           />
         </div>
       </div>
       <div className={b('container')}>
         {!templateId ? (
           <StoriesTemplatesContainer
-            choosenTemplateId={choosenTemplateId}
+            choosenTemplateId={currentTemplate?.id ?? ''}
             isLoading={templates.status === 'pending' || templates.status === 'idle'}
             templates={templates.templates}
             onChooseTemplate={(currentTemplateId: string, stories: StoryLayers) => {
@@ -141,7 +153,7 @@ export const ChooseTemplatePage: React.FC<ChooseTemplatePageProps> = ({
           />
         ) : (
           <StoriesTemplatesItemContainer
-            choosenStories={choosenStories.map((story) => story.layers[story.activeLayerId])}
+            chosenStories={chosenStories.map((story) => story.layers[story.activeLayerId])}
             templateId={templateId}
             onBack={() => onSelectTemplate('')}
             onChooseAllStories={chooseAllStories}
