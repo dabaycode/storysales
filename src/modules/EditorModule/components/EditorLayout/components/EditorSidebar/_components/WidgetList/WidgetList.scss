@@ -5,28 +5,7 @@
   flex-direction: column;
   align-items: stretch;
   padding: 12px 12px 12px 12px;
-  //overflow-y: scroll;
   height: 100%;
-
-  //@include use-dark-scroll;
-
-  //&::-webkit-scrollbar{
-  //  width: 8px;
-  //  height: 8px;
-  //}
-  //
-  //&::-webkit-scrollbar-thumb{
-  //  background: #05051D;
-  //  border-radius: 10px;
-  //}
-  //
-  //&::-webkit-scrollbar-thumb:hover{
-  //}
-  //
-  //&::-webkit-scrollbar-track{
-  //  background: #18182E;
-  //  border-radius: 10px;
-  //}
 
   &__item {
     display: flex;

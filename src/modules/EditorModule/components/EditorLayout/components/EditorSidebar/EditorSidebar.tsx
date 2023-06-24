@@ -1,7 +1,12 @@
 import React, { memo } from 'react';
 import block from 'bem-cn';
-import { Icon } from '@components';
-import { EditorEmojiTab, EditorSimpleTab, EditorWidgetsTab } from './_components';
+import { Icon, IconTemplates } from '@components';
+import {
+  EditorEmojiTab,
+  EditorSimpleTab,
+  EditorTemplatesTab,
+  EditorWidgetsTab
+} from './_components';
 
 import './EditorSidebar.scss';
 
@@ -27,23 +32,29 @@ export const EditorSidebar: React.FC = memo(() => {
     <div className={b()}>
       <nav className={b('navigation')}>
         <button className={b('link', { active: showMain && tab === 0 })} onClick={handleSetTab(0)}>
-          <Icon className={b('icon').toString()} name="text-3" variant="editor" />
+          <IconTemplates className={b('icon', { filled: true }).toString()} />
         </button>
         <button className={b('link', { active: showMain && tab === 1 })} onClick={handleSetTab(1)}>
-          <Icon className={b('icon').toString()} name="lightning" variant="editor" />
+          <Icon className={b('icon').toString()} name="text-3" variant="editor" />
         </button>
         <button className={b('link', { active: showMain && tab === 2 })} onClick={handleSetTab(2)}>
+          <Icon className={b('icon').toString()} name="lightning" variant="editor" />
+        </button>
+        <button className={b('link', { active: showMain && tab === 3 })} onClick={handleSetTab(3)}>
           <Icon className={b('icon').toString()} name="sticker" variant="editor" />
         </button>
       </nav>
       <div className={b('main', { show: showMain })}>
         <div className={b('tab', { current: tab === 0, index: `${tab}` })}>
-          <EditorSimpleTab />
+          <EditorTemplatesTab />
         </div>
         <div className={b('tab', { current: tab === 1, index: `${tab}` })}>
-          <EditorWidgetsTab />
+          <EditorSimpleTab />
         </div>
         <div className={b('tab', { current: tab === 2, index: `${tab}` })}>
+          <EditorWidgetsTab />
+        </div>
+        <div className={b('tab', { current: tab === 3, index: `${tab}` })}>
           <EditorEmojiTab />
         </div>
       </div>
