@@ -63,6 +63,15 @@
       }
     }
 
+    &_dark {
+      background: map-get($theme-colors, 'black');
+      color: #ffffff;
+
+      &:hover {
+        background: map-get($theme-colors, 'black');
+      }
+    }
+
     &_white {
       background: #F8F7F8;
       color: map-get($fresh-theme-colors, 'black');

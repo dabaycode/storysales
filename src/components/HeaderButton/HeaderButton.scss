@@ -35,6 +35,14 @@
       background-color: transparent;
     }
 
+    &_transparent-white {
+      background-color: transparent;
+
+      .HeaderButton__icon {
+        stroke: #FFFFFF;
+      }
+    }
+
     &_accent {
       background-color: #FF00D0;
       font-size: 12px;

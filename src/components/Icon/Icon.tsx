@@ -80,7 +80,8 @@ import {
   IconFlagEs,
   IconPasswordShown,
   IconSchedule,
-  IconIphoneSmallBlack
+  IconIphoneSmallBlack,
+  IconTemplates
 } from './icons';
 
 const icons: any = {
@@ -152,6 +153,7 @@ const editorIcons: any = {
   'text-1': IconText1,
   'text-2': IconText2,
   'text-3': IconText3,
+  templates: IconTemplates,
   lightning: IconLightning,
   sticker: IconSticker,
   rectangle: IconRectangle,

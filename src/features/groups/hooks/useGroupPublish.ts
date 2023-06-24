@@ -32,8 +32,6 @@ export const useGroupPublish = (
       }
     });
 
-    console.log(group);
-
     if (group && isGroupShouldBePublished && !group?.active) {
       dispatch(fetchChangeGroupPublishStatus({ groupId, appId, active: true }));
     } else if (group && !isGroupShouldBePublished && group?.active) {
