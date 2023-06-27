@@ -4,7 +4,7 @@ import { QueryParamProvider } from 'use-query-params';
 import { ReactRouter5Adapter } from 'use-query-params/adapters/react-router-5';
 import { parse, stringify } from 'query-string';
 import { BrowserRouter as Router } from 'react-router-dom';
-import { AuthModule, DashboardModule, EditorModule, AccountModule } from '@modules';
+import { AuthModule, DashboardModule, EditorModule, AccountModule, SharingModule } from '@modules';
 import { FontsContainer } from '@features';
 import { LocaleWrapper } from '@hocs';
 import { Auth } from '@utils';
@@ -31,6 +31,7 @@ export const App: React.FC = () => {
             <DashboardModule />
             <EditorModule />
             <AccountModule />
+            <SharingModule />
           </QueryParamProvider>
         </Router>
 

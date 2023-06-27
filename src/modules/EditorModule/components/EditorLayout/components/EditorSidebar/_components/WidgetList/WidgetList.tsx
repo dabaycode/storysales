@@ -1,8 +1,7 @@
 import React from 'react';
 import block from 'bem-cn';
 import SimpleBar from 'simplebar-react';
-// eslint-disable-next-line import/no-extraneous-dependencies
-import 'simplebar/dist/simplebar.min.css';
+import 'simplebar-react/dist/simplebar.min.css';
 import './WidgetList.scss';
 
 const b = block('WidgetList');
