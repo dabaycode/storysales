@@ -1,5 +1,4 @@
 import React from 'react';
-// eslint-disable-next-line import/named
 import { useQueryParam, StringParam } from 'use-query-params';
 import { FormSubmitHandler } from 'redux-form';
 import { useHistory } from 'react-router-dom';

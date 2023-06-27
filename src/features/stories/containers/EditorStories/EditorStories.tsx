@@ -18,7 +18,14 @@ import {
   useSaveChanges,
   useStoriesSize
 } from '@features/stories/hooks';
-import { checkIsNotInput, getReducedValue, GroupsType, STORY_HEIGHT, Templates } from '@features';
+import {
+  checkIsNotInput,
+  getReducedValue,
+  GroupsType,
+  STORY_HEIGHT,
+  STORY_HEIGHT_LARGE,
+  Templates
+} from '@features';
 import {
   EditorMode,
   EditorStoriesMode,
@@ -223,15 +230,25 @@ export const EditorStories: React.FC<EditorStoriesProps> = () => {
 
   const updateWidget = useCallback(
     (widget: any, storyId: string) => {
-      if (widget.position.y > STORY_HEIGHT) {
+      const diffFromCenter =
+        widget.position.y - (STORY_HEIGHT / 2 - widget.position.origin.height / 2);
+      const diffFromBottom = STORY_HEIGHT - widget.position.y - widget.position.origin.height;
+
+      let diff = (STORY_HEIGHT_LARGE - STORY_HEIGHT) / 2;
+
+      if (diffFromBottom < 0) {
+        diff = -diffFromBottom;
+      }
+
+      if (diffFromCenter >= 0) {
         const newWidget = {
           ...widget,
           position: {
             ...widget.position,
-            y: STORY_HEIGHT - widget.position.origin.height,
+            y: widget.position.y - diff,
             origin: {
               ...widget.position.origin,
-              y: STORY_HEIGHT - widget.position.origin.height
+              y: widget.position.y - diff
             }
           }
         };
@@ -249,29 +266,32 @@ export const EditorStories: React.FC<EditorStoriesProps> = () => {
     [dispatch]
   );
 
-  const handleChangeStoriesSize = (size: StorySize) => {
-    if (size === StorySize.SMALL && selectedStoryId) {
-      layerGroupsArr.forEach((story) => {
-        story.layers[selectedStoryId]?.widgets?.forEach((widget: WidgetObjectType) => {
-          updateWidget(widget, story.layers[selectedStoryId].id);
-        });
+  const handleChangeStoriesSize = useCallback(
+    (size: StorySize) => {
+      if (size === StorySize.SMALL && selectedStoryId) {
+        layerGroupsArr.forEach((story) => {
+          story.layers[selectedStoryId]?.widgets?.forEach((widget: WidgetObjectType) => {
+            updateWidget(widget, story.layers[selectedStoryId].id);
+          });
 
-        for (const locale in story.layers[selectedStoryId]?.storyData) {
-          if (
-            Object.prototype.hasOwnProperty.call(story.layers[selectedStoryId].storyData, locale)
-          ) {
-            const storyDataWidgets = story.layers[selectedStoryId].storyData[locale].widgets;
+          for (const locale in story.layers[selectedStoryId]?.storyData) {
+            if (
+              Object.prototype.hasOwnProperty.call(story.layers[selectedStoryId].storyData, locale)
+            ) {
+              const storyDataWidgets = story.layers[selectedStoryId].storyData[locale].widgets;
 
-            storyDataWidgets.forEach((widget: WidgetObjectType) => {
-              updateWidget(widget, story.layers[selectedStoryId].id);
-            });
+              storyDataWidgets.forEach((widget: WidgetObjectType) => {
+                updateWidget(widget, story.layers[selectedStoryId].id);
+              });
+            }
           }
-        }
-      });
-    }
+        });
+      }
 
-    setStoriesSize(size);
-  };
+      setStoriesSize(size);
+    },
+    [layerGroupsArr, selectedStoryId, setStoriesSize, updateWidget]
+  );
 
   const editorSize = useCardSize(EDITOR_RATIO_INDEX);
 
