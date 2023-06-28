@@ -6,7 +6,6 @@ import {
   Story,
   Templates,
   templateStoriesSlice,
-  templatesSlice,
   useFetchTemplates
 } from '@features';
 import { StoriesTemplatesCatalogContainer } from '@features/storyTemplates/containers/StoriesTemplatesCatalogContainer';

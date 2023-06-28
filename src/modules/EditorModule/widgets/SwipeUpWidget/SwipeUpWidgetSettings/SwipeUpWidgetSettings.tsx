@@ -172,7 +172,11 @@ export const SwipeUpWidgetSettings = memo(
 
         <SettingsBox.Group title={t('editor.icon')}>
           <ControlGroup>
-            <MaterialIconsPicker type="group" value={params.icon} onChange={handleChange('icon')} />
+            <MaterialIconsPicker
+              value={params.icon}
+              viewType="group"
+              onChange={handleChange('icon')}
+            />
             <SettingsInput
               grow
               icon={<IconResize />}

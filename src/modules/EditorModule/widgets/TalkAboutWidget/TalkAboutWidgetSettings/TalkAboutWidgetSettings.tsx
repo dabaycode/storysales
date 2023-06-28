@@ -14,10 +14,10 @@ import {
   getAlignHorizontalPosition,
   getAlignVerticalPosition,
   STORY_POSITION,
-  FONT_STYLES
+  FONT_STYLES,
+  GroupsType
 } from '@features';
 import { useAppDispatch } from '@store';
-import { storiesSlice } from '@features/stories/storiesSlice';
 import { useTranslation } from 'react-i18next';
 import { getChangedOpacityColor, getOpacityFromColor } from '@modules/EditorModule/utils';
 import {
@@ -25,6 +25,8 @@ import {
   WidgetPositionLimitsType,
   WidgetPositionType
 } from '@storysdk/react';
+import { useCurrentStoriesSlice } from '@features/stories/hooks';
+import { useParams } from 'react-router-dom';
 import { Drop } from '@custom';
 import { Icon, SwitchGroup } from '@components';
 import {
@@ -49,6 +51,11 @@ export const TalkAboutWidgetSettings: React.FunctionComponent<Props> = (props) =
   const { params, positionLimits, position, onChangePosition, onChange } = props;
 
   const { t } = useTranslation();
+
+  const { type } = useParams<{
+    type: GroupsType;
+  }>();
+  const currentStoriesSlice = useCurrentStoriesSlice(type);
 
   const handleChangeColor = useCallback(
     (newColor) => {
@@ -103,7 +110,7 @@ export const TalkAboutWidgetSettings: React.FunctionComponent<Props> = (props) =
 
   const handleDropOpen = useCallback(
     (isOpen: boolean) => {
-      dispatch(storiesSlice.actions.setIsPickerOpen(isOpen));
+      dispatch(currentStoriesSlice.actions.setIsPickerOpen(isOpen));
     },
     [dispatch]
   );
