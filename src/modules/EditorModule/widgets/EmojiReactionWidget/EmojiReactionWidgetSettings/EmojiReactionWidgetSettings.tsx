@@ -10,13 +10,20 @@ import {
   SettingsAlign,
   SettingsInput
 } from '@features/stories/editorSettings/components';
-import { getAlignHorizontalPosition, getAlignVerticalPosition, STORY_POSITION } from '@features';
+import {
+  getAlignHorizontalPosition,
+  getAlignVerticalPosition,
+  GroupsType,
+  STORY_POSITION
+} from '@features';
 import { useTranslation } from 'react-i18next';
 import {
   EmojiReactionWidgetParamsType,
   WidgetPositionLimitsType,
   WidgetPositionType
 } from '@storysdk/react';
+import { useParams } from 'react-router-dom';
+import { useCurrentStoriesSlice } from '@features/stories/hooks';
 import { Drop } from '@custom';
 import { Icon } from '@components';
 import './EmojiReactionWidgetSettings.scss';
@@ -34,6 +41,11 @@ interface Props {
 
 export const EmojiReactionWidgetSettings: React.FunctionComponent<Props> = (props) => {
   const { params, position, positionLimits, onChangePosition, onChange } = props;
+
+  const { type } = useParams<{
+    type: GroupsType;
+  }>();
+  const currentStoriesSlice = useCurrentStoriesSlice(type);
 
   const { t } = useTranslation();
 
@@ -67,7 +79,7 @@ export const EmojiReactionWidgetSettings: React.FunctionComponent<Props> = (prop
 
   const handleDropThemesOpen = useCallback(
     (isOpen: boolean) => {
-      dispatch(storiesSlice.actions.setIsPickerOpen(isOpen));
+      dispatch(currentStoriesSlice.actions.setIsPickerOpen(isOpen));
     },
     [dispatch]
   );
@@ -79,12 +91,8 @@ export const EmojiReactionWidgetSettings: React.FunctionComponent<Props> = (prop
     });
   };
   useEffect(() => {
-    dispatch(storiesSlice.actions.setIsPickerOpen(isEmojiOpen));
-  }, [isEmojiOpen, dispatch]);
-
-  useEffect(() => {
-    dispatch(storiesSlice.actions.setIsPickerOpen(isEmojiChangeOpen));
-  }, [isEmojiChangeOpen, dispatch]);
+    dispatch(currentStoriesSlice.actions.setIsPickerOpen(isEmojiOpen || isEmojiChangeOpen));
+  }, [isEmojiOpen, isEmojiChangeOpen, dispatch]);
 
   const handleChangeEmoji = (i: number) => (newEmoji: EmojiData) => {
     onChange({

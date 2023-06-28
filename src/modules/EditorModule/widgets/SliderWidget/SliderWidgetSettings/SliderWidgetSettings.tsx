@@ -25,6 +25,7 @@ import {
   FONT_STYLES,
   getAlignHorizontalPosition,
   getAlignVerticalPosition,
+  GroupsType,
   STORY_POSITION
 } from '@features';
 import { useTranslation } from 'react-i18next';
@@ -33,11 +34,12 @@ import {
   WidgetPositionLimitsType,
   WidgetPositionType
 } from '@storysdk/react';
+import { useCurrentStoriesSlice } from '@features/stories/hooks';
+import { useParams } from 'react-router-dom';
 import { Button, Icon } from '@components';
 import { Drop } from '@custom';
 
 type PropsType = {
-  id: string;
   params: SliderWidgetParamsType;
   position: WidgetPositionType;
   positionLimits: WidgetPositionLimitsType;
@@ -47,7 +49,6 @@ type PropsType = {
 
 export const SliderWidgetSettings = memo(
   ({
-    id,
     params,
     params: { text, color, emoji },
     position,
@@ -56,6 +57,11 @@ export const SliderWidgetSettings = memo(
     onChange
   }: PropsType) => {
     const { t } = useTranslation();
+
+    const { type } = useParams<{
+      type: GroupsType;
+    }>();
+    const currentStoriesSlice = useCurrentStoriesSlice(type);
 
     const handleChangeText = useCallback(
       (value) => {
@@ -109,7 +115,7 @@ export const SliderWidgetSettings = memo(
 
     const handleDropOpen = useCallback(
       (isOpen: boolean) => {
-        dispatch(storiesSlice.actions.setIsPickerOpen(isOpen));
+        dispatch(currentStoriesSlice.actions.setIsPickerOpen(isOpen));
       },
       [dispatch]
     );

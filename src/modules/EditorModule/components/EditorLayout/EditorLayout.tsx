@@ -26,6 +26,7 @@ export const EditorLayout: React.FC = ({ children }) => {
   const isPickerOpen = useSelector(
     (store: RootState) => store[currentStoriesType].editor.isPickerOpen
   );
+
   const storyId = useSelector(
     (store: RootState) => store[currentStoriesType].editor.selectedLayersGroupId
   );

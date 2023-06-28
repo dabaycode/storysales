@@ -2,11 +2,13 @@ import React, { useEffect, useRef, useState } from 'react';
 import block from 'bem-cn';
 import SimpleBar from 'simplebar-react';
 import './SettingsFontSelector.scss';
-import { fetchInstallFont, storiesSlice, fontsSlice } from '@features';
+import { fetchInstallFont, fontsSlice, GroupsType } from '@features';
 import { RootState, useAppDispatch } from '@store';
 import { useSelector } from 'react-redux';
 import { FONT_FAMILIES } from '@features/stories/editorSettings/constants';
 import { useTranslation } from 'react-i18next';
+import { useParams } from 'react-router-dom';
+import { useCurrentStoriesSlice } from '@features/stories/hooks';
 import { Icon } from '@components';
 import { useVisible } from '@hooks';
 
@@ -64,8 +66,13 @@ export const SettingsFontSelector: React.FC<Props> = (props) => {
     installedFonts.find((option) => option.family === value)?.family ||
     FONT_FAMILIES.find((option) => option.value === value)?.value;
 
-  React.useEffect(() => {
-    dispatch(storiesSlice.actions.setIsPickerOpen(isVisible));
+  const { type } = useParams<{
+    type: GroupsType;
+  }>();
+  const currentStoriesSlice = useCurrentStoriesSlice(type);
+
+  useEffect(() => {
+    dispatch(currentStoriesSlice.actions.setIsPickerOpen(isVisible));
   }, [isVisible, dispatch]);
 
   const handleSearchFont = (e: React.ChangeEvent<HTMLInputElement>) => {

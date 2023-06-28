@@ -93,7 +93,6 @@ const renderWidget = (
     case WidgetsTypes.SLIDER:
       return (
         <SliderWidgetSettings
-          id={id}
           key={id}
           params={params}
           position={position}

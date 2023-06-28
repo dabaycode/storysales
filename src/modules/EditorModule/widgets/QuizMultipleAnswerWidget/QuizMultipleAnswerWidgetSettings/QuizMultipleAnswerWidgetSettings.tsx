@@ -20,10 +20,10 @@ import {
   SettingsAnswersType,
   SettingsFontSelector,
   SettingsSelect,
-  FONT_STYLES
+  FONT_STYLES,
+  GroupsType
 } from '@features';
 import { useAppDispatch } from '@store';
-import { storiesSlice } from '@features/stories/storiesSlice';
 import { useTranslation } from 'react-i18next';
 import { EmojiData } from 'emoji-mart';
 import { nanoid } from 'nanoid';
@@ -32,6 +32,8 @@ import {
   WidgetPositionLimitsType,
   WidgetPositionType
 } from '@storysdk/react';
+import { useParams } from 'react-router-dom';
+import { useCurrentStoriesSlice } from '@features/stories/hooks';
 import { Icon, SwitchGroup } from '@components';
 
 interface QuizMultipleAnswerWidgetSettingsProps {
@@ -47,6 +49,11 @@ export const QuizMultipleAnswerWidgetSettings: React.FC<QuizMultipleAnswerWidget
   props
 ) => {
   const { params, position, positionLimits, onChange, onChangePosition } = props;
+
+  const { type } = useParams<{
+    type: GroupsType;
+  }>();
+  const currentStoriesSlice = useCurrentStoriesSlice(type);
 
   const handleChangeAnswer = (id: string) => (event: any) => {
     onChange({
@@ -132,7 +139,7 @@ export const QuizMultipleAnswerWidgetSettings: React.FC<QuizMultipleAnswerWidget
   const dispatch = useAppDispatch();
 
   useEffect(() => {
-    dispatch(storiesSlice.actions.setIsPickerOpen(isEmojiChangeOpen));
+    dispatch(currentStoriesSlice.actions.setIsPickerOpen(isEmojiChangeOpen));
   }, [isEmojiChangeOpen, dispatch]);
 
   const handleChangeEmoji = (i: number) => (newEmoji: EmojiData) => {

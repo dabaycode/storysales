@@ -8,10 +8,14 @@ import {
   SettingsAlign
 } from '@features/stories/editorSettings/components';
 import { SettingsBox, WidgetThemes, WidgetThemesColor } from '@modules';
-import { getAlignHorizontalPosition, getAlignVerticalPosition, STORY_POSITION } from '@features';
+import {
+  getAlignHorizontalPosition,
+  getAlignVerticalPosition,
+  GroupsType,
+  STORY_POSITION
+} from '@features';
 import './TimerWidgetSettings.scss';
 import { useAppDispatch } from '@store';
-import { storiesSlice } from '@features/stories/storiesSlice';
 import { DateTime } from 'luxon';
 import { useTranslation } from 'react-i18next';
 import {
@@ -19,6 +23,8 @@ import {
   WidgetPositionLimitsType,
   WidgetPositionType
 } from '@storysdk/react';
+import { useCurrentStoriesSlice } from '@features/stories/hooks';
+import { useParams } from 'react-router-dom';
 import { Drop } from '@custom';
 import { Icon, Datepicker } from '@components';
 
@@ -35,6 +41,11 @@ interface TimerWidgetSettingsProps {
 
 export const TimerWidgetSettings: React.FC<TimerWidgetSettingsProps> = (props) => {
   const { params, position, positionLimits, onChange, onChangePosition } = props;
+
+  const { type } = useParams<{
+    type: GroupsType;
+  }>();
+  const currentStoriesSlice = useCurrentStoriesSlice(type);
 
   const handleChangeColor = (color: string) => {
     onChange({ ...params, color });
@@ -81,7 +92,7 @@ export const TimerWidgetSettings: React.FC<TimerWidgetSettingsProps> = (props) =
 
   const handleDropOpen = useCallback(
     (isOpen: boolean) => {
-      dispatch(storiesSlice.actions.setIsPickerOpen(isOpen));
+      dispatch(currentStoriesSlice.actions.setIsPickerOpen(isOpen));
     },
     [dispatch]
   );

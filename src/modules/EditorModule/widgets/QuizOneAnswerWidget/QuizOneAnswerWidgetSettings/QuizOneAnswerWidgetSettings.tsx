@@ -20,7 +20,8 @@ import {
   SettingsAnswersType,
   SettingsFontSelector,
   FONT_STYLES,
-  SettingsSelect
+  SettingsSelect,
+  GroupsType
 } from '@features';
 import { useAppDispatch } from '@store';
 import { storiesSlice } from '@features/stories/storiesSlice';
@@ -32,6 +33,8 @@ import {
   WidgetPositionLimitsType,
   WidgetPositionType
 } from '@storysdk/react';
+import { useParams } from 'react-router-dom';
+import { useCurrentStoriesSlice } from '@features/stories/hooks';
 import { Icon, SwitchGroup } from '@components';
 
 interface QuizOneAnswerWidgetSettingsProps {
@@ -45,6 +48,11 @@ interface QuizOneAnswerWidgetSettingsProps {
 
 export const QuizOneAnswerWidgetSettings: React.FC<QuizOneAnswerWidgetSettingsProps> = (props) => {
   const { params, position, positionLimits, onChange, onChangePosition } = props;
+
+  const { type } = useParams<{
+    type: GroupsType;
+  }>();
+  const currentStoriesSlice = useCurrentStoriesSlice(type);
 
   const handleChangeAnswer = (id: string) => (event: any) => {
     onChange({
@@ -130,7 +138,7 @@ export const QuizOneAnswerWidgetSettings: React.FC<QuizOneAnswerWidgetSettingsPr
   const dispatch = useAppDispatch();
 
   useEffect(() => {
-    dispatch(storiesSlice.actions.setIsPickerOpen(isEmojiChangeOpen));
+    dispatch(currentStoriesSlice.actions.setIsPickerOpen(isEmojiChangeOpen));
   }, [isEmojiChangeOpen, dispatch]);
 
   const handleChangeEmoji = (i: number) => (newEmoji: EmojiData) => {

@@ -5,7 +5,7 @@ import { useParams } from 'react-router-dom';
 import { useSelector } from 'react-redux';
 import { RootState } from '@store';
 import SimpleBar from 'simplebar-react';
-import { useCreateStoriesFromTemplate } from '@hooks';
+import { useCreateStoriesFromTemplate, useIsAdmin } from '@hooks';
 import { EditorTemplateItems } from '../EditorTemplateItems';
 import { EditorTemplateCard } from '../EditorTemplateCard';
 import 'simplebar-react/dist/simplebar.min.css';
@@ -26,6 +26,8 @@ export const EditorTemplatesTab: React.FC = () => {
   const templates = useSelector((store: RootState) => store.templates);
   const currentTemplate = templates.templates.find((template) => template.id === templateId);
   const isLoading = templates.status === 'pending';
+
+  const isAdmin = useIsAdmin();
 
   const currentGroup = useSelector((store: RootState) =>
     store.groups.groups.find((group) => group.id === groupId)
@@ -60,7 +62,7 @@ export const EditorTemplatesTab: React.FC = () => {
   useFetchTemplates({
     category: getCategory(),
     isWithStories: true,
-    isOnlyActive: true
+    isOnlyActive: !isAdmin
   });
 
   const handleBack = () => {

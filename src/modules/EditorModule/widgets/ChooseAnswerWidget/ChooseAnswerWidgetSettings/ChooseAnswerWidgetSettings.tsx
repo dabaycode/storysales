@@ -13,17 +13,19 @@ import {
   ALPHABET,
   getAlignHorizontalPosition,
   getAlignVerticalPosition,
+  GroupsType,
   SettingsAnswersType,
   STORY_POSITION
 } from '@features';
 import { useAppDispatch } from '@store';
-import { storiesSlice } from '@features/stories/storiesSlice';
 import { useTranslation } from 'react-i18next';
 import {
   ChooseAnswerWidgetParamsType,
   WidgetPositionLimitsType,
   WidgetPositionType
 } from '@storysdk/react';
+import { useParams } from 'react-router-dom';
+import { useCurrentStoriesSlice } from '@features/stories/hooks';
 import { Icon, SwitchGroup } from '@components';
 import { Drop } from '@custom';
 import './ChooseAnswerWidgetSettings.scss';
@@ -41,6 +43,11 @@ interface ChooseAnswerWidgetSettingsProps {
 
 export const ChooseAnswerWidgetSettings: React.FC<ChooseAnswerWidgetSettingsProps> = (props) => {
   const { params, position, positionLimits, onChange, onChangePosition } = props;
+
+  const { type } = useParams<{
+    type: GroupsType;
+  }>();
+  const currentStoriesSlice = useCurrentStoriesSlice(type);
 
   const handleChangeAnswer = (id: string) => (event: any) => {
     onChange({
@@ -138,7 +145,7 @@ export const ChooseAnswerWidgetSettings: React.FC<ChooseAnswerWidgetSettingsProp
 
   const handleDropOpen = useCallback(
     (isOpen: boolean) => {
-      dispatch(storiesSlice.actions.setIsPickerOpen(isOpen));
+      dispatch(currentStoriesSlice.actions.setIsPickerOpen(isOpen));
     },
     [dispatch]
   );

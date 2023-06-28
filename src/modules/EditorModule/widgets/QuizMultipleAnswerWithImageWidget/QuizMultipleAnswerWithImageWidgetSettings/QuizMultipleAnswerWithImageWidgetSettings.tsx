@@ -24,10 +24,10 @@ import {
   MAX_ANSWER_IMAGE_SIZE_MB,
   SettingsFontSelector,
   SettingsSelect,
-  FONT_STYLES
+  FONT_STYLES,
+  GroupsType
 } from '@features';
 import { useAppDispatch } from '@store';
-import { storiesSlice } from '@features/stories/storiesSlice';
 import { useTranslation } from 'react-i18next';
 import { EmojiData } from 'emoji-mart';
 import { API } from '@services';
@@ -38,6 +38,8 @@ import {
   WidgetPositionLimitsType,
   WidgetPositionType
 } from '@storysdk/react';
+import { useCurrentStoriesSlice } from '@features/stories/hooks';
+import { useParams } from 'react-router-dom';
 import { Icon, SwitchGroup } from '@components';
 
 interface QuizMultipleAnswerWithImageWidgetSettingsProps {
@@ -67,6 +69,11 @@ export const QuizMultipleAnswerWithImageWidgetSettings: React.FC<QuizMultipleAns
   };
 
   const [isEmojiChangeOpen, setEmojiChangeOpen] = useState<boolean>(false);
+
+  const { type } = useParams<{
+    type: GroupsType;
+  }>();
+  const currentStoriesSlice = useCurrentStoriesSlice(type);
 
   const { t } = useTranslation();
 
@@ -208,7 +215,7 @@ export const QuizMultipleAnswerWithImageWidgetSettings: React.FC<QuizMultipleAns
   const dispatch = useAppDispatch();
 
   useEffect(() => {
-    dispatch(storiesSlice.actions.setIsPickerOpen(isEmojiChangeOpen));
+    dispatch(currentStoriesSlice.actions.setIsPickerOpen(isEmojiChangeOpen));
   }, [isEmojiChangeOpen, dispatch]);
 
   const handleChangeEmoji = (i: number) => (newEmoji: EmojiData) => {
