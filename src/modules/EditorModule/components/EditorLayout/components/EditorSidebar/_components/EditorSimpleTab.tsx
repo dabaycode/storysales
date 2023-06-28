@@ -6,6 +6,7 @@ import {
   GroupsType,
   createObjectWithPosition,
   fetchUpdateStoryWidgetBackground,
+  fetchUpdateTemplateStoryWidgetBackground,
   getScalableValue,
   informSlice
 } from '@features';
@@ -112,7 +113,7 @@ export const EditorSimpleTab = () => {
     e.currentTarget.blur();
   };
 
-  const handleLoadImage = async (type: 'image' | 'video', file: Blob) => {
+  const handleLoadImage = async (contentType: 'image' | 'video', file: Blob) => {
     const widget = storyWidgetFactory.make(WidgetsTypes.RECTANGLE);
     await dispatch(currentStoriesSlice.actions.addStoryWidget(widget));
 
@@ -127,15 +128,19 @@ export const EditorSimpleTab = () => {
       })
     );
 
-    dispatch(
-      fetchUpdateStoryWidgetBackground({
-        widgetId: widget.id,
-        widgetType: widget.content.type,
-        background: { type, value: file } as BackgroundBlob,
-        onUploadProgress: onUploadProgress(dispatch),
-        modalProgressId: newModalId
-      })
-    );
+    const params = {
+      widgetId: widget.id,
+      widgetType: widget.content.type,
+      background: { type: contentType, value: file } as BackgroundBlob,
+      onUploadProgress: onUploadProgress(dispatch),
+      modalProgressId: newModalId
+    };
+
+    if (type === GroupsType.TEMPLATE) {
+      dispatch(fetchUpdateTemplateStoryWidgetBackground(params));
+    } else {
+      dispatch(fetchUpdateStoryWidgetBackground(params));
+    }
   };
 
   return (

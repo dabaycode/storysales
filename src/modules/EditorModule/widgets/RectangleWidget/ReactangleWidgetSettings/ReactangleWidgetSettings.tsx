@@ -1,7 +1,13 @@
 import React, { useMemo } from 'react';
 import { ShapeWidgetParamsType, SettingsBox, ColorPicker, DropIcon, ThicknessIcon } from '@modules';
 import { useAppDispatch } from '@store';
-import { getAlignHorizontalPosition, getAlignVerticalPosition, STORY_POSITION } from '@features';
+import {
+  fetchUpdateTemplateStoryWidgetBackground,
+  getAlignHorizontalPosition,
+  getAlignVerticalPosition,
+  GroupsType,
+  STORY_POSITION
+} from '@features';
 import {
   ControlGroup,
   SettingAlignOnChangeType,
@@ -17,6 +23,7 @@ import { onUploadProgress } from '@features/inform/utils';
 import { nanoid } from 'nanoid';
 import { useTranslation } from 'react-i18next';
 import { BackgroundType, WidgetPositionType, WidgetsTypes } from '@storysdk/react';
+import { useParams } from 'react-router-dom';
 import { Icon } from '@components';
 
 type Props = {
@@ -31,6 +38,10 @@ type Props = {
 
 export const ReactangleWidgetSettings: React.FC<Props> = (props) => {
   const { id, params, position, keepRatio, onChange, onChangePosition, onChangeKeepRatio } = props;
+
+  const { type } = useParams<{
+    type: GroupsType;
+  }>();
 
   const handleChange = (field: string) => (value: any) => {
     onChange({
@@ -56,15 +67,19 @@ export const ReactangleWidgetSettings: React.FC<Props> = (props) => {
         })
       );
 
-      dispatch(
-        fetchUpdateStoryWidgetBackground({
-          widgetId: id,
-          widgetType: WidgetsTypes.RECTANGLE,
-          background: background as BackgroundBlob,
-          onUploadProgress: onUploadProgress(dispatch),
-          modalProgressId: newModalId
-        })
-      );
+      const backgroundParams = {
+        widgetId: id,
+        widgetType: WidgetsTypes.RECTANGLE,
+        background: background as BackgroundBlob,
+        onUploadProgress: onUploadProgress(dispatch),
+        modalProgressId: newModalId
+      };
+
+      if (type === GroupsType.TEMPLATE) {
+        dispatch(fetchUpdateTemplateStoryWidgetBackground(backgroundParams));
+      } else {
+        dispatch(fetchUpdateStoryWidgetBackground(backgroundParams));
+      }
     } else {
       onChange({
         ...params,
