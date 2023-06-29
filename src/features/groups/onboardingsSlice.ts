@@ -71,7 +71,7 @@ export const fetchCreateOnboarding = createAsyncThunk(
     const languages = state.appManager.locales;
     const currentLocale = state.appManager.currentLocale;
 
-    let imageUrl = `${process.env.REACT_APP_SITE_URL}/images/onboarding-default.svg`;
+    let imageUrl = `${process.env.REACT_APP_SITE_URL}/images/onboarding-default.webp`;
     let fileId;
 
     if (params.image) {

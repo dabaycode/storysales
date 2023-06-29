@@ -83,7 +83,7 @@ export const CreateOnboardingModal: React.FC<Props> = (props) => {
             <img
               alt=""
               className={b('image')}
-              src={`${process.env.REACT_APP_SITE_URL}/images/onboarding-active.svg`}
+              src={`${process.env.REACT_APP_SITE_URL}/images/onboarding-active.webp`}
             />
           </div>
           <FormGroup>

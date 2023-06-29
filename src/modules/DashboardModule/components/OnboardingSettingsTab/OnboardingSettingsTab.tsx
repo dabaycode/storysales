@@ -209,7 +209,7 @@ export const OnboardingSettingsTab: React.FC = () => {
 
       <DeleteGroupModal
         handleDeleteGroup={handleDeleteGroup}
-        image={`${process.env.REACT_APP_SITE_URL}/images/onboarding-active.svg`}
+        image={`${process.env.REACT_APP_SITE_URL}/images/onboarding-active.webp`}
         isOnboarding
         isOpen={isDeleteOpen}
         title={formData.name as string}
