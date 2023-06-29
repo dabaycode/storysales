@@ -1,6 +1,6 @@
 export const FONT_FAMILIES = [
   {
-    value: 'Roboto',
-    title: 'Roboto'
+    value: '-apple-system, BlinkMacSystemFont, sans-serif',
+    family: 'San Francisco'
   }
 ];
