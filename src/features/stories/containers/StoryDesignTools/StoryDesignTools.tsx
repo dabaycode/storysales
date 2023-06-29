@@ -187,7 +187,7 @@ export const StoryDesignTools: React.FC = () => {
                 ...stories[selectedLayersGroupId].layers[layerId],
                 widgets: stories[selectedLayersGroupId].layers[layerId].widgets.map((widget) => ({
                   ...widget,
-                  id: nanoid()
+                  id: `W${nanoid()}`
                 })),
                 layerData: {
                   ...layerData,
@@ -209,7 +209,7 @@ export const StoryDesignTools: React.FC = () => {
                 ...stories[selectedLayersGroupId].layers[layerId],
                 widgets: stories[selectedLayersGroupId].layers[layerId].widgets.map((widget) => ({
                   ...widget,
-                  id: nanoid()
+                  id: `W${nanoid()}`
                 })),
                 layerData: {
                   ...layerData,
