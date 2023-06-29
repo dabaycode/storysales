@@ -62,9 +62,8 @@ export const SettingsFontSelector: React.FC<Props> = (props) => {
   const googleFonts = useSelector((store: RootState) => store.fonts).googleFonts;
   const [searchQuery, setSearchQuery] = React.useState('');
   const [_, setSearchInputFocus] = React.useState(false);
-  const selectedTitle =
-    installedFonts.find((option) => option.family === value)?.family ||
-    FONT_FAMILIES.find((option) => option.value === value)?.value;
+  const allFonts = [...installedFonts, ...FONT_FAMILIES];
+  const selectedTitle = allFonts.find((option) => option.family === value)?.family;
 
   const { type } = useParams<{
     type: GroupsType;
@@ -145,8 +144,8 @@ export const SettingsFontSelector: React.FC<Props> = (props) => {
           <div className={b('list')}>
             <SimpleBar style={{ maxHeight: 130 }}>
               <div className={b('scrollList')}>
-                {installedFonts
-                  .map((font, index) => (
+                {allFonts
+                  .map((font) => (
                     <button
                       className={b('option', { current: font.family === value })}
                       key={font.family}
