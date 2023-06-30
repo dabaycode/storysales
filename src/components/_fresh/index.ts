@@ -12,3 +12,4 @@ export * from './FreshCalendar';
 export * from './FreshDropInput';
 export * from './FreshTable';
 export * from './FreshTextarea';
+export * from './FreshLinkOutput';

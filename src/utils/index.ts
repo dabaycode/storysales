@@ -17,3 +17,4 @@ export * from './getPercent';
 export * from './getAnswerVariantsData';
 export * from './getWidgetElementsSize';
 export * from './getNavigatorLanguage';
+export * from './copyToClipboard';

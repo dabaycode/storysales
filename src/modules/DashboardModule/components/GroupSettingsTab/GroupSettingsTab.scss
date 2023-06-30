@@ -106,6 +106,13 @@
         align-items: center;
       }
 
+      &_column {
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-start;
+        align-items: flex-start;
+      }
+
     }
 
     .form-group {
@@ -130,6 +137,14 @@
 
   &__switch {
     margin-right: 30px;
+  }
+
+  &__fieldsetLabel {
+    font-size: 22px;
+    font-weight: 600;
+    line-height: 32px;
+    color: map-get($fresh-theme-colors, 'grey');
+    margin-bottom: 32px;
   }
 
   &__link {
@@ -158,6 +173,16 @@
       margin-bottom: 0;
     }
 
+  }
+
+  &__field {
+    margin-bottom: 32px;
+  }
+
+  &__mainDesc {
+    font-size: 14px;
+    color: map-get($theme-colors, 'grey');
+    margin-bottom: 24px;
   }
 
   &__desc {

@@ -122,6 +122,8 @@ import IconDashboardTemplates from './icon-dashboard-templates';
 import IconCart from './icon-cart';
 import IconCheckArrow from './icon-check-arrow';
 import IconTemplates from './icon-templates';
+import IconGlobe from './icon-globe';
+import IconLink from './icon-link';
 
 export {
   IconElementAlignBottom,
@@ -247,5 +249,7 @@ export {
   IconDashboardTemplates,
   IconCart,
   IconCheckArrow,
-  IconTemplates
+  IconTemplates,
+  IconGlobe,
+  IconLink
 };
