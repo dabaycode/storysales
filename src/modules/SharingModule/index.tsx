@@ -4,7 +4,7 @@ import { SharingRoute } from './pages';
 
 export const SharingModule: React.FC = (props) => (
   <Switch>
-    <Route exact path="/sharing/:appToken/:groupId/:storyId?">
+    <Route exact path="/share/:appToken/:groupId/:storyId?">
       <SharingRoute />
     </Route>
   </Switch>

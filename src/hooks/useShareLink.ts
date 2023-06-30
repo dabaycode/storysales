@@ -10,9 +10,9 @@ export const useShareLink = ({
   storyId?: string;
 }) => {
   const link = useMemo(() => {
-    if (!storyId) return `${process.env.REACT_APP_SITE_URL}/sharing/${appToken}/${groupId}`;
+    if (!storyId) return `${process.env.REACT_APP_SITE_URL}/share/${appToken}/${groupId}`;
 
-    return `${process.env.REACT_APP_SITE_URL}/sharing/${appToken}/${groupId}/${storyId}`;
+    return `${process.env.REACT_APP_SITE_URL}/share/${appToken}/${groupId}/${storyId}`;
   }, [appToken, groupId, storyId]);
 
   return link;
