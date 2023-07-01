@@ -124,6 +124,7 @@ import IconCheckArrow from './icon-check-arrow';
 import IconTemplates from './icon-templates';
 import IconGlobe from './icon-globe';
 import IconLink from './icon-link';
+import IconShare from './icon-share';
 
 export {
   IconElementAlignBottom,
@@ -251,5 +252,6 @@ export {
   IconCheckArrow,
   IconTemplates,
   IconGlobe,
-  IconLink
+  IconLink,
+  IconShare
 };

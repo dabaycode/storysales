@@ -5,7 +5,6 @@ import {
   informSlice,
   COPY_WIDGET_DEVIATION,
   makeNewWidgetFromExist,
-  storyStatisticDataAdapter,
   convertStoryFromRaw
 } from '@features';
 import {
@@ -48,7 +47,9 @@ const initialState: StoriesState = {
     isPickerOpen: false,
     keepRatio: false,
     editorMode: EditorMode.DESIGN,
-    scheduleLayersGroupId: null
+    scheduleLayersGroupId: null,
+    shareStoryId: null,
+    lastPublishedStoryId: null
   },
   filter: 'draft',
   status: 'idle',
@@ -73,7 +74,9 @@ export const storiesSlice = createSlice({
         isPickerOpen: false,
         keepRatio: false,
         editorMode: EditorMode.DESIGN,
-        scheduleLayersGroupId: null
+        scheduleLayersGroupId: null,
+        shareStoryId: null,
+        lastPublishedStoryId: null
       };
       state.status = 'loaded';
       state.creatingStatus = 'created';
@@ -110,6 +113,12 @@ export const storiesSlice = createSlice({
     },
     setScheduleLayersGroupId(state, action: PayloadAction<string | null>) {
       state.editor.scheduleLayersGroupId = action.payload;
+    },
+    setShareStoryId(state, action: PayloadAction<string | null>) {
+      state.editor.shareStoryId = action.payload;
+    },
+    setLastPublishedStoryId(state, action: PayloadAction<string | null>) {
+      state.editor.lastPublishedStoryId = action.payload;
     },
     setLoadingStatus(state, action: PayloadAction<StoriesState['status']>) {
       state.status = action.payload;

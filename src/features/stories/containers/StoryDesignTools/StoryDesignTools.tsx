@@ -22,7 +22,8 @@ import {
   fetchRemoveLayersGroup,
   fetchUpdateLayersGroupStatus,
   fetchRemoveStory,
-  fetchChangeStoriesLayerVisibility
+  fetchChangeStoriesLayerVisibility,
+  storiesSlice
 } from '@features/stories/storiesSlice';
 import { nanoid } from 'nanoid';
 import { BackgroundBlob, StoryStatus, StorySize } from '@features/stories/types';
@@ -266,10 +267,14 @@ export const StoryDesignTools: React.FC = () => {
           status
         })
       );
+
+      if (status === StoryStatus.ACTIVE) {
+        dispatch(storiesSlice.actions.setShareStoryId(selectedStoryId));
+      }
     }
 
     if (status === StoryStatus.ACTIVE) {
-      dispatch(currentStoriesSlice.actions.setScheduleLayersGroupId(selectedLayersGroupId));
+      dispatch(currentStoriesSlice.actions.setLastPublishedStoryId(selectedStoryId));
     }
   };
 

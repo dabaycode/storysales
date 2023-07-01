@@ -45,7 +45,9 @@ const initialState: TemplateStoriesState = {
     isPickerOpen: false,
     keepRatio: false,
     editorMode: EditorMode.DESIGN,
-    scheduleLayersGroupId: null
+    scheduleLayersGroupId: null,
+    shareStoryId: null,
+    lastPublishedStoryId: null
   },
   filter: 'draft',
   status: 'idle',
@@ -69,7 +71,9 @@ export const templateStoriesSlice = createSlice({
         isPickerOpen: false,
         keepRatio: false,
         editorMode: EditorMode.DESIGN,
-        scheduleLayersGroupId: null
+        scheduleLayersGroupId: null,
+        shareStoryId: null,
+        lastPublishedStoryId: null
       };
       state.status = 'loaded';
       state.creatingStatus = 'created';
@@ -134,6 +138,9 @@ export const templateStoriesSlice = createSlice({
     },
     setScheduleLayersGroupId(state, action: PayloadAction<string | null>) {
       state.editor.scheduleLayersGroupId = action.payload;
+    },
+    setLastPublishedStoryId(state, action: PayloadAction<string | null>) {
+      state.editor.lastPublishedStoryId = action.payload;
     },
     setLoadingStatus(state, action: PayloadAction<StoriesState['status']>) {
       state.status = action.payload;

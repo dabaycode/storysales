@@ -19,7 +19,7 @@ export const SharingRoute: React.FC = () => {
 
   useEffect(() => {
     const story = new Story(appToken, {
-      devMode: process.env.NODE_ENV === 'development',
+      devMode: process.env.NODE_ENV !== 'production',
       autoplay: true,
       forbidClose: true,
       groupId,

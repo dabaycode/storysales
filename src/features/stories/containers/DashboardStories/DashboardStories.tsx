@@ -11,7 +11,12 @@ import { useTranslation } from 'react-i18next';
 import { useIsDefaultLanguageChoosen } from '@features/stories/hooks';
 import { useGroupPublish } from '@features/groups/hooks';
 import { GroupsType } from '@features/groups';
-import { StoryCardMessage, StoryPreview, StoryScheduleModal } from '@features/stories/components';
+import {
+  StoryCardMessage,
+  StoryPreview,
+  StoryScheduleModal,
+  StoryShareModal
+} from '@features/stories/components';
 import { nanoid } from 'nanoid';
 import { MOCK_STORY_STYLE } from '@features/consts';
 import { Icon } from '@components';
@@ -43,7 +48,9 @@ export const DashboardStories: React.FC<PropsType> = ({ isLoading, type }) => {
   const stories = useSelector((store: RootState) => store.stories.stories);
   const filter = useSelector((state: RootState) => state.stories.filter);
   const onDefaultLocale = useIsDefaultLanguageChoosen();
-  const [activeStory, setActiveStory] = useState<Story | null>(null);
+  const [storyToSchedule, setStoryToSchedule] = useState<Story | null>(null);
+  const [publishedStoryId, setPublishedStoryId] = useState<string | null>(null);
+  const [shareStoryId, setShareStoryId] = useState<string | null>(null);
 
   const currentLocale = useSelector((store: RootState) => store.appManager.currentLocale) ?? 'en';
 
@@ -71,7 +78,7 @@ export const DashboardStories: React.FC<PropsType> = ({ isLoading, type }) => {
     dispatch(
       fetchUpdateLayersGroupStatus({ appId, groupId, layersGroupId, status: StoryStatus.ACTIVE })
     ).then(() => {
-      setActiveStory(story);
+      setPublishedStoryId(story.id);
     });
   };
 
@@ -123,11 +130,15 @@ export const DashboardStories: React.FC<PropsType> = ({ isLoading, type }) => {
       })
     );
 
-    setActiveStory(null);
+    setStoryToSchedule(null);
   };
 
   const openScheduleModal = (story: Story) => {
-    setActiveStory(story);
+    setStoryToSchedule(story);
+  };
+
+  const openShareModal = (id: string) => {
+    setShareStoryId(id);
   };
 
   if (isLoading) {
@@ -210,6 +221,12 @@ export const DashboardStories: React.FC<PropsType> = ({ isLoading, type }) => {
                       />
                     </button>
 
+                    {filter === StoryStatus.ACTIVE && (
+                      <button className={b('toolbarBtn')} onClick={() => openShareModal(story.id)}>
+                        <Icon className={b('toolbarBtnIcon').toString()} name="share" />
+                      </button>
+                    )}
+
                     {onDefaultLocale && (
                       <>
                         <button
@@ -247,14 +264,28 @@ export const DashboardStories: React.FC<PropsType> = ({ isLoading, type }) => {
             </div>
           ))}
 
-      {!!activeStory && (
+      {!!storyToSchedule && (
         <StoryScheduleModal
-          endTime={activeStory.storyData[currentLocale].end_time}
+          endTime={storyToSchedule.storyData[currentLocale].end_time}
           handleSaveSchedule={handleSaveSchedule}
-          isOpen={!!activeStory}
-          layersGroupId={activeStory.layerData.layersGroupId}
-          startTime={activeStory.storyData[currentLocale].start_time}
-          onClose={() => setActiveStory(null)}
+          isOpen
+          layersGroupId={storyToSchedule.layerData.layersGroupId}
+          startTime={storyToSchedule.storyData[currentLocale].start_time}
+          onClose={() => setStoryToSchedule(null)}
+        />
+      )}
+
+      {(publishedStoryId || shareStoryId) && (
+        <StoryShareModal
+          appToken={app.sdkToken}
+          groupId={groupId}
+          isAfterPublish={!!publishedStoryId}
+          isOpen
+          storyId={publishedStoryId || shareStoryId || ''}
+          onClose={() => {
+            setPublishedStoryId(null);
+            setShareStoryId(null);
+          }}
         />
       )}
     </div>

@@ -18,3 +18,4 @@ export * from './getAnswerVariantsData';
 export * from './getWidgetElementsSize';
 export * from './getNavigatorLanguage';
 export * from './copyToClipboard';
+export * from './downloadSvg';
