@@ -10,6 +10,10 @@
     width: 24px;
     height: 24px;
     flex-shrink: 0;
+
+    &_white {
+      fill: #FFFFFF;
+    }
   }
 
   &__output {
@@ -17,7 +21,7 @@
     align-items: center;
     width: 100%;
     gap: 16px;
-    padding: 14px 16px;
+    padding: 14px;
     border-radius: 12px;
     font-size: 14px;
     line-height: 20px;
@@ -26,14 +30,11 @@
     border: 1px solid map-get($fresh-theme-colors, 'grey-light');
     box-shadow: 0px 0px 4px rgba(0, 0, 0, 0.05);
 
-    &_theme {
-      &_dark {
-        background: map-get($theme-colors, 'black');
-        border: 1px solid map-get($theme-colors, 'black');
-        color: #FFFFFF;
-      }
+    &_dark {
+      background: map-get($theme-colors, 'black');
+      border: 1px solid map-get($theme-colors, 'black');
+      color: #FFFFFF;
     }
-
   }
 
   &__outputValue {
@@ -42,9 +43,20 @@
     overflow: hidden;
     font-size: 14px;
     font-weight: 600;
+    width: 300px;
   }
 
   &__btn {
-    flex-shrink: 0;
+    flex-grow: 1;
+  }
+
+  &__copyText {
+    font-size: 14px;
+    margin: 0;
+    position: absolute;
+    right: -10px;
+    transform: translateX(100%) translateY(-50%);
+    top: 50%;
+    color: map-get($fresh-theme-colors, 'black');
   }
 }

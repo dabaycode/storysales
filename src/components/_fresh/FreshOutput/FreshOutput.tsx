@@ -3,6 +3,7 @@ import './FreshOutput.scss';
 import block from 'bem-cn';
 import cn from 'classnames';
 import { CopyToClipboard } from 'react-copy-to-clipboard';
+import { useTranslation } from 'react-i18next';
 import { FormGroup, FormLabel, IconCopyFresh } from '@components';
 
 const b = block('FreshOutput');
@@ -23,6 +24,8 @@ export const FreshOutput: React.FunctionComponent<Props> = ({
   className
 }) => {
   const [isCopied, setIsCopied] = useState(false);
+
+  const { t } = useTranslation();
 
   const copyValue = () => {
     setIsCopied(true);
@@ -59,7 +62,7 @@ export const FreshOutput: React.FunctionComponent<Props> = ({
           )}
         </article>
 
-        {isCopied && <p className={b('copyText')}>Copied</p>}
+        {isCopied && <p className={b('copyText')}>{t('dashboard.groups.copied')}</p>}
       </section>
     </FormGroup>
   );

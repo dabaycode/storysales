@@ -27,6 +27,12 @@
     color: white;
     overflow: auto;
 
+    &_theme {
+      &_dark {
+        background: rgba(5, 5, 29, 0.8);
+      }
+    }
+
     &_isOpen {
       display: flex;
     }

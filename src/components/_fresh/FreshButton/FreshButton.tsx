@@ -7,7 +7,15 @@ import './FreshButton.scss';
 type PropTypes = {
   className?: string;
   disabled?: boolean;
-  color?: 'pink' | 'grey' | 'black' | 'white' | 'dark-grey' | 'transparent-grey' | 'dark';
+  color?:
+  | 'pink'
+  | 'grey'
+  | 'black'
+  | 'white'
+  | 'dark-grey'
+  | 'transparent-grey'
+  | 'grey-light'
+  | 'dark';
   type?: ButtonType;
   leftIcon?: React.ReactElement;
   size?: 'lg' | 'md' | 'sm';

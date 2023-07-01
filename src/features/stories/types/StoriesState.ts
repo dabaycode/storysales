@@ -35,6 +35,8 @@ export interface StoriesState {
     changedObjects: ChangedObjectsType[];
     editorMode: EditorMode;
     scheduleLayersGroupId: string | null;
+    shareStoryId: string | null;
+    lastPublishedStoryId: string | null;
   };
   filter: any;
   status: 'idle' | 'pending' | 'loaded';

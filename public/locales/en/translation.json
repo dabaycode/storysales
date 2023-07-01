@@ -82,6 +82,13 @@
                 "desc": "Your story  will be live starting from the Start Date. If you wish to give a due date for your group, you can give an End Date.",
                 "saveBtn": "Schedule a post"
             },
+            "share": {
+                "title": "Share your story",
+                "publishedTitle": "Story published successfully!",
+                "desc": "Scan QR code to launch your story. You can print and share QR code offline with your customers.",
+                "downloadBtn": "Download QR code",
+                "openStory": "Open story"
+            },
             "deleteApp": {
                 "title": "Delete",
                 "cancel": "Cancel",
@@ -168,9 +175,10 @@
             "dateDesc": "Your story will be live starting from the Start Date. If you wish to give a due date for your story, you can give an End Date.",
             "publishedGroup": "Published group",
             "shareLink": "Share link (only for published stories)",
-            "qrDesc": "Scan QR code to launch your story.You can print and share QR code offline with your customers.",
+            "qrDesc": "Scan QR code to launch your story. You can print and share QR code offline with your customers.",
             "deleteGroup": "Delete group",
-            "copyLink": "Copy link"
+            "copyLink": "Copy link",
+            "copied": "Copied"
         },
         "onboardings": {
             "identificator": "Identificator",

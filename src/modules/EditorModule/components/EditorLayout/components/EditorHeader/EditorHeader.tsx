@@ -9,13 +9,15 @@ import {
   groupsSlice,
   GroupsType,
   Templates,
-  templatesSlice
+  templatesSlice,
+  StoryStatus,
+  storiesSlice
 } from '@features';
 import { CustomGroupControl } from '@storysdk/react';
 import { useTranslation } from 'react-i18next';
-import { useCurrentStoriesType } from '@features/stories/hooks';
+import { useCurrentStoriesSlice, useCurrentStoriesType } from '@features/stories/hooks';
 import { getStoriesFlattenedArr } from '@utils';
-import { HeaderButton } from '@components';
+import { HeaderButton, IconShare } from '@components';
 import { PreviewSettings } from './_components/PreviewSettings';
 import '@storysdk/react/dist/bundle.css';
 import './EditorHeader.scss';
@@ -38,12 +40,19 @@ export const EditorHeader: React.FC = memo(() => {
   const currentStoriesType = useCurrentStoriesType(type);
 
   const stories = useSelector((store: RootState) => store[currentStoriesType].stories);
+  const appLocale = useSelector((store: RootState) => store.appManager.currentLocale);
   const selectedLayersGroupId = useSelector(
     (store: RootState) => store[currentStoriesType].editor.selectedLayersGroupId
   );
+  const selectedStory = selectedLayersGroupId ? stories[selectedLayersGroupId] : null;
   const selectedStoryId = selectedLayersGroupId
     ? stories[selectedLayersGroupId].activeLayerId
     : null;
+
+  const isPublished =
+    appLocale &&
+    selectedStory?.layers[selectedStory.activeLayerId].storyData[appLocale].status ===
+    StoryStatus.ACTIVE;
 
   const groups = useSelector((store: RootState) => store.groups.groups);
   const onboardings = useSelector((store: RootState) => store.onboardings.onboardings);
@@ -97,6 +106,10 @@ export const EditorHeader: React.FC = memo(() => {
     setIsPreviewOpen(false);
   };
 
+  const openShareModal = () => {
+    dispatch(storiesSlice.actions.setShareStoryId(selectedStoryId));
+  };
+
   return (
     <>
       <div className={b()}>
@@ -115,47 +128,55 @@ export const EditorHeader: React.FC = memo(() => {
           <GroupSelector currentId={currentId} groups={groupList} onChange={handleSelectGroup} />
         </div>
         <div className={b('column', { right: true })}>
-          {Object.values(stories).length > 0 && currentGroup && (
-            <>
-              <CustomGroupControl
-                group={{
-                  id: currentGroup?.id,
-                  imageUrl: currentGroup?.image,
-                  title: currentGroup?.title,
-                  type: currentGroup.type,
-                  settings: currentGroup.settings,
-                  // @ts-ignore
-                  stories: getStoriesFlattenedArr(stories)
-                    .filter((item) => currentLocale && !item.storyData[currentLocale].is_hidden)
-                    .sort((storyA, storyB) => (storyA.position < storyB.position ? -1 : 1))
-                    .map((item) => ({
-                      ...item,
-                      storyData: item.widgets,
-                      positionIndex: item.position
-                    }))
-                }}
-                handleCloseModal={handleClosePreviewModal}
-                handleNextGroup={() => undefined}
-                handlePrevGroup={() => undefined}
-                isCacheDisabled
-                isFirstGroup
-                isForceCloseAvailable
-                isLastGroup
-                isShowMockup={isShowMockup}
-                isShowing={isPreviewOpen}
-                isStatusBarActive
-                startStoryId={selectedStoryId ?? undefined}
-              >
-                <HeaderButton color="primary" icon="play" onClick={() => setIsPreviewOpen(true)}>
-                  {t('editor.header.preview')}
-                </HeaderButton>
-              </CustomGroupControl>
-              <PreviewSettings
-                isShowMockup={isShowMockup}
-                onToggleMockup={(isShow) => setIsShowMockup(isShow)}
-              />
-            </>
-          )}
+          <>
+            {isPublished && type !== GroupsType.TEMPLATE && (
+              <button className={b('shareBtn')} onClick={openShareModal}>
+                <IconShare className={b('shareBtnIcon').toString()} />
+              </button>
+            )}
+
+            {Object.values(stories).length > 0 && currentGroup && (
+              <>
+                <CustomGroupControl
+                  group={{
+                    id: currentGroup?.id,
+                    imageUrl: currentGroup?.image,
+                    title: currentGroup?.title,
+                    type: currentGroup.type,
+                    settings: currentGroup.settings,
+                    // @ts-ignore
+                    stories: getStoriesFlattenedArr(stories)
+                      .filter((item) => currentLocale && !item.storyData[currentLocale].is_hidden)
+                      .sort((storyA, storyB) => (storyA.position < storyB.position ? -1 : 1))
+                      .map((item) => ({
+                        ...item,
+                        storyData: item.widgets,
+                        positionIndex: item.position
+                      }))
+                  }}
+                  handleCloseModal={handleClosePreviewModal}
+                  handleNextGroup={() => undefined}
+                  handlePrevGroup={() => undefined}
+                  isCacheDisabled
+                  isFirstGroup
+                  isForceCloseAvailable
+                  isLastGroup
+                  isShowMockup={isShowMockup}
+                  isShowing={isPreviewOpen}
+                  isStatusBarActive
+                  startStoryId={selectedStoryId ?? undefined}
+                >
+                  <HeaderButton color="primary" icon="play" onClick={() => setIsPreviewOpen(true)}>
+                    {t('editor.header.preview')}
+                  </HeaderButton>
+                </CustomGroupControl>
+                <PreviewSettings
+                  isShowMockup={isShowMockup}
+                  onToggleMockup={(isShow) => setIsShowMockup(isShow)}
+                />
+              </>
+            )}
+          </>
         </div>
       </div>
     </>

@@ -7,7 +7,11 @@ import { RootState, useAppDispatch } from '@store';
 import { useParams } from 'react-router-dom';
 import SimpleBar from 'simplebar-react';
 import { useTranslation } from 'react-i18next';
-import { StoryCardMessage, StoryScheduleModal } from '@features/stories/components';
+import {
+  StoryCardMessage,
+  StoryScheduleModal,
+  StoryShareModal
+} from '@features/stories/components';
 import {
   useCurrentStoriesSlice,
   useFetchStories,
@@ -36,7 +40,7 @@ import {
 import { WidgetObjectType } from '@storysdk/react';
 import { useCardSize } from '@hooks';
 import { StoryRenderingFallback } from '../../components/StoryRenderingFallback/StoryRenderingFallback';
-import { fetchUpdateLayersGroupSchedule } from '../../storiesSlice';
+import { fetchUpdateLayersGroupSchedule, storiesSlice } from '../../storiesSlice';
 import AddStory from '../AddStory/AddStory';
 import { StoryEditor } from '../StoryEditor';
 import './EditorStories.scss';
@@ -88,6 +92,11 @@ export const EditorStories: React.FC<EditorStoriesProps> = () => {
 
   const currentLocale = useSelector((store: RootState) => store.appManager.currentLocale) ?? 'en';
   const onDefaultLocale = useIsDefaultLanguageChoosen();
+  const appToken = useSelector((store: RootState) => store.appManager.sdkToken);
+  const shareStoryId = useSelector((store: RootState) => store.stories.editor.shareStoryId);
+  const lastPublishedStoryId = useSelector(
+    (store: RootState) => store.stories.editor.lastPublishedStoryId
+  );
 
   useFetchStories({ type, appId, groupId, templateId });
   useSaveChanges(changedObjects, stories, appId, groupId, templateId);
@@ -451,6 +460,21 @@ export const EditorStories: React.FC<EditorStoriesProps> = () => {
           startTime={activeLayer.storyData[currentLocale].start_time}
           theme="dark"
           onClose={handleCloseScheduleClick}
+        />
+      )}
+
+      {!!activeLayer && groupId && selectedLayersGroupId && shareStoryId && (
+        <StoryShareModal
+          appToken={appToken}
+          groupId={groupId}
+          isAfterPublish={shareStoryId === lastPublishedStoryId}
+          isOpen
+          storyId={shareStoryId}
+          theme="dark"
+          onClose={() => {
+            dispatch(storiesSlice.actions.setShareStoryId(null));
+            dispatch(currentStoriesSlice.actions.setLastPublishedStoryId(null));
+          }}
         />
       )}
     </>

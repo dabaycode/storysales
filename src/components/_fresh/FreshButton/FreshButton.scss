@@ -38,6 +38,15 @@
       }
     }
 
+    &_grey-light {
+      background: map-get($fresh-theme-colors, 'grey-light');
+      color: map-get($fresh-theme-colors, 'black');
+
+      &:hover {
+        background: map-get($fresh-theme-colors, 'grey');
+      }
+    }
+
     &_transparent-grey {
       background: transparent;
       color: map-get($fresh-theme-colors, 'grey');

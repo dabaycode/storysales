@@ -41,7 +41,8 @@ export const FreshModal: React.FC<FreshModalProps> = (props) => {
         isOpen &&
         !isProhibitedOutsideClick &&
         modalRef.current &&
-        !modalRef.current.contains(target)
+        !modalRef.current.contains(target) &&
+        target.id !== 'downloadLink'
       ) {
         onClose();
       }
@@ -59,7 +60,7 @@ export const FreshModal: React.FC<FreshModalProps> = (props) => {
 
   return (
     <div className={b({ isOpen })}>
-      <div className={b('wrapper', { isOpen, position })}>
+      <div className={b('wrapper', { isOpen, position, theme })}>
         <div
           className={`${b('dialog', { size, template: theme })} ${className || ''}`}
           ref={modalRef}
