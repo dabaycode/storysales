@@ -22,8 +22,8 @@ interface WidgetFactoryProps {
   isAltPressed?: boolean;
   hasSelected?: boolean;
   isLargeStory?: boolean;
-  onChangeWidget(payload: WidgetObjectType, isFirst?: boolean): void;
-  onHover(id: string | null): void;
+  onChangeWidget?(payload: WidgetObjectType, isFirst?: boolean): void;
+  onHover?(id: string | null): void;
   onRightClick?(id: string | null): void;
 }
 
@@ -58,11 +58,11 @@ const WidgetFactory: React.FC<WidgetFactoryProps> = memo((props) => {
   const [isFirst, setIsFirst] = useState(true);
 
   const handleHoverObject = () => {
-    onHover(id);
+    onHover && onHover(id);
   };
 
   const handleUnhoverObject = () => {
-    onHover(null);
+    onHover && onHover(null);
   };
 
   const handleContextMenu = (e: any) => {
@@ -101,7 +101,7 @@ const WidgetFactory: React.FC<WidgetFactoryProps> = memo((props) => {
   useEffect(() => {
     if (!elementsSizeDebounce) return;
 
-    onChangeWidget({ ...widget, elementsSize: elementsSizeDebounce });
+    onChangeWidget && onChangeWidget({ ...widget, elementsSize: elementsSizeDebounce });
   }, [elementsSizeDebounce]);
 
   if (widget.content.type in WidgetElementsSizes && !elementsSize) return null;

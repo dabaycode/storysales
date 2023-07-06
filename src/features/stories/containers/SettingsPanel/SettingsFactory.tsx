@@ -19,7 +19,8 @@ import {
   TalkAboutWidgetSettings,
   TextWidgetSettings,
   TimerWidgetSettings,
-  QuizOpenAnswerWidgetSettings
+  QuizOpenAnswerWidgetSettings,
+  useStoryEditorDispatch
 } from '@modules';
 import { RootState, useAppDispatch } from '@store';
 import { EditorMode, GroupsType, StoryLogicTools } from '@features';
@@ -27,6 +28,7 @@ import { WidgetsToImage } from '@features/stories/consts';
 import { WidgetPositionLimitsType, WidgetPositionType, WidgetsTypes } from '@storysdk/react';
 import { useParams } from 'react-router-dom';
 import { useCurrentStoriesSlice, useCurrentStoriesType } from '@features/stories/hooks';
+import { nanoid } from 'nanoid';
 import { StoryGroupTools } from '../StoryGroupTools';
 import { StoryDesignTools } from '../StoryDesignTools';
 import SkeletonSettings from './SkeletonSettings';
@@ -284,6 +286,8 @@ export const SettingsFactory: React.FC = memo(() => {
 
   const status = useSelector((store: RootState) => store[currentStoriesType].status);
 
+  const storyEditorDispatch = useStoryEditorDispatch();
+
   if (status === 'pending') {
     return <SkeletonSettings />;
   }
@@ -335,6 +339,9 @@ export const SettingsFactory: React.FC = memo(() => {
 
   return (
     <div className={b()}>
+      <button onClick={() => storyEditorDispatch({ type: 'SET_STORY', payload: nanoid() })}>
+        UPDATE
+      </button>
       <SettingsBox>
         {renderWidget(
           selectedStoryWidget.content.type,

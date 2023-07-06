@@ -39,7 +39,6 @@ import {
 } from '@features/stories/types';
 import { WidgetObjectType } from '@storysdk/react';
 import { useCardSize } from '@hooks';
-import { StoryRenderingFallback } from '../../components/StoryRenderingFallback/StoryRenderingFallback';
 import { fetchUpdateLayersGroupSchedule, storiesSlice } from '../../storiesSlice';
 import AddStory from '../AddStory/AddStory';
 import { StoryEditor } from '../StoryEditor';
@@ -309,29 +308,27 @@ export const EditorStories: React.FC<EditorStoriesProps> = () => {
       const isSelected = story.id === selectedStoryId;
 
       return (
-        <ErrorBoundary FallbackComponent={StoryRenderingFallback}>
-          <StoryEditor
-            cardHeight={cardSize.height}
-            cardTop={cardTop}
-            cardWeight={cardSize.width}
-            editorSize={editorSize}
-            groupType={type}
-            innerClassName={b('card', {
-              noBorderRadius: isSelected,
-              selected: isSelected
-            })}
-            isAltPressed={keyPressed === 'ALT'}
-            isHidden={story.storyData[currentLocale].is_hidden && !onDefaultLocale}
-            isReadOnly={!isSelected || editorMode === EditorMode.LOGIC}
-            isSelected={isSelected}
-            isShiftPressed={keyPressed === 'SHIFT'}
-            storiesSize={storiesSize}
-            story={story}
-            templateCategory={category}
-            onStoriesSizeChange={handleChangeStoriesSize}
-            onToggleStory={handleToggleStory(story)}
-          />
-        </ErrorBoundary>
+        <StoryEditor
+          cardHeight={cardSize.height}
+          cardTop={cardTop}
+          cardWeight={cardSize.width}
+          editorSize={editorSize}
+          groupType={type}
+          innerClassName={b('card', {
+            noBorderRadius: isSelected,
+            selected: isSelected
+          })}
+          isAltPressed={keyPressed === 'ALT'}
+          isHidden={story.storyData[currentLocale].is_hidden && !onDefaultLocale}
+          isReadOnly={!isSelected || editorMode === EditorMode.LOGIC}
+          isSelected={isSelected}
+          isShiftPressed={keyPressed === 'SHIFT'}
+          storiesSize={storiesSize}
+          story={story}
+          templateCategory={category}
+          onStoriesSizeChange={handleChangeStoriesSize}
+          onToggleStory={handleToggleStory(story)}
+        />
       );
     },
     [

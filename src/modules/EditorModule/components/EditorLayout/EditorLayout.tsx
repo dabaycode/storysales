@@ -11,6 +11,7 @@ import { useAuth } from '@hooks';
 import { EditorHeader, EditorSidebar } from './components';
 import 'simplebar-react/dist/simplebar.min.css';
 import './EditorLayout.scss';
+import { StoryEditorProvider } from './StoryEditorContext';
 
 const b = block('EditorLayout');
 
@@ -45,27 +46,29 @@ export const EditorLayout: React.FC = ({ children }) => {
       <div className={b('header')}>
         <EditorHeader />
       </div>
-      <main className={b('main', { noStories: !storyId })}>
-        <div className={b('sidebar', { noStories: !storyId })}>
-          <EditorSidebar />
-        </div>
+      <StoryEditorProvider>
+        <main className={b('main', { noStories: !storyId })}>
+          <div className={b('sidebar', { noStories: !storyId })}>
+            <EditorSidebar />
+          </div>
 
-        <div className={b('content')}>{children}</div>
+          <div className={b('content')}>{children}</div>
 
-        {storyId && (
-          <SimpleBar
-            className={b('settingsContainer', {
-              pickerOpen: isPickerOpen,
-              noStories: !storyId
-            })}
-            scrollableNodeProps={{ className: b('settingsContentWrapper') }}
-          >
-            <div className={b('settings')}>
-              <SettingsFactory />
-            </div>
-          </SimpleBar>
-        )}
-      </main>
+          {storyId && (
+            <SimpleBar
+              className={b('settingsContainer', {
+                pickerOpen: isPickerOpen,
+                noStories: !storyId
+              })}
+              scrollableNodeProps={{ className: b('settingsContentWrapper') }}
+            >
+              <div className={b('settings')}>
+                <SettingsFactory />
+              </div>
+            </SimpleBar>
+          )}
+        </main>
+      </StoryEditorProvider>
     </div>
   );
 };

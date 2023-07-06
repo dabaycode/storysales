@@ -9,11 +9,13 @@ import {
   getReducedValue,
   GroupsType,
   Story,
+  StoryEditorPreview,
   StorySize,
   Templates
 } from '@features';
 import { useParams } from 'react-router-dom';
 import { useCurrentStoriesSlice } from '@features/stories/hooks';
+import { WidgetObjectType } from '@storysdk/react';
 import { useCardSize } from '@hooks';
 import StoryEditorInner from '../StoryEditorInner/StoryEditorInner';
 import { StoryEditorBackground, StoryEditorSelect, StorySizeToogle } from './_components';
@@ -179,19 +181,23 @@ export const StoryEditor: React.FC<StoryEditorProps> = ({
           }}
         >
           <ErrorBoundary FallbackComponent={StoryRenderingFallback}>
-            <StoryEditorInner
-              editorRef={storyEditorRef}
-              isAltPressed={isAltPressed}
-              isHidden={isHidden}
-              isLarge={storiesSize === StorySize.LARGE && isOnboarding}
-              isLayerMoving={isLayerMoving}
-              isReadOnly={isReadOnly}
-              isShiftPressed={isShiftPressed}
-              isShouldShowBorder={!isOnboarding}
-              story={story}
-              onBoundsChange={!isOnboarding ? setShowBounds : undefined}
-              onLayerMoving={setIsLayerMoving}
-            />
+            {isSelected ? (
+              <StoryEditorInner
+                editorRef={storyEditorRef}
+                isAltPressed={isAltPressed}
+                isHidden={isHidden}
+                isLarge={storiesSize === StorySize.LARGE && isOnboarding}
+                isLayerMoving={isLayerMoving}
+                isReadOnly={isReadOnly}
+                isShiftPressed={isShiftPressed}
+                isShouldShowBorder={!isOnboarding}
+                story={story}
+                onBoundsChange={!isOnboarding ? setShowBounds : undefined}
+                onLayerMoving={setIsLayerMoving}
+              />
+            ) : (
+              <StoryEditorPreview editorRef={storyEditorRef} widgets={story.widgets} />
+            )}
           </ErrorBoundary>
         </div>
       </div>

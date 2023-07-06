@@ -1,5 +1,4 @@
 import React, { RefObject, useEffect, useMemo, useRef, useState } from 'react';
-import block from 'bem-cn';
 import { useSelector } from 'react-redux';
 import { RootState, useAppDispatch } from '@store';
 import {
@@ -9,7 +8,8 @@ import {
   GroupPositionType,
   GroupsType,
   sortByString,
-  Story
+  Story,
+  StoryEditorPreview
 } from '@features';
 import { OnSnap } from 'react-moveable';
 import { WidgetsToImage } from '@features/stories/consts';
@@ -17,14 +17,11 @@ import { WidgetObjectType } from '@storysdk/react';
 import _ from 'lodash';
 import { useParams } from 'react-router-dom';
 import { useCurrentStoriesSlice, useCurrentStoriesType } from '@features/stories/hooks';
+import { useStoryEditor } from '@modules';
 import { useCardScale, useDebounce } from '@hooks';
-import StoryObjectComponent from '../WidgetFactory/WidgetFactory';
 import { StoryEditorMoveable } from './_components/StoryEditorMoveable';
 import { WidgetContextMenu } from './_components/WidgetContextMenu';
-
 import './StoryEditorInner.scss';
-
-const b = block('StoryEditorInner');
 
 type StoryStateType = Story & {
   isOrderChanged?: boolean;
@@ -43,8 +40,6 @@ interface StoryEditorProps {
   onLayerMoving: (isMoving: boolean) => void;
 }
 
-const INNER_BORDER_RADIUS_LARGE = 115;
-const INNER_BORDER_RADIUS_SMALL = 5;
 export const LARGE_DEFAULT_WINDOW_HEIGHT = 3190;
 
 const StoryEditorInner: React.FC<StoryEditorProps> = ({
@@ -96,9 +91,8 @@ const StoryEditorInner: React.FC<StoryEditorProps> = ({
       setIsChanged(true);
     }
 
-    setStoryState((prevState) => ({
-      ...prevState,
-      widgets: prevState.widgets.map((widget) => {
+    setStoryState((prevState) => {
+      const newWidgets = prevState.widgets.map((widget) => {
         if (widget.id === payload.id) {
           return {
             ...widget,
@@ -106,9 +100,26 @@ const StoryEditorInner: React.FC<StoryEditorProps> = ({
           };
         }
         return widget;
-      }),
-      isOrderChanged: false
-    }));
+      });
+
+      const newState = {
+        ...prevState,
+        widgets: newWidgets,
+        isOrderChanged: false
+      };
+
+      return newState;
+    });
+  };
+
+  const handleChangeWidgetGlobal = (payload: WidgetObjectType) => {
+    dispatch(
+      currentStoriesSlice.actions.updateStoryWidget({
+        widgetId: payload.id,
+        widget: payload,
+        needToSaveImage: WidgetsToImage.includes(payload.content.type)
+      })
+    );
   };
 
   const handleGroupChange = (payload: GroupPositionType) => {
@@ -346,46 +357,24 @@ const StoryEditorInner: React.FC<StoryEditorProps> = ({
     setIsVerticalGuidlineVisible(isVertical);
   };
 
+  const storyNew = useStoryEditor();
+
   return (
     <>
-      <div
-        className={b({
-          showBorders: isShouldShowBorder && isBorderVisible,
-          large: isLarge
-        })}
-        ref={editorRef}
-        style={{
-          transform: `scale(${scale})`,
-          borderRadius: isLarge ? INNER_BORDER_RADIUS_LARGE : INNER_BORDER_RADIUS_SMALL
-        }}
-        onContextMenu={!isReadOnly ? handleOpenContextMenu : undefined}
-        onMouseDown={!isReadOnly ? handleMouseDown : undefined}
-        onMouseUp={!isReadOnly ? handleMouseUp : undefined}
+      <StoryEditorPreview
+        editorRef={editorRef}
+        handleHover={setHoveredWidgetId}
+        handleMouseDown={!isReadOnly ? handleMouseDown : undefined}
+        handleMouseUp={!isReadOnly ? handleMouseUp : undefined}
+        handleOpenContextMenu={!isReadOnly ? handleOpenContextMenu : undefined}
+        handleWidgetChange={handleWidgetChange}
+        hoveredWidget={hoveredWidget}
+        isAltPressed={isAltPressed && !isLayerMoving}
+        isBorderVisible={isShouldShowBorder && isBorderVisible}
+        isLarge={isLarge}
+        selectedWidgetIds={selectedWidgetIds}
+        widgets={storyState.widgets}
       >
-        {storyState?.widgets.map((widget) => {
-          const hasSelected = !!selectedWidgetIds.length;
-          const isSelectedWidget =
-            selectedWidgetIds.length === 1 && selectedWidgetIds[0] === widget.id;
-          const isHovered = widget.id === hoveredWidgetId;
-          const isGroupMode = selectedWidgetIds.length > 1;
-
-          return (
-            <StoryObjectComponent
-              hasSelected={hasSelected}
-              hoveredWidget={hoveredWidget}
-              isAltPressed={isAltPressed && !isLayerMoving}
-              isGroupMode={isGroupMode}
-              isHovered={isHovered}
-              isLargeStory={isLarge}
-              isSelected={isSelectedWidget}
-              key={widget.id}
-              widget={widget}
-              onChangeWidget={handleWidgetChange}
-              onHover={setHoveredWidgetId}
-            />
-          );
-        })}
-
         {!!selectedWidgets?.length && !isReadOnly && (
           <StoryEditorMoveable
             container={editorRef.current}
@@ -400,11 +389,12 @@ const StoryEditorInner: React.FC<StoryEditorProps> = ({
             onBoundsChange={onBoundsChange}
             onChangeGroup={handleGroupChange}
             onChangeWidget={handleWidgetChange}
+            onChangeWidgetGlobal={handleChangeWidgetGlobal}
             onMove={handleLayerMove}
             onSnap={handleSnap}
           />
         )}
-      </div>
+      </StoryEditorPreview>
 
       {!!contextWidgets?.length && !isReadOnly && (
         <WidgetContextMenu

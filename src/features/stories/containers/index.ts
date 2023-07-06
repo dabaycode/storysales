@@ -5,6 +5,7 @@ export * from './StoryEditorInner/StoryEditorInner';
 export * from './WidgetFactory/WidgetFactory';
 export * from './SettingsPanel';
 export * from './StoriesFilter/StoriesFilter';
+export * from './StoryEditorPreview';
 export * from './StoryEditor/StoryEditor';
 export * from './StoryLogicTools';
 export * from './StoryDesignTools';

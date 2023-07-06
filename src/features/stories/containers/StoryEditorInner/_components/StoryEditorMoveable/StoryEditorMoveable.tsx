@@ -10,6 +10,7 @@ import {
 } from '@features';
 import { getWidgetPositionLimits } from '@features/stories/consts';
 import Moveable, {
+  OnChangeTargets,
   OnClickGroup,
   OnDrag,
   OnDragEnd,
@@ -42,6 +43,7 @@ interface StoryEditorMoveableProps {
   onSnap?(e: OnSnap): void;
   onChangeGroup(payload: GroupPositionType): void;
   onChangeWidget(payload: WidgetObjectType, isFirst?: boolean): void;
+  onChangeWidgetGlobal(payload: WidgetObjectType, isFirst?: boolean): void;
   onMove(isMoving: boolean): void;
 }
 
@@ -60,9 +62,11 @@ export const StoryEditorMoveable: React.FC<StoryEditorMoveableProps> = (props) =
     isAltPressed,
     keepRatio,
     isLarge,
+    scaleIndex,
     onBoundsChange,
     onSnap,
     onChangeWidget,
+    onChangeWidgetGlobal,
     onChangeGroup,
     onMove
   } = props;
@@ -295,6 +299,8 @@ export const StoryEditorMoveable: React.FC<StoryEditorMoveableProps> = (props) =
       updateState(e.target.id, {
         ...currentWidget.position,
         rotate: e.lastEvent.rotate,
+        realHeight: Math.round(rect.offsetHeight),
+        realWidth: Math.round(rect.offsetWidth),
         origin: {
           width: Math.floor(rect.width),
           height: Math.floor(rect.height),
@@ -329,12 +335,39 @@ export const StoryEditorMoveable: React.FC<StoryEditorMoveableProps> = (props) =
 
   const isGroupMode = targets.length > 1;
 
-  useEffect(() => {
-    if (moveableRef.current && !isGroupMode) {
-      const rect = moveableRef.current.moveable.getRect();
+  // console.log(moveableRef.current);
+
+  // useEffect(() => {
+  //   if (widgets.length === 1 && moveableRef.current && !isGroupMode) {
+  //     const rect = moveableRef.current?.moveable.getRect();
+
+  //     console.log(widgetIds[0], rect);
+
+  //     if (rect.width > 0 && rect.height > 0) {
+  //       onChangeWidgetGlobal({
+  //         ...widgets[0],
+  //         position: {
+  //           ...widgets[0].position,
+  //           realHeight: Math.round(rect.offsetHeight),
+  //           realWidth: Math.round(rect.offsetWidth),
+  //           origin: {
+  //             width: Math.floor(rect.width),
+  //             height: Math.floor(rect.height),
+  //             x: Math.floor(rect.left),
+  //             y: Math.floor(rect.top)
+  //           }
+  //         }
+  //       });
+  //     }
+  //   }
+  // }, [content, isAltPressed, position.width, position.height]);
+
+  const handleChangeTargets = (e: OnChangeTargets) => {
+    if (e.targets.length === 1 && widgets[0].id === e.targets[0].id) {
+      const rect = e.moveable.getRect();
 
       if (rect.width > 0 && rect.height > 0) {
-        onChangeWidget({
+        onChangeWidgetGlobal({
           ...widgets[0],
           position: {
             ...widgets[0].position,
@@ -350,7 +383,7 @@ export const StoryEditorMoveable: React.FC<StoryEditorMoveableProps> = (props) =
         });
       }
     }
-  }, [moveableRef.current, content, isGroupMode, isAltPressed, position.width, position.height]);
+  };
 
   useEffect(() => {
     setTargets(document.querySelectorAll(widgetIds.map((item) => `#${item}`).join(', ')));
@@ -469,6 +502,7 @@ export const StoryEditorMoveable: React.FC<StoryEditorMoveableProps> = (props) =
       useResizeObserver
       verticalGuidelines={[STORY_WIDTH / 2]}
       zoom={SCALE_INDEX}
+      onChangeTargets={handleChangeTargets}
       onClickGroup={handleClickGroup}
       onDrag={handleDrag}
       onDragEnd={handleDragEnd}
