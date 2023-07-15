@@ -1,22 +1,23 @@
-import React, { useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import block from 'bem-cn';
-import { useAppDispatch } from '@store';
 import { ErrorBoundary } from 'react-error-boundary';
 import { StoryHiddenMessage, StoryRenderingFallback } from '@features/stories/components';
 import {
-  BACKGROUND_HEIGHT_SIZE_INDEX,
   CARD_WIDTH_INIT,
+  checkWidgetSizeChange,
   getReducedValue,
   GroupsType,
   Story,
-  StoryEditorPreview,
   StorySize,
   Templates
 } from '@features';
-import { useParams } from 'react-router-dom';
+import { StoryEditorAction, useStoryEditor, useStoryEditorDispatch } from '@modules';
+import { useAppDispatch } from '@store';
+import _ from 'lodash';
 import { useCurrentStoriesSlice } from '@features/stories/hooks';
-import { WidgetObjectType } from '@storysdk/react';
-import { useCardSize } from '@hooks';
+import { useParams } from 'react-router-dom';
+import { WidgetsToImage } from '@features/stories/consts';
+import { useDebounce } from '@hooks';
 import StoryEditorInner from '../StoryEditorInner/StoryEditorInner';
 import { StoryEditorBackground, StoryEditorSelect, StorySizeToogle } from './_components';
 import './StoryEditor.scss';
@@ -25,22 +26,27 @@ export type BondsType = {
   top: boolean;
   bottom: boolean;
 };
-
 interface StoryEditorProps {
   cardWeight: number;
   cardHeight: number;
-  story: Story;
+  storyPreview?: Story;
   cardTop: number;
   innerClassName?: string;
   isAltPressed: boolean;
   isShiftPressed: boolean;
   isHidden: boolean;
+  backgroundTop: number;
+  scale: number;
   storiesSize: StorySize;
   groupType: GroupsType;
   templateCategory?: Templates.Category;
   isSelected?: boolean;
   isReadOnly?: boolean;
   isNoSelectable?: boolean;
+  backgroundSize: {
+    width: number;
+    height: number;
+  };
   editorSize: {
     width: number;
     height: number;
@@ -51,7 +57,6 @@ interface StoryEditorProps {
 
 const PREVIEW_BORDER_RADIUS = 8;
 const INIT_BORDER_RADIUS = 60;
-const INIT_BACKGROUND_TOP = 20;
 
 const b = block('StoryEditor');
 
@@ -59,17 +64,20 @@ export const StoryEditor: React.FC<StoryEditorProps> = ({
   cardWeight,
   cardHeight,
   cardTop,
-  story,
   isHidden,
+  scale,
+  backgroundTop,
   isAltPressed,
   innerClassName,
   isShiftPressed,
   storiesSize,
   groupType,
   isSelected,
+  backgroundSize,
   editorSize,
   isReadOnly,
   templateCategory,
+  storyPreview,
   isNoSelectable,
   onToggleStory,
   onStoriesSizeChange
@@ -81,40 +89,88 @@ export const StoryEditor: React.FC<StoryEditorProps> = ({
   }>();
   const currentStoriesSlice = useCurrentStoriesSlice(type);
 
+  const dispatch = useAppDispatch();
+
+  const storyEditorState = useStoryEditor();
+  const story = storyEditorState?.story ?? storyPreview;
+  const storyStateChanged = useDebounce(storyEditorState?.story, 100);
+  const storyEditorDispatch = useStoryEditorDispatch();
   const isOnboarding =
     groupType === GroupsType.ONBOARDING || templateCategory === Templates.Category.ONBOARDING;
-
-  const dispatch = useAppDispatch();
   const [isLayerMoving, setIsLayerMoving] = useState(false);
 
   const handleSelectChange = (ids: string[]) => {
-    dispatch(currentStoriesSlice.actions.setSelectedStoryWidgetIds(ids));
+    storyEditorDispatch &&
+      storyEditorDispatch({
+        type: StoryEditorAction.SET_SELECTED_WIDGETS_IDS,
+        payload: ids
+      });
   };
 
   const hiddenBorderRadius = getReducedValue(INIT_BORDER_RADIUS * cardWeight, CARD_WIDTH_INIT);
-  const backgroundSize = useCardSize(undefined, BACKGROUND_HEIGHT_SIZE_INDEX, true);
-  const backgroundTop = getReducedValue(
-    INIT_BACKGROUND_TOP * backgroundSize.width,
-    CARD_WIDTH_INIT
-  );
-
   const [showBounds, setShowBounds] = useState<BondsType>({ top: false, bottom: false });
 
-  const getProtectorTop = () => {
-    if (
-      isReadOnly &&
-      !isSelected &&
-      (isOnboarding || (!isOnboarding && !story.background.isFilled))
-    ) {
-      return cardTop;
+  const handleBoundsChange = (bounds: BondsType) => {
+    if (bounds.top !== showBounds.top || bounds.bottom !== showBounds.bottom) {
+      setShowBounds(bounds);
     }
-
-    if (isReadOnly && !isSelected && !isOnboarding) {
-      return backgroundTop;
-    }
-
-    return 0;
   };
+
+  useEffect(() => {
+    storyEditorDispatch &&
+      storyEditorDispatch({
+        type: StoryEditorAction.SET_STORY,
+        payload: storyPreview
+      });
+  }, [storyPreview]);
+
+  useEffect(() => {
+    if (!storyStateChanged || storyStateChanged.id !== storyPreview?.id) {
+      return;
+    }
+
+    if (!storyStateChanged.saveAll) {
+      storyStateChanged.widgets.forEach((widget) => {
+        const prevWidget = storyPreview?.widgets.find((w) => w.id === widget.id);
+
+        if (prevWidget && !_.isEqual(widget, prevWidget)) {
+          dispatch(
+            currentStoriesSlice.actions.updateStoryWidget({
+              widgetId: widget.id,
+              widget,
+              needToSaveImage: WidgetsToImage.includes(widget.content.type)
+              //  &&
+              // checkWidgetSizeChange(prevWidget, widget)
+            })
+          );
+        } else if (!prevWidget) {
+          const widgetHTML = document.getElementById(widget.id);
+          const realWidth = widgetHTML?.offsetWidth;
+          const realHeight = widgetHTML?.offsetHeight;
+
+          let addedWidget = { ...widget };
+
+          if (realWidth && realHeight) {
+            addedWidget = {
+              ...addedWidget,
+              position: {
+                ...addedWidget.position,
+                realWidth,
+                realHeight
+              }
+            };
+          }
+          dispatch(currentStoriesSlice.actions.addStoryWidget(addedWidget));
+        }
+      });
+    } else if (storyStateChanged.saveAll) {
+      delete storyStateChanged.saveAll;
+
+      dispatch(currentStoriesSlice.actions.updateStory(storyStateChanged));
+    }
+  }, [storyStateChanged]);
+
+  if (!story) return null;
 
   return (
     <>
@@ -123,7 +179,7 @@ export const StoryEditor: React.FC<StoryEditorProps> = ({
         style={{
           width: isReadOnly && !isSelected ? cardWeight : editorSize.width,
           height:
-            isReadOnly && !isSelected && !isOnboarding && story.background.isFilled
+            isReadOnly && !isSelected && !isOnboarding && story?.background.isFilled
               ? backgroundSize.height
               : 'auto',
           cursor: isReadOnly && !isNoSelectable ? 'pointer' : undefined
@@ -135,12 +191,14 @@ export const StoryEditor: React.FC<StoryEditorProps> = ({
         )}
 
         <StoryEditorBackground
+          backgroundSize={backgroundSize}
+          backgroundTop={backgroundTop}
           borderRadius={isReadOnly ? PREVIEW_BORDER_RADIUS : undefined}
           cardHeight={cardHeight}
           cardTop={cardTop}
           cardWeight={cardWeight}
           isCentered={!isReadOnly || isSelected}
-          isFilled={story.background.isFilled && !isOnboarding}
+          isFilled={story?.background.isFilled && !isOnboarding}
           isSafeZones={!isOnboarding && !isReadOnly}
           selectedStory={story}
           showBounds={showBounds}
@@ -149,7 +207,7 @@ export const StoryEditor: React.FC<StoryEditorProps> = ({
         <div
           className={b('protector')}
           style={{
-            top: getProtectorTop()
+            top: 0
           }}
         >
           {isHidden && (
@@ -181,23 +239,19 @@ export const StoryEditor: React.FC<StoryEditorProps> = ({
           }}
         >
           <ErrorBoundary FallbackComponent={StoryRenderingFallback}>
-            {isSelected ? (
-              <StoryEditorInner
-                editorRef={storyEditorRef}
-                isAltPressed={isAltPressed}
-                isHidden={isHidden}
-                isLarge={storiesSize === StorySize.LARGE && isOnboarding}
-                isLayerMoving={isLayerMoving}
-                isReadOnly={isReadOnly}
-                isShiftPressed={isShiftPressed}
-                isShouldShowBorder={!isOnboarding}
-                story={story}
-                onBoundsChange={!isOnboarding ? setShowBounds : undefined}
-                onLayerMoving={setIsLayerMoving}
-              />
-            ) : (
-              <StoryEditorPreview editorRef={storyEditorRef} widgets={story.widgets} />
-            )}
+            <StoryEditorInner
+              editorRef={storyEditorRef}
+              isAltPressed={isAltPressed}
+              isHidden={isHidden}
+              isLarge={storiesSize === StorySize.LARGE && isOnboarding}
+              isLayerMoving={isLayerMoving}
+              isShiftPressed={isShiftPressed}
+              isShouldShowBorder={!isOnboarding}
+              scale={scale}
+              story={story}
+              onBoundsChange={!isOnboarding ? handleBoundsChange : undefined}
+              onLayerMoving={setIsLayerMoving}
+            />
           </ErrorBoundary>
         </div>
       </div>

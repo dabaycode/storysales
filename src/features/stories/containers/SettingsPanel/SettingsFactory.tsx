@@ -20,15 +20,15 @@ import {
   TextWidgetSettings,
   TimerWidgetSettings,
   QuizOpenAnswerWidgetSettings,
-  useStoryEditorDispatch
+  useStoryEditorDispatch,
+  StoryEditorAction,
+  useStoryEditor
 } from '@modules';
-import { RootState, useAppDispatch } from '@store';
+import { RootState } from '@store';
 import { EditorMode, GroupsType, StoryLogicTools } from '@features';
-import { WidgetsToImage } from '@features/stories/consts';
 import { WidgetPositionLimitsType, WidgetPositionType, WidgetsTypes } from '@storysdk/react';
 import { useParams } from 'react-router-dom';
-import { useCurrentStoriesSlice, useCurrentStoriesType } from '@features/stories/hooks';
-import { nanoid } from 'nanoid';
+import { useCurrentStoriesType } from '@features/stories/hooks';
 import { StoryGroupTools } from '../StoryGroupTools';
 import { StoryDesignTools } from '../StoryDesignTools';
 import SkeletonSettings from './SkeletonSettings';
@@ -257,37 +257,22 @@ const renderWidget = (
 };
 
 export const SettingsFactory: React.FC = memo(() => {
-  const dispatch = useAppDispatch();
-
   const { type } = useParams<{
     type: GroupsType;
   }>();
 
-  const currentStoriesSlice = useCurrentStoriesSlice(type);
   const currentStoriesType = useCurrentStoriesType(type);
-
-  const selectedWidgetIds = useSelector(
-    (store: RootState) => store[currentStoriesType].editor.selectedWidgetIds
-  );
   const editorMode = useSelector((store: RootState) => store[currentStoriesType].editor.editorMode);
-  const selectedLayersGroupId =
-    useSelector((store: RootState) => store[currentStoriesType].editor.selectedLayersGroupId) ?? '';
-
-  const selectedLayerGroup = useSelector(
-    (store: RootState) => store[currentStoriesType].stories[selectedLayersGroupId]
-  );
-  const selectedStory = selectedLayerGroup
-    ? selectedLayerGroup.layers[selectedLayerGroup.activeLayerId]
-    : undefined;
-
+  const storyEditorState = useStoryEditor();
+  const selectedStory = storyEditorState?.story;
+  const selectedWidgetIds = storyEditorState?.selectedWidgetsIds ?? [];
   const storyWidgets = selectedStory?.widgets.filter((item) => item.id === selectedWidgetIds[0]);
   const selectedStoryWidget = storyWidgets?.length ? storyWidgets[0] : null;
-  const keepRatio = useSelector((store: RootState) => store[currentStoriesType].editor.keepRatio);
-
-  const status = useSelector((store: RootState) => store[currentStoriesType].status);
+  const keepRatio = storyEditorState?.keepRatio;
 
   const storyEditorDispatch = useStoryEditorDispatch();
 
+  const status = useSelector((store: RootState) => store[currentStoriesType].status);
   if (status === 'pending') {
     return <SkeletonSettings />;
   }
@@ -305,43 +290,37 @@ export const SettingsFactory: React.FC = memo(() => {
   }
 
   const handleChangeParams = (params: any, stopSaveImage?: boolean) => {
-    dispatch(
-      currentStoriesSlice.actions.updateStoryWidget({
-        widgetId: selectedStoryWidget.id,
-        widget: {
-          ...selectedStoryWidget,
-          content: {
-            ...selectedStoryWidget.content,
-            params
-          }
-        },
-        needToSaveImage: !stopSaveImage && WidgetsToImage.includes(selectedStoryWidget.content.type)
-      })
-    );
+    storyEditorDispatch &&
+      storyEditorDispatch({
+        type: StoryEditorAction.UPDATE_STORY_WIDGET_CONTENT,
+        payload: {
+          id: selectedStoryWidget.id,
+          content: params
+        }
+      });
   };
 
   const handleChangePosition = (params: WidgetPositionType, stopSaveImage?: boolean) => {
-    dispatch(
-      currentStoriesSlice.actions.updateStoryWidget({
-        widgetId: selectedStoryWidget.id,
-        widget: {
-          ...selectedStoryWidget,
+    storyEditorDispatch &&
+      storyEditorDispatch({
+        type: StoryEditorAction.SET_STORY_WIDGET_POSITION,
+        payload: {
+          id: selectedStoryWidget.id,
           position: params
-        },
-        needToSaveImage: !stopSaveImage && WidgetsToImage.includes(selectedStoryWidget.content.type)
-      })
-    );
+        }
+      });
   };
 
   const handleKeepRationChange = (isKeeping: boolean) => {
-    dispatch(currentStoriesSlice.actions.setKeepRatio(isKeeping));
+    storyEditorDispatch &&
+      storyEditorDispatch({
+        type: StoryEditorAction.SET_KEEP_RATIO,
+        payload: isKeeping
+      });
   };
 
   return (
     <div className={b()}>
-      <button onClick={() => storyEditorDispatch({ type: 'SET_STORY', payload: nanoid() })}>
-        UPDATE
-      </button>
       <SettingsBox>
         {renderWidget(
           selectedStoryWidget.content.type,
@@ -349,7 +328,7 @@ export const SettingsFactory: React.FC = memo(() => {
           selectedStoryWidget.position,
           selectedStoryWidget.id,
           selectedStoryWidget.positionLimits,
-          keepRatio,
+          keepRatio ?? false,
           handleChangeParams,
           handleChangePosition,
           handleKeepRationChange

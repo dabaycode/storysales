@@ -114,6 +114,7 @@ const WidgetFactory: React.FC<WidgetFactoryProps> = memo((props) => {
         isHoveredTop: isHovered && isAltPressed
       })}
       id={id}
+      key={id}
       style={{
         width: positionLimits.isAutoWidth ? 'auto' : position.width,
         minWidth: positionLimits.minWidth ? positionLimits.minWidth : 0,

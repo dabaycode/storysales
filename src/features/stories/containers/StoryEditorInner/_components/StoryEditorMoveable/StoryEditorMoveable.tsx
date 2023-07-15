@@ -1,14 +1,7 @@
-import React, { useCallback, useEffect, useRef, useState } from 'react';
+import React, { memo, useEffect, useState } from 'react';
 import block from 'bem-cn';
 import { SCALE_INDEX, STORY_HEIGHT, STORY_HEIGHT_LARGE, STORY_WIDTH } from '@features/consts';
-import {
-  BondsType,
-  checkIsInRange,
-  checkIsNotInput,
-  GroupPositionType,
-  storiesSlice
-} from '@features';
-import { getWidgetPositionLimits } from '@features/stories/consts';
+import { BondsType, checkIsInRange, GroupPositionType } from '@features';
 import Moveable, {
   OnChangeTargets,
   OnClickGroup,
@@ -21,17 +14,16 @@ import Moveable, {
   OnResizeStart,
   OnRotate,
   OnRotateEnd,
+  OnRotateStart,
   OnSnap
 } from 'react-moveable';
-import { useAppDispatch } from '@store';
+import { WidgetObjectType, WidgetPositionLimitsType } from '@storysdk/react';
 import './StoryEditorMoveable.scss';
-import { WidgetObjectType, WidgetsTypes } from '@storysdk/react';
+import { StoryEditorAction, useStoryEditorDispatch } from '@modules';
 
 const b = block('StoryEditorMoveable');
-
 interface StoryEditorMoveableProps {
   widgetIds: string[];
-  widgets: WidgetObjectType[];
   groupPosition: GroupPositionType | null;
   isAltPressed?: boolean;
   isShiftPressed?: boolean;
@@ -39,75 +31,37 @@ interface StoryEditorMoveableProps {
   keepRatio?: boolean;
   container: HTMLDivElement | null;
   isLarge?: boolean;
+  moveableRef?: React.MutableRefObject<Moveable | null>;
+  positionLimits?: WidgetPositionLimitsType;
   onBoundsChange?(payload: BondsType): void;
   onSnap?(e: OnSnap): void;
+  onChangeWidgetPosition(widgetId: string, payload: Partial<WidgetObjectType['position']>): void;
   onChangeGroup(payload: GroupPositionType): void;
-  onChangeWidget(payload: WidgetObjectType, isFirst?: boolean): void;
-  onChangeWidgetGlobal(payload: WidgetObjectType, isFirst?: boolean): void;
   onMove(isMoving: boolean): void;
 }
 
 const RENDER_DIRECTIONS = ['nw', 'n', 'ne', 'w', 'e', 'sw', 's', 'se'];
 const CENTER_AREA_GAP = 50;
-const ARROW_BUTTONS = ['ArrowUp', 'ArrowDown', 'ArrowRight', 'ArrowLeft'];
-const NOT_KEEP_RATIO_WIDGETS = [WidgetsTypes.TEXT, WidgetsTypes.SWIPE_UP];
 
-export const StoryEditorMoveable: React.FC<StoryEditorMoveableProps> = (props) => {
+export const StoryEditorMoveable: React.FC<StoryEditorMoveableProps> = memo((props) => {
   const {
-    widgets,
     widgetIds,
-    isShiftPressed,
     groupPosition,
     container,
-    isAltPressed,
     keepRatio,
     isLarge,
-    scaleIndex,
+    moveableRef,
+    positionLimits,
+    onChangeWidgetPosition,
     onBoundsChange,
     onSnap,
-    onChangeWidget,
-    onChangeWidgetGlobal,
     onChangeGroup,
     onMove
   } = props;
 
-  const { position, content } = widgets[0];
-
-  const positionLimits = getWidgetPositionLimits(content.type);
-  const moveableRef = useRef<Moveable>(null);
-
   const [isResizing, setIsResizing] = useState(false);
-  const dispatch = useAppDispatch();
 
-  const updateState = (widgetId: string, newPosition: WidgetObjectType['position']) => {
-    const changedWidget = widgets.find((item) => item.id === widgetId);
-
-    if (changedWidget) {
-      onChangeWidget({ ...changedWidget, position: newPosition });
-    }
-  };
-
-  const getWidgetWidth = useCallback(
-    (width?: number): any => {
-      if (width && positionLimits.isResizableX) {
-        return width;
-      }
-
-      return position.width;
-    },
-    [position.width, positionLimits.isResizableX]
-  );
-
-  const getWidgetHeight = useCallback(
-    (height?: number): any => {
-      if (height && positionLimits.isResizableY) {
-        return height;
-      }
-
-      return position.height;
-    },
-    [position.height, positionLimits.isResizableY]
-  );
+  const storyEditorDispatch = useStoryEditorDispatch();
 
   const handleDrag = (e: OnDrag, isGroup?: boolean) => {
     if (!isGroup) {
@@ -154,12 +108,6 @@ export const StoryEditorMoveable: React.FC<StoryEditorMoveableProps> = (props) =
   };
 
   const handleDragEnd = (e: OnDragEnd) => {
-    const currentWidget = widgets.find((item) => item.id === e.target.id);
-
-    if (!currentWidget) {
-      return;
-    }
-
     if (onBoundsChange) {
       onBoundsChange({
         top: false,
@@ -170,8 +118,7 @@ export const StoryEditorMoveable: React.FC<StoryEditorMoveableProps> = (props) =
     if (e.lastEvent) {
       const rect = e.moveable.getRect();
 
-      updateState(e.target.id, {
-        ...currentWidget.position,
+      onChangeWidgetPosition(e.target.id, {
         x: Math.ceil(e.lastEvent.left),
         y: Math.ceil(e.lastEvent.top),
         realHeight: Math.round(rect.offsetHeight),
@@ -206,50 +153,61 @@ export const StoryEditorMoveable: React.FC<StoryEditorMoveableProps> = (props) =
   };
 
   const handleResize = (e: OnResize) => {
-    const currentWidget = widgets.find((item) => item.id === e.target.id);
-
-    if (!currentWidget) {
-      return;
-    }
-
     let width = e.width;
     let height = e.height;
 
-    if (positionLimits.isResizableX && positionLimits.minWidth && width < positionLimits.minWidth) {
+    if (
+      positionLimits?.isResizableX &&
+      positionLimits.minWidth &&
+      width < positionLimits.minWidth
+    ) {
       width = positionLimits.minWidth;
     }
 
     if (
-      positionLimits.isResizableY &&
+      positionLimits?.isResizableY &&
       positionLimits.minHeight &&
       height < positionLimits.minHeight
     ) {
       height = positionLimits.minHeight;
     }
 
-    if (positionLimits.isResizableX && positionLimits.maxWidth && width > positionLimits.maxWidth) {
+    if (
+      positionLimits?.isResizableX &&
+      positionLimits.maxWidth &&
+      width > positionLimits.maxWidth
+    ) {
       width = positionLimits.maxWidth;
     }
 
     if (
-      positionLimits.isResizableY &&
+      positionLimits?.isResizableY &&
       positionLimits.maxHeight &&
       height > positionLimits.maxHeight
     ) {
       height = positionLimits.maxHeight;
     }
 
-    if (positionLimits.keepRatio && positionLimits.ratioIndex) {
+    if (positionLimits?.keepRatio && positionLimits.ratioIndex) {
       height = Math.round(width / positionLimits.ratioIndex);
     }
 
-    updateState(e.target.id, {
-      ...currentWidget.position,
+    const newPosition = {
       x: Math.ceil(e.drag.left),
-      y: Math.ceil(e.drag.top),
-      width: getWidgetWidth(width),
-      height: getWidgetHeight(height)
-    });
+      y: Math.ceil(e.drag.top)
+    };
+
+    if (positionLimits?.isResizableX) {
+      // @ts-ignore
+      newPosition.width = width;
+    }
+
+    if (positionLimits?.isResizableY) {
+      // @ts-ignore
+      newPosition.height = height;
+    }
+
+    onChangeWidgetPosition(e.target.id, newPosition);
   };
 
   const handleResizeStart = (e: OnResizeStart) => {
@@ -261,16 +219,9 @@ export const StoryEditorMoveable: React.FC<StoryEditorMoveableProps> = (props) =
     setIsResizing(false);
     onMove(false);
 
-    const currentWidget = widgets.find((item) => item.id === e.target.id);
-
-    if (!currentWidget) {
-      return;
-    }
-
     const rect = e.moveable.getRect();
 
-    updateState(e.target.id, {
-      ...currentWidget.position,
+    onChangeWidgetPosition(e.target.id, {
       realHeight: Math.round(rect.offsetHeight),
       realWidth: Math.round(rect.offsetWidth),
       origin: {
@@ -282,22 +233,15 @@ export const StoryEditorMoveable: React.FC<StoryEditorMoveableProps> = (props) =
     });
   };
 
-  const handleRotateStart = () => {
+  const handleRotateStart = (e: OnRotateStart) => {
     onMove(true);
   };
 
   const handleRotateEnd = (e: OnRotateEnd) => {
-    const currentWidget = widgets.find((item) => item.id === e.target.id);
-
-    if (!currentWidget) {
-      return;
-    }
-
     if (e.lastEvent) {
       const rect = e.moveable.getRect();
 
-      updateState(e.target.id, {
-        ...currentWidget.position,
+      onChangeWidgetPosition(e.target.id, {
         rotate: e.lastEvent.rotate,
         realHeight: Math.round(rect.offsetHeight),
         realWidth: Math.round(rect.offsetWidth),
@@ -315,9 +259,17 @@ export const StoryEditorMoveable: React.FC<StoryEditorMoveableProps> = (props) =
 
   const handleClickGroup = (e: OnClickGroup) => {
     if (e.moveableTarget) {
-      dispatch(storiesSlice.actions.setSelectedStoryWidgetIds([e.moveableTarget.id]));
+      storyEditorDispatch &&
+        storyEditorDispatch({
+          type: StoryEditorAction.SET_SELECTED_WIDGETS_IDS,
+          payload: [e.moveableTarget.id]
+        });
     } else {
-      dispatch(storiesSlice.actions.setSelectedStoryWidgetIds([]));
+      storyEditorDispatch &&
+        storyEditorDispatch({
+          type: StoryEditorAction.SET_SELECTED_WIDGETS_IDS,
+          payload: []
+        });
     }
   };
 
@@ -327,15 +279,7 @@ export const StoryEditorMoveable: React.FC<StoryEditorMoveableProps> = (props) =
 
   const [targets, setTargets] = useState<any>([]);
 
-  useEffect(() => {
-    if (moveableRef.current) {
-      moveableRef.current.moveable.updateRect();
-    }
-  }, [widgets]);
-
   const isGroupMode = targets.length > 1;
-
-  // console.log(moveableRef.current);
 
   // useEffect(() => {
   //   if (widgets.length === 1 && moveableRef.current && !isGroupMode) {
@@ -363,22 +307,18 @@ export const StoryEditorMoveable: React.FC<StoryEditorMoveableProps> = (props) =
   // }, [content, isAltPressed, position.width, position.height]);
 
   const handleChangeTargets = (e: OnChangeTargets) => {
-    if (e.targets.length === 1 && widgets[0].id === e.targets[0].id) {
+    if (e.targets.length === 1 && widgetIds[0] === e.targets[0].id) {
       const rect = e.moveable.getRect();
 
       if (rect.width > 0 && rect.height > 0) {
-        onChangeWidgetGlobal({
-          ...widgets[0],
-          position: {
-            ...widgets[0].position,
-            realHeight: Math.round(rect.offsetHeight),
-            realWidth: Math.round(rect.offsetWidth),
-            origin: {
-              width: Math.floor(rect.width),
-              height: Math.floor(rect.height),
-              x: Math.floor(rect.left),
-              y: Math.floor(rect.top)
-            }
+        onChangeWidgetPosition(e.targets[0].id, {
+          realHeight: Math.round(rect.offsetHeight),
+          realWidth: Math.round(rect.offsetWidth),
+          origin: {
+            width: Math.floor(rect.width),
+            height: Math.floor(rect.height),
+            x: Math.floor(rect.left),
+            y: Math.floor(rect.top)
           }
         });
       }
@@ -389,89 +329,9 @@ export const StoryEditorMoveable: React.FC<StoryEditorMoveableProps> = (props) =
     setTargets(document.querySelectorAll(widgetIds.map((item) => `#${item}`).join(', ')));
   }, [widgetIds]);
 
-  const handleKeyDown = useCallback(
-    (event: KeyboardEvent) => {
-      const isNotInput = checkIsNotInput(event);
-      const changeValue = isShiftPressed ? 10 : 1;
-
-      if (widgets && isNotInput && ARROW_BUTTONS.includes(event.key)) {
-        event.preventDefault();
-        onMove(true);
-
-        widgets.forEach((currentWidget) => {
-          let selectedWidgetPosition = currentWidget.position;
-
-          if (event.key === 'ArrowUp') {
-            selectedWidgetPosition = {
-              ...selectedWidgetPosition,
-              y: selectedWidgetPosition.y - changeValue,
-              origin: {
-                ...selectedWidgetPosition.origin,
-                y: selectedWidgetPosition.origin.y - changeValue
-              }
-            };
-          } else if (event.key === 'ArrowDown') {
-            selectedWidgetPosition = {
-              ...selectedWidgetPosition,
-              y: selectedWidgetPosition.y + changeValue,
-              origin: {
-                ...selectedWidgetPosition.origin,
-                y: selectedWidgetPosition.origin.y + changeValue
-              }
-            };
-          } else if (event.key === 'ArrowLeft') {
-            selectedWidgetPosition = {
-              ...selectedWidgetPosition,
-              x: selectedWidgetPosition.x - changeValue,
-              origin: {
-                ...selectedWidgetPosition.origin,
-                x: selectedWidgetPosition.origin.x - changeValue
-              }
-            };
-          } else if (event.key === 'ArrowRight') {
-            selectedWidgetPosition = {
-              ...selectedWidgetPosition,
-              x: selectedWidgetPosition.x + changeValue,
-              origin: {
-                ...selectedWidgetPosition.origin,
-                x: selectedWidgetPosition.origin.x + changeValue
-              }
-            };
-          }
-
-          onChangeWidget({
-            ...currentWidget,
-            position: selectedWidgetPosition
-          });
-        });
-      }
-    },
-    [isShiftPressed, widgets]
-  );
-
-  const handleKeyUp = useCallback((event: KeyboardEvent) => {
-    if (ARROW_BUTTONS.includes(event.key)) {
-      onMove(false);
-    }
-  }, []);
-
   const handleSnap = (e: OnSnap) => {
     onSnap && onSnap(e);
   };
-
-  useEffect(() => {
-    document.addEventListener('keydown', handleKeyDown);
-    return () => {
-      document.removeEventListener('keydown', handleKeyDown);
-    };
-  }, [handleKeyDown]);
-
-  useEffect(() => {
-    document.addEventListener('keyup', handleKeyUp);
-    return () => {
-      document.removeEventListener('keyup', handleKeyUp);
-    };
-  }, [handleKeyUp]);
 
   return (
     <Moveable
@@ -479,15 +339,13 @@ export const StoryEditorMoveable: React.FC<StoryEditorMoveableProps> = (props) =
       className={b()}
       draggable
       horizontalGuidelines={[(isLarge ? STORY_HEIGHT_LARGE : STORY_HEIGHT) / 2]}
-      keepRatio={
-        !NOT_KEEP_RATIO_WIDGETS.includes(content.type) && (keepRatio || positionLimits.keepRatio)
-      }
+      keepRatio={keepRatio || positionLimits?.keepRatio}
       origin={false}
       padding={undefined}
       ref={moveableRef}
       renderDirections={!isGroupMode ? RENDER_DIRECTIONS : false}
       resizable={!isGroupMode}
-      rotatable={!isGroupMode && positionLimits.isRotatable}
+      rotatable={!isGroupMode && positionLimits?.isRotatable}
       rotationPosition="top"
       snapContainer={container}
       snapDigit={0}
@@ -519,4 +377,4 @@ export const StoryEditorMoveable: React.FC<StoryEditorMoveableProps> = (props) =
       onSnap={handleSnap}
     />
   );
-};
+});

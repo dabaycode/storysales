@@ -44,7 +44,9 @@ export const EditorHeader: React.FC = memo(() => {
   const selectedLayersGroupId = useSelector(
     (store: RootState) => store[currentStoriesType].editor.selectedLayersGroupId
   );
+
   const selectedStory = selectedLayersGroupId ? stories[selectedLayersGroupId] : null;
+
   const selectedStoryId = selectedLayersGroupId
     ? stories[selectedLayersGroupId].activeLayerId
     : null;

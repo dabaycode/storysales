@@ -1,91 +1,118 @@
-import React, { RefObject } from 'react';
+import React, { memo, useRef } from 'react';
 import block from 'bem-cn';
-import { WidgetObjectType } from '@storysdk/react';
-import { useCardScale } from '@hooks';
-import StoryObjectComponent from '../WidgetFactory/WidgetFactory';
-import { LARGE_DEFAULT_WINDOW_HEIGHT } from '../StoryEditorInner/StoryEditorInner';
+import { ErrorBoundary } from 'react-error-boundary';
+import { StoryHiddenMessage, StoryRenderingFallback } from '@features/stories/components';
+import { Story, StoryEditorPreviewInner, StorySize } from '@features';
+import { StoryEditorBackground, StorySizeToogle } from '../StoryEditor/_components';
+import '../StoryEditor/StoryEditor.scss';
 
-import './StoryEditorPreview.scss';
-
-const b = block('StoryEditorPreview');
-
-interface StoryEditorPreviewProps {
-  widgets: WidgetObjectType[];
-  selectedWidgetIds?: string[];
-  isBorderVisible?: boolean;
-  isLarge?: boolean;
-  hoveredWidget?: WidgetObjectType;
-  editorRef: RefObject<HTMLDivElement>;
-  isAltPressed?: boolean;
-  handleWidgetChange?(payload: WidgetObjectType, isFirst?: boolean): void;
-  handleOpenContextMenu?(e: React.MouseEvent<HTMLDivElement, MouseEvent>): void;
-  handleMouseDown?(e: React.MouseEvent<HTMLDivElement, MouseEvent>): void;
-  handleMouseUp?(e: React.MouseEvent<HTMLDivElement, MouseEvent>): void;
-  handleHover?(id: string | null): void;
+interface StoryEditorProps {
+  cardWeight: number;
+  cardHeight: number;
+  story: Story;
+  scale: number;
+  backgroundSize: {
+    width: number;
+    height: number;
+  };
+  cardTop: number;
+  innerClassName?: string;
+  backgroundTop: number;
+  isHidden: boolean;
+  storiesSize: StorySize;
+  isOnboarding?: boolean;
+  isNoSelectable?: boolean;
+  onStoriesSizeChange: (size: StorySize) => void;
+  onToggleStory?: () => void;
 }
 
-const INNER_BORDER_RADIUS_LARGE = 115;
-const INNER_BORDER_RADIUS_SMALL = 5;
+const PREVIEW_BORDER_RADIUS = 8;
 
-export const StoryEditorPreview: React.FC<StoryEditorPreviewProps> = ({
-  widgets,
-  selectedWidgetIds,
-  editorRef,
-  isBorderVisible,
-  isLarge,
-  isAltPressed,
-  hoveredWidget,
-  children,
-  handleWidgetChange,
-  handleHover,
-  handleOpenContextMenu,
-  handleMouseDown,
-  handleMouseUp
-}) => {
-  const borderRadius = isLarge ? INNER_BORDER_RADIUS_LARGE : INNER_BORDER_RADIUS_SMALL;
-  const scale = useCardScale(isLarge ? LARGE_DEFAULT_WINDOW_HEIGHT : undefined);
+const b = block('StoryEditor');
 
-  return (
-    <div
-      className={b({
-        showBorders: isBorderVisible,
-        large: isLarge
-      })}
-      ref={editorRef}
-      style={{
-        transform: `scale(${scale})`,
-        borderRadius
-      }}
-      onContextMenu={handleOpenContextMenu}
-      onMouseDown={handleMouseDown}
-      onMouseUp={handleMouseUp}
-    >
-      {widgets.map((widget) => {
-        const hasSelected = !!selectedWidgetIds?.length;
-        const isSelectedWidget =
-          selectedWidgetIds?.length === 1 && selectedWidgetIds[0] === widget.id;
-        const isHovered = widget.id === hoveredWidget?.id;
-        const isGroupMode = selectedWidgetIds && selectedWidgetIds.length > 1;
+export const StoryEditorPreview: React.FC<StoryEditorProps> = memo(
+  ({
+    cardWeight,
+    cardHeight,
+    cardTop,
+    story,
+    isHidden,
+    scale,
+    backgroundSize,
+    innerClassName,
+    storiesSize,
+    backgroundTop,
+    isOnboarding,
+    isNoSelectable,
+    onToggleStory,
+    onStoriesSizeChange
+  }) => {
+    const storyEditorRef = useRef<HTMLDivElement>(null);
 
-        return (
-          <>
-            <StoryObjectComponent
-              hasSelected={hasSelected}
-              hoveredWidget={hoveredWidget}
-              isAltPressed={isAltPressed}
-              isGroupMode={isGroupMode}
-              isHovered={isHovered}
-              isLargeStory={isLarge}
-              isSelected={isSelectedWidget}
-              key={widget.id}
-              widget={widget}
-              onChangeWidget={handleWidgetChange}
-              onHover={handleHover}
+    const getProtectorTop = () => {
+      if (isOnboarding || (!isOnboarding && !story.background.isFilled)) {
+        return cardTop;
+      }
+
+      if (!isOnboarding) {
+        return backgroundTop;
+      }
+
+      return 0;
+    };
+
+    return (
+      <div
+        className={b()}
+        style={{
+          width: cardWeight,
+          height: !isOnboarding && story.background.isFilled ? backgroundSize.height : 'auto',
+          cursor: !isNoSelectable ? 'pointer' : undefined
+        }}
+        onClick={!isNoSelectable ? onToggleStory : undefined}
+      >
+        {isOnboarding && <StorySizeToogle size={storiesSize} onChange={onStoriesSizeChange} />}
+
+        <StoryEditorBackground
+          backgroundSize={backgroundSize}
+          backgroundTop={backgroundTop}
+          borderRadius={PREVIEW_BORDER_RADIUS}
+          cardHeight={cardHeight}
+          cardTop={cardTop}
+          cardWeight={cardWeight}
+          isCentered={false}
+          isFilled={story.background.isFilled && !isOnboarding}
+          isSafeZones={false}
+          selectedStory={story}
+          showBounds={{ top: false, bottom: false }}
+        />
+
+        <div
+          className={b('protector')}
+          style={{
+            top: getProtectorTop()
+          }}
+        >
+          {isHidden && <StoryHiddenMessage borderRadius={PREVIEW_BORDER_RADIUS} selected={false} />}
+        </div>
+
+        <div
+          className={innerClassName ?? ''}
+          style={{
+            width: cardWeight,
+            height: cardHeight,
+            top: cardTop
+          }}
+        >
+          <ErrorBoundary FallbackComponent={StoryRenderingFallback}>
+            <StoryEditorPreviewInner
+              editorRef={storyEditorRef}
+              scale={scale}
+              widgets={story.widgets}
             />
-            {children}
-          </>
-        );
-      })}
-    </div>
-  );
-};
+          </ErrorBoundary>
+        </div>
+      </div>
+    );
+  }
+);

@@ -33,7 +33,8 @@ export const useSaveChanges = (
 
     for (const layersGroupId in notSavedStoryObjects) {
       if (Object.prototype.hasOwnProperty.call(notSavedStoryObjects, layersGroupId)) {
-        const story = stories[layersGroupId].layers[notSavedStoryObjects[layersGroupId].storyId];
+        const story =
+          stories?.[layersGroupId].layers?.[notSavedStoryObjects[layersGroupId].storyId];
 
         if (notSavedStoryObjects[layersGroupId].widgetId) {
           const widget = stories[layersGroupId].layers[

@@ -4,9 +4,9 @@ import { GroupPositionType } from '@features/stories/types';
 import { STORY_HEIGHT, STORY_WIDTH } from '@features/consts';
 import { getReducedValue, getScalableValue, makeNewWidgetFromExist } from '@features/stories/utils';
 import './WidgetContextMenu.scss';
-import { storiesSlice } from '@features';
 import { useDispatch } from 'react-redux';
 import { WidgetObjectType } from '@storysdk/react';
+import { StoryEditorAction, useStoryEditorDispatch } from '@modules';
 
 const b = block('WidgetContextMenu');
 
@@ -52,6 +52,8 @@ export const WidgetContextMenu: React.FC<WidgetContextMenuProps> = ({
   const ref = useRef<HTMLDivElement>(null);
   const [position, setPosition] = useState<PositionType | null>(null);
 
+  const storyEditorDispatch = useStoryEditorDispatch();
+
   const layerPosition =
     selectedWidgets.length === 1
       ? convertWidgetPosition(selectedWidgets[0].position)
@@ -76,8 +78,13 @@ export const WidgetContextMenu: React.FC<WidgetContextMenuProps> = ({
     const newWidgets = selectedWidgets.map((widget) => makeNewWidgetFromExist(widget));
     const newWidgetsIds = newWidgets.map((widget) => widget.id);
 
-    dispatch(storiesSlice.actions.addStoryWidgets(newWidgets));
-    dispatch(storiesSlice.actions.setSelectedStoryWidgetIds(newWidgetsIds));
+    if (storyEditorDispatch) {
+      storyEditorDispatch({ type: StoryEditorAction.ADD_STORY_WIDGETS, payload: newWidgets });
+      storyEditorDispatch({
+        type: StoryEditorAction.SET_SELECTED_WIDGETS_IDS,
+        payload: newWidgetsIds
+      });
+    }
 
     if (onClose) {
       onClose();
@@ -87,7 +94,8 @@ export const WidgetContextMenu: React.FC<WidgetContextMenuProps> = ({
   const handleDelete = (e: any) => {
     e.preventDefault();
 
-    dispatch(storiesSlice.actions.removeStoryWidgets());
+    storyEditorDispatch &&
+      storyEditorDispatch({ type: StoryEditorAction.REMOVE_SELECTED_STORY_WIDGETS });
 
     if (onClose) {
       onClose();

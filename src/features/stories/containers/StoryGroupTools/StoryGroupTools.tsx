@@ -1,7 +1,5 @@
 import React from 'react';
-import { SettingsBox } from '@modules';
-import { RootState, useAppDispatch } from '@store';
-import { useSelector } from 'react-redux';
+import { SettingsBox, StoryEditorAction, useStoryEditor, useStoryEditorDispatch } from '@modules';
 import { useTranslation } from 'react-i18next';
 import {
   ControlGroup,
@@ -9,59 +7,52 @@ import {
   SettingsAlign,
   SettingsInput
 } from '@features/stories/editorSettings/components';
-import {
-  GroupsType,
-  getAlignHorizontalWidgets,
-  getAlignVerticalWidgets,
-  storiesSlice
-} from '@features';
-import { useParams } from 'react-router-dom';
-import { useCurrentStoriesSlice, useCurrentStoriesType } from '@features/stories/hooks';
+import { getAlignHorizontalWidgets, getAlignVerticalWidgets } from '@features';
 
 export const StoryGroupTools: React.FC = () => {
-  const dispatch = useAppDispatch();
-
-  const { type } = useParams<{
-    type: GroupsType;
-  }>();
-  const currentStoriesSlice = useCurrentStoriesSlice(type);
-  const currentStoriesType = useCurrentStoriesType(type);
-
-  const selectedLayersGroupId =
-    useSelector((store: RootState) => store[currentStoriesType].editor.selectedLayersGroupId) ?? '';
-  const selectedStory = useSelector(
-    (store: RootState) =>
-      store[currentStoriesType].stories[selectedLayersGroupId].layers[
-      store[currentStoriesType].stories[selectedLayersGroupId].activeLayerId
-      ]
-  );
-
-  const selectedWidgetIds = useSelector(
-    (store: RootState) => store[currentStoriesType].editor.selectedWidgetIds
-  );
-  const groupPosition = useSelector((store: RootState) => store[currentStoriesType].editor.group);
+  const storyEditorState = useStoryEditor();
+  const storyEditorDispatch = useStoryEditorDispatch();
+  const selectedStory = storyEditorState?.story;
+  const selectedWidgetIds = storyEditorState?.selectedWidgetsIds ?? [];
+  const groupPosition = storyEditorState?.group;
 
   const { t } = useTranslation();
 
   const handleAlignChange = (params: SettingAlignOnChangeType) => {
-    const widgets = selectedStory.widgets.filter((item) => selectedWidgetIds.includes(item.id));
+    const widgets = selectedStory?.widgets.filter((item) => selectedWidgetIds.includes(item.id));
 
-    if (params.horizontal && groupPosition) {
+    if (params.horizontal && groupPosition && widgets) {
       const newWidgets = getAlignHorizontalWidgets(params.horizontal, widgets, groupPosition);
 
       newWidgets.forEach((widget) => {
-        dispatch(currentStoriesSlice.actions.updateStoryWidget({ widgetId: widget.id, widget }));
+        storyEditorDispatch &&
+          storyEditorDispatch({
+            type: StoryEditorAction.UPDATE_STORY_WIDGET,
+            payload: widget
+          });
       });
 
-      dispatch(storiesSlice.actions.setSelectedGroupAlign(params.horizontal));
-    } else if (params.vertical && groupPosition) {
+      storyEditorDispatch &&
+        storyEditorDispatch({
+          type: StoryEditorAction.SET_GROUP_ALIGN,
+          payload: params.horizontal
+        });
+    } else if (params.vertical && groupPosition && widgets) {
       const newWidgets = getAlignVerticalWidgets(params.vertical, widgets, groupPosition);
 
       newWidgets.forEach((widget) => {
-        dispatch(currentStoriesSlice.actions.updateStoryWidget({ widgetId: widget.id, widget }));
+        storyEditorDispatch &&
+          storyEditorDispatch({
+            type: StoryEditorAction.UPDATE_STORY_WIDGET,
+            payload: widget
+          });
       });
 
-      dispatch(currentStoriesSlice.actions.setSelectedGroupAlign(params.vertical));
+      storyEditorDispatch &&
+        storyEditorDispatch({
+          type: StoryEditorAction.SET_GROUP_ALIGN,
+          payload: params.vertical
+        });
     }
   };
 

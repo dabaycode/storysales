@@ -15,7 +15,13 @@ import {
   Templates
 } from '@features';
 import { RootState, useAppDispatch } from '@store';
-import { ColorPicker, SettingsBox } from '@modules';
+import {
+  ColorPicker,
+  SettingsBox,
+  StoryEditorAction,
+  useStoryEditor,
+  useStoryEditorDispatch
+} from '@modules';
 import {
   fetchCreateStory,
   fetchUpdateStoryBackground,
@@ -63,6 +69,9 @@ export const StoryDesignTools: React.FC = () => {
   const currentStoriesType = useCurrentStoriesType(type);
   const currentStoriesSlice = useCurrentStoriesSlice(type);
 
+  const storyEditorState = useStoryEditor();
+  const storyEditorDispatch = useStoryEditorDispatch();
+
   const stories = useSelector((store: RootState) => store[currentStoriesType].stories);
   const selectedLayersGroupId =
     useSelector((store: RootState) => store[currentStoriesType].editor.selectedLayersGroupId) ?? '';
@@ -73,7 +82,8 @@ export const StoryDesignTools: React.FC = () => {
     (store: RootState) => store[currentStoriesType].creatingStatus
   );
   const selectedStoryId = selectedLayerGroup.activeLayerId;
-  const selectedStory = selectedLayerGroup ? selectedLayerGroup.layers[selectedStoryId] : undefined;
+  // const selectedStory = selectedLayerGroup ? selectedLayerGroup.layers[selectedStoryId] : undefined;
+  const selectedStory = storyEditorState?.story;
 
   const onDefaultLocale = useIsDefaultLanguageChoosen();
   const app = useSelector((store: RootState) => store.appManager);
@@ -123,27 +133,31 @@ export const StoryDesignTools: React.FC = () => {
         })
       );
     } else {
-      dispatch(
-        currentStoriesSlice.actions.setBackground({
-          id: selectedStoryId,
-          layersGroupId: selectedLayersGroupId,
-          background: {
-            ...background,
-            isFilled: selectedStory?.background.isFilled ?? false
-          } as BackgroundType
-        })
-      );
+      storyEditorDispatch &&
+        storyEditorDispatch({
+          type: StoryEditorAction.UPDATE_STORY,
+          payload: {
+            background: {
+              ...background,
+              isFilled: selectedStory?.background.isFilled ?? false
+            }
+          }
+        });
     }
   };
 
   const handleChangeBackgroundFilled = (isFilled: boolean) => {
-    dispatch(
-      currentStoriesSlice.actions.setBackgroundFilled({
-        id: selectedStoryId,
-        layersGroupId: selectedLayersGroupId,
-        isFilled
-      })
-    );
+    storyEditorDispatch &&
+      storyEditorState?.story &&
+      storyEditorDispatch({
+        type: StoryEditorAction.UPDATE_STORY,
+        payload: {
+          background: {
+            ...storyEditorState.story.background,
+            isFilled
+          }
+        }
+      });
   };
 
   const handleRemoveLayersGroup = () => {

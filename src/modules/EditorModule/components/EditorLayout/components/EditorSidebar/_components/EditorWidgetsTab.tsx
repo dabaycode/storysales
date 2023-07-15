@@ -19,6 +19,7 @@ import {
 } from '@storysdk/react';
 import { useCurrentStoriesSlice } from '@features/stories/hooks';
 import { useParams } from 'react-router-dom';
+import { useStoryEditorDispatch } from '@modules';
 import { WidgetItem, WidgetList } from './WidgetList/WidgetList';
 import { WIDGET_PARAMS } from './consts';
 
@@ -33,12 +34,14 @@ export const EditorWidgetsTab = () => {
   const recentFont = useSelector((store: RootState) => store.fonts.recentFont);
   const currentStoriesSlice = useCurrentStoriesSlice(type);
 
+  const storyEditorDispatch = useStoryEditorDispatch();
+
   return (
     <WidgetList>
       <WidgetItem
         onClick={createObjectWithPosition(
-          dispatch,
-          currentStoriesSlice,
+          storyEditorDispatch,
+          // currentStoriesSlice,
           WidgetsTypes.SLIDER,
           {
             x: WIDGET_PARAMS[WidgetsTypes.SLIDER].x,
@@ -71,8 +74,8 @@ export const EditorWidgetsTab = () => {
       </WidgetItem>
       <WidgetItem
         onClick={createObjectWithPosition(
-          dispatch,
-          currentStoriesSlice,
+          storyEditorDispatch,
+          // currentStoriesSlice,
           WidgetsTypes.QUESTION,
           {
             x: WIDGET_PARAMS[WidgetsTypes.QUESTION].x,
@@ -107,8 +110,8 @@ export const EditorWidgetsTab = () => {
       </WidgetItem>
       <WidgetItem
         onClick={createObjectWithPosition(
-          dispatch,
-          currentStoriesSlice,
+          storyEditorDispatch,
+          // currentStoriesSlice,
           WidgetsTypes.TALK_ABOUT,
           {
             x: WIDGET_PARAMS[WidgetsTypes.TALK_ABOUT].x,
@@ -140,8 +143,8 @@ export const EditorWidgetsTab = () => {
       </WidgetItem>
       <WidgetItem
         onClick={createObjectWithPosition(
-          dispatch,
-          currentStoriesSlice,
+          storyEditorDispatch,
+          // currentStoriesSlice,
           WidgetsTypes.EMOJI_REACTION,
           {
             width: 'auto',
@@ -186,8 +189,8 @@ export const EditorWidgetsTab = () => {
       </WidgetItem> */}
       <WidgetItem
         onClick={createObjectWithPosition(
-          dispatch,
-          currentStoriesSlice,
+          storyEditorDispatch,
+          // currentStoriesSlice,
           WidgetsTypes.CHOOSE_ANSWER,
           {
             x: WIDGET_PARAMS[WidgetsTypes.CHOOSE_ANSWER].x,
@@ -240,8 +243,8 @@ export const EditorWidgetsTab = () => {
       <WidgetItem
         isFilled
         onClick={createObjectWithPosition(
-          dispatch,
-          currentStoriesSlice,
+          storyEditorDispatch,
+          // currentStoriesSlice,
           WidgetsTypes.QUIZ_ONE_ANSWER,
           {
             x: WIDGET_PARAMS[WidgetsTypes.QUIZ_ONE_ANSWER].x,
@@ -299,8 +302,8 @@ export const EditorWidgetsTab = () => {
       <WidgetItem
         isFilled
         onClick={createObjectWithPosition(
-          dispatch,
-          currentStoriesSlice,
+          storyEditorDispatch,
+          // currentStoriesSlice,
           WidgetsTypes.QUIZ_MULTIPLE_ANSWERS,
           {
             x: WIDGET_PARAMS[WidgetsTypes.QUIZ_MULTIPLE_ANSWERS].x,
@@ -358,8 +361,8 @@ export const EditorWidgetsTab = () => {
       <WidgetItem
         isFilled
         onClick={createObjectWithPosition(
-          dispatch,
-          currentStoriesSlice,
+          storyEditorDispatch,
+          // currentStoriesSlice,
           WidgetsTypes.QUIZ_MULTIPLE_ANSWER_WITH_IMAGE,
           {
             x: WIDGET_PARAMS[WidgetsTypes.QUIZ_MULTIPLE_ANSWER_WITH_IMAGE].x,
@@ -415,8 +418,8 @@ export const EditorWidgetsTab = () => {
       <WidgetItem
         isFilled
         onClick={createObjectWithPosition(
-          dispatch,
-          currentStoriesSlice,
+          storyEditorDispatch,
+          // currentStoriesSlice,
           WidgetsTypes.QUIZ_OPEN_ANSWER,
           {
             x: WIDGET_PARAMS[WidgetsTypes.QUIZ_OPEN_ANSWER].x,
@@ -447,8 +450,8 @@ export const EditorWidgetsTab = () => {
       <WidgetItem
         isFilled
         onClick={createObjectWithPosition(
-          dispatch,
-          currentStoriesSlice,
+          storyEditorDispatch,
+          // currentStoriesSlice,
           WidgetsTypes.QUIZ_RATE,
           {
             x: WIDGET_PARAMS[WidgetsTypes.QUIZ_RATE].x,

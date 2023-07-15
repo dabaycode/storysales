@@ -140,13 +140,17 @@ export const getHtmlWidgetLayout = (
         )}px; ${renderTextBackgroundStyles({
           color: params.color,
           returnType: 'string'
-        })}">${MaterialIconToString({
-          name: params.icon.name,
-          className: 'ClickMeWidgetControl__icon',
-          color: renderBackgroundStyles(params.color),
-          background: params.color,
-          size: params.iconSize * IMAGE_QUALITY_INDEX
-        })}<span class="ClickMeWidgetControl__text" style="opacity: ${
+        })}">${
+          params.hasIcon
+            ? MaterialIconToString({
+                name: params.icon.name,
+                className: 'ClickMeWidgetControl__icon',
+                color: renderBackgroundStyles(params.color),
+                background: params.color,
+                size: params.iconSize * IMAGE_QUALITY_INDEX
+              })
+            : ''
+        }<span class="ClickMeWidgetControl__text" style="opacity: ${
           params.opacity ? +params.opacity / 100 : 1
         };">${
           params.text
@@ -200,12 +204,16 @@ export const getHtmlWidgetLayout = (
           color: params.color,
           returnType: 'string'
         })};"><div class="SwipeUpWidgetControl__icon">
-        ${MaterialIconToString({
-          name: params.icon.name,
-          color: renderBackgroundStyles(params.color),
-          background: params.color,
-          size: params.iconSize * IMAGE_QUALITY_INDEX
-        })}</div><span class="SwipeUpWidgetControl__text">${params.text}</span></div>`
+        ${
+          params.hasIcon
+            ? MaterialIconToString({
+                name: params.icon.name,
+                color: renderBackgroundStyles(params.color),
+                background: params.color,
+                size: params.iconSize * IMAGE_QUALITY_INDEX
+              })
+            : ''
+        }</div><span class="SwipeUpWidgetControl__text">${params.text}</span></div>`
       };
     case WidgetsTypes.RECTANGLE:
       return {
