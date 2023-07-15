@@ -20,3 +20,4 @@ export * from './storyStatisticDataAdapter';
 export * from './widgetElementsSizes';
 export * from './getGroupImage';
 export * from './convertStoryFromRaw';
+export * from './checkWidgetChanged';

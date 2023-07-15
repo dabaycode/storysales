@@ -3,19 +3,23 @@ import { Story } from '@features/stories/types';
 import { getReducedValue } from '@features/stories/utils';
 import { renderBackgroundStyles } from '@modules/EditorModule/utils';
 import React, { useEffect, useState } from 'react';
-import { BACKGROUND_HEIGHT_SIZE_INDEX, BondsType, CARD_WIDTH_INIT } from '@features';
+import { BondsType, CARD_WIDTH_INIT } from '@features';
 import block from 'bem-cn';
 import { useTranslation } from 'react-i18next';
 import { DateTime } from 'luxon';
-import { useCardSize } from '@hooks';
-import './StoryEditorBackground.scss';
 import { IconIphoneBattery, IconIphoneCellular, IconIphoneWifi } from '@components';
+import './StoryEditorBackground.scss';
 
 interface StoryEditorBackgroundProps {
   selectedStory: Story;
   cardTop: number;
   cardWeight: number;
   cardHeight: number;
+  backgroundTop: number;
+  backgroundSize: {
+    width: number;
+    height: number;
+  };
   showBounds: BondsType;
   isFilled?: boolean;
   isSafeZones?: boolean;
@@ -50,12 +54,13 @@ export const StoryEditorBackground: React.FC<StoryEditorBackgroundProps> = ({
   cardWeight,
   cardHeight,
   isFilled,
+  backgroundSize,
   showBounds,
   isSafeZones,
   borderRadius,
-  isCentered
+  isCentered,
+  backgroundTop
 }) => {
-  const backgroundSize = useCardSize(undefined, BACKGROUND_HEIGHT_SIZE_INDEX, true);
   const [isVideoLoading, setVideoLoading] = useState(false);
   const [time, setTime] = useState(DateTime.now().toFormat('HH:mm'));
 
@@ -65,11 +70,6 @@ export const StoryEditorBackground: React.FC<StoryEditorBackgroundProps> = ({
     }, 1000);
     return () => clearInterval(interval);
   }, []);
-
-  const backgroundTop = getReducedValue(
-    INIT_ELEMENT_STYLES.backgroundTop * backgroundSize.width,
-    CARD_WIDTH_INIT
-  );
 
   const tooltipFontSize = getReducedValue(
     INIT_ELEMENT_STYLES.tooltipFontSize * backgroundSize.width,

@@ -79,7 +79,8 @@ export const getWidgetPositionLimits = (type: WidgetsTypes): WidgetPositionLimit
         isResizableX: true,
         isResizableY: true,
         isAutoHeight: true,
-        isRotatable: true
+        isRotatable: true,
+        keepRatio: false
       };
     }
     case WidgetsTypes.TALK_ABOUT: {
@@ -101,7 +102,8 @@ export const getWidgetPositionLimits = (type: WidgetsTypes): WidgetPositionLimit
         isResizableX: true,
         isResizableY: false,
         isAutoHeight: true,
-        isRotatable: true
+        isRotatable: true,
+        keepRatio: false
       };
     }
     case WidgetsTypes.TIMER: {

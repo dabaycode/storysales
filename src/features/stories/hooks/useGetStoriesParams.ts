@@ -11,12 +11,8 @@ export const useGetStoriesParams = (type: GroupsType) => {
     (store: RootState) => store[storiesType].editor.changedObjects
   );
   const stories = useSelector((store: RootState) => store[storiesType].stories);
-  const selectedWidgetIds = useSelector(
-    (store: RootState) => store[storiesType].editor.selectedWidgetIds
-  );
-  const selectedLayersGroupId = useSelector(
-    (store: RootState) => store[storiesType].editor.selectedLayersGroupId
-  );
+  const selectedLayersGroupId =
+    useSelector((store: RootState) => store[storiesType].editor.selectedLayersGroupId) ?? '';
   const editorMode = useSelector((store: RootState) => store[storiesType].editor.editorMode);
   const scheduleLayersGroupId = useSelector(
     (store: RootState) => store[storiesType].editor.scheduleLayersGroupId
@@ -26,7 +22,6 @@ export const useGetStoriesParams = (type: GroupsType) => {
     status,
     changedObjects,
     stories,
-    selectedWidgetIds,
     selectedLayersGroupId,
     editorMode,
     scheduleLayersGroupId

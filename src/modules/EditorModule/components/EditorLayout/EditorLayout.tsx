@@ -8,6 +8,7 @@ import { useFetchApps, useSelectApp, SettingsFactory, GroupsType, Templates } fr
 import { useFetchGroups } from '@features/groups/hooks';
 import { useCurrentStoriesType } from '@features/stories/hooks';
 import { useAuth } from '@hooks';
+import { StoryEditorProvider } from './StoryEditorContext';
 import { EditorHeader, EditorSidebar } from './components';
 import 'simplebar-react/dist/simplebar.min.css';
 import './EditorLayout.scss';
@@ -41,31 +42,34 @@ export const EditorLayout: React.FC = ({ children }) => {
   });
 
   return (
-    <div className={b()}>
-      <div className={b('header')}>
-        <EditorHeader />
-      </div>
-      <main className={b('main', { noStories: !storyId })}>
-        <div className={b('sidebar', { noStories: !storyId })}>
-          <EditorSidebar />
+    <StoryEditorProvider>
+      <div className={b()}>
+        <div className={b('header')}>
+          <EditorHeader />
         </div>
 
-        <div className={b('content')}>{children}</div>
+        <main className={b('main', { noStories: !storyId })}>
+          <div className={b('sidebar', { noStories: !storyId })}>
+            <EditorSidebar />
+          </div>
 
-        {storyId && (
-          <SimpleBar
-            className={b('settingsContainer', {
-              pickerOpen: isPickerOpen,
-              noStories: !storyId
-            })}
-            scrollableNodeProps={{ className: b('settingsContentWrapper') }}
-          >
-            <div className={b('settings')}>
-              <SettingsFactory />
-            </div>
-          </SimpleBar>
-        )}
-      </main>
-    </div>
+          <div className={b('content')}>{children}</div>
+
+          {storyId && (
+            <SimpleBar
+              className={b('settingsContainer', {
+                pickerOpen: isPickerOpen,
+                noStories: !storyId
+              })}
+              scrollableNodeProps={{ className: b('settingsContentWrapper') }}
+            >
+              <div className={b('settings')}>
+                <SettingsFactory />
+              </div>
+            </SimpleBar>
+          )}
+        </main>
+      </div>
+    </StoryEditorProvider>
   );
 };

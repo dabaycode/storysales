@@ -14,7 +14,7 @@ import { useVisible } from '@hooks';
 
 const b = block('SettingsFontSelector');
 
-interface Props {
+interface SettingsFontSelectorProps {
   value: string;
   onChange(value: string): void;
 }
@@ -54,7 +54,7 @@ const CheckIcon = () => (
   </svg>
 );
 
-export const SettingsFontSelector: React.FC<Props> = (props) => {
+export const SettingsFontSelector: React.FC<SettingsFontSelectorProps> = (props) => {
   const { onChange, value } = props;
   const dispatch = useAppDispatch();
   const { ref, isVisible, setIsVisible } = useVisible(false);
@@ -63,7 +63,8 @@ export const SettingsFontSelector: React.FC<Props> = (props) => {
   const [searchQuery, setSearchQuery] = React.useState('');
   const [_, setSearchInputFocus] = React.useState(false);
   const allFonts = [...installedFonts, ...FONT_FAMILIES];
-  const selectedTitle = allFonts.find((option) => option.family === value)?.family;
+  const selectedTitle = allFonts.concat(googleFonts).find((option) => option.family === value)
+    ?.family;
 
   const { type } = useParams<{
     type: GroupsType;

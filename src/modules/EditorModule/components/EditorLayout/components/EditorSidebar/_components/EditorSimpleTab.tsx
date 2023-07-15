@@ -1,5 +1,13 @@
 import React from 'react';
-import { EllipseIcon, ImageIcon, ReadOnlyWidgetControl, RectangleIcon, TextIcon } from '@modules';
+import {
+  EllipseIcon,
+  ImageIcon,
+  ReadOnlyWidgetControl,
+  RectangleIcon,
+  StoryEditorAction,
+  TextIcon,
+  useStoryEditorDispatch
+} from '@modules';
 import { RootState, useAppDispatch } from '@store';
 import {
   BackgroundBlob,
@@ -35,6 +43,8 @@ export const EditorSimpleTab = () => {
 
   const currentStoriesType = useCurrentStoriesType(type);
   const currentStoriesSlice = useCurrentStoriesSlice(type);
+
+  const storyEditorDispatch = useStoryEditorDispatch();
 
   const appSettings = useSelector((store: RootState) => store.appManager.settings);
   const recentFont = useSelector((store: RootState) => store.fonts.recentFont);
@@ -81,9 +91,15 @@ export const EditorSimpleTab = () => {
   };
 
   const createObject = (type: WidgetsTypes) => (e: React.MouseEvent<HTMLButtonElement>) => {
-    dispatch(
-      currentStoriesSlice.actions.addStoryWidget(storyWidgetFactory.make(type, getContent(type)))
-    );
+    storyEditorDispatch &&
+      storyEditorDispatch({
+        type: StoryEditorAction.ADD_STORY_WIDGET,
+        payload: storyWidgetFactory.make(type, getContent(type))
+      });
+
+    // dispatch(
+    //   currentStoriesSlice.actions.addStoryWidget(storyWidgetFactory.make(type, getContent(type)))
+    // );
     e.currentTarget.blur();
   };
 
@@ -103,13 +119,23 @@ export const EditorSimpleTab = () => {
           y: WIDGET_PARAMS[WidgetsTypes.TEXT].y,
           width: WIDGET_PARAMS[WidgetsTypes.TEXT].width,
           height: getScalableValue(WIDGET_PARAMS[WidgetsTypes.TEXT].height)
+        },
+        alternative: {
+          x: WIDGET_PARAMS[WidgetsTypes.TEXT].x,
+          y: WIDGET_PARAMS[WidgetsTypes.TEXT].y
         }
       },
       recentFont,
       getContent(WidgetsTypes.TEXT)
     );
 
-    dispatch(currentStoriesSlice.actions.addStoryWidget(textParams));
+    storyEditorDispatch &&
+      storyEditorDispatch({
+        type: StoryEditorAction.ADD_STORY_WIDGET,
+        payload: textParams
+      });
+
+    // dispatch(currentStoriesSlice.actions.addStoryWidget(textParams));
     e.currentTarget.blur();
   };
 
@@ -165,8 +191,8 @@ export const EditorSimpleTab = () => {
       </WidgetItem>
       <WidgetItem
         onClick={createObjectWithPosition(
-          dispatch,
-          currentStoriesSlice,
+          storyEditorDispatch,
+          // currentStoriesSlice,
           WidgetsTypes.CLICK_ME,
           {
             x: WIDGET_PARAMS[WidgetsTypes.CLICK_ME].x,
@@ -189,8 +215,8 @@ export const EditorSimpleTab = () => {
       </WidgetItem>
       <WidgetItem
         onClick={createObjectWithPosition(
-          dispatch,
-          currentStoriesSlice,
+          storyEditorDispatch,
+          // currentStoriesSlice,
           WidgetsTypes.SWIPE_UP,
           {
             width: getScalableValue(WIDGET_PARAMS[WidgetsTypes.SWIPE_UP].width),

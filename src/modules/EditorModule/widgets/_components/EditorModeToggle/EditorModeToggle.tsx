@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { memo } from 'react';
 import block from 'bem-cn';
 import { useSelector } from 'react-redux';
 import { RootState, useAppDispatch } from '@store';
@@ -10,7 +10,7 @@ import './EditorModeToggle.scss';
 
 const b = block('EditorModeToggle');
 
-export const EditorModeToggle: React.FC = () => {
+export const EditorModeToggle: React.FC = memo(() => {
   const { type } = useParams<{
     type: GroupsType;
   }>();
@@ -42,4 +42,4 @@ export const EditorModeToggle: React.FC = () => {
       </button>
     </div>
   );
-};
+});
