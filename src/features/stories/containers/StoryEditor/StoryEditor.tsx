@@ -4,7 +4,7 @@ import { ErrorBoundary } from 'react-error-boundary';
 import { StoryHiddenMessage, StoryRenderingFallback } from '@features/stories/components';
 import {
   CARD_WIDTH_INIT,
-  checkWidgetSizeChange,
+  checkWidgetChanged,
   getReducedValue,
   GroupsType,
   Story,
@@ -138,9 +138,9 @@ export const StoryEditor: React.FC<StoryEditorProps> = ({
             currentStoriesSlice.actions.updateStoryWidget({
               widgetId: widget.id,
               widget,
-              needToSaveImage: WidgetsToImage.includes(widget.content.type)
-              //  &&
-              // checkWidgetSizeChange(prevWidget, widget)
+              needToSaveImage:
+                WidgetsToImage.includes(widget.content.type) &&
+                checkWidgetChanged(prevWidget, widget)
             })
           );
         } else if (!prevWidget) {

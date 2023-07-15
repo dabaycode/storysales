@@ -28,7 +28,9 @@ export const StoryGroupTools: React.FC = () => {
         storyEditorDispatch &&
           storyEditorDispatch({
             type: StoryEditorAction.UPDATE_STORY_WIDGET,
-            payload: widget
+            payload: {
+              widget
+            }
           });
       });
 
@@ -44,7 +46,7 @@ export const StoryGroupTools: React.FC = () => {
         storyEditorDispatch &&
           storyEditorDispatch({
             type: StoryEditorAction.UPDATE_STORY_WIDGET,
-            payload: widget
+            payload: { widget }
           });
       });
 

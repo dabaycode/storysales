@@ -26,8 +26,6 @@ import {
   getReducedValue,
   GroupsType,
   LARGE_DEFAULT_WINDOW_HEIGHT,
-  STORY_HEIGHT,
-  STORY_HEIGHT_LARGE,
   StoryEditorPreview,
   Templates
 } from '@features';
@@ -39,6 +37,7 @@ import {
   StorySize
 } from '@features/stories/types';
 import { StoryEditorAction, useStoryEditor, useStoryEditorDispatch } from '@modules';
+import { WidgetObjectType } from '@storysdk/react';
 import { useCardScale, useCardSize } from '@hooks';
 import { fetchUpdateLayersGroupSchedule, storiesSlice } from '../../storiesSlice';
 import AddStory from '../AddStory/AddStory';
@@ -78,7 +77,6 @@ export const EditorStories: React.FC<EditorStoriesProps> = () => {
     status,
     changedObjects,
     stories,
-    selectedWidgetIds,
     selectedLayersGroupId,
     editorMode,
     scheduleLayersGroupId
@@ -91,15 +89,11 @@ export const EditorStories: React.FC<EditorStoriesProps> = () => {
     ? stories[selectedLayersGroupId].activeLayerId
     : null;
 
-  // const storyEditorState = useStoryEditor();
+  const storyEditorState = useStoryEditor();
   const storyEditorDispatch = useStoryEditorDispatch();
-  // const currentEditorStory = storyEditorState?.story;
+  const currentEditorStory = storyEditorState?.story;
 
-  // const selectedLayerGroup = useSelector((store: RootState) => stories[selectedLayersGroupId]);
-
-  // const selectedStory = selectedLayerGroup
-  //   ? selectedLayerGroup.layers[selectedLayerGroup.activeLayerId]
-  //   : undefined;
+  const selectedWidgetIds = storyEditorState?.selectedWidgetsIds ?? [];
 
   const currentLocale = useSelector((store: RootState) => store.appManager.currentLocale) ?? 'en';
   const onDefaultLocale = useIsDefaultLanguageChoosen();
@@ -228,7 +222,6 @@ export const EditorStories: React.FC<EditorStoriesProps> = () => {
       ) {
         storyEditorDispatch &&
           storyEditorDispatch({ type: StoryEditorAction.REMOVE_SELECTED_STORY_WIDGETS });
-        // dispatch(currentStoriesSlice.actions.removeStoryWidgets());
       }
     },
     [dispatch, keyPressed, selectedStoryId, selectedWidgetIds]
@@ -275,75 +268,112 @@ export const EditorStories: React.FC<EditorStoriesProps> = () => {
             type: StoryEditorAction.SET_SELECTED_WIDGETS_IDS,
             payload: []
           });
-        // dispatch(currentStoriesSlice.actions.setSelectedStoryWidgetIds([]));
       }
     },
     [storyEditorDispatch]
   );
 
-  const updateWidget = useCallback(
-    (widget: any, storyId: string) => {
-      const diffFromCenter =
-        widget.position.y - (STORY_HEIGHT / 2 - widget.position.origin.height / 2);
-      const diffFromBottom = STORY_HEIGHT - widget.position.y - widget.position.origin.height;
-
-      let diff = (STORY_HEIGHT_LARGE - STORY_HEIGHT) / 2;
-
-      if (diffFromBottom < 0) {
-        diff = -diffFromBottom;
-      }
-
-      if (diffFromCenter >= 0) {
+  const setWidgetAlternativePosition = useCallback(
+    (widget: WidgetObjectType, layersGroupId: string, storyId: string) => {
+      if (widget.position.alternative.x && widget.position.alternative.y) {
         const newWidget = {
           ...widget,
           position: {
             ...widget.position,
-            y: widget.position.y - diff,
-            origin: {
-              ...widget.position.origin,
-              y: widget.position.y - diff
+            x: widget.position.alternative.x,
+            y: widget.position.alternative.y,
+            alternative: {
+              x: widget.position.x,
+              y: widget.position.y
             }
           }
         };
 
         dispatch(
           currentStoriesSlice.actions.updateStoryWidget({
-            widgetId: newWidget.id,
-            widget: newWidget,
             storyId,
+            widgetId: newWidget.id,
+            layersGroupId,
+            widget: newWidget,
             needToSaveImage: false
           })
         );
       }
     },
-    [dispatch]
+    [currentStoriesSlice.actions, dispatch]
   );
+
+  // const updateWidget = useCallback(
+  //   (widget: any, storyId: string) => {
+  //     const diffFromCenter =
+  //       widget.position.y - (STORY_HEIGHT / 2 - widget.position.origin.height / 2);
+  //     const diffFromBottom = STORY_HEIGHT - widget.position.y - widget.position.origin.height;
+
+  //     let diff = (STORY_HEIGHT_LARGE - STORY_HEIGHT) / 2;
+
+  //     if (diffFromBottom < 0) {
+  //       diff = -diffFromBottom;
+  //     }
+
+  //     if (diffFromCenter >= 0) {
+  //       const newWidget = {
+  //         ...widget,
+  //         position: {
+  //           ...widget.position,
+  //           y: widget.position.y - diff,
+  //           origin: {
+  //             ...widget.position.origin,
+  //             y: widget.position.y - diff
+  //           }
+  //         }
+  //       };
+
+  //       dispatch(
+  //         currentStoriesSlice.actions.updateStoryWidget({
+  //           widgetId: newWidget.id,
+  //           widget: newWidget,
+  //           storyId,
+  //           needToSaveImage: false
+  //         })
+  //       );
+  //     }
+  //   },
+  //   [dispatch]
+  // );
 
   const handleChangeStoriesSize = useCallback(
     (size: StorySize) => {
-      // if (size === StorySize.SMALL && selectedStoryId) {
-      //   layerGroupsArr.forEach((story) => {
-      //     story.layers[selectedStoryId]?.widgets?.forEach((widget: WidgetObjectType) => {
-      //       updateWidget(widget, story.layers[selectedStoryId].id);
-      //     });
+      layerGroupsArr.forEach((story) => {
+        for (const layerId in story.layers) {
+          if (Object.prototype.hasOwnProperty.call(story.layers, layerId)) {
+            story.layers[layerId].widgets.forEach((widget: WidgetObjectType) => {
+              setWidgetAlternativePosition(
+                widget,
+                story.layers[layerId].layerData.layersGroupId,
+                story.layers[layerId].id
+              );
+            });
 
-      //     for (const locale in story.layers[selectedStoryId]?.storyData) {
-      //       if (
-      //         Object.prototype.hasOwnProperty.call(story.layers[selectedStoryId].storyData, locale)
-      //       ) {
-      //         const storyDataWidgets = story.layers[selectedStoryId].storyData[locale].widgets;
+            for (const locale in story.layers[layerId]?.storyData) {
+              if (Object.prototype.hasOwnProperty.call(story.layers[layerId].storyData, locale)) {
+                const storyDataWidgets = story.layers[layerId].storyData[locale].widgets;
 
-      //         storyDataWidgets.forEach((widget: WidgetObjectType) => {
-      //           updateWidget(widget, story.layers[selectedStoryId].id);
-      //         });
-      //       }
-      //     }
-      //   });
-      // }
+                storyDataWidgets.forEach((widget: WidgetObjectType) => {
+                  setWidgetAlternativePosition(
+                    widget,
+                    story.layers[layerId].layerData.layersGroupId,
+                    story.layers[layerId].id
+                  );
+                });
+              }
+            }
+          }
+        }
+      });
 
       setStoriesSize(size);
     },
-    [setStoriesSize]
+    [setStoriesSize, currentEditorStory]
   );
 
   const editorSize = useCardSize(EDITOR_RATIO_INDEX);
@@ -403,9 +433,7 @@ export const EditorStories: React.FC<EditorStoriesProps> = () => {
             type === GroupsType.ONBOARDING || category === Templates.Category.ONBOARDING
           }
           scale={cardScaleMemo}
-          storiesSize={storiesSize}
           story={story}
-          onStoriesSizeChange={handleChangeStoriesSize}
           onToggleStory={handleToggleStory(story)}
         />
       );

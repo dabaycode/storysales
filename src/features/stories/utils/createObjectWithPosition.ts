@@ -40,6 +40,10 @@ export const createObjectWithPosition = (
             height: getScalableValue(DEFAULT_WIDGET_PARAMS.height),
             ...originPosition
           },
+          alternative: {
+            x: getScalableValue(DEFAULT_WIDGET_PARAMS.x),
+            y: getScalableValue(DEFAULT_WIDGET_PARAMS.y)
+          },
           ...position
         },
         recentFont,

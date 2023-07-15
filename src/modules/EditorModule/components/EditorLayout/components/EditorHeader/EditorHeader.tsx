@@ -15,7 +15,7 @@ import {
 } from '@features';
 import { CustomGroupControl } from '@storysdk/react';
 import { useTranslation } from 'react-i18next';
-import { useCurrentStoriesSlice, useCurrentStoriesType } from '@features/stories/hooks';
+import { useCurrentStoriesType } from '@features/stories/hooks';
 import { getStoriesFlattenedArr } from '@utils';
 import { HeaderButton, IconShare } from '@components';
 import { PreviewSettings } from './_components/PreviewSettings';

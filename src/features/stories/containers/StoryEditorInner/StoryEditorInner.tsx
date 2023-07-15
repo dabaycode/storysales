@@ -87,7 +87,9 @@ const StoryEditorInner: React.FC<StoryEditorProps> = ({
     storyEditorDispatch &&
       storyEditorDispatch({
         type: StoryEditorAction.UPDATE_STORY_WIDGET,
-        payload
+        payload: {
+          widget: payload
+        }
       });
   };
 

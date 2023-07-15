@@ -2,8 +2,8 @@ import React, { memo, useRef } from 'react';
 import block from 'bem-cn';
 import { ErrorBoundary } from 'react-error-boundary';
 import { StoryHiddenMessage, StoryRenderingFallback } from '@features/stories/components';
-import { Story, StoryEditorPreviewInner, StorySize } from '@features';
-import { StoryEditorBackground, StorySizeToogle } from '../StoryEditor/_components';
+import { Story, StoryEditorPreviewInner } from '@features';
+import { StoryEditorBackground } from '../StoryEditor/_components';
 import '../StoryEditor/StoryEditor.scss';
 
 interface StoryEditorProps {
@@ -19,10 +19,8 @@ interface StoryEditorProps {
   innerClassName?: string;
   backgroundTop: number;
   isHidden: boolean;
-  storiesSize: StorySize;
   isOnboarding?: boolean;
   isNoSelectable?: boolean;
-  onStoriesSizeChange: (size: StorySize) => void;
   onToggleStory?: () => void;
 }
 
@@ -40,12 +38,10 @@ export const StoryEditorPreview: React.FC<StoryEditorProps> = memo(
     scale,
     backgroundSize,
     innerClassName,
-    storiesSize,
     backgroundTop,
     isOnboarding,
     isNoSelectable,
-    onToggleStory,
-    onStoriesSizeChange
+    onToggleStory
   }) => {
     const storyEditorRef = useRef<HTMLDivElement>(null);
 
@@ -71,8 +67,6 @@ export const StoryEditorPreview: React.FC<StoryEditorProps> = memo(
         }}
         onClick={!isNoSelectable ? onToggleStory : undefined}
       >
-        {isOnboarding && <StorySizeToogle size={storiesSize} onChange={onStoriesSizeChange} />}
-
         <StoryEditorBackground
           backgroundSize={backgroundSize}
           backgroundTop={backgroundTop}

@@ -119,6 +119,10 @@ export const EditorSimpleTab = () => {
           y: WIDGET_PARAMS[WidgetsTypes.TEXT].y,
           width: WIDGET_PARAMS[WidgetsTypes.TEXT].width,
           height: getScalableValue(WIDGET_PARAMS[WidgetsTypes.TEXT].height)
+        },
+        alternative: {
+          x: WIDGET_PARAMS[WidgetsTypes.TEXT].x,
+          y: WIDGET_PARAMS[WidgetsTypes.TEXT].y
         }
       },
       recentFont,
