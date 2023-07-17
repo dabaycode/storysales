@@ -465,10 +465,6 @@ class StoryWidgetFactory {
           x: getScalableValue(DEFAULT_WIDGET_PARAMS.x),
           y: getScalableValue(DEFAULT_WIDGET_PARAMS.y)
         },
-        alternative: {
-          x: getScalableValue(DEFAULT_WIDGET_PARAMS.x),
-          y: getScalableValue(DEFAULT_WIDGET_PARAMS.y)
-        },
         rotate: 0
       },
       undefined,
