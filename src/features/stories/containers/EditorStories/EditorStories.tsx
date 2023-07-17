@@ -355,37 +355,39 @@ export const EditorStories: React.FC<EditorStoriesProps> = () => {
 
   const handleChangeStoriesSize = useCallback(
     (size: StorySize) => {
-      layerGroupsArr.forEach((story) => {
-        for (const layerId in story.layers) {
-          if (Object.prototype.hasOwnProperty.call(story.layers, layerId)) {
-            story.layers[layerId].widgets.forEach((widget: WidgetObjectType) => {
-              setWidgetAlternativePosition(
-                widget,
-                story.layers[layerId].layerData.layersGroupId,
-                story.layers[layerId].id
-              );
-            });
+      if (size !== storiesSize) {
+        layerGroupsArr.forEach((story) => {
+          for (const layerId in story.layers) {
+            if (Object.prototype.hasOwnProperty.call(story.layers, layerId)) {
+              story.layers[layerId].widgets.forEach((widget: WidgetObjectType) => {
+                setWidgetAlternativePosition(
+                  widget,
+                  story.layers[layerId].layerData.layersGroupId,
+                  story.layers[layerId].id
+                );
+              });
 
-            for (const locale in story.layers[layerId]?.storyData) {
-              if (Object.prototype.hasOwnProperty.call(story.layers[layerId].storyData, locale)) {
-                const storyDataWidgets = story.layers[layerId].storyData[locale].widgets;
+              for (const locale in story.layers[layerId]?.storyData) {
+                if (Object.prototype.hasOwnProperty.call(story.layers[layerId].storyData, locale)) {
+                  const storyDataWidgets = story.layers[layerId].storyData[locale].widgets;
 
-                storyDataWidgets.forEach((widget: WidgetObjectType) => {
-                  setWidgetAlternativePosition(
-                    widget,
-                    story.layers[layerId].layerData.layersGroupId,
-                    story.layers[layerId].id
-                  );
-                });
+                  storyDataWidgets.forEach((widget: WidgetObjectType) => {
+                    setWidgetAlternativePosition(
+                      widget,
+                      story.layers[layerId].layerData.layersGroupId,
+                      story.layers[layerId].id
+                    );
+                  });
+                }
               }
             }
           }
-        }
-      });
+        });
 
-      setStoriesSize(size);
+        setStoriesSize(size);
+      }
     },
-    [setStoriesSize, currentEditorStory]
+    [setStoriesSize, currentEditorStory, storiesSize]
   );
 
   const editorSize = useCardSize(EDITOR_RATIO_INDEX);
