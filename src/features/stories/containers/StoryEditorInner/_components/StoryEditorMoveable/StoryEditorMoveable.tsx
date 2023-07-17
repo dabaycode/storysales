@@ -40,7 +40,7 @@ interface StoryEditorMoveableProps {
   onMove(isMoving: boolean): void;
 }
 
-const RENDER_DIRECTIONS = ['nw', 'n', 'ne', 'w', 'e', 'sw', 's', 'se'];
+const RENDER_DIRECTIONS_ALL = ['nw', 'n', 'ne', 'w', 'e', 'sw', 's', 'se'];
 const CENTER_AREA_GAP = 50;
 
 export const StoryEditorMoveable: React.FC<StoryEditorMoveableProps> = memo((props) => {
@@ -60,6 +60,7 @@ export const StoryEditorMoveable: React.FC<StoryEditorMoveableProps> = memo((pro
   } = props;
 
   const [isResizing, setIsResizing] = useState(false);
+  const [renderDirections, setRenderDirections] = useState<string[]>(RENDER_DIRECTIONS_ALL);
 
   const storyEditorDispatch = useStoryEditorDispatch();
 
@@ -121,8 +122,6 @@ export const StoryEditorMoveable: React.FC<StoryEditorMoveableProps> = memo((pro
       onChangeWidgetPosition(e.target.id, {
         x: Math.ceil(e.lastEvent.left),
         y: Math.ceil(e.lastEvent.top),
-        realHeight: Math.round(rect.offsetHeight),
-        realWidth: Math.round(rect.offsetWidth),
         origin: {
           width: Math.floor(rect.width),
           height: Math.floor(rect.height),
@@ -194,20 +193,29 @@ export const StoryEditorMoveable: React.FC<StoryEditorMoveableProps> = memo((pro
 
     const newPosition = {
       x: Math.ceil(e.drag.left),
-      y: Math.ceil(e.drag.top)
+      y: Math.ceil(e.drag.top),
+      width: 0,
+      height: 0
     };
 
-    if (positionLimits?.isResizableX) {
-      // @ts-ignore
+    if (positionLimits?.isResizableX && !positionLimits?.isAutoWidth) {
       newPosition.width = width;
     }
 
     if (positionLimits?.isResizableY) {
-      // @ts-ignore
       newPosition.height = height;
     }
 
-    onChangeWidgetPosition(e.target.id, newPosition);
+    if (newPosition.width) {
+      e.target.style.width = `${newPosition.width}px`;
+    }
+
+    if (newPosition.height) {
+      e.target.style.height = `${newPosition.height}px`;
+    }
+
+    e.target.style.left = `${newPosition.x}px`;
+    e.target.style.top = `${newPosition.y}px`;
   };
 
   const handleResizeStart = (e: OnResizeStart) => {
@@ -220,10 +228,13 @@ export const StoryEditorMoveable: React.FC<StoryEditorMoveableProps> = memo((pro
     onMove(false);
 
     const rect = e.moveable.getRect();
+    const target = e.target as any;
 
     onChangeWidgetPosition(e.target.id, {
-      realHeight: Math.round(rect.offsetHeight),
-      realWidth: Math.round(rect.offsetWidth),
+      x: Math.ceil(target.offsetLeft),
+      y: Math.ceil(target.offsetTop),
+      width: target.offsetWidth,
+      height: target.offsetHeight,
       origin: {
         width: Math.floor(rect.width),
         height: Math.floor(rect.height),
@@ -243,8 +254,6 @@ export const StoryEditorMoveable: React.FC<StoryEditorMoveableProps> = memo((pro
 
       onChangeWidgetPosition(e.target.id, {
         rotate: e.lastEvent.rotate,
-        realHeight: Math.round(rect.offsetHeight),
-        realWidth: Math.round(rect.offsetWidth),
         origin: {
           width: Math.floor(rect.width),
           height: Math.floor(rect.height),
@@ -281,34 +290,21 @@ export const StoryEditorMoveable: React.FC<StoryEditorMoveableProps> = memo((pro
 
   const isGroupMode = targets.length > 1;
 
-  // useEffect(() => {
-  //   if (widgets.length === 1 && moveableRef.current && !isGroupMode) {
-  //     const rect = moveableRef.current?.moveable.getRect();
-
-  //     console.log(widgetIds[0], rect);
-
-  //     if (rect.width > 0 && rect.height > 0) {
-  //       onChangeWidgetGlobal({
-  //         ...widgets[0],
-  //         position: {
-  //           ...widgets[0].position,
-  //           realHeight: Math.round(rect.offsetHeight),
-  //           realWidth: Math.round(rect.offsetWidth),
-  //           origin: {
-  //             width: Math.floor(rect.width),
-  //             height: Math.floor(rect.height),
-  //             x: Math.floor(rect.left),
-  //             y: Math.floor(rect.top)
-  //           }
-  //         }
-  //       });
-  //     }
-  //   }
-  // }, [content, isAltPressed, position.width, position.height]);
-
   const handleChangeTargets = (e: OnChangeTargets) => {
     if (e.targets.length === 1 && widgetIds[0] === e.targets[0].id) {
       const rect = e.moveable.getRect();
+
+      if (positionLimits?.isAutoWidth) {
+        setRenderDirections((prevState) =>
+          prevState.filter((item) => item !== 'w' && item !== 'e')
+        );
+      }
+
+      if (positionLimits?.isAutoHeight) {
+        setRenderDirections((prevState) =>
+          prevState.filter((item) => item !== 's' && item !== 'n')
+        );
+      }
 
       if (rect.width > 0 && rect.height > 0) {
         onChangeWidgetPosition(e.targets[0].id, {
@@ -343,7 +339,7 @@ export const StoryEditorMoveable: React.FC<StoryEditorMoveableProps> = memo((pro
       origin={false}
       padding={undefined}
       ref={moveableRef}
-      renderDirections={!isGroupMode ? RENDER_DIRECTIONS : false}
+      renderDirections={!isGroupMode ? renderDirections : false}
       resizable={!isGroupMode}
       rotatable={!isGroupMode && positionLimits?.isRotatable}
       rotationPosition="top"
@@ -357,6 +353,7 @@ export const StoryEditorMoveable: React.FC<StoryEditorMoveableProps> = memo((pro
       snapThreshold={CENTER_AREA_GAP}
       snappable={!isResizing}
       target={targets}
+      useMutationObserver
       useResizeObserver
       verticalGuidelines={[STORY_WIDTH / 2]}
       zoom={SCALE_INDEX}

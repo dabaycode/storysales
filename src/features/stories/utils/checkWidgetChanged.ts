@@ -5,10 +5,8 @@ export const checkWidgetChanged = (prevWidget: WidgetObjectType, nextWidget: Wid
   let isChanged = false;
 
   if (
-    prevWidget.position.width !== nextWidget.position.width ||
-    prevWidget.position.height !== nextWidget.position.height ||
-    prevWidget.position.origin.width !== nextWidget.position.origin.width ||
-    prevWidget.position.origin.height !== nextWidget.position.origin.height ||
+    prevWidget.position.realWidth !== nextWidget.position.realWidth ||
+    prevWidget.position.realHeight !== nextWidget.position.realHeight ||
     !_.isEqual(prevWidget.content, nextWidget.content)
   ) {
     isChanged = true;
