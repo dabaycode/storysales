@@ -275,8 +275,9 @@ export const EditorStories: React.FC<EditorStoriesProps> = () => {
 
   const setWidgetAlternativePosition = useCallback(
     (widget: WidgetObjectType, layersGroupId: string, storyId: string) => {
-      if (widget.position.alternative.x && widget.position.alternative.y) {
-        const newWidget = {
+      let newWidget = widget;
+      if (widget.position.alternative?.x && widget.position.alternative?.y) {
+        newWidget = {
           ...widget,
           position: {
             ...widget.position,
@@ -288,17 +289,28 @@ export const EditorStories: React.FC<EditorStoriesProps> = () => {
             }
           }
         };
-
-        dispatch(
-          currentStoriesSlice.actions.updateStoryWidget({
-            storyId,
-            widgetId: newWidget.id,
-            layersGroupId,
-            widget: newWidget,
-            needToSaveImage: false
-          })
-        );
+      } else {
+        newWidget = {
+          ...widget,
+          position: {
+            ...widget.position,
+            alternative: {
+              x: widget.position.x,
+              y: widget.position.y
+            }
+          }
+        };
       }
+
+      dispatch(
+        currentStoriesSlice.actions.updateStoryWidget({
+          storyId,
+          widgetId: newWidget.id,
+          layersGroupId,
+          widget: newWidget,
+          needToSaveImage: false
+        })
+      );
     },
     [currentStoriesSlice.actions, dispatch]
   );

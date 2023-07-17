@@ -18,6 +18,7 @@ import _ from 'lodash';
 import { useParams } from 'react-router-dom';
 import { useCurrentStoriesSlice, useCurrentStoriesType } from '@features/stories/hooks';
 import { StoryEditorAction, useStoryEditor, useStoryEditorDispatch } from '@modules';
+import { getWidgetPositionLimits } from '@features/stories/consts';
 import { useDebounce } from '@hooks';
 import { StoryEditorMoveable } from './_components/StoryEditorMoveable';
 import { WidgetContextMenu } from './_components/WidgetContextMenu';
@@ -449,7 +450,11 @@ const StoryEditorInner: React.FC<StoryEditorProps> = ({
               selectedWidgets[0].positionLimits.keepRatio !== false
             }
             moveableRef={moveableRef}
-            positionLimits={selectedWidgets?.length ? selectedWidgets[0].positionLimits : undefined}
+            positionLimits={
+              selectedWidgets?.length
+                ? getWidgetPositionLimits(selectedWidgets[0].content.type)
+                : undefined
+            }
             scaleIndex={scale}
             widgetIds={selectedWidgetIds}
             onBoundsChange={onBoundsChange}

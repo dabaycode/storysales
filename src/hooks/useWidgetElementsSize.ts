@@ -2,7 +2,12 @@ import { WidgetObjectType } from '@storysdk/react';
 import { useEffect, useState } from 'react';
 import { calulateValues, getInitWidgetSizes } from '@utils';
 
-export const useWidgetElementsSize = (widget: WidgetObjectType) => {
+export type WidgetSizeType = {
+  width: number;
+  height: number;
+};
+
+export const useWidgetElementsSize = (widget: WidgetObjectType, widgetSize: WidgetSizeType) => {
   const [sizes, setSizes] = useState<any>(undefined);
   const [initSizes, setInitSizes] = useState<any>(undefined);
 
@@ -12,12 +17,12 @@ export const useWidgetElementsSize = (widget: WidgetObjectType) => {
 
   useEffect(() => {
     if (initSizes) {
-      const curerntSizes = JSON.parse(JSON.stringify(initSizes));
-      calulateValues(curerntSizes, widget);
+      const currentSizes = JSON.parse(JSON.stringify(initSizes));
+      calulateValues(currentSizes, widget, widgetSize);
 
-      setSizes(curerntSizes);
+      setSizes(currentSizes);
     }
-  }, [initSizes, widget.position, widget.positionLimits]);
+  }, [initSizes, widgetSize, widget.positionLimits]);
 
   return sizes;
 };

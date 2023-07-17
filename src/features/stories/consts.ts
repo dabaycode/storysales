@@ -12,7 +12,8 @@ export const getWidgetPositionLimits = (type: WidgetsTypes): WidgetPositionLimit
         isAutoHeight: true,
         isResizableX: true,
         isResizableY: true,
-        isRotatable: true
+        isRotatable: true,
+        keepRatio: true
       };
     }
     case WidgetsTypes.CLICK_ME: {
@@ -69,7 +70,8 @@ export const getWidgetPositionLimits = (type: WidgetsTypes): WidgetPositionLimit
         isResizableX: true,
         isResizableY: true,
         isRotatable: true,
-        isAutoHeight: true
+        isAutoHeight: true,
+        keepRatio: true
       };
     }
     case WidgetsTypes.SWIPE_UP: {
@@ -137,7 +139,8 @@ export const getWidgetPositionLimits = (type: WidgetsTypes): WidgetPositionLimit
         isAutoHeight: true,
         isResizableX: true,
         isResizableY: true,
-        isRotatable: true
+        isRotatable: true,
+        keepRatio: true
       };
     }
     case WidgetsTypes.QUIZ_MULTIPLE_ANSWERS: {
@@ -148,7 +151,8 @@ export const getWidgetPositionLimits = (type: WidgetsTypes): WidgetPositionLimit
         isAutoHeight: true,
         isResizableX: true,
         isResizableY: true,
-        isRotatable: true
+        isRotatable: true,
+        keepRatio: true
       };
     }
     case WidgetsTypes.QUIZ_MULTIPLE_ANSWER_WITH_IMAGE: {
@@ -159,7 +163,8 @@ export const getWidgetPositionLimits = (type: WidgetsTypes): WidgetPositionLimit
         isAutoHeight: true,
         isResizableX: true,
         isResizableY: true,
-        isRotatable: true
+        isRotatable: true,
+        keepRatio: true
       };
     }
     case WidgetsTypes.QUIZ_RATE: {
@@ -170,7 +175,8 @@ export const getWidgetPositionLimits = (type: WidgetsTypes): WidgetPositionLimit
         isAutoHeight: true,
         isResizableX: true,
         isResizableY: true,
-        isRotatable: true
+        isRotatable: true,
+        keepRatio: true
       };
     }
     case WidgetsTypes.QUIZ_OPEN_ANSWER: {
@@ -181,7 +187,8 @@ export const getWidgetPositionLimits = (type: WidgetsTypes): WidgetPositionLimit
         isAutoHeight: true,
         isResizableX: true,
         isResizableY: true,
-        isRotatable: true
+        isRotatable: true,
+        keepRatio: true
       };
     }
     default: {

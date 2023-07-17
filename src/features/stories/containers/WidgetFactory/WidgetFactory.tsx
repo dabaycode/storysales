@@ -1,10 +1,11 @@
-import React, { useEffect, useState, memo } from 'react';
+import React, { useEffect, useState, memo, useRef } from 'react';
 import { getWidgetPositionLimits } from '@features/stories/consts';
 import { RootState, useAppDispatch } from '@store';
 import { useSelector } from 'react-redux';
 import { fetchUpdateApp } from '@features';
 import { WidgetObjectType, WidgetsTypes } from '@storysdk/react';
 import block from 'bem-cn';
+import { set } from 'lodash';
 import { useDebounce, useWidgetElementsSize } from '@hooks';
 import { WidgetElementsSizes, renderWidgetControl } from '../../utils';
 import { WidgetLines } from './_components/WidgetLines';
@@ -57,6 +58,37 @@ const WidgetFactory: React.FC<WidgetFactoryProps> = memo((props) => {
   const positionLimits = getWidgetPositionLimits(widget.content.type);
   const [isFirst, setIsFirst] = useState(true);
 
+  const widgetRef = useRef<HTMLDivElement>(null);
+
+  const [widgetSize, setWidgetSize] = useState({
+    width: position.realWidth,
+    height: position.realHeight
+  });
+
+  useEffect(() => {
+    if (!widgetRef.current) {
+      return;
+    }
+    const resizeObserver = new ResizeObserver(() => {
+      if (widgetRef.current?.offsetWidth !== widgetSize.width) {
+        setWidgetSize((prevState) => ({
+          ...prevState,
+          width: widgetRef.current?.offsetWidth ?? position.realWidth
+        }));
+      }
+      if (widgetRef.current?.offsetHeight !== widgetSize.height) {
+        setWidgetSize((prevState) => ({
+          ...prevState,
+          height: widgetRef.current?.offsetHeight ?? position.realHeight
+        }));
+      }
+    });
+
+    resizeObserver.observe(widgetRef.current);
+    // eslint-disable-next-line consistent-return
+    return () => resizeObserver.disconnect();
+  }, [widgetRef.current]);
+
   const handleHoverObject = () => {
     onHover && onHover(id);
   };
@@ -95,14 +127,56 @@ const WidgetFactory: React.FC<WidgetFactoryProps> = memo((props) => {
     }
   }, [widgetChanged]);
 
-  const elementsSize = useWidgetElementsSize(widget);
+  const elementsSize = useWidgetElementsSize(widget, widgetSize);
   const elementsSizeDebounce = useDebounce(elementsSize);
+  const widgetSizeDebounce = useDebounce(widgetSize);
 
   useEffect(() => {
     if (!elementsSizeDebounce) return;
 
-    onChangeWidget && onChangeWidget({ ...widget, elementsSize: elementsSizeDebounce });
+    const newPosition = { ...position };
+
+    if (widgetSize.width) {
+      newPosition.realWidth = widgetSize.width;
+    }
+
+    if (widgetSize.height) {
+      newPosition.realHeight = widgetSize.height;
+    }
+
+    onChangeWidget &&
+      onChangeWidget({
+        ...widget,
+        position: newPosition,
+        elementsSize: elementsSizeDebounce
+      });
   }, [elementsSizeDebounce]);
+
+  useEffect(() => {
+    if (
+      elementsSizeDebounce ||
+      (!widgetSizeDebounce.width && !widgetSizeDebounce.height) ||
+      (widgetSizeDebounce.width === position.realWidth &&
+        widgetSizeDebounce.height === position.realHeight)
+    )
+      return;
+
+    const newPosition = { ...position };
+
+    if (widgetSize.width) {
+      newPosition.realWidth = widgetSizeDebounce.width;
+    }
+
+    if (widgetSize.height) {
+      newPosition.realHeight = widgetSizeDebounce.height;
+    }
+
+    onChangeWidget &&
+      onChangeWidget({
+        ...widget,
+        position: newPosition
+      });
+  }, [widgetSizeDebounce]);
 
   if (widget.content.type in WidgetElementsSizes && !elementsSize) return null;
 
@@ -115,6 +189,7 @@ const WidgetFactory: React.FC<WidgetFactoryProps> = memo((props) => {
       })}
       id={id}
       key={id}
+      ref={widgetRef}
       style={{
         width: positionLimits.isAutoWidth ? 'auto' : position.width,
         minWidth: positionLimits.minWidth ? positionLimits.minWidth : 0,

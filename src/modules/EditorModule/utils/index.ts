@@ -166,21 +166,21 @@ export function renderTextBackgroundStyles({
 }
 
 export const calculateElementSize = (
-  position: WidgetPositionType,
+  width: number,
   positionLimits: WidgetPositionLimitsType,
   elementSize: number
 ) =>
   positionLimits.minWidth
-    ? getScalableValue(Math.round((elementSize * +position.width) / positionLimits?.minWidth))
+    ? getScalableValue(Math.round((elementSize * width) / positionLimits?.minWidth))
     : getScalableValue(elementSize);
 
 export const calculateElementSizeByHeight = (
-  position: WidgetPositionType,
+  height: number,
   positionLimits: WidgetPositionLimitsType,
   elementSize: number
 ) =>
   positionLimits.minHeight
-    ? getScalableValue(Math.round((elementSize * position.height) / positionLimits?.minHeight))
+    ? getScalableValue(Math.round((elementSize * height) / positionLimits?.minHeight))
     : getScalableValue(elementSize);
 
 export const getFontLink = (fonts: GoogleFont[]) => {
