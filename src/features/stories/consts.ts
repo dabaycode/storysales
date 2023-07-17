@@ -11,9 +11,8 @@ export const getWidgetPositionLimits = (type: WidgetsTypes): WidgetPositionLimit
         minHeight: getScalableValue(100),
         isAutoHeight: true,
         isResizableX: true,
-        isResizableY: true,
-        isRotatable: true,
-        keepRatio: true
+        isResizableY: false,
+        isRotatable: true
       };
     }
     case WidgetsTypes.CLICK_ME: {
@@ -50,7 +49,7 @@ export const getWidgetPositionLimits = (type: WidgetsTypes): WidgetPositionLimit
         ratioIndex: 2.18,
         keepRatio: true,
         isResizableX: true,
-        isResizableY: true,
+        isResizableY: false,
         isRotatable: true,
         isAutoHeight: true
       };
@@ -68,10 +67,9 @@ export const getWidgetPositionLimits = (type: WidgetsTypes): WidgetPositionLimit
         maxWidth: getScalableValue(370),
         minHeight: getScalableValue(100),
         isResizableX: true,
-        isResizableY: true,
+        isResizableY: false,
         isRotatable: true,
-        isAutoHeight: true,
-        keepRatio: true
+        isAutoHeight: true
       };
     }
     case WidgetsTypes.SWIPE_UP: {
@@ -91,11 +89,10 @@ export const getWidgetPositionLimits = (type: WidgetsTypes): WidgetPositionLimit
         maxWidth: getScalableValue(370),
         minHeight: getScalableValue(127),
         maxHeight: getScalableValue(240),
-        keepRatio: true,
         ratioIndex: 1.54,
         isAutoHeight: true,
         isResizableX: true,
-        isResizableY: true,
+        isResizableY: false,
         isRotatable: true
       };
     }
@@ -104,8 +101,7 @@ export const getWidgetPositionLimits = (type: WidgetsTypes): WidgetPositionLimit
         isResizableX: true,
         isResizableY: false,
         isAutoHeight: true,
-        isRotatable: true,
-        keepRatio: false
+        isRotatable: true
       };
     }
     case WidgetsTypes.TIMER: {
@@ -138,9 +134,8 @@ export const getWidgetPositionLimits = (type: WidgetsTypes): WidgetPositionLimit
         minHeight: getScalableValue(100),
         isAutoHeight: true,
         isResizableX: true,
-        isResizableY: true,
-        isRotatable: true,
-        keepRatio: true
+        isResizableY: false,
+        isRotatable: true
       };
     }
     case WidgetsTypes.QUIZ_MULTIPLE_ANSWERS: {
@@ -150,9 +145,8 @@ export const getWidgetPositionLimits = (type: WidgetsTypes): WidgetPositionLimit
         minHeight: getScalableValue(100),
         isAutoHeight: true,
         isResizableX: true,
-        isResizableY: true,
-        isRotatable: true,
-        keepRatio: true
+        isResizableY: false,
+        isRotatable: true
       };
     }
     case WidgetsTypes.QUIZ_MULTIPLE_ANSWER_WITH_IMAGE: {
@@ -162,9 +156,8 @@ export const getWidgetPositionLimits = (type: WidgetsTypes): WidgetPositionLimit
         minHeight: getScalableValue(100),
         isAutoHeight: true,
         isResizableX: true,
-        isResizableY: true,
-        isRotatable: true,
-        keepRatio: true
+        isResizableY: false,
+        isRotatable: true
       };
     }
     case WidgetsTypes.QUIZ_RATE: {
@@ -174,9 +167,8 @@ export const getWidgetPositionLimits = (type: WidgetsTypes): WidgetPositionLimit
         minHeight: getScalableValue(100),
         isAutoHeight: true,
         isResizableX: true,
-        isResizableY: true,
-        isRotatable: true,
-        keepRatio: true
+        isResizableY: false,
+        isRotatable: true
       };
     }
     case WidgetsTypes.QUIZ_OPEN_ANSWER: {
@@ -186,9 +178,8 @@ export const getWidgetPositionLimits = (type: WidgetsTypes): WidgetPositionLimit
         minHeight: getScalableValue(100),
         isAutoHeight: true,
         isResizableX: true,
-        isResizableY: true,
-        isRotatable: true,
-        keepRatio: true
+        isResizableY: false,
+        isRotatable: true
       };
     }
     default: {

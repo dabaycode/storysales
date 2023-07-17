@@ -198,7 +198,7 @@ export const StoryEditorMoveable: React.FC<StoryEditorMoveableProps> = memo((pro
       height: 0
     };
 
-    if (positionLimits?.isResizableX && !positionLimits?.isAutoWidth) {
+    if (positionLimits?.isResizableX) {
       newPosition.width = width;
     }
 
@@ -206,11 +206,11 @@ export const StoryEditorMoveable: React.FC<StoryEditorMoveableProps> = memo((pro
       newPosition.height = height;
     }
 
-    if (newPosition.width) {
+    if (newPosition.width && positionLimits?.isResizableX && !positionLimits?.isAutoWidth) {
       e.target.style.width = `${newPosition.width}px`;
     }
 
-    if (newPosition.height) {
+    if (newPosition.height && positionLimits?.isResizableY && !positionLimits?.isAutoHeight) {
       e.target.style.height = `${newPosition.height}px`;
     }
 
