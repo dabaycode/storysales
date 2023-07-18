@@ -29,7 +29,9 @@ export const getHtmlWidgetLayout = (
         )}px; text-align: ${params.align}; ${renderTextBackgroundStyles({
           color: params.color,
           returnType: 'string'
-        })}"><span class="TextWidgetControl__span">${params.text}</span></div>${
+        })}"><span class="TextWidgetControl__span">${JSON.parse(
+          JSON.stringify(params.text)
+        )}</span></div>${
           params.withFill
             ? `<div class="TextWidgetControl__background" style="background: ${renderBackgroundStyles(
                 params.backgroundColor
@@ -61,6 +63,7 @@ export const getHtmlWidgetLayout = (
         }
         .TextWidgetControl__span {
           word-break: break-word;
+          white-space: pre-wrap;
         }
         .TextWidgetControl__background {
           position: absolute;
