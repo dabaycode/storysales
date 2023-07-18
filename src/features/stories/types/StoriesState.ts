@@ -41,4 +41,5 @@ export interface StoriesState {
   filter: any;
   status: 'idle' | 'pending' | 'loaded';
   creatingStatus: 'notcreated' | 'creating' | 'created';
+  savingStatus: 'saved' | 'saving' | 'error';
 }

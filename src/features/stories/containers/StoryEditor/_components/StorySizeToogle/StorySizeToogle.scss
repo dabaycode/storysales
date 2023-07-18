@@ -18,11 +18,11 @@
     bottom: 0;
     left: 50%;
     transform: translateX(-50%) translateY(100%);
-    width: 0; 
-    height: 0; 
+    width: 0;
+    height: 0;
     border-left: 7px solid transparent;
     border-right: 7px solid transparent;
-    
+
     border-top: 7px solid #FFFFFF;
   }
 
@@ -44,6 +44,10 @@
 
     &_active {
       color: #FFFFFF;
+    }
+
+    &_disabled {
+      cursor: not-allowed;
     }
   }
 
@@ -67,7 +71,7 @@
     border-radius: 20px;
     z-index: -1;
     transition: 0.3s ease all;
-    
+
     &_right {
       transform: translateX(100%);
     }

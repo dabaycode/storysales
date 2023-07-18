@@ -26,6 +26,7 @@ import {
   getReducedValue,
   GroupsType,
   LARGE_DEFAULT_WINDOW_HEIGHT,
+  STORY_HEIGHT,
   StoryEditorPreview,
   Templates
 } from '@features';
@@ -99,6 +100,7 @@ export const EditorStories: React.FC<EditorStoriesProps> = () => {
   const onDefaultLocale = useIsDefaultLanguageChoosen();
   const appToken = useSelector((store: RootState) => store.appManager.sdkToken);
   const shareStoryId = useSelector((store: RootState) => store.stories.editor.shareStoryId);
+  const storiesSaveStatus = useSelector((store: RootState) => store.stories.savingStatus);
   const lastPublishedStoryId = useSelector(
     (store: RootState) => store.stories.editor.lastPublishedStoryId
   );
@@ -274,7 +276,7 @@ export const EditorStories: React.FC<EditorStoriesProps> = () => {
   );
 
   const setWidgetAlternativePosition = useCallback(
-    (widget: WidgetObjectType, layersGroupId: string, storyId: string) => {
+    (widget: WidgetObjectType, layersGroupId: string, storyId: string, newSize: StorySize) => {
       let newWidget = widget;
       if (
         widget.position.alternative?.x !== undefined &&
@@ -305,6 +307,23 @@ export const EditorStories: React.FC<EditorStoriesProps> = () => {
         };
       }
 
+      if (
+        newSize === StorySize.SMALL &&
+        newWidget.position.y + newWidget.position.origin.height > STORY_HEIGHT
+      ) {
+        newWidget = {
+          ...newWidget,
+          position: {
+            ...newWidget.position,
+            y: STORY_HEIGHT - newWidget.position.origin.height,
+            origin: {
+              ...newWidget.position.origin,
+              y: STORY_HEIGHT - newWidget.position.origin.height
+            }
+          }
+        };
+      }
+
       dispatch(
         currentStoriesSlice.actions.updateStoryWidget({
           storyId,
@@ -318,47 +337,9 @@ export const EditorStories: React.FC<EditorStoriesProps> = () => {
     [currentStoriesSlice.actions, dispatch]
   );
 
-  // const updateWidget = useCallback(
-  //   (widget: any, storyId: string) => {
-  //     const diffFromCenter =
-  //       widget.position.y - (STORY_HEIGHT / 2 - widget.position.origin.height / 2);
-  //     const diffFromBottom = STORY_HEIGHT - widget.position.y - widget.position.origin.height;
-
-  //     let diff = (STORY_HEIGHT_LARGE - STORY_HEIGHT) / 2;
-
-  //     if (diffFromBottom < 0) {
-  //       diff = -diffFromBottom;
-  //     }
-
-  //     if (diffFromCenter >= 0) {
-  //       const newWidget = {
-  //         ...widget,
-  //         position: {
-  //           ...widget.position,
-  //           y: widget.position.y - diff,
-  //           origin: {
-  //             ...widget.position.origin,
-  //             y: widget.position.y - diff
-  //           }
-  //         }
-  //       };
-
-  //       dispatch(
-  //         currentStoriesSlice.actions.updateStoryWidget({
-  //           widgetId: newWidget.id,
-  //           widget: newWidget,
-  //           storyId,
-  //           needToSaveImage: false
-  //         })
-  //       );
-  //     }
-  //   },
-  //   [dispatch]
-  // );
-
   const handleChangeStoriesSize = useCallback(
     (size: StorySize) => {
-      if (size !== storiesSize) {
+      if (size !== storiesSize && storiesSaveStatus === 'saved') {
         layerGroupsArr.forEach((story) => {
           for (const layerId in story.layers) {
             if (Object.prototype.hasOwnProperty.call(story.layers, layerId)) {
@@ -366,7 +347,8 @@ export const EditorStories: React.FC<EditorStoriesProps> = () => {
                 setWidgetAlternativePosition(
                   widget,
                   story.layers[layerId].layerData.layersGroupId,
-                  story.layers[layerId].id
+                  story.layers[layerId].id,
+                  size
                 );
               });
             }
@@ -376,7 +358,7 @@ export const EditorStories: React.FC<EditorStoriesProps> = () => {
         setStoriesSize(size);
       }
     },
-    [setStoriesSize, currentEditorStory, storiesSize]
+    [storiesSize, storiesSaveStatus, layerGroupsArr, setStoriesSize, setWidgetAlternativePosition]
   );
 
   const editorSize = useCardSize(EDITOR_RATIO_INDEX);
@@ -408,6 +390,7 @@ export const EditorStories: React.FC<EditorStoriesProps> = () => {
               selected: isSelected
             })}
             isAltPressed={keyPressed === 'ALT'}
+            isChangeSizeDisabled={storiesSaveStatus !== 'saved'}
             isHidden={story.storyData[currentLocale].is_hidden && !onDefaultLocale}
             isReadOnly={!isSelected || editorMode === EditorMode.LOGIC}
             isSelected={isSelected}

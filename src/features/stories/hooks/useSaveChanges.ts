@@ -3,7 +3,7 @@ import { useAppDispatch } from '@store';
 import { useDebounce } from '@hooks';
 import { ChangedObjectsType, SaveStatus, StoryLayers, WidgetElemetsSizes } from '../types';
 import { WidgetsToImage } from '../consts';
-import { fetchSaveStory, fetchSaveWidgetImage } from '../storiesSlice';
+import { fetchSaveStory, fetchSaveWidgetImage, storiesSlice } from '../storiesSlice';
 
 export const useSaveChanges = (
   changedObjects: ChangedObjectsType[],
@@ -30,6 +30,22 @@ export const useSaveChanges = (
         },
         {}
       );
+
+    if (Object.keys(notSavedStoryObjects).length === 0) {
+      dispatch(storiesSlice.actions.setSavingStatus('saved'));
+
+      const savedStoryObjects = changedObjectsDebounced.filter(
+        (item) => item.saveStatus === SaveStatus.SAVED
+      );
+
+      savedStoryObjects.forEach((item) => {
+        dispatch(storiesSlice.actions.deleteChangedObject(item.id));
+      });
+
+      return;
+    }
+
+    dispatch(storiesSlice.actions.setSavingStatus('saving'));
 
     for (const layersGroupId in notSavedStoryObjects) {
       if (Object.prototype.hasOwnProperty.call(notSavedStoryObjects, layersGroupId)) {
