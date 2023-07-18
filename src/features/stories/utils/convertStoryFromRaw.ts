@@ -1,4 +1,5 @@
 import { nanoid } from 'nanoid';
+import { getInitStoryParams } from '@utils';
 import { Story } from '../types';
 import { storyStatisticDataAdapter } from './storyStatisticDataAdapter';
 
@@ -6,22 +7,40 @@ export const convertStoryFromRaw = (
   raw: any,
   currentLocale: string,
   type: Story['type']
-): Story => ({
-  id: raw.id,
-  createdAt: raw.created_at,
-  statistic: storyStatisticDataAdapter(raw.statistic),
-  widgets: raw.story_data[currentLocale]?.widgets
-    ? [...raw.story_data[currentLocale].widgets].map((widget) => ({
-        ...widget,
-        id: widget.id ?? `W${nanoid()}`
-      }))
-    : [],
-  background: raw.story_data[currentLocale]?.background || {
-    type: 'color',
-    value: '#ffffff'
-  },
-  type,
-  position: raw.position,
-  storyData: raw.story_data,
-  layerData: raw.layer_data
-});
+): Story => {
+  let widgets = raw.story_data[currentLocale]?.widgets;
+  let background = raw.story_data[currentLocale]?.background;
+
+  const storyInitParams = getInitStoryParams();
+
+  if (!widgets) {
+    widgets = raw.story_data.en?.widgets;
+  }
+
+  if (!widgets) {
+    widgets = [];
+  }
+
+  if (!background) {
+    background = raw.story_data.en?.background;
+  }
+
+  if (!background) {
+    background = storyInitParams.background;
+  }
+
+  return {
+    id: raw.id,
+    createdAt: raw.created_at,
+    statistic: storyStatisticDataAdapter(raw.statistic),
+    widgets: [...widgets].map((widget) => ({
+      ...widget,
+      id: widget.id ?? `W${nanoid()}`
+    })),
+    background,
+    type,
+    position: raw.position,
+    storyData: raw.story_data,
+    layerData: raw.layer_data
+  };
+};

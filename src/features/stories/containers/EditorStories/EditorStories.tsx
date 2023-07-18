@@ -276,7 +276,10 @@ export const EditorStories: React.FC<EditorStoriesProps> = () => {
   const setWidgetAlternativePosition = useCallback(
     (widget: WidgetObjectType, layersGroupId: string, storyId: string) => {
       let newWidget = widget;
-      if (widget.position.alternative?.x && widget.position.alternative?.y) {
+      if (
+        widget.position.alternative?.x !== undefined &&
+        widget.position.alternative?.y !== undefined
+      ) {
         newWidget = {
           ...widget,
           position: {
@@ -366,20 +369,6 @@ export const EditorStories: React.FC<EditorStoriesProps> = () => {
                   story.layers[layerId].id
                 );
               });
-
-              for (const locale in story.layers[layerId]?.storyData) {
-                if (Object.prototype.hasOwnProperty.call(story.layers[layerId].storyData, locale)) {
-                  const storyDataWidgets = story.layers[layerId].storyData[locale].widgets;
-
-                  storyDataWidgets.forEach((widget: WidgetObjectType) => {
-                    setWidgetAlternativePosition(
-                      widget,
-                      story.layers[layerId].layerData.layersGroupId,
-                      story.layers[layerId].id
-                    );
-                  });
-                }
-              }
             }
           }
         });
@@ -443,6 +432,10 @@ export const EditorStories: React.FC<EditorStoriesProps> = () => {
           cardWeight={cardSize.width}
           innerClassName={b('card')}
           isHidden={story.storyData[currentLocale].is_hidden && !onDefaultLocale}
+          isLarge={
+            (storiesSize === StorySize.LARGE && type === GroupsType.ONBOARDING) ||
+            category === Templates.Category.ONBOARDING
+          }
           isOnboarding={
             type === GroupsType.ONBOARDING || category === Templates.Category.ONBOARDING
           }
