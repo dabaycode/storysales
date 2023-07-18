@@ -160,6 +160,7 @@ export const EditorHeader: React.FC = memo(() => {
                   handleNextGroup={() => undefined}
                   handlePrevGroup={() => undefined}
                   isCacheDisabled
+                  isEditorMode
                   isFirstGroup
                   isForceCloseAvailable
                   isLastGroup

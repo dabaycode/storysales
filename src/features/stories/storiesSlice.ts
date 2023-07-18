@@ -481,9 +481,9 @@ export const storiesSlice = createSlice({
         return;
       }
 
-      const currentWidgets = state.stories[selectedLayersGroupId].layers[
-        selectedStoryId
-      ].widgets.filter((widget: any) => selectedWidgetIds.includes(widget.id));
+      const currentWidgets = state.stories[selectedLayersGroupId].layers[selectedStoryId].widgets
+        .filter((widget: WidgetObjectType) => selectedWidgetIds.includes(widget.id))
+        .map((item: WidgetObjectType) => ({ ...item, id: `W${nanoid()}` }));
 
       if (currentWidgets.length) {
         state.editor.widgetsBuffer = { storyId: selectedStoryId, widgets: currentWidgets };
@@ -503,7 +503,7 @@ export const storiesSlice = createSlice({
         const copyDeviation =
           selectedStoryId === state.editor.widgetsBuffer.storyId ? COPY_WIDGET_DEVIATION : 0;
 
-        const newWidgets = state.editor.widgetsBuffer.widgets.map((item) =>
+        const newWidgets = [...state.editor.widgetsBuffer.widgets].map((item) =>
           makeNewWidgetFromExist(item, copyDeviation)
         );
 
