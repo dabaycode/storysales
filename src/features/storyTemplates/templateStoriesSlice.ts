@@ -51,7 +51,8 @@ const initialState: TemplateStoriesState = {
   },
   filter: 'draft',
   status: 'idle',
-  creatingStatus: 'created'
+  creatingStatus: 'created',
+  savingStatus: 'saved'
 };
 
 export const templateStoriesSlice = createSlice({
@@ -77,6 +78,7 @@ export const templateStoriesSlice = createSlice({
       };
       state.status = 'loaded';
       state.creatingStatus = 'created';
+      state.savingStatus = 'saved';
     },
     setEditorMode(state, action: PayloadAction<EditorMode>) {
       state.editor.editorMode = action.payload;

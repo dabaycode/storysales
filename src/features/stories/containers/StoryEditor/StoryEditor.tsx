@@ -45,6 +45,7 @@ interface StoryEditorProps {
   isSelected?: boolean;
   isReadOnly?: boolean;
   isNoSelectable?: boolean;
+  isChangeSizeDisabled?: boolean;
   backgroundSize: {
     width: number;
     height: number;
@@ -81,6 +82,7 @@ export const StoryEditor: React.FC<StoryEditorProps> = ({
   templateCategory,
   storyPreview,
   isNoSelectable,
+  isChangeSizeDisabled,
   onToggleStory,
   onStoriesSizeChange
 }) => {
@@ -189,7 +191,11 @@ export const StoryEditor: React.FC<StoryEditorProps> = ({
         onClick={isReadOnly && !isNoSelectable ? onToggleStory : undefined}
       >
         {!isReadOnly && isOnboarding && (
-          <StorySizeToogle size={storiesSize} onChange={onStoriesSizeChange} />
+          <StorySizeToogle
+            isDisabled={isChangeSizeDisabled}
+            size={storiesSize}
+            onChange={onStoriesSizeChange}
+          />
         )}
 
         <StoryEditorBackground

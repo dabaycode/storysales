@@ -53,7 +53,8 @@ const initialState: StoriesState = {
   },
   filter: 'draft',
   status: 'idle',
-  creatingStatus: 'created'
+  creatingStatus: 'created',
+  savingStatus: 'saved'
 };
 
 export const storiesSlice = createSlice({
@@ -80,6 +81,7 @@ export const storiesSlice = createSlice({
       };
       state.status = 'loaded';
       state.creatingStatus = 'created';
+      state.savingStatus = 'saved';
     },
     setEditorMode(state, action: PayloadAction<EditorMode>) {
       state.editor.editorMode = action.payload;
@@ -123,6 +125,9 @@ export const storiesSlice = createSlice({
     setLoadingStatus(state, action: PayloadAction<StoriesState['status']>) {
       state.status = action.payload;
     },
+    setSavingStatus(state, action: PayloadAction<StoriesState['savingStatus']>) {
+      state.savingStatus = action.payload;
+    },
     setFilter(state, action: PayloadAction<StoryStatus>) {
       state.filter = action.payload;
     },
@@ -147,6 +152,18 @@ export const storiesSlice = createSlice({
     setChangedObjectSavingStatus(state, action: PayloadAction<{ id: string; status: SaveStatus }>) {
       state.editor.changedObjects = state.editor.changedObjects.map((item) => {
         if (item.id === action.payload.id) {
+          return { ...item, saveStatus: action.payload.status };
+        }
+
+        return item;
+      });
+    },
+    setChangedObjectSavingStatusByLayersGroupId(
+      state,
+      action: PayloadAction<{ layersGroupId: string; status: SaveStatus }>
+    ) {
+      state.editor.changedObjects = state.editor.changedObjects.map((item) => {
+        if (item.layersGroupId === action.payload.layersGroupId) {
           return { ...item, saveStatus: action.payload.status };
         }
 
@@ -1407,7 +1424,12 @@ export const fetchSaveStory = createAsyncThunk(
     },
     { dispatch, getState }
   ) => {
-    dispatch(storiesSlice.actions.deleteChangedObjectsByStoryId(params.story.id));
+    dispatch(
+      storiesSlice.actions.setChangedObjectSavingStatusByLayersGroupId({
+        layersGroupId: params.story.layerData.layersGroupId,
+        status: SaveStatus.SAVING
+      })
+    );
 
     const state = getState() as any;
     const currentLocale = state.appManager.currentLocale;
@@ -1429,6 +1451,13 @@ export const fetchSaveStory = createAsyncThunk(
         locales
       });
     }
+
+    dispatch(
+      storiesSlice.actions.setChangedObjectSavingStatusByLayersGroupId({
+        layersGroupId: params.story.layerData.layersGroupId,
+        status: SaveStatus.SAVED
+      })
+    );
   }
 );
 
@@ -1445,7 +1474,12 @@ export const fetchSaveWidgetImage = createAsyncThunk(
     },
     { dispatch, getState }
   ) => {
-    dispatch(storiesSlice.actions.deleteChangedObjectsByWidgetId(params.widget.id));
+    dispatch(
+      storiesSlice.actions.setChangedObjectSavingStatusByLayersGroupId({
+        layersGroupId: params.story.layerData.layersGroupId,
+        status: SaveStatus.SAVING
+      })
+    );
 
     const state = getState() as any;
 
@@ -1611,5 +1645,12 @@ export const fetchSaveWidgetImage = createAsyncThunk(
         locales
       });
     }
+
+    dispatch(
+      storiesSlice.actions.setChangedObjectSavingStatusByLayersGroupId({
+        layersGroupId: params.story.layerData.layersGroupId,
+        status: SaveStatus.SAVED
+      })
+    );
   }
 );
