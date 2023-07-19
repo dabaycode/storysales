@@ -19,7 +19,12 @@ import {
   informSlice
 } from '@features';
 import { useTranslation } from 'react-i18next';
-import { ButtonIcon, ImageLoaderWrapper, SwipeUpCircleIcon } from '@modules/EditorModule/widgets';
+import {
+  ButtonIcon,
+  ImageLoaderWrapper,
+  SwipeUpCircleIcon,
+  VideoIcon
+} from '@modules/EditorModule/widgets';
 import { nanoid } from 'nanoid';
 import { onUploadProgress } from '@features/inform/utils';
 import { useSelector } from 'react-redux';
@@ -135,7 +140,7 @@ export const EditorSimpleTab = () => {
     e.currentTarget.blur();
   };
 
-  const handleLoadImage = async (contentType: 'image' | 'video', file: Blob) => {
+  const handleLoadImage = async (contentType: 'image' | 'video', file: Blob, metadata?: any) => {
     const widget = storyWidgetFactory.make(WidgetsTypes.RECTANGLE);
     await dispatch(currentStoriesSlice.actions.addStoryWidget(widget));
 
@@ -153,7 +158,7 @@ export const EditorSimpleTab = () => {
     const params = {
       widgetId: widget.id,
       widgetType: widget.content.type,
-      background: { type: contentType, value: file } as BackgroundBlob,
+      background: { type: contentType, value: file, metadata } as BackgroundBlob,
       onUploadProgress: onUploadProgress(dispatch),
       modalProgressId: newModalId
     };
@@ -183,6 +188,11 @@ export const EditorSimpleTab = () => {
       <WidgetItem>
         <ImageLoaderWrapper onLoad={handleLoadImage}>
           <ReadOnlyWidgetControl icon={ImageIcon} justifyStart text={t('editor.widgets.image')} />
+        </ImageLoaderWrapper>
+      </WidgetItem>
+      <WidgetItem>
+        <ImageLoaderWrapper onlyVideo onLoad={handleLoadImage}>
+          <ReadOnlyWidgetControl icon={VideoIcon} justifyStart text={t('editor.widgets.video')} />
         </ImageLoaderWrapper>
       </WidgetItem>
       <WidgetItem

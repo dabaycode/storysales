@@ -66,7 +66,7 @@ export enum ScoreType {
   LETTERS = 'letters'
 }
 
-export type BackgroundBlob = { type: 'image' | 'video'; value: Blob };
+export type BackgroundBlob = { type: 'image' | 'video'; value: Blob; metadata?: any };
 export interface GroupPositionType {
   x: number;
   y: number;

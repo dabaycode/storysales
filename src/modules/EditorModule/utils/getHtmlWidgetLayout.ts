@@ -1,7 +1,12 @@
 import { GoogleFont } from '@features';
 import { WidgetPositionType, WidgetsTypes } from '@storysdk/react';
 import { MaterialIconToString } from '@components';
-import { getFontLink, renderTextBackgroundStyles, renderBackgroundStyles } from '.';
+import {
+  getFontLink,
+  renderTextBackgroundStyles,
+  renderBackgroundStyles,
+  EXCLUDE_FONT_FAMILY
+} from '.';
 
 export const getHtmlWidgetLayout = (
   widget: WidgetsTypes,
@@ -14,6 +19,10 @@ export const getHtmlWidgetLayout = (
 
   switch (widget) {
     case WidgetsTypes.TEXT:
+      if (EXCLUDE_FONT_FAMILY.includes(params.fontFamily)) {
+        return null;
+      }
+
       return {
         width: Math.round(position.realWidth * IMAGE_QUALITY_INDEX),
         height: Math.round(position.realHeight * IMAGE_QUALITY_INDEX),

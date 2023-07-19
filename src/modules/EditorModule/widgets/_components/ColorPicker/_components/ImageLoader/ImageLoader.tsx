@@ -3,7 +3,13 @@ import block from 'bem-cn';
 import { FileDrop } from 'react-file-drop';
 import { useAppDispatch } from '@store';
 import { useTranslation } from 'react-i18next';
-import { informSlice, KB_IN_MB, MAX_FILE_SIZE_KB, MAX_FILE_SIZE_MB } from '@features';
+import {
+  informSlice,
+  KB_IN_MB,
+  MAX_FILE_SIZE_KB,
+  MAX_FILE_SIZE_MB,
+  MAX_VIDEO_DURATION_SEC
+} from '@features';
 import { Icon } from '@components';
 import './ImageLoader.scss';
 
@@ -12,7 +18,7 @@ const b = block('ImageLoader');
 interface Props {
   withVideo?: boolean;
   value: string | null;
-  onLoad(type: 'image' | 'video', file: Blob | string): void;
+  onLoad(type: 'image' | 'video', file: Blob | string, metadata?: any): void;
 }
 
 const ImageLoader: React.FunctionComponent<Props> = (props) => {
@@ -43,8 +49,29 @@ const ImageLoader: React.FunctionComponent<Props> = (props) => {
         } else if (files[0].type.includes('image')) {
           onLoad('image', files[0]);
         } else if (files[0].type.includes('video') && withVideo) {
-          setImage(null);
-          onLoad('video', files[0]);
+          if (setImage) {
+            setImage(null);
+          }
+          const file = files[0];
+          const fileURL = URL.createObjectURL(file);
+          const video = document.createElement('video');
+          video.src = fileURL;
+          video.onloadedmetadata = () => {
+            const duration = video.duration;
+
+            if (duration > MAX_VIDEO_DURATION_SEC) {
+              dispatch(
+                informSlice.actions.addMessage({
+                  type: 'warn',
+                  text: `${t('errors.videoDuration')} ${MAX_VIDEO_DURATION_SEC} sec.`
+                })
+              );
+            } else {
+              onLoad('video', file, { duration });
+            }
+
+            video.remove();
+          };
         }
 
         fileInputRef.current.value = '';
@@ -77,9 +104,8 @@ const ImageLoader: React.FunctionComponent<Props> = (props) => {
         </FileDrop>
       )}
       <input
-        accept={`image/jpeg,image/png,image/gif,image/webp${
-          withVideo ? ',video/mp4,video/x-m4v,video/webm,video/ogg,video/ogv,video/avi' : ''
-        }`}
+        accept={`image/jpeg,image/png,image/gif,image/webp${withVideo ? ',video/mp4,video/x-m4v,video/webm,video/ogg,video/ogv,video/avi' : ''
+          }`}
         className={b('fileInput')}
         hidden
         ref={fileInputRef}

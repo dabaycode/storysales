@@ -214,7 +214,7 @@ export const ReactangleWidgetSettings: React.FC<Props> = (props) => {
       <SettingsBox.Group title={t('editor.fill')}>
         <SettingsBox.Field>
           <ControlGroup sub>
-            <ColorPicker value={params.fillColor} onChange={handleChangeBackground} />
+            <ColorPicker value={params.fillColor} withVideo onChange={handleChangeBackground} />
             <SettingsInput
               icon={<DropIcon />}
               type="number"

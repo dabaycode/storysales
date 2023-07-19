@@ -2,7 +2,7 @@ import { GoogleFont } from '@features';
 import { TextWidgetParamsType } from '@storysdk/react';
 import { getFontLink, renderTextBackgroundStyles, renderBackgroundStyles } from '.';
 
-const EXCLUDE_FONT_FAMILY = ['Roboto'];
+export const EXCLUDE_FONT_FAMILY = ['Roboto'];
 
 export const getHtmlTextLayout = (
   width: number,
