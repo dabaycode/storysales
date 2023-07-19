@@ -807,7 +807,8 @@ export const fetchUpdateTemplateStoryBackground = createAsyncThunk(
             background: {
               type: params.background.type,
               value: storageData.data.data.file_url,
-              fileId: storageData.data.data.id
+              fileId: storageData.data.data.id,
+              metadata: params.background.metadata
             }
           })
         );
@@ -987,7 +988,8 @@ export const fetchUpdateTemplateStoryWidgetBackground = createAsyncThunk(
               fillColor: {
                 type: params.background.type,
                 value: storageData.data.data.file_url,
-                fileId: storageData.data.data.id
+                fileId: storageData.data.data.id,
+                metadata: params.background.metadata
               }
             },
             needToSaveImage: WidgetsToImage.includes(params.widgetType)

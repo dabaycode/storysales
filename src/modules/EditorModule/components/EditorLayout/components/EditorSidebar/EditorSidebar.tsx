@@ -32,30 +32,30 @@ export const EditorSidebar: React.FC = memo(() => {
     <div className={b()}>
       <nav className={b('navigation')}>
         <button className={b('link', { active: showMain && tab === 0 })} onClick={handleSetTab(0)}>
-          <IconTemplates className={b('icon', { filled: true }).toString()} />
-        </button>
-        <button className={b('link', { active: showMain && tab === 1 })} onClick={handleSetTab(1)}>
           <Icon className={b('icon').toString()} name="text-3" variant="editor" />
         </button>
-        <button className={b('link', { active: showMain && tab === 2 })} onClick={handleSetTab(2)}>
+        <button className={b('link', { active: showMain && tab === 1 })} onClick={handleSetTab(1)}>
           <Icon className={b('icon').toString()} name="lightning" variant="editor" />
         </button>
-        <button className={b('link', { active: showMain && tab === 3 })} onClick={handleSetTab(3)}>
+        <button className={b('link', { active: showMain && tab === 2 })} onClick={handleSetTab(2)}>
           <Icon className={b('icon').toString()} name="sticker" variant="editor" />
+        </button>
+        <button className={b('link', { active: showMain && tab === 3 })} onClick={handleSetTab(3)}>
+          <IconTemplates className={b('icon', { filled: true }).toString()} />
         </button>
       </nav>
       <div className={b('main', { show: showMain })}>
         <div className={b('tab', { current: tab === 0, index: `${tab}` })}>
-          <EditorTemplatesTab />
-        </div>
-        <div className={b('tab', { current: tab === 1, index: `${tab}` })}>
           <EditorSimpleTab />
         </div>
-        <div className={b('tab', { current: tab === 2, index: `${tab}` })}>
+        <div className={b('tab', { current: tab === 1, index: `${tab}` })}>
           <EditorWidgetsTab />
         </div>
-        <div className={b('tab', { current: tab === 3, index: `${tab}` })}>
+        <div className={b('tab', { current: tab === 2, index: `${tab}` })}>
           <EditorEmojiTab />
+        </div>
+        <div className={b('tab', { current: tab === 3, index: `${tab}` })}>
+          <EditorTemplatesTab />
         </div>
       </div>
     </div>

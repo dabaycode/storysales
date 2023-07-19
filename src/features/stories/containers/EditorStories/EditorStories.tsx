@@ -92,8 +92,6 @@ export const EditorStories: React.FC<EditorStoriesProps> = () => {
 
   const storyEditorState = useStoryEditor();
   const storyEditorDispatch = useStoryEditorDispatch();
-  const currentEditorStory = storyEditorState?.story;
-
   const selectedWidgetIds = storyEditorState?.selectedWidgetsIds ?? [];
 
   const currentLocale = useSelector((store: RootState) => store.appManager.currentLocale) ?? 'en';

@@ -5,6 +5,7 @@ import { useHistory, useParams } from 'react-router-dom';
 import { RootState, useAppDispatch } from '@store';
 import { GroupsType, Templates, fetchCreateTemplateStory } from '@features';
 import { useTranslation } from 'react-i18next';
+import { StoryEditorAction, useStoryEditorDispatch } from '@modules';
 import { Icon } from '@components';
 import { getInitStoryParams } from '@utils';
 import { fetchCreateStory } from '../../storiesSlice';
@@ -27,6 +28,7 @@ const AddStory: React.FC<AddStoryProps> = ({ isEditorMode, type }) => {
     category?: Templates.Category;
   }>();
   const dispatch = useAppDispatch();
+  const storyEditorDispatch = useStoryEditorDispatch();
 
   const { t } = useTranslation();
 
@@ -39,6 +41,12 @@ const AddStory: React.FC<AddStoryProps> = ({ isEditorMode, type }) => {
   });
 
   const handleCreateStory = () => {
+    storyEditorDispatch &&
+      storyEditorDispatch({
+        type: StoryEditorAction.SET_SELECTED_WIDGETS_IDS,
+        payload: []
+      });
+
     if (templateId && type === GroupsType.TEMPLATE) {
       dispatch(
         fetchCreateTemplateStory({
