@@ -53,7 +53,7 @@ export const useSaveChanges = (
           stories?.[layersGroupId]?.layers?.[notSavedStoryObjects[layersGroupId].storyId];
 
         if (notSavedStoryObjects[layersGroupId].widgetId) {
-          const widget = stories[layersGroupId].layers[
+          const widget = stories?.[layersGroupId]?.layers[
             notSavedStoryObjects[layersGroupId].storyId
           ].widgets.find((w) => w.id === notSavedStoryObjects[layersGroupId].widgetId);
 
