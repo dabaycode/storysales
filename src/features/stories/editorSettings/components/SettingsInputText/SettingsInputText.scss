@@ -19,7 +19,7 @@
     transition: border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
 
     &_icon {
-      padding-left: 32px;
+      padding-left: 38px;
     }
 
     &::placeholder {
@@ -34,9 +34,8 @@
   }
 
   &__icon {
-    stroke: #ffffff;
-    width: 14px;
-    height: 14px;
+    width: 18px;
+    height: 18px;
     position: absolute;
     top: 50%;
     transform: translateY(-50%);

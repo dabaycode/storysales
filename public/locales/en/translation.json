@@ -363,6 +363,7 @@
         "swipeUpPlaceholder": "Swipe up URL",
         "linkPlaceholder": "Enter the link",
         "selectStoryPlaceholder": "Select story",
+        "customFieldPlaceholder": "Custom field",
         "opacity": "Opacity",
         "fill": "Fill",
         "emoji": "Emoji",

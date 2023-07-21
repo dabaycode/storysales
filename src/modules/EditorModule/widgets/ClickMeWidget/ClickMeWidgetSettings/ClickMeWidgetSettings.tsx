@@ -69,6 +69,10 @@ export const ClickMeWidgetSettings = React.memo((props: ClickMeWidgetSettingsPro
     onChange({ ...params, actionType: 'story', storyId: value }, true);
   };
 
+  const handleChangeCustomFields = (value: { [key: string]: string }) => {
+    onChange({ ...params, actionType: 'custom', customFields: value }, true);
+  };
+
   const handleChange = (field: string) => (value: any) => {
     onChange({
       ...params,
@@ -190,7 +194,7 @@ export const ClickMeWidgetSettings = React.memo((props: ClickMeWidgetSettingsPro
               postfix="px"
               prefix="H"
               type="number"
-              value={position.realHeight}
+              value={position.height}
               onChange={handleChangePosition('height')}
             />
           </ControlGroup>
@@ -322,13 +326,12 @@ export const ClickMeWidgetSettings = React.memo((props: ClickMeWidgetSettingsPro
             onChange={handleChange('iconSize')}
           />
         </ControlGroup>
-
-        {/* <MaterialIconsPicker value={params.icon} onChange={handleChange('icon')} /> */}
       </SettingsBox.SwitchableGroup>
 
       <SettingsBox.Group title={t('editor.linkAndAction')}>
         <LinkAndActionSelect
           params={params}
+          onChangeCustomFields={handleChangeCustomFields}
           onChangeLink={handleChangeLink}
           onChangeStoryId={handleChangeStoryId}
         />

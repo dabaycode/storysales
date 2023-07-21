@@ -82,7 +82,11 @@ import {
   IconSchedule,
   IconIphoneSmallBlack,
   IconTemplates,
-  IconShare
+  IconShare,
+  IconLogoApple,
+  IconLogoAndroid,
+  IconLogoChrome,
+  IconLogoReact
 } from './icons';
 
 const icons: any = {
@@ -142,7 +146,11 @@ const icons: any = {
   'rate-start': IconRateStar,
   schedule: IconSchedule,
   'iphone-small-black': IconIphoneSmallBlack,
-  share: IconShare
+  share: IconShare,
+  'logo-apple': IconLogoApple,
+  'logo-android': IconLogoAndroid,
+  'logo-chrome': IconLogoChrome,
+  'logo-react': IconLogoReact
 };
 
 const flagIcons: any = {
