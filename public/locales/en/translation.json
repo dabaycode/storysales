@@ -326,6 +326,7 @@
         "delete": "Delete",
         "show": "Show story",
         "openStory": "Open story",
+        "customField": "Custom field",
         "hide": "Hide story",
         "storySize": "Story size",
         "previewSettings": "Preview settings",

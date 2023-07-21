@@ -25,6 +25,7 @@ export const StoryVideoBackground = ({
       className={b('video', { loading: isLoading })}
       loop
       muted
+      playsInline
       preload="metadata"
       src={src}
       onLoadStart={onLoadStart}

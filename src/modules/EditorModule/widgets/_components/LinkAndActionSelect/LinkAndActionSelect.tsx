@@ -83,6 +83,10 @@ export const LinkAndActionSelect: React.FC<LinkAndActionSelectProps> = ({
       value: 'story',
       title: t('editor.openStory')
     }
+    // {
+    //   value: 'custom',
+    //   title: t('editor.customField')
+    // }
   ].filter((option) => !isOnlyAction || option.value === 'story');
 
   useEffect(() => {
