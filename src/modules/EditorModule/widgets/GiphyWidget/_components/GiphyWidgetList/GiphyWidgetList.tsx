@@ -62,38 +62,6 @@ const GiphyWidgetListComponent: React.FC = () => {
       });
   };
 
-  // const handleGifClick = (gif: IGif) => {
-  //   dispatch(
-  //     currentStoriesSlice.actions.addStoryWidget({
-  //       id: `WG${nanoid()}`,
-  //       position: {
-  //         rotate: 0,
-  //         x: getScalableValue(DEFAULT_WIDGET_PARAMS.x),
-  //         y: getScalableValue(DEFAULT_WIDGET_PARAMS.y),
-  //         width: getScalableValue(DEFAULT_WIDGET_PARAMS.width),
-  //         height: getScalableValue(DEFAULT_WIDGET_PARAMS.height),
-  //         realWidth: getScalableValue(DEFAULT_WIDGET_PARAMS.width),
-  //         realHeight: getScalableValue(DEFAULT_WIDGET_PARAMS.height),
-  //         origin: {
-  //           x: getScalableValue(DEFAULT_WIDGET_PARAMS.x),
-  //           y: getScalableValue(DEFAULT_WIDGET_PARAMS.y),
-  //           width: getScalableValue(DEFAULT_WIDGET_PARAMS.width),
-  //           height: getScalableValue(DEFAULT_WIDGET_PARAMS.height)
-  //         }
-  //       },
-  //       positionLimits: getWidgetPositionLimits(WidgetsTypes.GIPHY),
-  //       content: {
-  //         type: WidgetsTypes.GIPHY,
-  //         params: {
-  //           gif: gif.images.original.webp,
-  //           widgetOpacity: 100,
-  //           borderRadius: 0
-  //         }
-  //       }
-  //     })
-  //   );
-  // };
-
   return (
     <div className={b()}>
       <SearchBar className={b('search')} placeholder={t('editor.searchGiphy')} />

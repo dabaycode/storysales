@@ -125,6 +125,10 @@ import IconTemplates from './icon-templates';
 import IconGlobe from './icon-globe';
 import IconLink from './icon-link';
 import IconShare from './icon-share';
+import IconLogoApple from './icon-logo-apple';
+import IconLogoReact from './icon-logo-react';
+import IconLogoAndroid from './icon-logo-android';
+import IconLogoChrome from './icon-logo-chrome';
 
 export {
   IconElementAlignBottom,
@@ -253,5 +257,9 @@ export {
   IconTemplates,
   IconGlobe,
   IconLink,
-  IconShare
+  IconShare,
+  IconLogoApple,
+  IconLogoReact,
+  IconLogoAndroid,
+  IconLogoChrome
 };

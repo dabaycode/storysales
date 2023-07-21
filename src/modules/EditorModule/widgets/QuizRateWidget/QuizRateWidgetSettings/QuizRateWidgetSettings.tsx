@@ -194,24 +194,28 @@ export const QuizRateWidgetSettings: React.FC<QuizRateWidgetSettingsProps> = (pr
 
       <SettingsBox.Group isGap title={t('editor.storeLinks.title')}>
         <SettingsInputText
+          icon="logo-apple"
           name="ios"
           placeholder={t('editor.storeLinks.ios')}
           value={params.storeLinks.ios}
           onChange={(fieldName, value) => handleChangeLink(fieldName)(value)}
         />
         <SettingsInputText
+          icon="logo-android"
           name="android"
           placeholder={t('editor.storeLinks.android')}
           value={params.storeLinks.android}
           onChange={(fieldName, value) => handleChangeLink(fieldName)(value)}
         />
         <SettingsInputText
+          icon="logo-chrome"
           name="web"
           placeholder={t('editor.storeLinks.web')}
           value={params.storeLinks.web}
           onChange={(fieldName, value) => handleChangeLink(fieldName)(value)}
         />
         <SettingsInputText
+          icon="logo-react"
           name="reactNative"
           placeholder={t('editor.storeLinks.reactNative')}
           value={params.storeLinks.reactNative}

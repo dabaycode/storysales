@@ -11,7 +11,7 @@ import React, { useEffect, useState } from 'react';
 import { fetchCreateStory, Story } from '@features';
 import { useParams } from 'react-router-dom';
 import { useDebounce } from '@hooks';
-import { IconStory, IconUrl } from '@components';
+import { IconExtLink, IconStory, IconUrl } from '@components';
 import { getActiveStories, getInitStoryParams } from '@utils';
 import { StoryPreviewIcon } from '../StoryPreviewIcon';
 import './LinkAndActionSelect.scss';
@@ -24,11 +24,16 @@ interface LinkAndActionSelectProps {
   isOnlyAction?: boolean;
   onChangeLink?: (value: string) => void;
   onChangeStoryId: (value: string) => void;
+  onChangeCustomFields?: (value: { [key: string]: string }) => void;
 }
 
 type ValueType = {
-  value: string;
-  type: 'link' | 'story';
+  value:
+  | string
+  | {
+    [key: string]: string;
+  };
+  type: 'link' | 'story' | 'custom';
 };
 
 export const LinkAndActionSelect: React.FC<LinkAndActionSelectProps> = ({
@@ -36,7 +41,8 @@ export const LinkAndActionSelect: React.FC<LinkAndActionSelectProps> = ({
   isActionFrist,
   isOnlyAction,
   onChangeLink,
-  onChangeStoryId
+  onChangeStoryId,
+  onChangeCustomFields
 }) => {
   const dispatch = useAppDispatch();
 
@@ -55,7 +61,9 @@ export const LinkAndActionSelect: React.FC<LinkAndActionSelectProps> = ({
   const storiesToSelect = Object.values(activeStories).filter(
     (story) => story.id !== selectedStoryId
   );
-  const [selectedStory, setSelectedStory] = useState<Story | null>(null);
+  const [selectedStory, setSelectedStory] = useState<Story | null>(
+    params.storyId && params.actionType === 'story' ? activeStories[params.storyId] : null
+  );
 
   const { t } = useTranslation();
 
@@ -82,11 +90,11 @@ export const LinkAndActionSelect: React.FC<LinkAndActionSelectProps> = ({
     {
       value: 'story',
       title: t('editor.openStory')
+    },
+    {
+      value: 'custom',
+      title: t('editor.customField')
     }
-    // {
-    //   value: 'custom',
-    //   title: t('editor.customField')
-    // }
   ].filter((option) => !isOnlyAction || option.value === 'story');
 
   useEffect(() => {
@@ -102,6 +110,13 @@ export const LinkAndActionSelect: React.FC<LinkAndActionSelectProps> = ({
       });
 
       setSelectedStory(activeStories[params.storyId]);
+    } else if (params.actionType === 'custom' && params.customFields) {
+      setSelectActionType('custom');
+
+      setCurrentValue({
+        value: params.customFields,
+        type: 'custom'
+      });
     } else if (isActionFrist || isOnlyAction) {
       setSelectActionType('story');
     } else {
@@ -134,15 +149,45 @@ export const LinkAndActionSelect: React.FC<LinkAndActionSelectProps> = ({
     });
   };
 
+  const handleChangeCustom = (field: string) => (value: string) => {
+    if (currentValue && currentValue.type === 'custom' && typeof currentValue.value === 'object') {
+      setCurrentValue({
+        value: {
+          ...currentValue?.value,
+          [field]: value
+        },
+        type: 'custom'
+      });
+    } else {
+      setCurrentValue({
+        value: {
+          [field]: value
+        },
+        type: 'custom'
+      });
+    }
+  };
+
   useEffect(() => {
     if (currentValueDebounced) {
-      if (currentValueDebounced.type === 'link' && onChangeLink) {
+      if (
+        currentValueDebounced.type === 'link' &&
+        typeof currentValueDebounced.value === 'string' &&
+        onChangeLink
+      ) {
         onChangeLink(currentValueDebounced.value);
         setSelectActionType(null);
-      }
-
-      if (currentValueDebounced.type === 'story') {
+      } else if (
+        currentValueDebounced.type === 'story' &&
+        typeof currentValueDebounced.value === 'string'
+      ) {
         onChangeStoryId(currentValueDebounced.value);
+      } else if (
+        currentValueDebounced.type === 'custom' &&
+        typeof currentValueDebounced.value === 'object' &&
+        onChangeCustomFields
+      ) {
+        onChangeCustomFields(currentValueDebounced.value);
       }
     }
   }, [currentValueDebounced]);
@@ -154,6 +199,10 @@ export const LinkAndActionSelect: React.FC<LinkAndActionSelectProps> = ({
 
     if (slelectActionType === 'story') {
       return t('editor.selectStoryPlaceholder');
+    }
+
+    if (slelectActionType === 'custom') {
+      return t('editor.customFieldPlaceholder');
     }
 
     if (!currentValue) {
@@ -184,6 +233,10 @@ export const LinkAndActionSelect: React.FC<LinkAndActionSelectProps> = ({
       return <IconStory className={b('iconStory').toString()} />;
     }
 
+    if (slelectActionType === 'custom') {
+      return <IconExtLink className={b('iconExtLink').toString()} />;
+    }
+
     return null;
   };
 
@@ -203,7 +256,11 @@ export const LinkAndActionSelect: React.FC<LinkAndActionSelectProps> = ({
         <SettingsInputText
           name="url"
           placeholder={t('editor.clickMePlaceholder')}
-          value={currentValue?.type === 'link' ? currentValue.value : ''}
+          value={
+            currentValue?.type === 'link' && typeof currentValue.value === 'string'
+              ? currentValue.value
+              : ''
+          }
           onChange={(fieldName, urlValue) => handleUrlChange(urlValue)}
         />
       )}
@@ -214,6 +271,55 @@ export const LinkAndActionSelect: React.FC<LinkAndActionSelectProps> = ({
           onClick={handleStoryChoose}
           onCreateStory={handleCreateStory}
         />
+      )}
+
+      {slelectActionType === 'custom' && (
+        <div className={b('fields')}>
+          <SettingsInputText
+            icon="logo-apple"
+            name="ios"
+            placeholder={t('editor.storeLinks.ios')}
+            value={
+              typeof currentValue?.value === 'object' && currentValue?.value.ios
+                ? currentValue?.value.ios
+                : ''
+            }
+            onChange={(fieldName, value) => handleChangeCustom(fieldName)(value)}
+          />
+          <SettingsInputText
+            icon="logo-android"
+            name="android"
+            placeholder={t('editor.storeLinks.android')}
+            value={
+              typeof currentValue?.value === 'object' && currentValue?.value.android
+                ? currentValue?.value.android
+                : ''
+            }
+            onChange={(fieldName, value) => handleChangeCustom(fieldName)(value)}
+          />
+          <SettingsInputText
+            icon="logo-chrome"
+            name="web"
+            placeholder={t('editor.storeLinks.web')}
+            value={
+              typeof currentValue?.value === 'object' && currentValue?.value.web
+                ? currentValue?.value.web
+                : ''
+            }
+            onChange={(fieldName, value) => handleChangeCustom(fieldName)(value)}
+          />
+          <SettingsInputText
+            icon="logo-react"
+            name="reactNative"
+            placeholder={t('editor.storeLinks.reactNative')}
+            value={
+              typeof currentValue?.value === 'object' && currentValue?.value.reactNative
+                ? currentValue?.value.reactNative
+                : ''
+            }
+            onChange={(fieldName, value) => handleChangeCustom(fieldName)(value)}
+          />
+        </div>
       )}
     </>
   );

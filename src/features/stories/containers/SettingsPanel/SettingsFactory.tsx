@@ -295,7 +295,8 @@ export const SettingsFactory: React.FC = memo(() => {
         type: StoryEditorAction.UPDATE_STORY_WIDGET_CONTENT,
         payload: {
           id: selectedStoryWidget.id,
-          content: params
+          content: params,
+          stopSaveImage
         }
       });
   };
@@ -306,7 +307,8 @@ export const SettingsFactory: React.FC = memo(() => {
         type: StoryEditorAction.SET_STORY_WIDGET_POSITION,
         payload: {
           id: selectedStoryWidget.id,
-          position: params
+          position: params,
+          stopSaveImage
         }
       });
   };

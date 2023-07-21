@@ -70,7 +70,7 @@ export const EditorSimpleTab = () => {
     const selectedStoryPosition = storiesArr.map((story) => story.id).indexOf(selectedStoryId);
 
     if (selectedStoryPosition !== storiesArr.length - 1) {
-      return storiesArr[selectedStoryPosition + 1].id;
+      return storiesArr[selectedStoryPosition + 1].activeLayerId;
     }
 
     return undefined;
@@ -101,10 +101,6 @@ export const EditorSimpleTab = () => {
         type: StoryEditorAction.ADD_STORY_WIDGET,
         payload: storyWidgetFactory.make(type, getContent(type))
       });
-
-    // dispatch(
-    //   currentStoriesSlice.actions.addStoryWidget(storyWidgetFactory.make(type, getContent(type)))
-    // );
     e.currentTarget.blur();
   };
 
@@ -136,7 +132,6 @@ export const EditorSimpleTab = () => {
         payload: textParams
       });
 
-    // dispatch(currentStoriesSlice.actions.addStoryWidget(textParams));
     e.currentTarget.blur();
   };
 
@@ -198,7 +193,6 @@ export const EditorSimpleTab = () => {
       <WidgetItem
         onClick={createObjectWithPosition(
           storyEditorDispatch,
-          // currentStoriesSlice,
           WidgetsTypes.CLICK_ME,
           {
             x: WIDGET_PARAMS[WidgetsTypes.CLICK_ME].x,
@@ -222,7 +216,6 @@ export const EditorSimpleTab = () => {
       <WidgetItem
         onClick={createObjectWithPosition(
           storyEditorDispatch,
-          // currentStoriesSlice,
           WidgetsTypes.SWIPE_UP,
           {
             width: getScalableValue(WIDGET_PARAMS[WidgetsTypes.SWIPE_UP].width),

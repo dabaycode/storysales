@@ -1,4 +1,4 @@
-import { BackgroundBlob, GroupPositionType, Story } from '@features';
+import { GroupPositionType, Story } from '@features';
 import { WidgetObjectType } from '@storysdk/react';
 import React, { createContext, useContext, useReducer } from 'react';
 
@@ -150,7 +150,8 @@ const storyEditorReducer = (state: StoryEditorStateType, action: StoryActionType
                     ...widget.content.params,
                     ...action.payload.content
                   }
-                }
+                },
+                stopSaveImage: action.payload.stopSaveImage
               };
             }
 

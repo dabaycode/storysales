@@ -20,4 +20,17 @@
     stroke: #A49BA4;
     margin-right: 8px;
   }
+
+  &__iconExtLink {
+    width: 18px;
+    height: 18px;
+    fill: #A49BA4;
+    margin-right: 8px;
+  }
+
+  &__fields {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
 }

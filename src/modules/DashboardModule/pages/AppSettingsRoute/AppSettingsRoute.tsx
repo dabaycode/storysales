@@ -6,7 +6,6 @@ import { Tabs, TabType } from '@components';
 import { AppSettingsTab } from './components/AppSettingsTab/AppSettingsTab';
 import { LocalizationTab } from './components/LocalizationTab/LocalizationTab';
 import { StyleTab } from './components/StyleTab/StyleTab';
-
 import './AppSettingsRoute.scss';
 
 const b = block('AppSettingsRoute');
@@ -33,27 +32,6 @@ export const AppSettingsRoute: React.FunctionComponent = () => {
       title: t('dashboard.apps.nav.localization'),
       component: LocalizationTab
     }
-    // {
-    //   id: 'IosSettingsTab',
-    //   title: 'iOS Settings',
-    //   component: IosSettingsTab
-    // },
-    // {
-    //   id: 'AndroidSettingsTab',
-    //   title: 'Android Settings',
-    //   component: AndroidSettingsTab
-    // }
-
-    // {
-    //   id: 'IosSettingsTab',
-    //   title: 'iOS Settings',
-    //   component: IosSettingsTab
-    // },
-    // {
-    //   id: 'AndroidSettingsTab',
-    //   title: 'Android Settings',
-    //   component: AndroidSettingsTab
-    // }
 
     // {
     //   id: 'TestDeviceTab',

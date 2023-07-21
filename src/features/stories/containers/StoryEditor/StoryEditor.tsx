@@ -136,22 +136,43 @@ export const StoryEditor: React.FC<StoryEditorProps> = ({
     if (!storyStateChanged.saveAll) {
       storyStateChanged.widgets.forEach((widget) => {
         const prevWidget = storyPreview?.widgets.find((w) => w.id === widget.id);
+        const widgetHTML = document.getElementById(widget.id);
+        const realWidth = widgetHTML?.offsetWidth;
+        const realHeight = widgetHTML?.offsetHeight;
 
         if (prevWidget && !_.isEqual(widget, prevWidget)) {
+          let updatedWidget = { ...widget };
+          let stopSaveImage = false;
+
+          if (realWidth && realHeight) {
+            updatedWidget = {
+              ...updatedWidget,
+              position: {
+                ...updatedWidget.position,
+                realWidth,
+                realHeight
+              }
+            };
+          }
+
+          // @ts-ignore
+          if (updatedWidget.stopSaveImage) {
+            stopSaveImage = true;
+            // @ts-ignore
+            delete updatedWidget.stopSaveImage;
+          }
+
           dispatch(
             currentStoriesSlice.actions.updateStoryWidget({
               widgetId: widget.id,
-              widget,
+              widget: updatedWidget,
               needToSaveImage:
                 WidgetsToImage.includes(widget.content.type) &&
-                checkWidgetChanged(prevWidget, widget)
+                checkWidgetChanged(prevWidget, widget) &&
+                !stopSaveImage
             })
           );
         } else if (!prevWidget) {
-          const widgetHTML = document.getElementById(widget.id);
-          const realWidth = widgetHTML?.offsetWidth;
-          const realHeight = widgetHTML?.offsetHeight;
-
           let addedWidget = { ...widget };
 
           if (realWidth && realHeight) {
