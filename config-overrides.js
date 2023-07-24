@@ -16,6 +16,7 @@ module.exports = override(
     '@modules': path.resolve(__dirname, `./src/modules`),
     '@store': path.resolve(__dirname, `./src/store`),
     '@hocs': path.resolve(__dirname, `./src/hocs`),
-    '@mocks': path.resolve(__dirname, `./src/mocks`)
+    '@mocks': path.resolve(__dirname, `./src/mocks`),
+    '@images': path.resolve(__dirname, `./src/images`)
   })
 );

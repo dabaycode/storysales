@@ -18,9 +18,9 @@ import { useCurrentStoriesSlice } from '@features/stories/hooks';
 import { useParams } from 'react-router-dom';
 import { WidgetsToImage } from '@features/stories/consts';
 import { useDebounce } from '@hooks';
+import largeIphoneMockup from '@images/iphone-mockup-large.png';
+import smallIphoneMockup from '@images/iphone-mockup-small.svg';
 import StoryEditorInner from '../StoryEditorInner/StoryEditorInner';
-// import largeIphoneMockup from '../images/iphone-mockup-large.png';
-// import smallIphoneMockup from '../images/iphone-mockup-small.svg';
 import { StoryEditorBackground, StoryEditorSelect, StorySizeToogle } from './_components';
 import './StoryEditor.scss';
 
@@ -251,11 +251,7 @@ export const StoryEditor: React.FC<StoryEditorProps> = ({
           <img
             alt=""
             className={b('mockup')}
-            src={
-              storiesSize === StorySize.LARGE
-                ? '/images/iphone-mockup-large.png'
-                : '/images/iphone-mockup-small.svg'
-            }
+            src={storiesSize === StorySize.LARGE ? largeIphoneMockup : smallIphoneMockup}
           />
         )}
 

@@ -16,6 +16,7 @@ interface UseCreateStoriesFromTemplateProps {
   currentAppId: string;
   currentGroup?: StoriesGroup;
   templateSettings?: any;
+  lastPosition?: number;
   onBeforeCreating?: () => void;
   onAfterCreating?: () => void;
 }

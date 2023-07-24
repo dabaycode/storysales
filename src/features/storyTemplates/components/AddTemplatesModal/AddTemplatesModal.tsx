@@ -37,19 +37,19 @@ export const AddTemplatesModal: React.FC<AddTemplatesModalProps> = (props) => {
     appId,
     category,
     groups,
+    stories,
     isProhibitedOutsideClick,
     onOpenAddModal,
     onClose
   } = props;
   const history = useHistory();
-
   const { t } = useTranslation();
 
   const templateSettings = useSelector(
     (store: RootState) => store.templateStories.selectedGroupSettings
   );
 
-  const activeStories = getActiveStoriesFlattenedArrFromLayersArr(props.stories);
+  const activeStories = getActiveStoriesFlattenedArrFromLayersArr(stories);
   const [chosenStories, setChosenStories] = useState<string[]>(
     activeStories.map((story) => story.layerData.layersGroupId)
   );
