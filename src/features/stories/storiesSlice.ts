@@ -5,7 +5,8 @@ import {
   informSlice,
   COPY_WIDGET_DEVIATION,
   makeNewWidgetFromExist,
-  convertStoryFromRaw
+  convertStoryFromRaw,
+  templateStoriesSlice
 } from '@features';
 import {
   BackgroundType,
@@ -17,6 +18,7 @@ import {
 import { RootState } from '@store';
 import { nanoid } from 'nanoid';
 import { WidgetObjectType, WidgetsTypes } from '@storysdk/react';
+import { template } from 'lodash';
 import { asyncForEach, getStoriesByLayers, getStoriesFlattenedArr } from '@utils';
 import i18n from '../../i18n/i18n';
 import {
@@ -1426,8 +1428,10 @@ export const fetchSaveStory = createAsyncThunk(
     },
     { dispatch, getState }
   ) => {
+    const currentStoriesSlice = params.templateId ? templateStoriesSlice : storiesSlice;
+
     dispatch(
-      storiesSlice.actions.setChangedObjectSavingStatusByLayersGroupId({
+      currentStoriesSlice.actions.setChangedObjectSavingStatusByLayersGroupId({
         layersGroupId: params.story.layerData.layersGroupId,
         status: SaveStatus.SAVING
       })
@@ -1455,7 +1459,7 @@ export const fetchSaveStory = createAsyncThunk(
     }
 
     dispatch(
-      storiesSlice.actions.setChangedObjectSavingStatusByLayersGroupId({
+      currentStoriesSlice.actions.setChangedObjectSavingStatusByLayersGroupId({
         layersGroupId: params.story.layerData.layersGroupId,
         status: SaveStatus.SAVED
       })
@@ -1476,8 +1480,10 @@ export const fetchSaveWidgetImage = createAsyncThunk(
     },
     { dispatch, getState }
   ) => {
+    const currentStoriesSlice = params.templateId ? templateStoriesSlice : storiesSlice;
+
     dispatch(
-      storiesSlice.actions.setChangedObjectSavingStatusByLayersGroupId({
+      currentStoriesSlice.actions.setChangedObjectSavingStatusByLayersGroupId({
         layersGroupId: params.story.layerData.layersGroupId,
         status: SaveStatus.SAVING
       })
@@ -1649,7 +1655,7 @@ export const fetchSaveWidgetImage = createAsyncThunk(
     }
 
     dispatch(
-      storiesSlice.actions.setChangedObjectSavingStatusByLayersGroupId({
+      currentStoriesSlice.actions.setChangedObjectSavingStatusByLayersGroupId({
         layersGroupId: params.story.layerData.layersGroupId,
         status: SaveStatus.SAVED
       })

@@ -13,6 +13,7 @@ import {
 } from '@features/stories/components';
 import {
   useCurrentStoriesSlice,
+  useCurrentStoriesType,
   useFetchStories,
   useGetCurrentGroup,
   useGetStoriesParams,
@@ -85,6 +86,7 @@ export const EditorStories: React.FC<EditorStoriesProps> = () => {
 
   const currentGroup = useGetCurrentGroup(type, templateId ?? groupId, !!templateId);
   const [storiesSize, setStoriesSize] = useStoriesSize(currentGroup, appId, templateId);
+  const currentStoriesType = useCurrentStoriesType(type ?? GroupsType.GROUP);
 
   const selectedStoryId = selectedLayersGroupId
     ? stories[selectedLayersGroupId].activeLayerId
@@ -98,7 +100,9 @@ export const EditorStories: React.FC<EditorStoriesProps> = () => {
   const onDefaultLocale = useIsDefaultLanguageChoosen();
   const appToken = useSelector((store: RootState) => store.appManager.sdkToken);
   const shareStoryId = useSelector((store: RootState) => store.stories.editor.shareStoryId);
-  const storiesSaveStatus = useSelector((store: RootState) => store.stories.savingStatus);
+  const storiesSaveStatus = useSelector(
+    (store: RootState) => store[currentStoriesType].savingStatus
+  );
   const lastPublishedStoryId = useSelector(
     (store: RootState) => store.stories.editor.lastPublishedStoryId
   );

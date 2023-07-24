@@ -127,6 +127,9 @@ export const templateStoriesSlice = createSlice({
       state.selectedStoryLayers = [...state.selectedStoryLayers, action.payload.layer];
       state.selectedStoriesCategory = action.payload.category;
     },
+    setSavingStatus(state, action: PayloadAction<StoriesState['savingStatus']>) {
+      state.savingStatus = action.payload;
+    },
     removeSelectedStory(state, action: PayloadAction<string>) {
       const filteredLayers = state.selectedStoryLayers.filter(
         (layer) => layer.id !== action.payload
@@ -171,6 +174,18 @@ export const templateStoriesSlice = createSlice({
     setChangedObjectSavingStatus(state, action: PayloadAction<{ id: string; status: SaveStatus }>) {
       state.editor.changedObjects = state.editor.changedObjects.map((item) => {
         if (item.id === action.payload.id) {
+          return { ...item, saveStatus: action.payload.status };
+        }
+
+        return item;
+      });
+    },
+    setChangedObjectSavingStatusByLayersGroupId(
+      state,
+      action: PayloadAction<{ layersGroupId: string; status: SaveStatus }>
+    ) {
+      state.editor.changedObjects = state.editor.changedObjects.map((item) => {
+        if (item.layersGroupId === action.payload.layersGroupId) {
           return { ...item, saveStatus: action.payload.status };
         }
 
