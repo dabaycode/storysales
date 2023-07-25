@@ -52,6 +52,9 @@
       ],
       "@store": [
         "./store"
+      ],
+      "@images": [
+        "./images"
       ]
     }
   },

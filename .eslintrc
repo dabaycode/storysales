@@ -158,6 +158,10 @@
           [
             "@mocks",
             "./src/mocks"
+          ],
+          [
+            "@images",
+            "./src/images"
           ]
         ],
         "extensions": [
@@ -165,7 +169,9 @@
           ".js",
           ".jsx",
           ".tsx",
-          ".json"
+          ".json",
+          ".png",
+          ".svg"
         ]
       }
     }

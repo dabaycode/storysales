@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "lint": "eslint --fix --ext .js,.jsx,.tsx,.ts ./src",
+    "lint": "eslint --fix --ext .js,.jsx,.tsx,.ts,.png,.svg ./src",
     "start": "react-app-rewired start",
     "build": "react-app-rewired build",
     "test": "react-app-rewired test",
@@ -119,6 +119,7 @@
     "eslint-plugin-import": "2.22.1",
     "eslint-plugin-prettier": "^3.3.1",
     "eslint-plugin-react": "7.22.0",
+    "file-loader": "^6.2.0",
     "prettier": "2.2.1",
     "react-app-rewired": "2.1.8"
   }

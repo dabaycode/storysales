@@ -7,6 +7,7 @@ import { BondsType, CARD_WIDTH_INIT } from '@features';
 import block from 'bem-cn';
 import { useTranslation } from 'react-i18next';
 import { DateTime } from 'luxon';
+import iphoneMockupBottom from '@images/iphone-mockup-bottom.png';
 import { IconIphoneBattery, IconIphoneCellular, IconIphoneWifi } from '@components';
 import './StoryEditorBackground.scss';
 
@@ -271,7 +272,7 @@ export const StoryEditorBackground: React.FC<StoryEditorBackgroundProps> = ({
               <img
                 alt=""
                 className={b('backroundMockBottomImage', { hide: isFilled })}
-                src="/images/iphone-mockup-bottom.png"
+                src={iphoneMockupBottom}
               />
             )}
           </div>
