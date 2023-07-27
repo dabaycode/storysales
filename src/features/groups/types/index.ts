@@ -19,7 +19,9 @@ export interface StoriesGroupBase {
   startDate?: string;
   endDate?: string;
   statistic?: StoriesGroupAnalytic;
-  groupData?: any;
+  groupData?: {
+    [key: string]: any;
+  };
   type: GroupsType;
 }
 
@@ -30,6 +32,7 @@ export interface StoriesGroupSettings {
   addToStories?: boolean;
   scoreType?: ScoreType;
   scoreResultLayersGroupId?: string;
+  lastStoryPosition?: number;
 }
 
 export interface StoriesGroup extends StoriesGroupBase {

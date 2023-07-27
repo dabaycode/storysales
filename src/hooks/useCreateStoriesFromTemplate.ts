@@ -41,6 +41,7 @@ export const useCreateStoriesFromTemplate = ({
       let scoreResultLayersGroupId = templateSettings?.scoreResultLayersGroupId;
 
       const newStories = [...stories];
+      const lastStoryPosition = currentGroup.settings?.lastStoryPosition || 0;
 
       const newLayers = newStories.map((story) => {
         const newLayersGroupId = nanoid();
@@ -58,6 +59,7 @@ export const useCreateStoriesFromTemplate = ({
               scoreResultLayersGroupId = newLayersGroupId;
             }
 
+            layer.position = lastStoryPosition + layer.position;
             layerData.layersGroupId = newLayersGroupId;
             layer.layerData = layerData;
             layer.widgets.forEach((widget) => {

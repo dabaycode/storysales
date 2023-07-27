@@ -20,6 +20,7 @@ import {
   useIsDefaultLanguageChoosen,
   useLogicModeOff,
   useSaveChanges,
+  useSaveLastPosition,
   useStoriesSize
 } from '@features/stories/hooks';
 import {
@@ -113,7 +114,13 @@ export const EditorStories: React.FC<EditorStoriesProps> = () => {
     appId,
     currentGroup,
     selectedLayersGroupId,
-    selectedStoryId
+    selectedStoryId,
+    type
+  });
+  useSaveLastPosition({
+    appId,
+    currentGroup,
+    type
   });
 
   const activeLayer = useMemo(() => {
