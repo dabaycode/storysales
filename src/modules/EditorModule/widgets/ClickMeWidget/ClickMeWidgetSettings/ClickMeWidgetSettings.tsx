@@ -16,7 +16,6 @@ import {
   SettingAlignOnChangeType,
   SettingsAlign
 } from '@features/stories/editorSettings/components';
-import { getAlignHorizontalPosition, getAlignVerticalPosition, STORY_POSITION } from '@features';
 import { FONT_STYLES, FONT_SIZE_LIMITS } from '@features/stories/editorSettings/constants';
 import { getChangedOpacityColor, getOpacityFromColor } from '@modules/EditorModule/utils';
 import { SettingsFontSelector } from '@features/stories/editorSettings/components/SettingsFontSelector/SettingsFontSelector';
@@ -38,6 +37,7 @@ export interface ClickMeWidgetSettingsProps {
   onChangePosition(params: WidgetPositionType, stopSaveImage?: boolean): void;
   onChange(params: ClickMeWidgetParamsType, stopSaveImage?: boolean): void;
   onChangeKeepRatio(isKeeping: boolean): void;
+  onChangeAlign(alignParams: SettingAlignOnChangeType): void;
 }
 
 export const ClickMeWidgetSettings = React.memo((props: ClickMeWidgetSettingsProps) => {
@@ -48,7 +48,8 @@ export const ClickMeWidgetSettings = React.memo((props: ClickMeWidgetSettingsPro
     positionLimits,
     onChange,
     onChangePosition,
-    onChangeKeepRatio
+    onChangeKeepRatio,
+    onChangeAlign
   } = props;
 
   const { t } = useTranslation();
@@ -142,21 +143,11 @@ export const ClickMeWidgetSettings = React.memo((props: ClickMeWidgetSettingsPro
     return 100;
   }, [params.borderColor]);
 
-  const handleAlignChange = (alignParams: SettingAlignOnChangeType) => {
-    if (alignParams.horizontal) {
-      onChangePosition(
-        getAlignHorizontalPosition(alignParams.horizontal, position, STORY_POSITION)
-      );
-    } else if (alignParams.vertical) {
-      onChangePosition(getAlignVerticalPosition(alignParams.vertical, position, STORY_POSITION));
-    }
-  };
-
   return (
     <>
       <SettingsBox.Group>
         <SettingsBox.Field>
-          <SettingsAlign onChange={handleAlignChange} />
+          <SettingsAlign onChange={onChangeAlign} />
         </SettingsBox.Field>
       </SettingsBox.Group>
       <SettingsBox.Group title={t('editor.position')}>

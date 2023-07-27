@@ -10,12 +10,7 @@ import {
   SettingsFontSelector,
   SettingsSelect
 } from '@features/stories/editorSettings/components';
-import {
-  FONT_STYLES,
-  getAlignHorizontalPosition,
-  getAlignVerticalPosition,
-  STORY_POSITION
-} from '@features';
+import { FONT_STYLES } from '@features';
 import { useTranslation } from 'react-i18next';
 import {
   QuestionWidgetParamsType,
@@ -34,8 +29,9 @@ type QuestionWidgetSettingsPropsType = {
   position: WidgetPositionType;
   params: QuestionWidgetParamsType;
   positionLimits: WidgetPositionLimitsType;
-  onChange: (params: QuestionWidgetParamsType) => void;
+  onChange(params: QuestionWidgetParamsType): void;
   onChangePosition(params: WidgetPositionType): void;
+  onChangeAlign(alignParams: SettingAlignOnChangeType): void;
 };
 
 export const QuestionWidgetSettings = memo(
@@ -46,7 +42,8 @@ export const QuestionWidgetSettings = memo(
     position,
     positionLimits,
     onChange,
-    onChangePosition
+    onChangePosition,
+    onChangeAlign
   }: QuestionWidgetSettingsPropsType) => {
     const handleChange = useCallback(
       (fieldName, value) => {
@@ -88,16 +85,6 @@ export const QuestionWidgetSettings = memo(
 
     const { t } = useTranslation();
 
-    const handleAlignChange = (alignParams: SettingAlignOnChangeType) => {
-      if (alignParams.horizontal) {
-        onChangePosition(
-          getAlignHorizontalPosition(alignParams.horizontal, position, STORY_POSITION)
-        );
-      } else if (alignParams.vertical) {
-        onChangePosition(getAlignVerticalPosition(alignParams.vertical, position, STORY_POSITION));
-      }
-    };
-
     const handleChangeTitleHide = () => {
       onChange({
         ...params,
@@ -124,7 +111,7 @@ export const QuestionWidgetSettings = memo(
       <>
         <SettingsBox.Group>
           <SettingsBox.Field>
-            <SettingsAlign onChange={handleAlignChange} />
+            <SettingsAlign onChange={onChangeAlign} />
           </SettingsBox.Field>
         </SettingsBox.Group>
         <SettingsBox.Group title={t('editor.position')}>

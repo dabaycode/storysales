@@ -8,12 +8,7 @@ import {
   SettingsAlign
 } from '@features/stories/editorSettings/components';
 import { SettingsBox, WidgetThemes, WidgetThemesColor } from '@modules';
-import {
-  getAlignHorizontalPosition,
-  getAlignVerticalPosition,
-  GroupsType,
-  STORY_POSITION
-} from '@features';
+import { GroupsType } from '@features';
 import './TimerWidgetSettings.scss';
 import { useAppDispatch } from '@store';
 import { DateTime } from 'luxon';
@@ -37,10 +32,11 @@ interface TimerWidgetSettingsProps {
   positionLimits: WidgetPositionLimitsType;
   onChangePosition(params: WidgetPositionType): void;
   onChange(params: TimerWidgetParamsType): void;
+  onChangeAlign(alignParams: SettingAlignOnChangeType): void;
 }
 
 export const TimerWidgetSettings: React.FC<TimerWidgetSettingsProps> = (props) => {
-  const { params, position, positionLimits, onChange, onChangePosition } = props;
+  const { params, position, positionLimits, onChange, onChangeAlign, onChangePosition } = props;
 
   const { type } = useParams<{
     type: GroupsType;
@@ -97,21 +93,11 @@ export const TimerWidgetSettings: React.FC<TimerWidgetSettingsProps> = (props) =
     [dispatch]
   );
 
-  const handleAlignChange = (alignParams: SettingAlignOnChangeType) => {
-    if (alignParams.horizontal) {
-      onChangePosition(
-        getAlignHorizontalPosition(alignParams.horizontal, position, STORY_POSITION)
-      );
-    } else if (alignParams.vertical) {
-      onChangePosition(getAlignVerticalPosition(alignParams.vertical, position, STORY_POSITION));
-    }
-  };
-
   return (
     <>
       <SettingsBox.Group>
         <SettingsBox.Field>
-          <SettingsAlign onChange={handleAlignChange} />
+          <SettingsAlign onChange={onChangeAlign} />
         </SettingsBox.Field>
       </SettingsBox.Group>
       <SettingsBox.Group title={t('editor.position')}>

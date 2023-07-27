@@ -13,9 +13,6 @@ import {
   SettingAlignOnChangeType,
   SettingsAlign,
   SettingsAnswers,
-  getAlignHorizontalPosition,
-  getAlignVerticalPosition,
-  STORY_POSITION,
   EmojiItemType,
   SettingsAnswersType,
   KB_IN_MB,
@@ -46,15 +43,16 @@ interface QuizMultipleAnswerWithImageWidgetSettingsProps {
   id: string;
   params: QuizMultipleAnswerWithImageWidgetParamsType;
   position: WidgetPositionType;
+  positionLimits: WidgetPositionLimitsType;
   onChangePosition(params: WidgetPositionType): void;
   onChange(params: QuizMultipleAnswerWithImageWidgetParamsType): void;
-  positionLimits: WidgetPositionLimitsType;
+  onChangeAlign(alignParams: SettingAlignOnChangeType): void;
 }
 
 export const QuizMultipleAnswerWithImageWidgetSettings: React.FC<QuizMultipleAnswerWithImageWidgetSettingsProps> = (
   props
 ) => {
-  const { params, position, positionLimits, onChange, onChangePosition } = props;
+  const { params, position, positionLimits, onChange, onChangeAlign, onChangePosition } = props;
 
   const imageFiles = useRef<File[] | null>(null);
   const imageInputRef = useRef<HTMLInputElement | null>(null);
@@ -234,16 +232,6 @@ export const QuizMultipleAnswerWithImageWidgetSettings: React.FC<QuizMultipleAns
     });
   };
 
-  const handleAlignChange = (alignParams: SettingAlignOnChangeType) => {
-    if (alignParams.horizontal) {
-      onChangePosition(
-        getAlignHorizontalPosition(alignParams.horizontal, position, STORY_POSITION)
-      );
-    } else if (alignParams.vertical) {
-      onChangePosition(getAlignVerticalPosition(alignParams.vertical, position, STORY_POSITION));
-    }
-  };
-
   const handleDropChangeOpen = useCallback((isOpen: boolean) => {
     setEmojiChangeOpen(isOpen);
   }, []);
@@ -305,7 +293,7 @@ export const QuizMultipleAnswerWithImageWidgetSettings: React.FC<QuizMultipleAns
     <>
       <SettingsBox.Group>
         <SettingsBox.Field>
-          <SettingsAlign onChange={handleAlignChange} />
+          <SettingsAlign onChange={onChangeAlign} />
         </SettingsBox.Field>
       </SettingsBox.Group>
       <SettingsBox.Group title={t('editor.position')}>

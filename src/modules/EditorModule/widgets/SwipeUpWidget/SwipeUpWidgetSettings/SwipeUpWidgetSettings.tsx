@@ -8,7 +8,6 @@ import {
   SettingAlignOnChangeType,
   SettingsAlign
 } from '@features/stories/editorSettings/components';
-import { getAlignHorizontalPosition, getAlignVerticalPosition, STORY_POSITION } from '@features';
 import { FONT_STYLES, FONT_SIZE_LIMITS } from '@features/stories/editorSettings/constants';
 import { getChangedOpacityColor, getOpacityFromColor } from '@modules/EditorModule/utils';
 import { SettingsFontSelector } from '@features/stories/editorSettings/components/SettingsFontSelector/SettingsFontSelector';
@@ -26,11 +25,12 @@ type PropsType = {
   position: WidgetPositionType;
   positionLimits: WidgetPositionLimitsType;
   onChangePosition(params: WidgetPositionType, stopSave?: boolean): void;
-  onChange: (params: SwipeUpWidgetParamsType) => void;
+  onChange(params: SwipeUpWidgetParamsType): void;
+  onChangeAlign(alignParams: SettingAlignOnChangeType): void;
 };
 
 export const SwipeUpWidgetSettings = memo(
-  ({ params, position, positionLimits, onChangePosition, onChange }: PropsType) => {
+  ({ params, position, positionLimits, onChangeAlign, onChangePosition, onChange }: PropsType) => {
     const { t } = useTranslation();
 
     const handleChange = (field: string) => (value: any) => {
@@ -68,21 +68,11 @@ export const SwipeUpWidgetSettings = memo(
       return 100;
     }, [params.color]);
 
-    const handleAlignChange = (alignParams: SettingAlignOnChangeType) => {
-      if (alignParams.horizontal) {
-        onChangePosition(
-          getAlignHorizontalPosition(alignParams.horizontal, position, STORY_POSITION)
-        );
-      } else if (alignParams.vertical) {
-        onChangePosition(getAlignVerticalPosition(alignParams.vertical, position, STORY_POSITION));
-      }
-    };
-
     return (
       <>
         <SettingsBox.Group>
           <SettingsBox.Field>
-            <SettingsAlign onChange={handleAlignChange} />
+            <SettingsAlign onChange={onChangeAlign} />
           </SettingsBox.Field>
         </SettingsBox.Group>
         <SettingsBox.Group title={t('editor.position')}>

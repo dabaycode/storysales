@@ -14,6 +14,10 @@ export const STORY_CENTER = {
   x: STORY_WIDTH / 2,
   y: STORY_HEIGHT / 2
 };
+export const STORY_CENTER_LARGE = {
+  x: STORY_WIDTH / 2,
+  y: STORY_HEIGHT_LARGE / 2
+};
 export const DEFAULT_WIDGET_PARAMS = {
   width: 100,
   height: 100,
@@ -28,6 +32,16 @@ export const STORY_POSITION = {
   height: STORY_HEIGHT,
   center: STORY_CENTER
 };
+
+export const STORY_POSITION_LARGE = {
+  x: 0,
+  y: 0,
+  rotate: 0,
+  width: STORY_WIDTH,
+  height: STORY_HEIGHT_LARGE,
+  center: STORY_CENTER_LARGE
+};
+
 export const COPY_WIDGET_DEVIATION = 50;
 export const ALPHABET = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
 export const MOCK_STORY_STYLE = {

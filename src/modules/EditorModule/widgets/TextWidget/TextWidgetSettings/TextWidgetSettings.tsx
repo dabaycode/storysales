@@ -1,6 +1,5 @@
 import React, { useCallback, useMemo } from 'react';
 import { SettingsBox, ColorPicker, DropIcon, FontSizeIcon } from '@modules';
-import { getAlignHorizontalPosition, getAlignVerticalPosition, STORY_POSITION } from '@features';
 import {
   ControlGroup,
   SettingsInput,
@@ -20,14 +19,15 @@ import { Icon } from '@components';
 
 type TextWidgetSettingsProps = {
   id: string;
-  onChange(params: TextWidgetParamsType): void;
-  onChangePosition(params: WidgetPositionType, stopSave?: boolean): void;
   position: WidgetPositionType;
   params: TextWidgetParamsType;
+  onChange(params: TextWidgetParamsType): void;
+  onChangePosition(params: WidgetPositionType, stopSave?: boolean): void;
+  onChangeAlign(alignParams: SettingAlignOnChangeType): void;
 };
 
 export const TextWidgetSettings: React.FC<TextWidgetSettingsProps> = (props) => {
-  const { params, position, onChangePosition, onChange } = props;
+  const { params, position, onChangePosition, onChange, onChangeAlign } = props;
 
   const { t } = useTranslation();
 
@@ -78,21 +78,11 @@ export const TextWidgetSettings: React.FC<TextWidgetSettingsProps> = (props) => 
     return 100;
   }, [params.color]);
 
-  const handleAlignChange = (alignParams: SettingAlignOnChangeType) => {
-    if (alignParams.horizontal) {
-      onChangePosition(
-        getAlignHorizontalPosition(alignParams.horizontal, position, STORY_POSITION)
-      );
-    } else if (alignParams.vertical) {
-      onChangePosition(getAlignVerticalPosition(alignParams.vertical, position, STORY_POSITION));
-    }
-  };
-
   return (
     <>
       <SettingsBox.Group>
         <SettingsBox.Field>
-          <SettingsAlign onChange={handleAlignChange} />
+          <SettingsAlign onChange={onChangeAlign} />
         </SettingsBox.Field>
       </SettingsBox.Group>
       <SettingsBox.Group title={t('editor.position')}>

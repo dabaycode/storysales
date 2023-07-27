@@ -1,12 +1,6 @@
 import React, { useMemo } from 'react';
 import { ShapeWidgetParamsType, SettingsBox, ColorPicker, DropIcon, ThicknessIcon } from '@modules';
-import {
-  fetchUpdateTemplateStoryWidgetBackground,
-  getAlignHorizontalPosition,
-  getAlignVerticalPosition,
-  GroupsType,
-  STORY_POSITION
-} from '@features';
+import { fetchUpdateTemplateStoryWidgetBackground, GroupsType } from '@features';
 import {
   ControlGroup,
   SettingAlignOnChangeType,
@@ -34,10 +28,20 @@ type Props = {
   position: WidgetPositionType;
   params: ShapeWidgetParamsType;
   onChangeKeepRatio(isKeeping: boolean): void;
+  onChangeAlign(alignParams: SettingAlignOnChangeType): void;
 };
 
 export const EllipseWidgetSettings: React.FC<Props> = (props) => {
-  const { id, params, position, keepRatio, onChange, onChangePosition, onChangeKeepRatio } = props;
+  const {
+    id,
+    params,
+    position,
+    keepRatio,
+    onChange,
+    onChangeAlign,
+    onChangePosition,
+    onChangeKeepRatio
+  } = props;
 
   const { type } = useParams<{
     type: GroupsType;
@@ -132,21 +136,11 @@ export const EllipseWidgetSettings: React.FC<Props> = (props) => {
     return 100;
   }, [params.strokeColor]);
 
-  const handleAlignChange = (alignParams: SettingAlignOnChangeType) => {
-    if (alignParams.horizontal) {
-      onChangePosition(
-        getAlignHorizontalPosition(alignParams.horizontal, position, STORY_POSITION)
-      );
-    } else if (alignParams.vertical) {
-      onChangePosition(getAlignVerticalPosition(alignParams.vertical, position, STORY_POSITION));
-    }
-  };
-
   return (
     <>
       <SettingsBox.Group>
         <SettingsBox.Field>
-          <SettingsAlign onChange={handleAlignChange} />
+          <SettingsAlign onChange={onChangeAlign} />
         </SettingsBox.Field>
       </SettingsBox.Group>
       <SettingsBox.Group title={t('editor.position')}>
