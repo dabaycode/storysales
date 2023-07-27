@@ -6,6 +6,7 @@ import { RootState, useAppDispatch } from '@store';
 import { GroupsType, Templates, fetchCreateTemplateStory } from '@features';
 import { useTranslation } from 'react-i18next';
 import { StoryEditorAction, useStoryEditorDispatch } from '@modules';
+import { useCurrentStoriesType } from '@features/stories/hooks';
 import { Icon } from '@components';
 import { getInitStoryParams } from '@utils';
 import { fetchCreateStory } from '../../storiesSlice';
@@ -20,7 +21,8 @@ interface AddStoryProps {
 
 const AddStory: React.FC<AddStoryProps> = ({ isEditorMode, type }) => {
   const history = useHistory();
-  const state = useSelector((store: RootState) => store.stories);
+  const currentStoriesType = useCurrentStoriesType(type);
+  const stories = useSelector((store: RootState) => store[currentStoriesType]);
   const { appId, groupId, templateId, category } = useParams<{
     appId: string;
     groupId: string;
@@ -34,7 +36,7 @@ const AddStory: React.FC<AddStoryProps> = ({ isEditorMode, type }) => {
 
   let lastLayersGroupPosition = 0;
 
-  Object.values(state.stories).forEach((story) => {
+  Object.values(stories.stories).forEach((story) => {
     if (story.position > lastLayersGroupPosition) {
       lastLayersGroupPosition = story.position;
     }
