@@ -10,13 +10,7 @@ import {
   SettingsSelect,
   SettingsFontSelector
 } from '@features/stories/editorSettings/components';
-import {
-  getAlignHorizontalPosition,
-  getAlignVerticalPosition,
-  STORY_POSITION,
-  FONT_STYLES,
-  GroupsType
-} from '@features';
+import { FONT_STYLES, GroupsType } from '@features';
 import { useAppDispatch } from '@store';
 import { useTranslation } from 'react-i18next';
 import { getChangedOpacityColor, getOpacityFromColor } from '@modules/EditorModule/utils';
@@ -45,10 +39,11 @@ interface Props {
   positionLimits: WidgetPositionLimitsType;
   onChangePosition(params: WidgetPositionType): void;
   onChange(params: TalkAboutWidgetParamsType): void;
+  onChangeAlign(alignParams: SettingAlignOnChangeType): void;
 }
 
 export const TalkAboutWidgetSettings: React.FunctionComponent<Props> = (props) => {
-  const { params, positionLimits, position, onChangePosition, onChange } = props;
+  const { params, positionLimits, position, onChangeAlign, onChangePosition, onChange } = props;
 
   const { t } = useTranslation();
 
@@ -115,16 +110,6 @@ export const TalkAboutWidgetSettings: React.FunctionComponent<Props> = (props) =
     [dispatch]
   );
 
-  const handleAlignChange = (alignParams: SettingAlignOnChangeType) => {
-    if (alignParams.horizontal) {
-      onChangePosition(
-        getAlignHorizontalPosition(alignParams.horizontal, position, STORY_POSITION)
-      );
-    } else if (alignParams.vertical) {
-      onChangePosition(getAlignVerticalPosition(alignParams.vertical, position, STORY_POSITION));
-    }
-  };
-
   const handleChangeTitleHide = () => {
     onChange({
       ...params,
@@ -151,7 +136,7 @@ export const TalkAboutWidgetSettings: React.FunctionComponent<Props> = (props) =
     <>
       <SettingsBox.Group>
         <SettingsBox.Field>
-          <SettingsAlign onChange={handleAlignChange} />
+          <SettingsAlign onChange={onChangeAlign} />
         </SettingsBox.Field>
       </SettingsBox.Group>
       <SettingsBox.Group title={t('editor.position')}>

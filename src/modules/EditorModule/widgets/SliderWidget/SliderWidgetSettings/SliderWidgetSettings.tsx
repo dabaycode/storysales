@@ -10,7 +10,6 @@ import {
   getChangedOpacityColor,
   getOpacityFromColor
 } from '@modules';
-import { storiesSlice } from '@features/stories/storiesSlice';
 import { useAppDispatch } from '@store';
 import {
   SettingsTextarea,
@@ -21,13 +20,7 @@ import {
   SettingsFontSelector,
   SettingsSelect
 } from '@features/stories/editorSettings/components';
-import {
-  FONT_STYLES,
-  getAlignHorizontalPosition,
-  getAlignVerticalPosition,
-  GroupsType,
-  STORY_POSITION
-} from '@features';
+import { FONT_STYLES, GroupsType } from '@features';
 import { useTranslation } from 'react-i18next';
 import {
   SliderWidgetParamsType,
@@ -43,8 +36,9 @@ type PropsType = {
   params: SliderWidgetParamsType;
   position: WidgetPositionType;
   positionLimits: WidgetPositionLimitsType;
+  onChangeAlign(alignParams: SettingAlignOnChangeType): void;
   onChangePosition(params: WidgetPositionType): void;
-  onChange: (params: any) => void;
+  onChange(params: any): void;
 };
 
 export const SliderWidgetSettings = memo(
@@ -54,7 +48,8 @@ export const SliderWidgetSettings = memo(
     position,
     positionLimits,
     onChangePosition,
-    onChange
+    onChange,
+    onChangeAlign
   }: PropsType) => {
     const { t } = useTranslation();
 
@@ -120,16 +115,6 @@ export const SliderWidgetSettings = memo(
       [dispatch]
     );
 
-    const handleAlignChange = (alignParams: SettingAlignOnChangeType) => {
-      if (alignParams.horizontal) {
-        onChangePosition(
-          getAlignHorizontalPosition(alignParams.horizontal, position, STORY_POSITION)
-        );
-      } else if (alignParams.vertical) {
-        onChangePosition(getAlignVerticalPosition(alignParams.vertical, position, STORY_POSITION));
-      }
-    };
-
     const handleChange = useCallback(
       (fieldName, value) => {
         onChange({ ...params, [fieldName]: value });
@@ -156,7 +141,7 @@ export const SliderWidgetSettings = memo(
       <>
         <SettingsBox.Group>
           <SettingsBox.Field>
-            <SettingsAlign onChange={handleAlignChange} />
+            <SettingsAlign onChange={onChangeAlign} />
           </SettingsBox.Field>
         </SettingsBox.Group>
         <SettingsBox.Group title={t('editor.position')}>

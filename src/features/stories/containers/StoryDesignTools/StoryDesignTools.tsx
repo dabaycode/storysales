@@ -82,7 +82,6 @@ export const StoryDesignTools: React.FC = () => {
     (store: RootState) => store[currentStoriesType].creatingStatus
   );
   const selectedStoryId = selectedLayerGroup.activeLayerId;
-  // const selectedStory = selectedLayerGroup ? selectedLayerGroup.layers[selectedStoryId] : undefined;
   const selectedStory = storyEditorState?.story;
 
   const onDefaultLocale = useIsDefaultLanguageChoosen();

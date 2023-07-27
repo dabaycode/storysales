@@ -25,10 +25,20 @@ import {
   useStoryEditor
 } from '@modules';
 import { RootState } from '@store';
-import { EditorMode, GroupsType, StoryLogicTools } from '@features';
+import {
+  EditorMode,
+  GroupsType,
+  STORY_POSITION,
+  STORY_POSITION_LARGE,
+  SettingAlignOnChangeType,
+  StoryLogicTools,
+  StorySize,
+  getAlignHorizontalPosition,
+  getAlignVerticalPosition
+} from '@features';
 import { WidgetPositionLimitsType, WidgetPositionType, WidgetsTypes } from '@storysdk/react';
 import { useParams } from 'react-router-dom';
-import { useCurrentStoriesType } from '@features/stories/hooks';
+import { useCurrentStoriesType, useGetCurrentGroup } from '@features/stories/hooks';
 import { StoryGroupTools } from '../StoryGroupTools';
 import { StoryDesignTools } from '../StoryDesignTools';
 import SkeletonSettings from './SkeletonSettings';
@@ -45,7 +55,8 @@ const renderWidget = (
   keepRatio: boolean,
   handleChangeParams: any,
   handleChangePosition: any,
-  handleKeepRationChange: (isKeeping: boolean) => void
+  handleKeepRationChange: (isKeeping: boolean) => void,
+  handleChangeWidgetAlign: (alignParams: SettingAlignOnChangeType) => void
 ) => {
   switch (type) {
     case WidgetsTypes.RECTANGLE:
@@ -56,6 +67,7 @@ const renderWidget = (
           params={params}
           position={position}
           onChange={handleChangeParams}
+          onChangeAlign={handleChangeWidgetAlign}
           onChangeKeepRatio={handleKeepRationChange}
           onChangePosition={handleChangePosition}
         />
@@ -68,6 +80,7 @@ const renderWidget = (
           params={params}
           position={position}
           onChange={handleChangeParams}
+          onChangeAlign={handleChangeWidgetAlign}
           onChangeKeepRatio={handleKeepRationChange}
           onChangePosition={handleChangePosition}
         />
@@ -79,6 +92,7 @@ const renderWidget = (
           params={params}
           position={position}
           onChange={handleChangeParams}
+          onChangeAlign={handleChangeWidgetAlign}
           onChangePosition={handleChangePosition}
         />
       );
@@ -89,6 +103,7 @@ const renderWidget = (
           position={position}
           positionLimits={positionLimits}
           onChange={handleChangeParams}
+          onChangeAlign={handleChangeWidgetAlign}
           onChangePosition={handleChangePosition}
         />
       );
@@ -100,6 +115,7 @@ const renderWidget = (
           position={position}
           positionLimits={positionLimits}
           onChange={handleChangeParams}
+          onChangeAlign={handleChangeWidgetAlign}
           onChangePosition={handleChangePosition}
         />
       );
@@ -112,6 +128,7 @@ const renderWidget = (
           position={position}
           positionLimits={positionLimits}
           onChange={handleChangeParams}
+          onChangeAlign={handleChangeWidgetAlign}
           onChangePosition={handleChangePosition}
         />
       );
@@ -125,6 +142,7 @@ const renderWidget = (
           position={position}
           positionLimits={positionLimits}
           onChange={handleChangeParams}
+          onChangeAlign={handleChangeWidgetAlign}
           onChangeKeepRatio={handleKeepRationChange}
           onChangePosition={handleChangePosition}
         />
@@ -138,6 +156,7 @@ const renderWidget = (
           position={position}
           positionLimits={positionLimits}
           onChange={handleChangeParams}
+          onChangeAlign={handleChangeWidgetAlign}
           onChangePosition={handleChangePosition}
         />
       );
@@ -150,6 +169,7 @@ const renderWidget = (
           position={position}
           positionLimits={positionLimits}
           onChange={handleChangeParams}
+          onChangeAlign={handleChangeWidgetAlign}
           onChangePosition={handleChangePosition}
         />
       );
@@ -162,6 +182,7 @@ const renderWidget = (
           position={position}
           positionLimits={positionLimits}
           onChange={handleChangeParams}
+          onChangeAlign={handleChangeWidgetAlign}
           onChangePosition={handleChangePosition}
         />
       );
@@ -174,6 +195,7 @@ const renderWidget = (
           position={position}
           positionLimits={positionLimits}
           onChange={handleChangeParams}
+          onChangeAlign={handleChangeWidgetAlign}
           onChangePosition={handleChangePosition}
         />
       );
@@ -187,6 +209,7 @@ const renderWidget = (
           position={position}
           positionLimits={positionLimits}
           onChange={handleChangeParams}
+          onChangeAlign={handleChangeWidgetAlign}
           onChangeKeepRatio={handleKeepRationChange}
           onChangePosition={handleChangePosition}
         />
@@ -200,6 +223,7 @@ const renderWidget = (
           position={position}
           positionLimits={positionLimits}
           onChange={handleChangeParams}
+          onChangeAlign={handleChangeWidgetAlign}
           onChangePosition={handleChangePosition}
         />
       );
@@ -212,6 +236,7 @@ const renderWidget = (
           position={position}
           positionLimits={positionLimits}
           onChange={handleChangeParams}
+          onChangeAlign={handleChangeWidgetAlign}
           onChangePosition={handleChangePosition}
         />
       );
@@ -224,6 +249,7 @@ const renderWidget = (
           position={position}
           positionLimits={positionLimits}
           onChange={handleChangeParams}
+          onChangeAlign={handleChangeWidgetAlign}
           onChangePosition={handleChangePosition}
         />
       );
@@ -236,6 +262,7 @@ const renderWidget = (
           position={position}
           positionLimits={positionLimits}
           onChange={handleChangeParams}
+          onChangeAlign={handleChangeWidgetAlign}
           onChangePosition={handleChangePosition}
         />
       );
@@ -248,6 +275,7 @@ const renderWidget = (
           position={position}
           positionLimits={positionLimits}
           onChange={handleChangeParams}
+          onChangeAlign={handleChangeWidgetAlign}
           onChangePosition={handleChangePosition}
         />
       );
@@ -257,8 +285,10 @@ const renderWidget = (
 };
 
 export const SettingsFactory: React.FC = memo(() => {
-  const { type } = useParams<{
+  const { type, templateId, groupId } = useParams<{
     type: GroupsType;
+    templateId?: string;
+    groupId?: string;
   }>();
 
   const currentStoriesType = useCurrentStoriesType(type);
@@ -269,6 +299,7 @@ export const SettingsFactory: React.FC = memo(() => {
   const storyWidgets = selectedStory?.widgets.filter((item) => item.id === selectedWidgetIds[0]);
   const selectedStoryWidget = storyWidgets?.length ? storyWidgets[0] : null;
   const keepRatio = storyEditorState?.keepRatio;
+  const currentGroup = useGetCurrentGroup(type, templateId ?? groupId, !!templateId);
 
   const storyEditorDispatch = useStoryEditorDispatch();
 
@@ -321,6 +352,30 @@ export const SettingsFactory: React.FC = memo(() => {
       });
   };
 
+  const handleChangeWidgetAlign = (alignParams: SettingAlignOnChangeType) => {
+    if (alignParams.horizontal) {
+      handleChangePosition(
+        getAlignHorizontalPosition(
+          alignParams.horizontal,
+          selectedStoryWidget.position,
+          currentGroup.settings?.storiesSize === StorySize.LARGE
+            ? STORY_POSITION_LARGE
+            : STORY_POSITION
+        )
+      );
+    } else if (alignParams.vertical) {
+      handleChangePosition(
+        getAlignVerticalPosition(
+          alignParams.vertical,
+          selectedStoryWidget.position,
+          currentGroup.settings?.storiesSize === StorySize.LARGE
+            ? STORY_POSITION_LARGE
+            : STORY_POSITION
+        )
+      );
+    }
+  };
+
   return (
     <div className={b()}>
       <SettingsBox>
@@ -333,7 +388,8 @@ export const SettingsFactory: React.FC = memo(() => {
           keepRatio ?? false,
           handleChangeParams,
           handleChangePosition,
-          handleKeepRationChange
+          handleKeepRationChange,
+          handleChangeWidgetAlign
         )}
       </SettingsBox>
     </div>

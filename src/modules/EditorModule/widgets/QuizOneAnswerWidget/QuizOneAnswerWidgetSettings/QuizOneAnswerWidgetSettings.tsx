@@ -13,9 +13,6 @@ import {
   SettingAlignOnChangeType,
   SettingsAlign,
   SettingsAnswers,
-  getAlignHorizontalPosition,
-  getAlignVerticalPosition,
-  STORY_POSITION,
   EmojiItemType,
   SettingsAnswersType,
   SettingsFontSelector,
@@ -24,7 +21,6 @@ import {
   GroupsType
 } from '@features';
 import { useAppDispatch } from '@store';
-import { storiesSlice } from '@features/stories/storiesSlice';
 import { useTranslation } from 'react-i18next';
 import { EmojiData } from 'emoji-mart';
 import { nanoid } from 'nanoid';
@@ -41,13 +37,14 @@ interface QuizOneAnswerWidgetSettingsProps {
   id: string;
   params: QuizOneAnswerWidgetParamsType;
   position: WidgetPositionType;
+  positionLimits: WidgetPositionLimitsType;
+  onChangeAlign(alignParams: SettingAlignOnChangeType): void;
   onChangePosition(params: WidgetPositionType): void;
   onChange(params: QuizOneAnswerWidgetParamsType): void;
-  positionLimits: WidgetPositionLimitsType;
 }
 
 export const QuizOneAnswerWidgetSettings: React.FC<QuizOneAnswerWidgetSettingsProps> = (props) => {
-  const { params, position, positionLimits, onChange, onChangePosition } = props;
+  const { params, position, positionLimits, onChange, onChangeAlign, onChangePosition } = props;
 
   const { type } = useParams<{
     type: GroupsType;
@@ -157,16 +154,6 @@ export const QuizOneAnswerWidgetSettings: React.FC<QuizOneAnswerWidgetSettingsPr
     });
   };
 
-  const handleAlignChange = (alignParams: SettingAlignOnChangeType) => {
-    if (alignParams.horizontal) {
-      onChangePosition(
-        getAlignHorizontalPosition(alignParams.horizontal, position, STORY_POSITION)
-      );
-    } else if (alignParams.vertical) {
-      onChangePosition(getAlignVerticalPosition(alignParams.vertical, position, STORY_POSITION));
-    }
-  };
-
   const handleDropChangeOpen = useCallback((isOpen: boolean) => {
     setEmojiChangeOpen(isOpen);
   }, []);
@@ -209,7 +196,7 @@ export const QuizOneAnswerWidgetSettings: React.FC<QuizOneAnswerWidgetSettingsPr
     <>
       <SettingsBox.Group>
         <SettingsBox.Field>
-          <SettingsAlign onChange={handleAlignChange} />
+          <SettingsAlign onChange={onChangeAlign} />
         </SettingsBox.Field>
       </SettingsBox.Group>
       <SettingsBox.Group title={t('editor.position')}>

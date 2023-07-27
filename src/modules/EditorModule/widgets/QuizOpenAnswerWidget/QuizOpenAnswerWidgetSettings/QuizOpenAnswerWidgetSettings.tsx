@@ -12,9 +12,6 @@ import {
   SettingsInput,
   SettingAlignOnChangeType,
   SettingsAlign,
-  getAlignHorizontalPosition,
-  getAlignVerticalPosition,
-  STORY_POSITION,
   FONT_STYLES,
   SettingsFontSelector,
   SettingsSelect
@@ -31,15 +28,16 @@ interface QuizOpenAnswerWidgetSettingsProps {
   id: string;
   params: QuizOpenAnswerWidgetParamsType;
   position: WidgetPositionType;
+  positionLimits: WidgetPositionLimitsType;
   onChangePosition(params: WidgetPositionType): void;
   onChange(params: QuizOpenAnswerWidgetParamsType): void;
-  positionLimits: WidgetPositionLimitsType;
+  onChangeAlign(alignParams: SettingAlignOnChangeType): void;
 }
 
 export const QuizOpenAnswerWidgetSettings: React.FC<QuizOpenAnswerWidgetSettingsProps> = (
   props
 ) => {
-  const { params, position, positionLimits, onChange, onChangePosition } = props;
+  const { params, position, positionLimits, onChange, onChangeAlign, onChangePosition } = props;
 
   const { t } = useTranslation();
 
@@ -84,16 +82,6 @@ export const QuizOpenAnswerWidgetSettings: React.FC<QuizOpenAnswerWidgetSettings
     }
   };
 
-  const handleAlignChange = (alignParams: SettingAlignOnChangeType) => {
-    if (alignParams.horizontal) {
-      onChangePosition(
-        getAlignHorizontalPosition(alignParams.horizontal, position, STORY_POSITION)
-      );
-    } else if (alignParams.vertical) {
-      onChangePosition(getAlignVerticalPosition(alignParams.vertical, position, STORY_POSITION));
-    }
-  };
-
   const handleChange = useCallback(
     (fieldName, value) => {
       onChange({ ...params, [fieldName]: value });
@@ -120,7 +108,7 @@ export const QuizOpenAnswerWidgetSettings: React.FC<QuizOpenAnswerWidgetSettings
     <>
       <SettingsBox.Group>
         <SettingsBox.Field>
-          <SettingsAlign onChange={handleAlignChange} />
+          <SettingsAlign onChange={onChangeAlign} />
         </SettingsBox.Field>
       </SettingsBox.Group>
       <SettingsBox.Group title={t('editor.position')}>

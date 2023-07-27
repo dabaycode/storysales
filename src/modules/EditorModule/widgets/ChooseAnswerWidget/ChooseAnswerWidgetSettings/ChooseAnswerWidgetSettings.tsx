@@ -9,14 +9,7 @@ import {
   SettingsAlign,
   SettingsAnswers
 } from '@features/stories/editorSettings/components';
-import {
-  ALPHABET,
-  getAlignHorizontalPosition,
-  getAlignVerticalPosition,
-  GroupsType,
-  SettingsAnswersType,
-  STORY_POSITION
-} from '@features';
+import { ALPHABET, GroupsType, SettingsAnswersType } from '@features';
 import { useAppDispatch } from '@store';
 import { useTranslation } from 'react-i18next';
 import {
@@ -36,13 +29,14 @@ interface ChooseAnswerWidgetSettingsProps {
   id: string;
   params: ChooseAnswerWidgetParamsType;
   position: WidgetPositionType;
+  positionLimits: WidgetPositionLimitsType;
   onChangePosition(params: WidgetPositionType): void;
   onChange(params: ChooseAnswerWidgetParamsType): void;
-  positionLimits: WidgetPositionLimitsType;
+  onChangeAlign(alignParams: SettingAlignOnChangeType): void;
 }
 
 export const ChooseAnswerWidgetSettings: React.FC<ChooseAnswerWidgetSettingsProps> = (props) => {
-  const { params, position, positionLimits, onChange, onChangePosition } = props;
+  const { params, position, positionLimits, onChange, onChangeAlign, onChangePosition } = props;
 
   const { type } = useParams<{
     type: GroupsType;
@@ -150,21 +144,11 @@ export const ChooseAnswerWidgetSettings: React.FC<ChooseAnswerWidgetSettingsProp
     [dispatch]
   );
 
-  const handleAlignChange = (alignParams: SettingAlignOnChangeType) => {
-    if (alignParams.horizontal) {
-      onChangePosition(
-        getAlignHorizontalPosition(alignParams.horizontal, position, STORY_POSITION)
-      );
-    } else if (alignParams.vertical) {
-      onChangePosition(getAlignVerticalPosition(alignParams.vertical, position, STORY_POSITION));
-    }
-  };
-
   return (
     <>
       <SettingsBox.Group>
         <SettingsBox.Field>
-          <SettingsAlign onChange={handleAlignChange} />
+          <SettingsAlign onChange={onChangeAlign} />
         </SettingsBox.Field>
       </SettingsBox.Group>
       <SettingsBox.Group title={t('editor.position')}>

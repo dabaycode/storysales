@@ -1,6 +1,5 @@
 import React from 'react';
 import { SettingsBox } from '@modules';
-import { getAlignHorizontalPosition, getAlignVerticalPosition, STORY_POSITION } from '@features';
 import {
   ControlGroup,
   SettingAlignOnChangeType,
@@ -19,12 +18,13 @@ import { Icon } from '@components';
 type GiphyWidgetSettingsProps = {
   id: string;
   keepRatio: boolean;
-  onChange(params: GiphyWidgetParamsType): void;
-  onChangePosition(params: WidgetPositionType): void;
   position: WidgetPositionType;
   positionLimits: WidgetPositionLimitsType;
   params: GiphyWidgetParamsType;
+  onChange(params: GiphyWidgetParamsType): void;
+  onChangePosition(params: WidgetPositionType): void;
   onChangeKeepRatio(isKeeping: boolean): void;
+  onChangeAlign(alignParams: SettingAlignOnChangeType): void;
 };
 
 export const GiphyWidgetSettings: React.FC<GiphyWidgetSettingsProps> = (props) => {
@@ -34,6 +34,7 @@ export const GiphyWidgetSettings: React.FC<GiphyWidgetSettingsProps> = (props) =
     position,
     positionLimits,
     onChange,
+    onChangeAlign,
     onChangePosition,
     onChangeKeepRatio
   } = props;
@@ -56,21 +57,11 @@ export const GiphyWidgetSettings: React.FC<GiphyWidgetSettingsProps> = (props) =
     });
   };
 
-  const handleAlignChange = (alignParams: SettingAlignOnChangeType) => {
-    if (alignParams.horizontal) {
-      onChangePosition(
-        getAlignHorizontalPosition(alignParams.horizontal, position, STORY_POSITION)
-      );
-    } else if (alignParams.vertical) {
-      onChangePosition(getAlignVerticalPosition(alignParams.vertical, position, STORY_POSITION));
-    }
-  };
-
   return (
     <>
       <SettingsBox.Group>
         <SettingsBox.Field>
-          <SettingsAlign onChange={handleAlignChange} />
+          <SettingsAlign onChange={onChangeAlign} />
         </SettingsBox.Field>
       </SettingsBox.Group>
       <SettingsBox.Group title={t('editor.position')}>

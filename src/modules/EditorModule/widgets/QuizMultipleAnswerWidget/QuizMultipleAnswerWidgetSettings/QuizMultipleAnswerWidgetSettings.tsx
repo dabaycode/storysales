@@ -13,9 +13,6 @@ import {
   SettingAlignOnChangeType,
   SettingsAlign,
   SettingsAnswers,
-  getAlignHorizontalPosition,
-  getAlignVerticalPosition,
-  STORY_POSITION,
   EmojiItemType,
   SettingsAnswersType,
   SettingsFontSelector,
@@ -40,15 +37,16 @@ interface QuizMultipleAnswerWidgetSettingsProps {
   id: string;
   params: QuizMultipleAnswerWidgetParamsType;
   position: WidgetPositionType;
+  positionLimits: WidgetPositionLimitsType;
   onChangePosition(params: WidgetPositionType): void;
   onChange(params: QuizMultipleAnswerWidgetParamsType): void;
-  positionLimits: WidgetPositionLimitsType;
+  onChangeAlign(alignParams: SettingAlignOnChangeType): void;
 }
 
 export const QuizMultipleAnswerWidgetSettings: React.FC<QuizMultipleAnswerWidgetSettingsProps> = (
   props
 ) => {
-  const { params, position, positionLimits, onChange, onChangePosition } = props;
+  const { params, position, positionLimits, onChange, onChangeAlign, onChangePosition } = props;
 
   const { type } = useParams<{
     type: GroupsType;
@@ -158,16 +156,6 @@ export const QuizMultipleAnswerWidgetSettings: React.FC<QuizMultipleAnswerWidget
     });
   };
 
-  const handleAlignChange = (alignParams: SettingAlignOnChangeType) => {
-    if (alignParams.horizontal) {
-      onChangePosition(
-        getAlignHorizontalPosition(alignParams.horizontal, position, STORY_POSITION)
-      );
-    } else if (alignParams.vertical) {
-      onChangePosition(getAlignVerticalPosition(alignParams.vertical, position, STORY_POSITION));
-    }
-  };
-
   const handleDropChangeOpen = useCallback((isOpen: boolean) => {
     setEmojiChangeOpen(isOpen);
   }, []);
@@ -210,7 +198,7 @@ export const QuizMultipleAnswerWidgetSettings: React.FC<QuizMultipleAnswerWidget
     <>
       <SettingsBox.Group>
         <SettingsBox.Field>
-          <SettingsAlign onChange={handleAlignChange} />
+          <SettingsAlign onChange={onChangeAlign} />
         </SettingsBox.Field>
       </SettingsBox.Group>
       <SettingsBox.Group title={t('editor.position')}>

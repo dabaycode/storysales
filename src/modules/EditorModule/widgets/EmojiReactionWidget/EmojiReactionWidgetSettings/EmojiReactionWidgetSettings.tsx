@@ -2,7 +2,6 @@ import React, { useEffect, useState, useCallback } from 'react';
 import block from 'bem-cn';
 import { Emoji, EmojiData } from 'emoji-mart';
 import { SettingsBox, EmojiWidget, WidgetThemes, WidgetThemesColor } from '@modules';
-import { storiesSlice } from '@features/stories/storiesSlice';
 import { useAppDispatch } from '@store';
 import {
   ControlGroup,
@@ -10,12 +9,7 @@ import {
   SettingsAlign,
   SettingsInput
 } from '@features/stories/editorSettings/components';
-import {
-  getAlignHorizontalPosition,
-  getAlignVerticalPosition,
-  GroupsType,
-  STORY_POSITION
-} from '@features';
+import { GroupsType } from '@features';
 import { useTranslation } from 'react-i18next';
 import {
   EmojiReactionWidgetParamsType,
@@ -37,10 +31,11 @@ interface Props {
   positionLimits: WidgetPositionLimitsType;
   onChange(params: EmojiReactionWidgetParamsType): void;
   onChangePosition(params: WidgetPositionType): void;
+  onChangeAlign(alignParams: SettingAlignOnChangeType): void;
 }
 
 export const EmojiReactionWidgetSettings: React.FunctionComponent<Props> = (props) => {
-  const { params, position, positionLimits, onChangePosition, onChange } = props;
+  const { params, position, positionLimits, onChangeAlign, onChangePosition, onChange } = props;
 
   const { type } = useParams<{
     type: GroupsType;
@@ -105,21 +100,11 @@ export const EmojiReactionWidgetSettings: React.FunctionComponent<Props> = (prop
     });
   };
 
-  const handleAlignChange = (alignParams: SettingAlignOnChangeType) => {
-    if (alignParams.horizontal) {
-      onChangePosition(
-        getAlignHorizontalPosition(alignParams.horizontal, position, STORY_POSITION)
-      );
-    } else if (alignParams.vertical) {
-      onChangePosition(getAlignVerticalPosition(alignParams.vertical, position, STORY_POSITION));
-    }
-  };
-
   return (
     <>
       <SettingsBox.Group>
         <SettingsBox.Field>
-          <SettingsAlign onChange={handleAlignChange} />
+          <SettingsAlign onChange={onChangeAlign} />
         </SettingsBox.Field>
       </SettingsBox.Group>
       <SettingsBox.Group title={t('editor.position')}>
