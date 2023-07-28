@@ -313,6 +313,12 @@
             "lettersType": "Letters (A,B,C...)",
             "maxScore": "Max score"
         },
+        "contextMenu": {
+            "layerUp": "Layer up",
+            "layerDown": "Layer down",
+            "delete": "Delete",
+            "duplicate": "Duplicate"
+        },
         "small": "Small",
         "large": "Large",
         "hideTitle": "Hide title",

@@ -8,6 +8,7 @@ import {
   EllipseWidgetParamsType,
   EmojiReactionWidgetParamsType,
   GiphyWidgetParamsType,
+  ImageWidgetParamsType,
   QuestionWidgetParamsType,
   QuizMultipleAnswerWidgetParamsType,
   QuizMultipleAnswerWithImageWidgetParamsType,
@@ -87,6 +88,12 @@ class StoryWidgetFactory {
     strokeColor: { type: 'color', value: '#FFFFFF' },
     strokeOpacity: 100,
     hasBorder: false
+  });
+
+  protected [WidgetsTypes.IMAGE] = (): ImageWidgetParamsType => ({
+    borderRadius: 0,
+    widgetOpacity: 100,
+    imageUrl: ''
   });
 
   protected [WidgetsTypes.EMOJI_REACTION] = (): EmojiReactionWidgetParamsType => ({
@@ -372,6 +379,11 @@ class StoryWidgetFactory {
           type: WidgetsTypes.QUIZ_RATE,
           params: this[WidgetsTypes.QUIZ_RATE]()
         };
+      case WidgetsTypes.IMAGE:
+        return {
+          type: WidgetsTypes.IMAGE,
+          params: this[WidgetsTypes.IMAGE]()
+        };
       default:
         throw new Error('Unknown widget');
     }
@@ -403,6 +415,11 @@ class StoryWidgetFactory {
         return {
           width: WIDGET_PARAMS[WidgetsTypes.SLIDER].width,
           height: WIDGET_PARAMS[WidgetsTypes.SLIDER].height
+        };
+      case WidgetsTypes.IMAGE:
+        return {
+          width: WIDGET_PARAMS[WidgetsTypes.IMAGE].width,
+          height: WIDGET_PARAMS[WidgetsTypes.IMAGE].height
         };
       case WidgetsTypes.RECTANGLE:
         return {

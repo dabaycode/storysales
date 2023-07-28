@@ -20,7 +20,8 @@ import {
   QuizOpenAnswerWidget,
   QuizRateWidget,
   GiphyWidget,
-  WidgetObjectType
+  WidgetObjectType,
+  ImageWidget
 } from '@storysdk/react';
 
 export function renderWidgetControl(
@@ -42,6 +43,8 @@ export function renderWidgetControl(
       return <SliderWidget elementsSize={elementsSize} isReadOnly params={content.params} />;
     case WidgetsTypes.QUESTION:
       return <QuestionWidget elementsSize={elementsSize} isReadOnly params={content.params} />;
+    case WidgetsTypes.IMAGE:
+      return <ImageWidget params={content.params} />;
     case WidgetsTypes.CLICK_ME:
       return <ClickMeWidget isReadOnly params={content.params} />;
     case WidgetsTypes.TALK_ABOUT:

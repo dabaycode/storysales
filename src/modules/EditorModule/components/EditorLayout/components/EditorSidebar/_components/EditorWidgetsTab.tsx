@@ -1,6 +1,6 @@
 import React from 'react';
-import { RootState, useAppDispatch } from '@store';
-import { getScalableValue, createObjectWithPosition, GroupsType } from '@features';
+import { RootState } from '@store';
+import { getScalableValue, createObjectWithPosition } from '@features';
 import { useTranslation } from 'react-i18next';
 import { useSelector } from 'react-redux';
 import { nanoid } from 'nanoid';
@@ -17,23 +17,14 @@ import {
   TalkAboutWidget,
   WidgetsTypes
 } from '@storysdk/react';
-import { useCurrentStoriesSlice } from '@features/stories/hooks';
-import { useParams } from 'react-router-dom';
 import { useStoryEditorDispatch } from '@modules';
 import { WidgetItem, WidgetList } from './WidgetList/WidgetList';
 import { WIDGET_PARAMS } from './consts';
 
 export const EditorWidgetsTab = () => {
   const { t } = useTranslation();
-  const dispatch = useAppDispatch();
-
-  const { type } = useParams<{
-    type: GroupsType;
-  }>();
 
   const recentFont = useSelector((store: RootState) => store.fonts.recentFont);
-  const currentStoriesSlice = useCurrentStoriesSlice(type);
-
   const storyEditorDispatch = useStoryEditorDispatch();
 
   return (
@@ -41,7 +32,6 @@ export const EditorWidgetsTab = () => {
       <WidgetItem
         onClick={createObjectWithPosition(
           storyEditorDispatch,
-          // currentStoriesSlice,
           WidgetsTypes.SLIDER,
           {
             x: WIDGET_PARAMS[WidgetsTypes.SLIDER].x,
@@ -75,7 +65,6 @@ export const EditorWidgetsTab = () => {
       <WidgetItem
         onClick={createObjectWithPosition(
           storyEditorDispatch,
-          // currentStoriesSlice,
           WidgetsTypes.QUESTION,
           {
             x: WIDGET_PARAMS[WidgetsTypes.QUESTION].x,
@@ -111,7 +100,6 @@ export const EditorWidgetsTab = () => {
       <WidgetItem
         onClick={createObjectWithPosition(
           storyEditorDispatch,
-          // currentStoriesSlice,
           WidgetsTypes.TALK_ABOUT,
           {
             x: WIDGET_PARAMS[WidgetsTypes.TALK_ABOUT].x,
@@ -144,7 +132,6 @@ export const EditorWidgetsTab = () => {
       <WidgetItem
         onClick={createObjectWithPosition(
           storyEditorDispatch,
-          // currentStoriesSlice,
           WidgetsTypes.EMOJI_REACTION,
           {
             width: 'auto',
@@ -190,7 +177,6 @@ export const EditorWidgetsTab = () => {
       <WidgetItem
         onClick={createObjectWithPosition(
           storyEditorDispatch,
-          // currentStoriesSlice,
           WidgetsTypes.CHOOSE_ANSWER,
           {
             x: WIDGET_PARAMS[WidgetsTypes.CHOOSE_ANSWER].x,
@@ -244,7 +230,7 @@ export const EditorWidgetsTab = () => {
         isFilled
         onClick={createObjectWithPosition(
           storyEditorDispatch,
-          // currentStoriesSlice,
+
           WidgetsTypes.QUIZ_ONE_ANSWER,
           {
             x: WIDGET_PARAMS[WidgetsTypes.QUIZ_ONE_ANSWER].x,
@@ -303,7 +289,7 @@ export const EditorWidgetsTab = () => {
         isFilled
         onClick={createObjectWithPosition(
           storyEditorDispatch,
-          // currentStoriesSlice,
+
           WidgetsTypes.QUIZ_MULTIPLE_ANSWERS,
           {
             x: WIDGET_PARAMS[WidgetsTypes.QUIZ_MULTIPLE_ANSWERS].x,
@@ -362,7 +348,7 @@ export const EditorWidgetsTab = () => {
         isFilled
         onClick={createObjectWithPosition(
           storyEditorDispatch,
-          // currentStoriesSlice,
+
           WidgetsTypes.QUIZ_MULTIPLE_ANSWER_WITH_IMAGE,
           {
             x: WIDGET_PARAMS[WidgetsTypes.QUIZ_MULTIPLE_ANSWER_WITH_IMAGE].x,
@@ -419,7 +405,7 @@ export const EditorWidgetsTab = () => {
         isFilled
         onClick={createObjectWithPosition(
           storyEditorDispatch,
-          // currentStoriesSlice,
+
           WidgetsTypes.QUIZ_OPEN_ANSWER,
           {
             x: WIDGET_PARAMS[WidgetsTypes.QUIZ_OPEN_ANSWER].x,
@@ -451,7 +437,7 @@ export const EditorWidgetsTab = () => {
         isFilled
         onClick={createObjectWithPosition(
           storyEditorDispatch,
-          // currentStoriesSlice,
+
           WidgetsTypes.QUIZ_RATE,
           {
             x: WIDGET_PARAMS[WidgetsTypes.QUIZ_RATE].x,

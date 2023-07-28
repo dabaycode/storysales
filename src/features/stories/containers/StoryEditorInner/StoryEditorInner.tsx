@@ -469,6 +469,7 @@ const StoryEditorInner: React.FC<StoryEditorProps> = ({
       {!!contextWidgets?.length && (
         <WidgetContextMenu
           isFirstLayer={contextWidgetsIdsSorted === firstWidgetsIds}
+          isLarge={isLarge}
           isLastLayer={contextWidgetsIdsSorted === lastWidgetsIds}
           scaleIndex={scale}
           selectedWidgets={contextWidgets}

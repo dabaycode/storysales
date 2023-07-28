@@ -29,7 +29,7 @@ import { nanoid } from 'nanoid';
 import { onUploadProgress } from '@features/inform/utils';
 import { useSelector } from 'react-redux';
 import StoryWidgetFactory from '@features/stories/utils/StoryWidgetFactory';
-import { ClickMeState, WidgetsTypes } from '@storysdk/react';
+import { ClickMeState, WidgetObjectType, WidgetsTypes } from '@storysdk/react';
 import { useCurrentStoriesSlice, useCurrentStoriesType } from '@features/stories/hooks';
 import { useParams } from 'react-router-dom';
 import { WidgetItem, WidgetList } from './WidgetList/WidgetList';
@@ -136,9 +136,6 @@ export const EditorSimpleTab = () => {
   };
 
   const handleLoadImage = async (contentType: 'image' | 'video', file: Blob, metadata?: any) => {
-    const widget = storyWidgetFactory.make(WidgetsTypes.RECTANGLE);
-    await dispatch(currentStoriesSlice.actions.addStoryWidget(widget));
-
     const newModalId = nanoid(6);
 
     dispatch(
@@ -150,12 +147,48 @@ export const EditorSimpleTab = () => {
       })
     );
 
+    let newWidget;
+
+    if (contentType === 'image') {
+      const widget = storyWidgetFactory.makeWithPosition(WidgetsTypes.IMAGE, {
+        x: WIDGET_PARAMS[WidgetsTypes.IMAGE].x,
+        y: WIDGET_PARAMS[WidgetsTypes.IMAGE].y,
+        width: WIDGET_PARAMS[WidgetsTypes.IMAGE].width,
+        height: WIDGET_PARAMS[WidgetsTypes.IMAGE].height,
+        realWidth: WIDGET_PARAMS[WidgetsTypes.TEXT].width,
+        realHeight: WIDGET_PARAMS[WidgetsTypes.IMAGE].height,
+        rotate: 0,
+        origin: {
+          x: WIDGET_PARAMS[WidgetsTypes.TEXT].x,
+          y: WIDGET_PARAMS[WidgetsTypes.TEXT].y,
+          width: WIDGET_PARAMS[WidgetsTypes.TEXT].width,
+          height: WIDGET_PARAMS[WidgetsTypes.IMAGE].height
+        }
+      });
+
+      newWidget = {
+        ...widget,
+        content: {
+          ...widget.content,
+          params: {
+            ...widget.content.params,
+            imageUrl: URL.createObjectURL(file)
+          }
+        }
+      } as WidgetObjectType;
+    } else {
+      newWidget = storyWidgetFactory.make(WidgetsTypes.RECTANGLE);
+    }
+
+    await dispatch(currentStoriesSlice.actions.addStoryWidget(newWidget));
+
     const params = {
-      widgetId: widget.id,
-      widgetType: widget.content.type,
+      widgetId: newWidget.id,
+      widgetType: newWidget.content.type,
       background: { type: contentType, value: file, metadata } as BackgroundBlob,
       onUploadProgress: onUploadProgress(dispatch),
-      modalProgressId: newModalId
+      modalProgressId: newModalId,
+      isImage: contentType === 'image'
     };
 
     if (type === GroupsType.TEMPLATE) {

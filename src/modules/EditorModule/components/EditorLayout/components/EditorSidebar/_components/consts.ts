@@ -51,6 +51,12 @@ export const WIDGET_PARAMS = {
     x: 90,
     y: 90
   },
+  [WidgetsTypes.IMAGE]: {
+    width: 900,
+    height: 900,
+    x: 90,
+    y: 90
+  },
   [WidgetsTypes.QUIZ_MULTIPLE_ANSWERS]: {
     width: 900,
     height: 27,

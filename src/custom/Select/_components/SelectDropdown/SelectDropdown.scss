@@ -13,4 +13,6 @@
   border-radius: 12px;
   margin-top: 14px;
   margin-left: -12px;
+
+  @include use-light-scroll;
 }
