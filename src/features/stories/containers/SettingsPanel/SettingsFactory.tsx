@@ -22,7 +22,8 @@ import {
   QuizOpenAnswerWidgetSettings,
   useStoryEditorDispatch,
   StoryEditorAction,
-  useStoryEditor
+  useStoryEditor,
+  ImageWidgetSettings
 } from '@modules';
 import { RootState } from '@store';
 import {
@@ -144,6 +145,17 @@ const renderWidget = (
           onChange={handleChangeParams}
           onChangeAlign={handleChangeWidgetAlign}
           onChangeKeepRatio={handleKeepRationChange}
+          onChangePosition={handleChangePosition}
+        />
+      );
+    case WidgetsTypes.IMAGE:
+      return (
+        <ImageWidgetSettings
+          key={id}
+          params={params}
+          position={position}
+          onChange={handleChangeParams}
+          onChangeAlign={handleChangeWidgetAlign}
           onChangePosition={handleChangePosition}
         />
       );

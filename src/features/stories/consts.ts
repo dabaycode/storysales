@@ -72,6 +72,17 @@ export const getWidgetPositionLimits = (type: WidgetsTypes): WidgetPositionLimit
         isAutoHeight: true
       };
     }
+    case WidgetsTypes.IMAGE: {
+      return {
+        minWidth: 10,
+        maxWidth: 1080,
+        minHeight: 10,
+        isResizableX: true,
+        isResizableY: false,
+        isRotatable: true,
+        isAutoHeight: true
+      };
+    }
     case WidgetsTypes.SWIPE_UP: {
       return {
         minWidth: getScalableValue(100),
@@ -259,6 +270,10 @@ export const WidgetInitSize = {
     height: 'auto'
   },
   [WidgetsTypes.QUIZ_OPEN_ANSWER]: {
+    width: 196,
+    height: 'auto'
+  },
+  [WidgetsTypes.IMAGE]: {
     width: 196,
     height: 'auto'
   }

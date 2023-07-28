@@ -445,7 +445,7 @@ export const storiesSlice = createSlice({
         action.payload.currentLocale
       ] = {
         ...state.stories[action.payload.layersGroupId].layers[action.payload.id].storyData[
-          action.payload.currentLocale
+        action.payload.currentLocale
         ],
         start_time: action.payload.time.startTime,
         end_time: action.payload.time.endTime
@@ -963,6 +963,7 @@ export const fetchUpdateStoryWidgetBackground = createAsyncThunk(
       background: BackgroundBlob;
       modalProgressId?: string;
       onUploadProgress?: (value: number, modalProgressId?: string) => void;
+      isImage?: boolean;
     },
     { dispatch }
   ) => {
@@ -978,17 +979,28 @@ export const fetchUpdateStoryWidgetBackground = createAsyncThunk(
 
     if (storageData && storageData.data && !storageData.data.error) {
       if (storageData && storageData.data) {
+        let updateParams;
+
+        if (params.isImage) {
+          updateParams = {
+            imageUrl: storageData.data.data.file_url,
+            fileId: storageData.data.data.id
+          };
+        } else {
+          updateParams = {
+            fillColor: {
+              type: params.background.type,
+              value: storageData.data.data.file_url,
+              fileId: storageData.data.data.id,
+              metadata: params.background.metadata
+            }
+          };
+        }
+
         dispatch(
           storiesSlice.actions.updateStoryWidgetContentParams({
             widgetId: params.widgetId,
-            params: {
-              fillColor: {
-                type: params.background.type,
-                value: storageData.data.data.file_url,
-                fileId: storageData.data.data.id,
-                metadata: params.background.metadata
-              }
-            },
+            params: updateParams,
             needToSaveImage: WidgetsToImage.includes(params.widgetType)
           })
         );
@@ -1054,17 +1066,21 @@ export const fetchRemoveStory = createAsyncThunk(
         API.storage.remove({ fileId: params.story.background.fileId });
       }
 
-      if (params.story.widgets.length) {
-        params.story.widgets.forEach((widget) => {
+      params.story.widgets?.forEach((widget) => {
+        // @ts-ignore
+        if (widget.content.params.fillColor && widget.content.params.fillColor.fileId) {
+          API.storage.remove({
+            // @ts-ignore
+            fileId: widget.content.params.fillColor.fileId
+          });
           // @ts-ignore
-          if (widget.content.params.fillColor && widget.content.params.fillColor.fileId) {
-            API.storage.remove({
-              // @ts-ignore
-              fileId: widget.content.params.fillColor.fileId
-            });
-          }
-        });
-      }
+        } else if (widget.content.params.imageUrl && widget.content.params.fileId) {
+          API.storage.remove({
+            // @ts-ignore
+            fileId: widget.content.params.fileId
+          });
+        }
+      });
     }
 
     if (data === 'ok' && !error) {
@@ -1136,6 +1152,12 @@ export const fetchRemoveLayersGroup = createAsyncThunk(
               API.storage.remove({
                 // @ts-ignore
                 fileId: widget.content.params.fillColor.fileId
+              });
+              // @ts-ignore
+            } else if (widget.content.params.imageUrl && widget.content.params.fileId) {
+              API.storage.remove({
+                // @ts-ignore
+                fileId: widget.content.params.fileId
               });
             }
           });

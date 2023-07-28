@@ -1,12 +1,12 @@
 import React, { useEffect, useRef, useState } from 'react';
 import block from 'bem-cn';
 import { GroupPositionType } from '@features/stories/types';
-import { STORY_HEIGHT, STORY_WIDTH } from '@features/consts';
+import { STORY_HEIGHT, STORY_HEIGHT_LARGE, STORY_WIDTH } from '@features/consts';
 import { getReducedValue, getScalableValue, makeNewWidgetFromExist } from '@features/stories/utils';
-import './WidgetContextMenu.scss';
-import { useDispatch } from 'react-redux';
 import { WidgetObjectType } from '@storysdk/react';
 import { StoryEditorAction, useStoryEditorDispatch } from '@modules';
+import './WidgetContextMenu.scss';
+import { useTranslation } from 'react-i18next';
 
 const b = block('WidgetContextMenu');
 
@@ -16,6 +16,7 @@ interface WidgetContextMenuProps {
   selectedWidgets: WidgetObjectType[];
   isFirstLayer: boolean;
   isLastLayer: boolean;
+  isLarge?: boolean;
   onClose?(): void;
   onRender?(element: HTMLDivElement): void;
   onLayerDown(widgetIds: string[]): void;
@@ -44,6 +45,7 @@ export const WidgetContextMenu: React.FC<WidgetContextMenuProps> = ({
   selectedWidgets,
   isFirstLayer,
   isLastLayer,
+  isLarge,
   onLayerDown,
   onLayerUp,
   onClose,
@@ -52,14 +54,15 @@ export const WidgetContextMenu: React.FC<WidgetContextMenuProps> = ({
   const ref = useRef<HTMLDivElement>(null);
   const [position, setPosition] = useState<PositionType | null>(null);
 
+  const { t } = useTranslation();
+
   const storyEditorDispatch = useStoryEditorDispatch();
+  const storyHeight = isLarge ? STORY_HEIGHT_LARGE : STORY_HEIGHT;
 
   const layerPosition =
     selectedWidgets.length === 1
       ? convertWidgetPosition(selectedWidgets[0].position)
       : widgetGroupPosition;
-
-  const dispatch = useDispatch();
 
   const handleLayerUp = (e: any) => {
     e.preventDefault();
@@ -133,7 +136,7 @@ export const WidgetContextMenu: React.FC<WidgetContextMenuProps> = ({
       newPosition.bottom = 'auto';
     } else if (
       layerPosition.y + layerPosition.height + getReducedValue(menuHeight, scaleIndex) >
-      STORY_HEIGHT
+      storyHeight
     ) {
       newPosition.top = 'auto';
       newPosition.bottom = MENU_MARGIN;
@@ -146,7 +149,7 @@ export const WidgetContextMenu: React.FC<WidgetContextMenuProps> = ({
     }
 
     setPosition(newPosition);
-  }, [selectedWidgets, scaleIndex]);
+  }, [selectedWidgets, storyHeight, scaleIndex]);
 
   useEffect(() => {
     if (ref.current && onRender) {
@@ -164,16 +167,16 @@ export const WidgetContextMenu: React.FC<WidgetContextMenuProps> = ({
       }}
     >
       <button className={b('item')} disabled={isLastLayer} onClick={handleLayerUp}>
-        Layer Up
+        {t('editor.contextMenu.layerUp')}
       </button>
       <button className={b('item')} disabled={isFirstLayer} onClick={handleLayerDown}>
-        Layer Down
+        {t('editor.contextMenu.layerDown')}
       </button>
       <button className={b('item')} onClick={handleDublicate}>
-        Duplicate
+        {t('editor.contextMenu.duplicate')}
       </button>
       <button className={b('item')} onClick={handleDelete}>
-        Delete
+        {t('editor.contextMenu.delete')}
       </button>
     </div>
   );
