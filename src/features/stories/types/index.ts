@@ -156,6 +156,10 @@ export type EmojiItemType = {
   unicode: string;
 };
 
+export interface EditorWidgetType extends WidgetObjectType {
+  editorPosition: WidgetObjectType['position'];
+}
+
 export interface LayerWidgetObjectType extends WidgetObjectType {
   storyId: string;
   layersGroupId: string;

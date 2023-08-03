@@ -27,7 +27,6 @@ import {
   checkIsNotInput,
   getReducedValue,
   GroupsType,
-  LARGE_DEFAULT_WINDOW_HEIGHT,
   STORY_HEIGHT,
   StoryEditorPreview,
   Templates
@@ -181,9 +180,7 @@ export const EditorStories: React.FC<EditorStoriesProps> = () => {
     CARD_WIDTH_INIT
   );
 
-  const cardScale = useCardScale(
-    storiesSize === StorySize.LARGE ? LARGE_DEFAULT_WINDOW_HEIGHT : undefined
-  );
+  const cardScale = useCardScale();
 
   const cardScaleMemo = useMemo(() => cardScale, [cardScale]);
   const cardTopMemo = useMemo(() => cardTop, [cardTop]);

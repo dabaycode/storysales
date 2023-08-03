@@ -6,10 +6,15 @@ export const MAX_GROUP_AVATAR_SIZE_KB = MAX_GROUP_AVATAR_SIZE_MB * KB_IN_MB;
 export const MAX_ANSWER_IMAGE_SIZE_MB = 2;
 export const MAX_ANSWER_IMAGE_SIZE_KB = MAX_ANSWER_IMAGE_SIZE_MB * KB_IN_MB;
 export const MAX_FILE_SIZE_KB = MAX_FILE_SIZE_MB * KB_IN_MB;
-export const SCALE_INDEX = 2.76;
-export const STORY_WIDTH = 1080;
-export const STORY_HEIGHT = 1920;
-export const STORY_HEIGHT_LARGE = 2338;
+export const SCALE_INDEX = 1;
+export const STORY_WIDTH = 360;
+export const STORY_HEIGHT = 640;
+export const STORY_HEIGHT_LARGE = 780;
+
+// export const SCALE_INDEX = 2.76;
+// export const STORY_WIDTH = 1080;
+// export const STORY_HEIGHT = 1920;
+// export const STORY_HEIGHT_LARGE = 2338;
 export const STORY_CENTER = {
   x: STORY_WIDTH / 2,
   y: STORY_HEIGHT / 2

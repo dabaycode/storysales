@@ -1,12 +1,12 @@
 import React, { useState, useEffect, memo } from 'react';
 import block from 'bem-cn';
-import './StoryPreview.scss';
-import { LARGE_DEFAULT_WINDOW_HEIGHT, Story } from '@features';
+import { Story } from '@features';
 import { renderBackgroundStyles } from '@modules/EditorModule/utils';
 import { StoryVideoBackground } from '@features/stories/components';
 import { getWidgetPositionLimits } from '@features/stories/consts';
 import { useCardScale } from '@hooks';
 import { renderWidgetControl } from '../../utils';
+import './StoryPreview.scss';
 
 const b = block('StoryPreview');
 
@@ -28,7 +28,7 @@ export const StoryPreview: React.FC<StoryPreviewProps> = memo((props) => {
     }
   }, [story.background.type]);
 
-  const scale = useCardScale(isLarge ? LARGE_DEFAULT_WINDOW_HEIGHT : undefined);
+  const scale = useCardScale();
 
   return (
     <div

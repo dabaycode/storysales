@@ -18,7 +18,6 @@ import {
 import { RootState } from '@store';
 import { nanoid } from 'nanoid';
 import { WidgetObjectType, WidgetsTypes } from '@storysdk/react';
-import { template } from 'lodash';
 import { asyncForEach, getStoriesByLayers, getStoriesFlattenedArr } from '@utils';
 import i18n from '../../i18n/i18n';
 import {

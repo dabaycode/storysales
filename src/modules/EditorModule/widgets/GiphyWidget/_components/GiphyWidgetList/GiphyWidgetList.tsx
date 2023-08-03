@@ -2,30 +2,20 @@ import React from 'react';
 import block from 'bem-cn';
 import { Grid, SearchBar, SearchContextManager, SearchContext } from '@giphy/react-components';
 import { IGif } from '@giphy/js-types';
-import './GiphyWidgetList.scss';
-import { useAppDispatch } from '@store';
-import { DEFAULT_WIDGET_PARAMS, GroupsType, getScalableValue, storiesSlice } from '@features';
+import { DEFAULT_WIDGET_PARAMS, getScalableValue } from '@features';
 import { nanoid } from 'nanoid';
 import { useTranslation } from 'react-i18next';
 import { getWidgetPositionLimits } from '@features/stories/consts';
 import { WidgetsTypes } from '@storysdk/react';
-import { useParams } from 'react-router-dom';
-import { useCurrentStoriesSlice } from '@features/stories/hooks';
 import { StoryEditorAction, useStoryEditorDispatch } from '@modules';
+import './GiphyWidgetList.scss';
 
 const b = block('GiphyWidgetList');
 
 const GiphyWidgetListComponent: React.FC = () => {
-  const dispatch = useAppDispatch();
   const { fetchGifs, searchKey } = React.useContext(SearchContext);
 
-  const { type } = useParams<{
-    type: GroupsType;
-  }>();
-
   const { t } = useTranslation();
-
-  const currentStoriesSlice = useCurrentStoriesSlice(type);
   const storyEditorDispatch = useStoryEditorDispatch();
 
   const handleGifClick = (gif: IGif) => {
