@@ -21,11 +21,11 @@ import {
   TalkAboutWidgetParamsType,
   TextWidgetParamsType,
   TimerWidgetParamsType,
-  WidgetObjectType,
   WidgetsTypes
 } from '@storysdk/react';
 import i18n from '../../../i18n/i18n';
-import { getScalableValue } from './calculateWidgetsValues';
+import { EditorWidgetObjectType } from '../types';
+import { getIncreasedValuePosition, getScalableValue } from './calculateWidgetsValues';
 
 class StoryWidgetFactory {
   protected [WidgetsTypes.CHOOSE_ANSWER] = (): ChooseAnswerWidgetParamsType => ({
@@ -316,7 +316,7 @@ class StoryWidgetFactory {
     type: WidgetsTypes,
     font?: string,
     nextStoryId?: string
-  ): WidgetObjectType['content'] {
+  ): EditorWidgetObjectType['content'] {
     switch (type) {
       case WidgetsTypes.TIMER:
         return { type: WidgetsTypes.TIMER, params: this[WidgetsTypes.TIMER]() };
@@ -464,7 +464,7 @@ class StoryWidgetFactory {
     }
   }
 
-  public make(type: WidgetsTypes, content?: any): WidgetObjectType {
+  public make(type: WidgetsTypes, content?: any): EditorWidgetObjectType {
     const widgetSize = StoryWidgetFactory.getDefaultSize(type);
 
     return this.makeWithPosition(
@@ -491,14 +491,15 @@ class StoryWidgetFactory {
 
   public makeWithPosition(
     type: WidgetsTypes,
-    position: WidgetObjectType['position'],
+    position: EditorWidgetObjectType['position'],
     font?: string,
     content?: any,
     nextStoryId?: string
-  ): WidgetObjectType {
+  ): EditorWidgetObjectType {
     return {
       id: `W${nanoid()}`,
-      position,
+      position: getIncreasedValuePosition(position) as EditorWidgetObjectType['position'],
+      editorPosition: position,
       positionLimits: getWidgetPositionLimits(type),
       content: content ?? this.getDefaultParams(type, font, nextStoryId)
     };

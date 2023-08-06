@@ -1,7 +1,7 @@
-import { getReducedValue } from '@features';
-import { WidgetObjectType, WidgetsTypes } from '@storysdk/react';
+import { EditorWidgetObjectType, getReducedValue } from '@features';
+import { WidgetsTypes } from '@storysdk/react';
 
-export const makeWidgetsUsual = (widgets: WidgetObjectType[]) =>
+export const makeWidgetsUsual = (widgets: EditorWidgetObjectType[]) =>
   widgets.map((widget) => {
     switch (widget.content.type) {
       case WidgetsTypes.SWIPE_UP:

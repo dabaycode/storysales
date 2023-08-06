@@ -1,22 +1,21 @@
 import React, { RefObject, memo } from 'react';
 import block from 'bem-cn';
-import { WidgetObjectType } from '@storysdk/react';
+import { EditorWidgetObjectType } from '@features/stories/types';
 import StoryObjectComponent from '../WidgetFactory/WidgetFactory';
-
 import './StoryEditorPreviewInner.scss';
 
 const b = block('StoryEditorPreviewInner');
 
 interface StoryEditorPreviewProps {
-  widgets: WidgetObjectType[];
+  widgets: EditorWidgetObjectType[];
   selectedWidgetIds?: string[];
   scale: number;
   isLarge?: boolean;
-  hoveredWidget?: WidgetObjectType;
+  hoveredWidget?: EditorWidgetObjectType;
   editorRef: RefObject<HTMLDivElement>;
   isAltPressed?: boolean;
   isBorderVisible?: boolean;
-  handleWidgetChange?(payload: WidgetObjectType, isFirst?: boolean): void;
+  handleWidgetChange?(payload: EditorWidgetObjectType, isFirst?: boolean): void;
   handleOpenContextMenu?(e: React.MouseEvent<HTMLDivElement, MouseEvent>): void;
   handleMouseDown?(e: React.MouseEvent<HTMLDivElement, MouseEvent>): void;
   handleMouseUp?(e: React.MouseEvent<HTMLDivElement, MouseEvent>): void;

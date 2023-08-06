@@ -1,7 +1,7 @@
 import React, { memo, useEffect, useState } from 'react';
 import block from 'bem-cn';
 import { SCALE_INDEX, STORY_HEIGHT, STORY_HEIGHT_LARGE, STORY_WIDTH } from '@features/consts';
-import { BondsType, checkIsInRange, GroupPositionType } from '@features';
+import { BondsType, checkIsInRange, EditorWidgetObjectType, GroupPositionType } from '@features';
 import Moveable, {
   OnChangeTargets,
   OnClickGroup,
@@ -17,9 +17,9 @@ import Moveable, {
   OnRotateStart,
   OnSnap
 } from 'react-moveable';
-import { WidgetObjectType, WidgetPositionLimitsType } from '@storysdk/react';
-import './StoryEditorMoveable.scss';
+import { WidgetPositionLimitsType } from '@storysdk/react';
 import { StoryEditorAction, useStoryEditorDispatch } from '@modules';
+import './StoryEditorMoveable.scss';
 
 const b = block('StoryEditorMoveable');
 interface StoryEditorMoveableProps {
@@ -35,13 +35,16 @@ interface StoryEditorMoveableProps {
   positionLimits?: WidgetPositionLimitsType;
   onBoundsChange?(payload: BondsType): void;
   onSnap?(e: OnSnap): void;
-  onChangeWidgetPosition(widgetId: string, payload: Partial<WidgetObjectType['position']>): void;
+  onChangeWidgetPosition(
+    widgetId: string,
+    payload: Partial<EditorWidgetObjectType['editorPosition']>
+  ): void;
   onChangeGroup(payload: GroupPositionType): void;
   onMove(isMoving: boolean): void;
 }
 
 const RENDER_DIRECTIONS_ALL = ['nw', 'n', 'ne', 'w', 'e', 'sw', 's', 'se'];
-const CENTER_AREA_GAP = 50;
+const CENTER_AREA_GAP = 20;
 
 export const StoryEditorMoveable: React.FC<StoryEditorMoveableProps> = memo((props) => {
   const {

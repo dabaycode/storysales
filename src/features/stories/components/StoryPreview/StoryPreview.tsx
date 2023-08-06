@@ -50,18 +50,18 @@ export const StoryPreview: React.FC<StoryPreviewProps> = memo((props) => {
             className={b('widget')}
             key={widget.id}
             style={{
-              width: positionLimits.isAutoWidth ? 'auto' : widget.position.width,
-              height: positionLimits.isAutoHeight ? 'auto' : widget.position.height,
-              left: widget.position.x,
-              top: widget.position.y,
-              transform: `rotate(${widget.position.rotate}deg)`
+              width: positionLimits.isAutoWidth ? 'auto' : widget.editorPosition.width,
+              height: positionLimits.isAutoHeight ? 'auto' : widget.editorPosition.height,
+              left: widget.editorPosition.x,
+              top: widget.editorPosition.y,
+              transform: `rotate(${widget.editorPosition.rotate}deg)`
             }}
           >
             {renderWidgetControl(
               widget.content,
-              widget.position,
+              widget.editorPosition,
               positionLimits,
-              widget.elementsSize
+              widget.editorElementsSize
             )}
           </div>
         );

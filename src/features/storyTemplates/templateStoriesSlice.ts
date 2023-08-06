@@ -10,7 +10,7 @@ import {
 import { BackgroundType } from '@modules';
 import { RootState } from '@store';
 import { nanoid } from 'nanoid';
-import { WidgetObjectType, WidgetsTypes } from '@storysdk/react';
+import { WidgetsTypes } from '@storysdk/react';
 import { asyncForEach, getStoriesByLayers, getStoriesFlattenedArr } from '@utils';
 import i18n from '../../i18n/i18n';
 import { WidgetsToImage } from '../stories/consts';
@@ -27,7 +27,8 @@ import {
   StoryLayers,
   LayerData,
   ScheduleTimeType,
-  StoryLayer
+  StoryLayer,
+  EditorWidgetObjectType
 } from '../stories/types';
 import { Templates, TemplateStoriesState } from './types';
 
@@ -551,7 +552,7 @@ export const templateStoriesSlice = createSlice({
         ].layers[selectedStoryId].widgets.concat(newWidgets);
       }
     },
-    addStoryWidget(state, action: PayloadAction<WidgetObjectType>) {
+    addStoryWidget(state, action: PayloadAction<EditorWidgetObjectType>) {
       const selectedLayersGroupId = state.editor.selectedLayersGroupId;
       const selectedStoryId = selectedLayersGroupId
         ? state.stories[selectedLayersGroupId].activeLayerId
@@ -574,7 +575,7 @@ export const templateStoriesSlice = createSlice({
         ];
       }
     },
-    addStoryWidgets(state, action: PayloadAction<WidgetObjectType[]>) {
+    addStoryWidgets(state, action: PayloadAction<EditorWidgetObjectType[]>) {
       const selectedLayersGroupId = state.editor.selectedLayersGroupId;
       const selectedStoryId = selectedLayersGroupId
         ? state.stories[selectedLayersGroupId].activeLayerId
@@ -615,7 +616,7 @@ export const templateStoriesSlice = createSlice({
         }
       ];
     },
-    updateStoryWidgets(state, action: PayloadAction<WidgetObjectType[]>) {
+    updateStoryWidgets(state, action: PayloadAction<EditorWidgetObjectType[]>) {
       const selectedLayersGroupId = state.editor.selectedLayersGroupId;
       const selectedStoryId = selectedLayersGroupId
         ? state.stories[selectedLayersGroupId].activeLayerId
@@ -629,7 +630,7 @@ export const templateStoriesSlice = createSlice({
       state,
       action: PayloadAction<{
         widgetId: string;
-        widget: WidgetObjectType;
+        widget: EditorWidgetObjectType;
         needToSaveImage?: boolean;
         storyId?: string;
         layersGroupId?: string;
@@ -671,7 +672,7 @@ export const templateStoriesSlice = createSlice({
               locale
             ].widgets = state.stories[selectedLayersGroupId].layers[selectedStoryId].storyData[
               locale
-            ].widgets.map((widget: WidgetObjectType) => {
+            ].widgets.map((widget: EditorWidgetObjectType) => {
               if (widget.id === action.payload.widgetId) {
                 return {
                   ...widget,

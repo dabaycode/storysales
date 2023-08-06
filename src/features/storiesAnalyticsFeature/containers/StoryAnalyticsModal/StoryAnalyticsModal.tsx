@@ -7,8 +7,13 @@ import { Swiper, SwiperSlide } from 'swiper/react';
 import SwiperCore, { Navigation } from 'swiper';
 import { WidgetInitSize } from '@features/stories/consts';
 import { useTranslation } from 'react-i18next';
-import { WidgetObjectType, WidgetsTypes } from '@storysdk/react';
-import { OutputAnswerItemType, STAT_WIDGETS_TYPES, WIDGETS_WITH_BACKGROUND } from '@features';
+import { WidgetsTypes } from '@storysdk/react';
+import {
+  EditorWidgetObjectType,
+  OutputAnswerItemType,
+  STAT_WIDGETS_TYPES,
+  WIDGETS_WITH_BACKGROUND
+} from '@features';
 import { getAnswer, isShowPercent } from '@features/storiesAnalyticsFeature/utils';
 import { IconSliderArrow } from '@components';
 import { FreshModal } from '@components/_fresh';
@@ -34,7 +39,7 @@ export const StoryAnalyticsModal: React.FC<StoryAnalyticsModalProps> = (props) =
   const navigationPrevRef = useRef(null);
   const navigationNextRef = useRef(null);
 
-  const [widgets, setWidgets] = useState<WidgetObjectType[]>([]);
+  const [widgets, setWidgets] = useState<EditorWidgetObjectType[]>([]);
   const [activeWidget, setAciveWidget] = useState<any>(null);
 
   const { t } = useTranslation();

@@ -29,14 +29,17 @@ export const convertStoryFromRaw = (
     background = storyInitParams.background;
   }
 
+  const adaptedWidgets = [...widgets].map((widget) => ({
+    ...widget,
+    id: widget.id ?? `W${nanoid()}`,
+    editorPosition: widget.editorPosition ?? widget.position
+  }));
+
   return {
     id: raw.id,
     createdAt: raw.created_at,
     statistic: storyStatisticDataAdapter(raw.statistic),
-    widgets: [...widgets].map((widget) => ({
-      ...widget,
-      id: widget.id ?? `W${nanoid()}`
-    })),
+    widgets: adaptedWidgets,
     background,
     type,
     position: raw.position,

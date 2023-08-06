@@ -126,7 +126,7 @@ export interface Story {
   storyData?: any;
   layerData: LayerData;
   type: 'new' | 'exist';
-  widgets: WidgetObjectType[];
+  widgets: EditorWidgetObjectType[];
   background: BackgroundType;
   position: number;
   statistic?: StoryStatistic;
@@ -156,15 +156,6 @@ export type EmojiItemType = {
   unicode: string;
 };
 
-export interface EditorWidgetType extends WidgetObjectType {
-  editorPosition: WidgetObjectType['position'];
-}
-
-export interface LayerWidgetObjectType extends WidgetObjectType {
-  storyId: string;
-  layersGroupId: string;
-}
-
 export type WidgetElemetsSizes = {
   widget?: {
     width: number;
@@ -183,6 +174,16 @@ export type WidgetElemetsSizes = {
     };
   };
 };
+
+export interface EditorWidgetObjectType extends WidgetObjectType {
+  editorPosition: WidgetObjectType['position'];
+  editorElementsSize?: WidgetObjectType['elementsSize'];
+}
+
+export interface LayerWidgetObjectType extends EditorWidgetObjectType {
+  storyId: string;
+  layersGroupId: string;
+}
 
 export type ScheduleTimeType = {
   startTime: string;

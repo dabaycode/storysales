@@ -1,13 +1,13 @@
 import React, { useEffect, useState } from 'react';
 import block from 'bem-cn';
 import {
+  EditorWidgetObjectType,
   STAT_WIDGETS_TYPES,
   Story,
   StoryAnalyticsGeneral,
   WidgetAnalyticsAnswers,
   fetchAnalyticsStoryById
 } from '@features';
-import { WidgetObjectType } from '@storysdk/react';
 import { useParams } from 'react-router-dom';
 import { RootState, useAppDispatch } from '@store';
 import { t } from 'i18next';
@@ -34,7 +34,7 @@ export const StoryAnalyticsCard: React.FC<StoryAnalyticsCardProps> = ({
   isLoading,
   onOpenModal
 }) => {
-  const [widgets, setWidgets] = useState<WidgetObjectType[]>([]);
+  const [widgets, setWidgets] = useState<EditorWidgetObjectType[]>([]);
   const { appId, groupId } = useParams<{ appId: string; groupId?: string }>();
   const [widgetsCount, setWidgetsCount] = useState<WidgetsCountType>({});
   const [widgetNumbers, setWidgetNumbers] = useState<WidgetsCountType>({});
