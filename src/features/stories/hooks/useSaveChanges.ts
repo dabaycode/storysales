@@ -1,10 +1,12 @@
 import { useEffect } from 'react';
 import { useAppDispatch } from '@store';
 import { GroupsType } from '@features/groups';
+import { REDUCE_INDEX } from '@features/consts';
 import { useDebounce } from '@hooks';
 import { ChangedObjectsType, SaveStatus, StoryLayers, WidgetElemetsSizes } from '../types';
 import { WidgetsToImage } from '../consts';
 import { fetchSaveStory, fetchSaveWidgetImage } from '../storiesSlice';
+import { getScalableValue } from '../utils';
 import { useCurrentStoriesSlice } from './useCurrentStoriesSlice';
 
 export const useSaveChanges = (
@@ -20,6 +22,8 @@ export const useSaveChanges = (
   const currentStoriesSlice = useCurrentStoriesSlice(
     templateId ? GroupsType.TEMPLATE : GroupsType.GROUP
   );
+
+  const getValue = (value: number) => getScalableValue(value, REDUCE_INDEX);
 
   useEffect(() => {
     const notSavedStoryObjects = changedObjectsDebounced
@@ -75,13 +79,13 @@ export const useSaveChanges = (
 
                 sizes = {
                   widget: {
-                    width: widgetElement.clientWidth,
-                    height: widgetElement.clientHeight
+                    width: getValue(widgetElement.clientWidth),
+                    height: getValue(widgetElement.clientHeight)
                   },
                   title: {
-                    width: title ? title.clientWidth : 0,
-                    height: title ? title.clientHeight : 0,
-                    fontSize: title ? parseInt(title.style.fontSize, 10) : 0
+                    width: title ? getValue(title.clientWidth) : 0,
+                    height: title ? getValue(title.clientHeight) : 0,
+                    fontSize: title ? getValue(parseInt(title.style.fontSize, 10)) : 0
                   }
                 };
 
@@ -93,9 +97,9 @@ export const useSaveChanges = (
                   sizes.answers = sizes.answers || {};
 
                   sizes.answers[answerId] = {
-                    width: answer.clientWidth,
-                    height: answer.clientHeight,
-                    fontSize: parseInt(answer.style.fontSize, 10)
+                    width: getValue(answer.clientWidth),
+                    height: getValue(answer.clientHeight),
+                    fontSize: getValue(parseInt(answer.style.fontSize, 10))
                   };
                 });
               }

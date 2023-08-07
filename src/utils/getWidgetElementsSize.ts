@@ -1,9 +1,14 @@
-import { WidgetObjectType, WidgetsTypes } from '@storysdk/react';
+import { WidgetsTypes } from '@storysdk/react';
 import { calculateElementSize, calculateElementSizeByHeight } from '@modules';
 import { WidgetElementsSizes } from '@features/stories/utils';
+import { EditorWidgetObjectType } from '@features';
 import { WidgetSizeType } from '@hooks';
 
-export const calulateValues = (obj: any, widget: WidgetObjectType, widgetSize: WidgetSizeType) => {
+export const calulateValues = (
+  obj: any,
+  widget: EditorWidgetObjectType,
+  widgetSize: WidgetSizeType
+) => {
   for (const k in obj) {
     if (typeof obj[k] == 'object' && obj[k] !== null) {
       calulateValues(obj[k], widget, widgetSize);

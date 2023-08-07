@@ -1,6 +1,11 @@
 import React, { useMemo } from 'react';
-import { ShapeWidgetParamsType, SettingsBox, ColorPicker, DropIcon, ThicknessIcon } from '@modules';
-import { fetchUpdateTemplateStoryWidgetBackground, GroupsType } from '@features';
+import { SettingsBox, ColorPicker, DropIcon, ThicknessIcon } from '@modules';
+import {
+  fetchUpdateTemplateStoryWidgetBackground,
+  getScalableValue,
+  GroupsType,
+  REDUCE_INDEX
+} from '@features';
 import {
   ControlGroup,
   SettingAlignOnChangeType,
@@ -16,17 +21,22 @@ import { fetchUpdateStoryWidgetBackground } from '@features/stories/storiesSlice
 import { BackgroundBlob } from '@features/stories/types';
 import { nanoid } from 'nanoid';
 import { useTranslation } from 'react-i18next';
-import { BackgroundType, WidgetPositionType, WidgetsTypes } from '@storysdk/react';
+import {
+  BackgroundType,
+  EllipseWidgetParamsType,
+  WidgetPositionType,
+  WidgetsTypes
+} from '@storysdk/react';
 import { useParams } from 'react-router-dom';
 import { Icon } from '@components';
 
 type Props = {
   id: string;
   keepRatio: boolean;
-  onChange(params: ShapeWidgetParamsType): void;
+  onChange(params: EllipseWidgetParamsType): void;
   onChangePosition(params: WidgetPositionType, stopSave?: boolean): void;
   position: WidgetPositionType;
-  params: ShapeWidgetParamsType;
+  params: EllipseWidgetParamsType;
   onChangeKeepRatio(isKeeping: boolean): void;
   onChangeAlign(alignParams: SettingAlignOnChangeType): void;
 };
@@ -85,11 +95,22 @@ export const EllipseWidgetSettings: React.FC<Props> = (props) => {
     }
   };
 
-  const handleChange = (field: string) => (value: any) => {
-    onChange({
-      ...params,
-      [field]: value
-    });
+  const handleChange = (field: string, isIncreased?: boolean) => (value: any) => {
+    let newParams = JSON.parse(JSON.stringify(params));
+
+    newParams = {
+      ...newParams,
+      [field]: isIncreased ? getScalableValue(value, REDUCE_INDEX) : value
+    };
+
+    if (isIncreased) {
+      if (!newParams.editor) {
+        newParams.editor = {};
+      }
+      newParams.editor[field] = value;
+    }
+
+    onChange(newParams);
   };
 
   const handleChangePosition = (field: string) => (value: any) => {
@@ -236,8 +257,8 @@ export const EllipseWidgetSettings: React.FC<Props> = (props) => {
             icon={<ThicknessIcon />}
             postfix="px"
             type="number"
-            value={params.strokeThickness}
-            onChange={handleChange('strokeThickness')}
+            value={params.editor?.strokeThickness ?? params.strokeThickness}
+            onChange={handleChange('strokeThickness', true)}
           />
         </SettingsBox.Field>
       </SettingsBox.SwitchableGroup>

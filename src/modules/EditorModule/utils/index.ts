@@ -5,12 +5,7 @@ import { getScalableValue } from '@features';
 import React from 'react';
 import parseColor from 'parse-color';
 import { GoogleFont } from '@features/stories/editorSettings/components/SettingsFontSelector/SettingsFontSelector';
-import {
-  BackgroundType,
-  BorderType,
-  WidgetPositionLimitsType,
-  WidgetPositionType
-} from '@storysdk/react';
+import { BackgroundType, BorderType, WidgetPositionLimitsType } from '@storysdk/react';
 import _ from 'lodash';
 
 export * from './getHtmlWidgetLayout';
@@ -71,9 +66,8 @@ export const getChangedOpacityColor = (color: string, opacity: number) => {
 
   const parsedColor = parseColor(color);
 
-  const newColor = `rgba(${parsedColor.rgba[0]}, ${parsedColor.rgba[1]}, ${parsedColor.rgba[2]}, ${
-    opacity / 100 > 1 ? 1 : opacity / 100
-  })`;
+  const newColor = `rgba(${parsedColor.rgba[0]}, ${parsedColor.rgba[1]}, ${parsedColor.rgba[2]}, ${opacity / 100 > 1 ? 1 : opacity / 100
+    })`;
 
   const hex = rgb2hex(newColor);
 

@@ -1,5 +1,9 @@
-import { GroupPositionType, Story } from '@features';
-import { WidgetObjectType } from '@storysdk/react';
+import {
+  EditorWidgetObjectType,
+  GroupPositionType,
+  Story,
+  getIncreasedValuePosition
+} from '@features';
 import React, { createContext, useContext, useReducer } from 'react';
 
 type StoryStateType = Story & {
@@ -73,11 +77,15 @@ const storyEditorReducer = (state: StoryEditorStateType, action: StoryActionType
         ...state,
         story: {
           ...state.story,
-          widgets: state.story?.widgets.map((widget: WidgetObjectType) => {
+          widgets: state.story?.widgets.map((widget: EditorWidgetObjectType) => {
             if (widget.id === action.payload.widget.id) {
               return {
                 ...widget,
-                ...action.payload.widget
+                ...action.payload.widget,
+                position: {
+                  ...widget.position,
+                  ...getIncreasedValuePosition(action.payload.widget.editorPosition)
+                }
               };
             }
 
@@ -140,7 +148,7 @@ const storyEditorReducer = (state: StoryEditorStateType, action: StoryActionType
         ...state,
         story: {
           ...state.story,
-          widgets: state.story?.widgets.map((widget: WidgetObjectType) => {
+          widgets: state.story?.widgets.map((widget: EditorWidgetObjectType) => {
             if (widget.id === action.payload.id) {
               return {
                 ...widget,
@@ -165,11 +173,12 @@ const storyEditorReducer = (state: StoryEditorStateType, action: StoryActionType
         ...state,
         story: {
           ...state.story,
-          widgets: state.story?.widgets.map((widget: WidgetObjectType) => {
+          widgets: state.story?.widgets.map((widget: EditorWidgetObjectType) => {
             if (widget.id === action.payload.id) {
               return {
                 ...widget,
-                position: action.payload.position
+                position: getIncreasedValuePosition(action.payload.position),
+                editorPosition: action.payload.position
               };
             }
 
@@ -183,12 +192,16 @@ const storyEditorReducer = (state: StoryEditorStateType, action: StoryActionType
         ...state,
         story: {
           ...state.story,
-          widgets: state.story?.widgets.map((widget: WidgetObjectType) => {
+          widgets: state.story?.widgets.map((widget: EditorWidgetObjectType) => {
             if (widget.id === action.payload.id) {
               return {
                 ...widget,
                 position: {
                   ...widget.position,
+                  ...getIncreasedValuePosition(action.payload.position)
+                },
+                editorPosition: {
+                  ...widget.editorPosition,
                   ...action.payload.position
                 }
               };

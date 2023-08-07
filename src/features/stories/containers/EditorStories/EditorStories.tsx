@@ -27,7 +27,6 @@ import {
   checkIsNotInput,
   getReducedValue,
   GroupsType,
-  LARGE_DEFAULT_WINDOW_HEIGHT,
   STORY_HEIGHT,
   StoryEditorPreview,
   Templates
@@ -35,12 +34,12 @@ import {
 import {
   EditorMode,
   EditorStoriesMode,
+  EditorWidgetObjectType,
   ScheduleTimeType,
   Story,
   StorySize
 } from '@features/stories/types';
 import { StoryEditorAction, useStoryEditor, useStoryEditorDispatch } from '@modules';
-import { WidgetObjectType } from '@storysdk/react';
 import { useCardScale, useCardSize } from '@hooks';
 import { fetchUpdateLayersGroupSchedule, storiesSlice } from '../../storiesSlice';
 import AddStory from '../AddStory/AddStory';
@@ -181,9 +180,7 @@ export const EditorStories: React.FC<EditorStoriesProps> = () => {
     CARD_WIDTH_INIT
   );
 
-  const cardScale = useCardScale(
-    storiesSize === StorySize.LARGE ? LARGE_DEFAULT_WINDOW_HEIGHT : undefined
-  );
+  const cardScale = useCardScale();
 
   const cardScaleMemo = useMemo(() => cardScale, [cardScale]);
   const cardTopMemo = useMemo(() => cardTop, [cardTop]);
@@ -285,32 +282,37 @@ export const EditorStories: React.FC<EditorStoriesProps> = () => {
   );
 
   const setWidgetAlternativePosition = useCallback(
-    (widget: WidgetObjectType, layersGroupId: string, storyId: string, newSize: StorySize) => {
+    (
+      widget: EditorWidgetObjectType,
+      layersGroupId: string,
+      storyId: string,
+      newSize: StorySize
+    ) => {
       let newWidget = widget;
       if (
-        widget.position.alternative?.x !== undefined &&
-        widget.position.alternative?.y !== undefined
+        widget.editorPosition.alternative?.x !== undefined &&
+        widget.editorPosition.alternative?.y !== undefined
       ) {
         newWidget = {
           ...widget,
-          position: {
-            ...widget.position,
-            x: widget.position.alternative.x,
-            y: widget.position.alternative.y,
+          editorPosition: {
+            ...widget.editorPosition,
+            x: widget.editorPosition.alternative.x,
+            y: widget.editorPosition.alternative.y,
             alternative: {
-              x: widget.position.x,
-              y: widget.position.y
+              x: widget.editorPosition.x,
+              y: widget.editorPosition.y
             }
           }
         };
       } else {
         newWidget = {
           ...widget,
-          position: {
-            ...widget.position,
+          editorPosition: {
+            ...widget.editorPosition,
             alternative: {
-              x: widget.position.x,
-              y: widget.position.y
+              x: widget.editorPosition.x,
+              y: widget.editorPosition.y
             }
           }
         };
@@ -318,16 +320,16 @@ export const EditorStories: React.FC<EditorStoriesProps> = () => {
 
       if (
         newSize === StorySize.SMALL &&
-        newWidget.position.y + newWidget.position.origin.height > STORY_HEIGHT
+        newWidget.editorPosition.y + newWidget.editorPosition.origin.height > STORY_HEIGHT
       ) {
         newWidget = {
           ...newWidget,
-          position: {
-            ...newWidget.position,
-            y: STORY_HEIGHT - newWidget.position.origin.height,
+          editorPosition: {
+            ...newWidget.editorPosition,
+            y: STORY_HEIGHT - newWidget.editorPosition.origin.height,
             origin: {
-              ...newWidget.position.origin,
-              y: STORY_HEIGHT - newWidget.position.origin.height
+              ...newWidget.editorPosition.origin,
+              y: STORY_HEIGHT - newWidget.editorPosition.origin.height
             }
           }
         };
@@ -352,7 +354,7 @@ export const EditorStories: React.FC<EditorStoriesProps> = () => {
         layerGroupsArr.forEach((story) => {
           for (const layerId in story.layers) {
             if (Object.prototype.hasOwnProperty.call(story.layers, layerId)) {
-              story.layers[layerId].widgets.forEach((widget: WidgetObjectType) => {
+              story.layers[layerId].widgets.forEach((widget: EditorWidgetObjectType) => {
                 setWidgetAlternativePosition(
                   widget,
                   story.layers[layerId].layerData.layersGroupId,

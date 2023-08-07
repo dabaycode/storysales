@@ -20,15 +20,15 @@ import {
   QuizOpenAnswerWidget,
   QuizRateWidget,
   GiphyWidget,
-  WidgetObjectType,
   ImageWidget
 } from '@storysdk/react';
+import { EditorWidgetObjectType } from '../types';
 
 export function renderWidgetControl(
-  content: WidgetObjectType['content'],
+  content: EditorWidgetObjectType['content'],
   position?: WidgetPositionType,
   positionLimits?: WidgetPositionLimitsType,
-  elementsSize?: WidgetObjectType['elementsSize']
+  elementsSize?: EditorWidgetObjectType['elementsSize']
 ) {
   switch (content.type) {
     case WidgetsTypes.RECTANGLE:

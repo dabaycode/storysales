@@ -17,6 +17,7 @@ import {
   WidgetPositionLimitsType,
   WidgetPositionType
 } from '@storysdk/react';
+import { REDUCE_INDEX, getScalableValue } from '@features';
 import { Icon, IconResize } from '@components';
 import { MaterialIconsPicker } from '../../_components/MaterialIconsPicker';
 
@@ -33,11 +34,22 @@ export const SwipeUpWidgetSettings = memo(
   ({ params, position, positionLimits, onChangeAlign, onChangePosition, onChange }: PropsType) => {
     const { t } = useTranslation();
 
-    const handleChange = (field: string) => (value: any) => {
-      onChange({
-        ...params,
-        [field]: value
-      });
+    const handleChange = (field: string, isIncreased?: boolean) => (value: any) => {
+      let newParams = JSON.parse(JSON.stringify(params));
+
+      newParams = {
+        ...newParams,
+        [field]: isIncreased ? getScalableValue(value, REDUCE_INDEX) : value
+      };
+
+      if (isIncreased) {
+        if (!newParams.editor) {
+          newParams.editor = {};
+        }
+        newParams.editor[field] = value;
+      }
+
+      onChange(newParams);
     };
 
     const handleChangePosition = (field: string) => (value: any) => {
@@ -141,8 +153,8 @@ export const SwipeUpWidgetSettings = memo(
                 max={FONT_SIZE_LIMITS.max}
                 min={FONT_SIZE_LIMITS.min}
                 type="number"
-                value={params.fontSize}
-                onChange={handleChange('fontSize')}
+                value={params.editor?.fontSize ?? params.fontSize}
+                onChange={handleChange('fontSize', true)}
               />
             </ControlGroup>
           </SettingsBox.Field>
@@ -174,8 +186,8 @@ export const SwipeUpWidgetSettings = memo(
               min={10}
               postfix="px"
               type="number"
-              value={params.iconSize}
-              onChange={handleChange('iconSize')}
+              value={params.editor?.iconSize ?? params.iconSize}
+              onChange={handleChange('iconSize', true)}
             />
           </ControlGroup>
         </SettingsBox.Group>

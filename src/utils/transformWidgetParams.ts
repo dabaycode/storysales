@@ -1,34 +1,8 @@
-import { getReducedValue } from '@features';
-import { WidgetObjectType, WidgetsTypes } from '@storysdk/react';
+import { EditorWidgetObjectType } from '@features';
+import { getRenderContent } from '@utils';
 
-export const makeWidgetsUsual = (widgets: WidgetObjectType[]) =>
-  widgets.map((widget) => {
-    switch (widget.content.type) {
-      case WidgetsTypes.SWIPE_UP:
-        return {
-          ...widget,
-          content: {
-            ...widget.content,
-            params: {
-              ...widget.content.params,
-              fontSize: getReducedValue(widget.content.params.fontSize),
-              iconSize: getReducedValue(widget.content.params.iconSize)
-            }
-          }
-        };
-      case WidgetsTypes.CLICK_ME:
-        return {
-          ...widget,
-          content: {
-            ...widget.content,
-            params: {
-              ...widget.content.params,
-              fontSize: getReducedValue(widget.content.params.fontSize),
-              iconSize: getReducedValue(widget.content.params.iconSize)
-            }
-          }
-        };
-      default:
-        return widget;
-    }
-  });
+export const makeWidgetsUsual = (widgets: EditorWidgetObjectType[]) =>
+  widgets.map((widget) => ({
+    ...widget,
+    content: getRenderContent(widget.content)
+  }));

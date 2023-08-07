@@ -147,8 +147,8 @@ export const StoryEditor: React.FC<StoryEditorProps> = ({
           if (realWidth && realHeight) {
             updatedWidget = {
               ...updatedWidget,
-              position: {
-                ...updatedWidget.position,
+              editorPosition: {
+                ...updatedWidget.editorPosition,
                 realWidth,
                 realHeight
               }
@@ -178,8 +178,8 @@ export const StoryEditor: React.FC<StoryEditorProps> = ({
           if (realWidth && realHeight) {
             addedWidget = {
               ...addedWidget,
-              position: {
-                ...addedWidget.position,
+              editorPosition: {
+                ...addedWidget.editorPosition,
                 realWidth,
                 realHeight
               }

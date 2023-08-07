@@ -369,7 +369,7 @@ export const SettingsFactory: React.FC = memo(() => {
       handleChangePosition(
         getAlignHorizontalPosition(
           alignParams.horizontal,
-          selectedStoryWidget.position,
+          selectedStoryWidget.editorPosition,
           currentGroup.settings?.storiesSize === StorySize.LARGE
             ? STORY_POSITION_LARGE
             : STORY_POSITION
@@ -379,7 +379,7 @@ export const SettingsFactory: React.FC = memo(() => {
       handleChangePosition(
         getAlignVerticalPosition(
           alignParams.vertical,
-          selectedStoryWidget.position,
+          selectedStoryWidget.editorPosition,
           currentGroup.settings?.storiesSize === StorySize.LARGE
             ? STORY_POSITION_LARGE
             : STORY_POSITION
@@ -394,7 +394,7 @@ export const SettingsFactory: React.FC = memo(() => {
         {renderWidget(
           selectedStoryWidget.content.type,
           selectedStoryWidget.content.params,
-          selectedStoryWidget.position,
+          selectedStoryWidget.editorPosition,
           selectedStoryWidget.id,
           selectedStoryWidget.positionLimits,
           keepRatio ?? false,

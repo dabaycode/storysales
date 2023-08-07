@@ -2,31 +2,37 @@ import React from 'react';
 import block from 'bem-cn';
 import { Grid, SearchBar, SearchContextManager, SearchContext } from '@giphy/react-components';
 import { IGif } from '@giphy/js-types';
-import './GiphyWidgetList.scss';
-import { useAppDispatch } from '@store';
-import { DEFAULT_WIDGET_PARAMS, GroupsType, getScalableValue, storiesSlice } from '@features';
+import { DEFAULT_WIDGET_PARAMS, getIncreasedValuePosition, getScalableValue } from '@features';
 import { nanoid } from 'nanoid';
 import { useTranslation } from 'react-i18next';
 import { getWidgetPositionLimits } from '@features/stories/consts';
 import { WidgetsTypes } from '@storysdk/react';
-import { useParams } from 'react-router-dom';
-import { useCurrentStoriesSlice } from '@features/stories/hooks';
 import { StoryEditorAction, useStoryEditorDispatch } from '@modules';
+import './GiphyWidgetList.scss';
 
 const b = block('GiphyWidgetList');
 
 const GiphyWidgetListComponent: React.FC = () => {
-  const dispatch = useAppDispatch();
   const { fetchGifs, searchKey } = React.useContext(SearchContext);
 
-  const { type } = useParams<{
-    type: GroupsType;
-  }>();
-
   const { t } = useTranslation();
-
-  const currentStoriesSlice = useCurrentStoriesSlice(type);
   const storyEditorDispatch = useStoryEditorDispatch();
+
+  const position = {
+    rotate: 0,
+    x: getScalableValue(DEFAULT_WIDGET_PARAMS.x),
+    y: getScalableValue(DEFAULT_WIDGET_PARAMS.y),
+    width: getScalableValue(DEFAULT_WIDGET_PARAMS.width),
+    height: getScalableValue(DEFAULT_WIDGET_PARAMS.height),
+    realWidth: getScalableValue(DEFAULT_WIDGET_PARAMS.width),
+    realHeight: getScalableValue(DEFAULT_WIDGET_PARAMS.height),
+    origin: {
+      x: getScalableValue(DEFAULT_WIDGET_PARAMS.x),
+      y: getScalableValue(DEFAULT_WIDGET_PARAMS.y),
+      width: getScalableValue(DEFAULT_WIDGET_PARAMS.width),
+      height: getScalableValue(DEFAULT_WIDGET_PARAMS.height)
+    }
+  };
 
   const handleGifClick = (gif: IGif) => {
     storyEditorDispatch &&
@@ -34,21 +40,8 @@ const GiphyWidgetListComponent: React.FC = () => {
         type: StoryEditorAction.ADD_STORY_WIDGET,
         payload: {
           id: `WG${nanoid()}`,
-          position: {
-            rotate: 0,
-            x: getScalableValue(DEFAULT_WIDGET_PARAMS.x),
-            y: getScalableValue(DEFAULT_WIDGET_PARAMS.y),
-            width: getScalableValue(DEFAULT_WIDGET_PARAMS.width),
-            height: getScalableValue(DEFAULT_WIDGET_PARAMS.height),
-            realWidth: getScalableValue(DEFAULT_WIDGET_PARAMS.width),
-            realHeight: getScalableValue(DEFAULT_WIDGET_PARAMS.height),
-            origin: {
-              x: getScalableValue(DEFAULT_WIDGET_PARAMS.x),
-              y: getScalableValue(DEFAULT_WIDGET_PARAMS.y),
-              width: getScalableValue(DEFAULT_WIDGET_PARAMS.width),
-              height: getScalableValue(DEFAULT_WIDGET_PARAMS.height)
-            }
-          },
+          editorPosition: position,
+          position: getIncreasedValuePosition(position),
           positionLimits: getWidgetPositionLimits(WidgetsTypes.GIPHY),
           content: {
             type: WidgetsTypes.GIPHY,

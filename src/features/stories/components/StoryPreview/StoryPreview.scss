@@ -1,8 +1,9 @@
 @import 'src/variables.scss';
 
 .StoryPreview {
-  width: 1080px;
-  height: 1920px;
+  width: 360px;
+  height: 640px;
+
   position: relative;
   background-position: center;
   background-size: cover;
@@ -10,7 +11,7 @@
   flex-shrink: 0;
 
   &_large {
-    height: 2338px;
+    height: 780px;
   }
 
   &__wrapper {
@@ -31,7 +32,8 @@
   }
 
   &_dashboardVariant {
-    transform: scale(0.217, 0.216);
+    // transform: scale(0.217, 0.216);
+    transform: scale(0.65, 0.648);
   }
 
   &__widget {

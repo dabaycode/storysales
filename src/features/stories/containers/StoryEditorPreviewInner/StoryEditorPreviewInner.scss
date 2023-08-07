@@ -1,6 +1,10 @@
 .StoryEditorPreviewInner {
-  width: 1080px;
-  height: 1920px;
+  // width: 1080px;
+  // height: 1920px;
+
+  width: 360px;
+  height: 640px;
+
   position: relative;
   transform-origin: top left;
   overflow: hidden;
@@ -13,8 +17,9 @@
   user-select: none;
 
   &_large {
-    width: 1080px;
-    height: 2338px;
+    // height: 2338px;
+
+    height: 780px;
   }
 
   &_showBorders {
@@ -24,7 +29,7 @@
       top: 0;
       left: 0;
       width: 100%;
-      height: 3px;
+      height: 2px;
       background: #EB5757;
     }
 
@@ -34,7 +39,7 @@
       bottom: 0;
       left: 0;
       width: 100%;
-      height: 3px;
+      height: 2px;
       background: #EB5757;
     }
   }

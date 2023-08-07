@@ -1,7 +1,12 @@
 import React, { useMemo } from 'react';
-import { ShapeWidgetParamsType, SettingsBox, ColorPicker, DropIcon, ThicknessIcon } from '@modules';
+import { SettingsBox, ColorPicker, DropIcon, ThicknessIcon } from '@modules';
 import { useAppDispatch } from '@store';
-import { fetchUpdateTemplateStoryWidgetBackground, GroupsType } from '@features';
+import {
+  fetchUpdateTemplateStoryWidgetBackground,
+  getScalableValue,
+  GroupsType,
+  REDUCE_INDEX
+} from '@features';
 import {
   ControlGroup,
   SettingAlignOnChangeType,
@@ -16,7 +21,12 @@ import { BackgroundBlob } from '@features/stories/types';
 import { onUploadProgress } from '@features/inform/utils';
 import { nanoid } from 'nanoid';
 import { useTranslation } from 'react-i18next';
-import { BackgroundType, WidgetPositionType, WidgetsTypes } from '@storysdk/react';
+import {
+  BackgroundType,
+  RectangleWidgetParamsType,
+  WidgetPositionType,
+  WidgetsTypes
+} from '@storysdk/react';
 import { useParams } from 'react-router-dom';
 import { Icon } from '@components';
 
@@ -24,8 +34,8 @@ type Props = {
   id: string;
   keepRatio: boolean;
   position: WidgetPositionType;
-  params: ShapeWidgetParamsType;
-  onChange(params: ShapeWidgetParamsType): void;
+  params: RectangleWidgetParamsType;
+  onChange(params: RectangleWidgetParamsType): void;
   onChangePosition(params: WidgetPositionType, stopSave?: boolean): void;
   onChangeKeepRatio(isKeeping: boolean): void;
   onChangeAlign(alignParams: SettingAlignOnChangeType): void;
@@ -47,11 +57,22 @@ export const ReactangleWidgetSettings: React.FC<Props> = (props) => {
     type: GroupsType;
   }>();
 
-  const handleChange = (field: string) => (value: any) => {
-    onChange({
-      ...params,
-      [field]: value
-    });
+  const handleChange = (field: string, isIncreased?: boolean) => (value: any) => {
+    let newParams = JSON.parse(JSON.stringify(params));
+
+    newParams = {
+      ...newParams,
+      [field]: isIncreased ? getScalableValue(value, REDUCE_INDEX) : value
+    };
+
+    if (isIncreased) {
+      if (!newParams.editor) {
+        newParams.editor = {};
+      }
+      newParams.editor[field] = value;
+    }
+
+    onChange(newParams);
   };
 
   const dispatch = useAppDispatch();
@@ -199,8 +220,8 @@ export const ReactangleWidgetSettings: React.FC<Props> = (props) => {
             icon={<Icon name="border-radius" />}
             postfix="px"
             type="number"
-            value={params.fillBorderRadius}
-            onChange={handleChange('fillBorderRadius')}
+            value={params.editor?.fillBorderRadius ?? params.fillBorderRadius}
+            onChange={handleChange('fillBorderRadius', true)}
           />
         </SettingsBox.Field>
       </SettingsBox.Group>
@@ -243,8 +264,8 @@ export const ReactangleWidgetSettings: React.FC<Props> = (props) => {
             icon={<ThicknessIcon />}
             postfix="px"
             type="number"
-            value={params.strokeThickness}
-            onChange={handleChange('strokeThickness')}
+            value={params.editor?.strokeThickness ?? params.strokeThickness}
+            onChange={handleChange('strokeThickness', true)}
           />
         </SettingsBox.Field>
       </SettingsBox.SwitchableGroup>

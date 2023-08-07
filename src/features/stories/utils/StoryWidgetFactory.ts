@@ -1,6 +1,6 @@
 import { nanoid } from 'nanoid';
 import { getWidgetPositionLimits } from '@features/stories/consts';
-import { DEFAULT_WIDGET_PARAMS } from '@features/consts';
+import { DEFAULT_WIDGET_PARAMS, REDUCE_INDEX } from '@features/consts';
 import { WIDGET_PARAMS } from '@modules/EditorModule/components/EditorLayout/components/EditorSidebar/_components/consts';
 import {
   ChooseAnswerWidgetParamsType,
@@ -21,11 +21,11 @@ import {
   TalkAboutWidgetParamsType,
   TextWidgetParamsType,
   TimerWidgetParamsType,
-  WidgetObjectType,
   WidgetsTypes
 } from '@storysdk/react';
 import i18n from '../../../i18n/i18n';
-import { getScalableValue } from './calculateWidgetsValues';
+import { EditorWidgetObjectType } from '../types';
+import { getIncreasedValuePosition, getScalableValue } from './calculateWidgetsValues';
 
 class StoryWidgetFactory {
   protected [WidgetsTypes.CHOOSE_ANSWER] = (): ChooseAnswerWidgetParamsType => ({
@@ -60,16 +60,16 @@ class StoryWidgetFactory {
   ): ClickMeWidgetParamsType => ({
     text: i18n.t('editor.widgets.clickMe'),
     fontFamily: font ?? 'Roboto',
-    fontSize: 64,
-    iconSize: 64,
+    fontSize: getScalableValue(21, REDUCE_INDEX),
+    iconSize: getScalableValue(21, REDUCE_INDEX),
     color: { type: 'color', value: '#ffffff' },
     fontParams: { style: 'normal', weight: 400 },
     opacity: 100,
     borderOpacity: 100,
     hasIcon: false,
-    borderRadius: getScalableValue(50),
+    borderRadius: getScalableValue(15, REDUCE_INDEX),
     backgroundColor: { type: 'color', value: '#FD19CC' },
-    borderWidth: getScalableValue(2),
+    borderWidth: getScalableValue(2, REDUCE_INDEX),
     borderColor: { type: 'color', value: '#ffffff' },
     hasBorder: false,
     url: '',
@@ -77,6 +77,12 @@ class StoryWidgetFactory {
     actionType: 'link',
     icon: {
       name: 'ShareLineIcon'
+    },
+    editor: {
+      fontSize: 21,
+      iconSize: 21,
+      borderWidth: 2,
+      borderRadius: 15
     }
   });
 
@@ -84,10 +90,13 @@ class StoryWidgetFactory {
     fillColor: { type: 'color', value: '#5E50B5' },
     fillOpacity: 100,
     widgetOpacity: 100,
-    strokeThickness: 3,
+    strokeThickness: getScalableValue(3, REDUCE_INDEX),
     strokeColor: { type: 'color', value: '#FFFFFF' },
     strokeOpacity: 100,
-    hasBorder: false
+    hasBorder: false,
+    editor: {
+      strokeThickness: 3
+    }
   });
 
   protected [WidgetsTypes.IMAGE] = (): ImageWidgetParamsType => ({
@@ -118,13 +127,17 @@ class StoryWidgetFactory {
 
   protected [WidgetsTypes.RECTANGLE] = (): RectangleWidgetParamsType => ({
     fillColor: { type: 'color', value: '#5E50B5' },
-    fillBorderRadius: 5,
+    fillBorderRadius: getScalableValue(5, REDUCE_INDEX),
     widgetOpacity: 100,
     fillOpacity: 100,
-    strokeThickness: 3,
+    strokeThickness: getScalableValue(3, REDUCE_INDEX),
     strokeColor: { type: 'color', value: '#FFFFFF' },
     strokeOpacity: 100,
-    hasBorder: false
+    hasBorder: false,
+    editor: {
+      fillBorderRadius: 5,
+      strokeThickness: 3
+    }
   });
 
   protected [WidgetsTypes.SLIDER] = (): SliderWidgetParamsType => ({
@@ -140,14 +153,18 @@ class StoryWidgetFactory {
   protected [WidgetsTypes.SWIPE_UP] = (font?: string): SwipeUpWidgetParamsType => ({
     text: i18n.t('editor.widgets.swipeUp'),
     fontFamily: font ?? 'Roboto',
-    fontSize: 64,
-    iconSize: 67,
+    fontSize: getScalableValue(21, REDUCE_INDEX),
+    iconSize: getScalableValue(21, REDUCE_INDEX),
     color: { type: 'color', value: '#000000' },
     opacity: 100,
     fontParams: { style: 'normal', weight: 400 },
     url: '',
     icon: {
       name: 'IconChevronCircleUp'
+    },
+    editor: {
+      fontSize: 21,
+      iconSize: 21
     }
   });
 
@@ -164,7 +181,7 @@ class StoryWidgetFactory {
   protected [WidgetsTypes.TEXT] = (font?: string): TextWidgetParamsType => ({
     text: i18n.t('editor.widgets.yourText'),
     fontFamily: font ?? 'Roboto',
-    fontSize: 64,
+    fontSize: getScalableValue(21, REDUCE_INDEX),
     fontParams: { style: 'normal', weight: 400 },
     align: 'left',
     color: { type: 'color', value: '#000000' },
@@ -172,7 +189,10 @@ class StoryWidgetFactory {
     opacity: 100,
     widgetOpacity: 100,
     backgroundColor: { type: 'color', value: '#ffffff' },
-    backgroundOpacity: 100
+    backgroundOpacity: 100,
+    editor: {
+      fontSize: 21
+    }
   });
 
   protected [WidgetsTypes.TIMER] = (): TimerWidgetParamsType => ({
@@ -184,7 +204,10 @@ class StoryWidgetFactory {
   protected [WidgetsTypes.GIPHY] = (): GiphyWidgetParamsType => ({
     gif: 'null',
     widgetOpacity: 100,
-    borderRadius: 0
+    borderRadius: 0,
+    editor: {
+      borderRadius: 0
+    }
   });
 
   protected [WidgetsTypes.QUIZ_ONE_ANSWER] = (): QuizOneAnswerWidgetParamsType => ({
@@ -316,7 +339,7 @@ class StoryWidgetFactory {
     type: WidgetsTypes,
     font?: string,
     nextStoryId?: string
-  ): WidgetObjectType['content'] {
+  ): EditorWidgetObjectType['content'] {
     switch (type) {
       case WidgetsTypes.TIMER:
         return { type: WidgetsTypes.TIMER, params: this[WidgetsTypes.TIMER]() };
@@ -464,7 +487,7 @@ class StoryWidgetFactory {
     }
   }
 
-  public make(type: WidgetsTypes, content?: any): WidgetObjectType {
+  public make(type: WidgetsTypes, content?: any): EditorWidgetObjectType {
     const widgetSize = StoryWidgetFactory.getDefaultSize(type);
 
     return this.makeWithPosition(
@@ -491,14 +514,15 @@ class StoryWidgetFactory {
 
   public makeWithPosition(
     type: WidgetsTypes,
-    position: WidgetObjectType['position'],
+    position: EditorWidgetObjectType['position'],
     font?: string,
     content?: any,
     nextStoryId?: string
-  ): WidgetObjectType {
+  ): EditorWidgetObjectType {
     return {
       id: `W${nanoid()}`,
-      position,
+      position: getIncreasedValuePosition(position) as EditorWidgetObjectType['position'],
+      editorPosition: position,
       positionLimits: getWidgetPositionLimits(type),
       content: content ?? this.getDefaultParams(type, font, nextStoryId)
     };

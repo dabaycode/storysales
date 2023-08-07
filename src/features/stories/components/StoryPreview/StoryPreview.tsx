@@ -1,12 +1,13 @@
 import React, { useState, useEffect, memo } from 'react';
 import block from 'bem-cn';
-import './StoryPreview.scss';
-import { LARGE_DEFAULT_WINDOW_HEIGHT, Story } from '@features';
+import { Story } from '@features';
 import { renderBackgroundStyles } from '@modules/EditorModule/utils';
 import { StoryVideoBackground } from '@features/stories/components';
 import { getWidgetPositionLimits } from '@features/stories/consts';
 import { useCardScale } from '@hooks';
+import { getRenderContent } from '@utils';
 import { renderWidgetControl } from '../../utils';
+import './StoryPreview.scss';
 
 const b = block('StoryPreview');
 
@@ -28,7 +29,7 @@ export const StoryPreview: React.FC<StoryPreviewProps> = memo((props) => {
     }
   }, [story.background.type]);
 
-  const scale = useCardScale(isLarge ? LARGE_DEFAULT_WINDOW_HEIGHT : undefined);
+  const scale = useCardScale();
 
   return (
     <div
@@ -45,23 +46,25 @@ export const StoryPreview: React.FC<StoryPreviewProps> = memo((props) => {
       {story.widgets.map((widget) => {
         const positionLimits = getWidgetPositionLimits(widget.content.type);
 
+        const renderContent = getRenderContent(widget.content);
+
         return (
           <div
             className={b('widget')}
             key={widget.id}
             style={{
-              width: positionLimits.isAutoWidth ? 'auto' : widget.position.width,
-              height: positionLimits.isAutoHeight ? 'auto' : widget.position.height,
-              left: widget.position.x,
-              top: widget.position.y,
-              transform: `rotate(${widget.position.rotate}deg)`
+              width: positionLimits.isAutoWidth ? 'auto' : widget.editorPosition.width,
+              height: positionLimits.isAutoHeight ? 'auto' : widget.editorPosition.height,
+              left: widget.editorPosition.x,
+              top: widget.editorPosition.y,
+              transform: `rotate(${widget.editorPosition.rotate}deg)`
             }}
           >
             {renderWidgetControl(
-              widget.content,
-              widget.position,
+              renderContent,
+              widget.editorPosition,
               positionLimits,
-              widget.elementsSize
+              widget.editorElementsSize
             )}
           </div>
         );

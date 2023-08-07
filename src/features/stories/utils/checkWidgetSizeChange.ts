@@ -1,14 +1,14 @@
-import { WidgetObjectType } from '@storysdk/react';
+import { EditorWidgetObjectType } from '../types';
 
 export const checkWidgetSizeChange = (
-  prevWidget: WidgetObjectType,
-  nextWidget: WidgetObjectType
+  prevWidget: EditorWidgetObjectType,
+  nextWidget: EditorWidgetObjectType
 ) => {
   let isChanged = false;
 
   if (
-    prevWidget.position.width !== nextWidget.position.width ||
-    prevWidget.position.height !== nextWidget.position.height
+    prevWidget.editorPosition.width !== nextWidget.editorPosition.width ||
+    prevWidget.editorPosition.height !== nextWidget.editorPosition.height
   ) {
     isChanged = true;
   }

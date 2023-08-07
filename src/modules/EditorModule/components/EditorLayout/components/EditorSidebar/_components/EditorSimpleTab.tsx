@@ -11,6 +11,7 @@ import {
 import { RootState, useAppDispatch } from '@store';
 import {
   BackgroundBlob,
+  EditorWidgetObjectType,
   GroupsType,
   createObjectWithPosition,
   fetchUpdateStoryWidgetBackground,
@@ -29,7 +30,7 @@ import { nanoid } from 'nanoid';
 import { onUploadProgress } from '@features/inform/utils';
 import { useSelector } from 'react-redux';
 import StoryWidgetFactory from '@features/stories/utils/StoryWidgetFactory';
-import { ClickMeState, WidgetObjectType, WidgetsTypes } from '@storysdk/react';
+import { ClickMeState, WidgetsTypes } from '@storysdk/react';
 import { useCurrentStoriesSlice, useCurrentStoriesType } from '@features/stories/hooks';
 import { useParams } from 'react-router-dom';
 import { WidgetItem, WidgetList } from './WidgetList/WidgetList';
@@ -175,7 +176,7 @@ export const EditorSimpleTab = () => {
             imageUrl: URL.createObjectURL(file)
           }
         }
-      } as WidgetObjectType;
+      } as EditorWidgetObjectType;
     } else {
       newWidget = storyWidgetFactory.make(WidgetsTypes.RECTANGLE);
     }

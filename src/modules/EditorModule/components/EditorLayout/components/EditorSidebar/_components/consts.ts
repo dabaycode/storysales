@@ -2,84 +2,84 @@ import { WidgetsTypes } from '@storysdk/react';
 
 export const WIDGET_PARAMS = {
   [WidgetsTypes.TEXT]: {
-    width: 900,
-    height: 27,
-    x: 90,
-    y: 90
+    width: 300,
+    height: 9,
+    x: 30,
+    y: 30
   },
   [WidgetsTypes.SWIPE_UP]: {
     width: 100,
     height: 37
   },
   [WidgetsTypes.SLIDER]: {
-    width: 641,
+    width: 196,
     height: 95,
-    x: 220,
-    y: 220
+    x: 70,
+    y: 70
   },
   [WidgetsTypes.QUESTION]: {
-    width: 641,
+    width: 196,
     height: 90,
-    x: 220,
-    y: 220
+    x: 70,
+    y: 70
   },
   [WidgetsTypes.CLICK_ME]: {
-    width: 900,
-    height: 192,
-    x: 90,
-    y: 90
+    width: 300,
+    height: 64,
+    x: 30,
+    y: 30
   },
   [WidgetsTypes.TALK_ABOUT]: {
-    width: 641,
-    height: 126,
-    x: 220,
-    y: 220
+    width: 196,
+    height: 42,
+    x: 70,
+    y: 70
   },
   [WidgetsTypes.EMOJI_REACTION]: {
     width: 190,
     height: 70
   },
   [WidgetsTypes.CHOOSE_ANSWER]: {
-    width: 641,
-    height: 143,
-    x: 220,
-    y: 220
+    width: 196,
+    height: 47,
+    x: 70,
+    y: 70
   },
   [WidgetsTypes.QUIZ_ONE_ANSWER]: {
-    width: 900,
+    width: 300,
     height: 27,
-    x: 90,
-    y: 90
+    x: 30,
+    y: 30
   },
   [WidgetsTypes.IMAGE]: {
-    width: 900,
-    height: 900,
-    x: 90,
-    y: 90
+    width: 300,
+    height: 300,
+    x: 30,
+    y: 30
   },
   [WidgetsTypes.QUIZ_MULTIPLE_ANSWERS]: {
-    width: 900,
+    width: 300,
     height: 27,
-    x: 90,
-    y: 90
+    x: 30,
+    y: 30
   },
   [WidgetsTypes.QUIZ_MULTIPLE_ANSWER_WITH_IMAGE]: {
-    width: 900,
+    width: 300,
     height: 27,
-    x: 90,
-    y: 90
+    x: 30,
+    y: 30
   },
   [WidgetsTypes.QUIZ_OPEN_ANSWER]: {
-    width: 900,
+    width: 300,
     height: 27,
-    x: 90,
-    y: 90
+    x: 30,
+    y: 30
   },
   [WidgetsTypes.QUIZ_RATE]: {
-    width: 900,
+    width: 300,
     height: 27,
-    x: 90,
-    y: 90
+    x: 30,
+    y: 30
   }
 };
 

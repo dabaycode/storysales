@@ -1,12 +1,13 @@
-import React, { useEffect, useState, memo, useRef } from 'react';
+import React, { useEffect, useState, memo, useRef, useMemo } from 'react';
 import { getWidgetPositionLimits } from '@features/stories/consts';
 import { RootState, useAppDispatch } from '@store';
 import { useSelector } from 'react-redux';
-import { fetchUpdateApp } from '@features';
-import { WidgetObjectType, WidgetsTypes } from '@storysdk/react';
+import { EditorWidgetObjectType, fetchUpdateApp } from '@features';
+import { WidgetsTypes } from '@storysdk/react';
 import block from 'bem-cn';
 import { useDebounce, useWidgetElementsSize } from '@hooks';
-import { WidgetElementsSizes, renderWidgetControl } from '../../utils';
+import { getRenderContent } from '@utils';
+import { WidgetElementsSizes, getIncreasedValuePosition, renderWidgetControl } from '../../utils';
 import { WidgetLines } from './_components/WidgetLines';
 import { WidgetOutline } from './_components/WidgetLines/WidgetOutline';
 import './WidgetFactory.scss';
@@ -14,15 +15,15 @@ import './WidgetFactory.scss';
 const b = block('StoryObjectComponent');
 
 interface WidgetFactoryProps {
-  widget: WidgetObjectType;
-  hoveredWidget?: WidgetObjectType;
+  widget: EditorWidgetObjectType;
+  hoveredWidget?: EditorWidgetObjectType;
   isSelected: boolean;
   isHovered: boolean;
   isGroupMode?: boolean;
   isAltPressed?: boolean;
   hasSelected?: boolean;
   isLargeStory?: boolean;
-  onChangeWidget?(payload: WidgetObjectType, isFirst?: boolean): void;
+  onChangeWidget?(payload: EditorWidgetObjectType, isFirst?: boolean): void;
   onHover?(id: string | null): void;
   onRightClick?(id: string | null): void;
 }
@@ -48,7 +49,9 @@ const WidgetFactory: React.FC<WidgetFactoryProps> = memo((props) => {
     onHover,
     onRightClick
   } = props;
-  const { id, position, content } = widget;
+  const { id, editorPosition, content } = widget;
+
+  const renderContent = useMemo(() => getRenderContent(content), [content]);
 
   const app = useSelector((state: RootState) => state.appManager);
   const dispatch = useAppDispatch();
@@ -60,8 +63,8 @@ const WidgetFactory: React.FC<WidgetFactoryProps> = memo((props) => {
   const widgetRef = useRef<HTMLDivElement>(null);
 
   const [widgetSize, setWidgetSize] = useState({
-    width: position.realWidth,
-    height: position.realHeight
+    width: editorPosition.realWidth,
+    height: editorPosition.realHeight
   });
 
   useEffect(() => {
@@ -72,13 +75,13 @@ const WidgetFactory: React.FC<WidgetFactoryProps> = memo((props) => {
       if (widgetRef.current?.offsetWidth !== widgetSize.width) {
         setWidgetSize((prevState) => ({
           ...prevState,
-          width: widgetRef.current?.offsetWidth ?? position.realWidth
+          width: widgetRef.current?.offsetWidth ?? editorPosition.realWidth
         }));
       }
       if (widgetRef.current?.offsetHeight !== widgetSize.height) {
         setWidgetSize((prevState) => ({
           ...prevState,
-          height: widgetRef.current?.offsetHeight ?? position.realHeight
+          height: widgetRef.current?.offsetHeight ?? editorPosition.realHeight
         }));
       }
     });
@@ -133,7 +136,7 @@ const WidgetFactory: React.FC<WidgetFactoryProps> = memo((props) => {
   useEffect(() => {
     if (!elementsSizeDebounce) return;
 
-    const newPosition = { ...position };
+    const newPosition = { ...editorPosition };
 
     if (widgetSize.width) {
       newPosition.realWidth = widgetSize.width;
@@ -146,8 +149,9 @@ const WidgetFactory: React.FC<WidgetFactoryProps> = memo((props) => {
     onChangeWidget &&
       onChangeWidget({
         ...widget,
-        position: newPosition,
-        elementsSize: elementsSizeDebounce
+        editorPosition: newPosition,
+        elementsSize: getIncreasedValuePosition(elementsSizeDebounce),
+        editorElementsSize: elementsSizeDebounce
       });
   }, [elementsSizeDebounce]);
 
@@ -155,12 +159,12 @@ const WidgetFactory: React.FC<WidgetFactoryProps> = memo((props) => {
     if (
       elementsSizeDebounce ||
       (!widgetSizeDebounce.width && !widgetSizeDebounce.height) ||
-      (widgetSizeDebounce.width === position.realWidth &&
-        widgetSizeDebounce.height === position.realHeight)
+      (widgetSizeDebounce.width === editorPosition.realWidth &&
+        widgetSizeDebounce.height === editorPosition.realHeight)
     )
       return;
 
-    const newPosition = { ...position };
+    const newPosition = { ...editorPosition };
 
     if (widgetSize.width) {
       newPosition.realWidth = widgetSizeDebounce.width;
@@ -173,7 +177,7 @@ const WidgetFactory: React.FC<WidgetFactoryProps> = memo((props) => {
     onChangeWidget &&
       onChangeWidget({
         ...widget,
-        position: newPosition
+        editorPosition: newPosition
       });
   }, [widgetSizeDebounce]);
 
@@ -190,30 +194,30 @@ const WidgetFactory: React.FC<WidgetFactoryProps> = memo((props) => {
       key={id}
       ref={widgetRef}
       style={{
-        width: positionLimits.isAutoWidth ? 'auto' : position.width,
+        width: positionLimits.isAutoWidth ? 'auto' : editorPosition.width,
         minWidth: positionLimits.minWidth ? positionLimits.minWidth : 0,
-        height: positionLimits.isAutoHeight ? 'auto' : position.height,
-        left: position.x,
-        top: position.y,
-        transform: `rotate(${position.rotate}deg)`
+        height: positionLimits.isAutoHeight ? 'auto' : editorPosition.height,
+        left: editorPosition.x,
+        top: editorPosition.y,
+        transform: `rotate(${editorPosition.rotate}deg)`
       }}
       onContextMenu={handleContextMenu}
       onMouseEnter={handleHoverObject}
       onMouseLeave={handleUnhoverObject}
     >
       <div className={b('wrapper')}>
-        {renderWidgetControl(content, position, positionLimits, elementsSize)}
+        {renderWidgetControl(renderContent, editorPosition, positionLimits, elementsSize)}
       </div>
       {isAltPressed && !isGroupMode && (
         <>
           {isSelected ? (
             <WidgetLines
-              hoveredPosition={hoveredWidget?.id !== id ? hoveredWidget?.position : undefined}
+              hoveredPosition={hoveredWidget?.id !== id ? hoveredWidget?.editorPosition : undefined}
               isLargeStory={isLargeStory}
-              selectedPosition={position}
+              selectedPosition={editorPosition}
             />
           ) : (
-            isHovered && hasSelected && <WidgetOutline position={position} />
+            isHovered && hasSelected && <WidgetOutline position={editorPosition} />
           )}
         </>
       )}

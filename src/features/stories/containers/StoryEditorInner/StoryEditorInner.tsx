@@ -5,6 +5,7 @@ import {
   BondsType,
   checkIsNotInput,
   EditorMode,
+  EditorWidgetObjectType,
   getStoryObject,
   GroupPositionType,
   GroupsType,
@@ -13,7 +14,6 @@ import {
   StoryEditorPreviewInner
 } from '@features';
 import Moveable, { OnSnap } from 'react-moveable';
-import { WidgetObjectType } from '@storysdk/react';
 import _ from 'lodash';
 import { useParams } from 'react-router-dom';
 import { useCurrentStoriesSlice, useCurrentStoriesType } from '@features/stories/hooks';
@@ -84,7 +84,7 @@ const StoryEditorInner: React.FC<StoryEditorProps> = ({
     onLayerMoving(isMoving);
   };
 
-  const handleWidgetChange = (payload: WidgetObjectType, isFirst?: boolean) => {
+  const handleWidgetChange = (payload: EditorWidgetObjectType, isFirst?: boolean) => {
     storyEditorDispatch &&
       storyEditorDispatch({
         type: StoryEditorAction.UPDATE_STORY_WIDGET,
@@ -127,10 +127,10 @@ const StoryEditorInner: React.FC<StoryEditorProps> = ({
     }
 
     const groupPosition = {
-      x1: widgetsInGroup[0].position.x,
-      y1: widgetsInGroup[0].position.y,
-      x2: widgetsInGroup[0].position.x + widgetsInGroup[0].position.realWidth,
-      y2: widgetsInGroup[0].position.y + widgetsInGroup[0].position.realHeight,
+      x1: widgetsInGroup[0].editorPosition.x,
+      y1: widgetsInGroup[0].editorPosition.y,
+      x2: widgetsInGroup[0].editorPosition.x + widgetsInGroup[0].editorPosition.realWidth,
+      y2: widgetsInGroup[0].editorPosition.y + widgetsInGroup[0].editorPosition.realHeight,
       width: 0,
       height: 0,
       rotate: 0,
@@ -140,7 +140,7 @@ const StoryEditorInner: React.FC<StoryEditorProps> = ({
       }
     };
     widgetsInGroup.forEach((widget) => {
-      const widgetPosition = widget.position;
+      const widgetPosition = widget.editorPosition;
       const widgetPositionWidth = widgetPosition.x + widgetPosition.realWidth;
       const widgetPositionHeight = widgetPosition.y + widgetPosition.realHeight;
       const groupPositionWidth = groupPosition.x1 + (groupPosition.x2 - groupPosition.x1);
@@ -318,7 +318,7 @@ const StoryEditorInner: React.FC<StoryEditorProps> = ({
 
   const handleChangeWidgetPosition = (
     widgetId: string,
-    payload: Partial<WidgetObjectType['position']>
+    payload: Partial<EditorWidgetObjectType['editorPosition']>
   ) => {
     storyEditorDispatch &&
       storyEditorDispatch({
@@ -337,7 +337,7 @@ const StoryEditorInner: React.FC<StoryEditorProps> = ({
         onLayerMoving(true);
 
         selectedWidgets.forEach((currentWidget) => {
-          let selectedWidgetPosition = currentWidget.position;
+          let selectedWidgetPosition = currentWidget.editorPosition;
 
           if (event.key === 'ArrowUp') {
             selectedWidgetPosition = {
