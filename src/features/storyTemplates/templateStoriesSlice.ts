@@ -1272,11 +1272,11 @@ export const fetchUpdateTemplateLayersGroupStatus = createAsyncThunk<
   { templateId: string; layersGroupId: string; status: StoryStatus },
   { state: RootState }
 >('templateStories/fetchUpdateLayersGroupStatus', async (params, { dispatch, getState }) => {
-  const { stories, appManager } = getState();
+  const { templateStories, appManager } = getState();
 
   const currentLocale = appManager.currentLocale || appManager.appLocalization.default;
 
-  const layers = Object.values(stories.stories[params.layersGroupId].layers);
+  const layers = Object.values(templateStories.stories[params.layersGroupId].layers);
 
   let isSuccessful = false;
 

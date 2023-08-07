@@ -13,6 +13,7 @@ import {
   WidgetPositionLimitsType,
   WidgetPositionType
 } from '@storysdk/react';
+import { REDUCE_INDEX, getScalableValue } from '@features';
 import { Icon } from '@components';
 
 type GiphyWidgetSettingsProps = {
@@ -41,11 +42,22 @@ export const GiphyWidgetSettings: React.FC<GiphyWidgetSettingsProps> = (props) =
 
   const { t } = useTranslation();
 
-  const handleChange = (field: string) => (value: any) => {
-    onChange({
-      ...params,
-      [field]: value
-    });
+  const handleChange = (field: string, isIncreased?: boolean) => (value: any) => {
+    let newParams = JSON.parse(JSON.stringify(params));
+
+    newParams = {
+      ...newParams,
+      [field]: isIncreased ? getScalableValue(value, REDUCE_INDEX) : value
+    };
+
+    if (isIncreased) {
+      if (!newParams.editor) {
+        newParams.editor = {};
+      }
+      newParams.editor[field] = value;
+    }
+
+    onChange(newParams);
   };
 
   const handleChangePosition = (field: string) => (value: any) => {
@@ -122,8 +134,8 @@ export const GiphyWidgetSettings: React.FC<GiphyWidgetSettingsProps> = (props) =
             icon={<Icon name="border-radius" />}
             postfix="px"
             type="number"
-            value={params.borderRadius}
-            onChange={handleChange('borderRadius')}
+            value={params.editor?.borderRadius ?? params.borderRadius}
+            onChange={handleChange('borderRadius', true)}
           />
         </SettingsBox.Field>
       </SettingsBox.Group>

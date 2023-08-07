@@ -1,4 +1,4 @@
-import React, { useEffect, useState, memo, useRef } from 'react';
+import React, { useEffect, useState, memo, useRef, useMemo } from 'react';
 import { getWidgetPositionLimits } from '@features/stories/consts';
 import { RootState, useAppDispatch } from '@store';
 import { useSelector } from 'react-redux';
@@ -6,6 +6,7 @@ import { EditorWidgetObjectType, fetchUpdateApp } from '@features';
 import { WidgetsTypes } from '@storysdk/react';
 import block from 'bem-cn';
 import { useDebounce, useWidgetElementsSize } from '@hooks';
+import { getRenderContent } from '@utils';
 import { WidgetElementsSizes, getIncreasedValuePosition, renderWidgetControl } from '../../utils';
 import { WidgetLines } from './_components/WidgetLines';
 import { WidgetOutline } from './_components/WidgetLines/WidgetOutline';
@@ -49,6 +50,8 @@ const WidgetFactory: React.FC<WidgetFactoryProps> = memo((props) => {
     onRightClick
   } = props;
   const { id, editorPosition, content } = widget;
+
+  const renderContent = useMemo(() => getRenderContent(content), [content]);
 
   const app = useSelector((state: RootState) => state.appManager);
   const dispatch = useAppDispatch();
@@ -203,7 +206,7 @@ const WidgetFactory: React.FC<WidgetFactoryProps> = memo((props) => {
       onMouseLeave={handleUnhoverObject}
     >
       <div className={b('wrapper')}>
-        {renderWidgetControl(content, editorPosition, positionLimits, elementsSize)}
+        {renderWidgetControl(renderContent, editorPosition, positionLimits, elementsSize)}
       </div>
       {isAltPressed && !isGroupMode && (
         <>

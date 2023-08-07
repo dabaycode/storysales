@@ -2,7 +2,7 @@ import React from 'react';
 import block from 'bem-cn';
 import { Grid, SearchBar, SearchContextManager, SearchContext } from '@giphy/react-components';
 import { IGif } from '@giphy/js-types';
-import { DEFAULT_WIDGET_PARAMS, getScalableValue } from '@features';
+import { DEFAULT_WIDGET_PARAMS, getIncreasedValuePosition, getScalableValue } from '@features';
 import { nanoid } from 'nanoid';
 import { useTranslation } from 'react-i18next';
 import { getWidgetPositionLimits } from '@features/stories/consts';
@@ -18,27 +18,30 @@ const GiphyWidgetListComponent: React.FC = () => {
   const { t } = useTranslation();
   const storyEditorDispatch = useStoryEditorDispatch();
 
+  const position = {
+    rotate: 0,
+    x: getScalableValue(DEFAULT_WIDGET_PARAMS.x),
+    y: getScalableValue(DEFAULT_WIDGET_PARAMS.y),
+    width: getScalableValue(DEFAULT_WIDGET_PARAMS.width),
+    height: getScalableValue(DEFAULT_WIDGET_PARAMS.height),
+    realWidth: getScalableValue(DEFAULT_WIDGET_PARAMS.width),
+    realHeight: getScalableValue(DEFAULT_WIDGET_PARAMS.height),
+    origin: {
+      x: getScalableValue(DEFAULT_WIDGET_PARAMS.x),
+      y: getScalableValue(DEFAULT_WIDGET_PARAMS.y),
+      width: getScalableValue(DEFAULT_WIDGET_PARAMS.width),
+      height: getScalableValue(DEFAULT_WIDGET_PARAMS.height)
+    }
+  };
+
   const handleGifClick = (gif: IGif) => {
     storyEditorDispatch &&
       storyEditorDispatch({
         type: StoryEditorAction.ADD_STORY_WIDGET,
         payload: {
           id: `WG${nanoid()}`,
-          position: {
-            rotate: 0,
-            x: getScalableValue(DEFAULT_WIDGET_PARAMS.x),
-            y: getScalableValue(DEFAULT_WIDGET_PARAMS.y),
-            width: getScalableValue(DEFAULT_WIDGET_PARAMS.width),
-            height: getScalableValue(DEFAULT_WIDGET_PARAMS.height),
-            realWidth: getScalableValue(DEFAULT_WIDGET_PARAMS.width),
-            realHeight: getScalableValue(DEFAULT_WIDGET_PARAMS.height),
-            origin: {
-              x: getScalableValue(DEFAULT_WIDGET_PARAMS.x),
-              y: getScalableValue(DEFAULT_WIDGET_PARAMS.y),
-              width: getScalableValue(DEFAULT_WIDGET_PARAMS.width),
-              height: getScalableValue(DEFAULT_WIDGET_PARAMS.height)
-            }
-          },
+          editorPosition: position,
+          position: getIncreasedValuePosition(position),
           positionLimits: getWidgetPositionLimits(WidgetsTypes.GIPHY),
           content: {
             type: WidgetsTypes.GIPHY,

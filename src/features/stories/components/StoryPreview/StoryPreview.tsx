@@ -5,6 +5,7 @@ import { renderBackgroundStyles } from '@modules/EditorModule/utils';
 import { StoryVideoBackground } from '@features/stories/components';
 import { getWidgetPositionLimits } from '@features/stories/consts';
 import { useCardScale } from '@hooks';
+import { getRenderContent } from '@utils';
 import { renderWidgetControl } from '../../utils';
 import './StoryPreview.scss';
 
@@ -45,6 +46,8 @@ export const StoryPreview: React.FC<StoryPreviewProps> = memo((props) => {
       {story.widgets.map((widget) => {
         const positionLimits = getWidgetPositionLimits(widget.content.type);
 
+        const renderContent = getRenderContent(widget.content);
+
         return (
           <div
             className={b('widget')}
@@ -58,7 +61,7 @@ export const StoryPreview: React.FC<StoryPreviewProps> = memo((props) => {
             }}
           >
             {renderWidgetControl(
-              widget.content,
+              renderContent,
               widget.editorPosition,
               positionLimits,
               widget.editorElementsSize

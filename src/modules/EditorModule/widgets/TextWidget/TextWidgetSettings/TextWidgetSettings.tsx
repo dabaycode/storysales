@@ -15,6 +15,7 @@ import { getChangedOpacityColor, getOpacityFromColor } from '@modules/EditorModu
 import { SettingsFontSelector } from '@features/stories/editorSettings/components/SettingsFontSelector/SettingsFontSelector';
 import { useTranslation } from 'react-i18next';
 import { TextWidgetParamsType, WidgetPositionType } from '@storysdk/react';
+import { REDUCE_INDEX, getScalableValue } from '@features';
 import { Icon } from '@components';
 
 type TextWidgetSettingsProps = {
@@ -31,13 +32,23 @@ export const TextWidgetSettings: React.FC<TextWidgetSettingsProps> = (props) => 
 
   const { t } = useTranslation();
 
-  const handleChange = (field: string) => (value: any) => {
-    onChange({
-      ...params,
-      [field]: value
-    });
-  };
+  const handleChange = (field: string, isIncreased?: boolean) => (value: any) => {
+    let newParams = JSON.parse(JSON.stringify(params));
 
+    newParams = {
+      ...newParams,
+      [field]: isIncreased ? getScalableValue(value, REDUCE_INDEX) : value
+    };
+
+    if (isIncreased) {
+      if (!newParams.editor) {
+        newParams.editor = {};
+      }
+      newParams.editor[field] = value;
+    }
+
+    onChange(newParams);
+  };
   const handleChangeFill = useCallback(() => {
     onChange({ ...params, withFill: !params.withFill });
   }, [params, onChange]);
@@ -163,8 +174,8 @@ export const TextWidgetSettings: React.FC<TextWidgetSettingsProps> = (props) => 
               max={FONT_SIZE_LIMITS.max}
               min={FONT_SIZE_LIMITS.min}
               type="number"
-              value={params.fontSize}
-              onChange={handleChange('fontSize')}
+              value={params.editor?.fontSize ?? params.fontSize}
+              onChange={handleChange('fontSize', true)}
             />
           </ControlGroup>
         </SettingsBox.Field>
