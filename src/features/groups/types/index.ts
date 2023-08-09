@@ -33,6 +33,7 @@ export interface StoriesGroupSettings {
   scoreType?: ScoreType;
   scoreResultLayersGroupId?: string;
   lastStoryPosition?: number;
+  shortDataId?: string;
 }
 
 export interface StoriesGroup extends StoriesGroupBase {

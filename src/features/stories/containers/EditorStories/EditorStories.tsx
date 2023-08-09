@@ -98,7 +98,6 @@ export const EditorStories: React.FC<EditorStoriesProps> = () => {
 
   const currentLocale = useSelector((store: RootState) => store.appManager.currentLocale) ?? 'en';
   const onDefaultLocale = useIsDefaultLanguageChoosen();
-  const appToken = useSelector((store: RootState) => store.appManager.sdkToken);
   const shareStoryId = useSelector((store: RootState) => store.stories.editor.shareStoryId);
   const storiesSaveStatus = useSelector(
     (store: RootState) => store[currentStoriesType].savingStatus
@@ -570,7 +569,6 @@ export const EditorStories: React.FC<EditorStoriesProps> = () => {
 
       {!!activeLayer && groupId && selectedLayersGroupId && shareStoryId && (
         <StoryShareModal
-          appToken={appToken}
           groupId={groupId}
           isAfterPublish={shareStoryId === lastPublishedStoryId}
           isOpen
