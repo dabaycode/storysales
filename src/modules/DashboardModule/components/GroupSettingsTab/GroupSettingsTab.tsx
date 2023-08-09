@@ -67,7 +67,6 @@ export const GroupSettingsTab: React.FC = () => {
   const { t } = useTranslation();
 
   const shareLink = useShareLink({
-    appToken: app.sdkToken,
     groupId: storiesGroup?.id ?? ''
   });
 

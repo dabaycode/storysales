@@ -66,7 +66,6 @@ export const storiesSlice = createSlice({
     reset: () => initialState,
     initStories(state, action: PayloadAction<StoryLayers>) {
       const stories = getStoriesFlattenedArr(action.payload);
-
       state.stories = action.payload;
       state.editor = {
         widgetsBuffer: { storyId: null, widgets: [] },
@@ -1027,6 +1026,7 @@ export const fetchCreateStory = createAsyncThunk(
     const state = getState() as any;
     const appLangs = state.appManager.appLocalization.languages;
     const currentLocale = state.appManager.currentLocale;
+    const locales = state.appManager.appLocalization.languages.map((lang: any) => lang.shortName);
 
     const { data, error } = await (
       await API.stories.create(
@@ -1036,11 +1036,39 @@ export const fetchCreateStory = createAsyncThunk(
     ).data;
 
     if (data && !error) {
+      const shareData = {
+        appToken: state.appManager.sdkToken,
+        groupId: params.groupId,
+        storyId: data.id
+      };
+
+      const shortsData = await API.shorts.create({
+        data: shareData
+      });
+
       const story = convertStoryFromRaw(data, currentLocale, 'new');
-      dispatch(storiesSlice.actions.addStory(story));
+
+      const storyData = {
+        ...story,
+        layerData: {
+          ...story.layerData,
+          shortDataId: shortsData.data.data.id
+        }
+      };
+
+      dispatch(storiesSlice.actions.addStory(storyData));
+
       if (params.isEditor) {
         dispatch(storiesSlice.actions.setSelectedLayersGroupId(story.layerData.layersGroupId));
       }
+
+      await API.stories.update({
+        story: storyData,
+        appId: params.appId,
+        groupId: params.groupId,
+        currentLocale,
+        locales
+      });
     }
   }
 );

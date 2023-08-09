@@ -118,6 +118,7 @@ export interface LayerData {
     letter: string;
     points: number;
   };
+  shortDataId?: string;
 }
 
 export interface Story {

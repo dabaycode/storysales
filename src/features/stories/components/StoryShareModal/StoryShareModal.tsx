@@ -10,7 +10,6 @@ import { downloadSvg } from '@utils';
 interface StoryShareModalProps {
   theme?: 'light' | 'dark';
   isOpen: boolean;
-  appToken: string;
   groupId: string;
   storyId: string;
   isAfterPublish?: boolean;
@@ -20,11 +19,10 @@ interface StoryShareModalProps {
 const b = block('StoryShareModal');
 
 export const StoryShareModal: React.FC<StoryShareModalProps> = (props) => {
-  const { isOpen, theme = 'light', isAfterPublish, appToken, groupId, storyId, onClose } = props;
+  const { isOpen, theme = 'light', isAfterPublish, groupId, storyId, onClose } = props;
   const { t } = useTranslation();
 
   const link = useShareLink({
-    appToken,
     groupId,
     storyId
   });

@@ -277,7 +277,6 @@ export const DashboardStories: React.FC<PropsType> = ({ isLoading, type }) => {
 
       {(publishedStoryId || shareStoryId) && (
         <StoryShareModal
-          appToken={app.sdkToken}
           groupId={groupId}
           isAfterPublish={!!publishedStoryId}
           isOpen
