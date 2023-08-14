@@ -962,7 +962,7 @@ export const fetchUpdateStoryWidgetBackground = createAsyncThunk(
       background: BackgroundBlob;
       modalProgressId?: string;
       onUploadProgress?: (value: number, modalProgressId?: string) => void;
-      isImage?: boolean;
+      mediaType?: 'image' | 'video';
     },
     { dispatch }
   ) => {
@@ -980,9 +980,14 @@ export const fetchUpdateStoryWidgetBackground = createAsyncThunk(
       if (storageData && storageData.data) {
         let updateParams;
 
-        if (params.isImage) {
+        if (params.mediaType === 'image') {
           updateParams = {
             imageUrl: storageData.data.data.file_url,
+            fileId: storageData.data.data.id
+          };
+        } else if (params.mediaType === 'video') {
+          updateParams = {
+            videoUrl: storageData.data.data.file_url,
             fileId: storageData.data.data.id
           };
         } else {

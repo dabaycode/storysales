@@ -23,7 +23,8 @@ import {
   useStoryEditorDispatch,
   StoryEditorAction,
   useStoryEditor,
-  ImageWidgetSettings
+  ImageWidgetSettings,
+  VideoWidgetSettings
 } from '@modules';
 import { RootState } from '@store';
 import {
@@ -40,6 +41,7 @@ import {
 import { WidgetPositionLimitsType, WidgetPositionType, WidgetsTypes } from '@storysdk/react';
 import { useParams } from 'react-router-dom';
 import { useCurrentStoriesType, useGetCurrentGroup } from '@features/stories/hooks';
+import { Video } from '@giphy/react-components';
 import { StoryGroupTools } from '../StoryGroupTools';
 import { StoryDesignTools } from '../StoryDesignTools';
 import SkeletonSettings from './SkeletonSettings';
@@ -151,6 +153,17 @@ const renderWidget = (
     case WidgetsTypes.IMAGE:
       return (
         <ImageWidgetSettings
+          key={id}
+          params={params}
+          position={position}
+          onChange={handleChangeParams}
+          onChangeAlign={handleChangeWidgetAlign}
+          onChangePosition={handleChangePosition}
+        />
+      );
+    case WidgetsTypes.VIDEO:
+      return (
+        <VideoWidgetSettings
           key={id}
           params={params}
           position={position}

@@ -18,3 +18,4 @@ export * from './QuizMultipleAnswerWithImageWidget';
 export * from './QuizRateWidget';
 export * from './QuizOpenAnswerWidget';
 export * from './ImageWidget';
+export * from './VideoWidget';

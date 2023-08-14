@@ -21,6 +21,7 @@ import {
   TalkAboutWidgetParamsType,
   TextWidgetParamsType,
   TimerWidgetParamsType,
+  VideoWidgetParamsType,
   WidgetsTypes
 } from '@storysdk/react';
 import i18n from '../../../i18n/i18n';
@@ -103,6 +104,11 @@ class StoryWidgetFactory {
     borderRadius: 0,
     widgetOpacity: 100,
     imageUrl: ''
+  });
+
+  protected [WidgetsTypes.VIDEO] = (): VideoWidgetParamsType => ({
+    widgetOpacity: 100,
+    videoUrl: ''
   });
 
   protected [WidgetsTypes.EMOJI_REACTION] = (): EmojiReactionWidgetParamsType => ({
@@ -407,6 +413,11 @@ class StoryWidgetFactory {
           type: WidgetsTypes.IMAGE,
           params: this[WidgetsTypes.IMAGE]()
         };
+      case WidgetsTypes.VIDEO:
+        return {
+          type: WidgetsTypes.VIDEO,
+          params: this[WidgetsTypes.VIDEO]()
+        };
       default:
         throw new Error('Unknown widget');
     }
@@ -443,6 +454,11 @@ class StoryWidgetFactory {
         return {
           width: WIDGET_PARAMS[WidgetsTypes.IMAGE].width,
           height: WIDGET_PARAMS[WidgetsTypes.IMAGE].height
+        };
+      case WidgetsTypes.VIDEO:
+        return {
+          width: WIDGET_PARAMS[WidgetsTypes.VIDEO].width,
+          height: WIDGET_PARAMS[WidgetsTypes.VIDEO].height
         };
       case WidgetsTypes.RECTANGLE:
         return {

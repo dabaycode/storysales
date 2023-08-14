@@ -11,7 +11,7 @@ import { RootState } from '../../../../store';
 
 const b = block('AccountModuleLayout');
 
-interface Props {}
+interface Props { }
 
 export const AccountModuleLayout: React.FunctionComponent<Props> = (props) => {
   const { children } = props;
@@ -22,14 +22,14 @@ export const AccountModuleLayout: React.FunctionComponent<Props> = (props) => {
   const { t } = useTranslation();
 
   return (
-    <div className={b({ noNav: !app.current })}>
+    <div className={b()}>
       <Header
         className={`${b('header')}`}
         leftNav={<NavButton link="/dashboard" text={t('dashboard.header.backToProjects')} />}
         withLogo={false}
       />
 
-      {app.current && <AppSideNav appId={app.current} className={`${b('side-nav')}`} />}
+      <AppSideNav className={`${b('side-nav')}`} isLoading={!app.current} />
 
       <section className={b('content')}>{children}</section>
     </div>

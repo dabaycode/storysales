@@ -21,7 +21,7 @@ interface Props {
   onLoad(type: 'image' | 'video', file: Blob | string, metadata?: any): void;
 }
 
-const ImageLoader: React.FunctionComponent<Props> = (props) => {
+const ImageLoader: React.FC<Props> = (props) => {
   const dispatch = useAppDispatch();
 
   const { onLoad, value, withVideo } = props;

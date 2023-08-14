@@ -57,6 +57,12 @@ export const WIDGET_PARAMS = {
     x: 30,
     y: 30
   },
+  [WidgetsTypes.VIDEO]: {
+    width: 300,
+    height: 300,
+    x: 30,
+    y: 30
+  },
   [WidgetsTypes.QUIZ_MULTIPLE_ANSWERS]: {
     width: 300,
     height: 27,

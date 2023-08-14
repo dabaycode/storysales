@@ -20,7 +20,7 @@
     border-radius: 16px;
     margin-bottom: 12px;
     transition: 0.2s ease-in-out all;
-    
+
     &:last-child {
       margin-bottom: 0;
     }
@@ -30,14 +30,14 @@
       background: #ffffff;
       color: map-get($fresh-theme-colors, 'black');
     }
-  
+
     &:focus {
       outline: none;
     }
 
     &_current {
       background: #ffffff;
-   
+
       color: map-get($fresh-theme-colors, 'black');
 
       .AppSideNav__icon {
@@ -68,5 +68,12 @@
   &__brand {
     padding-left: 40px;
     margin-bottom: 40px;
+  }
+
+  &__loadContainer {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 0 24px;
   }
 }

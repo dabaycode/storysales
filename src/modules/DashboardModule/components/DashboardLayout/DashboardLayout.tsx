@@ -24,8 +24,6 @@ export const DashboardLayout: React.FC<DashboardLayoutProps> = (props) => {
   const userState = useSelector((store: RootState) => store.user);
   const app = useSelector((store: RootState) => store.appManager);
 
-  const onboarding = useSelector((store: RootState) => store.onboardings);
-
   const [isConfirmOpen, setIsConfrimOpen] = useState(false);
 
   useEffect(() => {
@@ -39,14 +37,14 @@ export const DashboardLayout: React.FC<DashboardLayoutProps> = (props) => {
   useSelectApp(appId);
 
   return (
-    <div className={b({ noNav: !app.current })}>
+    <div className={b()}>
       <Header
         className={`${b('header')}`}
         leftNav={app.current ? <ChooseAppContainer /> : undefined}
         withLogo={false}
       />
 
-      {app.current && <AppSideNav appId={appId} className={`${b('side-nav')}`} />}
+      <AppSideNav className={`${b('side-nav')}`} isLoading={!app.current} />
 
       <section className={b('content')}>
         {!app.current && app.status === 'loaded' ? <AddAppPage /> : children}
