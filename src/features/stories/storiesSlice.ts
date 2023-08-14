@@ -1061,12 +1061,6 @@ export const fetchCreateStory = createAsyncThunk(
         }
       };
 
-      dispatch(storiesSlice.actions.addStory(storyData));
-
-      if (params.isEditor) {
-        dispatch(storiesSlice.actions.setSelectedLayersGroupId(story.layerData.layersGroupId));
-      }
-
       await API.stories.update({
         story: storyData,
         appId: params.appId,
@@ -1074,6 +1068,12 @@ export const fetchCreateStory = createAsyncThunk(
         currentLocale,
         locales
       });
+
+      dispatch(storiesSlice.actions.addStory(storyData));
+
+      if (params.isEditor) {
+        dispatch(storiesSlice.actions.setSelectedLayersGroupId(story.layerData.layersGroupId));
+      }
     }
   }
 );

@@ -68,7 +68,7 @@ class StoryWidgetFactory {
     opacity: 100,
     borderOpacity: 100,
     hasIcon: false,
-    borderRadius: getScalableValue(15, REDUCE_INDEX),
+    borderRadius: getScalableValue(40, REDUCE_INDEX),
     backgroundColor: { type: 'color', value: '#FD19CC' },
     borderWidth: getScalableValue(2, REDUCE_INDEX),
     borderColor: { type: 'color', value: '#ffffff' },
@@ -83,7 +83,7 @@ class StoryWidgetFactory {
       fontSize: 21,
       iconSize: 21,
       borderWidth: 2,
-      borderRadius: 15
+      borderRadius: 40
     }
   });
 

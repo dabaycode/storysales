@@ -28,6 +28,7 @@ import {
   getReducedValue,
   GroupsType,
   STORY_HEIGHT,
+  STORY_HEIGHT_HD,
   StoryEditorPreview,
   Templates
 } from '@features';
@@ -290,10 +291,21 @@ export const EditorStories: React.FC<EditorStoriesProps> = () => {
       let newWidget = widget;
       if (
         widget.editorPosition.alternative?.x !== undefined &&
-        widget.editorPosition.alternative?.y !== undefined
+        widget.editorPosition.alternative?.y !== undefined &&
+        widget.position.alternative?.x !== undefined &&
+        widget.position.alternative?.y !== undefined
       ) {
         newWidget = {
           ...widget,
+          position: {
+            ...widget.position,
+            x: widget.position.alternative.x,
+            y: widget.position.alternative.y,
+            alternative: {
+              x: widget.position.x,
+              y: widget.position.y
+            }
+          },
           editorPosition: {
             ...widget.editorPosition,
             x: widget.editorPosition.alternative.x,
@@ -307,6 +319,13 @@ export const EditorStories: React.FC<EditorStoriesProps> = () => {
       } else {
         newWidget = {
           ...widget,
+          position: {
+            ...widget.position,
+            alternative: {
+              x: widget.position.x,
+              y: widget.position.y
+            }
+          },
           editorPosition: {
             ...widget.editorPosition,
             alternative: {
@@ -319,10 +338,19 @@ export const EditorStories: React.FC<EditorStoriesProps> = () => {
 
       if (
         newSize === StorySize.SMALL &&
-        newWidget.editorPosition.y + newWidget.editorPosition.origin.height > STORY_HEIGHT
+        newWidget.editorPosition.y + newWidget.editorPosition.origin.height > STORY_HEIGHT &&
+        newWidget.position.y + newWidget.position.origin.height > STORY_HEIGHT_HD
       ) {
         newWidget = {
           ...newWidget,
+          position: {
+            ...newWidget.position,
+            y: STORY_HEIGHT_HD - newWidget.position.origin.height,
+            origin: {
+              ...newWidget.position.origin,
+              y: STORY_HEIGHT_HD - newWidget.position.origin.height
+            }
+          },
           editorPosition: {
             ...newWidget.editorPosition,
             y: STORY_HEIGHT - newWidget.editorPosition.origin.height,
@@ -574,6 +602,7 @@ export const EditorStories: React.FC<EditorStoriesProps> = () => {
           isOpen
           storyId={shareStoryId}
           theme="dark"
+          type={type}
           onClose={() => {
             dispatch(storiesSlice.actions.setShareStoryId(null));
             dispatch(currentStoriesSlice.actions.setLastPublishedStoryId(null));
