@@ -136,7 +136,7 @@ export const EditorSimpleTab = () => {
     e.currentTarget.blur();
   };
 
-  const handleLoadImage = async (contentType: 'image' | 'video', file: Blob, metadata?: any) => {
+  const handleLoadMedia = async (contentType: 'image' | 'video', file: Blob, metadata?: any) => {
     const newModalId = nanoid(6);
 
     dispatch(
@@ -156,13 +156,13 @@ export const EditorSimpleTab = () => {
         y: WIDGET_PARAMS[WidgetsTypes.IMAGE].y,
         width: WIDGET_PARAMS[WidgetsTypes.IMAGE].width,
         height: WIDGET_PARAMS[WidgetsTypes.IMAGE].height,
-        realWidth: WIDGET_PARAMS[WidgetsTypes.TEXT].width,
+        realWidth: WIDGET_PARAMS[WidgetsTypes.IMAGE].width,
         realHeight: WIDGET_PARAMS[WidgetsTypes.IMAGE].height,
         rotate: 0,
         origin: {
-          x: WIDGET_PARAMS[WidgetsTypes.TEXT].x,
-          y: WIDGET_PARAMS[WidgetsTypes.TEXT].y,
-          width: WIDGET_PARAMS[WidgetsTypes.TEXT].width,
+          x: WIDGET_PARAMS[WidgetsTypes.IMAGE].x,
+          y: WIDGET_PARAMS[WidgetsTypes.IMAGE].y,
+          width: WIDGET_PARAMS[WidgetsTypes.IMAGE].width,
           height: WIDGET_PARAMS[WidgetsTypes.IMAGE].height
         }
       });
@@ -174,6 +174,34 @@ export const EditorSimpleTab = () => {
           params: {
             ...widget.content.params,
             imageUrl: URL.createObjectURL(file)
+          }
+        }
+      } as EditorWidgetObjectType;
+    } else if (contentType === 'video') {
+      const widget = storyWidgetFactory.makeWithPosition(WidgetsTypes.VIDEO, {
+        x: WIDGET_PARAMS[WidgetsTypes.VIDEO].x,
+        y: WIDGET_PARAMS[WidgetsTypes.VIDEO].y,
+        width: WIDGET_PARAMS[WidgetsTypes.VIDEO].width,
+        height: WIDGET_PARAMS[WidgetsTypes.VIDEO].height,
+        realWidth: WIDGET_PARAMS[WidgetsTypes.VIDEO].width,
+        realHeight: WIDGET_PARAMS[WidgetsTypes.VIDEO].height,
+        rotate: 0,
+        origin: {
+          x: WIDGET_PARAMS[WidgetsTypes.VIDEO].x,
+          y: WIDGET_PARAMS[WidgetsTypes.VIDEO].y,
+          width: WIDGET_PARAMS[WidgetsTypes.VIDEO].width,
+          height: WIDGET_PARAMS[WidgetsTypes.VIDEO].height
+        }
+      });
+
+      newWidget = {
+        ...widget,
+        content: {
+          ...widget.content,
+          params: {
+            ...widget.content.params,
+            videoUrl: URL.createObjectURL(file),
+            metadata
           }
         }
       } as EditorWidgetObjectType;
@@ -189,7 +217,7 @@ export const EditorSimpleTab = () => {
       background: { type: contentType, value: file, metadata } as BackgroundBlob,
       onUploadProgress: onUploadProgress(dispatch),
       modalProgressId: newModalId,
-      isImage: contentType === 'image'
+      mediaType: contentType
     };
 
     if (type === GroupsType.TEMPLATE) {
@@ -215,12 +243,12 @@ export const EditorSimpleTab = () => {
         <ReadOnlyWidgetControl icon={EllipseIcon} justifyStart text={t('editor.widgets.ellipse')} />
       </WidgetItem>
       <WidgetItem>
-        <ImageLoaderWrapper onLoad={handleLoadImage}>
+        <ImageLoaderWrapper onLoad={handleLoadMedia}>
           <ReadOnlyWidgetControl icon={ImageIcon} justifyStart text={t('editor.widgets.image')} />
         </ImageLoaderWrapper>
       </WidgetItem>
       <WidgetItem>
-        <ImageLoaderWrapper onlyVideo onLoad={handleLoadImage}>
+        <ImageLoaderWrapper onlyVideo onLoad={handleLoadMedia}>
           <ReadOnlyWidgetControl icon={VideoIcon} justifyStart text={t('editor.widgets.video')} />
         </ImageLoaderWrapper>
       </WidgetItem>

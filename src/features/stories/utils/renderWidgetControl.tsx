@@ -20,7 +20,8 @@ import {
   QuizOpenAnswerWidget,
   QuizRateWidget,
   GiphyWidget,
-  ImageWidget
+  ImageWidget,
+  VideoWidget
 } from '@storysdk/react';
 import { EditorWidgetObjectType } from '../types';
 
@@ -45,6 +46,8 @@ export function renderWidgetControl(
       return <QuestionWidget elementsSize={elementsSize} isReadOnly params={content.params} />;
     case WidgetsTypes.IMAGE:
       return <ImageWidget params={content.params} />;
+    case WidgetsTypes.VIDEO:
+      return <VideoWidget params={content.params} />;
     case WidgetsTypes.CLICK_ME:
       return <ClickMeWidget isReadOnly params={content.params} />;
     case WidgetsTypes.TALK_ABOUT:
