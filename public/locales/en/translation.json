@@ -319,6 +319,8 @@
             "delete": "Delete",
             "duplicate": "Duplicate"
         },
+        "dragAndDrop": "Drag and Drop here or",
+        "chooseFile": "Choose File",
         "small": "Small",
         "large": "Large",
         "hideTitle": "Hide title",
@@ -372,6 +374,7 @@
         "customFieldPlaceholder": "Custom field",
         "opacity": "Opacity",
         "fill": "Fill",
+        "video": "Video",
         "emoji": "Emoji",
         "question": "Question",
         "finishDate": "Finish date",

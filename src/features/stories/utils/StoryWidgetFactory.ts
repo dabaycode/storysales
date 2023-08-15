@@ -3,6 +3,7 @@ import { getWidgetPositionLimits } from '@features/stories/consts';
 import { DEFAULT_WIDGET_PARAMS, REDUCE_INDEX } from '@features/consts';
 import { WIDGET_PARAMS } from '@modules/EditorModule/components/EditorLayout/components/EditorSidebar/_components/consts';
 import {
+  BackgroundColorType,
   ChooseAnswerWidgetParamsType,
   ClickMeWidgetParamsType,
   EllipseWidgetParamsType,
@@ -63,15 +64,15 @@ class StoryWidgetFactory {
     fontFamily: font ?? 'Roboto',
     fontSize: getScalableValue(21, REDUCE_INDEX),
     iconSize: getScalableValue(21, REDUCE_INDEX),
-    color: { type: 'color', value: '#ffffff' },
+    color: { type: BackgroundColorType.COLOR, value: '#ffffff' },
     fontParams: { style: 'normal', weight: 400 },
     opacity: 100,
     borderOpacity: 100,
     hasIcon: false,
-    borderRadius: getScalableValue(15, REDUCE_INDEX),
-    backgroundColor: { type: 'color', value: '#FD19CC' },
+    borderRadius: getScalableValue(40, REDUCE_INDEX),
+    backgroundColor: { type: BackgroundColorType.COLOR, value: '#FD19CC' },
     borderWidth: getScalableValue(2, REDUCE_INDEX),
-    borderColor: { type: 'color', value: '#ffffff' },
+    borderColor: { type: BackgroundColorType.COLOR, value: '#ffffff' },
     hasBorder: false,
     url: '',
     storyId: nextStoryId ?? '',
@@ -83,16 +84,16 @@ class StoryWidgetFactory {
       fontSize: 21,
       iconSize: 21,
       borderWidth: 2,
-      borderRadius: 15
+      borderRadius: 40
     }
   });
 
   protected [WidgetsTypes.ELLIPSE] = (): EllipseWidgetParamsType => ({
-    fillColor: { type: 'color', value: '#5E50B5' },
+    fillColor: { type: BackgroundColorType.COLOR, value: '#5E50B5' },
     fillOpacity: 100,
     widgetOpacity: 100,
     strokeThickness: getScalableValue(3, REDUCE_INDEX),
-    strokeColor: { type: 'color', value: '#FFFFFF' },
+    strokeColor: { type: BackgroundColorType.COLOR, value: '#FFFFFF' },
     strokeOpacity: 100,
     hasBorder: false,
     editor: {
@@ -128,16 +129,16 @@ class StoryWidgetFactory {
     isTitleHidden: false,
     fontFamily: 'Roboto',
     fontParams: { style: 'normal', weight: 500 },
-    fontColor: { type: 'color', value: '#FFFFFF' }
+    fontColor: { type: BackgroundColorType.COLOR, value: '#FFFFFF' }
   });
 
   protected [WidgetsTypes.RECTANGLE] = (): RectangleWidgetParamsType => ({
-    fillColor: { type: 'color', value: '#5E50B5' },
+    fillColor: { type: BackgroundColorType.COLOR, value: '#5E50B5' },
     fillBorderRadius: getScalableValue(5, REDUCE_INDEX),
     widgetOpacity: 100,
     fillOpacity: 100,
     strokeThickness: getScalableValue(3, REDUCE_INDEX),
-    strokeColor: { type: 'color', value: '#FFFFFF' },
+    strokeColor: { type: BackgroundColorType.COLOR, value: '#FFFFFF' },
     strokeOpacity: 100,
     hasBorder: false,
     editor: {
@@ -153,7 +154,7 @@ class StoryWidgetFactory {
     color: 'white',
     fontFamily: 'Roboto',
     fontParams: { style: 'normal', weight: 400 },
-    fontColor: { type: 'color', value: '#000000' }
+    fontColor: { type: BackgroundColorType.COLOR, value: '#000000' }
   });
 
   protected [WidgetsTypes.SWIPE_UP] = (font?: string): SwipeUpWidgetParamsType => ({
@@ -161,7 +162,7 @@ class StoryWidgetFactory {
     fontFamily: font ?? 'Roboto',
     fontSize: getScalableValue(21, REDUCE_INDEX),
     iconSize: getScalableValue(21, REDUCE_INDEX),
-    color: { type: 'color', value: '#000000' },
+    color: { type: BackgroundColorType.COLOR, value: '#000000' },
     opacity: 100,
     fontParams: { style: 'normal', weight: 400 },
     url: '',
@@ -181,7 +182,7 @@ class StoryWidgetFactory {
     isTitleHidden: false,
     fontFamily: font ?? 'Roboto',
     fontParams: { style: 'normal', weight: 500 },
-    fontColor: { type: 'color', value: '#000000' }
+    fontColor: { type: BackgroundColorType.COLOR, value: '#000000' }
   });
 
   protected [WidgetsTypes.TEXT] = (font?: string): TextWidgetParamsType => ({
@@ -190,11 +191,11 @@ class StoryWidgetFactory {
     fontSize: getScalableValue(21, REDUCE_INDEX),
     fontParams: { style: 'normal', weight: 400 },
     align: 'left',
-    color: { type: 'color', value: '#000000' },
+    color: { type: BackgroundColorType.COLOR, value: '#000000' },
     withFill: false,
     opacity: 100,
     widgetOpacity: 100,
-    backgroundColor: { type: 'color', value: '#ffffff' },
+    backgroundColor: { type: BackgroundColorType.COLOR, value: '#ffffff' },
     backgroundOpacity: 100,
     editor: {
       fontSize: 21
@@ -242,12 +243,12 @@ class StoryWidgetFactory {
     titleFont: {
       fontFamily: 'Roboto',
       fontParams: { style: 'normal', weight: 500 },
-      fontColor: { type: 'color', value: '#FFFFFF' }
+      fontColor: { type: BackgroundColorType.COLOR, value: '#FFFFFF' }
     },
     answersFont: {
       fontFamily: 'Roboto',
       fontParams: { style: 'normal', weight: 500 },
-      fontColor: { type: 'color', value: '#000000' }
+      fontColor: { type: BackgroundColorType.COLOR, value: '#000000' }
     }
   });
 
@@ -277,12 +278,12 @@ class StoryWidgetFactory {
     titleFont: {
       fontFamily: 'Roboto',
       fontParams: { style: 'normal', weight: 500 },
-      fontColor: { type: 'color', value: '#FFFFFF' }
+      fontColor: { type: BackgroundColorType.COLOR, value: '#FFFFFF' }
     },
     answersFont: {
       fontFamily: 'Roboto',
       fontParams: { style: 'normal', weight: 500 },
-      fontColor: { type: 'color', value: '#000000' }
+      fontColor: { type: BackgroundColorType.COLOR, value: '#000000' }
     }
   });
 
@@ -310,12 +311,12 @@ class StoryWidgetFactory {
     titleFont: {
       fontFamily: 'Roboto',
       fontParams: { style: 'normal', weight: 500 },
-      fontColor: { type: 'color', value: '#FFFFFF' }
+      fontColor: { type: BackgroundColorType.COLOR, value: '#FFFFFF' }
     },
     answersFont: {
       fontFamily: 'Roboto',
       fontParams: { style: 'normal', weight: 500 },
-      fontColor: { type: 'color', value: '#000000' }
+      fontColor: { type: BackgroundColorType.COLOR, value: '#000000' }
     }
   });
 
@@ -330,7 +331,7 @@ class StoryWidgetFactory {
     isTitleHidden: false,
     fontFamily: 'Roboto',
     fontParams: { style: 'normal', weight: 500 },
-    fontColor: { type: 'color', value: '#FFFFFF' }
+    fontColor: { type: BackgroundColorType.COLOR, value: '#FFFFFF' }
   });
 
   protected [WidgetsTypes.QUIZ_OPEN_ANSWER] = (): QuizOpenAnswerWidgetParamsType => ({
@@ -338,7 +339,7 @@ class StoryWidgetFactory {
     isTitleHidden: false,
     fontFamily: 'Roboto',
     fontParams: { style: 'normal', weight: 500 },
-    fontColor: { type: 'color', value: '#FFFFFF' }
+    fontColor: { type: BackgroundColorType.COLOR, value: '#FFFFFF' }
   });
 
   public getDefaultParams(

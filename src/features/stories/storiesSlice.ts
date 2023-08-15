@@ -17,7 +17,7 @@ import {
 } from '@modules';
 import { RootState } from '@store';
 import { nanoid } from 'nanoid';
-import { WidgetsTypes } from '@storysdk/react';
+import { MediaType, WidgetsTypes } from '@storysdk/react';
 import { asyncForEach, getStoriesByLayers, getStoriesFlattenedArr } from '@utils';
 import i18n from '../../i18n/i18n';
 import {
@@ -962,7 +962,7 @@ export const fetchUpdateStoryWidgetBackground = createAsyncThunk(
       background: BackgroundBlob;
       modalProgressId?: string;
       onUploadProgress?: (value: number, modalProgressId?: string) => void;
-      mediaType?: 'image' | 'video';
+      mediaType?: MediaType;
     },
     { dispatch }
   ) => {
@@ -980,12 +980,12 @@ export const fetchUpdateStoryWidgetBackground = createAsyncThunk(
       if (storageData && storageData.data) {
         let updateParams;
 
-        if (params.mediaType === 'image') {
+        if (params.mediaType === MediaType.IMAGE) {
           updateParams = {
             imageUrl: storageData.data.data.file_url,
             fileId: storageData.data.data.id
           };
-        } else if (params.mediaType === 'video') {
+        } else if (params.mediaType === MediaType.VIDEO) {
           updateParams = {
             videoUrl: storageData.data.data.file_url,
             fileId: storageData.data.data.id
@@ -1061,12 +1061,6 @@ export const fetchCreateStory = createAsyncThunk(
         }
       };
 
-      dispatch(storiesSlice.actions.addStory(storyData));
-
-      if (params.isEditor) {
-        dispatch(storiesSlice.actions.setSelectedLayersGroupId(story.layerData.layersGroupId));
-      }
-
       await API.stories.update({
         story: storyData,
         appId: params.appId,
@@ -1074,6 +1068,12 @@ export const fetchCreateStory = createAsyncThunk(
         currentLocale,
         locales
       });
+
+      dispatch(storiesSlice.actions.addStory(storyData));
+
+      if (params.isEditor) {
+        dispatch(storiesSlice.actions.setSelectedLayersGroupId(story.layerData.layersGroupId));
+      }
     }
   }
 );

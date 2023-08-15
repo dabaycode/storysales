@@ -34,7 +34,7 @@ export const FreshLinkOutput: React.FC<FreshInputPropsType> = ({
   return (
     <div className={`${b().toString()} ${className ?? ''}`}>
       <div className={b('output', { dark: theme === 'dark' })}>
-        <IconGlobe className={b('icon', { white: theme === 'dark' })} />
+        <IconGlobe className={b('icon', { white: theme === 'dark' }).toString()} />
         <div className={b('outputValue')}>{value}</div>
 
         <CopyToClipboard text={value} onCopy={copyValue}>

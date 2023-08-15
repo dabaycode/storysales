@@ -13,6 +13,7 @@ import {
 import { FONT_STYLES } from '@features';
 import { useTranslation } from 'react-i18next';
 import {
+  BackgroundColorType,
   QuestionWidgetParamsType,
   WidgetPositionLimitsType,
   WidgetPositionType
@@ -209,8 +210,8 @@ export const QuestionWidgetSettings = memo(
           <SettingsBox.Field>
             <ControlGroup sub>
               <ColorPicker
+                availableTypes={[BackgroundColorType.COLOR, BackgroundColorType.GRADIENT]}
                 value={params.fontColor}
-                withoutImage
                 onChange={(value) => handleChange('fontColor', value)}
               />
               <SettingsInput

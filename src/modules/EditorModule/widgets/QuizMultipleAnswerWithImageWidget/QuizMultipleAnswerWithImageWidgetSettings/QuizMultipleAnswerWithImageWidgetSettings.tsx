@@ -31,6 +31,7 @@ import { API } from '@services';
 import { nanoid } from 'nanoid';
 import { onUploadProgress } from '@features/inform';
 import {
+  BackgroundColorType,
   QuizMultipleAnswerWithImageWidgetParamsType,
   WidgetPositionLimitsType,
   WidgetPositionType
@@ -397,8 +398,8 @@ export const QuizMultipleAnswerWithImageWidgetSettings: React.FC<QuizMultipleAns
         <SettingsBox.Field>
           <ControlGroup sub>
             <ColorPicker
+              availableTypes={[BackgroundColorType.COLOR, BackgroundColorType.GRADIENT]}
               value={params.titleFont.fontColor}
-              withoutImage
               onChange={(value) => handleChangeTextStyle('titleFont', 'fontColor', value)}
             />
             <SettingsInput
@@ -431,8 +432,8 @@ export const QuizMultipleAnswerWithImageWidgetSettings: React.FC<QuizMultipleAns
         <SettingsBox.Field>
           <ControlGroup sub>
             <ColorPicker
+              availableTypes={[BackgroundColorType.COLOR, BackgroundColorType.GRADIENT]}
               value={params.answersFont.fontColor}
-              withoutImage
               onChange={(value) => handleChangeTextStyle('answersFont', 'fontColor', value)}
             />
             <SettingsInput

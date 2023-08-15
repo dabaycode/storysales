@@ -21,6 +21,7 @@ import { getChangedOpacityColor, getOpacityFromColor } from '@modules/EditorModu
 import { SettingsFontSelector } from '@features/stories/editorSettings/components/SettingsFontSelector/SettingsFontSelector';
 import { useTranslation } from 'react-i18next';
 import {
+  BackgroundColorType,
   ClickMeWidgetParamsType,
   WidgetPositionLimitsType,
   WidgetPositionType
@@ -221,7 +222,11 @@ export const ClickMeWidgetSettings = React.memo((props: ClickMeWidgetSettingsPro
 
       <SettingsBox.Group title={t('editor.buttonColor')}>
         <ControlGroup sub>
-          <ColorPicker value={params.backgroundColor} onChange={handleChange('backgroundColor')} />
+          <ColorPicker
+            availableTypes={[BackgroundColorType.COLOR, BackgroundColorType.GRADIENT]}
+            value={params.backgroundColor}
+            onChange={handleChange('backgroundColor')}
+          />
           <SettingsInput
             icon={<DropIcon />}
             max={100}
@@ -263,7 +268,11 @@ export const ClickMeWidgetSettings = React.memo((props: ClickMeWidgetSettingsPro
         </SettingsBox.Field>
         <SettingsBox.Field>
           <ControlGroup sub>
-            <ColorPicker value={params.color} withoutImage onChange={handleChange('color')} />
+            <ColorPicker
+              availableTypes={[BackgroundColorType.COLOR, BackgroundColorType.GRADIENT]}
+              value={params.color}
+              onChange={handleChange('color')}
+            />
             <SettingsInput
               icon={<DropIcon />}
               max={100}
@@ -283,7 +292,7 @@ export const ClickMeWidgetSettings = React.memo((props: ClickMeWidgetSettingsPro
         <SettingsBox.Field>
           <ControlGroup sub>
             <ColorPicker
-              onlyColor
+              availableTypes={[BackgroundColorType.COLOR]}
               value={params.borderColor}
               onChange={handleChange('borderColor')}
             />

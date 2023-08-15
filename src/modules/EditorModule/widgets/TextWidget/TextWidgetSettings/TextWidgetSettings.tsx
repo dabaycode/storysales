@@ -14,7 +14,7 @@ import { FONT_STYLES, FONT_SIZE_LIMITS } from '@features/stories/editorSettings/
 import { getChangedOpacityColor, getOpacityFromColor } from '@modules/EditorModule/utils';
 import { SettingsFontSelector } from '@features/stories/editorSettings/components/SettingsFontSelector/SettingsFontSelector';
 import { useTranslation } from 'react-i18next';
-import { TextWidgetParamsType, WidgetPositionType } from '@storysdk/react';
+import { BackgroundColorType, TextWidgetParamsType, WidgetPositionType } from '@storysdk/react';
 import { REDUCE_INDEX, getScalableValue } from '@features';
 import { Icon } from '@components';
 
@@ -181,7 +181,11 @@ export const TextWidgetSettings: React.FC<TextWidgetSettingsProps> = (props) => 
         </SettingsBox.Field>
         <SettingsBox.Field>
           <ControlGroup sub>
-            <ColorPicker value={params.color} withoutImage onChange={handleChange('color')} />
+            <ColorPicker
+              availableTypes={[BackgroundColorType.COLOR, BackgroundColorType.GRADIENT]}
+              value={params.color}
+              onChange={handleChange('color')}
+            />
             <SettingsInput
               icon={<DropIcon />}
               max={100}
@@ -203,8 +207,8 @@ export const TextWidgetSettings: React.FC<TextWidgetSettingsProps> = (props) => 
       >
         <ControlGroup sub>
           <ColorPicker
+            availableTypes={[BackgroundColorType.COLOR, BackgroundColorType.GRADIENT]}
             value={params.backgroundColor}
-            withoutImage
             onChange={handleChange('backgroundColor')}
           />
           <SettingsInput

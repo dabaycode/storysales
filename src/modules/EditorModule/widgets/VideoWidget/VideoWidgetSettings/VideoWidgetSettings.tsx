@@ -1,5 +1,5 @@
 import React from 'react';
-import { SettingsBox } from '@modules';
+import { ColorPicker, SettingsBox } from '@modules';
 import {
   ControlGroup,
   SettingAlignOnChangeType,
@@ -8,10 +8,27 @@ import {
   SettingsSlider
 } from '@features/stories/editorSettings/components';
 import { useTranslation } from 'react-i18next';
-import { VideoWidgetParamsType, WidgetPositionType } from '@storysdk/react';
+import {
+  MediaType,
+  VideoWidgetParamsType,
+  WidgetPositionType,
+  WidgetsTypes
+} from '@storysdk/react';
+import { nanoid } from 'nanoid';
+import {
+  BackgroundBlob,
+  GroupsType,
+  fetchUpdateStoryWidgetBackground,
+  fetchUpdateTemplateStoryWidgetBackground,
+  informSlice,
+  onUploadProgress
+} from '@features';
+import { useParams } from 'react-router-dom';
+import { useAppDispatch } from '@store';
 import { Icon } from '@components';
 
-type Props = {
+type VideoWidgetProps = {
+  id: string;
   position: WidgetPositionType;
   params: VideoWidgetParamsType;
   onChange(params: VideoWidgetParamsType): void;
@@ -19,8 +36,14 @@ type Props = {
   onChangeAlign(alignParams: SettingAlignOnChangeType): void;
 };
 
-export const VideoWidgetSettings: React.FC<Props> = (props) => {
-  const { params, position, onChange, onChangeAlign, onChangePosition } = props;
+export const VideoWidgetSettings: React.FC<VideoWidgetProps> = (props) => {
+  const { type } = useParams<{
+    type: GroupsType;
+  }>();
+
+  const { id, params, position, onChange, onChangeAlign, onChangePosition } = props;
+
+  const dispatch = useAppDispatch();
 
   const handleChange = (field: string) => (value: any) => {
     onChange({
@@ -38,6 +61,34 @@ export const VideoWidgetSettings: React.FC<Props> = (props) => {
       },
       field !== 'width' && field !== 'height'
     );
+  };
+
+  const handleChangeVideo = (videoParams: { type: MediaType; value: Blob }) => {
+    const newModalId = nanoid(6);
+
+    dispatch(
+      informSlice.actions.addMessage({
+        id: newModalId,
+        type: 'progress',
+        // @ts-ignore
+        text: videoParams.value.name
+      })
+    );
+
+    const widgetParams = {
+      widgetId: id,
+      widgetType: WidgetsTypes.VIDEO,
+      background: { type: MediaType.VIDEO, value: videoParams.value } as BackgroundBlob,
+      onUploadProgress: onUploadProgress(dispatch),
+      modalProgressId: newModalId,
+      mediaType: MediaType.VIDEO
+    };
+
+    if (type === GroupsType.TEMPLATE) {
+      dispatch(fetchUpdateTemplateStoryWidgetBackground(widgetParams));
+    } else {
+      dispatch(fetchUpdateStoryWidgetBackground(widgetParams));
+    }
   };
 
   return (
@@ -98,6 +149,20 @@ export const VideoWidgetSettings: React.FC<Props> = (props) => {
             value={position.rotate ? Math.round(position.rotate) : 0}
             valuePostfix="°"
             onChange={handleChangePosition('rotate')}
+          />
+        </SettingsBox.Field>
+      </SettingsBox.Group>
+      <SettingsBox.Group title={t('editor.video')}>
+        <SettingsBox.Field>
+          <ColorPicker
+            availableTypes={[MediaType.VIDEO]}
+            value={{
+              type: MediaType.VIDEO,
+              value: params.videoUrl,
+              fileId: params.fileId,
+              metadata: params.metadata
+            }}
+            onChange={handleChangeVideo}
           />
         </SettingsBox.Field>
       </SettingsBox.Group>

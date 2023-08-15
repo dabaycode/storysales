@@ -1,5 +1,5 @@
 import React from 'react';
-import { SettingsBox } from '@modules';
+import { ColorPicker, SettingsBox } from '@modules';
 import {
   ControlGroup,
   SettingAlignOnChangeType,
@@ -8,10 +8,27 @@ import {
   SettingsSlider
 } from '@features/stories/editorSettings/components';
 import { useTranslation } from 'react-i18next';
-import { ImageWidgetParamsType, WidgetPositionType } from '@storysdk/react';
+import {
+  ImageWidgetParamsType,
+  MediaType,
+  WidgetPositionType,
+  WidgetsTypes
+} from '@storysdk/react';
+import { useParams } from 'react-router-dom';
+import {
+  BackgroundBlob,
+  GroupsType,
+  fetchUpdateStoryWidgetBackground,
+  fetchUpdateTemplateStoryWidgetBackground,
+  informSlice,
+  onUploadProgress
+} from '@features';
+import { nanoid } from 'nanoid';
+import { useAppDispatch } from '@store';
 import { Icon } from '@components';
 
-type Props = {
+type ImageWidgetProps = {
+  id: string;
   position: WidgetPositionType;
   params: ImageWidgetParamsType;
   onChange(params: ImageWidgetParamsType): void;
@@ -19,8 +36,14 @@ type Props = {
   onChangeAlign(alignParams: SettingAlignOnChangeType): void;
 };
 
-export const ImageWidgetSettings: React.FC<Props> = (props) => {
-  const { params, position, onChange, onChangeAlign, onChangePosition } = props;
+export const ImageWidgetSettings: React.FC<ImageWidgetProps> = (props) => {
+  const { type } = useParams<{
+    type: GroupsType;
+  }>();
+
+  const { id, params, position, onChange, onChangeAlign, onChangePosition } = props;
+
+  const dispatch = useAppDispatch();
 
   const handleChange = (field: string) => (value: any) => {
     onChange({
@@ -38,6 +61,34 @@ export const ImageWidgetSettings: React.FC<Props> = (props) => {
       },
       field !== 'width' && field !== 'height'
     );
+  };
+
+  const handleChangeImage = (imageParams: { type: MediaType; value: Blob }) => {
+    const newModalId = nanoid(6);
+
+    dispatch(
+      informSlice.actions.addMessage({
+        id: newModalId,
+        type: 'progress',
+        // @ts-ignore
+        text: imageParams.value.name
+      })
+    );
+
+    const widgetParams = {
+      widgetId: id,
+      widgetType: WidgetsTypes.IMAGE,
+      background: { type: MediaType.IMAGE, value: imageParams.value } as BackgroundBlob,
+      onUploadProgress: onUploadProgress(dispatch),
+      modalProgressId: newModalId,
+      mediaType: MediaType.IMAGE
+    };
+
+    if (type === GroupsType.TEMPLATE) {
+      dispatch(fetchUpdateTemplateStoryWidgetBackground(widgetParams));
+    } else {
+      dispatch(fetchUpdateStoryWidgetBackground(widgetParams));
+    }
   };
 
   return (
@@ -105,6 +156,19 @@ export const ImageWidgetSettings: React.FC<Props> = (props) => {
             type="number"
             value={params.borderRadius}
             onChange={handleChange('borderRadius')}
+          />
+        </SettingsBox.Field>
+      </SettingsBox.Group>
+      <SettingsBox.Group title={t('editor.image')}>
+        <SettingsBox.Field>
+          <ColorPicker
+            availableTypes={[MediaType.IMAGE]}
+            value={{
+              type: MediaType.IMAGE,
+              value: params.imageUrl,
+              fileId: params.fileId
+            }}
+            onChange={handleChangeImage}
           />
         </SettingsBox.Field>
       </SettingsBox.Group>

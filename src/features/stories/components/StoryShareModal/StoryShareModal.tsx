@@ -2,16 +2,18 @@ import React, { useRef } from 'react';
 import block from 'bem-cn';
 import { useTranslation } from 'react-i18next';
 import QRCode from 'react-qr-code';
+import { GroupsType } from '@features/groups';
 import { FreshModal, FreshModalTitle, FreshButton, FreshLinkOutput } from '@components/_fresh';
 import { useShareLink } from '@hooks';
-import './StoryShareModal.scss';
 import { downloadSvg } from '@utils';
+import './StoryShareModal.scss';
 
 interface StoryShareModalProps {
   theme?: 'light' | 'dark';
   isOpen: boolean;
   groupId: string;
   storyId: string;
+  type: GroupsType;
   isAfterPublish?: boolean;
   onClose(): void;
 }
@@ -19,12 +21,13 @@ interface StoryShareModalProps {
 const b = block('StoryShareModal');
 
 export const StoryShareModal: React.FC<StoryShareModalProps> = (props) => {
-  const { isOpen, theme = 'light', isAfterPublish, groupId, storyId, onClose } = props;
+  const { isOpen, theme = 'light', type, isAfterPublish, groupId, storyId, onClose } = props;
   const { t } = useTranslation();
 
   const link = useShareLink({
     groupId,
-    storyId
+    storyId,
+    type
   });
 
   const qrCodeRef = useRef(null);

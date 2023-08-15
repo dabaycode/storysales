@@ -281,6 +281,7 @@ export const DashboardStories: React.FC<PropsType> = ({ isLoading, type }) => {
           isAfterPublish={!!publishedStoryId}
           isOpen
           storyId={publishedStoryId || shareStoryId || ''}
+          type={type}
           onClose={() => {
             setPublishedStoryId(null);
             setShareStoryId(null);

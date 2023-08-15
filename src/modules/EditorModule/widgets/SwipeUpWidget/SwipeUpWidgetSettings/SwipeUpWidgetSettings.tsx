@@ -13,6 +13,7 @@ import { getChangedOpacityColor, getOpacityFromColor } from '@modules/EditorModu
 import { SettingsFontSelector } from '@features/stories/editorSettings/components/SettingsFontSelector/SettingsFontSelector';
 import { useTranslation } from 'react-i18next';
 import {
+  BackgroundColorType,
   SwipeUpWidgetParamsType,
   WidgetPositionLimitsType,
   WidgetPositionType
@@ -160,7 +161,11 @@ export const SwipeUpWidgetSettings = memo(
           </SettingsBox.Field>
           <SettingsBox.Field>
             <ControlGroup sub>
-              <ColorPicker value={params.color} withoutImage onChange={handleChange('color')} />
+              <ColorPicker
+                availableTypes={[BackgroundColorType.COLOR, BackgroundColorType.GRADIENT]}
+                value={params.color}
+                onChange={handleChange('color')}
+              />
               <SettingsInput
                 icon={<DropIcon />}
                 max={100}

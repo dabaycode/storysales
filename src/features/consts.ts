@@ -13,9 +13,9 @@ export const STORY_HEIGHT = 640;
 export const STORY_HEIGHT_LARGE = 780;
 
 // export const SCALE_INDEX = 2.76;
-// export const STORY_WIDTH = 1080;
-// export const STORY_HEIGHT = 1920;
-// export const STORY_HEIGHT_LARGE = 2338;
+export const STORY_WIDTH_HD = 1080;
+export const STORY_HEIGHT_HD = 1920;
+export const STORY_HEIGHT_LARGE_HD = 2338;
 
 export const STORY_CENTER = {
   x: STORY_WIDTH / 2,

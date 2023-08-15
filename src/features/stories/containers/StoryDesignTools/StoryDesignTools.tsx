@@ -45,7 +45,7 @@ import {
 import { useGroupPublish } from '@features/groups/hooks';
 import { COLOR_DEFAULT } from '@modules/EditorModule/widgets/_components/ColorPicker/constants/colorPickerStyles';
 import block from 'bem-cn';
-import { BackgroundType } from '@storysdk/react';
+import { BackgroundColorType, BackgroundType, MediaType } from '@storysdk/react';
 import { Icon, SwitchGroup } from '@components';
 import { getActiveStoriesFlattenedArr, getInitStoryParams } from '@utils';
 import { SettingsButton } from '../../editorSettings/components/SettingsButton/SettingsButton';
@@ -414,9 +414,14 @@ export const StoryDesignTools: React.FC = () => {
       </SettingsBox.Group>
       <SettingsBox.Group title={t('editor.background')}>
         <ColorPicker
+          availableTypes={[
+            BackgroundColorType.COLOR,
+            BackgroundColorType.GRADIENT,
+            MediaType.IMAGE,
+            MediaType.VIDEO
+          ]}
           className={b('colorPicker')}
           value={selectedStory?.background ?? COLOR_DEFAULT}
-          withVideo
           onChange={handleChangeBackground}
         />
         <SwitchGroup

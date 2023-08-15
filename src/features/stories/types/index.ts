@@ -5,6 +5,7 @@ import {
   EllipseState,
   EmojiReactionState,
   GiphyState,
+  MediaType,
   QuestionState,
   QuizMultipleAnswerState,
   QuizMultipleAnswerWithImageState,
@@ -65,8 +66,7 @@ export enum ScoreType {
   NUMBERS = 'numbers',
   LETTERS = 'letters'
 }
-
-export type BackgroundBlob = { type: 'image' | 'video'; value: Blob; metadata?: any };
+export type BackgroundBlob = { type: MediaType; value: Blob; metadata?: any };
 export interface GroupPositionType {
   x: number;
   y: number;
