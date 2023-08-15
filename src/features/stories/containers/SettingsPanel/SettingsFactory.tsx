@@ -41,7 +41,6 @@ import {
 import { WidgetPositionLimitsType, WidgetPositionType, WidgetsTypes } from '@storysdk/react';
 import { useParams } from 'react-router-dom';
 import { useCurrentStoriesType, useGetCurrentGroup } from '@features/stories/hooks';
-import { Video } from '@giphy/react-components';
 import { StoryGroupTools } from '../StoryGroupTools';
 import { StoryDesignTools } from '../StoryDesignTools';
 import SkeletonSettings from './SkeletonSettings';
@@ -153,6 +152,7 @@ const renderWidget = (
     case WidgetsTypes.IMAGE:
       return (
         <ImageWidgetSettings
+          id={id}
           key={id}
           params={params}
           position={position}
@@ -164,6 +164,7 @@ const renderWidget = (
     case WidgetsTypes.VIDEO:
       return (
         <VideoWidgetSettings
+          id={id}
           key={id}
           params={params}
           position={position}

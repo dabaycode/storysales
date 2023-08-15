@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useMemo } from 'react';
 import block from 'bem-cn';
 import { FileDrop } from 'react-file-drop';
 import { useAppDispatch } from '@store';
@@ -10,21 +10,22 @@ import {
   MAX_FILE_SIZE_MB,
   MAX_VIDEO_DURATION_SEC
 } from '@features';
+import { BackgroundFillType, MediaType } from '@storysdk/react';
 import { Icon } from '@components';
-import './ImageLoader.scss';
+import './MediaLoader.scss';
 
-const b = block('ImageLoader');
+const b = block('MediaLoader');
 
 interface Props {
-  withVideo?: boolean;
+  availableTypes: BackgroundFillType[];
   value: string | null;
-  onLoad(type: 'image' | 'video', file: Blob | string, metadata?: any): void;
+  onLoad(type: MediaType, file: Blob | string, metadata?: any): void;
 }
 
-const ImageLoader: React.FC<Props> = (props) => {
+const MediaLoader: React.FC<Props> = (props) => {
   const dispatch = useAppDispatch();
 
-  const { onLoad, value, withVideo } = props;
+  const { onLoad, value, availableTypes } = props;
   const fileInputRef = React.useRef<HTMLInputElement>(null);
   const [image, setImage] = React.useState<string | null>(value);
 
@@ -46,9 +47,9 @@ const ImageLoader: React.FC<Props> = (props) => {
               text: `${t('errors.fileSize')} ${MAX_FILE_SIZE_MB}MB.`
             })
           );
-        } else if (files[0].type.includes('image')) {
-          onLoad('image', files[0]);
-        } else if (files[0].type.includes('video') && withVideo) {
+        } else if (files[0].type.includes('image') && availableTypes?.includes(MediaType.IMAGE)) {
+          onLoad(MediaType.IMAGE, files[0]);
+        } else if (files[0].type.includes('video') && availableTypes?.includes(MediaType.VIDEO)) {
           if (setImage) {
             setImage(null);
           }
@@ -67,7 +68,7 @@ const ImageLoader: React.FC<Props> = (props) => {
                 })
               );
             } else {
-              onLoad('video', file, { duration });
+              onLoad(MediaType.VIDEO, file, { duration });
             }
 
             video.remove();
@@ -85,6 +86,24 @@ const ImageLoader: React.FC<Props> = (props) => {
     }
   };
 
+  const acceptedTypes = useMemo(() => {
+    let types = '';
+
+    if (availableTypes?.includes(MediaType.IMAGE)) {
+      types += 'image/jpeg,image/png,image/gif,image/webp';
+
+      if (availableTypes?.includes(MediaType.VIDEO)) {
+        types += ',';
+      }
+    }
+
+    if (availableTypes?.includes(MediaType.VIDEO)) {
+      types += 'video/mp4,video/x-m4v,video/webm,video/ogg,video/ogv,video/avi';
+    }
+
+    return types;
+  }, [availableTypes]);
+
   return (
     <div className={b()}>
       {image ? (
@@ -98,14 +117,14 @@ const ImageLoader: React.FC<Props> = (props) => {
           <div className={b('fileDropTarget')}>
             <Icon className={b('icon').toString()} name="image" variant="editor" />
             <div className={b('title')}>
-              Drag and Drop here or <span className={b('fileInputControl')}>Choose File</span>
+              {t('editor.dragAndDrop')}{' '}
+              <span className={b('fileInputControl')}>{t('editor.chooseFile')}</span>
             </div>
           </div>
         </FileDrop>
       )}
       <input
-        accept={`image/jpeg,image/png,image/gif,image/webp${withVideo ? ',video/mp4,video/x-m4v,video/webm,video/ogg,video/ogv,video/avi' : ''
-          }`}
+        accept={acceptedTypes}
         className={b('fileInput')}
         hidden
         ref={fileInputRef}
@@ -116,4 +135,4 @@ const ImageLoader: React.FC<Props> = (props) => {
   );
 };
 
-export default ImageLoader;
+export default MediaLoader;

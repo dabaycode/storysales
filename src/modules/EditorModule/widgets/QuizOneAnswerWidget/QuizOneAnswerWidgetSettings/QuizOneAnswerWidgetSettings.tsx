@@ -25,6 +25,7 @@ import { useTranslation } from 'react-i18next';
 import { EmojiData } from 'emoji-mart';
 import { nanoid } from 'nanoid';
 import {
+  BackgroundColorType,
   QuizOneAnswerWidgetParamsType,
   WidgetPositionLimitsType,
   WidgetPositionType
@@ -291,8 +292,8 @@ export const QuizOneAnswerWidgetSettings: React.FC<QuizOneAnswerWidgetSettingsPr
         <SettingsBox.Field>
           <ControlGroup sub>
             <ColorPicker
+              availableTypes={[BackgroundColorType.COLOR, BackgroundColorType.GRADIENT]}
               value={params.titleFont.fontColor}
-              withoutImage
               onChange={(value) => handleChangeTextStyle('titleFont', 'fontColor', value)}
             />
             <SettingsInput
@@ -325,8 +326,8 @@ export const QuizOneAnswerWidgetSettings: React.FC<QuizOneAnswerWidgetSettingsPr
         <SettingsBox.Field>
           <ControlGroup sub>
             <ColorPicker
+              availableTypes={[BackgroundColorType.COLOR, BackgroundColorType.GRADIENT]}
               value={params.answersFont.fontColor}
-              withoutImage
               onChange={(value) => handleChangeTextStyle('answersFont', 'fontColor', value)}
             />
             <SettingsInput

@@ -23,6 +23,7 @@ import {
 import { FONT_STYLES, GroupsType } from '@features';
 import { useTranslation } from 'react-i18next';
 import {
+  BackgroundColorType,
   SliderWidgetParamsType,
   WidgetPositionLimitsType,
   WidgetPositionType
@@ -239,8 +240,8 @@ export const SliderWidgetSettings = memo(
           <SettingsBox.Field>
             <ControlGroup sub>
               <ColorPicker
+                availableTypes={[BackgroundColorType.COLOR, BackgroundColorType.GRADIENT]}
                 value={params.fontColor}
-                withoutImage
                 onChange={(value) => handleChange('fontColor', value)}
               />
               <SettingsInput

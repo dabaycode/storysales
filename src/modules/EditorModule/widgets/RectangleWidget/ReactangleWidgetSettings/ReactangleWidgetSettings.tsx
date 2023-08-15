@@ -22,7 +22,9 @@ import { onUploadProgress } from '@features/inform/utils';
 import { nanoid } from 'nanoid';
 import { useTranslation } from 'react-i18next';
 import {
+  BackgroundColorType,
   BackgroundType,
+  MediaType,
   RectangleWidgetParamsType,
   WidgetPositionType,
   WidgetsTypes
@@ -80,7 +82,7 @@ export const ReactangleWidgetSettings: React.FC<Props> = (props) => {
 
   // TODO: Unify this function
   const handleChangeBackground = (background: BackgroundBlob | BackgroundType) => {
-    if (background.type === 'video' || background.type === 'image') {
+    if (background.type === MediaType.VIDEO || background.type === MediaType.IMAGE) {
       const newModalId = nanoid(6);
 
       dispatch(
@@ -229,7 +231,16 @@ export const ReactangleWidgetSettings: React.FC<Props> = (props) => {
       <SettingsBox.Group title={t('editor.fill')}>
         <SettingsBox.Field>
           <ControlGroup sub>
-            <ColorPicker value={params.fillColor} withVideo onChange={handleChangeBackground} />
+            <ColorPicker
+              availableTypes={[
+                MediaType.IMAGE,
+                MediaType.VIDEO,
+                BackgroundColorType.COLOR,
+                BackgroundColorType.GRADIENT
+              ]}
+              value={params.fillColor}
+              onChange={handleChangeBackground}
+            />
             <SettingsInput
               icon={<DropIcon />}
               type="number"
@@ -247,7 +258,7 @@ export const ReactangleWidgetSettings: React.FC<Props> = (props) => {
         <SettingsBox.Field>
           <ControlGroup sub>
             <ColorPicker
-              onlyColor
+              availableTypes={[BackgroundColorType.COLOR]}
               value={params.strokeColor}
               onChange={handleChange('strokeColor')}
             />

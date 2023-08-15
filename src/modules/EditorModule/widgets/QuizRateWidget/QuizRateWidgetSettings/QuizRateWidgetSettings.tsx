@@ -19,6 +19,7 @@ import {
 } from '@features';
 import { useTranslation } from 'react-i18next';
 import {
+  BackgroundColorType,
   QuizRateWidgetParamsType,
   WidgetPositionLimitsType,
   WidgetPositionType
@@ -230,8 +231,8 @@ export const QuizRateWidgetSettings: React.FC<QuizRateWidgetSettingsProps> = (pr
         <SettingsBox.Field>
           <ControlGroup sub>
             <ColorPicker
+              availableTypes={[BackgroundColorType.COLOR, BackgroundColorType.GRADIENT]}
               value={params.fontColor}
-              withoutImage
               onChange={(value) => handleChange('fontColor', value)}
             />
             <SettingsInput

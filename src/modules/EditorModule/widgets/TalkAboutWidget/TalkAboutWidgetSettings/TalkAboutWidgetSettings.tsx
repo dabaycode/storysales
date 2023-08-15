@@ -15,6 +15,7 @@ import { useAppDispatch } from '@store';
 import { useTranslation } from 'react-i18next';
 import { getChangedOpacityColor, getOpacityFromColor } from '@modules/EditorModule/utils';
 import {
+  BackgroundColorType,
   TalkAboutWidgetParamsType,
   WidgetPositionLimitsType,
   WidgetPositionType
@@ -216,8 +217,8 @@ export const TalkAboutWidgetSettings: React.FunctionComponent<Props> = (props) =
         <SettingsBox.Field>
           <ControlGroup sub>
             <ColorPicker
+              availableTypes={[BackgroundColorType.COLOR, BackgroundColorType.GRADIENT]}
               value={params.fontColor}
-              withoutImage
               onChange={handleChange('fontColor')}
             />
             <SettingsInput

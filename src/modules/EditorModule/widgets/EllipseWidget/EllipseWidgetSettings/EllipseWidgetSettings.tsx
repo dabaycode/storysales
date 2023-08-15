@@ -22,8 +22,10 @@ import { BackgroundBlob } from '@features/stories/types';
 import { nanoid } from 'nanoid';
 import { useTranslation } from 'react-i18next';
 import {
+  BackgroundColorType,
   BackgroundType,
   EllipseWidgetParamsType,
+  MediaType,
   WidgetPositionType,
   WidgetsTypes
 } from '@storysdk/react';
@@ -222,7 +224,15 @@ export const EllipseWidgetSettings: React.FC<Props> = (props) => {
       <SettingsBox.Group title={t('editor.fill')}>
         <SettingsBox.Field>
           <ControlGroup sub>
-            <ColorPicker value={params.fillColor} onChange={handleChangeBackground} />
+            <ColorPicker
+              availableTypes={[
+                BackgroundColorType.COLOR,
+                BackgroundColorType.GRADIENT,
+                MediaType.IMAGE
+              ]}
+              value={params.fillColor}
+              onChange={handleChangeBackground}
+            />
             <SettingsInput
               icon={<DropIcon />}
               type="number"
@@ -240,7 +250,7 @@ export const EllipseWidgetSettings: React.FC<Props> = (props) => {
         <SettingsBox.Field>
           <ControlGroup sub>
             <ColorPicker
-              onlyColor
+              availableTypes={[BackgroundColorType.COLOR]}
               value={params.strokeColor}
               onChange={handleChange('strokeColor')}
             />
