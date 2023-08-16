@@ -21,3 +21,4 @@ export * from './copyToClipboard';
 export * from './downloadSvg';
 export * from './getLastStoryPosition';
 export * from './getRenderContent';
+export * from './getFontsLink';
