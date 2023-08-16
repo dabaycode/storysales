@@ -1,5 +1,6 @@
 variables:
-  PULL_IMAGE: ${CI_REGISTRY}/${CI_PROJECT_PATH}
+  CONTAINER_IMAGE_NAME: ${CI_REGISTRY}/${CI_PROJECT_PATH}
+  BASE_IMAGE: node:16-alpine
 
 stages:
   - build
@@ -7,19 +8,19 @@ stages:
 
 DockerImage:
   stage: build
-  image: docker:latest
-  services:
-    - docker:dind
+  image: gcr.io/kaniko-project/executor:v1.9.0-debug
   script:
-    - docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD $CI_REGISTRY
-    - docker build -t $(./docker-image-name.sh) .
-    - docker push $(./docker-image-name.sh)
-    - echo $(ONLY_VERSION=true ./docker-image-name.sh)  >| .dockerimagetag_$CI_BUILD_REF
-  artifacts:
-    when: on_success
-    paths:
-      - .dockerimagetag_$CI_BUILD_REF
-    expire_in: 25 mins
+    - mkdir -p /kaniko/.docker
+    - echo "{\"auths\":{\"$CI_REGISTRY\":{\"auth\":\"$(echo -n $CI_REGISTRY_USER:$CI_REGISTRY_PASSWORD | base64)\"}}}" > /kaniko/.docker/config.json
+    - >
+      /kaniko/executor
+      --cache=true
+      --cache-copy-layers=true
+      --cache-ttl=3h
+      --context ${CI_PROJECT_DIR}
+      --dockerfile ${CI_PROJECT_DIR}/Dockerfile
+      --build-arg BASE_IMAGE=${BASE_IMAGE}
+      --destination ${CONTAINER_IMAGE_NAME}:${CONTAINER_IMAGE_TAG}
 
 .deploy: &deploy
   stage: deploy
@@ -30,7 +31,7 @@ DockerImage:
     - echo ${KUBECFG} | base64 -d > ~/.kube/config
   script:
     - export IMAGE_TAG=`cat .dockerimagetag_$CI_BUILD_REF`
-    - helm upgrade storysdk-react --install -f chart/${NAMESPACE}.values.yaml --namespace ${NAMESPACE} chart --set image.repository=${PULL_IMAGE},image.tag=${IMAGE_TAG} --set global.env=${NAMESPACE}
+    - helm upgrade storysdk-react --install -f chart/${NAMESPACE}.values.yaml --namespace ${NAMESPACE} chart --set image.repository=${CONTAINER_IMAGE_NAME},image.tag=${IMAGE_TAG} --set global.env=${NAMESPACE}
 
 deploy_staging:
   variables:
