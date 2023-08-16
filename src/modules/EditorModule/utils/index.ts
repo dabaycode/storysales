@@ -7,6 +7,7 @@ import parseColor from 'parse-color';
 import { GoogleFont } from '@features/stories/editorSettings/components/SettingsFontSelector/SettingsFontSelector';
 import { BackgroundType, BorderType, WidgetPositionLimitsType } from '@storysdk/react';
 import _ from 'lodash';
+import { getFontsLink } from '@utils';
 
 export * from './getHtmlWidgetLayout';
 export * from './getWidgetImageParts';
@@ -179,9 +180,9 @@ export const calculateElementSizeByHeight = (
 
 export const getFontLink = (fonts: GoogleFont[]) => {
   if (fonts.length) {
-    return `<link type="text/css" rel="stylesheet" id="googleFonts" href="https://fonts.googleapis.com/css2?family=${fonts
-      .map((font) => font.family.split(' ').join('+'))
-      .join('&family=')}">`;
+    const updateLink = getFontsLink(fonts);
+
+    return `<link type="text/css" rel="stylesheet" id="googleFonts" href="${updateLink}">`;
   }
 
   return null;
