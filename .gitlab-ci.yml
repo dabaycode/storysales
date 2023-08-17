@@ -6,7 +6,7 @@ stages:
   - build
   - deploy
 
-build:
+DockerImage:
   stage: build
   image:
     name: gcr.io/kaniko-project/executor:v1.14.0-debug
