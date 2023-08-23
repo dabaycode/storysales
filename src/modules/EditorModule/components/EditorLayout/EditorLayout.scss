@@ -52,14 +52,12 @@ $header-h: 104;
   &__settingsContainer {
     width: 240px;
     height: calc(100vh - 104px);
-    position: absolute;
+    position: absolute !important;
     top: 0;
     right: 0;
     display: flex;
-    justify-content: flex-end;
-    // overflow-y: auto;
+    justify-content: flex-end !important;
     z-index: 500;
-    // @include use-dark-scroll;
 
     &_pickerOpen {
       width: 500px;
