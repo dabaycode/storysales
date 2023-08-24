@@ -33,7 +33,7 @@ DockerImage:
     - echo ${KUBECFG} | base64 -d > ~/.kube/config
   script:
     - export IMAGE_TAG=`cat .dockerimagetag_$CI_BUILD_REF`
-    - helm upgrade storysdk-react --install -f chart/${NAMESPACE}.values.yaml --namespace ${NAMESPACE} chart --set image.repository=${CONTAINER_IMAGE_NAME},image.tag=${IMAGE_TAG} --set global.env=${NAMESPACE}
+    - helm upgrade storysdk-react --install -f chart/${NAMESPACE}.values.yaml --namespace ${NAMESPACE} chart --set image.repository=${CONTAINER_IMAGE_NAME},image.tag=${CONTAINER_IMAGE_TAG} --set global.env=${NAMESPACE}
 
 deploy_staging:
   variables:
