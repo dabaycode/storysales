@@ -147,6 +147,7 @@ export const EditorStories: React.FC<EditorStoriesProps> = () => {
   const handleToggleStory = useCallback(
     (story: Story) => () => {
       dispatch(currentStoriesSlice.actions.setSelectedLayersGroupId(story.layerData.layersGroupId));
+      dispatch(currentStoriesSlice.actions.setEditorMode(EditorMode.DESIGN));
 
       if (storyEditorDispatch && selectedLayersGroupId) {
         storyEditorDispatch({
