@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 import Skeleton from 'react-loading-skeleton';
 import block from 'bem-cn';
 import { useAppDispatch } from '@store';
-import { RangeType, storiesAnalyticsGroupSlice } from '@features';
+import { LocaleSelector, RangeType, storiesAnalyticsGroupSlice } from '@features';
 import { DateTime } from 'luxon';
 import { Link } from 'react-router-dom';
 import { FreshDatepicker } from '@components/_fresh';
@@ -86,6 +86,7 @@ export const AnalyticsHeader: React.FC<AnalyticsHeaderProps> = ({
           <div className={b('headerContainer')}>
             {withBack && appId && <HeaderBackButton link={`/dashboard/${appId}/analytics`} />}
             <h1 className={b('headerTitle')}>{title || t('dashboard.analytics.title')}</h1>
+            <LocaleSelector isRight theme="light" />
           </div>
           <div className={b('nav')}>
             {!!activeTab && appId && groupId && (

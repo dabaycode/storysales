@@ -119,6 +119,12 @@ export const ChooseTemplatePage: React.FC<ChooseTemplatePageProps> = ({
     }
   }, [chosenStories.length, currentTemplate]);
 
+  useEffect(() => {
+    if (templates.status === 'loaded' && !templates.templates.length) {
+      handleGoToDashboard();
+    }
+  }, [handleGoToDashboard, templates]);
+
   return (
     <div className={b()}>
       <div className={b('header')}>

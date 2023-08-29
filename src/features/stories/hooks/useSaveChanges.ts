@@ -29,10 +29,10 @@ export const useSaveChanges = (
     const notSavedStoryObjects = changedObjectsDebounced
       .filter((item) => item.saveStatus === SaveStatus.NOT_SAVED)
       .reduce(
-        (acc: { [layersGroupId: string]: { widgetId: string | null; storyId: string } }, item) => {
-          acc[item.layersGroupId] = {
+        (acc: { [storyId: string]: { widgetId: string | null; layersGroupId: string } }, item) => {
+          acc[item.storyId] = {
             widgetId: item.widgetId ?? null,
-            storyId: item.storyId
+            layersGroupId: item.layersGroupId
           };
 
           return acc;
@@ -56,15 +56,14 @@ export const useSaveChanges = (
 
     dispatch(currentStoriesSlice.actions.setSavingStatus('saving'));
 
-    for (const layersGroupId in notSavedStoryObjects) {
-      if (Object.prototype.hasOwnProperty.call(notSavedStoryObjects, layersGroupId)) {
-        const story =
-          stories?.[layersGroupId]?.layers?.[notSavedStoryObjects[layersGroupId].storyId];
+    for (const storyId in notSavedStoryObjects) {
+      if (Object.prototype.hasOwnProperty.call(notSavedStoryObjects, storyId)) {
+        const story = stories?.[notSavedStoryObjects[storyId].layersGroupId]?.layers?.[storyId];
 
-        if (notSavedStoryObjects[layersGroupId].widgetId) {
-          const widget = stories?.[layersGroupId]?.layers[
-            notSavedStoryObjects[layersGroupId].storyId
-          ].widgets.find((w) => w.id === notSavedStoryObjects[layersGroupId].widgetId);
+        if (notSavedStoryObjects[storyId].widgetId) {
+          const widget = stories?.[notSavedStoryObjects[storyId].layersGroupId]?.layers[
+            storyId
+          ].widgets.find((w) => w.id === notSavedStoryObjects[storyId].widgetId);
 
           if (widget) {
             let sizes: WidgetElemetsSizes | undefined;

@@ -8,6 +8,7 @@
     margin-bottom: 40px;
   }
 
+
   &__headerContainer {
     display: flex;
     align-items: center;
@@ -49,6 +50,7 @@
     line-height: 40px;
     color: map-get($fresh-theme-colors, 'black');
     margin: 0;
+    margin-right: 20px;
   }
 
   &__headerContent {

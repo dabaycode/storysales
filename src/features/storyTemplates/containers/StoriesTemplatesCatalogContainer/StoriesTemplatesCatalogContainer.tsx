@@ -179,21 +179,25 @@ export const StoriesTemplatesCatalogContainer: React.FC<StoriesTemplatesCatalogC
             </>
           ) : (
             <>
-              {templates.templates
-                .filter((item: any) => item.category === category)
-                .map((item) => (
-                  <StoriesTemplateCard
-                    isAdmin={isAdmin}
-                    isChoosen={choosenTemplateId === item.id}
-                    key={`story-template-card-${item.id}`}
-                    template={item}
-                    onChooseTemplate={onChooseTemplate}
-                    onPublish={handlePublishTemplate}
-                    onRemove={openRemoveModal}
-                    onSelectTemplate={onSelectTemplate}
-                    onUnpublish={handleUnpublishTemplate}
-                  />
-                ))}
+              {templates.templates.length > 0 ? (
+                templates.templates
+                  .filter((item: any) => item.category === category)
+                  .map((item) => (
+                    <StoriesTemplateCard
+                      isAdmin={isAdmin}
+                      isChoosen={choosenTemplateId === item.id}
+                      key={`story-template-card-${item.id}`}
+                      template={item}
+                      onChooseTemplate={onChooseTemplate}
+                      onPublish={handlePublishTemplate}
+                      onRemove={openRemoveModal}
+                      onSelectTemplate={onSelectTemplate}
+                      onUnpublish={handleUnpublishTemplate}
+                    />
+                  ))
+              ) : (
+                <div className={b('empty')}>{t('dashboard.stories.emptyText')}</div>
+              )}
             </>
           )}
         </div>

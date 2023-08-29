@@ -84,7 +84,7 @@ const StoryEditorInner: React.FC<StoryEditorProps> = ({
     onLayerMoving(isMoving);
   };
 
-  const handleWidgetChange = (payload: EditorWidgetObjectType, isFirst?: boolean) => {
+  const handleWidgetChange = (payload: EditorWidgetObjectType) => {
     storyEditorDispatch &&
       storyEditorDispatch({
         type: StoryEditorAction.UPDATE_STORY_WIDGET,
@@ -181,6 +181,8 @@ const StoryEditorInner: React.FC<StoryEditorProps> = ({
 
     if (storyObject) {
       onLayerMoving(true);
+      dispatch(currentStoriesSlice.actions.setEditorMode(EditorMode.DESIGN));
+
       if (isShiftPressed) {
         storyEditorDispatch &&
           storyEditorDispatch({
