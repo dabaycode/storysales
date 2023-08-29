@@ -35,16 +35,20 @@ export const StoriesTemplatesContainer: React.FC<StoriesTemplatesContainerProps>
           </>
         ) : (
           <>
-            {templates.map((template) => (
-              <StoriesTemplateCard
-                isChoosen={choosenTemplateId === template.id}
-                isPreviewAvailable
-                key={`template-card-${template.id}`}
-                template={template}
-                onChooseTemplate={onChooseTemplate}
-                onSelectTemplate={onSelectTemplate}
-              />
-            ))}
+            {templates.length > 0 ? (
+              templates.map((template) => (
+                <StoriesTemplateCard
+                  isChoosen={choosenTemplateId === template.id}
+                  isPreviewAvailable
+                  key={`template-card-${template.id}`}
+                  template={template}
+                  onChooseTemplate={onChooseTemplate}
+                  onSelectTemplate={onSelectTemplate}
+                />
+              ))
+            ) : (
+              <div className={b('empty')}>{t('dashboard.stories.emptyText')}</div>
+            )}
           </>
         )}
       </div>

@@ -125,6 +125,8 @@ export const StoryEditorSelect: React.FC<StoryEditorSelectProps> = memo(
         const isInsideContainer = checkIsInsideContainer(clientX, clientY, containerPosition);
 
         if (isInsideContainer) {
+          setSelected([]);
+
           setElPosition((prevState) => ({
             ...prevState,
             x1: clientX,

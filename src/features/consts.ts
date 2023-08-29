@@ -49,7 +49,7 @@ export const STORY_POSITION_LARGE = {
   center: STORY_CENTER_LARGE
 };
 
-export const COPY_WIDGET_DEVIATION = 50;
+export const COPY_WIDGET_DEVIATION = 20;
 export const ALPHABET = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
 export const MOCK_STORY_STYLE = {
   width: 234,

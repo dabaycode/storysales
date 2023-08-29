@@ -37,12 +37,12 @@ export const AppAnalyticsStoriesRoute: React.FC = () => {
       range.from &&
       range.to &&
       appStatus === 'loaded' &&
-      status !== 'pending' &&
-      JSON.stringify(prevRange) !== JSON.stringify(range)
+      status !== 'pending'
+      // JSON.stringify(prevRange) !== JSON.stringify(range)
     ) {
       dispatch(fetchAnalyticsStoriesGroup({ appId, groupId, range }));
     }
-  }, [appId, groupId, range]);
+  }, [appId, groupId, range, currentLocale]);
 
   return (
     <div className={b()}>
@@ -50,7 +50,7 @@ export const AppAnalyticsStoriesRoute: React.FC = () => {
         activeTab={groupData?.settings?.scoreResultLayersGroupId ? tab : undefined}
         appId={appId}
         groupId={groupId}
-        isLoading={appStatus === 'pending' || status === 'pending'}
+        isLoading={appStatus === 'pending'}
         title={currentLocale ? groupData?.title[currentLocale] : ''}
         withBack
       />
