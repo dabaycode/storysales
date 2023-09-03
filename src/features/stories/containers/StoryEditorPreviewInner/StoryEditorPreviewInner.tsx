@@ -10,6 +10,8 @@ interface StoryEditorPreviewProps {
   widgets: EditorWidgetObjectType[];
   selectedWidgetIds?: string[];
   scale: number;
+  cardHeight?: number;
+  cardWidth?: number;
   isLarge?: boolean;
   hoveredWidget?: EditorWidgetObjectType;
   editorRef: RefObject<HTMLDivElement>;
@@ -33,6 +35,8 @@ export const StoryEditorPreviewInner: React.FC<StoryEditorPreviewProps> = memo(
     hoveredWidget,
     children,
     isBorderVisible,
+    cardHeight,
+    cardWidth,
     handleWidgetChange,
     handleHover,
     handleOpenContextMenu,
@@ -46,7 +50,9 @@ export const StoryEditorPreviewInner: React.FC<StoryEditorPreviewProps> = memo(
       })}
       ref={editorRef}
       style={{
-        transform: `scale(${scale})`
+        transform: `scale(${scale})`,
+        height: cardHeight,
+        width: cardWidth
       }}
       onContextMenu={handleOpenContextMenu}
       onMouseDown={handleMouseDown}

@@ -29,8 +29,10 @@ export type BondsType = {
   bottom: boolean;
 };
 interface StoryEditorProps {
-  cardWeight: number;
+  cardWidth: number;
   cardHeight: number;
+  presetWidth?: number;
+  presetHeight?: number;
   storyPreview?: Story;
   cardTop: number;
   innerClassName?: string;
@@ -64,7 +66,7 @@ const INIT_BORDER_RADIUS = 60;
 const b = block('StoryEditor');
 
 export const StoryEditor: React.FC<StoryEditorProps> = ({
-  cardWeight,
+  cardWidth,
   cardHeight,
   cardTop,
   isHidden,
@@ -82,6 +84,8 @@ export const StoryEditor: React.FC<StoryEditorProps> = ({
   templateCategory,
   storyPreview,
   isNoSelectable,
+  presetWidth,
+  presetHeight,
   isChangeSizeDisabled,
   onToggleStory,
   onStoriesSizeChange
@@ -111,7 +115,7 @@ export const StoryEditor: React.FC<StoryEditorProps> = ({
       });
   };
 
-  const hiddenBorderRadius = getReducedValue(INIT_BORDER_RADIUS * cardWeight, CARD_WIDTH_INIT);
+  const hiddenBorderRadius = getReducedValue(INIT_BORDER_RADIUS * cardWidth, CARD_WIDTH_INIT);
   const [showBounds, setShowBounds] = useState<BondsType>({ top: false, bottom: false });
 
   const handleBoundsChange = (bounds: BondsType) => {
@@ -202,7 +206,7 @@ export const StoryEditor: React.FC<StoryEditorProps> = ({
       <div
         className={b()}
         style={{
-          width: isReadOnly && !isSelected ? cardWeight : editorSize.width,
+          width: isReadOnly && !isSelected ? cardWidth : editorSize.width,
           height:
             isReadOnly && !isSelected && !isOnboarding && story?.background.isFilled
               ? backgroundSize.height
@@ -211,13 +215,13 @@ export const StoryEditor: React.FC<StoryEditorProps> = ({
         }}
         onClick={isReadOnly && !isNoSelectable ? onToggleStory : undefined}
       >
-        {!isReadOnly && isOnboarding && (
+        {/* {!isReadOnly && isOnboarding && (
           <StorySizeToogle
             isDisabled={isChangeSizeDisabled}
             size={storiesSize}
             onChange={onStoriesSizeChange}
           />
-        )}
+        )} */}
 
         <StoryEditorBackground
           backgroundSize={backgroundSize}
@@ -225,7 +229,7 @@ export const StoryEditor: React.FC<StoryEditorProps> = ({
           borderRadius={isReadOnly ? PREVIEW_BORDER_RADIUS : undefined}
           cardHeight={cardHeight}
           cardTop={cardTop}
-          cardWeight={cardWeight}
+          cardWeight={cardWidth}
           isCentered={!isReadOnly || isSelected}
           isFilled={story?.background.isFilled && !isOnboarding}
           isSafeZones={!isOnboarding && !isReadOnly}
@@ -247,24 +251,26 @@ export const StoryEditor: React.FC<StoryEditorProps> = ({
           )}
         </div>
 
-        {isSelected && (
+        {/* {isSelected && (
           <img
             alt=""
             className={b('mockup')}
             src={storiesSize === StorySize.LARGE ? largeIphoneMockup : smallIphoneMockup}
           />
-        )}
+        )} */}
 
         <div
           className={innerClassName ?? ''}
           style={{
-            width: cardWeight,
+            width: cardWidth,
             height: cardHeight,
             top: cardTop
           }}
         >
           <ErrorBoundary FallbackComponent={StoryRenderingFallback}>
             <StoryEditorInner
+              cardHeight={presetHeight}
+              cardWidth={presetWidth}
               editorRef={storyEditorRef}
               isAltPressed={isAltPressed}
               isHidden={isHidden}

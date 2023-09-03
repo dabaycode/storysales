@@ -1,3 +1,4 @@
+import { SizePresetKeys } from '@features/consts';
 import { StorySize, ScoreType } from '@features/stories';
 
 export interface StoriesGroupAnalytic {
@@ -34,6 +35,7 @@ export interface StoriesGroupSettings {
   scoreResultLayersGroupId?: string;
   lastStoryPosition?: number;
   shortDataId?: string;
+  sizePreset?: SizePresetKeys;
 }
 
 export interface StoriesGroup extends StoriesGroupBase {
@@ -58,3 +60,29 @@ export enum GroupsType {
   ONBOARDING = 'onboarding',
   TEMPLATE = 'template'
 }
+
+// export enum SizePresetKeys {
+//   AndroidSmall = 'AndroidSmall',
+//   Large = 'Large',
+//   AndroidLarge = 'AndroidLarge',
+//   iPhone14 = 'iPhone14',
+//   iPhone14Pro = 'iPhone14Pro',
+//   iPhone14Plus = 'iPhone14Plus',
+//   iPhone14ProMax = 'iPhone14ProMax',
+//   iPhone13ProMax = 'iPhone13ProMax',
+//   iPhone13and13Pro = 'iPhone13/13Pro',
+//   iPhone13Mini = 'iPhone13Mini',
+//   iPhoneSE = 'iPhoneSE',
+//   iPhone8Plus = 'iPhone8Plus',
+//   iPhone8 = 'iPhone8'
+// }
+
+export type SizePreset = {
+  title: string;
+  width: number;
+  height: number;
+};
+
+export type SizePresets = {
+  [key: string]: SizePreset;
+};

@@ -1,6 +1,6 @@
 import React, { memo, useEffect, useState } from 'react';
 import block from 'bem-cn';
-import { SCALE_INDEX, STORY_HEIGHT, STORY_HEIGHT_LARGE, STORY_WIDTH } from '@features/consts';
+import { SCALE_INDEX } from '@features/consts';
 import { BondsType, checkIsInRange, EditorWidgetObjectType, GroupPositionType } from '@features';
 import Moveable, {
   OnChangeTargets,
@@ -30,7 +30,8 @@ interface StoryEditorMoveableProps {
   scaleIndex?: number;
   keepRatio?: boolean;
   container: HTMLDivElement | null;
-  isLarge?: boolean;
+  containerWidth?: number;
+  containerHeight?: number;
   moveableRef?: React.MutableRefObject<Moveable | null>;
   positionLimits?: WidgetPositionLimitsType;
   onBoundsChange?(payload: BondsType): void;
@@ -52,9 +53,10 @@ export const StoryEditorMoveable: React.FC<StoryEditorMoveableProps> = memo((pro
     groupPosition,
     container,
     keepRatio,
-    isLarge,
     moveableRef,
     positionLimits,
+    containerWidth,
+    containerHeight,
     onChangeWidgetPosition,
     onBoundsChange,
     onSnap,
@@ -72,7 +74,7 @@ export const StoryEditorMoveable: React.FC<StoryEditorMoveableProps> = memo((pro
       const rect = e.moveable.getRect();
 
       const isOnTop = checkIsInRange(rect.top);
-      const isOnBottom = checkIsInRange(rect.top + rect.height, STORY_HEIGHT);
+      const isOnBottom = checkIsInRange(rect.top + rect.height, containerHeight);
 
       if (onBoundsChange) {
         onBoundsChange({
@@ -90,7 +92,7 @@ export const StoryEditorMoveable: React.FC<StoryEditorMoveableProps> = memo((pro
     const events = e.events;
     const rect = e.moveable.getRect();
     const isOnTop = checkIsInRange(rect.top);
-    const isOnBottom = checkIsInRange(rect.top + rect.height, STORY_HEIGHT);
+    const isOnBottom = checkIsInRange(rect.top + rect.height, containerHeight);
 
     if (onBoundsChange) {
       onBoundsChange({
@@ -334,10 +336,10 @@ export const StoryEditorMoveable: React.FC<StoryEditorMoveableProps> = memo((pro
 
   return (
     <Moveable
-      bounds={{ top: 0, bottom: isLarge ? STORY_HEIGHT_LARGE : STORY_HEIGHT }}
+      bounds={{ top: 0, bottom: containerHeight }}
       className={b()}
       draggable
-      horizontalGuidelines={[(isLarge ? STORY_HEIGHT_LARGE : STORY_HEIGHT) / 2]}
+      horizontalGuidelines={containerHeight ? [containerHeight / 2] : []}
       keepRatio={keepRatio || positionLimits?.keepRatio}
       origin={false}
       padding={undefined}
@@ -358,7 +360,7 @@ export const StoryEditorMoveable: React.FC<StoryEditorMoveableProps> = memo((pro
       target={targets}
       useMutationObserver
       useResizeObserver
-      verticalGuidelines={[STORY_WIDTH / 2]}
+      verticalGuidelines={containerWidth ? [containerWidth / 2] : []}
       zoom={SCALE_INDEX}
       onChangeTargets={handleChangeTargets}
       onClickGroup={handleClickGroup}

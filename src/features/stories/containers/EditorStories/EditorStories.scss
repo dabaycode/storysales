@@ -58,6 +58,11 @@
     align-items: center;
   }
 
+  &__scrolllContainer {
+    display: flex;
+    height: 100%;
+  }
+
   &__stories-carousel {
     height: 100% !important;
 

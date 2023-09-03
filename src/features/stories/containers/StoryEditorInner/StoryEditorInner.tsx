@@ -37,6 +37,8 @@ interface StoryEditorProps {
   isLayerMoving?: boolean;
   isHidden?: boolean;
   isShouldShowBorder?: boolean;
+  cardWidth?: number;
+  cardHeight?: number;
   onBoundsChange?: (bounds: BondsType) => void;
   onLayerMoving: (isMoving: boolean) => void;
 }
@@ -54,6 +56,8 @@ const StoryEditorInner: React.FC<StoryEditorProps> = ({
   isLayerMoving,
   isShouldShowBorder,
   isHidden,
+  cardWidth,
+  cardHeight,
   onBoundsChange,
   onLayerMoving
 }) => {
@@ -425,6 +429,8 @@ const StoryEditorInner: React.FC<StoryEditorProps> = ({
   return (
     <>
       <StoryEditorPreviewInner
+        cardHeight={cardHeight}
+        cardWidth={cardWidth}
         editorRef={editorRef}
         handleHover={!isLayerMoving ? setHoveredWidgetId : undefined}
         handleMouseDown={handleMouseDown}
@@ -442,9 +448,10 @@ const StoryEditorInner: React.FC<StoryEditorProps> = ({
         {!!selectedWidgetIds?.length && editorMode !== EditorMode.LOGIC && (
           <StoryEditorMoveable
             container={editorRef.current}
+            containerHeight={cardHeight}
+            containerWidth={cardWidth}
             groupPosition={widgetsGroupPosition ?? null}
             isAltPressed={isAltPressed}
-            isLarge={isLarge}
             isShiftPressed={isShiftPressed}
             keepRatio={
               keepRatio &&
