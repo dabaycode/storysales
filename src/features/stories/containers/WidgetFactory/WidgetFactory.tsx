@@ -1,14 +1,8 @@
-import React, { useEffect, useState, memo, useRef, useMemo } from 'react';
+import React, { useEffect, useState, memo, useRef } from 'react';
 import { getWidgetPositionLimits } from '@features/stories/consts';
 import { RootState, useAppDispatch } from '@store';
 import { useSelector } from 'react-redux';
-import {
-  EditorWidgetObjectType,
-  SIZE_PRESETS,
-  STORY_HEIGHT,
-  STORY_WIDTH,
-  fetchUpdateApp
-} from '@features';
+import { EditorWidgetObjectType, fetchUpdateApp } from '@features';
 import { WidgetsTypes } from '@storysdk/react';
 import block from 'bem-cn';
 import { useCurrentWidgetPosititon, useDebounce, useWidgetElementsSize } from '@hooks';
