@@ -1,11 +1,6 @@
 import React, { useMemo } from 'react';
 import { SettingsBox, ColorPicker, DropIcon, ThicknessIcon } from '@modules';
-import {
-  fetchUpdateTemplateStoryWidgetBackground,
-  getScalableValue,
-  GroupsType,
-  REDUCE_INDEX
-} from '@features';
+import { fetchUpdateTemplateStoryWidgetBackground, GroupsType } from '@features';
 import {
   ControlGroup,
   SettingAlignOnChangeType,
@@ -97,20 +92,11 @@ export const EllipseWidgetSettings: React.FC<Props> = (props) => {
     }
   };
 
-  const handleChange = (field: string, isIncreased?: boolean) => (value: any) => {
-    let newParams = JSON.parse(JSON.stringify(params));
-
-    newParams = {
-      ...newParams,
-      [field]: isIncreased ? getScalableValue(value, REDUCE_INDEX) : value
+  const handleChange = (field: string) => (value: any) => {
+    const newParams = {
+      ...params,
+      [field]: value
     };
-
-    if (isIncreased) {
-      if (!newParams.editor) {
-        newParams.editor = {};
-      }
-      newParams.editor[field] = value;
-    }
 
     onChange(newParams);
   };
@@ -267,8 +253,8 @@ export const EllipseWidgetSettings: React.FC<Props> = (props) => {
             icon={<ThicknessIcon />}
             postfix="px"
             type="number"
-            value={params.editor?.strokeThickness ?? params.strokeThickness}
-            onChange={handleChange('strokeThickness', true)}
+            value={params.strokeThickness}
+            onChange={handleChange('strokeThickness')}
           />
         </SettingsBox.Field>
       </SettingsBox.SwitchableGroup>

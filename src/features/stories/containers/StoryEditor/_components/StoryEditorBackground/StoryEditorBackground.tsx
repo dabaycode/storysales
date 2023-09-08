@@ -168,7 +168,7 @@ export const StoryEditorBackground: React.FC<StoryEditorBackgroundProps> = ({
         )}
       </div>
 
-      {isSafeZones && (
+      {/* {isSafeZones && (
         <>
           <div
             className={b('backroundMockTop', {
@@ -277,7 +277,7 @@ export const StoryEditorBackground: React.FC<StoryEditorBackgroundProps> = ({
             )}
           </div>
         </>
-      )}
+      )} */}
     </>
   );
 };

@@ -1,5 +1,6 @@
 import React, { memo } from 'react';
 import block from 'bem-cn';
+import { SizePreset } from '@features';
 import { Icon, IconTemplates } from '@components';
 import {
   EditorEmojiTab,
@@ -7,7 +8,6 @@ import {
   EditorTemplatesTab,
   EditorWidgetsTab
 } from './_components';
-
 import './EditorSidebar.scss';
 
 const b = block('EditorSidebar');

@@ -13,3 +13,4 @@ export * from './useWidgetElementsSize';
 export * from './useCreateStoriesFromTemplate';
 export * from './useIsAdmin';
 export * from './useShareLink';
+export * from './useCurrentSizePreset';

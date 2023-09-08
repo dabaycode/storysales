@@ -1,9 +1,4 @@
-import {
-  EditorWidgetObjectType,
-  GroupPositionType,
-  Story,
-  getIncreasedValuePosition
-} from '@features';
+import { EditorWidgetObjectType, GroupPositionType, Story } from '@features';
 import React, { createContext, useContext, useReducer } from 'react';
 
 type StoryStateType = Story & {
@@ -38,7 +33,7 @@ export enum StoryEditorAction {
   SET_GROUP = 'SET_GROUP',
   SET_STORY_WIDGETS = 'SET_STORY_WIDGETS',
   SET_GROUP_ALIGN = 'SET_GROUP_ALIGN',
-  UPDATE_STORY_WIDGET = 'SET_STORY_WIDGET',
+  UPDATE_STORY_WIDGET = 'UPDATE_STORY_WIDGET',
   UPDATE_STORY_WIDGET_CONTENT = 'UPDATE_STORY_WIDGET_CONTENT',
   SET_STORY_WIDGET_POSITION = 'SET_STORY_WIDGET_POSITION',
   UPDATE_STORY_WIDGET_POSITION = 'UPDATE_STORY_WIDGET_POSITION',
@@ -84,7 +79,14 @@ const storyEditorReducer = (state: StoryEditorStateType, action: StoryActionType
                 ...action.payload.widget,
                 position: {
                   ...widget.position,
-                  ...getIncreasedValuePosition(action.payload.widget.editorPosition)
+                  ...action.payload.widget.position
+                },
+                positionByResolutions: {
+                  ...widget.positionByResolutions,
+                  [action.payload.currentSizePreset]: {
+                    ...widget.positionByResolutions?.[action.payload.currentSizePreset],
+                    ...action.payload.widget.position
+                  }
                 }
               };
             }
@@ -177,8 +179,14 @@ const storyEditorReducer = (state: StoryEditorStateType, action: StoryActionType
             if (widget.id === action.payload.id) {
               return {
                 ...widget,
-                position: getIncreasedValuePosition(action.payload.position),
-                editorPosition: action.payload.position
+                position: action.payload.position,
+                positionByResolutions: {
+                  ...widget.positionByResolutions,
+                  [action.payload.currentSizePreset]: {
+                    ...widget.positionByResolutions?.[action.payload.currentSizePreset],
+                    ...action.payload.position
+                  }
+                }
               };
             }
 
@@ -198,11 +206,14 @@ const storyEditorReducer = (state: StoryEditorStateType, action: StoryActionType
                 ...widget,
                 position: {
                   ...widget.position,
-                  ...getIncreasedValuePosition(action.payload.position)
-                },
-                editorPosition: {
-                  ...widget.editorPosition,
                   ...action.payload.position
+                },
+                positionByResolutions: {
+                  ...widget.positionByResolutions,
+                  [action.payload.currentSizePreset]: {
+                    ...widget.positionByResolutions?.[action.payload.currentSizePreset],
+                    ...action.payload.position
+                  }
                 }
               };
             }

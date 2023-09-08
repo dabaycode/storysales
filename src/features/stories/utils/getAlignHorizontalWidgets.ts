@@ -8,5 +8,5 @@ export const getAlignHorizontalWidgets = (
 ): EditorWidgetObjectType[] =>
   widgets.map((widget) => ({
     ...widget,
-    editorPosition: getAlignHorizontalPosition(align, widget.editorPosition, container)
+    position: getAlignHorizontalPosition(align, widget.position, container)
   }));

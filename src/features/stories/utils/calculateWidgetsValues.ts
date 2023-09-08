@@ -7,39 +7,39 @@ export const getReducedValue = (value: number, index?: number): number =>
   Math.round(value / (index || SCALE_INDEX));
 
 export const getIncreasedValuePosition = (position: any, index?: number) => {
-  const editorPosition = { ...position };
+  const newPosition = { ...position };
 
-  for (const key in editorPosition) {
-    if (Object.prototype.hasOwnProperty.call(editorPosition, key)) {
-      const element = editorPosition[key];
+  for (const key in newPosition) {
+    if (Object.prototype.hasOwnProperty.call(newPosition, key)) {
+      const element = newPosition[key];
       if (typeof element === 'number' && key !== 'rotate') {
-        editorPosition[key] = getScalableValue(element, index ?? REDUCE_INDEX);
+        newPosition[key] = getScalableValue(element, index ?? REDUCE_INDEX);
       } else if (typeof element === 'string') {
-        editorPosition[key] = element;
+        newPosition[key] = element;
       } else if (typeof element === 'object') {
-        editorPosition[key] = getIncreasedValuePosition(element);
+        newPosition[key] = getIncreasedValuePosition(element);
       }
     }
   }
 
-  return editorPosition;
+  return newPosition;
 };
 
 export const getReducedValuePosition = (position: any, index?: number) => {
-  const editorPosition = { ...position };
+  const newPosition = { ...position };
 
-  for (const key in editorPosition) {
-    if (Object.prototype.hasOwnProperty.call(editorPosition, key)) {
-      const element = editorPosition[key];
+  for (const key in newPosition) {
+    if (Object.prototype.hasOwnProperty.call(newPosition, key)) {
+      const element = newPosition[key];
       if (typeof element === 'number' && key !== 'rotate') {
-        editorPosition[key] = getReducedValue(element, index ?? REDUCE_INDEX);
+        newPosition[key] = getReducedValue(element, index ?? REDUCE_INDEX);
       } else if (typeof element === 'string') {
-        editorPosition[key] = element;
+        newPosition[key] = element;
       } else if (typeof element === 'object') {
-        editorPosition[key] = getReducedValuePosition(element);
+        newPosition[key] = getReducedValuePosition(element);
       }
     }
   }
 
-  return editorPosition;
+  return newPosition;
 };

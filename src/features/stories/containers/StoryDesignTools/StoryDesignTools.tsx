@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useMemo } from 'react';
 import { useParams } from 'react-router-dom';
 import { useSelector } from 'react-redux';
 import {
@@ -6,9 +6,14 @@ import {
   fetchCreateTemplateStory,
   fetchRemoveTemplateLayersGroup,
   fetchRemoveTemplateStory,
+  fetchUpdateGroup,
+  fetchUpdateOnboarding,
+  fetchUpdateTemplate,
   fetchUpdateTemplateLayersGroupStatus,
   GroupsType,
   SettingsOpenLayerSelect,
+  SIZE_PRESETS,
+  SizePresetKeys,
   STORY_HEIGHT,
   STORY_HEIGHT_LARGE,
   STORY_WIDTH,
@@ -90,12 +95,30 @@ export const StoryDesignTools: React.FC = () => {
   const isPublished =
     app.currentLocale && selectedStory?.storyData[app.currentLocale].status === StoryStatus.ACTIVE;
 
+  const currentGroup = useGetCurrentGroup(type, templateId ?? groupId, !!templateId);
+
+  const [selectedSizePreset, setSelectedSizePreset] = React.useState<SizePresetKeys>(
+    currentGroup.settings?.sizePreset ?? SizePresetKeys.AndroidSmall
+  );
+
   const positionsValues = getActiveStoriesFlattenedArr(stories).map((_, index) => ({
     value: index + 1,
     title: `#${index + 1}`
   }));
 
-  const currentGroup = useGetCurrentGroup(type, templateId ?? groupId, !!templateId);
+  const sizePresetsValues = useMemo(() => {
+    const result = [];
+
+    for (const key in SIZE_PRESETS) {
+      if (Object.prototype.hasOwnProperty.call(SIZE_PRESETS, key)) {
+        result.push({
+          value: key,
+          title: SIZE_PRESETS[key].title
+        });
+      }
+    }
+    return result;
+  }, []);
 
   let lastLayersGroupPosition = 0;
 
@@ -376,24 +399,77 @@ export const StoryDesignTools: React.FC = () => {
     dispatch(currentStoriesSlice.actions.setScheduleLayersGroupId(selectedLayersGroupId));
   };
 
+  useEffect(() => {
+    if (currentGroup && currentGroup.settings?.sizePreset !== selectedSizePreset) {
+      if (type === GroupsType.TEMPLATE) {
+        const templateParams = {
+          templateId,
+          active: currentGroup.active,
+          title: currentGroup.title,
+          description: currentGroup.description,
+          type: currentGroup.type,
+          category: currentGroup.category,
+          noNotification: true,
+          settings: {
+            ...currentGroup.settings,
+            sizePreset: selectedSizePreset
+          }
+        };
+
+        dispatch(fetchUpdateTemplate(templateParams));
+      } else if (type === GroupsType.ONBOARDING) {
+        const params = {
+          appId,
+          groupId,
+          active: currentGroup.active,
+          title: currentGroup.title,
+          description: currentGroup.description,
+          startTime: currentGroup.startDate,
+          endTime: currentGroup.endDate,
+          noNotification: true,
+          settings: {
+            ...currentGroup.settings,
+            sizePreset: selectedSizePreset
+          }
+        };
+
+        dispatch(fetchUpdateOnboarding(params));
+      }
+    }
+  }, [type, selectedSizePreset, currentGroup, appId, groupId, templateId, dispatch]);
+
   return (
     <SettingsBox withToggle>
       <SettingsBox.Title>{t('editor.storySettings')}</SettingsBox.Title>
-      <SettingsBox.Group title={t('editor.storySize')}>
+      <SettingsBox.Group isGap title={t('editor.storySize')}>
         <ControlGroup isLocked>
-          <SettingsInput disabled postfix="px" prefix="W" type="number" value={STORY_WIDTH} />
+          <SettingsInput
+            disabled
+            postfix="px"
+            prefix="W"
+            type="number"
+            value={selectedSizePreset ? SIZE_PRESETS[selectedSizePreset].width : 0}
+          />
           <SettingsInput
             disabled
             postfix="px"
             prefix="H"
             type="number"
-            value={
-              currentGroup?.settings?.storiesSize === StorySize.LARGE
-                ? STORY_HEIGHT_LARGE
-                : STORY_HEIGHT
-            }
+            value={selectedSizePreset ? SIZE_PRESETS[selectedSizePreset].height : 0}
           />
         </ControlGroup>
+        {(currentGroup?.type === GroupsType.ONBOARDING ||
+          (type === GroupsType.TEMPLATE && category === Templates.Category.ONBOARDING)) && (
+            <ControlGroup paddingRight={17}>
+              <SettingsSelect
+                options={sizePresetsValues}
+                value={selectedSizePreset}
+                onChange={(value) => {
+                  setSelectedSizePreset(value);
+                }}
+              />
+            </ControlGroup>
+          )}
       </SettingsBox.Group>
       <SettingsBox.Group title={t('editor.layers')} onAction={handleAddLayer}>
         <SettingsOpenLayerSelect

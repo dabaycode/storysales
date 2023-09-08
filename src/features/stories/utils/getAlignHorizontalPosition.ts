@@ -2,9 +2,9 @@ import { EditorWidgetObjectType, ElementHorizontalAlign, GroupPositionType } fro
 
 export const getAlignHorizontalPosition = (
   align: ElementHorizontalAlign,
-  position: EditorWidgetObjectType['editorPosition'],
+  position: EditorWidgetObjectType['position'],
   container: GroupPositionType
-): EditorWidgetObjectType['editorPosition'] => {
+): EditorWidgetObjectType['position'] => {
   let newPosition = position;
 
   switch (align) {

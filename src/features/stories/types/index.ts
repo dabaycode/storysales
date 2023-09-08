@@ -176,10 +176,7 @@ export type WidgetElemetsSizes = {
   };
 };
 
-export interface EditorWidgetObjectType extends WidgetObjectType {
-  editorPosition: WidgetObjectType['position'];
-  editorElementsSize?: WidgetObjectType['elementsSize'];
-}
+export interface EditorWidgetObjectType extends WidgetObjectType { }
 
 export interface LayerWidgetObjectType extends EditorWidgetObjectType {
   storyId: string;

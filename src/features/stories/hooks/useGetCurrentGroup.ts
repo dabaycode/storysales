@@ -1,6 +1,6 @@
 import { useSelector } from 'react-redux';
 import { RootState } from '@store';
-import { GroupsType, StoriesGroup } from '@features/groups';
+import { GroupsType } from '@features/groups';
 
 export const useGetCurrentGroup = (type: GroupsType, id?: string, isTemplate?: boolean) => {
   const groups = useSelector((store: RootState) => store.groups.groups);

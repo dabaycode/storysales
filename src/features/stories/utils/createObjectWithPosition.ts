@@ -8,21 +8,29 @@ import StoryWidgetFactory from './StoryWidgetFactory';
 
 const storyWidgetFactory = new StoryWidgetFactory();
 
-export const createObjectWithPosition = (
-  dispatch: Dispatch<StoryActionType> | null,
-  type: WidgetsTypes,
-  position?: Partial<EditorWidgetObjectType['position']>,
-  originPosition?: Partial<EditorWidgetObjectType['position']['origin']>,
-  recentFont?: string,
-  content?: Partial<WidgetContentType>,
-  nextStoryId?: string
-) => (e: React.MouseEvent<HTMLButtonElement>) => {
+export const createObjectWithPosition = ({
+  dispatch,
+  type,
+  position,
+  originPosition,
+  recentFont,
+  content,
+  nextStoryId
+}: {
+  dispatch: Dispatch<StoryActionType> | null;
+  type: WidgetsTypes;
+  position?: Partial<EditorWidgetObjectType['position']>;
+  originPosition?: Partial<EditorWidgetObjectType['position']['origin']>;
+  recentFont?: string;
+  content?: Partial<WidgetContentType>;
+  nextStoryId?: string;
+}) => (e: React.MouseEvent<HTMLButtonElement>) => {
   dispatch &&
     dispatch({
       type: StoryEditorAction.ADD_STORY_WIDGET,
-      payload: storyWidgetFactory.makeWithPosition(
+      payload: storyWidgetFactory.makeWithPosition({
         type,
-        {
+        position: {
           rotate: 0,
           x: getScalableValue(DEFAULT_WIDGET_PARAMS.x),
           y: getScalableValue(DEFAULT_WIDGET_PARAMS.y),
@@ -39,10 +47,10 @@ export const createObjectWithPosition = (
           },
           ...position
         },
-        recentFont,
+        font: recentFont,
         content,
         nextStoryId
-      )
+      })
     });
 
   e.currentTarget.blur();

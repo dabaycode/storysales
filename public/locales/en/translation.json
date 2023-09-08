@@ -337,6 +337,7 @@
         "customField": "Custom field",
         "hide": "Hide story",
         "storySize": "Story size",
+        "sizePreset": "Size preset",
         "previewSettings": "Preview settings",
         "showPhone": "Show phone",
         "storyPosition": "Story order",

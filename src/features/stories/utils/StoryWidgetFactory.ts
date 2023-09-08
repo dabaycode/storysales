@@ -1,6 +1,6 @@
 import { nanoid } from 'nanoid';
 import { getWidgetPositionLimits } from '@features/stories/consts';
-import { DEFAULT_WIDGET_PARAMS, REDUCE_INDEX } from '@features/consts';
+import { DEFAULT_WIDGET_PARAMS, REDUCE_INDEX, SIZE_PRESETS } from '@features/consts';
 import { WIDGET_PARAMS } from '@modules/EditorModule/components/EditorLayout/components/EditorSidebar/_components/consts';
 import {
   BackgroundColorType,
@@ -27,7 +27,11 @@ import {
 } from '@storysdk/react';
 import i18n from '../../../i18n/i18n';
 import { EditorWidgetObjectType } from '../types';
-import { getIncreasedValuePosition, getScalableValue } from './calculateWidgetsValues';
+import { getScalableValue } from './calculateWidgetsValues';
+
+export interface PositionByResolutionsType {
+  [key: string]: EditorWidgetObjectType['position'];
+}
 
 class StoryWidgetFactory {
   protected [WidgetsTypes.CHOOSE_ANSWER] = (): ChooseAnswerWidgetParamsType => ({
@@ -507,9 +511,9 @@ class StoryWidgetFactory {
   public make(type: WidgetsTypes, content?: any): EditorWidgetObjectType {
     const widgetSize = StoryWidgetFactory.getDefaultSize(type);
 
-    return this.makeWithPosition(
+    return this.makeWithPosition({
       type,
-      {
+      position: {
         x: getScalableValue(DEFAULT_WIDGET_PARAMS.x),
         y: getScalableValue(DEFAULT_WIDGET_PARAMS.y),
         width: widgetSize.width,
@@ -524,22 +528,35 @@ class StoryWidgetFactory {
         },
         rotate: 0
       },
-      undefined,
       content
-    );
+    });
   }
 
-  public makeWithPosition(
-    type: WidgetsTypes,
-    position: EditorWidgetObjectType['position'],
-    font?: string,
-    content?: any,
-    nextStoryId?: string
-  ): EditorWidgetObjectType {
+  public makeWithPosition({
+    type,
+    position,
+    font,
+    content,
+    nextStoryId
+  }: {
+    type: WidgetsTypes;
+    position: EditorWidgetObjectType['position'];
+    font?: string;
+    content?: any;
+    nextStoryId?: string;
+  }): EditorWidgetObjectType {
+    const positionByResolutions: PositionByResolutionsType = {};
+
+    // eslint-disable-next-line guard-for-in
+    for (const key in SIZE_PRESETS) {
+      const { width, height } = SIZE_PRESETS[key];
+      positionByResolutions[`${width}x${height}`] = position;
+    }
+
     return {
       id: `W${nanoid()}`,
-      position: getIncreasedValuePosition(position) as EditorWidgetObjectType['position'],
-      editorPosition: position,
+      position,
+      positionByResolutions,
       positionLimits: getWidgetPositionLimits(type),
       content: content ?? this.getDefaultParams(type, font, nextStoryId)
     };

@@ -1,28 +1,27 @@
-import { WidgetPositionType } from '@storysdk/react';
-import { useState, useRef, useEffect } from 'react';
+import { MutableRefObject, useEffect, useState } from 'react';
 
-type TempParamsType = {
-  width: number;
-  height: number;
-};
-
-export function useElementSize(id: string, initPosition: WidgetPositionType) {
-  const [tempParams, setTempParams] = useState<TempParamsType>({
-    width: initPosition.width as number,
-    height: initPosition.height
-  });
-
-  const element = useRef<HTMLDivElement | null>(null);
+export const useElementSize = (target: MutableRefObject<HTMLElement | null>) => {
+  const [size, setSize] = useState({ width: 0, height: 0 });
 
   useEffect(() => {
-    element.current = document.querySelector(`#${id}`);
-  }, [id]);
+    let resizeObserver: ResizeObserver;
+    if (target.current) {
+      resizeObserver = new ResizeObserver((entries) => {
+        if (!Array.isArray(entries) || !entries.length) {
+          return;
+        }
 
-  useEffect(() => {
-    if (element.current) {
-      setTempParams({ width: element.current.clientWidth, height: element.current.clientHeight });
+        const entry = entries[0];
+        setSize({ width: entry.contentRect.width, height: entry.contentRect.height });
+      });
+      resizeObserver.observe(target.current);
     }
-  }, [element.current?.clientWidth, element.current?.clientHeight]);
+    return () => {
+      if (resizeObserver && target.current) {
+        resizeObserver.unobserve(target.current);
+      }
+    };
+  }, [target.current, target]);
 
-  return tempParams;
-}
+  return size;
+};

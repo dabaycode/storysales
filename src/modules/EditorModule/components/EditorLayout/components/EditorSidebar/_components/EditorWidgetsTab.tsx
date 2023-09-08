@@ -1,6 +1,6 @@
 import React from 'react';
 import { RootState } from '@store';
-import { getScalableValue, createObjectWithPosition } from '@features';
+import { getScalableValue, createObjectWithPosition, GroupsType } from '@features';
 import { useTranslation } from 'react-i18next';
 import { useSelector } from 'react-redux';
 import { nanoid } from 'nanoid';
@@ -18,8 +18,8 @@ import {
   WidgetsTypes
 } from '@storysdk/react';
 import { useStoryEditorDispatch } from '@modules';
-import { WidgetItem, WidgetList } from './WidgetList/WidgetList';
 import { WIDGET_PARAMS } from './consts';
+import { WidgetItem, WidgetList } from './WidgetList/WidgetList';
 
 export const EditorWidgetsTab = () => {
   const { t } = useTranslation();
@@ -30,10 +30,10 @@ export const EditorWidgetsTab = () => {
   return (
     <WidgetList>
       <WidgetItem
-        onClick={createObjectWithPosition(
-          storyEditorDispatch,
-          WidgetsTypes.SLIDER,
-          {
+        onClick={createObjectWithPosition({
+          dispatch: storyEditorDispatch,
+          type: WidgetsTypes.SLIDER,
+          position: {
             x: WIDGET_PARAMS[WidgetsTypes.SLIDER].x,
             y: WIDGET_PARAMS[WidgetsTypes.SLIDER].y,
             width: WIDGET_PARAMS[WidgetsTypes.SLIDER].width,
@@ -41,12 +41,12 @@ export const EditorWidgetsTab = () => {
             realWidth: WIDGET_PARAMS[WidgetsTypes.SLIDER].width,
             realHeight: WIDGET_PARAMS[WidgetsTypes.SLIDER].height
           },
-          {
+          originPosition: {
             width: WIDGET_PARAMS[WidgetsTypes.SLIDER].width,
             height: WIDGET_PARAMS[WidgetsTypes.SLIDER].height
           },
           recentFont
-        )}
+        })}
       >
         <SliderWidget
           isReadOnly
@@ -63,10 +63,10 @@ export const EditorWidgetsTab = () => {
         />
       </WidgetItem>
       <WidgetItem
-        onClick={createObjectWithPosition(
-          storyEditorDispatch,
-          WidgetsTypes.QUESTION,
-          {
+        onClick={createObjectWithPosition({
+          dispatch: storyEditorDispatch,
+          type: WidgetsTypes.QUESTION,
+          position: {
             x: WIDGET_PARAMS[WidgetsTypes.QUESTION].x,
             y: WIDGET_PARAMS[WidgetsTypes.QUESTION].y,
             width: WIDGET_PARAMS[WidgetsTypes.QUESTION].width,
@@ -74,12 +74,12 @@ export const EditorWidgetsTab = () => {
             realWidth: WIDGET_PARAMS[WidgetsTypes.QUESTION].width,
             realHeight: WIDGET_PARAMS[WidgetsTypes.QUESTION].height
           },
-          {
+          originPosition: {
             width: WIDGET_PARAMS[WidgetsTypes.QUESTION].width,
             height: WIDGET_PARAMS[WidgetsTypes.QUESTION].height
           },
           recentFont
-        )}
+        })}
       >
         <QuestionWidget
           isReadOnly
@@ -98,10 +98,10 @@ export const EditorWidgetsTab = () => {
         />
       </WidgetItem>
       <WidgetItem
-        onClick={createObjectWithPosition(
-          storyEditorDispatch,
-          WidgetsTypes.TALK_ABOUT,
-          {
+        onClick={createObjectWithPosition({
+          dispatch: storyEditorDispatch,
+          type: WidgetsTypes.TALK_ABOUT,
+          position: {
             x: WIDGET_PARAMS[WidgetsTypes.TALK_ABOUT].x,
             y: WIDGET_PARAMS[WidgetsTypes.TALK_ABOUT].y,
             width: WIDGET_PARAMS[WidgetsTypes.TALK_ABOUT].width,
@@ -109,12 +109,12 @@ export const EditorWidgetsTab = () => {
             realWidth: WIDGET_PARAMS[WidgetsTypes.TALK_ABOUT].width,
             realHeight: WIDGET_PARAMS[WidgetsTypes.TALK_ABOUT].height
           },
-          {
+          originPosition: {
             width: WIDGET_PARAMS[WidgetsTypes.TALK_ABOUT].width,
             height: WIDGET_PARAMS[WidgetsTypes.TALK_ABOUT].height
           },
           recentFont
-        )}
+        })}
       >
         <TalkAboutWidget
           isReadOnly
@@ -130,21 +130,21 @@ export const EditorWidgetsTab = () => {
         />
       </WidgetItem>
       <WidgetItem
-        onClick={createObjectWithPosition(
-          storyEditorDispatch,
-          WidgetsTypes.EMOJI_REACTION,
-          {
+        onClick={createObjectWithPosition({
+          dispatch: storyEditorDispatch,
+          type: WidgetsTypes.EMOJI_REACTION,
+          position: {
             width: 'auto',
             height: getScalableValue(WIDGET_PARAMS[WidgetsTypes.EMOJI_REACTION].height),
             realWidth: getScalableValue(WIDGET_PARAMS[WidgetsTypes.EMOJI_REACTION].width),
             realHeight: getScalableValue(WIDGET_PARAMS[WidgetsTypes.EMOJI_REACTION].height)
           },
-          {
+          originPosition: {
             width: getScalableValue(WIDGET_PARAMS[WidgetsTypes.EMOJI_REACTION].width),
             height: getScalableValue(WIDGET_PARAMS[WidgetsTypes.EMOJI_REACTION].height)
           },
           recentFont
-        )}
+        })}
       >
         <EmojiReactionWidget
           isReadOnly
@@ -175,10 +175,10 @@ export const EditorWidgetsTab = () => {
         />
       </WidgetItem> */}
       <WidgetItem
-        onClick={createObjectWithPosition(
-          storyEditorDispatch,
-          WidgetsTypes.CHOOSE_ANSWER,
-          {
+        onClick={createObjectWithPosition({
+          dispatch: storyEditorDispatch,
+          type: WidgetsTypes.CHOOSE_ANSWER,
+          position: {
             x: WIDGET_PARAMS[WidgetsTypes.CHOOSE_ANSWER].x,
             y: WIDGET_PARAMS[WidgetsTypes.CHOOSE_ANSWER].y,
             width: WIDGET_PARAMS[WidgetsTypes.CHOOSE_ANSWER].width,
@@ -186,13 +186,12 @@ export const EditorWidgetsTab = () => {
             realWidth: WIDGET_PARAMS[WidgetsTypes.CHOOSE_ANSWER].width,
             realHeight: WIDGET_PARAMS[WidgetsTypes.CHOOSE_ANSWER].height
           },
-
-          {
+          originPosition: {
             width: WIDGET_PARAMS[WidgetsTypes.CHOOSE_ANSWER].width,
             height: WIDGET_PARAMS[WidgetsTypes.CHOOSE_ANSWER].height
           },
           recentFont
-        )}
+        })}
       >
         <ChooseAnswerWidget
           isReadOnly
@@ -228,11 +227,10 @@ export const EditorWidgetsTab = () => {
       </WidgetItem>
       <WidgetItem
         isFilled
-        onClick={createObjectWithPosition(
-          storyEditorDispatch,
-
-          WidgetsTypes.QUIZ_ONE_ANSWER,
-          {
+        onClick={createObjectWithPosition({
+          dispatch: storyEditorDispatch,
+          type: WidgetsTypes.QUIZ_ONE_ANSWER,
+          position: {
             x: WIDGET_PARAMS[WidgetsTypes.QUIZ_ONE_ANSWER].x,
             y: WIDGET_PARAMS[WidgetsTypes.QUIZ_ONE_ANSWER].y,
             width: WIDGET_PARAMS[WidgetsTypes.QUIZ_ONE_ANSWER].width,
@@ -240,12 +238,12 @@ export const EditorWidgetsTab = () => {
             realWidth: WIDGET_PARAMS[WidgetsTypes.QUIZ_ONE_ANSWER].width,
             realHeight: WIDGET_PARAMS[WidgetsTypes.QUIZ_ONE_ANSWER].height
           },
-          {
+          originPosition: {
             width: WIDGET_PARAMS[WidgetsTypes.QUIZ_ONE_ANSWER].width,
             height: WIDGET_PARAMS[WidgetsTypes.QUIZ_ONE_ANSWER].height
           },
           recentFont
-        )}
+        })}
       >
         <QuizOneAnswerWidget
           isReadOnly
@@ -287,11 +285,10 @@ export const EditorWidgetsTab = () => {
       </WidgetItem>
       <WidgetItem
         isFilled
-        onClick={createObjectWithPosition(
-          storyEditorDispatch,
-
-          WidgetsTypes.QUIZ_MULTIPLE_ANSWERS,
-          {
+        onClick={createObjectWithPosition({
+          dispatch: storyEditorDispatch,
+          type: WidgetsTypes.QUIZ_MULTIPLE_ANSWERS,
+          position: {
             x: WIDGET_PARAMS[WidgetsTypes.QUIZ_MULTIPLE_ANSWERS].x,
             y: WIDGET_PARAMS[WidgetsTypes.QUIZ_MULTIPLE_ANSWERS].y,
             width: WIDGET_PARAMS[WidgetsTypes.QUIZ_MULTIPLE_ANSWERS].width,
@@ -299,12 +296,12 @@ export const EditorWidgetsTab = () => {
             realWidth: WIDGET_PARAMS[WidgetsTypes.QUIZ_MULTIPLE_ANSWERS].width,
             realHeight: WIDGET_PARAMS[WidgetsTypes.QUIZ_MULTIPLE_ANSWERS].height
           },
-          {
+          originPosition: {
             width: WIDGET_PARAMS[WidgetsTypes.QUIZ_MULTIPLE_ANSWERS].width,
             height: WIDGET_PARAMS[WidgetsTypes.QUIZ_MULTIPLE_ANSWERS].height
           },
           recentFont
-        )}
+        })}
       >
         <QuizMultipleAnswerWidget
           isReadOnly
@@ -346,11 +343,10 @@ export const EditorWidgetsTab = () => {
       </WidgetItem>
       <WidgetItem
         isFilled
-        onClick={createObjectWithPosition(
-          storyEditorDispatch,
-
-          WidgetsTypes.QUIZ_MULTIPLE_ANSWER_WITH_IMAGE,
-          {
+        onClick={createObjectWithPosition({
+          dispatch: storyEditorDispatch,
+          type: WidgetsTypes.QUIZ_MULTIPLE_ANSWER_WITH_IMAGE,
+          position: {
             x: WIDGET_PARAMS[WidgetsTypes.QUIZ_MULTIPLE_ANSWER_WITH_IMAGE].x,
             y: WIDGET_PARAMS[WidgetsTypes.QUIZ_MULTIPLE_ANSWER_WITH_IMAGE].y,
             width: WIDGET_PARAMS[WidgetsTypes.QUIZ_MULTIPLE_ANSWER_WITH_IMAGE].width,
@@ -358,12 +354,12 @@ export const EditorWidgetsTab = () => {
             realWidth: WIDGET_PARAMS[WidgetsTypes.QUIZ_MULTIPLE_ANSWER_WITH_IMAGE].width,
             realHeight: WIDGET_PARAMS[WidgetsTypes.QUIZ_MULTIPLE_ANSWER_WITH_IMAGE].height
           },
-          {
+          originPosition: {
             width: WIDGET_PARAMS[WidgetsTypes.QUIZ_MULTIPLE_ANSWER_WITH_IMAGE].width,
             height: WIDGET_PARAMS[WidgetsTypes.QUIZ_MULTIPLE_ANSWER_WITH_IMAGE].height
           },
           recentFont
-        )}
+        })}
       >
         <QuizMultipleAnswerWithImageWidget
           isReadOnly
@@ -403,11 +399,10 @@ export const EditorWidgetsTab = () => {
       </WidgetItem>
       <WidgetItem
         isFilled
-        onClick={createObjectWithPosition(
-          storyEditorDispatch,
-
-          WidgetsTypes.QUIZ_OPEN_ANSWER,
-          {
+        onClick={createObjectWithPosition({
+          dispatch: storyEditorDispatch,
+          type: WidgetsTypes.QUIZ_OPEN_ANSWER,
+          position: {
             x: WIDGET_PARAMS[WidgetsTypes.QUIZ_OPEN_ANSWER].x,
             y: WIDGET_PARAMS[WidgetsTypes.QUIZ_OPEN_ANSWER].y,
             width: WIDGET_PARAMS[WidgetsTypes.QUIZ_OPEN_ANSWER].width,
@@ -415,12 +410,12 @@ export const EditorWidgetsTab = () => {
             realWidth: WIDGET_PARAMS[WidgetsTypes.QUIZ_OPEN_ANSWER].width,
             realHeight: WIDGET_PARAMS[WidgetsTypes.QUIZ_OPEN_ANSWER].height
           },
-          {
+          originPosition: {
             width: WIDGET_PARAMS[WidgetsTypes.QUIZ_OPEN_ANSWER].width,
             height: WIDGET_PARAMS[WidgetsTypes.QUIZ_OPEN_ANSWER].height
           },
           recentFont
-        )}
+        })}
       >
         <QuizOpenAnswerWidget
           isReadOnly
@@ -435,11 +430,10 @@ export const EditorWidgetsTab = () => {
       </WidgetItem>
       <WidgetItem
         isFilled
-        onClick={createObjectWithPosition(
-          storyEditorDispatch,
-
-          WidgetsTypes.QUIZ_RATE,
-          {
+        onClick={createObjectWithPosition({
+          dispatch: storyEditorDispatch,
+          type: WidgetsTypes.QUIZ_RATE,
+          position: {
             x: WIDGET_PARAMS[WidgetsTypes.QUIZ_RATE].x,
             y: WIDGET_PARAMS[WidgetsTypes.QUIZ_RATE].y,
             width: WIDGET_PARAMS[WidgetsTypes.QUIZ_RATE].width,
@@ -447,12 +441,12 @@ export const EditorWidgetsTab = () => {
             realWidth: WIDGET_PARAMS[WidgetsTypes.QUIZ_RATE].width,
             realHeight: WIDGET_PARAMS[WidgetsTypes.QUIZ_RATE].height
           },
-          {
+          originPosition: {
             width: WIDGET_PARAMS[WidgetsTypes.QUIZ_RATE].width,
             height: WIDGET_PARAMS[WidgetsTypes.QUIZ_RATE].height
           },
           recentFont
-        )}
+        })}
       >
         <QuizRateWidget
           isReadOnly
