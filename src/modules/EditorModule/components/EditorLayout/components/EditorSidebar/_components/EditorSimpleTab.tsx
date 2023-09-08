@@ -16,7 +16,6 @@ import {
   createObjectWithPosition,
   fetchUpdateStoryWidgetBackground,
   fetchUpdateTemplateStoryWidgetBackground,
-  getScalableValue,
   informSlice
 } from '@features';
 import { useTranslation } from 'react-i18next';
@@ -106,26 +105,26 @@ export const EditorSimpleTab = () => {
   };
 
   const createText = (e: React.MouseEvent<HTMLButtonElement>) => {
-    const textParams = storyWidgetFactory.makeWithPosition(
-      WidgetsTypes.TEXT,
-      {
+    const textParams = storyWidgetFactory.makeWithPosition({
+      type: WidgetsTypes.TEXT,
+      position: {
         x: WIDGET_PARAMS[WidgetsTypes.TEXT].x,
         y: WIDGET_PARAMS[WidgetsTypes.TEXT].y,
         width: WIDGET_PARAMS[WidgetsTypes.TEXT].width,
-        height: getScalableValue(WIDGET_PARAMS[WidgetsTypes.TEXT].height),
+        height: WIDGET_PARAMS[WidgetsTypes.TEXT].height,
         realWidth: WIDGET_PARAMS[WidgetsTypes.TEXT].width,
-        realHeight: getScalableValue(WIDGET_PARAMS[WidgetsTypes.TEXT].height),
+        realHeight: WIDGET_PARAMS[WidgetsTypes.TEXT].height,
         rotate: 0,
         origin: {
           x: WIDGET_PARAMS[WidgetsTypes.TEXT].x,
           y: WIDGET_PARAMS[WidgetsTypes.TEXT].y,
           width: WIDGET_PARAMS[WidgetsTypes.TEXT].width,
-          height: getScalableValue(WIDGET_PARAMS[WidgetsTypes.TEXT].height)
+          height: WIDGET_PARAMS[WidgetsTypes.TEXT].height
         }
       },
-      recentFont,
-      getContent(WidgetsTypes.TEXT)
-    );
+      font: recentFont,
+      content: getContent(WidgetsTypes.TEXT)
+    });
 
     storyEditorDispatch &&
       storyEditorDispatch({
@@ -151,19 +150,22 @@ export const EditorSimpleTab = () => {
     let newWidget;
 
     if (contentType === MediaType.IMAGE) {
-      const widget = storyWidgetFactory.makeWithPosition(WidgetsTypes.IMAGE, {
-        x: WIDGET_PARAMS[WidgetsTypes.IMAGE].x,
-        y: WIDGET_PARAMS[WidgetsTypes.IMAGE].y,
-        width: WIDGET_PARAMS[WidgetsTypes.IMAGE].width,
-        height: WIDGET_PARAMS[WidgetsTypes.IMAGE].height,
-        realWidth: WIDGET_PARAMS[WidgetsTypes.IMAGE].width,
-        realHeight: WIDGET_PARAMS[WidgetsTypes.IMAGE].height,
-        rotate: 0,
-        origin: {
+      const widget = storyWidgetFactory.makeWithPosition({
+        type: WidgetsTypes.IMAGE,
+        position: {
           x: WIDGET_PARAMS[WidgetsTypes.IMAGE].x,
           y: WIDGET_PARAMS[WidgetsTypes.IMAGE].y,
           width: WIDGET_PARAMS[WidgetsTypes.IMAGE].width,
-          height: WIDGET_PARAMS[WidgetsTypes.IMAGE].height
+          height: WIDGET_PARAMS[WidgetsTypes.IMAGE].height,
+          realWidth: WIDGET_PARAMS[WidgetsTypes.IMAGE].width,
+          realHeight: WIDGET_PARAMS[WidgetsTypes.IMAGE].height,
+          rotate: 0,
+          origin: {
+            x: WIDGET_PARAMS[WidgetsTypes.IMAGE].x,
+            y: WIDGET_PARAMS[WidgetsTypes.IMAGE].y,
+            width: WIDGET_PARAMS[WidgetsTypes.IMAGE].width,
+            height: WIDGET_PARAMS[WidgetsTypes.IMAGE].height
+          }
         }
       });
 
@@ -178,19 +180,22 @@ export const EditorSimpleTab = () => {
         }
       } as EditorWidgetObjectType;
     } else if (contentType === MediaType.VIDEO) {
-      const widget = storyWidgetFactory.makeWithPosition(WidgetsTypes.VIDEO, {
-        x: WIDGET_PARAMS[WidgetsTypes.VIDEO].x,
-        y: WIDGET_PARAMS[WidgetsTypes.VIDEO].y,
-        width: WIDGET_PARAMS[WidgetsTypes.VIDEO].width,
-        height: WIDGET_PARAMS[WidgetsTypes.VIDEO].height,
-        realWidth: WIDGET_PARAMS[WidgetsTypes.VIDEO].width,
-        realHeight: WIDGET_PARAMS[WidgetsTypes.VIDEO].height,
-        rotate: 0,
-        origin: {
+      const widget = storyWidgetFactory.makeWithPosition({
+        type: WidgetsTypes.VIDEO,
+        position: {
           x: WIDGET_PARAMS[WidgetsTypes.VIDEO].x,
           y: WIDGET_PARAMS[WidgetsTypes.VIDEO].y,
           width: WIDGET_PARAMS[WidgetsTypes.VIDEO].width,
-          height: WIDGET_PARAMS[WidgetsTypes.VIDEO].height
+          height: WIDGET_PARAMS[WidgetsTypes.VIDEO].height,
+          realWidth: WIDGET_PARAMS[WidgetsTypes.VIDEO].width,
+          realHeight: WIDGET_PARAMS[WidgetsTypes.VIDEO].height,
+          rotate: 0,
+          origin: {
+            x: WIDGET_PARAMS[WidgetsTypes.VIDEO].x,
+            y: WIDGET_PARAMS[WidgetsTypes.VIDEO].y,
+            width: WIDGET_PARAMS[WidgetsTypes.VIDEO].width,
+            height: WIDGET_PARAMS[WidgetsTypes.VIDEO].height
+          }
         }
       });
 
@@ -253,10 +258,10 @@ export const EditorSimpleTab = () => {
         </ImageLoaderWrapper>
       </WidgetItem>
       <WidgetItem
-        onClick={createObjectWithPosition(
-          storyEditorDispatch,
-          WidgetsTypes.CLICK_ME,
-          {
+        onClick={createObjectWithPosition({
+          dispatch: storyEditorDispatch,
+          type: WidgetsTypes.CLICK_ME,
+          position: {
             x: WIDGET_PARAMS[WidgetsTypes.CLICK_ME].x,
             y: WIDGET_PARAMS[WidgetsTypes.CLICK_ME].y,
             width: WIDGET_PARAMS[WidgetsTypes.CLICK_ME].width,
@@ -264,33 +269,33 @@ export const EditorSimpleTab = () => {
             realWidth: WIDGET_PARAMS[WidgetsTypes.CLICK_ME].width,
             realHeight: WIDGET_PARAMS[WidgetsTypes.CLICK_ME].height
           },
-          {
+          originPosition: {
             width: WIDGET_PARAMS[WidgetsTypes.CLICK_ME].width,
             height: WIDGET_PARAMS[WidgetsTypes.CLICK_ME].height
           },
           recentFont,
-          getContent(WidgetsTypes.CLICK_ME),
+          content: getContent(WidgetsTypes.CLICK_ME),
           nextStoryId
-        )}
+        })}
       >
         <ReadOnlyWidgetControl icon={ButtonIcon} justifyStart text={t('editor.widgets.button')} />
       </WidgetItem>
       <WidgetItem
-        onClick={createObjectWithPosition(
-          storyEditorDispatch,
-          WidgetsTypes.SWIPE_UP,
-          {
-            width: getScalableValue(WIDGET_PARAMS[WidgetsTypes.SWIPE_UP].width),
-            height: getScalableValue(WIDGET_PARAMS[WidgetsTypes.SWIPE_UP].height),
-            realWidth: getScalableValue(WIDGET_PARAMS[WidgetsTypes.SWIPE_UP].width),
-            realHeight: getScalableValue(WIDGET_PARAMS[WidgetsTypes.SWIPE_UP].height)
+        onClick={createObjectWithPosition({
+          dispatch: storyEditorDispatch,
+          type: WidgetsTypes.SWIPE_UP,
+          position: {
+            width: WIDGET_PARAMS[WidgetsTypes.SWIPE_UP].width,
+            height: WIDGET_PARAMS[WidgetsTypes.SWIPE_UP].height,
+            realWidth: WIDGET_PARAMS[WidgetsTypes.SWIPE_UP].width,
+            realHeight: WIDGET_PARAMS[WidgetsTypes.SWIPE_UP].height
           },
-          {
-            width: getScalableValue(WIDGET_PARAMS[WidgetsTypes.SWIPE_UP].width),
-            height: getScalableValue(WIDGET_PARAMS[WidgetsTypes.SWIPE_UP].height)
+          originPosition: {
+            width: WIDGET_PARAMS[WidgetsTypes.SWIPE_UP].width,
+            height: WIDGET_PARAMS[WidgetsTypes.SWIPE_UP].height
           },
           recentFont
-        )}
+        })}
       >
         <ReadOnlyWidgetControl
           icon={SwipeUpCircleIcon}

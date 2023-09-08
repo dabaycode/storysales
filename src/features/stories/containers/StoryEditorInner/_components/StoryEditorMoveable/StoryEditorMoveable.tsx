@@ -38,7 +38,7 @@ interface StoryEditorMoveableProps {
   onSnap?(e: OnSnap): void;
   onChangeWidgetPosition(
     widgetId: string,
-    payload: Partial<EditorWidgetObjectType['editorPosition']>
+    payload: Partial<EditorWidgetObjectType['position']>
   ): void;
   onChangeGroup(payload: GroupPositionType): void;
   onMove(isMoving: boolean): void;

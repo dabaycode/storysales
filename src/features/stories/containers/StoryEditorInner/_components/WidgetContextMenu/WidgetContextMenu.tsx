@@ -31,11 +31,11 @@ type PositionType = {
 
 const MENU_MARGIN = 5;
 
-const convertWidgetPosition = (editorPosition: EditorWidgetObjectType['editorPosition']) => ({
-  x: editorPosition.x,
-  y: editorPosition.y,
-  width: editorPosition.realWidth,
-  height: editorPosition.realHeight
+const convertWidgetPosition = (position: EditorWidgetObjectType['position']) => ({
+  x: position.x,
+  y: position.y,
+  width: position.realWidth,
+  height: position.realHeight
 });
 
 export const WidgetContextMenu: React.FC<WidgetContextMenuProps> = ({
@@ -60,7 +60,7 @@ export const WidgetContextMenu: React.FC<WidgetContextMenuProps> = ({
 
   const layerPosition =
     selectedWidgets.length === 1
-      ? convertWidgetPosition(selectedWidgets[0].editorPosition)
+      ? convertWidgetPosition(selectedWidgets[0].position)
       : widgetGroupPosition;
 
   const handleLayerUp = (e: any) => {

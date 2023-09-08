@@ -98,7 +98,7 @@ export const StoryDesignTools: React.FC = () => {
   const currentGroup = useGetCurrentGroup(type, templateId ?? groupId, !!templateId);
 
   const [selectedSizePreset, setSelectedSizePreset] = React.useState<SizePresetKeys>(
-    currentGroup.settings?.sizePreset ?? SizePresetKeys.AndroidLarge
+    currentGroup.settings?.sizePreset ?? SizePresetKeys.AndroidSmall
   );
 
   const positionsValues = getActiveStoriesFlattenedArr(stories).map((_, index) => ({
@@ -417,28 +417,23 @@ export const StoryDesignTools: React.FC = () => {
         };
 
         dispatch(fetchUpdateTemplate(templateParams));
-        return;
-      }
+      } else if (type === GroupsType.ONBOARDING) {
+        const params = {
+          appId,
+          groupId,
+          active: currentGroup.active,
+          title: currentGroup.title,
+          description: currentGroup.description,
+          startTime: currentGroup.startDate,
+          endTime: currentGroup.endDate,
+          noNotification: true,
+          settings: {
+            ...currentGroup.settings,
+            sizePreset: selectedSizePreset
+          }
+        };
 
-      const params = {
-        appId,
-        groupId,
-        active: currentGroup.active,
-        title: currentGroup.title,
-        description: currentGroup.description,
-        startTime: currentGroup.startDate,
-        endTime: currentGroup.endDate,
-        noNotification: true,
-        settings: {
-          ...currentGroup.settings,
-          sizePreset: selectedSizePreset
-        }
-      };
-
-      if (type === GroupsType.ONBOARDING) {
         dispatch(fetchUpdateOnboarding(params));
-      } else if (type === GroupsType.GROUP) {
-        dispatch(fetchUpdateGroup(params));
       }
     }
   }, [type, selectedSizePreset, currentGroup, appId, groupId, templateId, dispatch]);

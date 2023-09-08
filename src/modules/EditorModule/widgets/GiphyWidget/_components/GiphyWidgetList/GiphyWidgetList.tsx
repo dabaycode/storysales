@@ -2,7 +2,12 @@ import React from 'react';
 import block from 'bem-cn';
 import { Grid, SearchBar, SearchContextManager, SearchContext } from '@giphy/react-components';
 import { IGif } from '@giphy/js-types';
-import { DEFAULT_WIDGET_PARAMS, getIncreasedValuePosition, getScalableValue } from '@features';
+import {
+  DEFAULT_WIDGET_PARAMS,
+  PositionByResolutionsType,
+  SIZE_PRESETS,
+  getScalableValue
+} from '@features';
 import { nanoid } from 'nanoid';
 import { useTranslation } from 'react-i18next';
 import { getWidgetPositionLimits } from '@features/stories/consts';
@@ -17,7 +22,6 @@ const GiphyWidgetListComponent: React.FC = () => {
 
   const { t } = useTranslation();
   const storyEditorDispatch = useStoryEditorDispatch();
-
   const position = {
     rotate: 0,
     x: getScalableValue(DEFAULT_WIDGET_PARAMS.x),
@@ -35,13 +39,21 @@ const GiphyWidgetListComponent: React.FC = () => {
   };
 
   const handleGifClick = (gif: IGif) => {
+    const positionByResolutions: PositionByResolutionsType = {};
+
+    // eslint-disable-next-line guard-for-in
+    for (const key in SIZE_PRESETS) {
+      const { width, height } = SIZE_PRESETS[key];
+      positionByResolutions[`${width}x${height}`] = position;
+    }
+
     storyEditorDispatch &&
       storyEditorDispatch({
         type: StoryEditorAction.ADD_STORY_WIDGET,
         payload: {
           id: `WG${nanoid()}`,
-          editorPosition: position,
-          position: getIncreasedValuePosition(position),
+          position,
+          positionByResolutions,
           positionLimits: getWidgetPositionLimits(WidgetsTypes.GIPHY),
           content: {
             type: WidgetsTypes.GIPHY,

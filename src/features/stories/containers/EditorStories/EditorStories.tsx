@@ -27,9 +27,6 @@ import {
   checkIsNotInput,
   getReducedValue,
   GroupsType,
-  SIZE_PRESETS,
-  STORY_HEIGHT,
-  STORY_HEIGHT_HD,
   StoryEditorPreview,
   Templates
 } from '@features';
@@ -42,7 +39,7 @@ import {
   StorySize
 } from '@features/stories/types';
 import { StoryEditorAction, useStoryEditor, useStoryEditorDispatch } from '@modules';
-import { useCardScale, useCardSize } from '@hooks';
+import { useCardScale, useCardSize, useCurrentSizePreset } from '@hooks';
 import { fetchUpdateLayersGroupSchedule, storiesSlice } from '../../storiesSlice';
 import AddStory from '../AddStory/AddStory';
 import { StoryEditor } from '../StoryEditor';
@@ -110,13 +107,7 @@ export const EditorStories: React.FC<EditorStoriesProps> = () => {
     (store: RootState) => store.stories.editor.lastPublishedStoryId
   );
 
-  const currentSizePreset = useMemo(() => {
-    if (!currentGroup?.settings?.sizePreset) {
-      return null;
-    }
-
-    return SIZE_PRESETS[currentGroup.settings.sizePreset];
-  }, [currentGroup?.settings?.sizePreset]);
+  const currentSizePreset = useCurrentSizePreset(currentGroup);
 
   useFetchStories({ type, appId, groupId, templateId });
   useSaveChanges(changedObjects, stories, appId, groupId, templateId);
@@ -321,89 +312,60 @@ export const EditorStories: React.FC<EditorStoriesProps> = () => {
       storyId: string,
       newSize: StorySize
     ) => {
-      let newWidget = widget;
-      if (
-        widget.editorPosition.alternative?.x !== undefined &&
-        widget.editorPosition.alternative?.y !== undefined &&
-        widget.position.alternative?.x !== undefined &&
-        widget.position.alternative?.y !== undefined
-      ) {
-        newWidget = {
-          ...widget,
-          position: {
-            ...widget.position,
-            x: widget.position.alternative.x,
-            y: widget.position.alternative.y,
-            alternative: {
-              x: widget.position.x,
-              y: widget.position.y
-            }
-          },
-          editorPosition: {
-            ...widget.editorPosition,
-            x: widget.editorPosition.alternative.x,
-            y: widget.editorPosition.alternative.y,
-            alternative: {
-              x: widget.editorPosition.x,
-              y: widget.editorPosition.y
-            }
-          }
-        };
-      } else {
-        newWidget = {
-          ...widget,
-          position: {
-            ...widget.position,
-            alternative: {
-              x: widget.position.x,
-              y: widget.position.y
-            }
-          },
-          editorPosition: {
-            ...widget.editorPosition,
-            alternative: {
-              x: widget.editorPosition.x,
-              y: widget.editorPosition.y
-            }
-          }
-        };
-      }
-
-      if (
-        newSize === StorySize.SMALL &&
-        newWidget.editorPosition.y + newWidget.editorPosition.origin.height > STORY_HEIGHT &&
-        newWidget.position.y + newWidget.position.origin.height > STORY_HEIGHT_HD
-      ) {
-        newWidget = {
-          ...newWidget,
-          position: {
-            ...newWidget.position,
-            y: STORY_HEIGHT_HD - newWidget.position.origin.height,
-            origin: {
-              ...newWidget.position.origin,
-              y: STORY_HEIGHT_HD - newWidget.position.origin.height
-            }
-          },
-          editorPosition: {
-            ...newWidget.editorPosition,
-            y: STORY_HEIGHT - newWidget.editorPosition.origin.height,
-            origin: {
-              ...newWidget.editorPosition.origin,
-              y: STORY_HEIGHT - newWidget.editorPosition.origin.height
-            }
-          }
-        };
-      }
-
-      dispatch(
-        currentStoriesSlice.actions.updateStoryWidget({
-          storyId,
-          widgetId: newWidget.id,
-          layersGroupId,
-          widget: newWidget,
-          needToSaveImage: false
-        })
-      );
+      //   let newWidget = widget;
+      //   if (
+      //     widget.position.alternative?.x !== undefined &&
+      //     widget.position.alternative?.y !== undefined
+      //   ) {
+      //     newWidget = {
+      //       ...widget,
+      //       position: {
+      //         ...widget.position,
+      //         x: widget.position.alternative.x,
+      //         y: widget.position.alternative.y,
+      //         alternative: {
+      //           x: widget.position.x,
+      //           y: widget.position.y
+      //         }
+      //       }
+      //     };
+      //   } else {
+      //     newWidget = {
+      //       ...widget,
+      //       position: {
+      //         ...widget.position,
+      //         alternative: {
+      //           x: widget.position.x,
+      //           y: widget.position.y
+      //         }
+      //       }
+      //     };
+      //   }
+      //   if (
+      //     newSize === StorySize.SMALL &&
+      //     newWidget.position.y + newWidget.position.origin.height > STORY_HEIGHT
+      //   ) {
+      //     newWidget = {
+      //       ...newWidget,
+      //       position: {
+      //         ...newWidget.position,
+      //         y: STORY_HEIGHT_HD - newWidget.position.origin.height,
+      //         origin: {
+      //           ...newWidget.position.origin,
+      //           y: STORY_HEIGHT_HD - newWidget.position.origin.height
+      //         }
+      //       }
+      //     };
+      //   }
+      //   dispatch(
+      //     currentStoriesSlice.actions.updateStoryWidget({
+      //       storyId,
+      //       widgetId: newWidget.id,
+      //       layersGroupId,
+      //       widget: newWidget,
+      //       needToSaveImage: false
+      //     })
+      //   );
     },
     [currentStoriesSlice.actions, dispatch]
   );
@@ -447,7 +409,7 @@ export const EditorStories: React.FC<EditorStoriesProps> = () => {
         return (
           <StoryEditor
             backgroundSize={backgroundSize}
-            backgroundTop={backgroundTopMemo}
+            backgroundTop={0}
             cardHeight={cardSize.height}
             cardTop={0}
             cardWidth={cardSize.width}
@@ -479,7 +441,7 @@ export const EditorStories: React.FC<EditorStoriesProps> = () => {
       return (
         <StoryEditorPreview
           backgroundSize={backgroundSize}
-          backgroundTop={backgroundTopMemo}
+          backgroundTop={0}
           cardHeight={cardSize.height}
           cardTop={0}
           cardWeight={cardSize.width}
@@ -492,6 +454,8 @@ export const EditorStories: React.FC<EditorStoriesProps> = () => {
           isOnboarding={
             type === GroupsType.ONBOARDING || category === Templates.Category.ONBOARDING
           }
+          presetHeight={currentSizePreset?.height}
+          presetWidth={currentSizePreset?.width}
           scale={cardScaleMemo}
           story={story}
           onToggleStory={handleToggleStory(story)}

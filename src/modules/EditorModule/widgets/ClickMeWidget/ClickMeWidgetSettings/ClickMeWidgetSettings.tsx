@@ -26,7 +26,6 @@ import {
   WidgetPositionLimitsType,
   WidgetPositionType
 } from '@storysdk/react';
-import { REDUCE_INDEX, getScalableValue } from '@features';
 import { Icon, IconResize } from '@components';
 
 export interface ClickMeWidgetSettingsProps {
@@ -75,20 +74,11 @@ export const ClickMeWidgetSettings = React.memo((props: ClickMeWidgetSettingsPro
     onChange({ ...params, actionType: 'custom', customFields: value }, true);
   };
 
-  const handleChange = (field: string, isIncreased?: boolean) => (value: any) => {
-    let newParams = JSON.parse(JSON.stringify(params));
-
-    newParams = {
-      ...newParams,
-      [field]: isIncreased ? getScalableValue(value, REDUCE_INDEX) : value
+  const handleChange = (field: string) => (value: any) => {
+    const newParams = {
+      ...params,
+      [field]: value
     };
-
-    if (isIncreased) {
-      if (!newParams.editor) {
-        newParams.editor = {};
-      }
-      newParams.editor[field] = value;
-    }
 
     onChange(newParams);
   };
@@ -214,8 +204,8 @@ export const ClickMeWidgetSettings = React.memo((props: ClickMeWidgetSettingsPro
             icon={<Icon name="border-radius" />}
             postfix="px"
             type="number"
-            value={params.editor?.borderRadius ?? params.borderRadius}
-            onChange={handleChange('borderRadius', true)}
+            value={params.borderRadius}
+            onChange={handleChange('borderRadius')}
           />
         </SettingsBox.Field>
       </SettingsBox.Group>
@@ -261,8 +251,8 @@ export const ClickMeWidgetSettings = React.memo((props: ClickMeWidgetSettingsPro
               max={FONT_SIZE_LIMITS.max}
               min={FONT_SIZE_LIMITS.min}
               type="number"
-              value={params.editor?.fontSize ?? params.fontSize}
-              onChange={handleChange('fontSize', true)}
+              value={params.fontSize}
+              onChange={handleChange('fontSize')}
             />
           </ControlGroup>
         </SettingsBox.Field>
@@ -309,8 +299,8 @@ export const ClickMeWidgetSettings = React.memo((props: ClickMeWidgetSettingsPro
             icon={<ThicknessIcon />}
             postfix="px"
             type="number"
-            value={params.editor?.borderWidth ?? params.borderWidth}
-            onChange={handleChange('borderWidth', true)}
+            value={params.borderWidth}
+            onChange={handleChange('borderWidth')}
           />
         </SettingsBox.Field>
       </SettingsBox.SwitchableGroup>
@@ -333,8 +323,8 @@ export const ClickMeWidgetSettings = React.memo((props: ClickMeWidgetSettingsPro
             min={10}
             postfix="px"
             type="number"
-            value={params.editor?.iconSize ?? params.iconSize}
-            onChange={handleChange('iconSize', true)}
+            value={params.iconSize}
+            onChange={handleChange('iconSize')}
           />
         </ControlGroup>
       </SettingsBox.SwitchableGroup>

@@ -29,7 +29,7 @@ export function renderWidgetControl(
   content: EditorWidgetObjectType['content'],
   position?: WidgetPositionType,
   positionLimits?: WidgetPositionLimitsType,
-  elementsSize?: EditorWidgetObjectType['elementsSize']
+  elementsSize?: WidgetPositionType['elementsSize']
 ) {
   switch (content.type) {
     case WidgetsTypes.RECTANGLE:

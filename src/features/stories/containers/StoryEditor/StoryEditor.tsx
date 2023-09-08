@@ -151,8 +151,8 @@ export const StoryEditor: React.FC<StoryEditorProps> = ({
           if (realWidth && realHeight) {
             updatedWidget = {
               ...updatedWidget,
-              editorPosition: {
-                ...updatedWidget.editorPosition,
+              position: {
+                ...updatedWidget.position,
                 realWidth,
                 realHeight
               }
@@ -182,8 +182,8 @@ export const StoryEditor: React.FC<StoryEditorProps> = ({
           if (realWidth && realHeight) {
             addedWidget = {
               ...addedWidget,
-              editorPosition: {
-                ...addedWidget.editorPosition,
+              position: {
+                ...addedWidget.position,
                 realWidth,
                 realHeight
               }
@@ -231,7 +231,7 @@ export const StoryEditor: React.FC<StoryEditorProps> = ({
           cardTop={cardTop}
           cardWeight={cardWidth}
           isCentered={!isReadOnly || isSelected}
-          isFilled={story?.background.isFilled && !isOnboarding}
+          // isFilled={story?.background.isFilled && !isOnboarding}
           isSafeZones={!isOnboarding && !isReadOnly}
           selectedStory={story}
           showBounds={showBounds}
@@ -264,13 +264,11 @@ export const StoryEditor: React.FC<StoryEditorProps> = ({
           style={{
             width: cardWidth,
             height: cardHeight,
-            top: cardTop
+            top: 0
           }}
         >
           <ErrorBoundary FallbackComponent={StoryRenderingFallback}>
             <StoryEditorInner
-              cardHeight={presetHeight}
-              cardWidth={presetWidth}
               editorRef={storyEditorRef}
               isAltPressed={isAltPressed}
               isHidden={isHidden}
@@ -278,6 +276,8 @@ export const StoryEditor: React.FC<StoryEditorProps> = ({
               isLayerMoving={isLayerMoving}
               isShiftPressed={isShiftPressed}
               isShouldShowBorder={!isOnboarding}
+              presetHeight={presetHeight}
+              presetWidth={presetWidth}
               scale={scale}
               story={story}
               onBoundsChange={!isOnboarding ? handleBoundsChange : undefined}

@@ -7,8 +7,8 @@ export const checkWidgetSizeChange = (
   let isChanged = false;
 
   if (
-    prevWidget.editorPosition.width !== nextWidget.editorPosition.width ||
-    prevWidget.editorPosition.height !== nextWidget.editorPosition.height
+    prevWidget.position.width !== nextWidget.position.width ||
+    prevWidget.position.height !== nextWidget.position.height
   ) {
     isChanged = true;
   }

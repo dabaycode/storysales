@@ -7,9 +7,13 @@ import {
   SettingsAlign,
   SettingsInput
 } from '@features/stories/editorSettings/components';
-import { getAlignHorizontalWidgets, getAlignVerticalWidgets } from '@features';
+import { SizePreset, getAlignHorizontalWidgets, getAlignVerticalWidgets } from '@features';
 
-export const StoryGroupTools: React.FC = () => {
+interface StoryGroupToolsProps {
+  currentSizePreset?: SizePreset;
+}
+
+export const StoryGroupTools: React.FC<StoryGroupToolsProps> = ({ currentSizePreset }) => {
   const storyEditorState = useStoryEditor();
   const storyEditorDispatch = useStoryEditorDispatch();
   const selectedStory = storyEditorState?.story;
@@ -29,7 +33,10 @@ export const StoryGroupTools: React.FC = () => {
           storyEditorDispatch({
             type: StoryEditorAction.UPDATE_STORY_WIDGET,
             payload: {
-              widget
+              widget,
+              currentSizePreset: currentSizePreset
+                ? `${currentSizePreset.width}x${currentSizePreset.height}`
+                : undefined
             }
           });
       });

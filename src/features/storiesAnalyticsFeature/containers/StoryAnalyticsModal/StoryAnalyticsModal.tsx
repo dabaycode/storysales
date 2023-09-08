@@ -17,7 +17,7 @@ import {
 import { getAnswer, isShowPercent } from '@features/storiesAnalyticsFeature/utils';
 import { IconSliderArrow } from '@components';
 import { FreshModal } from '@components/_fresh';
-import { getAnswerVariantsData, makeWidgetsUsual, shortEnglishHumanizer } from '@utils';
+import { getAnswerVariantsData, shortEnglishHumanizer } from '@utils';
 import './StoryAnalyticsModal.scss';
 import 'swiper/swiper.scss';
 
@@ -50,7 +50,7 @@ export const StoryAnalyticsModal: React.FC<StoryAnalyticsModalProps> = (props) =
         STAT_WIDGETS_TYPES.find((type) => type === widget.content.type)
       );
 
-      setWidgets(makeWidgetsUsual(widgetsFiltered));
+      setWidgets(widgetsFiltered);
 
       if (widgetsFiltered.length && storyData.statistic) {
         setAciveWidget({

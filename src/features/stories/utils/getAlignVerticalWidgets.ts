@@ -8,5 +8,5 @@ export const getAlignVerticalWidgets = (
 ): EditorWidgetObjectType[] =>
   widgets.map((widget) => ({
     ...widget,
-    editorPosition: getAlignVerticalPosition(align, widget.editorPosition, container)
+    position: getAlignVerticalPosition(align, widget.position, container)
   }));

@@ -7,16 +7,16 @@ export const makeNewWidgetFromExist = (
   copyDeviation = COPY_WIDGET_DEVIATION
 ) => ({
   ...widget,
-  editorPosition: {
-    ...widget.editorPosition,
+  position: {
+    ...widget.position,
     origin: {
-      width: widget.editorPosition.origin?.width ?? 0,
-      height: widget.editorPosition.origin?.height ?? 0,
-      x: widget.editorPosition.x + copyDeviation,
-      y: widget.editorPosition.y + copyDeviation
+      width: widget.position.origin?.width ?? 0,
+      height: widget.position.origin?.height ?? 0,
+      x: widget.position.x + copyDeviation,
+      y: widget.position.y + copyDeviation
     },
-    x: widget.editorPosition.x + copyDeviation,
-    y: widget.editorPosition.y + copyDeviation
+    x: widget.position.x + copyDeviation,
+    y: widget.position.y + copyDeviation
   },
   id: `W${nanoid()}`
 });

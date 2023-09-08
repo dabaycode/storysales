@@ -76,15 +76,16 @@ export enum SizePresetKeys {
 }
 
 export const SIZE_PRESETS: SizePresets = {
-  [SizePresetKeys.Large]: {
-    title: 'Large',
-    width: 360,
-    height: 780
-  },
+  // [SizePresetKeys.Large]: {
+  //   title: 'Large',
+  //   width: 360,
+  //   height: 780
+  // },
   [SizePresetKeys.AndroidSmall]: {
     title: 'Android Small',
     width: 360,
-    height: 640
+    height: 640,
+    isDefault: true
   },
   [SizePresetKeys.AndroidLarge]: {
     title: 'Android Large',

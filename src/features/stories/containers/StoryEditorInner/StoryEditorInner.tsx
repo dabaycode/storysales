@@ -37,8 +37,8 @@ interface StoryEditorProps {
   isLayerMoving?: boolean;
   isHidden?: boolean;
   isShouldShowBorder?: boolean;
-  cardWidth?: number;
-  cardHeight?: number;
+  presetWidth?: number;
+  presetHeight?: number;
   onBoundsChange?: (bounds: BondsType) => void;
   onLayerMoving: (isMoving: boolean) => void;
 }
@@ -56,8 +56,8 @@ const StoryEditorInner: React.FC<StoryEditorProps> = ({
   isLayerMoving,
   isShouldShowBorder,
   isHidden,
-  cardWidth,
-  cardHeight,
+  presetWidth,
+  presetHeight,
   onBoundsChange,
   onLayerMoving
 }) => {
@@ -93,7 +93,8 @@ const StoryEditorInner: React.FC<StoryEditorProps> = ({
       storyEditorDispatch({
         type: StoryEditorAction.UPDATE_STORY_WIDGET,
         payload: {
-          widget: payload
+          widget: payload,
+          currentSizePreset: `${presetWidth}x${presetHeight}`
         }
       });
   };
@@ -131,10 +132,10 @@ const StoryEditorInner: React.FC<StoryEditorProps> = ({
     }
 
     const groupPosition = {
-      x1: widgetsInGroup[0].editorPosition.x,
-      y1: widgetsInGroup[0].editorPosition.y,
-      x2: widgetsInGroup[0].editorPosition.x + widgetsInGroup[0].editorPosition.realWidth,
-      y2: widgetsInGroup[0].editorPosition.y + widgetsInGroup[0].editorPosition.realHeight,
+      x1: widgetsInGroup[0].position.x,
+      y1: widgetsInGroup[0].position.y,
+      x2: widgetsInGroup[0].position.x + widgetsInGroup[0].position.realWidth,
+      y2: widgetsInGroup[0].position.y + widgetsInGroup[0].position.realHeight,
       width: 0,
       height: 0,
       rotate: 0,
@@ -144,7 +145,7 @@ const StoryEditorInner: React.FC<StoryEditorProps> = ({
       }
     };
     widgetsInGroup.forEach((widget) => {
-      const widgetPosition = widget.editorPosition;
+      const widgetPosition = widget.position;
       const widgetPositionWidth = widgetPosition.x + widgetPosition.realWidth;
       const widgetPositionHeight = widgetPosition.y + widgetPosition.realHeight;
       const groupPositionWidth = groupPosition.x1 + (groupPosition.x2 - groupPosition.x1);
@@ -324,12 +325,16 @@ const StoryEditorInner: React.FC<StoryEditorProps> = ({
 
   const handleChangeWidgetPosition = (
     widgetId: string,
-    payload: Partial<EditorWidgetObjectType['editorPosition']>
+    payload: Partial<EditorWidgetObjectType['position']>
   ) => {
     storyEditorDispatch &&
       storyEditorDispatch({
         type: StoryEditorAction.UPDATE_STORY_WIDGET_POSITION,
-        payload: { id: widgetId, position: payload }
+        payload: {
+          id: widgetId,
+          position: payload,
+          currentSizePreset: `${presetWidth}x${presetHeight}`
+        }
       });
   };
 
@@ -343,7 +348,7 @@ const StoryEditorInner: React.FC<StoryEditorProps> = ({
         onLayerMoving(true);
 
         selectedWidgets.forEach((currentWidget) => {
-          let selectedWidgetPosition = currentWidget.editorPosition;
+          let selectedWidgetPosition = currentWidget.position;
 
           if (event.key === 'ArrowUp') {
             selectedWidgetPosition = {
@@ -388,7 +393,8 @@ const StoryEditorInner: React.FC<StoryEditorProps> = ({
               type: StoryEditorAction.UPDATE_STORY_WIDGET_POSITION,
               payload: {
                 id: currentWidget.id,
-                position: selectedWidgetPosition
+                position: selectedWidgetPosition,
+                currentSizePreset: `${presetWidth}x${presetHeight}`
               }
             });
         });
@@ -429,8 +435,6 @@ const StoryEditorInner: React.FC<StoryEditorProps> = ({
   return (
     <>
       <StoryEditorPreviewInner
-        cardHeight={cardHeight}
-        cardWidth={cardWidth}
         editorRef={editorRef}
         handleHover={!isLayerMoving ? setHoveredWidgetId : undefined}
         handleMouseDown={handleMouseDown}
@@ -441,6 +445,8 @@ const StoryEditorInner: React.FC<StoryEditorProps> = ({
         isAltPressed={isAltPressed && !isLayerMoving}
         isBorderVisible={isShouldShowBorder && isBorderVisible}
         isLarge={isLarge}
+        presetHeight={presetHeight}
+        presetWidth={presetWidth}
         scale={scale}
         selectedWidgetIds={selectedWidgetIds}
         widgets={story?.widgets ?? []}
@@ -448,8 +454,8 @@ const StoryEditorInner: React.FC<StoryEditorProps> = ({
         {!!selectedWidgetIds?.length && editorMode !== EditorMode.LOGIC && (
           <StoryEditorMoveable
             container={editorRef.current}
-            containerHeight={cardHeight}
-            containerWidth={cardWidth}
+            containerHeight={presetHeight}
+            containerWidth={presetWidth}
             groupPosition={widgetsGroupPosition ?? null}
             isAltPressed={isAltPressed}
             isShiftPressed={isShiftPressed}

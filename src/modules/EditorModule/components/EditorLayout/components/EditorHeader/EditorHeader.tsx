@@ -15,12 +15,14 @@ import {
 } from '@features';
 import { CustomGroupControl } from '@storysdk/react';
 import { useTranslation } from 'react-i18next';
-import { useCurrentStoriesType } from '@features/stories/hooks';
+import { useCurrentStoriesType, useGetCurrentGroup } from '@features/stories/hooks';
 import { getStoriesFlattenedArr } from '@utils';
 import { HeaderButton, IconShare } from '@components';
+import { useCurrentSizePreset } from '@hooks';
 import { PreviewSettings } from './_components/PreviewSettings';
-import '@storysdk/react/dist/bundle.css';
+
 import './EditorHeader.scss';
+import '@storysdk/react/dist/bundle.css';
 
 const b = block('EditorHeader');
 
@@ -60,6 +62,9 @@ export const EditorHeader: React.FC = memo(() => {
   const onboardings = useSelector((store: RootState) => store.onboardings.onboardings);
   const templates = useSelector((store: RootState) => store.templates.templates);
 
+  const currentGroup = useGetCurrentGroup(type, templateId ?? groupId, !!templateId);
+  const currentSizePreset = useCurrentSizePreset(currentGroup);
+
   const getGroups = () => {
     switch (type) {
       case GroupsType.GROUP:
@@ -75,7 +80,6 @@ export const EditorHeader: React.FC = memo(() => {
 
   const groupList = getGroups() as any;
   const currentId = type === GroupsType.TEMPLATE ? templateId : groupId;
-  const currentGroup = groupList.find((group: any) => group.id === currentId);
 
   const [isPreviewOpen, setIsPreviewOpen] = useState<boolean>(false);
   const currentLocale = useSelector((store: RootState) => store.appManager.currentLocale);
@@ -152,7 +156,25 @@ export const EditorHeader: React.FC = memo(() => {
                       .sort((storyA, storyB) => (storyA.position < storyB.position ? -1 : 1))
                       .map((item) => ({
                         ...item,
-                        storyData: item.widgets,
+                        storyData: item.widgets.map((widgetItem) => {
+                          let positionByResolutions = widgetItem.position;
+
+                          if (
+                            widgetItem.positionByResolutions?.[
+                            `${currentSizePreset?.width}x${currentSizePreset?.height}`
+                            ]
+                          ) {
+                            positionByResolutions =
+                              widgetItem.positionByResolutions?.[
+                              `${currentSizePreset?.width}x${currentSizePreset?.height}`
+                              ];
+                          }
+
+                          return {
+                            ...widgetItem,
+                            position: positionByResolutions
+                          };
+                        }),
                         positionIndex: item.position
                       }))
                   }}

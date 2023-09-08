@@ -18,7 +18,7 @@ const b = block('EditorLayout');
 export const EditorLayout: React.FC = ({ children }) => {
   const { appId, type, category } = useParams<{
     appId?: string;
-    type?: GroupsType;
+    type: GroupsType;
     category?: Templates.Category;
   }>();
 

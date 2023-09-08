@@ -59,20 +59,11 @@ export const ReactangleWidgetSettings: React.FC<Props> = (props) => {
     type: GroupsType;
   }>();
 
-  const handleChange = (field: string, isIncreased?: boolean) => (value: any) => {
-    let newParams = JSON.parse(JSON.stringify(params));
-
-    newParams = {
-      ...newParams,
-      [field]: isIncreased ? getScalableValue(value, REDUCE_INDEX) : value
+  const handleChange = (field: string) => (value: any) => {
+    const newParams = {
+      ...params,
+      [field]: value
     };
-
-    if (isIncreased) {
-      if (!newParams.editor) {
-        newParams.editor = {};
-      }
-      newParams.editor[field] = value;
-    }
 
     onChange(newParams);
   };
@@ -222,8 +213,8 @@ export const ReactangleWidgetSettings: React.FC<Props> = (props) => {
             icon={<Icon name="border-radius" />}
             postfix="px"
             type="number"
-            value={params.editor?.fillBorderRadius ?? params.fillBorderRadius}
-            onChange={handleChange('fillBorderRadius', true)}
+            value={params.fillBorderRadius}
+            onChange={handleChange('fillBorderRadius')}
           />
         </SettingsBox.Field>
       </SettingsBox.Group>
@@ -275,8 +266,8 @@ export const ReactangleWidgetSettings: React.FC<Props> = (props) => {
             icon={<ThicknessIcon />}
             postfix="px"
             type="number"
-            value={params.editor?.strokeThickness ?? params.strokeThickness}
-            onChange={handleChange('strokeThickness', true)}
+            value={params.strokeThickness}
+            onChange={handleChange('strokeThickness')}
           />
         </SettingsBox.Field>
       </SettingsBox.SwitchableGroup>

@@ -81,6 +81,7 @@ export type SizePreset = {
   title: string;
   width: number;
   height: number;
+  isDefault?: boolean;
 };
 
 export type SizePresets = {
