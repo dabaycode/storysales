@@ -85,7 +85,7 @@ const storyEditorReducer = (state: StoryEditorStateType, action: StoryActionType
                   ...widget.positionByResolutions,
                   [action.payload.currentSizePreset]: {
                     ...widget.positionByResolutions?.[action.payload.currentSizePreset],
-                    ...action.payload.position
+                    ...action.payload.widget.position
                   }
                 }
               };

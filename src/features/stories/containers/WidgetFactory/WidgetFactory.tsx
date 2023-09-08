@@ -95,8 +95,6 @@ const WidgetFactory: React.FC<WidgetFactoryProps> = memo((props) => {
       setCurrentPosition(positionByResolutions[currentPreset]);
     } else if (positionByResolutions?.[defaultResolution]) {
       setCurrentPosition(positionByResolutions?.[defaultResolution]);
-    } else {
-      setCurrentPosition(position);
     }
   }, [
     defaultPreset.height,
@@ -244,12 +242,7 @@ const WidgetFactory: React.FC<WidgetFactoryProps> = memo((props) => {
       onMouseLeave={handleUnhoverObject}
     >
       <div className={b('wrapper')}>
-        {renderWidgetControl(
-          content,
-          currentPosition,
-          positionLimits,
-          currentPosition.elementsSize
-        )}
+        {renderWidgetControl(content, currentPosition, positionLimits, elementsSize)}
       </div>
       {isAltPressed && !isGroupMode && (
         <>
