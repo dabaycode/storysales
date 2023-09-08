@@ -17,7 +17,7 @@ export const useCurrentWidgetPosititon = (
     []
   );
 
-  const [currentPosition, setCurrentPosition] = useState(position);
+  const [currentPosition, setCurrentPosition] = useState(position ?? ({} as WidgetPositionType));
 
   useEffect(() => {
     if (!presetHeight || !presetWidth) return;
