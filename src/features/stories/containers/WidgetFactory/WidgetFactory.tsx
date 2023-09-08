@@ -11,7 +11,7 @@ import {
 } from '@features';
 import { WidgetsTypes } from '@storysdk/react';
 import block from 'bem-cn';
-import { useDebounce, useWidgetElementsSize } from '@hooks';
+import { useCurrentWidgetPosititon, useDebounce, useWidgetElementsSize } from '@hooks';
 import { WidgetElementsSizes, renderWidgetControl } from '../../utils';
 import { WidgetLines } from './_components/WidgetLines';
 import { WidgetOutline } from './_components/WidgetLines/WidgetOutline';
@@ -74,36 +74,12 @@ const WidgetFactory: React.FC<WidgetFactoryProps> = memo((props) => {
     height: position.realHeight
   });
 
-  const defaultPreset = useMemo(
-    () =>
-      Object.values(SIZE_PRESETS).find((preset) => preset.isDefault) ?? {
-        width: STORY_WIDTH,
-        height: STORY_HEIGHT
-      },
-    []
-  );
-
-  const [currentPosition, setCurrentPosition] = useState(position);
-
-  useEffect(() => {
-    if (!presetHeight || !presetWidth) return;
-
-    const currentPreset = `${presetWidth}x${presetHeight}`;
-    const defaultResolution = `${defaultPreset.width}x${defaultPreset.height}`;
-
-    if (positionByResolutions?.[currentPreset]) {
-      setCurrentPosition(positionByResolutions[currentPreset]);
-    } else if (positionByResolutions?.[defaultResolution]) {
-      setCurrentPosition(positionByResolutions?.[defaultResolution]);
-    }
-  }, [
-    defaultPreset.height,
-    defaultPreset.width,
+  const currentPosition = useCurrentWidgetPosititon(
+    position,
     positionByResolutions,
-    presetHeight,
     presetWidth,
-    position
-  ]);
+    presetHeight
+  );
 
   useEffect(() => {
     if (!widgetRef.current) {

@@ -41,7 +41,7 @@ import {
 import { WidgetPositionLimitsType, WidgetPositionType, WidgetsTypes } from '@storysdk/react';
 import { useParams } from 'react-router-dom';
 import { useCurrentStoriesType, useGetCurrentGroup } from '@features/stories/hooks';
-import { useCurrentSizePreset } from '@hooks';
+import { useCurrentSizePreset, useCurrentWidgetPosititon } from '@hooks';
 import { StoryGroupTools } from '../StoryGroupTools';
 import { StoryDesignTools } from '../StoryDesignTools';
 import SkeletonSettings from './SkeletonSettings';
@@ -327,10 +327,16 @@ export const SettingsFactory: React.FC = memo(() => {
   const selectedStoryWidget = storyWidgets?.length ? storyWidgets[0] : null;
   const keepRatio = storyEditorState?.keepRatio;
   const currentGroup = useGetCurrentGroup(type, templateId ?? groupId, !!templateId);
+  const currentSizePreset = useCurrentSizePreset(currentGroup);
+
+  const currentPosition = useCurrentWidgetPosititon(
+    selectedStoryWidget?.position,
+    selectedStoryWidget?.positionByResolutions,
+    currentSizePreset?.width,
+    currentSizePreset?.height
+  );
 
   const storyEditorDispatch = useStoryEditorDispatch();
-
-  const currentSizePreset = useCurrentSizePreset(currentGroup);
 
   const status = useSelector((store: RootState) => store[currentStoriesType].status);
   if (status === 'pending') {
@@ -389,7 +395,7 @@ export const SettingsFactory: React.FC = memo(() => {
       handleChangePosition(
         getAlignHorizontalPosition(
           alignParams.horizontal,
-          selectedStoryWidget.position,
+          currentPosition ?? selectedStoryWidget.position,
           currentGroup.settings?.storiesSize === StorySize.LARGE
             ? STORY_POSITION_LARGE
             : STORY_POSITION
@@ -399,7 +405,7 @@ export const SettingsFactory: React.FC = memo(() => {
       handleChangePosition(
         getAlignVerticalPosition(
           alignParams.vertical,
-          selectedStoryWidget.position,
+          currentPosition ?? selectedStoryWidget.position,
           currentGroup.settings?.storiesSize === StorySize.LARGE
             ? STORY_POSITION_LARGE
             : STORY_POSITION
@@ -414,7 +420,7 @@ export const SettingsFactory: React.FC = memo(() => {
         {renderWidget(
           selectedStoryWidget.content.type,
           selectedStoryWidget.content.params,
-          selectedStoryWidget.position,
+          currentPosition ?? selectedStoryWidget.position,
           selectedStoryWidget.id,
           selectedStoryWidget.positionLimits,
           keepRatio ?? false,
