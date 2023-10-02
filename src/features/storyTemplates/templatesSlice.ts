@@ -5,7 +5,6 @@ import {
   GroupsType,
   informSlice,
   StoriesTemplateBase,
-  StorySize,
   Templates
 } from '@features';
 import { asyncForEach, getStoriesByLayers } from '@utils';
@@ -88,13 +87,7 @@ export const fetchCreateTemplate = createAsyncThunk(
       category: params.category,
       type: GroupsType.TEMPLATE,
       name: params.name,
-      languages: languages.map((item: any) => item.shortName),
-      settings:
-        params.category === Templates.Category.ONBOARDING
-          ? {
-              storiesSize: StorySize.LARGE
-            }
-          : undefined
+      languages: languages.map((item: any) => item.shortName)
     };
 
     const { data } = await API.templates.create(reqParams);

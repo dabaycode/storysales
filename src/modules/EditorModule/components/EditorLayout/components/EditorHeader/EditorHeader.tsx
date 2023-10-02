@@ -11,7 +11,9 @@ import {
   Templates,
   templatesSlice,
   StoryStatus,
-  storiesSlice
+  storiesSlice,
+  STORY_WIDTH,
+  STORY_HEIGHT
 } from '@features';
 import { CustomGroupControl } from '@storysdk/react';
 import { useTranslation } from 'react-i18next';
@@ -157,15 +159,16 @@ export const EditorHeader: React.FC = memo(() => {
                       .map((item) => ({
                         ...item,
                         storyData: item.widgets.map((widgetItem) => {
-                          let positionByResolutions = widgetItem.position;
+                          let positionByResolutions =
+                            widgetItem.positionByResolutions[`${STORY_WIDTH}x${STORY_HEIGHT}`];
 
                           if (
-                            widgetItem.positionByResolutions?.[
+                            widgetItem.positionByResolutions[
                             `${currentSizePreset?.width}x${currentSizePreset?.height}`
                             ]
                           ) {
                             positionByResolutions =
-                              widgetItem.positionByResolutions?.[
+                              widgetItem.positionByResolutions[
                               `${currentSizePreset?.width}x${currentSizePreset?.height}`
                               ];
                           }

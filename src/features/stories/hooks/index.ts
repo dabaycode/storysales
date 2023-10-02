@@ -3,7 +3,6 @@ export * from './useIsDefaultLanguageChoosen';
 export * from './useLogicModeOff';
 export * from './useGetStoriesParams';
 export * from './useGetCurrentGroup';
-export * from './useStoriesSize';
 export * from './useSaveChanges';
 export * from './useCurrentStoriesType';
 export * from './useCurrentStoriesSlice';

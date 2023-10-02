@@ -5,7 +5,6 @@ import {
   BondsType,
   checkIsNotInput,
   EditorMode,
-  EditorWidgetObjectType,
   getStoryObject,
   GroupPositionType,
   GroupsType,
@@ -19,6 +18,7 @@ import { useParams } from 'react-router-dom';
 import { useCurrentStoriesSlice, useCurrentStoriesType } from '@features/stories/hooks';
 import { StoryEditorAction, useStoryEditor, useStoryEditorDispatch } from '@modules';
 import { getWidgetPositionLimits } from '@features/stories/consts';
+import { WidgetObjectType, WidgetPositionType } from '@storysdk/react';
 import { useDebounce } from '@hooks';
 import { StoryEditorMoveable } from './_components/StoryEditorMoveable';
 import { WidgetContextMenu } from './_components/WidgetContextMenu';
@@ -30,15 +30,15 @@ type StoryStateType = Story & {
 interface StoryEditorProps {
   story: StoryStateType;
   scale: number;
-  isLarge?: boolean;
+  borderRadius: number;
   editorRef: RefObject<HTMLDivElement>;
   isAltPressed?: boolean;
   isShiftPressed?: boolean;
   isLayerMoving?: boolean;
   isHidden?: boolean;
   isShouldShowBorder?: boolean;
-  presetWidth?: number;
-  presetHeight?: number;
+  presetWidth: number;
+  presetHeight: number;
   onBoundsChange?: (bounds: BondsType) => void;
   onLayerMoving: (isMoving: boolean) => void;
 }
@@ -48,7 +48,6 @@ const ARROW_BUTTONS = ['ArrowUp', 'ArrowDown', 'ArrowRight', 'ArrowLeft'];
 
 const StoryEditorInner: React.FC<StoryEditorProps> = ({
   story,
-  isLarge,
   editorRef,
   scale,
   isAltPressed,
@@ -88,7 +87,7 @@ const StoryEditorInner: React.FC<StoryEditorProps> = ({
     onLayerMoving(isMoving);
   };
 
-  const handleWidgetChange = (payload: EditorWidgetObjectType) => {
+  const handleWidgetChange = (payload: WidgetObjectType) => {
     storyEditorDispatch &&
       storyEditorDispatch({
         type: StoryEditorAction.UPDATE_STORY_WIDGET,
@@ -132,10 +131,14 @@ const StoryEditorInner: React.FC<StoryEditorProps> = ({
     }
 
     const groupPosition = {
-      x1: widgetsInGroup[0].position.x,
-      y1: widgetsInGroup[0].position.y,
-      x2: widgetsInGroup[0].position.x + widgetsInGroup[0].position.realWidth,
-      y2: widgetsInGroup[0].position.y + widgetsInGroup[0].position.realHeight,
+      x1: widgetsInGroup[0].positionByResolutions[`${presetWidth}x${presetHeight}`].x,
+      y1: widgetsInGroup[0].positionByResolutions[`${presetWidth}x${presetHeight}`].y,
+      x2:
+        widgetsInGroup[0].positionByResolutions[`${presetWidth}x${presetHeight}`].x +
+        widgetsInGroup[0].positionByResolutions[`${presetWidth}x${presetHeight}`].realWidth,
+      y2:
+        widgetsInGroup[0].positionByResolutions[`${presetWidth}x${presetHeight}`].y +
+        widgetsInGroup[0].positionByResolutions[`${presetWidth}x${presetHeight}`].realHeight,
       width: 0,
       height: 0,
       rotate: 0,
@@ -145,7 +148,7 @@ const StoryEditorInner: React.FC<StoryEditorProps> = ({
       }
     };
     widgetsInGroup.forEach((widget) => {
-      const widgetPosition = widget.position;
+      const widgetPosition = widget.positionByResolutions[`${presetWidth}x${presetHeight}`];
       const widgetPositionWidth = widgetPosition.x + widgetPosition.realWidth;
       const widgetPositionHeight = widgetPosition.y + widgetPosition.realHeight;
       const groupPositionWidth = groupPosition.x1 + (groupPosition.x2 - groupPosition.x1);
@@ -323,10 +326,7 @@ const StoryEditorInner: React.FC<StoryEditorProps> = ({
     setIsVerticalGuidlineVisible(isVertical);
   };
 
-  const handleChangeWidgetPosition = (
-    widgetId: string,
-    payload: Partial<EditorWidgetObjectType['position']>
-  ) => {
+  const handleChangeWidgetPosition = (widgetId: string, payload: Partial<WidgetPositionType>) => {
     storyEditorDispatch &&
       storyEditorDispatch({
         type: StoryEditorAction.UPDATE_STORY_WIDGET_POSITION,
@@ -348,7 +348,8 @@ const StoryEditorInner: React.FC<StoryEditorProps> = ({
         onLayerMoving(true);
 
         selectedWidgets.forEach((currentWidget) => {
-          let selectedWidgetPosition = currentWidget.position;
+          let selectedWidgetPosition =
+            currentWidget.positionByResolutions[`${presetWidth}x${presetHeight}`];
 
           if (event.key === 'ArrowUp') {
             selectedWidgetPosition = {
@@ -443,8 +444,7 @@ const StoryEditorInner: React.FC<StoryEditorProps> = ({
         handleWidgetChange={handleWidgetChange}
         hoveredWidget={hoveredWidget}
         isAltPressed={isAltPressed && !isLayerMoving}
-        isBorderVisible={isShouldShowBorder && isBorderVisible}
-        isLarge={isLarge}
+        // isBorderVisible={isShouldShowBorder && isBorderVisible}
         presetHeight={presetHeight}
         presetWidth={presetWidth}
         scale={scale}
@@ -484,8 +484,9 @@ const StoryEditorInner: React.FC<StoryEditorProps> = ({
       {!!contextWidgets?.length && (
         <WidgetContextMenu
           isFirstLayer={contextWidgetsIdsSorted === firstWidgetsIds}
-          isLarge={isLarge}
           isLastLayer={contextWidgetsIdsSorted === lastWidgetsIds}
+          presetHeight={presetHeight}
+          presetWidth={presetWidth}
           scaleIndex={scale}
           selectedWidgets={contextWidgets}
           widgetGroupPosition={widgetsGroupPosition ?? undefined}

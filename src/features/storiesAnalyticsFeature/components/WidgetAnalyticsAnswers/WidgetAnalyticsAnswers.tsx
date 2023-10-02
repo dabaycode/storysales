@@ -1,6 +1,6 @@
 import React from 'react';
-import { EditorWidgetObjectType, OutputAnswerItemType } from '@features';
-import { WidgetsTypes } from '@storysdk/react';
+import { OutputAnswerItemType } from '@features';
+import { WidgetObjectType, WidgetsTypes } from '@storysdk/react';
 import block from 'bem-cn';
 import { t } from 'i18next';
 import { getAnswer, getWidgetTitle, isShowPercent } from '@features/storiesAnalyticsFeature/utils';
@@ -9,7 +9,7 @@ import './WidgetAnalyticsAnswers.scss';
 const b = block('WidgetAnalyticsAnswers');
 
 interface WidgetAnalyticsAnswersProps {
-  widget: EditorWidgetObjectType;
+  widget: WidgetObjectType;
   widgetNumber?: number;
   isShowNumber?: boolean;
   answers: OutputAnswerItemType[];

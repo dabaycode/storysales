@@ -1,6 +1,11 @@
 .StoryEditor {
   position: relative;
 
+  &_selected {
+    border: 20px solid #3A4245;
+    border-radius: 35px;
+  }
+
   &__mockup {
     position: relative;
     width: 100%;

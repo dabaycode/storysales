@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { useParams } from 'react-router-dom';
 import { useSelector } from 'react-redux';
 import {
@@ -6,7 +6,6 @@ import {
   fetchCreateTemplateStory,
   fetchRemoveTemplateLayersGroup,
   fetchRemoveTemplateStory,
-  fetchUpdateGroup,
   fetchUpdateOnboarding,
   fetchUpdateTemplate,
   fetchUpdateTemplateLayersGroupStatus,
@@ -14,9 +13,6 @@ import {
   SettingsOpenLayerSelect,
   SIZE_PRESETS,
   SizePresetKeys,
-  STORY_HEIGHT,
-  STORY_HEIGHT_LARGE,
-  STORY_WIDTH,
   Templates
 } from '@features';
 import { RootState, useAppDispatch } from '@store';
@@ -37,7 +33,7 @@ import {
   storiesSlice
 } from '@features/stories/storiesSlice';
 import { nanoid } from 'nanoid';
-import { BackgroundBlob, StoryStatus, StorySize } from '@features/stories/types';
+import { BackgroundBlob, StoryStatus } from '@features/stories/types';
 import { informSlice } from '@features/inform';
 import { onUploadProgress } from '@features/inform/utils';
 import { useTranslation } from 'react-i18next';
@@ -97,7 +93,7 @@ export const StoryDesignTools: React.FC = () => {
 
   const currentGroup = useGetCurrentGroup(type, templateId ?? groupId, !!templateId);
 
-  const [selectedSizePreset, setSelectedSizePreset] = React.useState<SizePresetKeys>(
+  const [selectedSizePreset, setSelectedSizePreset] = useState<SizePresetKeys>(
     currentGroup.settings?.sizePreset ?? SizePresetKeys.AndroidSmall
   );
 

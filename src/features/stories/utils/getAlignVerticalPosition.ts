@@ -1,10 +1,11 @@
-import { EditorWidgetObjectType, ElementVerticalAlign, GroupPositionType } from '../types';
+import { WidgetPositionType } from '@storysdk/react';
+import { ElementVerticalAlign, GroupPositionType } from '../types';
 
 export const getAlignVerticalPosition = (
   align: ElementVerticalAlign,
-  position: EditorWidgetObjectType['position'],
+  position: WidgetPositionType,
   container: GroupPositionType
-): EditorWidgetObjectType['position'] => {
+): WidgetPositionType => {
   let newPosition = position;
 
   switch (align) {

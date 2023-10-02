@@ -20,8 +20,7 @@ import {
   useIsDefaultLanguageChoosen,
   useLogicModeOff,
   useSaveChanges,
-  useSaveLastPosition,
-  useStoriesSize
+  useSaveLastPosition
 } from '@features/stories/hooks';
 import {
   checkIsNotInput,
@@ -30,16 +29,9 @@ import {
   StoryEditorPreview,
   Templates
 } from '@features';
-import {
-  EditorMode,
-  EditorStoriesMode,
-  EditorWidgetObjectType,
-  ScheduleTimeType,
-  Story,
-  StorySize
-} from '@features/stories/types';
+import { EditorMode, EditorStoriesMode, ScheduleTimeType, Story } from '@features/stories/types';
 import { StoryEditorAction, useStoryEditor, useStoryEditorDispatch } from '@modules';
-import { useCardScale, useCardSize, useCurrentSizePreset } from '@hooks';
+import { useCardScale, useCardSize, useCurrentSizePreset, useElementSize } from '@hooks';
 import { fetchUpdateLayersGroupSchedule, storiesSlice } from '../../storiesSlice';
 import AddStory from '../AddStory/AddStory';
 import { StoryEditor } from '../StoryEditor';
@@ -49,13 +41,13 @@ const b = block('EditorStories');
 
 const CMD_KEY_CODE = 91;
 const CONTROL_KEY_CODE = 17;
-const LARGE_CARD_TOP_INIT = 20;
-const SMALL_CARD_TOP_INIT = 86;
-const EDITOR_RATIO_INDEX = 0.38;
-const INIT_BACKGROUND_TOP = 20;
 export const CARD_WIDTH_INIT = 360;
 export const LARGE_WIDTH_SIZE_INDEX = 0.338;
 export const BACKGROUND_HEIGHT_SIZE_INDEX = 0.732;
+const INIT_BORDER_RADUIS = 70;
+const BACKGROUND_BORDER_RADUIS = 45;
+
+export const INIT_CARD_BORDER_WIDTH = 20;
 
 interface EditorStoriesProps {
   mode?: EditorStoriesMode;
@@ -86,7 +78,6 @@ export const EditorStories: React.FC<EditorStoriesProps> = () => {
   const containerRef = useRef<HTMLDivElement>(null);
 
   const currentGroup = useGetCurrentGroup(type, templateId ?? groupId, !!templateId);
-  const [storiesSize, setStoriesSize] = useStoriesSize(currentGroup, appId, templateId);
   const currentStoriesType = useCurrentStoriesType(type ?? GroupsType.GROUP);
 
   const selectedStoryId = selectedLayersGroupId
@@ -110,7 +101,16 @@ export const EditorStories: React.FC<EditorStoriesProps> = () => {
   const currentSizePreset = useCurrentSizePreset(currentGroup);
 
   useFetchStories({ type, appId, groupId, templateId });
-  useSaveChanges(changedObjects, stories, appId, groupId, templateId);
+  useSaveChanges({
+    changedObjects,
+    stories,
+    storyWidth: currentSizePreset.width,
+    storyHeight: currentSizePreset.height,
+    appId,
+    groupId,
+    templateId
+  });
+
   useLogicModeOff({
     appId,
     currentGroup,
@@ -118,6 +118,7 @@ export const EditorStories: React.FC<EditorStoriesProps> = () => {
     selectedStoryId,
     type
   });
+
   useSaveLastPosition({
     appId,
     currentGroup,
@@ -165,49 +166,33 @@ export const EditorStories: React.FC<EditorStoriesProps> = () => {
     },
     [currentStoriesSlice.actions, dispatch, selectedLayersGroupId, stories, storyEditorDispatch]
   );
-  const cardSize = useCardSize({
-    containerRef,
-    widthRatio: storiesSize === StorySize.LARGE ? LARGE_WIDTH_SIZE_INDEX : undefined,
-    heightRatio:
-      storiesSize === StorySize.LARGE &&
-        (type === GroupsType.ONBOARDING || category === Templates.Category.ONBOARDING)
-        ? BACKGROUND_HEIGHT_SIZE_INDEX
-        : undefined,
-    isLarge: storiesSize === StorySize.LARGE,
-    storyWidth: currentSizePreset?.width,
-    storyHeight: currentSizePreset?.height
-  });
+
+  const containerSize = useElementSize(containerRef);
+
+  const borderWidth = getReducedValue(
+    INIT_CARD_BORDER_WIDTH * containerSize.height,
+    currentSizePreset.height
+  );
 
   const editorSize = useCardSize({
     containerRef,
-    storyWidth: currentSizePreset?.width,
-    storyHeight: currentSizePreset?.height,
-    widthRatio: EDITOR_RATIO_INDEX
+    storyWidth: currentSizePreset.width + INIT_CARD_BORDER_WIDTH * 2,
+    storyHeight: currentSizePreset.height + INIT_CARD_BORDER_WIDTH * 2
+  });
+
+  const cardSize = useCardSize({
+    containerRef,
+    storyWidth: currentSizePreset.width,
+    storyHeight: currentSizePreset.height,
+    gap: borderWidth * 2
   });
 
   const backgroundSize = useCardSize({
     containerRef,
-    heightRatio: BACKGROUND_HEIGHT_SIZE_INDEX,
-    storyWidth: currentSizePreset?.width,
-    storyHeight: currentSizePreset?.height,
-    isLarge: true
+    storyWidth: currentSizePreset.width,
+    storyHeight: currentSizePreset.height,
+    gap: borderWidth * 2
   });
-
-  const cardTop = getReducedValue(
-    (storiesSize === StorySize.LARGE &&
-      (type === GroupsType.ONBOARDING || category === Templates.Category.ONBOARDING)
-      ? LARGE_CARD_TOP_INIT
-      : SMALL_CARD_TOP_INIT) * cardSize.width,
-    CARD_WIDTH_INIT
-  );
-
-  const cardScale = useCardScale({
-    storyWidth: editorSize.width,
-    presetWidth: currentSizePreset?.width
-  });
-
-  const cardScaleMemo = useMemo(() => cardScale, [cardScale]);
-  const cardTopMemo = useMemo(() => cardTop, [cardTop]);
 
   const [keyPressed, setKeyPressed] = useState<string | null>(null);
 
@@ -242,7 +227,9 @@ export const EditorStories: React.FC<EditorStoriesProps> = () => {
               dispatch(
                 currentStoriesSlice.actions.pasteWidgetsFromBuffer({
                   storyId: selectedStoryId,
-                  layersGroupId: selectedLayersGroupId
+                  layersGroupId: selectedLayersGroupId,
+                  storyWidth: currentSizePreset.width,
+                  storyHeight: currentSizePreset.height
                 })
               );
             }
@@ -305,101 +292,21 @@ export const EditorStories: React.FC<EditorStoriesProps> = () => {
     [storyEditorDispatch]
   );
 
-  const setWidgetAlternativePosition = useCallback(
-    (
-      widget: EditorWidgetObjectType,
-      layersGroupId: string,
-      storyId: string,
-      newSize: StorySize
-    ) => {
-      //   let newWidget = widget;
-      //   if (
-      //     widget.position.alternative?.x !== undefined &&
-      //     widget.position.alternative?.y !== undefined
-      //   ) {
-      //     newWidget = {
-      //       ...widget,
-      //       position: {
-      //         ...widget.position,
-      //         x: widget.position.alternative.x,
-      //         y: widget.position.alternative.y,
-      //         alternative: {
-      //           x: widget.position.x,
-      //           y: widget.position.y
-      //         }
-      //       }
-      //     };
-      //   } else {
-      //     newWidget = {
-      //       ...widget,
-      //       position: {
-      //         ...widget.position,
-      //         alternative: {
-      //           x: widget.position.x,
-      //           y: widget.position.y
-      //         }
-      //       }
-      //     };
-      //   }
-      //   if (
-      //     newSize === StorySize.SMALL &&
-      //     newWidget.position.y + newWidget.position.origin.height > STORY_HEIGHT
-      //   ) {
-      //     newWidget = {
-      //       ...newWidget,
-      //       position: {
-      //         ...newWidget.position,
-      //         y: STORY_HEIGHT_HD - newWidget.position.origin.height,
-      //         origin: {
-      //           ...newWidget.position.origin,
-      //           y: STORY_HEIGHT_HD - newWidget.position.origin.height
-      //         }
-      //       }
-      //     };
-      //   }
-      //   dispatch(
-      //     currentStoriesSlice.actions.updateStoryWidget({
-      //       storyId,
-      //       widgetId: newWidget.id,
-      //       layersGroupId,
-      //       widget: newWidget,
-      //       needToSaveImage: false
-      //     })
-      //   );
-    },
-    [currentStoriesSlice.actions, dispatch]
+  const borderRadius = getReducedValue(
+    INIT_BORDER_RADUIS * cardSize.width,
+    currentSizePreset.width
+  );
+  const backgroundBorderRadius = getReducedValue(
+    BACKGROUND_BORDER_RADUIS * cardSize.width,
+    currentSizePreset.width
   );
 
-  const handleChangeStoriesSize = useCallback(
-    (size: StorySize) => {
-      if (size !== storiesSize && storiesSaveStatus === 'saved') {
-        layerGroupsArr.forEach((story) => {
-          for (const layerId in story.layers) {
-            if (Object.prototype.hasOwnProperty.call(story.layers, layerId)) {
-              story.layers[layerId].widgets.forEach((widget: EditorWidgetObjectType) => {
-                setWidgetAlternativePosition(
-                  widget,
-                  story.layers[layerId].layerData.layersGroupId,
-                  story.layers[layerId].id,
-                  size
-                );
-              });
-            }
-          }
-        });
+  const cardScale = useCardScale({
+    storyWidth: cardSize.width,
+    presetWidth: currentSizePreset.width
+  });
 
-        setStoriesSize(size);
-      }
-    },
-    [storiesSize, storiesSaveStatus, layerGroupsArr, setStoriesSize, setWidgetAlternativePosition]
-  );
-
-  const backgroundTop = getReducedValue(
-    INIT_BACKGROUND_TOP * backgroundSize.width,
-    CARD_WIDTH_INIT
-  );
-
-  const backgroundTopMemo = useMemo(() => backgroundTop, [backgroundTop]);
+  const cardScaleMemo = useMemo(() => cardScale, [cardScale]);
 
   const renderStory = useCallback(
     (story: Story) => {
@@ -408,31 +315,27 @@ export const EditorStories: React.FC<EditorStoriesProps> = () => {
       if (isSelected) {
         return (
           <StoryEditor
+            backgroundBorderRadius={backgroundBorderRadius}
             backgroundSize={backgroundSize}
-            backgroundTop={0}
-            cardHeight={cardSize.height}
-            cardTop={0}
-            cardWidth={cardSize.width}
+            borderRadius={borderRadius}
+            borderWidth={borderWidth}
+            cardSize={cardSize}
             editorSize={editorSize}
             groupType={type}
             innerClassName={b('card', {
-              noBorderRadius: isSelected,
               selected: isSelected
             })}
             isAltPressed={keyPressed === 'ALT'}
-            isChangeSizeDisabled={storiesSaveStatus !== 'saved'}
+            // isChangeSizeDisabled={storiesSaveStatus !== 'saved'}
             isHidden={story.storyData[currentLocale].is_hidden && !onDefaultLocale}
             isReadOnly={!isSelected || editorMode === EditorMode.LOGIC}
-            isSelected={isSelected}
             isShiftPressed={keyPressed === 'SHIFT'}
             key={story.id}
-            presetHeight={currentSizePreset?.height}
-            presetWidth={currentSizePreset?.width}
+            presetHeight={currentSizePreset.height}
+            presetWidth={currentSizePreset.width}
             scale={cardScaleMemo}
-            storiesSize={storiesSize}
             storyPreview={story}
             templateCategory={category}
-            onStoriesSizeChange={handleChangeStoriesSize}
             onToggleStory={handleToggleStory(story)}
           />
         );
@@ -441,21 +344,17 @@ export const EditorStories: React.FC<EditorStoriesProps> = () => {
       return (
         <StoryEditorPreview
           backgroundSize={backgroundSize}
-          backgroundTop={0}
+          backgroundTop={borderWidth}
           cardHeight={cardSize.height}
-          cardTop={0}
+          cardTop={borderWidth}
           cardWeight={cardSize.width}
           innerClassName={b('card')}
           isHidden={story.storyData[currentLocale].is_hidden && !onDefaultLocale}
-          isLarge={
-            (storiesSize === StorySize.LARGE && type === GroupsType.ONBOARDING) ||
-            category === Templates.Category.ONBOARDING
-          }
           isOnboarding={
             type === GroupsType.ONBOARDING || category === Templates.Category.ONBOARDING
           }
-          presetHeight={currentSizePreset?.height}
-          presetWidth={currentSizePreset?.width}
+          presetHeight={currentSizePreset.height}
+          presetWidth={currentSizePreset.width}
           scale={cardScaleMemo}
           story={story}
           onToggleStory={handleToggleStory(story)}
@@ -470,7 +369,6 @@ export const EditorStories: React.FC<EditorStoriesProps> = () => {
       onDefaultLocale,
       selectedStoryId,
       keyPressed,
-      storiesSize,
       layerGroupsArr,
       editorSize
     ]
@@ -493,8 +391,8 @@ export const EditorStories: React.FC<EditorStoriesProps> = () => {
                 <div
                   className={b('card', { skeleton: true })}
                   style={{
-                    width: cardSize.width,
-                    height: cardSize.height
+                    width: 300,
+                    height: '100%'
                   }}
                 >
                   <Skeleton height="100%" width="100%" />
@@ -507,10 +405,10 @@ export const EditorStories: React.FC<EditorStoriesProps> = () => {
     );
   }
 
-  const isShowTitle = !(
-    selectedStoryId &&
-    (type === GroupsType.ONBOARDING || category === Templates.Category.ONBOARDING)
-  );
+  // const isShowTitle = !(
+  //   selectedStoryId &&
+  //   (type === GroupsType.ONBOARDING || category === Templates.Category.ONBOARDING)
+  // );
 
   const handleSaveSchedule = (layersGroupId: string, time: ScheduleTimeType) => {
     if (!appId || !groupId) {
@@ -536,20 +434,16 @@ export const EditorStories: React.FC<EditorStoriesProps> = () => {
   return (
     <>
       <section className={b()} onMouseDown={handleEditorClick}>
-        {isShowTitle && (
-          <div className={b('titleContainer')}>
-            <p className={b('title')}>{currentGroup?.title}</p>
-            <span className={b('counter')}>
-              {storiesCount} {t('editor.stories')}
-            </span>
-          </div>
-        )}
+        <div className={b('titleContainer')}>
+          <p className={b('title')}>{currentGroup?.title}</p>
+          <span className={b('counter')}>
+            {storiesCount} {t('editor.stories')}
+          </span>
+        </div>
 
         <div className={b('scrolllContainer')} ref={containerRef}>
           <SimpleBar
-            className={b('storiesContainer', {
-              noTitle: !isShowTitle && false
-            })}
+            className={b('storiesContainer')}
             scrollableNodeProps={{
               className: b('stories-carousel', {
                 pending: stories && status === 'pending'
@@ -566,8 +460,8 @@ export const EditorStories: React.FC<EditorStoriesProps> = () => {
                 className={b('card')}
                 style={{
                   width: cardSize.width,
-                  height: cardSize.height
-                  // top: cardTop
+                  height: cardSize.height,
+                  top: borderWidth
                 }}
               >
                 {onDefaultLocale ? (

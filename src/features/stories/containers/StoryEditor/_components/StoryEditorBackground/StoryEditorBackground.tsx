@@ -13,10 +13,10 @@ import './StoryEditorBackground.scss';
 
 interface StoryEditorBackgroundProps {
   selectedStory: Story;
-  cardTop: number;
+  cardTop?: number;
   cardWeight: number;
   cardHeight: number;
-  backgroundTop: number;
+  backgroundTop?: number;
   backgroundSize: {
     width: number;
     height: number;
@@ -132,18 +132,6 @@ export const StoryEditorBackground: React.FC<StoryEditorBackgroundProps> = ({
     }
   }, [selectedStory.background.type]);
 
-  const getBorderRadius = () => {
-    if (isFilled) {
-      return INIT_ELEMENT_STYLES.bakgroundBorderRadius;
-    }
-
-    if (borderRadius) {
-      return borderRadius;
-    }
-
-    return 0;
-  };
-
   return (
     <>
       <div
@@ -153,7 +141,7 @@ export const StoryEditorBackground: React.FC<StoryEditorBackgroundProps> = ({
           width: cardWeight,
           height: isFilled ? backgroundSize.height : cardHeight,
           top: isFilled ? backgroundTop : cardTop,
-          borderRadius: getBorderRadius()
+          borderRadius
         }}
       >
         {selectedStory.background.type === 'video' && (

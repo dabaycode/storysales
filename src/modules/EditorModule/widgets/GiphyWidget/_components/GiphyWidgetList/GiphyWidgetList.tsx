@@ -2,16 +2,11 @@ import React from 'react';
 import block from 'bem-cn';
 import { Grid, SearchBar, SearchContextManager, SearchContext } from '@giphy/react-components';
 import { IGif } from '@giphy/js-types';
-import {
-  DEFAULT_WIDGET_PARAMS,
-  PositionByResolutionsType,
-  SIZE_PRESETS,
-  getScalableValue
-} from '@features';
+import { DEFAULT_WIDGET_PARAMS, SIZE_PRESETS, getScalableValue } from '@features';
 import { nanoid } from 'nanoid';
 import { useTranslation } from 'react-i18next';
 import { getWidgetPositionLimits } from '@features/stories/consts';
-import { WidgetsTypes } from '@storysdk/react';
+import { WidgetObjectType, WidgetsTypes } from '@storysdk/react';
 import { StoryEditorAction, useStoryEditorDispatch } from '@modules';
 import './GiphyWidgetList.scss';
 
@@ -39,7 +34,7 @@ const GiphyWidgetListComponent: React.FC = () => {
   };
 
   const handleGifClick = (gif: IGif) => {
-    const positionByResolutions: PositionByResolutionsType = {};
+    const positionByResolutions: WidgetObjectType['positionByResolutions'] = {};
 
     // eslint-disable-next-line guard-for-in
     for (const key in SIZE_PRESETS) {
@@ -52,7 +47,6 @@ const GiphyWidgetListComponent: React.FC = () => {
         type: StoryEditorAction.ADD_STORY_WIDGET,
         payload: {
           id: `WG${nanoid()}`,
-          position,
           positionByResolutions,
           positionLimits: getWidgetPositionLimits(WidgetsTypes.GIPHY),
           content: {

@@ -23,15 +23,12 @@ import {
   TextWidgetParamsType,
   TimerWidgetParamsType,
   VideoWidgetParamsType,
+  WidgetObjectType,
+  WidgetPositionType,
   WidgetsTypes
 } from '@storysdk/react';
 import i18n from '../../../i18n/i18n';
-import { EditorWidgetObjectType } from '../types';
 import { getScalableValue } from './calculateWidgetsValues';
-
-export interface PositionByResolutionsType {
-  [key: string]: EditorWidgetObjectType['position'];
-}
 
 class StoryWidgetFactory {
   protected [WidgetsTypes.CHOOSE_ANSWER] = (): ChooseAnswerWidgetParamsType => ({
@@ -350,7 +347,7 @@ class StoryWidgetFactory {
     type: WidgetsTypes,
     font?: string,
     nextStoryId?: string
-  ): EditorWidgetObjectType['content'] {
+  ): WidgetObjectType['content'] {
     switch (type) {
       case WidgetsTypes.TIMER:
         return { type: WidgetsTypes.TIMER, params: this[WidgetsTypes.TIMER]() };
@@ -508,7 +505,7 @@ class StoryWidgetFactory {
     }
   }
 
-  public make(type: WidgetsTypes, content?: any): EditorWidgetObjectType {
+  public make(type: WidgetsTypes, content?: any): WidgetObjectType {
     const widgetSize = StoryWidgetFactory.getDefaultSize(type);
 
     return this.makeWithPosition({
@@ -540,12 +537,12 @@ class StoryWidgetFactory {
     nextStoryId
   }: {
     type: WidgetsTypes;
-    position: EditorWidgetObjectType['position'];
     font?: string;
+    position: WidgetPositionType;
     content?: any;
     nextStoryId?: string;
-  }): EditorWidgetObjectType {
-    const positionByResolutions: PositionByResolutionsType = {};
+  }): WidgetObjectType {
+    const positionByResolutions: WidgetObjectType['positionByResolutions'] = {};
 
     // eslint-disable-next-line guard-for-in
     for (const key in SIZE_PRESETS) {
@@ -555,7 +552,6 @@ class StoryWidgetFactory {
 
     return {
       id: `W${nanoid()}`,
-      position,
       positionByResolutions,
       positionLimits: getWidgetPositionLimits(type),
       content: content ?? this.getDefaultParams(type, font, nextStoryId)

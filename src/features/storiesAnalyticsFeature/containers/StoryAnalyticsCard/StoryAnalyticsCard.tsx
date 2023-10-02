@@ -1,7 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import block from 'bem-cn';
 import {
-  EditorWidgetObjectType,
   STAT_WIDGETS_TYPES,
   Story,
   StoryAnalyticsGeneral,
@@ -14,6 +13,7 @@ import { t } from 'i18next';
 import { useSelector } from 'react-redux';
 import Skeleton from 'react-loading-skeleton';
 import { checkIsInteractiveWidgetsExists } from '@features/storiesAnalyticsFeature/utils';
+import { WidgetObjectType } from '@storysdk/react';
 import { getAnswerVariantsData } from '@utils';
 import './StoryAnalyticsCard.scss';
 
@@ -34,7 +34,7 @@ export const StoryAnalyticsCard: React.FC<StoryAnalyticsCardProps> = ({
   isLoading,
   onOpenModal
 }) => {
-  const [widgets, setWidgets] = useState<EditorWidgetObjectType[]>([]);
+  const [widgets, setWidgets] = useState<WidgetObjectType[]>([]);
   const { appId, groupId } = useParams<{ appId: string; groupId?: string }>();
   const [widgetsCount, setWidgetsCount] = useState<WidgetsCountType>({});
   const [widgetNumbers, setWidgetNumbers] = useState<WidgetsCountType>({});

@@ -1,21 +1,23 @@
 import React, { useEffect, useRef, useState } from 'react';
 import block from 'bem-cn';
-import { EditorWidgetObjectType, GroupPositionType } from '@features/stories/types';
-import { STORY_HEIGHT, STORY_HEIGHT_LARGE, STORY_WIDTH } from '@features/consts';
+import { GroupPositionType } from '@features/stories/types';
+import { STORY_HEIGHT, STORY_WIDTH } from '@features/consts';
 import { getReducedValue, getScalableValue, makeNewWidgetFromExist } from '@features/stories/utils';
 import { StoryEditorAction, useStoryEditorDispatch } from '@modules';
 import './WidgetContextMenu.scss';
 import { useTranslation } from 'react-i18next';
+import { WidgetObjectType, WidgetPositionType } from '@storysdk/react';
 
 const b = block('WidgetContextMenu');
 
 interface WidgetContextMenuProps {
   scaleIndex: number;
   widgetGroupPosition?: GroupPositionType;
-  selectedWidgets: EditorWidgetObjectType[];
+  selectedWidgets: WidgetObjectType[];
   isFirstLayer: boolean;
   isLastLayer: boolean;
-  isLarge?: boolean;
+  presetWidth: number;
+  presetHeight: number;
   onClose?(): void;
   onRender?(element: HTMLDivElement): void;
   onLayerDown(widgetIds: string[]): void;
@@ -31,7 +33,7 @@ type PositionType = {
 
 const MENU_MARGIN = 5;
 
-const convertWidgetPosition = (position: EditorWidgetObjectType['position']) => ({
+const convertWidgetPosition = (position: WidgetPositionType) => ({
   x: position.x,
   y: position.y,
   width: position.realWidth,
@@ -44,7 +46,8 @@ export const WidgetContextMenu: React.FC<WidgetContextMenuProps> = ({
   selectedWidgets,
   isFirstLayer,
   isLastLayer,
-  isLarge,
+  presetWidth,
+  presetHeight,
   onLayerDown,
   onLayerUp,
   onClose,
@@ -56,11 +59,14 @@ export const WidgetContextMenu: React.FC<WidgetContextMenuProps> = ({
   const { t } = useTranslation();
 
   const storyEditorDispatch = useStoryEditorDispatch();
-  const storyHeight = isLarge ? STORY_HEIGHT_LARGE : STORY_HEIGHT;
+  const storyWidth = presetWidth ?? STORY_WIDTH;
+  const storyHeight = presetHeight ?? STORY_HEIGHT;
 
   const layerPosition =
     selectedWidgets.length === 1
-      ? convertWidgetPosition(selectedWidgets[0].position)
+      ? convertWidgetPosition(
+        selectedWidgets[0].positionByResolutions[`${storyWidth}x${storyHeight}`]
+      )
       : widgetGroupPosition;
 
   const handleLayerUp = (e: any) => {
@@ -77,7 +83,13 @@ export const WidgetContextMenu: React.FC<WidgetContextMenuProps> = ({
 
   const handleDublicate = (e: any) => {
     e.preventDefault();
-    const newWidgets = selectedWidgets.map((widget) => makeNewWidgetFromExist(widget));
+    const newWidgets = selectedWidgets.map((widget) =>
+      makeNewWidgetFromExist({
+        widget,
+        storyWidth,
+        storyHeight
+      })
+    );
     const newWidgetsIds = newWidgets.map((widget) => widget.id);
 
     if (storyEditorDispatch) {
@@ -122,7 +134,7 @@ export const WidgetContextMenu: React.FC<WidgetContextMenuProps> = ({
     if (layerPosition.x < 0) {
       newPosition.left = MENU_MARGIN;
       newPosition.right = 'auto';
-    } else if (layerPosition.x + getReducedValue(menuWidth, scaleIndex) > STORY_WIDTH) {
+    } else if (layerPosition.x + getReducedValue(menuWidth, scaleIndex) > storyWidth) {
       newPosition.right = MENU_MARGIN;
       newPosition.left = 'auto';
     } else {

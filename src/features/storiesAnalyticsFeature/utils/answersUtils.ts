@@ -1,11 +1,10 @@
-import { WidgetsTypes } from '@storysdk/react';
+import { WidgetObjectType, WidgetsTypes } from '@storysdk/react';
 import { TFunction } from 'i18next';
 import { AllInteractiveWidgets } from '@features/stories/consts';
-import { EditorWidgetObjectType } from '@features';
 import { convertEmoji } from '@utils';
 import { OutputAnswerItemType } from '../types';
 
-export const getWidgetTitle = (widget: EditorWidgetObjectType) => {
+export const getWidgetTitle = (widget: WidgetObjectType) => {
   switch (widget.content.type) {
     case WidgetsTypes.QUESTION:
       return widget.content.params.question;
@@ -66,5 +65,5 @@ export const getAnswer = (
   };
 };
 
-export const checkIsInteractiveWidgetsExists = (widgets: EditorWidgetObjectType[]) =>
+export const checkIsInteractiveWidgetsExists = (widgets: WidgetObjectType[]) =>
   widgets.some((widget) => AllInteractiveWidgets.find((type) => type === widget.content.type));

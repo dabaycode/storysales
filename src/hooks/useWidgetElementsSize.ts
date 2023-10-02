@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { EditorWidgetObjectType } from '@features';
+import { WidgetObjectType } from '@storysdk/react';
 import { calulateValues, getInitWidgetSizes } from '@utils';
 
 export type WidgetSizeType = {
@@ -7,10 +7,7 @@ export type WidgetSizeType = {
   height: number;
 };
 
-export const useWidgetElementsSize = (
-  widget: EditorWidgetObjectType,
-  widgetSize: WidgetSizeType
-) => {
+export const useWidgetElementsSize = (widget: WidgetObjectType, widgetSize: WidgetSizeType) => {
   const [sizes, setSizes] = useState<any>(undefined);
   const [initSizes, setInitSizes] = useState<any>(undefined);
 
