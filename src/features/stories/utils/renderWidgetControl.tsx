@@ -21,12 +21,12 @@ import {
   QuizRateWidget,
   GiphyWidget,
   ImageWidget,
-  VideoWidget
+  VideoWidget,
+  WidgetObjectType
 } from '@storysdk/react';
-import { EditorWidgetObjectType } from '../types';
 
 export function renderWidgetControl(
-  content: EditorWidgetObjectType['content'],
+  content: WidgetObjectType['content'],
   position?: WidgetPositionType,
   positionLimits?: WidgetPositionLimitsType,
   elementsSize?: WidgetPositionType['elementsSize']

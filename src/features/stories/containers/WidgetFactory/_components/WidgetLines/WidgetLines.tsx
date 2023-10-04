@@ -1,14 +1,15 @@
 import React, { useEffect, useState } from 'react';
-import { STORY_HEIGHT, STORY_HEIGHT_LARGE, STORY_WIDTH } from '@features';
+import { STORY_HEIGHT, STORY_WIDTH } from '@features';
 import { WidgetPositionType } from '@storysdk/react';
 import { WidgetLine } from './WidgetLine';
 import { WidgetOutline } from './WidgetOutline';
 import { WidgetLineDotted } from './WidgetLineDotted';
 
 interface WidgetLinesProps {
+  presetWidth?: number;
+  presetHeight?: number;
   selectedPosition: WidgetPositionType;
   hoveredPosition?: WidgetPositionType;
-  isLargeStory?: boolean;
 }
 
 const getX = (position?: WidgetPositionType) => {
@@ -61,9 +62,13 @@ const getHeight = (position?: WidgetPositionType) => {
 
 export const WidgetLines: React.FC<WidgetLinesProps> = ({
   selectedPosition,
-  hoveredPosition,
-  isLargeStory
+  presetWidth,
+  presetHeight,
+  hoveredPosition
 }) => {
+  const storyWidth = presetWidth ?? STORY_WIDTH;
+  const storyHeight = presetHeight ?? STORY_HEIGHT;
+
   const defaultState = {
     top: {
       top: 0,
@@ -122,14 +127,11 @@ export const WidgetLines: React.FC<WidgetLinesProps> = ({
       },
       right: {
         left: getWidth(selectedPosition),
-        width: STORY_WIDTH - (getX(selectedPosition) + getWidth(selectedPosition))
+        width: storyWidth - (getX(selectedPosition) + getWidth(selectedPosition))
       },
       bottom: {
         top: getHeight(selectedPosition),
-        height:
-          (isLargeStory ? STORY_HEIGHT_LARGE : STORY_HEIGHT) -
-          getY(selectedPosition) -
-          getHeight(selectedPosition)
+        height: storyHeight - getY(selectedPosition) - getHeight(selectedPosition)
       },
       left: {
         left: -getX(selectedPosition),
@@ -327,7 +329,7 @@ export const WidgetLines: React.FC<WidgetLinesProps> = ({
     }
 
     setState(newPositions);
-  }, [selectedPosition, hoveredPosition, isLargeStory]);
+  }, [selectedPosition, hoveredPosition]);
 
   useEffect(() => {
     const isTwoDirectionSelected =

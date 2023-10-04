@@ -2,8 +2,8 @@ import React, { useEffect, useState, memo, useRef } from 'react';
 import { getWidgetPositionLimits } from '@features/stories/consts';
 import { RootState, useAppDispatch } from '@store';
 import { useSelector } from 'react-redux';
-import { EditorWidgetObjectType, fetchUpdateApp } from '@features';
-import { WidgetsTypes } from '@storysdk/react';
+import { WidgetObjectTypeExtended, fetchUpdateApp } from '@features';
+import { WidgetObjectType, WidgetsTypes } from '@storysdk/react';
 import block from 'bem-cn';
 import { useCurrentWidgetPosititon, useDebounce, useWidgetElementsSize } from '@hooks';
 import { WidgetElementsSizes, renderWidgetControl } from '../../utils';
@@ -14,17 +14,16 @@ import './WidgetFactory.scss';
 const b = block('StoryObjectComponent');
 
 interface WidgetFactoryProps {
-  widget: EditorWidgetObjectType;
-  hoveredWidget?: EditorWidgetObjectType;
+  widget: WidgetObjectType;
+  hoveredWidget?: WidgetObjectType;
   isSelected: boolean;
   isHovered: boolean;
   isGroupMode?: boolean;
-  presetHeight?: number;
-  presetWidth?: number;
+  presetHeight: number;
+  presetWidth: number;
   isAltPressed?: boolean;
   hasSelected?: boolean;
-  isLargeStory?: boolean;
-  onChangeWidget?(payload: EditorWidgetObjectType, isFirst?: boolean): void;
+  onChangeWidget?(payload: WidgetObjectTypeExtended, isFirst?: boolean): void;
   onHover?(id: string | null): void;
   onRightClick?(id: string | null): void;
 }
@@ -47,12 +46,11 @@ const WidgetFactory: React.FC<WidgetFactoryProps> = memo((props) => {
     presetHeight,
     presetWidth,
     isGroupMode,
-    isLargeStory,
     onChangeWidget,
     onHover,
     onRightClick
   } = props;
-  const { id, position, positionByResolutions, content } = widget;
+  const { id, positionByResolutions, content } = widget;
 
   const app = useSelector((state: RootState) => state.appManager);
   const dispatch = useAppDispatch();
@@ -63,33 +61,53 @@ const WidgetFactory: React.FC<WidgetFactoryProps> = memo((props) => {
 
   const widgetRef = useRef<HTMLDivElement>(null);
 
-  const [widgetSize, setWidgetSize] = useState({
-    width: position.realWidth,
-    height: position.realHeight
-  });
-
   const currentPosition = useCurrentWidgetPosititon(
-    position,
     positionByResolutions,
     presetWidth,
     presetHeight
   );
+
+  const [widgetSize, setWidgetSize] = useState({
+    width: currentPosition.realWidth,
+    height: currentPosition.realHeight
+  });
+
+  const [isFirstSizeSetting, setIsFirstSizeSetting] = useState(true);
+
+  useEffect(() => {
+    if (
+      currentPosition.realHeight &&
+      currentPosition.realWidth &&
+      isFirstSizeSetting &&
+      (widgetSize.width !== currentPosition.realWidth ||
+        widgetSize.height !== currentPosition.realHeight)
+    ) {
+      setWidgetSize({
+        width: currentPosition.realWidth,
+        height: currentPosition.realHeight
+      });
+
+      setIsFirstSizeSetting(false);
+    }
+  }, [currentPosition]);
 
   useEffect(() => {
     if (!widgetRef.current) {
       return;
     }
     const resizeObserver = new ResizeObserver(() => {
-      if (widgetRef.current?.offsetWidth !== widgetSize.width) {
+      if (!widgetRef.current) return;
+
+      if (
+        widgetRef.current?.offsetWidth &&
+        widgetRef.current?.offsetHeight &&
+        (widgetRef.current?.offsetWidth !== widgetSize.width ||
+          widgetRef.current?.offsetHeight !== widgetSize.height)
+      ) {
         setWidgetSize((prevState) => ({
           ...prevState,
-          width: widgetRef.current?.offsetWidth ?? position.realWidth
-        }));
-      }
-      if (widgetRef.current?.offsetHeight !== widgetSize.height) {
-        setWidgetSize((prevState) => ({
-          ...prevState,
-          height: widgetRef.current?.offsetHeight ?? position.realHeight
+          width: widgetRef.current?.offsetWidth ?? currentPosition.realWidth,
+          height: widgetRef.current?.offsetHeight ?? currentPosition.realHeight
         }));
       }
     });
@@ -138,13 +156,14 @@ const WidgetFactory: React.FC<WidgetFactoryProps> = memo((props) => {
   }, [widgetChanged]);
 
   const elementsSize = useWidgetElementsSize(widget, widgetSize);
+
   const elementsSizeDebounce = useDebounce(elementsSize);
   const widgetSizeDebounce = useDebounce(widgetSize);
 
   useEffect(() => {
     if (!elementsSizeDebounce) return;
 
-    const newPosition = { ...position };
+    const newPosition = { ...currentPosition };
 
     if (widgetSize.width) {
       newPosition.realWidth = widgetSize.width;
@@ -165,12 +184,12 @@ const WidgetFactory: React.FC<WidgetFactoryProps> = memo((props) => {
     if (
       elementsSizeDebounce ||
       (!widgetSizeDebounce.width && !widgetSizeDebounce.height) ||
-      (widgetSizeDebounce.width === position.realWidth &&
-        widgetSizeDebounce.height === position.realHeight)
+      (widgetSizeDebounce.width === currentPosition.realWidth &&
+        widgetSizeDebounce.height === currentPosition.realHeight)
     )
       return;
 
-    const newPosition = { ...position };
+    const newPosition = { ...currentPosition };
 
     if (widgetSize.width) {
       newPosition.realWidth = widgetSizeDebounce.width;
@@ -218,8 +237,13 @@ const WidgetFactory: React.FC<WidgetFactoryProps> = memo((props) => {
         <>
           {isSelected ? (
             <WidgetLines
-              hoveredPosition={hoveredWidget?.id !== id ? hoveredWidget?.position : undefined}
-              isLargeStory={isLargeStory}
+              hoveredPosition={
+                hoveredWidget?.id !== id
+                  ? hoveredWidget?.positionByResolutions[`${presetWidth}x${presetHeight}`]
+                  : undefined
+              }
+              presetHeight={presetHeight}
+              presetWidth={presetWidth}
               selectedPosition={currentPosition}
             />
           ) : (

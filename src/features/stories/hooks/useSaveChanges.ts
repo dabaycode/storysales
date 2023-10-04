@@ -9,13 +9,23 @@ import { fetchSaveStory, fetchSaveWidgetImage } from '../storiesSlice';
 import { getScalableValue } from '../utils';
 import { useCurrentStoriesSlice } from './useCurrentStoriesSlice';
 
-export const useSaveChanges = (
-  changedObjects: ChangedObjectsType[],
-  stories: StoryLayers,
-  appId?: string,
-  groupId?: string,
-  templateId?: string
-) => {
+export const useSaveChanges = ({
+  changedObjects,
+  stories,
+  storyWidth,
+  storyHeight,
+  appId,
+  groupId,
+  templateId
+}: {
+  changedObjects: ChangedObjectsType[];
+  stories: StoryLayers;
+  storyWidth: number;
+  storyHeight: number;
+  appId?: string;
+  groupId?: string;
+  templateId?: string;
+}) => {
   const changedObjectsDebounced = useDebounce(changedObjects, 500);
 
   const dispatch = useAppDispatch();
@@ -111,7 +121,9 @@ export const useSaveChanges = (
                 templateId,
                 story,
                 widget,
-                sizes
+                sizes,
+                storyWidth,
+                storyHeight
               })
             );
           }

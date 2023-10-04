@@ -111,9 +111,7 @@ export const StoryChoosePreview: React.FC<StoryChoosePreviewProps> = ({
           isFirstGroup
           isForceCloseAvailable
           isLastGroup
-          isShowMockup
           isShowing={isPreviewOpen}
-          isStatusBarActive
           startStoryId={story.id}
         />
       )}

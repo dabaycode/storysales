@@ -1,23 +1,22 @@
 import React, { RefObject, memo } from 'react';
 import block from 'bem-cn';
-import { EditorWidgetObjectType } from '@features/stories/types';
+import { WidgetObjectType } from '@storysdk/react';
 import StoryObjectComponent from '../WidgetFactory/WidgetFactory';
 import './StoryEditorPreviewInner.scss';
 
 const b = block('StoryEditorPreviewInner');
 
 interface StoryEditorPreviewProps {
-  widgets: EditorWidgetObjectType[];
+  widgets: WidgetObjectType[];
   selectedWidgetIds?: string[];
   scale: number;
-  presetHeight?: number;
-  presetWidth?: number;
-  isLarge?: boolean;
-  hoveredWidget?: EditorWidgetObjectType;
+  presetHeight: number;
+  presetWidth: number;
+  hoveredWidget?: WidgetObjectType;
   editorRef: RefObject<HTMLDivElement>;
   isAltPressed?: boolean;
   isBorderVisible?: boolean;
-  handleWidgetChange?(payload: EditorWidgetObjectType, isFirst?: boolean): void;
+  handleWidgetChange?(payload: WidgetObjectType, isFirst?: boolean): void;
   handleOpenContextMenu?(e: React.MouseEvent<HTMLDivElement, MouseEvent>): void;
   handleMouseDown?(e: React.MouseEvent<HTMLDivElement, MouseEvent>): void;
   handleMouseUp?(e: React.MouseEvent<HTMLDivElement, MouseEvent>): void;
@@ -29,7 +28,6 @@ export const StoryEditorPreviewInner: React.FC<StoryEditorPreviewProps> = memo(
     widgets,
     selectedWidgetIds,
     editorRef,
-    isLarge,
     scale,
     isAltPressed,
     hoveredWidget,
@@ -45,7 +43,6 @@ export const StoryEditorPreviewInner: React.FC<StoryEditorPreviewProps> = memo(
   }) => (
     <div
       className={b({
-        large: isLarge,
         showBorders: isBorderVisible
       })}
       ref={editorRef}
@@ -73,7 +70,6 @@ export const StoryEditorPreviewInner: React.FC<StoryEditorPreviewProps> = memo(
               isAltPressed={isAltPressed}
               isGroupMode={isGroupMode}
               isHovered={isHovered}
-              isLargeStory={isLarge}
               isSelected={isSelectedWidget}
               key={widget.id}
               presetHeight={presetHeight}

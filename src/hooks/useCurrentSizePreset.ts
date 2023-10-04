@@ -3,7 +3,12 @@ import { useMemo } from 'react';
 
 export const useCurrentSizePreset = (currentGroup: any) => {
   const defaultPreset = useMemo(
-    () => Object.values(SIZE_PRESETS).find((preset) => preset.isDefault),
+    () =>
+      Object.values(SIZE_PRESETS).find((preset) => preset.isDefault) ?? {
+        title: 'Android Small',
+        width: 360,
+        height: 640
+      },
     []
   );
 

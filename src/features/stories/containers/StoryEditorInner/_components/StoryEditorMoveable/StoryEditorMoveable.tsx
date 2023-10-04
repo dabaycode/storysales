@@ -1,7 +1,7 @@
 import React, { memo, useEffect, useState } from 'react';
 import block from 'bem-cn';
 import { SCALE_INDEX } from '@features/consts';
-import { BondsType, checkIsInRange, EditorWidgetObjectType, GroupPositionType } from '@features';
+import { BondsType, checkIsInRange, GroupPositionType } from '@features';
 import Moveable, {
   OnChangeTargets,
   OnClickGroup,
@@ -17,7 +17,7 @@ import Moveable, {
   OnRotateStart,
   OnSnap
 } from 'react-moveable';
-import { WidgetPositionLimitsType } from '@storysdk/react';
+import { WidgetPositionLimitsType, WidgetPositionType } from '@storysdk/react';
 import { StoryEditorAction, useStoryEditorDispatch } from '@modules';
 import './StoryEditorMoveable.scss';
 
@@ -36,10 +36,7 @@ interface StoryEditorMoveableProps {
   positionLimits?: WidgetPositionLimitsType;
   onBoundsChange?(payload: BondsType): void;
   onSnap?(e: OnSnap): void;
-  onChangeWidgetPosition(
-    widgetId: string,
-    payload: Partial<EditorWidgetObjectType['position']>
-  ): void;
+  onChangeWidgetPosition(widgetId: string, payload: Partial<WidgetPositionType>): void;
   onChangeGroup(payload: GroupPositionType): void;
   onMove(isMoving: boolean): void;
 }

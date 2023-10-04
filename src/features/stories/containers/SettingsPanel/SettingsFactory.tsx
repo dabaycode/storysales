@@ -1,4 +1,4 @@
-import React, { memo } from 'react';
+import React, { memo, useMemo } from 'react';
 import block from 'bem-cn';
 import { useSelector } from 'react-redux';
 import {
@@ -30,11 +30,10 @@ import { RootState } from '@store';
 import {
   EditorMode,
   GroupsType,
-  STORY_POSITION,
-  STORY_POSITION_LARGE,
+  STORY_WIDTH,
+  STORY_HEIGHT,
   SettingAlignOnChangeType,
   StoryLogicTools,
-  StorySize,
   getAlignHorizontalPosition,
   getAlignVerticalPosition
 } from '@features';
@@ -330,10 +329,24 @@ export const SettingsFactory: React.FC = memo(() => {
   const currentSizePreset = useCurrentSizePreset(currentGroup);
 
   const currentPosition = useCurrentWidgetPosititon(
-    selectedStoryWidget?.position,
     selectedStoryWidget?.positionByResolutions,
     currentSizePreset?.width,
     currentSizePreset?.height
+  );
+
+  const currentStoryPosition = useMemo(
+    () => ({
+      x: 0,
+      y: 0,
+      rotate: 0,
+      width: currentSizePreset?.width ?? STORY_WIDTH,
+      height: currentSizePreset?.height ?? STORY_HEIGHT,
+      center: {
+        x: (currentSizePreset?.width ?? STORY_WIDTH) / 2,
+        y: (currentSizePreset?.height ?? STORY_HEIGHT) / 2
+      }
+    }),
+    [currentSizePreset]
   );
 
   const storyEditorDispatch = useStoryEditorDispatch();
@@ -393,23 +406,11 @@ export const SettingsFactory: React.FC = memo(() => {
   const handleChangeWidgetAlign = (alignParams: SettingAlignOnChangeType) => {
     if (alignParams.horizontal) {
       handleChangePosition(
-        getAlignHorizontalPosition(
-          alignParams.horizontal,
-          currentPosition ?? selectedStoryWidget.position,
-          currentGroup.settings?.storiesSize === StorySize.LARGE
-            ? STORY_POSITION_LARGE
-            : STORY_POSITION
-        )
+        getAlignHorizontalPosition(alignParams.horizontal, currentPosition, currentStoryPosition)
       );
     } else if (alignParams.vertical) {
       handleChangePosition(
-        getAlignVerticalPosition(
-          alignParams.vertical,
-          currentPosition ?? selectedStoryWidget.position,
-          currentGroup.settings?.storiesSize === StorySize.LARGE
-            ? STORY_POSITION_LARGE
-            : STORY_POSITION
-        )
+        getAlignVerticalPosition(alignParams.vertical, currentPosition, currentStoryPosition)
       );
     }
   };
@@ -420,7 +421,7 @@ export const SettingsFactory: React.FC = memo(() => {
         {renderWidget(
           selectedStoryWidget.content.type,
           selectedStoryWidget.content.params,
-          currentPosition ?? selectedStoryWidget.position,
+          currentPosition,
           selectedStoryWidget.id,
           selectedStoryWidget.positionLimits,
           keepRatio ?? false,

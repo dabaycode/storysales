@@ -18,7 +18,8 @@ import {
   TalkAboutState,
   TextState,
   TimerState,
-  WidgetObjectType
+  WidgetObjectType,
+  WidgetPositionType
 } from '@storysdk/react';
 
 export * from './StoriesState';
@@ -29,10 +30,10 @@ export enum SaveStatus {
   SAVED = 'SAVED'
 }
 
-export enum StorySize {
-  SMALL = 'SMALL',
-  LARGE = 'LARGE'
-}
+// export enum StorySize {
+//   SMALL = 'SMALL',
+//   LARGE = 'LARGE'
+// }
 
 export enum StoryStatus {
   DRAFT = 'draft',
@@ -127,7 +128,7 @@ export interface Story {
   storyData?: any;
   layerData: LayerData;
   type: 'new' | 'exist';
-  widgets: EditorWidgetObjectType[];
+  widgets: WidgetObjectType[];
   background: BackgroundType;
   position: number;
   statistic?: StoryStatistic;
@@ -176,9 +177,7 @@ export type WidgetElemetsSizes = {
   };
 };
 
-export interface EditorWidgetObjectType extends WidgetObjectType { }
-
-export interface LayerWidgetObjectType extends EditorWidgetObjectType {
+export interface LayerWidgetObjectType extends WidgetObjectType {
   storyId: string;
   layersGroupId: string;
 }
@@ -187,3 +186,7 @@ export type ScheduleTimeType = {
   startTime: string;
   endTime: string | null;
 };
+
+export interface WidgetObjectTypeExtended extends WidgetObjectType {
+  position?: WidgetPositionType;
+}

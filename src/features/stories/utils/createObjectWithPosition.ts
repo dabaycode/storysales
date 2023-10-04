@@ -1,8 +1,8 @@
 import { DEFAULT_WIDGET_PARAMS } from '@features/consts';
-import { WidgetsTypes } from '@storysdk/react';
+import { WidgetPositionType, WidgetsTypes } from '@storysdk/react';
 import { StoryActionType, StoryEditorAction } from '@modules';
 import { Dispatch } from 'react';
-import { EditorWidgetObjectType, WidgetContentType } from '../types';
+import { WidgetContentType } from '../types';
 import { getScalableValue } from './calculateWidgetsValues';
 import StoryWidgetFactory from './StoryWidgetFactory';
 
@@ -19,8 +19,8 @@ export const createObjectWithPosition = ({
 }: {
   dispatch: Dispatch<StoryActionType> | null;
   type: WidgetsTypes;
-  position?: Partial<EditorWidgetObjectType['position']>;
-  originPosition?: Partial<EditorWidgetObjectType['position']['origin']>;
+  position?: Partial<WidgetPositionType>;
+  originPosition?: Partial<WidgetPositionType['origin']>;
   recentFont?: string;
   content?: Partial<WidgetContentType>;
   nextStoryId?: string;

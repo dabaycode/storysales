@@ -1,4 +1,5 @@
-import { EditorWidgetObjectType, GroupPositionType, Story } from '@features';
+import { GroupPositionType, Story } from '@features';
+import { WidgetObjectType } from '@storysdk/react';
 import React, { createContext, useContext, useReducer } from 'react';
 
 type StoryStateType = Story & {
@@ -72,15 +73,11 @@ const storyEditorReducer = (state: StoryEditorStateType, action: StoryActionType
         ...state,
         story: {
           ...state.story,
-          widgets: state.story?.widgets.map((widget: EditorWidgetObjectType) => {
+          widgets: state.story?.widgets.map((widget: WidgetObjectType) => {
             if (widget.id === action.payload.widget.id) {
               return {
                 ...widget,
                 ...action.payload.widget,
-                position: {
-                  ...widget.position,
-                  ...action.payload.widget.position
-                },
                 positionByResolutions: {
                   ...widget.positionByResolutions,
                   [action.payload.currentSizePreset]: {
@@ -150,7 +147,7 @@ const storyEditorReducer = (state: StoryEditorStateType, action: StoryActionType
         ...state,
         story: {
           ...state.story,
-          widgets: state.story?.widgets.map((widget: EditorWidgetObjectType) => {
+          widgets: state.story?.widgets.map((widget: WidgetObjectType) => {
             if (widget.id === action.payload.id) {
               return {
                 ...widget,
@@ -175,11 +172,10 @@ const storyEditorReducer = (state: StoryEditorStateType, action: StoryActionType
         ...state,
         story: {
           ...state.story,
-          widgets: state.story?.widgets.map((widget: EditorWidgetObjectType) => {
+          widgets: state.story?.widgets.map((widget: WidgetObjectType) => {
             if (widget.id === action.payload.id) {
               return {
                 ...widget,
-                position: action.payload.position,
                 positionByResolutions: {
                   ...widget.positionByResolutions,
                   [action.payload.currentSizePreset]: {
@@ -200,14 +196,10 @@ const storyEditorReducer = (state: StoryEditorStateType, action: StoryActionType
         ...state,
         story: {
           ...state.story,
-          widgets: state.story?.widgets.map((widget: EditorWidgetObjectType) => {
+          widgets: state.story?.widgets.map((widget: WidgetObjectType) => {
             if (widget.id === action.payload.id) {
               return {
                 ...widget,
-                position: {
-                  ...widget.position,
-                  ...action.payload.position
-                },
                 positionByResolutions: {
                   ...widget.positionByResolutions,
                   [action.payload.currentSizePreset]: {

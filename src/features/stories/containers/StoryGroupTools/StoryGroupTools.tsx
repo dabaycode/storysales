@@ -7,7 +7,13 @@ import {
   SettingsAlign,
   SettingsInput
 } from '@features/stories/editorSettings/components';
-import { SizePreset, getAlignHorizontalWidgets, getAlignVerticalWidgets } from '@features';
+import {
+  STORY_HEIGHT,
+  STORY_WIDTH,
+  SizePreset,
+  getAlignHorizontalWidgets,
+  getAlignVerticalWidgets
+} from '@features';
 
 interface StoryGroupToolsProps {
   currentSizePreset?: SizePreset;
@@ -26,7 +32,13 @@ export const StoryGroupTools: React.FC<StoryGroupToolsProps> = ({ currentSizePre
     const widgets = selectedStory?.widgets.filter((item) => selectedWidgetIds.includes(item.id));
 
     if (params.horizontal && groupPosition && widgets) {
-      const newWidgets = getAlignHorizontalWidgets(params.horizontal, widgets, groupPosition);
+      const newWidgets = getAlignHorizontalWidgets({
+        align: params.horizontal,
+        container: groupPosition,
+        widgets,
+        storyWidth: currentSizePreset?.width ?? STORY_WIDTH,
+        storyHeight: currentSizePreset?.height ?? STORY_HEIGHT
+      });
 
       newWidgets.forEach((widget) => {
         storyEditorDispatch &&
@@ -47,7 +59,13 @@ export const StoryGroupTools: React.FC<StoryGroupToolsProps> = ({ currentSizePre
           payload: params.horizontal
         });
     } else if (params.vertical && groupPosition && widgets) {
-      const newWidgets = getAlignVerticalWidgets(params.vertical, widgets, groupPosition);
+      const newWidgets = getAlignVerticalWidgets({
+        align: params.vertical,
+        container: groupPosition,
+        widgets,
+        storyWidth: currentSizePreset?.width ?? STORY_WIDTH,
+        storyHeight: currentSizePreset?.height ?? STORY_HEIGHT
+      });
 
       newWidgets.forEach((widget) => {
         storyEditorDispatch &&

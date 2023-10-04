@@ -1,4 +1,5 @@
-import { EditorWidgetObjectType, GroupPositionType, SaveStatus, StoryLayers } from '.';
+import { WidgetObjectType } from '@storysdk/react';
+import { GroupPositionType, SaveStatus, StoryLayers } from '.';
 
 export enum EditorMode {
   DESIGN = 'design',
@@ -25,7 +26,7 @@ export type ChangedObjectsType = {
 export interface StoriesState {
   stories: StoryLayers;
   editor: {
-    widgetsBuffer: { storyId: string | null; widgets: EditorWidgetObjectType[] };
+    widgetsBuffer: { storyId: string | null; widgets: WidgetObjectType[] };
     selectedLayersGroupId: string | null;
     selectedWidgetIds: string[];
     group: GroupPositionType | null;

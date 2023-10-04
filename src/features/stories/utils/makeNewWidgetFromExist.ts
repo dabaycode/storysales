@@ -1,22 +1,29 @@
 import { COPY_WIDGET_DEVIATION } from '@features/consts';
 import { nanoid } from 'nanoid';
-import { EditorWidgetObjectType } from '../types';
+import { WidgetObjectType } from '@storysdk/react';
 
-export const makeNewWidgetFromExist = (
-  widget: EditorWidgetObjectType,
-  copyDeviation = COPY_WIDGET_DEVIATION
-) => ({
+export const makeNewWidgetFromExist = ({
+  widget,
+  copyDeviation = COPY_WIDGET_DEVIATION,
+  storyWidth,
+  storyHeight
+}: {
+  widget: WidgetObjectType;
+  copyDeviation?: number;
+  storyWidth: number;
+  storyHeight: number;
+}) => ({
   ...widget,
   position: {
-    ...widget.position,
+    ...widget.positionByResolutions[`${storyWidth}x${storyHeight}`],
     origin: {
-      width: widget.position.origin?.width ?? 0,
-      height: widget.position.origin?.height ?? 0,
-      x: widget.position.x + copyDeviation,
-      y: widget.position.y + copyDeviation
+      width: widget.positionByResolutions[`${storyWidth}x${storyHeight}`].origin?.width ?? 0,
+      height: widget.positionByResolutions[`${storyWidth}x${storyHeight}`].origin?.height ?? 0,
+      x: widget.positionByResolutions[`${storyWidth}x${storyHeight}`].x + copyDeviation,
+      y: widget.positionByResolutions[`${storyWidth}x${storyHeight}`].y + copyDeviation
     },
-    x: widget.position.x + copyDeviation,
-    y: widget.position.y + copyDeviation
+    x: widget.positionByResolutions[`${storyWidth}x${storyHeight}`].x + copyDeviation,
+    y: widget.positionByResolutions[`${storyWidth}x${storyHeight}`].y + copyDeviation
   },
   id: `W${nanoid()}`
 });

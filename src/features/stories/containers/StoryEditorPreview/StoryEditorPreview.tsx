@@ -15,9 +15,8 @@ interface StoryEditorProps {
     width: number;
     height: number;
   };
-  isLarge?: boolean;
-  presetHeight?: number;
-  presetWidth?: number;
+  presetHeight: number;
+  presetWidth: number;
   cardTop: number;
   innerClassName?: string;
   backgroundTop: number;
@@ -41,7 +40,6 @@ export const StoryEditorPreview: React.FC<StoryEditorProps> = memo(
     scale,
     presetHeight,
     presetWidth,
-    isLarge,
     backgroundSize,
     innerClassName,
     backgroundTop,
@@ -107,7 +105,6 @@ export const StoryEditorPreview: React.FC<StoryEditorProps> = memo(
           <ErrorBoundary FallbackComponent={StoryRenderingFallback}>
             <StoryEditorPreviewInner
               editorRef={storyEditorRef}
-              isLarge={isLarge}
               presetHeight={presetHeight}
               presetWidth={presetWidth}
               scale={scale}

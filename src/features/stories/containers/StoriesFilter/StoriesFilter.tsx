@@ -61,11 +61,6 @@ export const StoriesFilter: React.FC<StoriesFilterProps> = ({ className, type })
       title: t('dashboard.stories.published'),
       count: counts.active
     }
-    // {
-    //   id: StoryStatus.INACTIVE,
-    //   title: t('dashboard.stories.expired'),
-    //   count: counts.archive
-    // }
   ].filter((item) => {
     if (type === GroupsType.ONBOARDING) {
       return item.id !== StoryStatus.INACTIVE;

@@ -12,21 +12,12 @@ export const SCALE_INDEX = 1;
 export const REDUCE_INDEX = 3;
 export const STORY_WIDTH = 360;
 export const STORY_HEIGHT = 640;
-export const STORY_HEIGHT_LARGE = 780;
-
-// export const SCALE_INDEX = 2.76;
-export const STORY_WIDTH_HD = 1080;
-export const STORY_HEIGHT_HD = 1920;
-export const STORY_HEIGHT_LARGE_HD = 2338;
 
 export const STORY_CENTER = {
   x: STORY_WIDTH / 2,
   y: STORY_HEIGHT / 2
 };
-export const STORY_CENTER_LARGE = {
-  x: STORY_WIDTH / 2,
-  y: STORY_HEIGHT_LARGE / 2
-};
+
 export const DEFAULT_WIDGET_PARAMS = {
   width: 100,
   height: 100,
@@ -40,15 +31,6 @@ export const STORY_POSITION = {
   width: STORY_WIDTH,
   height: STORY_HEIGHT,
   center: STORY_CENTER
-};
-
-export const STORY_POSITION_LARGE = {
-  x: 0,
-  y: 0,
-  rotate: 0,
-  width: STORY_WIDTH,
-  height: STORY_HEIGHT_LARGE,
-  center: STORY_CENTER_LARGE
 };
 
 export const COPY_WIDGET_DEVIATION = 20;

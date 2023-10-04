@@ -1,17 +1,21 @@
+import { WidgetObjectType } from '@storysdk/react';
 import _ from 'lodash';
-import { EditorWidgetObjectType } from '../types';
 
 export const checkWidgetChanged = (
-  prevWidget: EditorWidgetObjectType,
-  nextWidget: EditorWidgetObjectType
+  prevWidget: WidgetObjectType,
+  nextWidget: WidgetObjectType,
+  storyWidth: number,
+  storyHeight: number
 ) => {
   let isChanged = false;
+  const prevWidgetPosition = prevWidget.positionByResolutions[`${storyWidth}x${storyHeight}`];
+  const nextWidgetPosition = nextWidget.positionByResolutions[`${storyWidth}x${storyHeight}`];
 
   if (
-    prevWidget.position.width !== nextWidget.position.width ||
-    prevWidget.position.height !== nextWidget.position.height ||
-    prevWidget.position.realWidth !== nextWidget.position.realWidth ||
-    prevWidget.position.realHeight !== nextWidget.position.realHeight ||
+    prevWidgetPosition.width !== nextWidgetPosition.width ||
+    prevWidgetPosition.height !== nextWidgetPosition.height ||
+    prevWidgetPosition.realWidth !== nextWidgetPosition.realWidth ||
+    prevWidgetPosition.realHeight !== nextWidgetPosition.realHeight ||
     !_.isEqual(prevWidget.content, nextWidget.content)
   ) {
     isChanged = true;

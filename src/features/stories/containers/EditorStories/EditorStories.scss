@@ -117,14 +117,6 @@
     background: transparent;
     border: none;
 
-    &_selected {
-      box-shadow: none;
-      position: absolute;
-      top: 0;
-      left: 50%;
-      transform: translateX(-50%);
-    }
-
     &_noBorderRadius {
       border-radius: 0;
     }

@@ -3,7 +3,6 @@ import { WidgetObjectType, WidgetPositionType } from '@storysdk/react';
 import { useEffect, useMemo, useState } from 'react';
 
 export const useCurrentWidgetPosititon = (
-  position?: WidgetPositionType,
   positionByResolutions?: WidgetObjectType['positionByResolutions'],
   presetWidth?: number,
   presetHeight?: number
@@ -17,7 +16,7 @@ export const useCurrentWidgetPosititon = (
     []
   );
 
-  const [currentPosition, setCurrentPosition] = useState(position ?? ({} as WidgetPositionType));
+  const [currentPosition, setCurrentPosition] = useState({} as WidgetPositionType);
 
   useEffect(() => {
     if (!presetHeight || !presetWidth) return;
@@ -30,14 +29,7 @@ export const useCurrentWidgetPosititon = (
     } else if (positionByResolutions?.[defaultResolution]) {
       setCurrentPosition(positionByResolutions?.[defaultResolution]);
     }
-  }, [
-    defaultPreset.height,
-    defaultPreset.width,
-    positionByResolutions,
-    presetHeight,
-    presetWidth,
-    position
-  ]);
+  }, [defaultPreset.height, defaultPreset.width, positionByResolutions, presetHeight, presetWidth]);
 
   return currentPosition;
 };
