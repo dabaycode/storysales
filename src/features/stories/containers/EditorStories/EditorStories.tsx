@@ -91,9 +91,6 @@ export const EditorStories: React.FC<EditorStoriesProps> = () => {
   const currentLocale = useSelector((store: RootState) => store.appManager.currentLocale) ?? 'en';
   const onDefaultLocale = useIsDefaultLanguageChoosen();
   const shareStoryId = useSelector((store: RootState) => store.stories.editor.shareStoryId);
-  const storiesSaveStatus = useSelector(
-    (store: RootState) => store[currentStoriesType].savingStatus
-  );
   const lastPublishedStoryId = useSelector(
     (store: RootState) => store.stories.editor.lastPublishedStoryId
   );
