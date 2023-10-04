@@ -385,6 +385,7 @@
         "saveChangesModal": {
             "question": "Do you want to save your changes?"
         },
+        "noTemplates": "We have no templates yet",
         "widgets": {
             "text": "Fonts",
             "rectangle": "Rectangle",

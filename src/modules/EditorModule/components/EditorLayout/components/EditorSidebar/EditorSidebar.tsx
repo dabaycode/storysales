@@ -1,6 +1,8 @@
 import React, { memo } from 'react';
 import block from 'bem-cn';
 import { SizePreset } from '@features';
+import { useSelector } from 'react-redux';
+import { RootState } from '@store';
 import { Icon, IconTemplates } from '@components';
 import {
   EditorEmojiTab,
@@ -28,6 +30,8 @@ export const EditorSidebar: React.FC = memo(() => {
     setTab(newIndex);
   };
 
+  const templates = useSelector((store: RootState) => store.templates);
+
   return (
     <div className={b()}>
       <nav className={b('navigation')}>
@@ -40,9 +44,14 @@ export const EditorSidebar: React.FC = memo(() => {
         <button className={b('link', { active: showMain && tab === 2 })} onClick={handleSetTab(2)}>
           <Icon className={b('icon').toString()} name="sticker" variant="editor" />
         </button>
-        <button className={b('link', { active: showMain && tab === 3 })} onClick={handleSetTab(3)}>
-          <IconTemplates className={b('icon', { filled: true }).toString()} />
-        </button>
+        {templates.templates?.length > 0 && (
+          <button
+            className={b('link', { active: showMain && tab === 3 })}
+            onClick={handleSetTab(3)}
+          >
+            <IconTemplates className={b('icon', { filled: true }).toString()} />
+          </button>
+        )}
       </nav>
       <div className={b('main', { show: showMain })}>
         <div className={b('tab', { current: tab === 0, index: `${tab}` })}>
@@ -54,9 +63,11 @@ export const EditorSidebar: React.FC = memo(() => {
         <div className={b('tab', { current: tab === 2, index: `${tab}` })}>
           <EditorEmojiTab />
         </div>
-        <div className={b('tab', { current: tab === 3, index: `${tab}` })}>
-          <EditorTemplatesTab />
-        </div>
+        {templates.templates?.length > 0 && (
+          <div className={b('tab', { current: tab === 3, index: `${tab}` })}>
+            <EditorTemplatesTab />
+          </div>
+        )}
       </div>
     </div>
   );

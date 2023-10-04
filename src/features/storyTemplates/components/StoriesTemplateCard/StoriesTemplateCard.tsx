@@ -154,9 +154,7 @@ export const StoriesTemplateCard: React.FC<StoriesTemplateCardProps> = ({
               isFirstGroup
               isForceCloseAvailable
               isLastGroup
-              isShowMockup
               isShowing={isPreviewOpen}
-              isStatusBarActive
               startStoryId={undefined}
             >
               <FreshButton

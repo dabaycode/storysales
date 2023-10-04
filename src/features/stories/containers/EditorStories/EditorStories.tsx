@@ -391,7 +391,8 @@ export const EditorStories: React.FC<EditorStoriesProps> = () => {
                 <div
                   className={b('card', { skeleton: true })}
                   style={{
-                    width: 300,
+                    minWidth: 300,
+                    width: '20vw',
                     height: '100%'
                   }}
                 >
@@ -404,11 +405,6 @@ export const EditorStories: React.FC<EditorStoriesProps> = () => {
       </SkeletonTheme>
     );
   }
-
-  // const isShowTitle = !(
-  //   selectedStoryId &&
-  //   (type === GroupsType.ONBOARDING || category === Templates.Category.ONBOARDING)
-  // );
 
   const handleSaveSchedule = (layersGroupId: string, time: ScheduleTimeType) => {
     if (!appId || !groupId) {

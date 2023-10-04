@@ -21,7 +21,7 @@ import { useCurrentStoriesType, useGetCurrentGroup } from '@features/stories/hoo
 import { getStoriesFlattenedArr } from '@utils';
 import { HeaderButton, IconShare } from '@components';
 import { useCurrentSizePreset } from '@hooks';
-import { PreviewSettings } from './_components/PreviewSettings';
+// import { PreviewSettings } from './_components/PreviewSettings';
 
 import './EditorHeader.scss';
 import '@storysdk/react/dist/bundle.css';
@@ -63,7 +63,6 @@ export const EditorHeader: React.FC = memo(() => {
   const groups = useSelector((store: RootState) => store.groups.groups);
   const onboardings = useSelector((store: RootState) => store.onboardings.onboardings);
   const templates = useSelector((store: RootState) => store.templates.templates);
-
   const currentGroup = useGetCurrentGroup(type, templateId ?? groupId, !!templateId);
   const currentSizePreset = useCurrentSizePreset(currentGroup);
 
@@ -164,12 +163,12 @@ export const EditorHeader: React.FC = memo(() => {
 
                           if (
                             widgetItem.positionByResolutions[
-                            `${currentSizePreset?.width}x${currentSizePreset?.height}`
+                            `${currentSizePreset.width}x${currentSizePreset.height}`
                             ]
                           ) {
                             positionByResolutions =
                               widgetItem.positionByResolutions[
-                              `${currentSizePreset?.width}x${currentSizePreset?.height}`
+                              `${currentSizePreset.width}x${currentSizePreset.height}`
                               ];
                           }
 
@@ -189,19 +188,19 @@ export const EditorHeader: React.FC = memo(() => {
                   isFirstGroup
                   isForceCloseAvailable
                   isLastGroup
-                  isShowMockup={isShowMockup}
                   isShowing={isPreviewOpen}
-                  isStatusBarActive
                   startStoryId={selectedStoryId ?? undefined}
+                  storyHeight={currentSizePreset.height}
+                  storyWidth={currentSizePreset.width}
                 >
                   <HeaderButton color="primary" icon="play" onClick={() => setIsPreviewOpen(true)}>
                     {t('editor.header.preview')}
                   </HeaderButton>
                 </CustomGroupControl>
-                <PreviewSettings
+                {/* <PreviewSettings
                   isShowMockup={isShowMockup}
                   onToggleMockup={(isShow) => setIsShowMockup(isShow)}
-                />
+                /> */}
               </>
             )}
           </>
