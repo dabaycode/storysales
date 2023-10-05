@@ -13,7 +13,6 @@ import {
 } from '@features/stories/components';
 import {
   useCurrentStoriesSlice,
-  useCurrentStoriesType,
   useFetchStories,
   useGetCurrentGroup,
   useGetStoriesParams,
@@ -78,7 +77,6 @@ export const EditorStories: React.FC<EditorStoriesProps> = () => {
   const containerRef = useRef<HTMLDivElement>(null);
 
   const currentGroup = useGetCurrentGroup(type, templateId ?? groupId, !!templateId);
-  const currentStoriesType = useCurrentStoriesType(type ?? GroupsType.GROUP);
 
   const selectedStoryId = selectedLayersGroupId
     ? stories[selectedLayersGroupId].activeLayerId

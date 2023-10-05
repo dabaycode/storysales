@@ -155,8 +155,7 @@ const WidgetFactory: React.FC<WidgetFactoryProps> = memo((props) => {
     }
   }, [widgetChanged]);
 
-  const elementsSize = useWidgetElementsSize(widget, widgetSize);
-
+  const elementsSize = useWidgetElementsSize(widget, widgetSize, currentPosition.elementsSize);
   const elementsSizeDebounce = useDebounce(elementsSize);
   const widgetSizeDebounce = useDebounce(widgetSize);
 

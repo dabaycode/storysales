@@ -47,7 +47,7 @@ export const WIDGET_PARAMS = {
   },
   [WidgetsTypes.QUIZ_ONE_ANSWER]: {
     width: 300,
-    height: 27,
+    height: 183,
     x: 30,
     y: 30
   },

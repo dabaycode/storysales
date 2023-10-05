@@ -27,6 +27,7 @@ import {
   WidgetPositionType,
   WidgetsTypes
 } from '@storysdk/react';
+import { getInitWidgetSizes } from '@utils';
 import i18n from '../../../i18n/i18n';
 import { getScalableValue } from './calculateWidgetsValues';
 
@@ -507,6 +508,7 @@ class StoryWidgetFactory {
 
   public make(type: WidgetsTypes, content?: any): WidgetObjectType {
     const widgetSize = StoryWidgetFactory.getDefaultSize(type);
+    const initElementsSize = getInitWidgetSizes(type);
 
     return this.makeWithPosition({
       type,
@@ -523,7 +525,8 @@ class StoryWidgetFactory {
           x: getScalableValue(DEFAULT_WIDGET_PARAMS.x),
           y: getScalableValue(DEFAULT_WIDGET_PARAMS.y)
         },
-        rotate: 0
+        rotate: 0,
+        elementsSize: initElementsSize
       },
       content
     });

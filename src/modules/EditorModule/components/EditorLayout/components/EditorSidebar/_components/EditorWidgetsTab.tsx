@@ -1,6 +1,6 @@
 import React from 'react';
 import { RootState } from '@store';
-import { getScalableValue, createObjectWithPosition, GroupsType } from '@features';
+import { getScalableValue, createObjectWithPosition } from '@features';
 import { useTranslation } from 'react-i18next';
 import { useSelector } from 'react-redux';
 import { nanoid } from 'nanoid';
