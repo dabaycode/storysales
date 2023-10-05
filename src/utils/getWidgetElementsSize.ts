@@ -3,10 +3,14 @@ import { calculateElementSize, calculateElementSizeByHeight } from '@modules';
 import { WidgetElementsSizes } from '@features/stories/utils';
 import { WidgetSizeType } from '@hooks';
 
-export const calulateValues = (obj: any, widget: WidgetObjectType, widgetSize: WidgetSizeType) => {
+export const calulateWidgetSizeValues = (
+  obj: any,
+  widget: WidgetObjectType,
+  widgetSize: WidgetSizeType
+) => {
   for (const k in obj) {
     if (obj[k] && typeof obj[k] === 'object' && obj[k] !== null) {
-      calulateValues(obj[k], widget, widgetSize);
+      calulateWidgetSizeValues(obj[k], widget, widgetSize);
     } else if (obj[k] && typeof obj[k] === 'number') {
       obj[k] =
         widget.content.type === WidgetsTypes.EMOJI_REACTION

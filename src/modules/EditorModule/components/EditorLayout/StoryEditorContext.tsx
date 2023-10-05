@@ -73,7 +73,7 @@ const storyEditorReducer = (state: StoryEditorStateType, action: StoryActionType
         ...state,
         story: {
           ...state.story,
-          widgets: state.story?.widgets.map((widget: WidgetObjectType) => {
+          widgets: state.story?.widgets?.map((widget: WidgetObjectType) => {
             if (widget.id === action.payload.widget.id) {
               return {
                 ...widget,

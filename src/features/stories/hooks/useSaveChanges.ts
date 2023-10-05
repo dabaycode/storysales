@@ -26,7 +26,7 @@ export const useSaveChanges = ({
   groupId?: string;
   templateId?: string;
 }) => {
-  const changedObjectsDebounced = useDebounce(changedObjects, 500);
+  const changedObjectsDebounced = useDebounce(changedObjects, 100);
 
   const dispatch = useAppDispatch();
   const currentStoriesSlice = useCurrentStoriesSlice(

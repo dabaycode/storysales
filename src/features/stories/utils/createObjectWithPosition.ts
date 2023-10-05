@@ -2,6 +2,7 @@ import { DEFAULT_WIDGET_PARAMS } from '@features/consts';
 import { WidgetPositionType, WidgetsTypes } from '@storysdk/react';
 import { StoryActionType, StoryEditorAction } from '@modules';
 import { Dispatch } from 'react';
+import { getInitWidgetSizes } from '@utils';
 import { WidgetContentType } from '../types';
 import { getScalableValue } from './calculateWidgetsValues';
 import StoryWidgetFactory from './StoryWidgetFactory';
@@ -45,6 +46,7 @@ export const createObjectWithPosition = ({
             height: getScalableValue(DEFAULT_WIDGET_PARAMS.height),
             ...originPosition
           },
+          elementsSize: getInitWidgetSizes(type),
           ...position
         },
         font: recentFont,
