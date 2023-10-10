@@ -1,0 +1,11 @@
+.PlansCard {
+  display: flex;
+  flex-direction: column;
+
+  &__featureIcon {
+    width: 12px;
+    height: 10px;
+    margin-right: 14px;
+    stroke: #27AE60;
+  }
+}

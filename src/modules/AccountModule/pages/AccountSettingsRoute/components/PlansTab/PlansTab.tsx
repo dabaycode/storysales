@@ -1,22 +1,86 @@
 import React from 'react';
 import block from 'bem-cn';
+import { useTranslation } from 'react-i18next';
 import { FreshButton } from '@components/_fresh';
 import { IconSwitch } from '@components';
-
 import './PlansTab.scss';
+import { PlansCard } from './_components/PlansCard';
 
 const b = block('PlansTab');
-const s = block('SettingsTab');
+const s = block('GroupSettingsTab');
 
-export const PlansTab: React.FunctionComponent = () => (
-  <div>
-    <div className={s('formHeader')}>
-      <h1 className={s('formHeaderTitle')}>Plans</h1>
+export const PlansTab: React.FC = () => {
+  const { t } = useTranslation();
 
-      {/* TODO: Uncomment when user info can be changed */}
+  const plans = [
+    {
+      title: t('plans.indie'),
+      desc: t('plans.indieDesc'),
+      prices: {
+        monthly: 49,
+        yearly: 58
+      },
+      features: [
+        t('plans.features.supportSdk'),
+        t('plans.features.storiesEditor'),
+        t('plans.features.basicWidgets'),
+        t('plans.features.templatesForStories'),
+        t('plans.features.basicAnalytics'),
+        t('plans.features.oneSeat')
+      ]
+    },
+    {
+      title: t('plans.startup'),
+      desc: t('plans.startupDesc'),
+      prices: {
+        monthly: 88,
+        yearly: 79
+      },
+      features: [
+        t('plans.features.allFeaturesFromIndie'),
+        t('plans.features.onboardingEditor'),
+        t('plans.features.interactiveWidgets'),
+        t('plans.features.allTemplates'),
+        t('plans.features.supportLocalizations'),
+        t('plans.features.twoSeats')
+      ]
+    },
+    {
+      title: t('plans.business'),
+      desc: t('plans.businessDesc'),
+      prices: {
+        monthly: 108,
+        yearly: 99
+      },
+      features: [
+        t('plans.features.allFeaturesFromStartup'),
+        t('plans.features.fullAnalytics'),
+        t('plans.features.fiveSeats'),
+        t('plans.features.shopWidgets'),
+        t('plans.features.integrationsWithCrm'),
+        t('plans.features.videoWidgetsForSite')
+      ]
+    }
+  ];
 
-      <FreshButton leftIcon={<IconSwitch />} size="md" text="Switch to Monthly" type="submit" />
+  return (
+    <div>
+      <div className={b('header')}>
+        <h1 className={s('formHeaderTitle')}>{t('plans.title')}</h1>
+        <FreshButton
+          leftIcon={<IconSwitch />}
+          size="md"
+          text={t('plans.switchToMonthly')}
+          type="submit"
+        />
+        <p className={b('headerDesc')}>{t('plans.save20')}</p>
+      </div>
+      <div className={b('desc')}>{t('plans.desc')}</div>
+      <div className={b('cards')}>
+        {plans.map((plan, index) => (
+          <PlansCard key={`plan-${index}`} {...plan} showMode="monthly" />
+        ))}
+      </div>
     </div>
-    <div className={b()}>11</div>
-  </div>
-);
+  );
+};
