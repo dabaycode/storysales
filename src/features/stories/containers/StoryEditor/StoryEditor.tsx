@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import block from 'bem-cn';
 import { ErrorBoundary } from 'react-error-boundary';
 import { StoryHiddenMessage, StoryRenderingFallback } from '@features/stories/components';
-import { checkWidgetChanged, GroupsType, Story, Templates } from '@features';
+import { checkWidgetChanged, GroupsType, SizePresetKeys, Story, Templates } from '@features';
 import { StoryEditorAction, useStoryEditor, useStoryEditorDispatch } from '@modules';
 import { useAppDispatch } from '@store';
 import _ from 'lodash';
@@ -10,8 +10,11 @@ import { useCurrentStoriesSlice } from '@features/stories/hooks';
 import { useParams } from 'react-router-dom';
 import { WidgetsToImage } from '@features/stories/consts';
 import { useDebounce } from '@hooks';
+import largeIphoneMockup from '@images/iphone-15-mockup.svg';
+import smallIphoneMockup from '@images/iphone-se-mockup.svg';
 import StoryEditorInner from '../StoryEditorInner/StoryEditorInner';
 import { StoryEditorBackground, StoryEditorSelect } from './_components';
+import { StorySizeToogle } from './_components/StorySizeToogle';
 import './StoryEditor.scss';
 
 export type BondsType = {
@@ -22,8 +25,9 @@ interface StoryEditorProps {
   presetWidth: number;
   presetHeight: number;
   storyPreview?: Story;
-  borderWidth: number;
-  borderRadius: number;
+  cardTop: number;
+  backgroundTop?: number;
+  currentSizePreset: SizePresetKeys;
   backgroundBorderRadius: number;
   innerClassName?: string;
   isAltPressed: boolean;
@@ -47,6 +51,7 @@ interface StoryEditorProps {
     height: number;
   };
   onToggleStory?: () => void;
+  onChangeSizePreset(sizePreset: SizePresetKeys): void;
 }
 
 const PREVIEW_BORDER_RADIUS = 8;
@@ -55,11 +60,13 @@ const b = block('StoryEditor');
 
 export const StoryEditor: React.FC<StoryEditorProps> = ({
   cardSize,
-  borderWidth,
+  cardTop,
   isHidden,
   scale,
+  backgroundTop,
   isAltPressed,
   innerClassName,
+  currentSizePreset,
   isShiftPressed,
   groupType,
   backgroundSize,
@@ -70,9 +77,9 @@ export const StoryEditor: React.FC<StoryEditorProps> = ({
   isNoSelectable,
   presetWidth,
   presetHeight,
-  borderRadius,
   backgroundBorderRadius,
-  onToggleStory
+  onToggleStory,
+  onChangeSizePreset
 }) => {
   const storyEditorRef = useRef<HTMLDivElement>(null);
 
@@ -101,11 +108,11 @@ export const StoryEditor: React.FC<StoryEditorProps> = ({
 
   const [showBounds, setShowBounds] = useState<BondsType>({ top: false, bottom: false });
 
-  // const handleBoundsChange = (bounds: BondsType) => {
-  //   if (bounds.top !== showBounds.top || bounds.bottom !== showBounds.bottom) {
-  //     setShowBounds(bounds);
-  //   }
-  // };
+  const handleBoundsChange = (bounds: BondsType) => {
+    if (bounds.top !== showBounds.top || bounds.bottom !== showBounds.bottom) {
+      setShowBounds(bounds);
+    }
+  };
 
   useEffect(() => {
     storyEditorDispatch &&
@@ -190,6 +197,9 @@ export const StoryEditor: React.FC<StoryEditorProps> = ({
 
   if (!story) return null;
 
+  const currentBackgroundBorderRadius =
+    type === GroupsType.GROUP && !story.background.isFilled ? 0 : backgroundBorderRadius;
+
   return (
     <>
       <div
@@ -199,18 +209,23 @@ export const StoryEditor: React.FC<StoryEditorProps> = ({
         style={{
           width: editorSize.width,
           height: editorSize.height,
-          cursor: isReadOnly && !isNoSelectable ? 'pointer' : undefined,
-          borderRadius,
-          borderWidth
+          cursor: isReadOnly && !isNoSelectable ? 'pointer' : undefined
         }}
         onClick={isReadOnly && !isNoSelectable ? onToggleStory : undefined}
       >
+        {!isReadOnly && isOnboarding && (
+          <StorySizeToogle size={currentSizePreset} onChange={onChangeSizePreset} />
+        )}
+
         <StoryEditorBackground
           backgroundSize={backgroundSize}
-          borderRadius={isReadOnly ? PREVIEW_BORDER_RADIUS : backgroundBorderRadius}
+          backgroundTop={backgroundTop}
+          borderRadius={isReadOnly ? PREVIEW_BORDER_RADIUS : currentBackgroundBorderRadius}
           cardHeight={cardSize.height}
+          cardTop={cardTop}
           cardWeight={cardSize.width}
-          // isFilled={story?.background.isFilled && !isOnboarding}
+          isCentered
+          isFilled={story?.background.isFilled && !isOnboarding}
           isSafeZones={!isOnboarding && !isReadOnly}
           selectedStory={story}
           showBounds={showBounds}
@@ -220,12 +235,23 @@ export const StoryEditor: React.FC<StoryEditorProps> = ({
           {isHidden && <StoryHiddenMessage borderRadius={backgroundBorderRadius} selected />}
         </div>
 
+        <img
+          alt=""
+          className={b('mockup')}
+          src={
+            currentSizePreset === SizePresetKeys.IphoneLarge || type === GroupsType.GROUP
+              ? largeIphoneMockup
+              : smallIphoneMockup
+          }
+        />
+
         <div
           className={innerClassName ?? ''}
           style={{
             width: cardSize.width,
             height: cardSize.height,
-            borderRadius: backgroundBorderRadius
+            borderRadius: type === GroupsType.GROUP ? 0 : backgroundBorderRadius,
+            top: cardTop
           }}
         >
           <ErrorBoundary FallbackComponent={StoryRenderingFallback}>
@@ -241,7 +267,7 @@ export const StoryEditor: React.FC<StoryEditorProps> = ({
               presetWidth={presetWidth}
               scale={scale}
               story={story}
-              // onBoundsChange={!isOnboarding ? handleBoundsChange : undefined}
+              onBoundsChange={!isOnboarding ? handleBoundsChange : undefined}
               onLayerMoving={setIsLayerMoving}
             />
           </ErrorBoundary>

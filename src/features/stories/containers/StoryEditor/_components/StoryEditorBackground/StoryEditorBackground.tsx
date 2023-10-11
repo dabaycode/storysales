@@ -7,13 +7,13 @@ import { BondsType, CARD_WIDTH_INIT } from '@features';
 import block from 'bem-cn';
 import { useTranslation } from 'react-i18next';
 import { DateTime } from 'luxon';
-import iphoneMockupBottom from '@images/iphone-mockup-bottom.png';
+import iphoneMockupBottom from '@images/iphone-footer.png';
 import { IconIphoneBattery, IconIphoneCellular, IconIphoneWifi } from '@components';
 import './StoryEditorBackground.scss';
 
 interface StoryEditorBackgroundProps {
   selectedStory: Story;
-  cardTop?: number;
+  cardTop: number;
   cardWeight: number;
   cardHeight: number;
   backgroundTop?: number;
@@ -33,11 +33,11 @@ const INIT_ELEMENT_STYLES = {
   bakgroundBorderRadius: 20,
   topFontSize: 14,
   tooltipFontSize: 12,
-  tooltipPostition: 20,
+  tooltipPostition: 19,
   paddingSideMockTop: 37,
   paddingSideMockBottom: 14,
-  paddingBottomMockTop: 12,
-  paddingTopMockBottom: 25,
+  paddingBottomMockTop: 20,
+  paddingTopMockBottom: 10,
   paddingBottomMockBottom: 51,
   mockIconCellularWidth: 17,
   mockIconWifiWidth: 15,
@@ -156,7 +156,7 @@ export const StoryEditorBackground: React.FC<StoryEditorBackgroundProps> = ({
         )}
       </div>
 
-      {/* {isSafeZones && (
+      {isSafeZones && (
         <>
           <div
             className={b('backroundMockTop', {
@@ -265,7 +265,7 @@ export const StoryEditorBackground: React.FC<StoryEditorBackgroundProps> = ({
             )}
           </div>
         </>
-      )} */}
+      )}
     </>
   );
 };
