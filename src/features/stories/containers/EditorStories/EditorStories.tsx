@@ -162,6 +162,7 @@ export const EditorStories: React.FC<EditorStoriesProps> = () => {
   }, [type, selectedSizePreset, appId, groupId, templateId, dispatch]);
 
   useFetchStories({ type, appId, groupId, templateId });
+
   useSaveChanges({
     changedObjects,
     stories,

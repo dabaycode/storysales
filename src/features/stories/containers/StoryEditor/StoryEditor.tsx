@@ -226,9 +226,14 @@ export const StoryEditor: React.FC<StoryEditorProps> = ({
           cardWeight={cardSize.width}
           isCentered
           isFilled={story?.background.isFilled && !isOnboarding}
+          isOnboarding={isOnboarding}
           isSafeZones={!isOnboarding && !isReadOnly}
           selectedStory={story}
           showBounds={showBounds}
+          showTopbar={
+            (isOnboarding && currentSizePreset === SizePresetKeys.IphoneLarge) ||
+            type === GroupsType.GROUP
+          }
         />
 
         <div className={b('protector')}>
@@ -277,6 +282,7 @@ export const StoryEditor: React.FC<StoryEditorProps> = ({
       {!isAltPressed && !isHidden && !isLayerMoving && !isReadOnly && storyEditorRef.current && (
         <StoryEditorSelect
           container={storyEditorRef.current}
+          scale={scale}
           selectable=".StoryObjectComponent"
           selectedStory={story}
           onChange={handleSelectChange}

@@ -60,7 +60,7 @@
 
   &__scrolllContainer {
     display: flex;
-    height: 90%;
+    height: calc(100% - 56px);
 
     &_fullWidth {
       height: 100%;
