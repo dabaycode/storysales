@@ -28,8 +28,6 @@ export const useCardSize = ({
     const currentGap = gap ?? 0;
     const currentContainerGap = containerPaddingTop ?? 0;
 
-    console.log(containerSize.height);
-
     setCardSize({
       width: (storyWidth * (containerSize.height - currentContainerGap - currentGap)) / storyHeight,
       height: containerSize.height - currentContainerGap - currentGap
