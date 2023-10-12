@@ -61,7 +61,7 @@ export enum GroupsType {
 }
 
 export type SizePreset = {
-  title: string;
+  title: SizePresetKeys;
   width: number;
   height: number;
   isDefault?: boolean;

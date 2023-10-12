@@ -1,11 +1,11 @@
-import { SIZE_PRESETS } from '@features';
+import { SIZE_PRESETS, SizePresetKeys } from '@features';
 import { useMemo } from 'react';
 
 export const useCurrentSizePreset = (currentGroup: any) => {
   const defaultPreset = useMemo(
     () =>
       Object.values(SIZE_PRESETS).find((preset) => preset.isDefault) ?? {
-        title: 'Android Small',
+        title: SizePresetKeys.IphoneSmall,
         width: 360,
         height: 640
       },

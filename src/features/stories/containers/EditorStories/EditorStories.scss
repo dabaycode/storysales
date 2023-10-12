@@ -60,7 +60,11 @@
 
   &__scrolllContainer {
     display: flex;
-    height: 90%;
+    height: calc(100% - 56px);
+
+    &_fullWidth {
+      height: 100%;
+    }
   }
 
   &__stories-carousel {
@@ -110,12 +114,20 @@
   &__card {
     position: relative;
     padding: 0;
-    width: 1080px;
-    height: 1920px;
+    width: 360px;
+    height: 640px;
     border-radius: 8px;
     overflow: hidden;
     background: transparent;
     border: none;
+
+    &_selected {
+      box-shadow: none;
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+    }
 
     &_noBorderRadius {
       border-radius: 0;

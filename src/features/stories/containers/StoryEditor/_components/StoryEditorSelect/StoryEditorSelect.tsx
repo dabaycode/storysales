@@ -9,6 +9,7 @@ interface StoryEditorSelectProps {
   container: HTMLDivElement | null;
   selectable: string;
   selectedStory?: Story;
+  scale?: number;
   onChange(ids: string[]): void;
 }
 
@@ -64,7 +65,7 @@ const getXY = (
 };
 
 export const StoryEditorSelect: React.FC<StoryEditorSelectProps> = memo(
-  ({ container, selectable, selectedStory, onChange }) => {
+  ({ container, selectable, scale, selectedStory, onChange }) => {
     const [selected, setSelected] = useState<string[]>([]);
 
     const [isHidden, setIsHidden] = useState(true);
@@ -280,7 +281,12 @@ export const StoryEditorSelect: React.FC<StoryEditorSelectProps> = memo(
     }, [selected]);
 
     useEffect(() => {
-      if (container) {
+      if (!container) {
+        return;
+      }
+      const resizeObserver = new ResizeObserver(() => {
+        if (!container) return;
+
         const { left, top, bottom, right } = container.getBoundingClientRect();
 
         setContainerPosition({
@@ -289,8 +295,12 @@ export const StoryEditorSelect: React.FC<StoryEditorSelectProps> = memo(
           bottom,
           right
         });
-      }
-    }, [container, selectedStory]);
+      });
+
+      resizeObserver.observe(container);
+      // eslint-disable-next-line consistent-return
+      return () => resizeObserver.disconnect();
+    }, [container, selectedStory, scale]);
 
     useEffect(() => {
       document.addEventListener('mousedown', handleMouseDown);
