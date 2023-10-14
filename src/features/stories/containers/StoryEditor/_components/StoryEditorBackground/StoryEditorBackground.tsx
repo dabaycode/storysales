@@ -41,8 +41,8 @@ const INIT_ELEMENT_STYLES = {
   paddingSideMockTop: 37,
   paddingSideMockBottom: 14,
   paddingBottomMockTop: 20,
-  paddingTopMockBottom: 10,
-  paddingBottomMockBottom: 51,
+  paddingTopMockBottom: 15,
+  paddingBottomMockBottom: 35,
   mockIconCellularWidth: 17,
   mockIconWifiWidth: 15,
   mockIconBatteryWidth: 25,
@@ -156,7 +156,7 @@ export const StoryEditorBackground: React.FC<StoryEditorBackgroundProps> = ({
         className={b('background', { centered: isCentered })}
         style={{
           background: renderBackgroundStyles(selectedStory.background),
-          width: cardWeight,
+          width: backgroundSize.width,
           height: isFilled ? backgroundSize.height : cardHeight,
           top: isFilled ? backgroundTop : cardTop,
           borderRadius
@@ -185,7 +185,6 @@ export const StoryEditorBackground: React.FC<StoryEditorBackgroundProps> = ({
             height: currentTopBarHeight,
             paddingLeft: paddingSideMockTop,
             paddingRight: paddingSideMockTop,
-            paddingBottom: paddingBottomMockTop,
             borderTopLeftRadius: borderRadiusSafeZone,
             borderTopRightRadius: borderRadiusSafeZone
           }}

@@ -431,15 +431,14 @@ export const StoryDesignTools: React.FC = () => {
           value={selectedStory?.background ?? COLOR_DEFAULT}
           onChange={handleChangeBackground}
         />
-        <SwitchGroup
-          isChecked={!!selectedStory?.background.isFilled}
-          isDisabled={
-            currentGroup?.type === GroupsType.ONBOARDING ||
-            (type === GroupsType.TEMPLATE && category === Templates.Category.ONBOARDING)
-          }
-          label={t('editor.fillBackground')}
-          onToggle={() => handleChangeBackgroundFilled(!selectedStory?.background.isFilled)}
-        />
+        {(currentGroup?.type === GroupsType.GROUP ||
+          (type === GroupsType.TEMPLATE && category === Templates.Category.STORIES)) && (
+            <SwitchGroup
+              isChecked={!!selectedStory?.background.isFilled}
+              label={t('editor.fillBackground')}
+              onToggle={() => handleChangeBackgroundFilled(!selectedStory?.background.isFilled)}
+            />
+          )}
       </SettingsBox.Group>
       <SettingsBox.Group>
         <SettingsBox.Field>
