@@ -35,7 +35,7 @@ import {
 } from '@features';
 import { EditorMode, EditorStoriesMode, ScheduleTimeType, Story } from '@features/stories/types';
 import { StoryEditorAction, useStoryEditor, useStoryEditorDispatch } from '@modules';
-import { useCardScale, useCardSize, useCurrentSizePreset } from '@hooks';
+import { useCardScale, useCardSize, useCurrentSizePreset, useElementSize } from '@hooks';
 import { fetchUpdateLayersGroupSchedule, storiesSlice } from '../../storiesSlice';
 import AddStory from '../AddStory/AddStory';
 import { StoryEditor } from '../StoryEditor';
@@ -49,8 +49,10 @@ export const CARD_WIDTH_INIT = 360;
 export const LARGE_WIDTH_SIZE_INDEX = 0.338;
 export const BACKGROUND_HEIGHT_SIZE_INDEX = 0.732;
 const TOOGLE_HEIGHT = 53;
-export const INIT_CARD_TOP = 45;
-export const INIT_LARGE_CARD_TOP = 11;
+export const INIT_CARD_TOP = 64;
+export const INIT_LARGE_CARD_TOP = 17;
+export const INIT_SMALL_CARD_LARGE_TOP = 66;
+export const INIT_LARGE_CARD_PADDING = 169;
 const BACKGROUND_BORDER_RADIUS = 45;
 
 interface EditorStoriesProps {
@@ -208,6 +210,7 @@ export const EditorStories: React.FC<EditorStoriesProps> = () => {
   }, [selectedStoryId]);
 
   const currentStoriesSlice = useCurrentStoriesSlice(type);
+  const containerSize = useElementSize(containerRef);
 
   const handleToggleStory = useCallback(
     (story: Story) => () => {
@@ -237,13 +240,25 @@ export const EditorStories: React.FC<EditorStoriesProps> = () => {
   const currentCardTop =
     selectedSizePreset.title === SizePresetKeys.IphoneLarge ? INIT_LARGE_CARD_TOP : INIT_CARD_TOP;
 
-  const cardTop = getReducedValue(
-    currentCardTop * mockupsInitSize[selectedSizePreset.title].height,
-    selectedSizePreset.height
-  );
+  const cardTop = getReducedValue(currentCardTop * containerSize.height, selectedSizePreset.height);
 
   const cardTopLarge = getReducedValue(
-    INIT_LARGE_CARD_TOP * mockupsInitSize[SizePresetKeys.IphoneLarge].height,
+    INIT_LARGE_CARD_TOP * containerSize.height,
+    SIZE_PRESETS[SizePresetKeys.IphoneLarge].height
+  );
+
+  const smallCardTopLarge = getReducedValue(
+    INIT_SMALL_CARD_LARGE_TOP * containerSize.height,
+    SIZE_PRESETS[SizePresetKeys.IphoneLarge].height
+  );
+
+  const cardLargePadding = getReducedValue(
+    INIT_LARGE_CARD_PADDING * containerSize.height,
+    SIZE_PRESETS[SizePresetKeys.IphoneLarge].height
+  );
+
+  const backgroundTopLarge = getReducedValue(
+    INIT_LARGE_CARD_TOP * containerSize.height,
     SIZE_PRESETS[SizePresetKeys.IphoneLarge].height
   );
 
@@ -264,7 +279,7 @@ export const EditorStories: React.FC<EditorStoriesProps> = () => {
     containerRef,
     storyWidth: selectedSizePreset.width,
     storyHeight: selectedSizePreset.height,
-    gap: cardTop * 2,
+    gap: type === GroupsType.GROUP ? cardLargePadding : cardTop * 2,
     containerPaddingTop: !isShowTitle ? TOOGLE_HEIGHT : 0
   });
 
@@ -278,7 +293,7 @@ export const EditorStories: React.FC<EditorStoriesProps> = () => {
       type === GroupsType.GROUP
         ? SIZE_PRESETS[SizePresetKeys.IphoneLarge].height
         : selectedSizePreset.height,
-    gap: type === GroupsType.GROUP ? cardTopLarge * 2 : cardTop * 2,
+    gap: type === GroupsType.GROUP ? backgroundTopLarge * 2 : cardTop * 2,
     containerPaddingTop: !isShowTitle ? TOOGLE_HEIGHT : 0
   });
 
@@ -414,9 +429,9 @@ export const EditorStories: React.FC<EditorStoriesProps> = () => {
           <StoryEditor
             backgroundBorderRadius={getBackgroundBorderRadius(story.background.isFilled)}
             backgroundSize={backgroundSize}
-            backgroundTop={type === GroupsType.GROUP ? cardTopLarge : undefined}
+            backgroundTop={type === GroupsType.GROUP ? backgroundTopLarge : undefined}
             cardSize={cardSize}
-            cardTop={cardTop}
+            cardTop={type === GroupsType.GROUP ? smallCardTopLarge : cardTop}
             currentSizePreset={selectedSizePreset.title}
             editorSize={editorSize}
             groupType={type}
