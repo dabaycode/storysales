@@ -440,7 +440,6 @@ export const EditorStories: React.FC<EditorStoriesProps> = () => {
             })}
             isAltPressed={keyPressed === 'ALT'}
             isHidden={story.storyData[currentLocale].is_hidden && !onDefaultLocale}
-            // isChangeSizeDisabled={storiesSaveStatus !== 'saved'}
             isReadOnly={!isSelected || editorMode === EditorMode.LOGIC}
             isShiftPressed={keyPressed === 'SHIFT'}
             key={story.id}
