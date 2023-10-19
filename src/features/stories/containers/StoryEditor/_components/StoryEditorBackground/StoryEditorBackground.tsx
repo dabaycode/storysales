@@ -103,10 +103,6 @@ export const StoryEditorBackground: React.FC<StoryEditorBackgroundProps> = ({
     INIT_ELEMENT_STYLES.paddingSideMockBottom * backgroundSize.width,
     CARD_WIDTH_INIT
   );
-  const paddingBottomMockTop = getReducedValue(
-    INIT_ELEMENT_STYLES.paddingBottomMockTop * backgroundSize.width,
-    CARD_WIDTH_INIT
-  );
   const paddingBottomMockBottom = getReducedValue(
     INIT_ELEMENT_STYLES.paddingBottomMockBottom * backgroundSize.width,
     CARD_WIDTH_INIT

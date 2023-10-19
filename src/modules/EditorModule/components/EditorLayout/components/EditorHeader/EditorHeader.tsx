@@ -21,8 +21,7 @@ import { useCurrentStoriesType, useGetCurrentGroup } from '@features/stories/hoo
 import { getStoriesFlattenedArr } from '@utils';
 import { HeaderButton, IconShare } from '@components';
 import { useCurrentSizePreset } from '@hooks';
-// import { PreviewSettings } from './_components/PreviewSettings';
-
+import { PreviewSettings } from './_components/PreviewSettings';
 import './EditorHeader.scss';
 import '@storysdk/react/dist/bundle.css';
 
@@ -188,7 +187,9 @@ export const EditorHeader: React.FC = memo(() => {
                   isFirstGroup
                   isForceCloseAvailable
                   isLastGroup
+                  isShowMockup={isShowMockup}
                   isShowing={isPreviewOpen}
+                  isStatusBarActive
                   startStoryId={selectedStoryId ?? undefined}
                   storyHeight={currentSizePreset.height}
                   storyWidth={currentSizePreset.width}
@@ -197,10 +198,10 @@ export const EditorHeader: React.FC = memo(() => {
                     {t('editor.header.preview')}
                   </HeaderButton>
                 </CustomGroupControl>
-                {/* <PreviewSettings
+                <PreviewSettings
                   isShowMockup={isShowMockup}
                   onToggleMockup={(isShow) => setIsShowMockup(isShow)}
-                /> */}
+                />
               </>
             )}
           </>
