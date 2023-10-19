@@ -464,7 +464,7 @@ export const EditorStories: React.FC<EditorStoriesProps> = () => {
           cardHeight={cardSize.height}
           cardTop={cardTop}
           cardWeight={cardSize.width}
-          innerClassName={b('card')}
+          innerClassName={b('card', { noBorderRadius: true })}
           isHidden={story.storyData[currentLocale].is_hidden && !onDefaultLocale}
           isOnboarding={
             type === GroupsType.ONBOARDING || category === Templates.Category.ONBOARDING
