@@ -54,7 +54,7 @@ interface StoryEditorProps {
   onChangeSizePreset(sizePreset: SizePresetKeys): void;
 }
 
-const PREVIEW_BORDER_RADIUS = 8;
+const PREVIEW_BORDER_RADIUS = 0;
 
 const b = block('StoryEditor');
 
