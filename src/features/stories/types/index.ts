@@ -115,6 +115,7 @@ export interface LayerData {
   positionInGroup: number;
   isActiveLayerInEditor?: boolean;
   isDefaultLayer: boolean;
+  isWidgetsSizeSyncActive?: boolean;
   score: {
     letter: string;
     points: number;

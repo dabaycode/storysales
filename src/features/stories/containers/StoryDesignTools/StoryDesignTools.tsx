@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useMemo } from 'react';
 import { useParams } from 'react-router-dom';
 import { useSelector } from 'react-redux';
 import {
@@ -6,8 +6,6 @@ import {
   fetchCreateTemplateStory,
   fetchRemoveTemplateLayersGroup,
   fetchRemoveTemplateStory,
-  fetchUpdateOnboarding,
-  fetchUpdateTemplate,
   fetchUpdateTemplateLayersGroupStatus,
   GroupsType,
   SettingsOpenLayerSelect,
@@ -213,7 +211,9 @@ export const StoryDesignTools: React.FC = () => {
                   isDefaultLayer:
                     stories[selectedLayersGroupId].layers[layerId].layerData.isDefaultLayer,
                   positionInGroup:
-                    stories[selectedLayersGroupId].layers[layerId].layerData.positionInGroup
+                    stories[selectedLayersGroupId].layers[layerId].layerData.positionInGroup,
+                  isWidgetsSizeSyncActive:
+                    stories[selectedLayersGroupId].layers[layerId].layerData.isWidgetsSizeSyncActive
                 },
                 position: lastLayersGroupPosition + 1
               }
@@ -235,7 +235,9 @@ export const StoryDesignTools: React.FC = () => {
                   isDefaultLayer:
                     stories[selectedLayersGroupId].layers[layerId].layerData.isDefaultLayer,
                   positionInGroup:
-                    stories[selectedLayersGroupId].layers[layerId].layerData.positionInGroup
+                    stories[selectedLayersGroupId].layers[layerId].layerData.positionInGroup,
+                  isWidgetsSizeSyncActive:
+                    stories[selectedLayersGroupId].layers[layerId].layerData.isWidgetsSizeSyncActive
                 },
                 position: lastLayersGroupPosition + 1
               }
@@ -322,7 +324,8 @@ export const StoryDesignTools: React.FC = () => {
               ...stories[selectedLayersGroupId].layers[selectedStoryId].layerData,
               positionInGroup: lastLayerInGroupPosition + 1,
               isActiveLayerInEditor: true,
-              isDefaultLayer: false
+              isDefaultLayer: false,
+              isWidgetsSizeSyncActive: true
             })
           })
         );
@@ -335,7 +338,8 @@ export const StoryDesignTools: React.FC = () => {
               ...stories[selectedLayersGroupId].layers[selectedStoryId].layerData,
               positionInGroup: lastLayerInGroupPosition + 1,
               isActiveLayerInEditor: true,
-              isDefaultLayer: false
+              isDefaultLayer: false,
+              isWidgetsSizeSyncActive: true
             })
           })
         );

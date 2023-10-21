@@ -395,6 +395,24 @@ export const EditorStories: React.FC<EditorStoriesProps> = () => {
     [storyEditorDispatch]
   );
 
+  const toogleSyncWidgetsSize = useCallback(
+    (isActive: boolean) => {
+      storyEditorState?.story &&
+        storyEditorState.story.layerData.isWidgetsSizeSyncActive !== isActive &&
+        storyEditorDispatch &&
+        storyEditorDispatch({
+          type: StoryEditorAction.UPDATE_STORY,
+          payload: {
+            layerData: {
+              ...storyEditorState.story.layerData,
+              isWidgetsSizeSyncActive: isActive
+            }
+          }
+        });
+    },
+    [storyEditorDispatch, storyEditorState?.story]
+  );
+
   const getBackgroundBorderRadius = useCallback(
     (isFilled?: boolean) => {
       if (type === GroupsType.GROUP && !isFilled) {
@@ -448,8 +466,9 @@ export const EditorStories: React.FC<EditorStoriesProps> = () => {
             scale={cardScaleMemo}
             storyPreview={story}
             templateCategory={category}
-            onChangeSizePreset={(title: SizePresetKeys) => {
+            onChangeSizePreset={(title: SizePresetKeys, isDisableSizeSync: boolean) => {
               setSelectedSizePreset(SIZE_PRESETS[title]);
+              toogleSyncWidgetsSize(isDisableSizeSync);
             }}
             onToggleStory={handleToggleStory(story)}
           />
