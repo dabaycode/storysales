@@ -51,7 +51,7 @@ interface StoryEditorProps {
     height: number;
   };
   onToggleStory?: () => void;
-  onChangeSizePreset(sizePreset: SizePresetKeys): void;
+  onChangeSizePreset(sizePreset: SizePresetKeys, disableSizeSync?: boolean): void;
 }
 
 const PREVIEW_BORDER_RADIUS = 0;
@@ -214,7 +214,12 @@ export const StoryEditor: React.FC<StoryEditorProps> = ({
         onClick={isReadOnly && !isNoSelectable ? onToggleStory : undefined}
       >
         {!isReadOnly && isOnboarding && (
-          <StorySizeToogle size={currentSizePreset} onChange={onChangeSizePreset} />
+          <StorySizeToogle
+            size={currentSizePreset}
+            onChange={(size: SizePresetKeys) => {
+              onChangeSizePreset(size, story.widgets.length === 0);
+            }}
+          />
         )}
 
         <StoryEditorBackground

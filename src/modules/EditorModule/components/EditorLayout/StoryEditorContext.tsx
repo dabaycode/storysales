@@ -1,6 +1,7 @@
 import { GroupPositionType, Story } from '@features';
 import { WidgetObjectType } from '@storysdk/react';
 import React, { createContext, useContext, useReducer } from 'react';
+import { getNewWidgetPositions } from '@utils';
 
 type StoryStateType = Story & {
   saveAll?: boolean;
@@ -75,16 +76,18 @@ const storyEditorReducer = (state: StoryEditorStateType, action: StoryActionType
           ...state.story,
           widgets: state.story?.widgets?.map((widget: WidgetObjectType) => {
             if (widget.id === action.payload.widget.id) {
+              const newPositions = getNewWidgetPositions(
+                action.payload.position,
+                widget.positionByResolutions,
+                action.payload.storyWidth,
+                action.payload.storyHeight,
+                state.story?.layerData.isWidgetsSizeSyncActive
+              );
+
               return {
                 ...widget,
                 ...action.payload.widget,
-                positionByResolutions: {
-                  ...widget.positionByResolutions,
-                  [action.payload.currentSizePreset]: {
-                    ...widget.positionByResolutions?.[action.payload.currentSizePreset],
-                    ...action.payload.widget.position
-                  }
-                }
+                positionByResolutions: newPositions
               };
             }
 
@@ -174,15 +177,17 @@ const storyEditorReducer = (state: StoryEditorStateType, action: StoryActionType
           ...state.story,
           widgets: state.story?.widgets.map((widget: WidgetObjectType) => {
             if (widget.id === action.payload.id) {
+              const newPositions = getNewWidgetPositions(
+                action.payload.position,
+                widget.positionByResolutions,
+                action.payload.storyWidth,
+                action.payload.storyHeight,
+                state.story?.layerData.isWidgetsSizeSyncActive
+              );
+
               return {
                 ...widget,
-                positionByResolutions: {
-                  ...widget.positionByResolutions,
-                  [action.payload.currentSizePreset]: {
-                    ...widget.positionByResolutions?.[action.payload.currentSizePreset],
-                    ...action.payload.position
-                  }
-                }
+                positionByResolutions: newPositions
               };
             }
 
@@ -198,15 +203,17 @@ const storyEditorReducer = (state: StoryEditorStateType, action: StoryActionType
           ...state.story,
           widgets: state.story?.widgets.map((widget: WidgetObjectType) => {
             if (widget.id === action.payload.id) {
+              const newPositions = getNewWidgetPositions(
+                action.payload.position,
+                widget.positionByResolutions,
+                action.payload.storyWidth,
+                action.payload.storyHeight,
+                state.story?.layerData.isWidgetsSizeSyncActive
+              );
+
               return {
                 ...widget,
-                positionByResolutions: {
-                  ...widget.positionByResolutions,
-                  [action.payload.currentSizePreset]: {
-                    ...widget.positionByResolutions?.[action.payload.currentSizePreset],
-                    ...action.payload.position
-                  }
-                }
+                positionByResolutions: newPositions
               };
             }
 
