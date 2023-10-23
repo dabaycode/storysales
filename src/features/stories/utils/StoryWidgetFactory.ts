@@ -1,6 +1,6 @@
 import { nanoid } from 'nanoid';
 import { getWidgetPositionLimits } from '@features/stories/consts';
-import { DEFAULT_WIDGET_PARAMS, REDUCE_INDEX, SIZE_PRESETS } from '@features/consts';
+import { DEFAULT_WIDGET_PARAMS, SIZE_PRESETS } from '@features/consts';
 import { WIDGET_PARAMS } from '@modules/EditorModule/components/EditorLayout/components/EditorSidebar/_components/consts';
 import {
   BackgroundColorType,

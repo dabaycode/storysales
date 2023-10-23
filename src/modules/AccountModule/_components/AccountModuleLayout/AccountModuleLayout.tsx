@@ -5,19 +5,19 @@ import block from 'bem-cn';
 import { useSelector } from 'react-redux';
 import { AppSideNav } from '@modules/DashboardModule/components/AppSideNav/AppSideNav';
 import { useTranslation } from 'react-i18next';
+import { useFetchApps } from '@features';
 import { Header, NavButton } from '@components';
 import { useAuth } from '@hooks';
 import { RootState } from '../../../../store';
 
 const b = block('AccountModuleLayout');
 
-interface Props { }
-
-export const AccountModuleLayout: React.FunctionComponent<Props> = (props) => {
+export const AccountModuleLayout: React.FC = (props) => {
   const { children } = props;
   const app = useSelector((store: RootState) => store.appManager);
 
   useAuth();
+  useFetchApps();
 
   const { t } = useTranslation();
 
