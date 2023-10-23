@@ -1,6 +1,6 @@
 {
   "name": "storysdk",
-  "version": "0.1.0",
+  "version": "0.6.7.3",
   "private": true,
   "scripts": {
     "lint": "eslint --fix --ext .js,.jsx,.tsx,.ts,.png,.svg ./src",
