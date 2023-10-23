@@ -1,4 +1,4 @@
-import React, { useMemo } from 'react';
+import React, { useCallback, useMemo } from 'react';
 import { useParams } from 'react-router-dom';
 import { useSelector } from 'react-redux';
 import {
@@ -161,6 +161,23 @@ export const StoryDesignTools: React.FC = () => {
         }
       });
   };
+
+  const handleChangeSyncDesign = useCallback(
+    (isSynced: boolean) => {
+      storyEditorState?.story &&
+        storyEditorDispatch &&
+        storyEditorDispatch({
+          type: StoryEditorAction.UPDATE_STORY,
+          payload: {
+            layerData: {
+              ...storyEditorState.story.layerData,
+              isWidgetsSizeSyncActive: isSynced
+            }
+          }
+        });
+    },
+    [storyEditorDispatch, storyEditorState?.story]
+  );
 
   const handleRemoveLayersGroup = () => {
     if (type === GroupsType.TEMPLATE && templateId) {
@@ -444,6 +461,20 @@ export const StoryDesignTools: React.FC = () => {
             />
           )}
       </SettingsBox.Group>
+
+      {(currentGroup?.type === GroupsType.ONBOARDING ||
+        (type === GroupsType.TEMPLATE && category === Templates.Category.ONBOARDING)) && (
+          <SettingsBox.Group>
+            <SwitchGroup
+              isChecked={!!selectedStory?.layerData.isWidgetsSizeSyncActive}
+              label={t('editor.syncDesing')}
+              onToggle={() =>
+                handleChangeSyncDesign(!selectedStory?.layerData.isWidgetsSizeSyncActive)
+              }
+            />
+          </SettingsBox.Group>
+        )}
+
       <SettingsBox.Group>
         <SettingsBox.Field>
           <SettingsButton

@@ -15,6 +15,10 @@
     padding: 0;
     background: none;
 
+    * {
+      pointer-events: none;
+    }
+
     &_filled {
       background: map-get($theme-colors, 'black');
       border-radius: 12px;

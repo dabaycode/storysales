@@ -64,16 +64,16 @@ class StoryWidgetFactory {
   ): ClickMeWidgetParamsType => ({
     text: i18n.t('editor.widgets.clickMe'),
     fontFamily: font ?? 'Roboto',
-    fontSize: getScalableValue(21, REDUCE_INDEX),
-    iconSize: getScalableValue(21, REDUCE_INDEX),
+    fontSize: 21,
+    iconSize: 21,
     color: { type: BackgroundColorType.COLOR, value: '#ffffff' },
     fontParams: { style: 'normal', weight: 400 },
     opacity: 100,
     borderOpacity: 100,
     hasIcon: false,
-    borderRadius: getScalableValue(40, REDUCE_INDEX),
+    borderRadius: 40,
     backgroundColor: { type: BackgroundColorType.COLOR, value: '#FD19CC' },
-    borderWidth: getScalableValue(2, REDUCE_INDEX),
+    borderWidth: 2,
     borderColor: { type: BackgroundColorType.COLOR, value: '#ffffff' },
     hasBorder: false,
     url: '',
@@ -81,12 +81,6 @@ class StoryWidgetFactory {
     actionType: 'link',
     icon: {
       name: 'ShareLineIcon'
-    },
-    editor: {
-      fontSize: 21,
-      iconSize: 21,
-      borderWidth: 2,
-      borderRadius: 40
     }
   });
 
@@ -94,13 +88,10 @@ class StoryWidgetFactory {
     fillColor: { type: BackgroundColorType.COLOR, value: '#5E50B5' },
     fillOpacity: 100,
     widgetOpacity: 100,
-    strokeThickness: getScalableValue(3, REDUCE_INDEX),
+    strokeThickness: 3,
     strokeColor: { type: BackgroundColorType.COLOR, value: '#FFFFFF' },
     strokeOpacity: 100,
-    hasBorder: false,
-    editor: {
-      strokeThickness: 3
-    }
+    hasBorder: false
   });
 
   protected [WidgetsTypes.IMAGE] = (): ImageWidgetParamsType => ({
@@ -136,17 +127,13 @@ class StoryWidgetFactory {
 
   protected [WidgetsTypes.RECTANGLE] = (): RectangleWidgetParamsType => ({
     fillColor: { type: BackgroundColorType.COLOR, value: '#5E50B5' },
-    fillBorderRadius: getScalableValue(5, REDUCE_INDEX),
+    fillBorderRadius: 5,
     widgetOpacity: 100,
     fillOpacity: 100,
-    strokeThickness: getScalableValue(3, REDUCE_INDEX),
+    strokeThickness: 3,
     strokeColor: { type: BackgroundColorType.COLOR, value: '#FFFFFF' },
     strokeOpacity: 100,
-    hasBorder: false,
-    editor: {
-      fillBorderRadius: 5,
-      strokeThickness: 3
-    }
+    hasBorder: false
   });
 
   protected [WidgetsTypes.SLIDER] = (): SliderWidgetParamsType => ({
@@ -162,18 +149,14 @@ class StoryWidgetFactory {
   protected [WidgetsTypes.SWIPE_UP] = (font?: string): SwipeUpWidgetParamsType => ({
     text: i18n.t('editor.widgets.swipeUp'),
     fontFamily: font ?? 'Roboto',
-    fontSize: getScalableValue(21, REDUCE_INDEX),
-    iconSize: getScalableValue(21, REDUCE_INDEX),
+    fontSize: 21,
+    iconSize: 21,
     color: { type: BackgroundColorType.COLOR, value: '#000000' },
     opacity: 100,
     fontParams: { style: 'normal', weight: 400 },
     url: '',
     icon: {
       name: 'IconChevronCircleUp'
-    },
-    editor: {
-      fontSize: 21,
-      iconSize: 21
     }
   });
 
@@ -190,7 +173,7 @@ class StoryWidgetFactory {
   protected [WidgetsTypes.TEXT] = (font?: string): TextWidgetParamsType => ({
     text: i18n.t('editor.widgets.yourText'),
     fontFamily: font ?? 'Roboto',
-    fontSize: getScalableValue(21, REDUCE_INDEX),
+    fontSize: 21,
     fontParams: { style: 'normal', weight: 400 },
     align: 'left',
     color: { type: BackgroundColorType.COLOR, value: '#000000' },
@@ -198,10 +181,7 @@ class StoryWidgetFactory {
     opacity: 100,
     widgetOpacity: 100,
     backgroundColor: { type: BackgroundColorType.COLOR, value: '#ffffff' },
-    backgroundOpacity: 100,
-    editor: {
-      fontSize: 21
-    }
+    backgroundOpacity: 100
   });
 
   protected [WidgetsTypes.TIMER] = (): TimerWidgetParamsType => ({
@@ -213,10 +193,7 @@ class StoryWidgetFactory {
   protected [WidgetsTypes.GIPHY] = (): GiphyWidgetParamsType => ({
     gif: 'null',
     widgetOpacity: 100,
-    borderRadius: 0,
-    editor: {
-      borderRadius: 0
-    }
+    borderRadius: 0
   });
 
   protected [WidgetsTypes.QUIZ_ONE_ANSWER] = (): QuizOneAnswerWidgetParamsType => ({
