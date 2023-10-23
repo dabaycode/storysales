@@ -19,7 +19,7 @@
     width: calc(100% - 20px);
     position: absolute;
     display: flex;
-    align-items: flex-end;
+    align-items: center;
     justify-content: space-between;
     background: #000000;
     border-top-left-radius: 35px;
@@ -34,7 +34,14 @@
 
     &_transparent {
       background: transparent;
+      z-index: 1;
     }
+  }
+
+  &__dynamicIslandImage {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
   }
 
   &__backroundMockTopTime {

@@ -110,7 +110,10 @@ export const DashboardStories: React.FC<PropsType> = ({ isLoading, type }) => {
                 isDefaultLayer:
                   stories[story.layerData.layersGroupId].layers[layerId].layerData.isDefaultLayer,
                 positionInGroup:
-                  stories[story.layerData.layersGroupId].layers[layerId].layerData.positionInGroup
+                  stories[story.layerData.layersGroupId].layers[layerId].layerData.positionInGroup,
+                isWidgetsSizeSyncActive:
+                  stories[story.layerData.layersGroupId].layers[layerId].layerData
+                    .isWidgetsSizeSyncActive
               },
               position: lastLayersGroupPosition + 1
             }

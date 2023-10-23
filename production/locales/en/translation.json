@@ -1,0 +1,507 @@
+{
+    "errors": {
+        "somethingWentWrong": "Something went wrong",
+        "invalidEmailOrPassword": "Invalid email or password",
+        "fileSize": "File size must not exceed",
+        "videoDuration": "Video duration must not exceed"
+    },
+    "form": {
+        "required": "Required field",
+        "saveSettings": "Save settings",
+        "save": "Save",
+        "yes": "Yes",
+        "no": "No",
+        "enterTextPlaceholder": "Enter text...",
+        "withoutDate": "Without date",
+        "name": "Name",
+        "email": "Email",
+        "saving": "Saving...",
+        "search": "Search..."
+    },
+    "auth": {
+        "email": "Email",
+        "emailPlaceholder": "Enter your email",
+        "password": "Password",
+        "newPassword": "New password",
+        "newPasswordPlaceholder": "Enter new password",
+        "passwordPlaceholder": "Enter your password",
+        "codeFromEmail": "Code from email",
+        "enterCodeFromEmail": "Enter code from email",
+        "signIn": "Sign In",
+        "signUp": "Sign Up",
+        "updatePassword": "Update Password",
+        "help": "Help",
+        "fullName": "Username",
+        "fullNamePlaceholder": "Enter your username",
+        "accept": "I accept",
+        "privacyPolicy": "Privacy Policy",
+        "privacyPolicyAgreement": "You must accept the privacy policy",
+        "next": "Next",
+        "congratulations": "Congratulations",
+        "returnToFigmaTitle": "Go back to Figma",
+        "confirmEmail": "Confirm your email",
+        "returnToFigma": "Now you can return to Figma and start using plugin",
+        "startUsing": "and start using StorySDK",
+        "resendConfirmation": "You can resend confirmation",
+        "via": "via",
+        "resetPassword": "Reset Password",
+        "createAccountNow": "Create account now",
+        "forgetPassword": "Forget password",
+        "welcomeBack": "Welcome back",
+        "chekEmailText": "Check your email and enter the code",
+        "resentConfirmation": "Resent confirmation"
+    },
+    "nav": {
+        "settings": "Settings",
+        "logout": "Logout"
+    },
+    "dashboard": {
+        "sideMenu": {
+            "stories": "Stories",
+            "templates": "Templates",
+            "analytics": "Analytics",
+            "onboarding": "Onboarding",
+            "settings": "Settings"
+        },
+        "header": {
+            "addNewApp": "Add new app",
+            "addGroup": "Add group", 
+            "addOnboarding": "Add Onboarding",
+            "manageLocalization": "Manage localization",
+            "backToProjects": "Back to projects"
+        },
+        "start": {
+            "addNewApp":"Add new app",
+            "addGroup": "Add group",
+            "addStories": "Add stories"
+        },
+        "modals": {
+            "schedule": {
+                "title": "Setting publication dates",
+                "startDate": "Start date",
+                "endDate": "End date",
+                "desc": "Your story  will be live starting from the Start Date. If you wish to give a due date for your group, you can give an End Date.",
+                "saveBtn": "Schedule a post"
+            },
+            "share": {
+                "title": "Share your story",
+                "publishedTitle": "Story published successfully!",
+                "desc": "Scan QR code to launch your story. You can print and share QR code offline with your customers.",
+                "downloadBtn": "Download QR code",
+                "openStory": "Open story"
+            },
+            "deleteApp": {
+                "title": "Delete",
+                "cancel": "Cancel",
+                "delete": "Delete app"
+            },
+            "deleteGroup": {
+                "title": "Delete",
+                "cancel": "Cancel",
+                "delete": "Delete group"
+            },
+            "deleteTemplate": {
+                "title": "Delete",
+                "cancel": "Cancel",
+                "delete": "Delete template"
+            },
+            "deleteOnboarding": {
+                "title": "Delete",
+                "cancel": "Cancel",
+                "delete": "Delete onboarding"
+            },
+            "addNewApp": {
+                "title": "Add your app",
+                "appName": "App Name",
+                "appNamePlaceholder": "Enter app name",
+                "addBtn": "Add app"
+            },
+            "addNewGroup": {
+                "title": "Add new story group",
+                "groupName": "Group name",
+                "groupNamePlaceholder": "Enter group name",
+                "addBtn": "Add group"
+            },
+            "addNewOnboarding": {
+                "title": "Add new onboarding",
+                "onboardingName": "Onboarding name",
+                "onboardingNamePlaceholder": "Enter onboarding name",
+                "addBtn": "Add onboarding"
+            },
+            "addNewTemplate": {
+                "title": "Add new template",
+                "templateName": "Template name",
+                "templateType": "Template type",
+                "templateNamePlaceholder": "Enter template name",
+                "templateDescription": "Template description",
+                "templateDescriptionPlaceholder": "Enter template description",
+                "addBtn": "Add template"
+            },
+            "addTemplate": {
+                "chooseGroup": "Choose group",
+                "chooseOnboarding": "Choose onboarding",
+                "chooseTemplatesStep": " 1. You choose templates:",
+                "chooseGroupStep": "2. Choose group for templates:",
+                "chooseOnboardingStep": "3. Choose onboarding for templates:",
+                "addTemplates": "Add templates"
+            }
+        },
+        "stories": {
+            "title": "Stories",
+            "noGroupText": "Create a group to create stories.",
+            "emptyText": "No stories. No data.",
+            "openEditor": "Open editor",
+            "publish": "Publish",
+            "remove": "Remove",
+            "delete": "Delete",
+            "removeToDraft": "Remove to draft",
+            "openInEditor": "Open in editor",
+            "draft": "Draft",
+            "published": "Published",
+            "hidden": "Hidden",
+            "expired": "Expired",
+            "add": "Add new story",
+            "blankStory": "Blank story",
+            "uploadImage": "Upload image",
+            "schedule": "Schedule"
+        },
+        "groups": {
+            "identificator": "Identificator",
+            "identificatorDesc": "Use this ID to show group",
+            "title": "Group Settings",
+            "groupName": "Group Name",
+            "displayPeriod": "Display period",
+            "startDate": "Start date",
+            "endDate": "End date",
+            "dateDesc": "Your story will be live starting from the Start Date. If you wish to give a due date for your story, you can give an End Date.",
+            "publishedGroup": "Published group",
+            "shareLink": "Share link (only for published stories)",
+            "qrDesc": "Scan QR code to launch your story. You can print and share QR code offline with your customers.",
+            "deleteGroup": "Delete group",
+            "copyLink": "Copy link",
+            "copied": "Copied"
+        },
+        "onboardings": {
+            "identificator": "Identificator",
+            "identificatorDesc": "Use this ID to show onboarding",
+            "title": "Onboarding Settings",
+            "groupName": "Onboarding Name",
+            "displayPeriod": "Display period",
+            "startDate": "Start date",
+            "endDate": "End date",
+            "dateDesc": "Your onboarding will be live starting from the Start Date. If you wish to give a due date for your group, you can give an End Date.",
+            "hideProgressBar": "Hide progress bar",
+            "prohibitClose": "Prohibit close",
+            "addToStories": "Add to Stories",
+            "deleteGroup": "Delete onboarding"
+        },
+        "templates": {
+            "title": "Templates",
+            "newTitle": "Choose stories for your first app",
+            "chooseAll": "Choose all",
+            "continue": "Continue",
+            "createTemplate": "Create template",
+            "skip": "Skip",
+            "skipStep": "Skip step",
+            "desc": "A series of stories to present your project",
+            "choose": "Choose",
+            "unchoose": "Unchoose"
+        },
+        "apps": {
+            "nav": {
+                "settings": "App Settings",
+                "style": "Style",
+                "localization": "Localization"
+            },
+            "appName": "App name",
+            "appNamePlaceholder": "Application Name",
+            "sdkToken": "SDK token",
+            "sdkTokenDesc": "Use this token to setup SDKs.",
+            "deleteApp": "Delete app",
+            "localizations": {
+                "title": "Localizations",
+                "desc": "Stories and group stories localizations",
+                "add": "Add new locale"
+            },
+            "styles": {
+                "title": "Style for groups",
+                "desc": "The style changes automatically. No app update required.",
+                "previewSettings": "Preview settings",
+                "withoutPhone": "Without Phone",
+                "withPhone": "With Phone",
+                "mockupDesc": "Only for desktop. For mobile we use only style without"
+            },
+            "addFirstApp": "Welcome! Add your first app"
+        },
+        "analytics": {
+            "title": "Analytics",
+            "storyGroup": "Story group",
+            "interactions": "Interactions",
+            "proportion": "Proportion",
+            "actions": "actions",
+            "statistics": "Statistics",
+            "views": "views",
+            "more": "More",
+            "emptyTitle": "Empty",
+            "storiesTitle": "Stories",
+            "logics": "Logics",
+            "quiz": "Quiz",
+            "emptyText": "Add interactive widgets in your story",
+            "resultLayers": "Result Layers",
+            "stories": {
+                "story": "Story",
+                "views": "Views",
+                "action": "Action",
+                "cr": "CR",
+                "time": "Time"
+            },
+            "names": {
+                "answers": "Answers",
+                "button": "Button",
+                "link": "Link",
+                "clicks": "Clicks",
+                "swipes": "Swipes"
+            },
+            "groups": {
+                "title": "Story group",
+                "open": "Open",
+                "views": "Views",
+                "starts": "Starts",
+                "finish": "Finish",
+                "completionRate": "Completion rate",
+                "timeForComplete": "Time for complete",
+                "impression": "Impression",
+                "duration": "Duration",
+                "clicks": "Clicks",
+                "noData": "No groups. No data."
+            },
+            "storyModal": {
+                "title": "Interactions",
+                "reactions": "reactions",
+                "statistics": "Statistics",
+                "show": "show",
+                "navigation": "Navigation",
+                "nextStory": "Next story",
+                "back": "Back",
+                "close": "Close",
+                "averageTime": "Average time"
+            }
+        }
+    },
+    "plans": {
+        "title": "Plans",
+        "switchToAnnual": "Switch to Annual",
+        "switchToMonthly": "Switch to Monthly",
+        "save20": "Save 20% with annual",
+        "desc": "Explore all the features of the platform. The price is for one application. With an annual plan you will receive significant savings.",
+        "month": "month",
+        "indie": "Indie",
+        "indieDesc": "Perfect for small teams or for using stories widget for site or mobile apps",
+        "startup": "Startup",
+        "startupDesc": "Ideal for mobile app developers, includes onboarding support",
+        "business": "Business",
+        "businessDesc": "The tariff includes all available functions. Ideal for large developers",
+        "priceForAnnual": "price for annual payment",
+        "startFreeTrial": "Start free trial",
+        "trialPeriod": "14 day free trial included",
+        "keyFeatures": "Key features",
+        "viewAllFeatures": "View all features",
+        "addons": "Addons",
+        "addonsDesc": "Add new features to expand the capabilities of your tariff plan",
+        "additionalSeat": "Additional seat",
+        "additionalSeatDesc": "Do you want to add team members? Buy extra seats.",
+        "seat": "seat",
+        "activateDesc": "All paid plans will be activated automatically after the purchase. You can cancel at any time. Local taxes may apply.",
+        "processDesc": "Our order process is conducted by our online reseller Paddle.com. Paddle.com is the Merchant of Record for all our orders. Paddle provides all customer service inquiries and handles returns.",
+        "limitsDesc": "*Rate limits per requested domain may apply to protect smaller websites (max 1 request / per second / per unique domain)",
+        "features": {
+            "supportSdk": "Support all SDK",
+            "storiesEditor": "Stories editor", 
+            "basicWidgets": "Basic widgets",
+            "templatesForStories": "Templates for stories", 
+            "basicAnalytics": "Basic analytics",
+            "oneSeat": "One seat",
+            "allFeaturesFromIndie": "All features from Indie",
+            "onboardingEditor": "Onboarding editor",
+            "interactiveWidgets": "Interactive widgets",
+            "allTemplates": "All Templates",
+            "supportLocalizations": "Support localizations",
+            "twoSeats": "Two seats",
+            "allFeaturesFromStartup": "All features from Startup",
+            "fiveSeats": "5 seats",
+            "shopWidgets": "Shop widgets (soon)",
+            "integrationsWithCrm": "Integrations with CRM (soon)",
+            "fullAnalytics": "Full analytics",
+            "videoWidgetsForSite": "Video widgets for site (soon)"
+        }
+    },
+    "editor": {
+        "story": "Story",
+        "stories": "stories",
+        "header": {
+            "back": "Back",
+            "preview": "Preview"
+        },
+        "addAll": "Add all",
+        "design": "Design",
+        "logics": "Logics",
+        "logic": {
+            "showResult": "Show Result",
+            "chooseStory": "Choose story",
+            "score": "Score",
+            "chooseLayers": "Choose layers",
+            "minScore": "Min score",
+            "totalScore": "Total score",
+            "answers": "Answers",
+            "emptyTitle": "Add interactive widget",
+            "emptyText": "It’s empty. Add one of the interactive widgets to customize the quiz logic",
+            "chooseTypeScore": "Choose type score",
+            "numbersType": "Numbers (0,1,2,3...)",
+            "lettersType": "Letters (A,B,C...)",
+            "maxScore": "Max score"
+        },
+        "contextMenu": {
+            "layerUp": "Layer up",
+            "layerDown": "Layer down",
+            "delete": "Delete",
+            "duplicate": "Duplicate"
+        },
+        "dragAndDrop": "Drag and Drop here or",
+        "chooseFile": "Choose File",
+        "small": "Small",
+        "large": "Large",
+        "hideTitle": "Hide title",
+        "markCorrectAnswer": "Mark correct answer",
+        "colors": "Colors",
+        "add": "Add",
+        "themes": "Themes",
+        "storySettings": "Story Settings",
+        "groupSettings": "Group Settings",
+        "duplicate": "Duplicate",
+        "delete": "Delete",
+        "show": "Show story",
+        "openStory": "Open story",
+        "customField": "Custom field",
+        "hide": "Hide story",
+        "storySize": "Story size",
+        "sizePreset": "Size preset",
+        "previewSettings": "Preview settings",
+        "showPhone": "Show phone",
+        "storyPosition": "Story order",
+        "layer": "Layer",
+        "default": "Default",
+        "layers": "Layers",
+        "background": "Background",
+        "storyAfterAnswer": "Select action",
+        "position": "Position",
+        "buttonColor": "Button color",
+        "buttonText": "Button text",
+        "storeLinks": {
+          "title": "Store links",
+          "android": "Android",
+          "ios": "iOS",
+          "web": "Web",
+          "reactNative": "React Native"
+        },
+        "title": "Title",
+        "answers": "Answers",
+        "text": "Text",
+        "titleStyle": "Title style",
+        "answerStyle": "Answer style",
+        "border": "Border",
+        "icon": "Icon",
+        "link": "Link",
+        "linkAndAction": "Link & action",
+        "image": "Image",
+        "fillBackground": "Fill background",
+        "syncDesing": "Sync design",
+        "safeZoneTooltipText": "Safe zone for large size",
+        "clickMePlaceholder": "Click me URL",
+        "swipeUpPlaceholder": "Swipe up URL",
+        "linkPlaceholder": "Enter the link",
+        "selectStoryPlaceholder": "Select story",
+        "customFieldPlaceholder": "Custom field",
+        "opacity": "Opacity",
+        "fill": "Fill",
+        "video": "Video",
+        "emoji": "Emoji",
+        "question": "Question",
+        "finishDate": "Finish date",
+        "searchGiphy": "Search GIPHY",
+        "noCreateStories": "Creating new stories availbale only in default language",
+        "hiddenStory": "This story was hidden for this language",
+        "saveChangesModal": {
+            "question": "Do you want to save your changes?"
+        },
+        "noTemplates": "We have no templates yet",
+        "widgets": {
+            "text": "Fonts",
+            "rectangle": "Rectangle",
+            "ellipse": "Ellipse",
+            "button": "Button",
+            "image": "Image",
+            "video": "Video",
+            "swipeUp": "Swipe up",
+            "howAreYou": "Do you like the app?",
+            "clickMe": "Continue",
+            "talkAbout": "Write your opinion...",
+            "chooseAnswer": "Choose answer",
+            "quizOneAnswer": "Tell us about yourself",
+            "quizMultipleAnswer": "Select your interests:",
+            "quizMultipleAnswerWithImage": "Choose your target",
+            "quizRate": "Rate the app, please",
+            "quizOpenAnswer": "Why did you cancel subscription?",
+            "timer": "Timer",
+            "yourText": "Your text",
+            "answers": {
+                "answer1": "Answer 1",
+                "answer2": "Answer 2"
+            }
+        }
+    },
+    "notification": {
+        "types": {
+            "success": "Succesfully",
+            "error": "Error",
+            "info": "Info",
+            "warn": "Warning",
+            "progressUploading": "File uploading"
+        },
+        "files": {
+            "uploaded": "The file has been uploaded.",
+            "uploadeError": "An error has occurred. The file has not been uploaded."
+        },
+        "apps": {
+            "updated": "The app has been updated.",
+            "updateError": "An error has occurred. The app has not been updated.",
+            "deleted": "The app has been deleted.",
+            "deleteError": "An error has occurred. The app has not been deleted."
+        },
+        "groups": {
+            "updated": "The group has been updated.",
+            "updateError": "An error has occurred. The group has not been updated.",
+            "deleted": "The group has been deleted.",
+            "deleteError": "An error has occurred. The group has not been deleted."
+        },
+        "stories": {
+            "updated": "Stories has been updated.",
+            "removed": "The story has been removed.",
+            "removeError": "An error has occurred. The story has not been deleted.",
+            "published": "The story has been published.",
+            "hidden": "The story has been hidden.",
+            "shown": "The story has been shown.",
+            "drafted": "The story has been removed to drafts.",
+            "archived": "The story has been archived.",
+            "updateError": "An error has occurred. The story has not been updated.",
+            "saved": "Stories has been saved."
+        }
+    },
+    "user": {
+        "accountSettings": "Account settings",
+        "chooseYourLanguage": "Choose your language",
+        "changePassword": "Change Password",
+        "default": "Default",
+        "makeDefault": "Make Default",
+        "delete": "Delete"
+    }
+}

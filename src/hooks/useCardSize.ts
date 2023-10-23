@@ -6,12 +6,14 @@ export const useCardSize = ({
   storyWidth,
   storyHeight,
   containerRef,
-  gap
+  gap,
+  containerPaddingTop
 }: {
   storyWidth?: number;
   storyHeight?: number;
   containerRef: React.MutableRefObject<HTMLElement | null>;
   gap?: number;
+  containerPaddingTop?: number;
 }) => {
   const containerSize = useElementSize(containerRef);
 
@@ -24,12 +26,20 @@ export const useCardSize = ({
     if (!containerSize?.width || !containerSize?.height || !storyWidth || !storyHeight) return;
 
     const currentGap = gap ?? 0;
+    const currentContainerGap = containerPaddingTop ?? 0;
 
     setCardSize({
-      width: (storyWidth * (containerSize.height - currentGap)) / storyHeight,
-      height: containerSize.height - currentGap
+      width: (storyWidth * (containerSize.height - currentContainerGap - currentGap)) / storyHeight,
+      height: containerSize.height - currentContainerGap - currentGap
     });
-  }, [storyWidth, storyHeight, containerSize?.width, containerSize?.height, gap]);
+  }, [
+    storyWidth,
+    storyHeight,
+    containerSize?.width,
+    containerSize?.height,
+    gap,
+    containerPaddingTop
+  ]);
 
   return cardSize;
 };

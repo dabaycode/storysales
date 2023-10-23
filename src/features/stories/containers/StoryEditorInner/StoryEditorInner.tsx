@@ -93,7 +93,8 @@ const StoryEditorInner: React.FC<StoryEditorProps> = ({
         type: StoryEditorAction.UPDATE_STORY_WIDGET,
         payload: {
           widget: payload,
-          currentSizePreset: `${presetWidth}x${presetHeight}`
+          storyWidth: presetWidth,
+          storyHeight: presetHeight
         }
       });
   };
@@ -333,7 +334,8 @@ const StoryEditorInner: React.FC<StoryEditorProps> = ({
         payload: {
           id: widgetId,
           position: payload,
-          currentSizePreset: `${presetWidth}x${presetHeight}`
+          storyWidth: presetWidth,
+          storyHeight: presetHeight
         }
       });
   };
@@ -395,7 +397,8 @@ const StoryEditorInner: React.FC<StoryEditorProps> = ({
               payload: {
                 id: currentWidget.id,
                 position: selectedWidgetPosition,
-                currentSizePreset: `${presetWidth}x${presetHeight}`
+                storyWidth: presetWidth,
+                storyHeight: presetHeight
               }
             });
         });
@@ -444,7 +447,7 @@ const StoryEditorInner: React.FC<StoryEditorProps> = ({
         handleWidgetChange={handleWidgetChange}
         hoveredWidget={hoveredWidget}
         isAltPressed={isAltPressed && !isLayerMoving}
-        // isBorderVisible={isShouldShowBorder && isBorderVisible}
+        isBorderVisible={isShouldShowBorder && isBorderVisible}
         presetHeight={presetHeight}
         presetWidth={presetWidth}
         scale={scale}

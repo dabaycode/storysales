@@ -16,7 +16,7 @@ import {
 } from '@features';
 
 interface StoryGroupToolsProps {
-  currentSizePreset?: SizePreset;
+  currentSizePreset: SizePreset;
 }
 
 export const StoryGroupTools: React.FC<StoryGroupToolsProps> = ({ currentSizePreset }) => {
@@ -36,8 +36,8 @@ export const StoryGroupTools: React.FC<StoryGroupToolsProps> = ({ currentSizePre
         align: params.horizontal,
         container: groupPosition,
         widgets,
-        storyWidth: currentSizePreset?.width ?? STORY_WIDTH,
-        storyHeight: currentSizePreset?.height ?? STORY_HEIGHT
+        storyWidth: currentSizePreset.width,
+        storyHeight: currentSizePreset.height
       });
 
       newWidgets.forEach((widget) => {
@@ -46,9 +46,8 @@ export const StoryGroupTools: React.FC<StoryGroupToolsProps> = ({ currentSizePre
             type: StoryEditorAction.UPDATE_STORY_WIDGET,
             payload: {
               widget,
-              currentSizePreset: currentSizePreset
-                ? `${currentSizePreset.width}x${currentSizePreset.height}`
-                : undefined
+              storyWidth: currentSizePreset.width,
+              storyHeight: currentSizePreset.height
             }
           });
       });
@@ -63,8 +62,8 @@ export const StoryGroupTools: React.FC<StoryGroupToolsProps> = ({ currentSizePre
         align: params.vertical,
         container: groupPosition,
         widgets,
-        storyWidth: currentSizePreset?.width ?? STORY_WIDTH,
-        storyHeight: currentSizePreset?.height ?? STORY_HEIGHT
+        storyWidth: currentSizePreset.width,
+        storyHeight: currentSizePreset.height
       });
 
       newWidgets.forEach((widget) => {

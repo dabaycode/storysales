@@ -25,6 +25,7 @@ export const getInitStoryParams = (
       letter: 'A',
       points: 0
     },
-    isDefaultLayer: true
+    isDefaultLayer: true,
+    isWidgetsSizeSyncActive: true
   }
 });

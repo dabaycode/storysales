@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useCallback, useMemo } from 'react';
 import { useParams } from 'react-router-dom';
 import { useSelector } from 'react-redux';
 import {
@@ -6,8 +6,6 @@ import {
   fetchCreateTemplateStory,
   fetchRemoveTemplateLayersGroup,
   fetchRemoveTemplateStory,
-  fetchUpdateOnboarding,
-  fetchUpdateTemplate,
   fetchUpdateTemplateLayersGroupStatus,
   GroupsType,
   SettingsOpenLayerSelect,
@@ -92,29 +90,15 @@ export const StoryDesignTools: React.FC = () => {
     app.currentLocale && selectedStory?.storyData[app.currentLocale].status === StoryStatus.ACTIVE;
 
   const currentGroup = useGetCurrentGroup(type, templateId ?? groupId, !!templateId);
-
-  const [selectedSizePreset, setSelectedSizePreset] = useState<SizePresetKeys>(
-    currentGroup.settings?.sizePreset ?? SizePresetKeys.AndroidSmall
+  const currentSizePreset = useMemo(
+    () => currentGroup.settings?.sizePreset ?? SizePresetKeys.IphoneSmall,
+    [currentGroup.settings?.sizePreset]
   );
 
   const positionsValues = getActiveStoriesFlattenedArr(stories).map((_, index) => ({
     value: index + 1,
     title: `#${index + 1}`
   }));
-
-  const sizePresetsValues = useMemo(() => {
-    const result = [];
-
-    for (const key in SIZE_PRESETS) {
-      if (Object.prototype.hasOwnProperty.call(SIZE_PRESETS, key)) {
-        result.push({
-          value: key,
-          title: SIZE_PRESETS[key].title
-        });
-      }
-    }
-    return result;
-  }, []);
 
   let lastLayersGroupPosition = 0;
 
@@ -178,6 +162,23 @@ export const StoryDesignTools: React.FC = () => {
       });
   };
 
+  const handleChangeSyncDesign = useCallback(
+    (isSynced: boolean) => {
+      storyEditorState?.story &&
+        storyEditorDispatch &&
+        storyEditorDispatch({
+          type: StoryEditorAction.UPDATE_STORY,
+          payload: {
+            layerData: {
+              ...storyEditorState.story.layerData,
+              isWidgetsSizeSyncActive: isSynced
+            }
+          }
+        });
+    },
+    [storyEditorDispatch, storyEditorState?.story]
+  );
+
   const handleRemoveLayersGroup = () => {
     if (type === GroupsType.TEMPLATE && templateId) {
       dispatch(
@@ -227,7 +228,9 @@ export const StoryDesignTools: React.FC = () => {
                   isDefaultLayer:
                     stories[selectedLayersGroupId].layers[layerId].layerData.isDefaultLayer,
                   positionInGroup:
-                    stories[selectedLayersGroupId].layers[layerId].layerData.positionInGroup
+                    stories[selectedLayersGroupId].layers[layerId].layerData.positionInGroup,
+                  isWidgetsSizeSyncActive:
+                    stories[selectedLayersGroupId].layers[layerId].layerData.isWidgetsSizeSyncActive
                 },
                 position: lastLayersGroupPosition + 1
               }
@@ -249,7 +252,9 @@ export const StoryDesignTools: React.FC = () => {
                   isDefaultLayer:
                     stories[selectedLayersGroupId].layers[layerId].layerData.isDefaultLayer,
                   positionInGroup:
-                    stories[selectedLayersGroupId].layers[layerId].layerData.positionInGroup
+                    stories[selectedLayersGroupId].layers[layerId].layerData.positionInGroup,
+                  isWidgetsSizeSyncActive:
+                    stories[selectedLayersGroupId].layers[layerId].layerData.isWidgetsSizeSyncActive
                 },
                 position: lastLayersGroupPosition + 1
               }
@@ -336,7 +341,8 @@ export const StoryDesignTools: React.FC = () => {
               ...stories[selectedLayersGroupId].layers[selectedStoryId].layerData,
               positionInGroup: lastLayerInGroupPosition + 1,
               isActiveLayerInEditor: true,
-              isDefaultLayer: false
+              isDefaultLayer: false,
+              isWidgetsSizeSyncActive: true
             })
           })
         );
@@ -349,7 +355,8 @@ export const StoryDesignTools: React.FC = () => {
               ...stories[selectedLayersGroupId].layers[selectedStoryId].layerData,
               positionInGroup: lastLayerInGroupPosition + 1,
               isActiveLayerInEditor: true,
-              isDefaultLayer: false
+              isDefaultLayer: false,
+              isWidgetsSizeSyncActive: true
             })
           })
         );
@@ -395,45 +402,6 @@ export const StoryDesignTools: React.FC = () => {
     dispatch(currentStoriesSlice.actions.setScheduleLayersGroupId(selectedLayersGroupId));
   };
 
-  useEffect(() => {
-    if (currentGroup && currentGroup.settings?.sizePreset !== selectedSizePreset) {
-      if (type === GroupsType.TEMPLATE) {
-        const templateParams = {
-          templateId,
-          active: currentGroup.active,
-          title: currentGroup.title,
-          description: currentGroup.description,
-          type: currentGroup.type,
-          category: currentGroup.category,
-          noNotification: true,
-          settings: {
-            ...currentGroup.settings,
-            sizePreset: selectedSizePreset
-          }
-        };
-
-        dispatch(fetchUpdateTemplate(templateParams));
-      } else if (type === GroupsType.ONBOARDING) {
-        const params = {
-          appId,
-          groupId,
-          active: currentGroup.active,
-          title: currentGroup.title,
-          description: currentGroup.description,
-          startTime: currentGroup.startDate,
-          endTime: currentGroup.endDate,
-          noNotification: true,
-          settings: {
-            ...currentGroup.settings,
-            sizePreset: selectedSizePreset
-          }
-        };
-
-        dispatch(fetchUpdateOnboarding(params));
-      }
-    }
-  }, [type, selectedSizePreset, currentGroup, appId, groupId, templateId, dispatch]);
-
   return (
     <SettingsBox withToggle>
       <SettingsBox.Title>{t('editor.storySettings')}</SettingsBox.Title>
@@ -444,28 +412,16 @@ export const StoryDesignTools: React.FC = () => {
             postfix="px"
             prefix="W"
             type="number"
-            value={selectedSizePreset ? SIZE_PRESETS[selectedSizePreset].width : 0}
+            value={SIZE_PRESETS[currentSizePreset].width}
           />
           <SettingsInput
             disabled
             postfix="px"
             prefix="H"
             type="number"
-            value={selectedSizePreset ? SIZE_PRESETS[selectedSizePreset].height : 0}
+            value={SIZE_PRESETS[currentSizePreset].height}
           />
         </ControlGroup>
-        {(currentGroup?.type === GroupsType.ONBOARDING ||
-          (type === GroupsType.TEMPLATE && category === Templates.Category.ONBOARDING)) && (
-            <ControlGroup paddingRight={17}>
-              <SettingsSelect
-                options={sizePresetsValues}
-                value={selectedSizePreset}
-                onChange={(value) => {
-                  setSelectedSizePreset(value);
-                }}
-              />
-            </ControlGroup>
-          )}
       </SettingsBox.Group>
       <SettingsBox.Group title={t('editor.layers')} onAction={handleAddLayer}>
         <SettingsOpenLayerSelect
@@ -496,16 +452,29 @@ export const StoryDesignTools: React.FC = () => {
           value={selectedStory?.background ?? COLOR_DEFAULT}
           onChange={handleChangeBackground}
         />
-        {/* <SwitchGroup
-          isChecked={!!selectedStory?.background.isFilled}
-          isDisabled={
-            currentGroup?.type === GroupsType.ONBOARDING ||
-            (type === GroupsType.TEMPLATE && category === Templates.Category.ONBOARDING)
-          }
-          label={t('editor.fillBackground')}
-          onToggle={() => handleChangeBackgroundFilled(!selectedStory?.background.isFilled)}
-        /> */}
+        {(currentGroup?.type === GroupsType.GROUP ||
+          (type === GroupsType.TEMPLATE && category === Templates.Category.STORIES)) && (
+            <SwitchGroup
+              isChecked={!!selectedStory?.background.isFilled}
+              label={t('editor.fillBackground')}
+              onToggle={() => handleChangeBackgroundFilled(!selectedStory?.background.isFilled)}
+            />
+          )}
       </SettingsBox.Group>
+
+      {(currentGroup?.type === GroupsType.ONBOARDING ||
+        (type === GroupsType.TEMPLATE && category === Templates.Category.ONBOARDING)) && (
+          <SettingsBox.Group>
+            <SwitchGroup
+              isChecked={!!selectedStory?.layerData.isWidgetsSizeSyncActive}
+              label={t('editor.syncDesing')}
+              onToggle={() =>
+                handleChangeSyncDesign(!selectedStory?.layerData.isWidgetsSizeSyncActive)
+              }
+            />
+          </SettingsBox.Group>
+        )}
+
       <SettingsBox.Group>
         <SettingsBox.Field>
           <SettingsButton

@@ -414,6 +414,7 @@
         "linkAndAction": "Link & action",
         "image": "Image",
         "fillBackground": "Fill background",
+        "syncDesing": "Sync design",
         "safeZoneTooltipText": "Safe zone for large size",
         "clickMePlaceholder": "Click me URL",
         "swipeUpPlaceholder": "Swipe up URL",

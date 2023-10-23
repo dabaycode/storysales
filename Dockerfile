@@ -1,4 +1,4 @@
-FROM node:14.15.4-alpine as build-stage
+FROM node:16.19.1-alpine as build-stage
 WORKDIR /app
 COPY package*.json /app/
 RUN npm install

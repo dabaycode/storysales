@@ -387,9 +387,8 @@ export const SettingsFactory: React.FC = memo(() => {
         payload: {
           id: selectedStoryWidget.id,
           position: params,
-          currentSizePreset: currentSizePreset
-            ? `${currentSizePreset.width}x${currentSizePreset.height}`
-            : undefined,
+          storyWidth: currentSizePreset.width,
+          storyHeight: currentSizePreset.height,
           stopSaveImage
         }
       });
