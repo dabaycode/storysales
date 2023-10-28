@@ -5,7 +5,7 @@ export const WIDGET_PARAMS = {
     width: 300,
     height: 9,
     x: 30,
-    y: 30
+    y: 100
   },
   [WidgetsTypes.SWIPE_UP]: {
     width: 100,
@@ -27,7 +27,7 @@ export const WIDGET_PARAMS = {
     width: 300,
     height: 64,
     x: 30,
-    y: 30
+    y: 100
   },
   [WidgetsTypes.TALK_ABOUT]: {
     width: 196,
@@ -49,43 +49,43 @@ export const WIDGET_PARAMS = {
     width: 300,
     height: 183,
     x: 30,
-    y: 30
+    y: 100
   },
   [WidgetsTypes.IMAGE]: {
     width: 300,
     height: 300,
     x: 30,
-    y: 30
+    y: 100
   },
   [WidgetsTypes.VIDEO]: {
     width: 300,
     height: 300,
     x: 30,
-    y: 30
+    y: 100
   },
   [WidgetsTypes.QUIZ_MULTIPLE_ANSWERS]: {
     width: 300,
     height: 27,
     x: 30,
-    y: 30
+    y: 100
   },
   [WidgetsTypes.QUIZ_MULTIPLE_ANSWER_WITH_IMAGE]: {
     width: 300,
     height: 27,
     x: 30,
-    y: 30
+    y: 100
   },
   [WidgetsTypes.QUIZ_OPEN_ANSWER]: {
     width: 300,
     height: 27,
     x: 30,
-    y: 30
+    y: 100
   },
   [WidgetsTypes.QUIZ_RATE]: {
     width: 300,
     height: 27,
     x: 30,
-    y: 30
+    y: 100
   }
 };
 
