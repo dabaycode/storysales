@@ -10,12 +10,12 @@ const tabsItems: TabType[] = [
     id: 'AccountSettingsTab',
     title: 'Account settings',
     component: AccountSettingsTab
+  },
+  {
+    id: 'PlansTab',
+    title: 'Plans',
+    component: PlansTab
   }
-  // {
-  //   id: 'PlansTab',
-  //   title: 'Plans',
-  //   component: PlansTab
-  // }
 ];
 
 const b = block('AccountSettingsRoute');

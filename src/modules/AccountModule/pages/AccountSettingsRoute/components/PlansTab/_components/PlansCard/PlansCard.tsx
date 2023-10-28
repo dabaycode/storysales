@@ -27,13 +27,19 @@ export const PlansCard: FC<PlansCardProps> = ({ title, desc, showMode, prices, f
       <div className={b('desc')}>{desc}</div>
       <div className={b('prices')}>
         <div className={b('price')}>
-          <div className={b('priceValue')}>{prices[showMode]}$</div>/
-          <div className={b('priceType')}>{showMode}</div>
+          <div className={b('priceValue')}>
+            {prices[showMode]}$ / {t('plans.month')}
+          </div>
+          {showMode === 'yearly' && <p className={b('priceDesc')}>{t('plans.priceForAnnual')}</p>}
         </div>
-        {showMode === 'yearly' && <p className={b('priceDesc')}>{t('plans.priceForAnnual')}</p>}
       </div>
-      <div className={b('button')}>
-        <FreshButton size="md" text={t('plans.startFreeTrial')} type="submit" />
+      <div className={b('buttonContainer')}>
+        <FreshButton
+          className={b('button').toString()}
+          size="md"
+          text={t('plans.startFreeTrial')}
+          type="submit"
+        />
         <p className={b('buttonDesc')}>{t('plans.trialPeriod')}</p>
       </div>
 

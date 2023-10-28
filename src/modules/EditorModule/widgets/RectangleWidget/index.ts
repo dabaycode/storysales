@@ -1,1 +1,1 @@
-export * from './ReactangleWidgetSettings';
+export * from './RectangleWidgetSettings';

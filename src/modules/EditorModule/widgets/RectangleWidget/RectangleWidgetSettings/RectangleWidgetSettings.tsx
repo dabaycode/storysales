@@ -1,12 +1,7 @@
 import React, { useMemo } from 'react';
 import { SettingsBox, ColorPicker, DropIcon, ThicknessIcon } from '@modules';
 import { useAppDispatch } from '@store';
-import {
-  fetchUpdateTemplateStoryWidgetBackground,
-  getScalableValue,
-  GroupsType,
-  REDUCE_INDEX
-} from '@features';
+import { fetchUpdateTemplateStoryWidgetBackground, GroupsType } from '@features';
 import {
   ControlGroup,
   SettingAlignOnChangeType,
@@ -43,7 +38,7 @@ type Props = {
   onChangeAlign(alignParams: SettingAlignOnChangeType): void;
 };
 
-export const ReactangleWidgetSettings: React.FC<Props> = (props) => {
+export const RectangleWidgetSettings: React.FC<Props> = (props) => {
   const {
     id,
     params,

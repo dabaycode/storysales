@@ -12,7 +12,7 @@ import {
   QuizMultipleAnswerWithImageWidgetSettings,
   QuizOneAnswerWidgetSettings,
   QuizRateWidgetSettings,
-  ReactangleWidgetSettings,
+  RectangleWidgetSettings,
   SettingsBox,
   SliderWidgetSettings,
   SwipeUpWidgetSettings,
@@ -63,7 +63,7 @@ const renderWidget = (
   switch (type) {
     case WidgetsTypes.RECTANGLE:
       return (
-        <ReactangleWidgetSettings
+        <RectangleWidgetSettings
           id={id}
           keepRatio={keepRatio}
           params={params}

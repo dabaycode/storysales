@@ -19,6 +19,10 @@
       pointer-events: none;
     }
 
+    .ImageLoaderWrapper {
+      pointer-events: all;
+    }
+
     &_filled {
       background: map-get($theme-colors, 'black');
       border-radius: 12px;

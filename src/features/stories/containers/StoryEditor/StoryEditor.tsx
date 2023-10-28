@@ -4,11 +4,12 @@ import { ErrorBoundary } from 'react-error-boundary';
 import { StoryHiddenMessage, StoryRenderingFallback } from '@features/stories/components';
 import { checkWidgetChanged, GroupsType, SizePresetKeys, Story, Templates } from '@features';
 import { StoryEditorAction, useStoryEditor, useStoryEditorDispatch } from '@modules';
-import { useAppDispatch } from '@store';
+import { RootState, useAppDispatch } from '@store';
 import _ from 'lodash';
-import { useCurrentStoriesSlice } from '@features/stories/hooks';
+import { useCurrentStoriesSlice, useCurrentStoriesType } from '@features/stories/hooks';
 import { useParams } from 'react-router-dom';
 import { WidgetsToImage } from '@features/stories/consts';
+import { useSelector } from 'react-redux';
 import { useDebounce } from '@hooks';
 import largeIphoneMockup from '@images/iphone-15-mockup.svg';
 import smallIphoneMockup from '@images/iphone-se-mockup.svg';
@@ -87,6 +88,11 @@ export const StoryEditor: React.FC<StoryEditorProps> = ({
     type: GroupsType;
   }>();
   const currentStoriesSlice = useCurrentStoriesSlice(type);
+  const currentStoriesType = useCurrentStoriesType(type ?? GroupsType.GROUP);
+
+  const isPickerOpen = useSelector(
+    (store: RootState) => store[currentStoriesType].editor.isPickerOpen
+  );
 
   const dispatch = useAppDispatch();
 
@@ -284,15 +290,20 @@ export const StoryEditor: React.FC<StoryEditorProps> = ({
         </div>
       </div>
 
-      {!isAltPressed && !isHidden && !isLayerMoving && !isReadOnly && storyEditorRef.current && (
-        <StoryEditorSelect
-          container={storyEditorRef.current}
-          scale={scale}
-          selectable=".StoryObjectComponent"
-          selectedStory={story}
-          onChange={handleSelectChange}
-        />
-      )}
+      {!isAltPressed &&
+        !isHidden &&
+        !isLayerMoving &&
+        !isReadOnly &&
+        !isPickerOpen &&
+        storyEditorRef.current && (
+          <StoryEditorSelect
+            container={storyEditorRef.current}
+            scale={scale}
+            selectable=".StoryObjectComponent"
+            selectedStory={story}
+            onChange={handleSelectChange}
+          />
+        )}
     </>
   );
 };
