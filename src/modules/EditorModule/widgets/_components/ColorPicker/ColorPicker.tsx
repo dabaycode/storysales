@@ -135,7 +135,7 @@ export const ColorPicker = ({ onChange, value, availableTypes, light, className 
   }, [value]);
 
   return (
-    <div className={`${b().toString()} ${className}`}>
+    <div className={`${b().toString()} ${className ?? ''}`}>
       <button className={b('button', { light })} onClick={handleToggle}>
         {value.type !== MediaType.VIDEO && (
           <span
@@ -155,7 +155,9 @@ export const ColorPicker = ({ onChange, value, availableTypes, light, className 
                 current: currentTab === BackgroundColorType.COLOR,
                 type: BackgroundColorType.COLOR
               })}
-              onClick={() => setTab(BackgroundColorType.COLOR)}
+              onClick={() => {
+                setTab(BackgroundColorType.COLOR);
+              }}
             >
               .
             </button>

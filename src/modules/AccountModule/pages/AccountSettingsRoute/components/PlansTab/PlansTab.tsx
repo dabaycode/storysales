@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import block from 'bem-cn';
 import { useTranslation } from 'react-i18next';
 import { FreshButton } from '@components/_fresh';
@@ -12,13 +12,15 @@ const s = block('GroupSettingsTab');
 export const PlansTab: React.FC = () => {
   const { t } = useTranslation();
 
+  const [showMode, setShowMode] = useState<'monthly' | 'yearly'>('yearly');
+
   const plans = [
     {
       title: t('plans.indie'),
       desc: t('plans.indieDesc'),
       prices: {
-        monthly: 49,
-        yearly: 58
+        monthly: 58,
+        yearly: 49
       },
       features: [
         t('plans.features.supportSdk'),
@@ -70,16 +72,23 @@ export const PlansTab: React.FC = () => {
         <FreshButton
           leftIcon={<IconSwitch />}
           size="md"
-          text={t('plans.switchToMonthly')}
+          text={showMode === 'monthly' ? t('plans.switchToAnnual') : t('plans.switchToMonthly')}
           type="submit"
+          onClick={() => setShowMode(showMode === 'monthly' ? 'yearly' : 'monthly')}
         />
-        <p className={b('headerDesc')}>{t('plans.save20')}</p>
+        {showMode === 'monthly' && <p className={b('headerDesc')}>{t('plans.save20')}</p>}
       </div>
       <div className={b('desc')}>{t('plans.desc')}</div>
       <div className={b('cards')}>
         {plans.map((plan, index) => (
-          <PlansCard key={`plan-${index}`} {...plan} showMode="monthly" />
+          <PlansCard key={`plan-${index}`} {...plan} showMode={showMode} />
         ))}
+      </div>
+
+      <div className={b('plansDesc')}>
+        <p className={b('plansDescText')}>{t('plans.activateDesc')}</p>
+        <p className={b('plansDescText')}>{t('plans.processDesc')}</p>
+        <p className={b('plansDescText')}>{t('plans.limitsDesc')}</p>
       </div>
     </div>
   );

@@ -27,19 +27,21 @@ export const ControlGroup: React.FC<Props> = (props) => {
       }}
     >
       <div className={b('items', { sub })}>{children}</div>
-      {isLocked && (
-        <>
-          {isLocked ? (
-            <button className={b('lockBtn')} disabled={!onLockChange} onClick={handleLockChange}>
-              <Icon className={b('lockIcon').toString()} name="lock" />
-            </button>
-          ) : (
-            <button className={b('lockBtn')} disabled={!onLockChange} onClick={handleLockChange}>
-              <Icon className={b('lockIcon').toString()} name="unlock" />
-            </button>
-          )}
-        </>
-      )}
+      <>
+        {!isLocked && onLockChange ? (
+          <button className={b('lockBtn')} disabled={!onLockChange} onClick={handleLockChange}>
+            <Icon className={b('lockIcon').toString()} name="unlock" />
+          </button>
+        ) : (
+          <>
+            {isLocked && (
+              <button className={b('lockBtn')} disabled={!onLockChange} onClick={handleLockChange}>
+                <Icon className={b('lockIcon').toString()} name="lock" />
+              </button>
+            )}
+          </>
+        )}
+      </>
     </div>
   );
 };

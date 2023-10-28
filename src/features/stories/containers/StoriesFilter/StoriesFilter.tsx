@@ -19,6 +19,8 @@ export const StoriesFilter: React.FC<StoriesFilterProps> = ({ className, type })
 
   const { t } = useTranslation();
 
+  const [isCalculating, setIsCalculating] = useState(true);
+
   const [counts, setCounts] = useState({
     draft: 0,
     active: 0,
@@ -43,8 +45,15 @@ export const StoriesFilter: React.FC<StoriesFilterProps> = ({ className, type })
         }
       });
       setCounts(currentCount);
+      setIsCalculating(false);
     }
   }, [app.currentLocale, stories.status, stories.stories]);
+
+  useEffect(() => {
+    if (!isCalculating && counts.active) {
+      dispatch(storiesSlice.actions.setFilter(StoryStatus.ACTIVE));
+    }
+  }, [isCalculating]);
 
   const handleSetStatus = (status: StoryStatus) => {
     dispatch(storiesSlice.actions.setFilter(status));

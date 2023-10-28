@@ -7,7 +7,7 @@ export const getWidgetPositionLimits = (type: WidgetsTypes): WidgetPositionLimit
     case WidgetsTypes.CHOOSE_ANSWER: {
       return {
         minWidth: getScalableValue(196),
-        maxWidth: getScalableValue(370),
+        maxWidth: getScalableValue(360),
         minHeight: getScalableValue(100),
         isAutoHeight: true,
         isResizableX: true,
@@ -43,7 +43,7 @@ export const getWidgetPositionLimits = (type: WidgetsTypes): WidgetPositionLimit
     case WidgetsTypes.QUESTION: {
       return {
         minWidth: getScalableValue(196),
-        maxWidth: getScalableValue(370),
+        maxWidth: getScalableValue(360),
         minHeight: getScalableValue(90),
         maxHeight: getScalableValue(169),
         ratioIndex: 2.18,
@@ -64,7 +64,7 @@ export const getWidgetPositionLimits = (type: WidgetsTypes): WidgetPositionLimit
     case WidgetsTypes.SLIDER: {
       return {
         minWidth: getScalableValue(196),
-        maxWidth: getScalableValue(370),
+        maxWidth: getScalableValue(360),
         minHeight: getScalableValue(100),
         isResizableX: true,
         isResizableY: false,
@@ -97,7 +97,7 @@ export const getWidgetPositionLimits = (type: WidgetsTypes): WidgetPositionLimit
     case WidgetsTypes.SWIPE_UP: {
       return {
         minWidth: getScalableValue(100),
-        maxWidth: getScalableValue(370),
+        maxWidth: getScalableValue(360),
         isResizableX: true,
         isResizableY: true,
         isAutoHeight: true,
@@ -108,7 +108,7 @@ export const getWidgetPositionLimits = (type: WidgetsTypes): WidgetPositionLimit
     case WidgetsTypes.TALK_ABOUT: {
       return {
         minWidth: getScalableValue(196),
-        maxWidth: getScalableValue(370),
+        maxWidth: getScalableValue(360),
         minHeight: getScalableValue(127),
         maxHeight: getScalableValue(240),
         ratioIndex: 1.54,
@@ -131,7 +131,7 @@ export const getWidgetPositionLimits = (type: WidgetsTypes): WidgetPositionLimit
         minWidth: getScalableValue(196),
         minHeight: getScalableValue(100),
         maxHeight: getScalableValue(189),
-        maxWidth: getScalableValue(370),
+        maxWidth: getScalableValue(360),
         keepRatio: true,
         ratioIndex: 1.96,
         isAutoHeight: true,
@@ -152,7 +152,7 @@ export const getWidgetPositionLimits = (type: WidgetsTypes): WidgetPositionLimit
     case WidgetsTypes.QUIZ_ONE_ANSWER: {
       return {
         minWidth: getScalableValue(196),
-        maxWidth: getScalableValue(370),
+        maxWidth: getScalableValue(360),
         minHeight: getScalableValue(100),
         isAutoHeight: true,
         isResizableX: true,
@@ -163,7 +163,7 @@ export const getWidgetPositionLimits = (type: WidgetsTypes): WidgetPositionLimit
     case WidgetsTypes.QUIZ_MULTIPLE_ANSWERS: {
       return {
         minWidth: getScalableValue(196),
-        maxWidth: getScalableValue(370),
+        maxWidth: getScalableValue(360),
         minHeight: getScalableValue(100),
         isAutoHeight: true,
         isResizableX: true,
@@ -174,7 +174,7 @@ export const getWidgetPositionLimits = (type: WidgetsTypes): WidgetPositionLimit
     case WidgetsTypes.QUIZ_MULTIPLE_ANSWER_WITH_IMAGE: {
       return {
         minWidth: getScalableValue(196),
-        maxWidth: getScalableValue(370),
+        maxWidth: getScalableValue(360),
         minHeight: getScalableValue(100),
         isAutoHeight: true,
         isResizableX: true,
@@ -185,7 +185,7 @@ export const getWidgetPositionLimits = (type: WidgetsTypes): WidgetPositionLimit
     case WidgetsTypes.QUIZ_RATE: {
       return {
         minWidth: getScalableValue(196),
-        maxWidth: getScalableValue(370),
+        maxWidth: getScalableValue(360),
         minHeight: getScalableValue(100),
         isAutoHeight: true,
         isResizableX: true,
@@ -196,7 +196,7 @@ export const getWidgetPositionLimits = (type: WidgetsTypes): WidgetPositionLimit
     case WidgetsTypes.QUIZ_OPEN_ANSWER: {
       return {
         minWidth: getScalableValue(196),
-        maxWidth: getScalableValue(370),
+        maxWidth: getScalableValue(360),
         minHeight: getScalableValue(100),
         isAutoHeight: true,
         isResizableX: true,

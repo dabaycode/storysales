@@ -77,7 +77,7 @@ const storyEditorReducer = (state: StoryEditorStateType, action: StoryActionType
           widgets: state.story?.widgets?.map((widget: WidgetObjectType) => {
             if (widget.id === action.payload.widget.id) {
               const newPositions = getNewWidgetPositions(
-                action.payload.position,
+                action.payload.widget.position,
                 widget.positionByResolutions,
                 action.payload.storyWidth,
                 action.payload.storyHeight,
@@ -87,6 +87,7 @@ const storyEditorReducer = (state: StoryEditorStateType, action: StoryActionType
               return {
                 ...widget,
                 ...action.payload.widget,
+                position: undefined,
                 positionByResolutions: newPositions
               };
             }
