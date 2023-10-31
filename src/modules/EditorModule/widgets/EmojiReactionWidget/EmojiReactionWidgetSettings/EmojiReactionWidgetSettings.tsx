@@ -137,6 +137,7 @@ export const EmojiReactionWidgetSettings: React.FunctionComponent<Props> = (prop
               onChange={handleChangePosition('width')}
             />
             <SettingsInput
+              disabled={position.isHeightLocked}
               max={positionLimits.maxHeight}
               min={positionLimits.minHeight}
               postfix="px"

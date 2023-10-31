@@ -172,7 +172,10 @@ export const ClickMeWidgetSettings = React.memo((props: ClickMeWidgetSettingsPro
           </ControlGroup>
         </SettingsBox.Field>
         <SettingsBox.Field>
-          <ControlGroup isLocked={keepRatio} onLockChange={onChangeKeepRatio}>
+          <ControlGroup
+            isLocked={position.isHeightLocked}
+            onLockChange={handleChangePosition('isHeightLocked')}
+          >
             <SettingsInput
               max={positionLimits.maxWidth}
               min={positionLimits.minWidth}
@@ -183,6 +186,7 @@ export const ClickMeWidgetSettings = React.memo((props: ClickMeWidgetSettingsPro
               onChange={handleChangePosition('width')}
             />
             <SettingsInput
+              disabled={position.isHeightLocked}
               min={positionLimits.minHeight}
               postfix="px"
               prefix="H"

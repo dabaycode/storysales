@@ -135,7 +135,7 @@ export const QuestionWidgetSettings = memo(
             </ControlGroup>
           </SettingsBox.Field>
           <SettingsBox.Field>
-            <ControlGroup isLocked>
+            <ControlGroup isLocked={position.isHeightLocked}>
               <SettingsInput
                 max={positionLimits.maxWidth}
                 min={positionLimits.minWidth}
@@ -146,7 +146,7 @@ export const QuestionWidgetSettings = memo(
                 onChange={handleChangePosition('width')}
               />
               <SettingsInput
-                disabled
+                disabled={position.isHeightLocked}
                 postfix="px"
                 prefix="H"
                 type="number"

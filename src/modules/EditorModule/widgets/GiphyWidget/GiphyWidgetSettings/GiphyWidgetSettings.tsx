@@ -86,7 +86,10 @@ export const GiphyWidgetSettings: React.FC<GiphyWidgetSettingsProps> = (props) =
           </ControlGroup>
         </SettingsBox.Field>
         <SettingsBox.Field>
-          <ControlGroup isLocked={keepRatio} onLockChange={onChangeKeepRatio}>
+          <ControlGroup
+            isLocked={position.isHeightLocked}
+            onLockChange={handleChangePosition('isHeightLocked')}
+          >
             <SettingsInput
               min={positionLimits.minWidth}
               postfix="px"
@@ -96,6 +99,7 @@ export const GiphyWidgetSettings: React.FC<GiphyWidgetSettingsProps> = (props) =
               onChange={handleChangePosition('width')}
             />
             <SettingsInput
+              disabled={position.isHeightLocked}
               min={positionLimits.minHeight}
               postfix="px"
               prefix="H"

@@ -118,7 +118,7 @@ export const ImageWidgetSettings: React.FC<ImageWidgetProps> = (props) => {
           </ControlGroup>
         </SettingsBox.Field>
         <SettingsBox.Field>
-          <ControlGroup isLocked>
+          <ControlGroup isLocked={position.isHeightLocked}>
             <SettingsInput
               postfix="px"
               prefix="W"
@@ -127,7 +127,7 @@ export const ImageWidgetSettings: React.FC<ImageWidgetProps> = (props) => {
               onChange={handleChangePosition('width')}
             />
             <SettingsInput
-              disabled
+              disabled={position.isHeightLocked}
               postfix="px"
               prefix="H"
               type="number"

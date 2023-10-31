@@ -25,6 +25,7 @@ const GiphyWidgetListComponent: React.FC = () => {
     height: getScalableValue(DEFAULT_WIDGET_PARAMS.height),
     realWidth: getScalableValue(DEFAULT_WIDGET_PARAMS.width),
     realHeight: getScalableValue(DEFAULT_WIDGET_PARAMS.height),
+    isHeightLocked: false,
     origin: {
       x: getScalableValue(DEFAULT_WIDGET_PARAMS.x),
       y: getScalableValue(DEFAULT_WIDGET_PARAMS.y),

@@ -132,7 +132,7 @@ export const QuizOpenAnswerWidgetSettings: React.FC<QuizOpenAnswerWidgetSettings
           </ControlGroup>
         </SettingsBox.Field>
         <SettingsBox.Field>
-          <ControlGroup isLocked>
+          <ControlGroup isLocked={position.isHeightLocked}>
             <SettingsInput
               max={positionLimits.maxWidth}
               min={positionLimits.minWidth}
@@ -143,7 +143,7 @@ export const QuizOpenAnswerWidgetSettings: React.FC<QuizOpenAnswerWidgetSettings
               onChange={handleChangePosition('width')}
             />
             <SettingsInput
-              disabled
+              disabled={position.isHeightLocked}
               postfix="px"
               prefix="H"
               type="number"

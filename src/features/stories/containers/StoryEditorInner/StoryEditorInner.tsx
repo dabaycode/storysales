@@ -463,8 +463,10 @@ const StoryEditorInner: React.FC<StoryEditorProps> = ({
             isAltPressed={isAltPressed}
             isShiftPressed={isShiftPressed}
             keepRatio={
-              keepRatio &&
               selectedWidgets?.length === 1 &&
+              (keepRatio ||
+                selectedWidgets[0].positionByResolutions[`${presetWidth}x${presetHeight}`]
+                  .isHeightLocked) &&
               selectedWidgets[0].positionLimits.keepRatio !== false
             }
             moveableRef={moveableRef}

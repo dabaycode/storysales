@@ -317,7 +317,7 @@ export const QuizMultipleAnswerWithImageWidgetSettings: React.FC<QuizMultipleAns
           </ControlGroup>
         </SettingsBox.Field>
         <SettingsBox.Field>
-          <ControlGroup isLocked>
+          <ControlGroup isLocked={position.isHeightLocked}>
             <SettingsInput
               max={positionLimits.maxWidth}
               min={positionLimits.minWidth}
@@ -328,7 +328,7 @@ export const QuizMultipleAnswerWithImageWidgetSettings: React.FC<QuizMultipleAns
               onChange={handleChangePosition('width')}
             />
             <SettingsInput
-              disabled
+              disabled={position.isHeightLocked}
               postfix="px"
               prefix="H"
               type="number"
