@@ -113,6 +113,7 @@ export const EditorSimpleTab = () => {
         height: WIDGET_PARAMS[WidgetsTypes.TEXT].height,
         realWidth: WIDGET_PARAMS[WidgetsTypes.TEXT].width,
         realHeight: WIDGET_PARAMS[WidgetsTypes.TEXT].height,
+        isHeightLocked: true,
         rotate: 0,
         origin: {
           x: WIDGET_PARAMS[WidgetsTypes.TEXT].x,
@@ -158,6 +159,7 @@ export const EditorSimpleTab = () => {
           height: WIDGET_PARAMS[WidgetsTypes.IMAGE].height,
           realWidth: WIDGET_PARAMS[WidgetsTypes.IMAGE].width,
           realHeight: WIDGET_PARAMS[WidgetsTypes.IMAGE].height,
+          isHeightLocked: false,
           rotate: 0,
           origin: {
             x: WIDGET_PARAMS[WidgetsTypes.IMAGE].x,
@@ -188,6 +190,7 @@ export const EditorSimpleTab = () => {
           height: WIDGET_PARAMS[WidgetsTypes.VIDEO].height,
           realWidth: WIDGET_PARAMS[WidgetsTypes.VIDEO].width,
           realHeight: WIDGET_PARAMS[WidgetsTypes.VIDEO].height,
+          isHeightLocked: false,
           rotate: 0,
           origin: {
             x: WIDGET_PARAMS[WidgetsTypes.VIDEO].x,
@@ -266,7 +269,8 @@ export const EditorSimpleTab = () => {
             width: WIDGET_PARAMS[WidgetsTypes.CLICK_ME].width,
             height: WIDGET_PARAMS[WidgetsTypes.CLICK_ME].height,
             realWidth: WIDGET_PARAMS[WidgetsTypes.CLICK_ME].width,
-            realHeight: WIDGET_PARAMS[WidgetsTypes.CLICK_ME].height
+            realHeight: WIDGET_PARAMS[WidgetsTypes.CLICK_ME].height,
+            isHeightLocked: false
           },
           originPosition: {
             width: WIDGET_PARAMS[WidgetsTypes.CLICK_ME].width,
@@ -287,7 +291,8 @@ export const EditorSimpleTab = () => {
             width: WIDGET_PARAMS[WidgetsTypes.SWIPE_UP].width,
             height: WIDGET_PARAMS[WidgetsTypes.SWIPE_UP].height,
             realWidth: WIDGET_PARAMS[WidgetsTypes.SWIPE_UP].width,
-            realHeight: WIDGET_PARAMS[WidgetsTypes.SWIPE_UP].height
+            realHeight: WIDGET_PARAMS[WidgetsTypes.SWIPE_UP].height,
+            isHeightLocked: false
           },
           originPosition: {
             width: WIDGET_PARAMS[WidgetsTypes.SWIPE_UP].width,

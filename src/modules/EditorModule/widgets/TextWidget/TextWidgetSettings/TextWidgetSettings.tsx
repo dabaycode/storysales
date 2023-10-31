@@ -107,7 +107,7 @@ export const TextWidgetSettings: React.FC<TextWidgetSettingsProps> = (props) => 
           </ControlGroup>
         </SettingsBox.Field>
         <SettingsBox.Field>
-          <ControlGroup isLocked>
+          <ControlGroup isLocked={position.isHeightLocked}>
             <SettingsInput
               postfix="px"
               prefix="W"
@@ -116,7 +116,7 @@ export const TextWidgetSettings: React.FC<TextWidgetSettingsProps> = (props) => 
               onChange={handleChangePosition('width')}
             />
             <SettingsInput
-              disabled
+              disabled={position.isHeightLocked}
               postfix="px"
               prefix="H"
               type="number"

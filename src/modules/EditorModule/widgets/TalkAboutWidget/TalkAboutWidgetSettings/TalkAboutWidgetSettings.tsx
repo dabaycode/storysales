@@ -160,7 +160,7 @@ export const TalkAboutWidgetSettings: React.FunctionComponent<Props> = (props) =
           </ControlGroup>
         </SettingsBox.Field>
         <SettingsBox.Field>
-          <ControlGroup isLocked>
+          <ControlGroup isLocked={position.isHeightLocked}>
             <SettingsInput
               max={positionLimits.maxWidth}
               min={positionLimits.minWidth}
@@ -171,7 +171,7 @@ export const TalkAboutWidgetSettings: React.FunctionComponent<Props> = (props) =
               onChange={handleChangePosition('width')}
             />
             <SettingsInput
-              disabled
+              disabled={position.isHeightLocked}
               postfix="px"
               prefix="H"
               type="number"

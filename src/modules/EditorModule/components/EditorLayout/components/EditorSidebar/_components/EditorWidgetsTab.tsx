@@ -39,7 +39,8 @@ export const EditorWidgetsTab = () => {
             width: WIDGET_PARAMS[WidgetsTypes.SLIDER].width,
             height: WIDGET_PARAMS[WidgetsTypes.SLIDER].height,
             realWidth: WIDGET_PARAMS[WidgetsTypes.SLIDER].width,
-            realHeight: WIDGET_PARAMS[WidgetsTypes.SLIDER].height
+            realHeight: WIDGET_PARAMS[WidgetsTypes.SLIDER].height,
+            isHeightLocked: true
           },
           originPosition: {
             width: WIDGET_PARAMS[WidgetsTypes.SLIDER].width,
@@ -72,7 +73,8 @@ export const EditorWidgetsTab = () => {
             width: WIDGET_PARAMS[WidgetsTypes.QUESTION].width,
             height: WIDGET_PARAMS[WidgetsTypes.QUESTION].height,
             realWidth: WIDGET_PARAMS[WidgetsTypes.QUESTION].width,
-            realHeight: WIDGET_PARAMS[WidgetsTypes.QUESTION].height
+            realHeight: WIDGET_PARAMS[WidgetsTypes.QUESTION].height,
+            isHeightLocked: true
           },
           originPosition: {
             width: WIDGET_PARAMS[WidgetsTypes.QUESTION].width,
@@ -107,7 +109,8 @@ export const EditorWidgetsTab = () => {
             width: WIDGET_PARAMS[WidgetsTypes.TALK_ABOUT].width,
             height: WIDGET_PARAMS[WidgetsTypes.TALK_ABOUT].height,
             realWidth: WIDGET_PARAMS[WidgetsTypes.TALK_ABOUT].width,
-            realHeight: WIDGET_PARAMS[WidgetsTypes.TALK_ABOUT].height
+            realHeight: WIDGET_PARAMS[WidgetsTypes.TALK_ABOUT].height,
+            isHeightLocked: true
           },
           originPosition: {
             width: WIDGET_PARAMS[WidgetsTypes.TALK_ABOUT].width,
@@ -184,7 +187,8 @@ export const EditorWidgetsTab = () => {
             width: WIDGET_PARAMS[WidgetsTypes.CHOOSE_ANSWER].width,
             height: WIDGET_PARAMS[WidgetsTypes.CHOOSE_ANSWER].height,
             realWidth: WIDGET_PARAMS[WidgetsTypes.CHOOSE_ANSWER].width,
-            realHeight: WIDGET_PARAMS[WidgetsTypes.CHOOSE_ANSWER].height
+            realHeight: WIDGET_PARAMS[WidgetsTypes.CHOOSE_ANSWER].height,
+            isHeightLocked: true
           },
           originPosition: {
             width: WIDGET_PARAMS[WidgetsTypes.CHOOSE_ANSWER].width,
@@ -236,7 +240,8 @@ export const EditorWidgetsTab = () => {
             width: WIDGET_PARAMS[WidgetsTypes.QUIZ_ONE_ANSWER].width,
             height: WIDGET_PARAMS[WidgetsTypes.QUIZ_ONE_ANSWER].height,
             realWidth: WIDGET_PARAMS[WidgetsTypes.QUIZ_ONE_ANSWER].width,
-            realHeight: WIDGET_PARAMS[WidgetsTypes.QUIZ_ONE_ANSWER].height
+            realHeight: WIDGET_PARAMS[WidgetsTypes.QUIZ_ONE_ANSWER].height,
+            isHeightLocked: true
           },
           originPosition: {
             width: WIDGET_PARAMS[WidgetsTypes.QUIZ_ONE_ANSWER].width,
@@ -294,7 +299,8 @@ export const EditorWidgetsTab = () => {
             width: WIDGET_PARAMS[WidgetsTypes.QUIZ_MULTIPLE_ANSWERS].width,
             height: WIDGET_PARAMS[WidgetsTypes.QUIZ_MULTIPLE_ANSWERS].height,
             realWidth: WIDGET_PARAMS[WidgetsTypes.QUIZ_MULTIPLE_ANSWERS].width,
-            realHeight: WIDGET_PARAMS[WidgetsTypes.QUIZ_MULTIPLE_ANSWERS].height
+            realHeight: WIDGET_PARAMS[WidgetsTypes.QUIZ_MULTIPLE_ANSWERS].height,
+            isHeightLocked: true
           },
           originPosition: {
             width: WIDGET_PARAMS[WidgetsTypes.QUIZ_MULTIPLE_ANSWERS].width,
@@ -352,7 +358,8 @@ export const EditorWidgetsTab = () => {
             width: WIDGET_PARAMS[WidgetsTypes.QUIZ_MULTIPLE_ANSWER_WITH_IMAGE].width,
             height: WIDGET_PARAMS[WidgetsTypes.QUIZ_MULTIPLE_ANSWER_WITH_IMAGE].height,
             realWidth: WIDGET_PARAMS[WidgetsTypes.QUIZ_MULTIPLE_ANSWER_WITH_IMAGE].width,
-            realHeight: WIDGET_PARAMS[WidgetsTypes.QUIZ_MULTIPLE_ANSWER_WITH_IMAGE].height
+            realHeight: WIDGET_PARAMS[WidgetsTypes.QUIZ_MULTIPLE_ANSWER_WITH_IMAGE].height,
+            isHeightLocked: true
           },
           originPosition: {
             width: WIDGET_PARAMS[WidgetsTypes.QUIZ_MULTIPLE_ANSWER_WITH_IMAGE].width,
@@ -408,7 +415,8 @@ export const EditorWidgetsTab = () => {
             width: WIDGET_PARAMS[WidgetsTypes.QUIZ_OPEN_ANSWER].width,
             height: WIDGET_PARAMS[WidgetsTypes.QUIZ_OPEN_ANSWER].height,
             realWidth: WIDGET_PARAMS[WidgetsTypes.QUIZ_OPEN_ANSWER].width,
-            realHeight: WIDGET_PARAMS[WidgetsTypes.QUIZ_OPEN_ANSWER].height
+            realHeight: WIDGET_PARAMS[WidgetsTypes.QUIZ_OPEN_ANSWER].height,
+            isHeightLocked: true
           },
           originPosition: {
             width: WIDGET_PARAMS[WidgetsTypes.QUIZ_OPEN_ANSWER].width,
@@ -439,7 +447,8 @@ export const EditorWidgetsTab = () => {
             width: WIDGET_PARAMS[WidgetsTypes.QUIZ_RATE].width,
             height: WIDGET_PARAMS[WidgetsTypes.QUIZ_RATE].height,
             realWidth: WIDGET_PARAMS[WidgetsTypes.QUIZ_RATE].width,
-            realHeight: WIDGET_PARAMS[WidgetsTypes.QUIZ_RATE].height
+            realHeight: WIDGET_PARAMS[WidgetsTypes.QUIZ_RATE].height,
+            isHeightLocked: true
           },
           originPosition: {
             width: WIDGET_PARAMS[WidgetsTypes.QUIZ_RATE].width,

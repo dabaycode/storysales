@@ -1,14 +1,13 @@
 import { WidgetPositionLimitsType, WidgetsTypes } from '@storysdk/react';
 import { SettingsAnswersType } from './types';
-import { getScalableValue } from './utils';
 
 export const getWidgetPositionLimits = (type: WidgetsTypes): WidgetPositionLimitsType => {
   switch (type) {
     case WidgetsTypes.CHOOSE_ANSWER: {
       return {
-        minWidth: getScalableValue(196),
-        maxWidth: getScalableValue(360),
-        minHeight: getScalableValue(100),
+        minWidth: 196,
+        maxWidth: 360,
+        minHeight: 100,
         isAutoHeight: true,
         isResizableX: true,
         isResizableY: false,
@@ -31,9 +30,9 @@ export const getWidgetPositionLimits = (type: WidgetsTypes): WidgetPositionLimit
     }
     case WidgetsTypes.EMOJI_REACTION: {
       return {
-        minHeight: getScalableValue(70),
-        minWidth: getScalableValue(70),
-        maxHeight: getScalableValue(130),
+        minHeight: 70,
+        minWidth: 70,
+        maxHeight: 130,
         isAutoWidth: true,
         isResizableX: false,
         isResizableY: true,
@@ -42,10 +41,10 @@ export const getWidgetPositionLimits = (type: WidgetsTypes): WidgetPositionLimit
     }
     case WidgetsTypes.QUESTION: {
       return {
-        minWidth: getScalableValue(196),
-        maxWidth: getScalableValue(360),
-        minHeight: getScalableValue(90),
-        maxHeight: getScalableValue(169),
+        minWidth: 196,
+        maxWidth: 360,
+        minHeight: 90,
+        maxHeight: 169,
         ratioIndex: 2.18,
         keepRatio: true,
         isResizableX: true,
@@ -63,9 +62,9 @@ export const getWidgetPositionLimits = (type: WidgetsTypes): WidgetPositionLimit
     }
     case WidgetsTypes.SLIDER: {
       return {
-        minWidth: getScalableValue(196),
-        maxWidth: getScalableValue(360),
-        minHeight: getScalableValue(100),
+        minWidth: 196,
+        maxWidth: 360,
+        minHeight: 100,
         isResizableX: true,
         isResizableY: false,
         isRotatable: true,
@@ -75,7 +74,7 @@ export const getWidgetPositionLimits = (type: WidgetsTypes): WidgetPositionLimit
     case WidgetsTypes.IMAGE: {
       return {
         minWidth: 10,
-        maxWidth: 1080,
+        maxWidth: 360,
         minHeight: 10,
         isResizableX: true,
         isResizableY: false,
@@ -86,7 +85,7 @@ export const getWidgetPositionLimits = (type: WidgetsTypes): WidgetPositionLimit
     case WidgetsTypes.VIDEO: {
       return {
         minWidth: 10,
-        maxWidth: 1080,
+        maxWidth: 360,
         minHeight: 10,
         isResizableX: true,
         isResizableY: false,
@@ -96,21 +95,20 @@ export const getWidgetPositionLimits = (type: WidgetsTypes): WidgetPositionLimit
     }
     case WidgetsTypes.SWIPE_UP: {
       return {
-        minWidth: getScalableValue(100),
-        maxWidth: getScalableValue(360),
+        minWidth: 100,
+        maxWidth: 360,
         isResizableX: true,
         isResizableY: true,
         isAutoHeight: true,
-        isRotatable: true,
-        keepRatio: false
+        isRotatable: true
       };
     }
     case WidgetsTypes.TALK_ABOUT: {
       return {
-        minWidth: getScalableValue(196),
-        maxWidth: getScalableValue(360),
-        minHeight: getScalableValue(127),
-        maxHeight: getScalableValue(240),
+        minWidth: 196,
+        maxWidth: 360,
+        minHeight: 127,
+        maxHeight: 240,
         ratioIndex: 1.54,
         isAutoHeight: true,
         isResizableX: true,
@@ -123,15 +121,16 @@ export const getWidgetPositionLimits = (type: WidgetsTypes): WidgetPositionLimit
         isResizableX: true,
         isResizableY: false,
         isAutoHeight: true,
-        isRotatable: true
+        isRotatable: true,
+        keepRatio: false
       };
     }
     case WidgetsTypes.TIMER: {
       return {
-        minWidth: getScalableValue(196),
-        minHeight: getScalableValue(100),
-        maxHeight: getScalableValue(189),
-        maxWidth: getScalableValue(360),
+        minWidth: 196,
+        minHeight: 100,
+        maxHeight: 189,
+        maxWidth: 360,
         keepRatio: true,
         ratioIndex: 1.96,
         isAutoHeight: true,
@@ -142,8 +141,8 @@ export const getWidgetPositionLimits = (type: WidgetsTypes): WidgetPositionLimit
     }
     case WidgetsTypes.GIPHY: {
       return {
-        minWidth: getScalableValue(20),
-        minHeight: getScalableValue(20),
+        minWidth: 20,
+        minHeight: 20,
         isResizableX: true,
         isResizableY: true,
         isRotatable: true
@@ -151,9 +150,9 @@ export const getWidgetPositionLimits = (type: WidgetsTypes): WidgetPositionLimit
     }
     case WidgetsTypes.QUIZ_ONE_ANSWER: {
       return {
-        minWidth: getScalableValue(196),
-        maxWidth: getScalableValue(360),
-        minHeight: getScalableValue(100),
+        minWidth: 196,
+        maxWidth: 360,
+        minHeight: 100,
         isAutoHeight: true,
         isResizableX: true,
         isResizableY: false,
@@ -162,9 +161,9 @@ export const getWidgetPositionLimits = (type: WidgetsTypes): WidgetPositionLimit
     }
     case WidgetsTypes.QUIZ_MULTIPLE_ANSWERS: {
       return {
-        minWidth: getScalableValue(196),
-        maxWidth: getScalableValue(360),
-        minHeight: getScalableValue(100),
+        minWidth: 196,
+        maxWidth: 360,
+        minHeight: 100,
         isAutoHeight: true,
         isResizableX: true,
         isResizableY: false,
@@ -173,9 +172,9 @@ export const getWidgetPositionLimits = (type: WidgetsTypes): WidgetPositionLimit
     }
     case WidgetsTypes.QUIZ_MULTIPLE_ANSWER_WITH_IMAGE: {
       return {
-        minWidth: getScalableValue(196),
-        maxWidth: getScalableValue(360),
-        minHeight: getScalableValue(100),
+        minWidth: 196,
+        maxWidth: 360,
+        minHeight: 100,
         isAutoHeight: true,
         isResizableX: true,
         isResizableY: false,
@@ -184,9 +183,9 @@ export const getWidgetPositionLimits = (type: WidgetsTypes): WidgetPositionLimit
     }
     case WidgetsTypes.QUIZ_RATE: {
       return {
-        minWidth: getScalableValue(196),
-        maxWidth: getScalableValue(360),
-        minHeight: getScalableValue(100),
+        minWidth: 196,
+        maxWidth: 360,
+        minHeight: 100,
         isAutoHeight: true,
         isResizableX: true,
         isResizableY: false,
@@ -195,9 +194,9 @@ export const getWidgetPositionLimits = (type: WidgetsTypes): WidgetPositionLimit
     }
     case WidgetsTypes.QUIZ_OPEN_ANSWER: {
       return {
-        minWidth: getScalableValue(196),
-        maxWidth: getScalableValue(360),
-        minHeight: getScalableValue(100),
+        minWidth: 196,
+        maxWidth: 360,
+        minHeight: 100,
         isAutoHeight: true,
         isResizableX: true,
         isResizableY: false,

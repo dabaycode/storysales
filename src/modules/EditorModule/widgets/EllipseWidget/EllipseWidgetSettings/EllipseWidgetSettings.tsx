@@ -39,16 +39,7 @@ type Props = {
 };
 
 export const EllipseWidgetSettings: React.FC<Props> = (props) => {
-  const {
-    id,
-    params,
-    position,
-    keepRatio,
-    onChange,
-    onChangeAlign,
-    onChangePosition,
-    onChangeKeepRatio
-  } = props;
+  const { id, params, position, onChange, onChangeAlign, onChangePosition } = props;
 
   const { type } = useParams<{
     type: GroupsType;
@@ -172,7 +163,10 @@ export const EllipseWidgetSettings: React.FC<Props> = (props) => {
           </ControlGroup>
         </SettingsBox.Field>
         <SettingsBox.Field>
-          <ControlGroup isLocked={keepRatio} onLockChange={onChangeKeepRatio}>
+          <ControlGroup
+            isLocked={position.isHeightLocked}
+            onLockChange={handleChangePosition('isHeightLocked')}
+          >
             <SettingsInput
               postfix="px"
               prefix="W"
@@ -181,6 +175,7 @@ export const EllipseWidgetSettings: React.FC<Props> = (props) => {
               onChange={handleChangePosition('width')}
             />
             <SettingsInput
+              disabled={position.isHeightLocked}
               postfix="px"
               prefix="H"
               type="number"

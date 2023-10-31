@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useMemo } from 'react';
 import block from 'bem-cn';
 import { Scrubber } from '@components';
 import './SettingsInput.scss';
@@ -40,6 +40,8 @@ export const SettingsInput: React.FC<Props> = (props) => {
 
   const [valueWithPostFix, setValueWithPostfix] = useState<string>('');
 
+  const currentValue = useMemo(() => (type === 'number' ? Number(value) : value), [type, value]);
+
   useEffect(() => {
     if (valuePostfix && value !== undefined) {
       setValueWithPostfix(`${value}${valuePostfix}`);
@@ -73,10 +75,11 @@ export const SettingsInput: React.FC<Props> = (props) => {
     if (type === 'number') {
       return (
         <Scrubber
+          disabled={disabled}
           max={max || 9999}
           min={min || 0}
           steps={1}
-          value={Number(value)}
+          value={currentValue ? +currentValue : 0}
           onChange={handleChangeScrub}
           onScrubEnd={() => { }}
         >
@@ -106,7 +109,7 @@ export const SettingsInput: React.FC<Props> = (props) => {
         max={max || 9999}
         min={min || 0}
         type={type}
-        value={valuePostfix ? valueWithPostFix : value}
+        value={valuePostfix ? valueWithPostFix : currentValue}
         onChange={handleChange}
       />
       {postfix && <div className={b('postfix')}>{postfix}</div>}

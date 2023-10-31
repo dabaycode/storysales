@@ -50,6 +50,7 @@ const WidgetFactory: React.FC<WidgetFactoryProps> = memo((props) => {
     onHover,
     onRightClick
   } = props;
+
   const { id, positionByResolutions, content } = widget;
 
   const app = useSelector((state: RootState) => state.appManager);
