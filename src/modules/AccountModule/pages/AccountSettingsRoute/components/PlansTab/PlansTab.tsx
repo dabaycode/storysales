@@ -1,10 +1,15 @@
 import React, { useState } from 'react';
 import block from 'bem-cn';
 import { useTranslation } from 'react-i18next';
+import { UserPlan } from '@features/user/types';
+import { Product, ProductFeature, ProductPrice, useFetchProducts } from '@features';
+import { useSelector } from 'react-redux';
+import { API } from '@services';
 import { FreshButton } from '@components/_fresh';
 import { IconSwitch } from '@components';
-import './PlansTab.scss';
+import { useGetUserSubscription } from '@hooks';
 import { PlansCard } from './_components/PlansCard';
+import './PlansTab.scss';
 
 const b = block('PlansTab');
 const s = block('GroupSettingsTab');
@@ -13,57 +18,72 @@ export const PlansTab: React.FC = () => {
   const { t } = useTranslation();
 
   const [showMode, setShowMode] = useState<'monthly' | 'yearly'>('yearly');
+  const userSubcription = useGetUserSubscription();
 
-  const plans = [
-    {
-      title: t('plans.indie'),
-      desc: t('plans.indieDesc'),
-      prices: {
-        monthly: 58,
-        yearly: 49
-      },
-      features: [
-        t('plans.features.supportSdk'),
-        t('plans.features.storiesEditor'),
-        t('plans.features.basicWidgets'),
-        t('plans.features.templatesForStories'),
-        t('plans.features.basicAnalytics'),
-        t('plans.features.oneSeat')
-      ]
-    },
-    {
-      title: t('plans.startup'),
-      desc: t('plans.startupDesc'),
-      prices: {
-        monthly: 88,
-        yearly: 79
-      },
-      features: [
-        t('plans.features.allFeaturesFromIndie'),
-        t('plans.features.onboardingEditor'),
-        t('plans.features.interactiveWidgets'),
-        t('plans.features.allTemplates'),
-        t('plans.features.supportLocalizations'),
-        t('plans.features.twoSeats')
-      ]
-    },
-    {
-      title: t('plans.business'),
-      desc: t('plans.businessDesc'),
-      prices: {
-        monthly: 108,
-        yearly: 99
-      },
-      features: [
-        t('plans.features.allFeaturesFromStartup'),
-        t('plans.features.fullAnalytics'),
-        t('plans.features.fiveSeats'),
-        t('plans.features.shopWidgets'),
-        t('plans.features.integrationsWithCrm'),
-        t('plans.features.videoWidgetsForSite')
-      ]
+  useFetchProducts();
+
+  const productsStatus = useSelector((store: any) => store.products.status);
+  const products = useSelector((store: any) => store.products.products);
+
+  const getSubscriptionAbilities = (product: Product) => {
+    if (userSubcription.isSubscribed) {
+      return {
+        isDowngradable: userSubcription.plan !== UserPlan.INDIE,
+        isUpgradable: userSubcription.plan !== UserPlan.BUSINESS && product.name !== UserPlan.INDIE
+      };
     }
-  ];
+
+    return {
+      isDowngradable: false,
+      isUpgradable: false
+    };
+  };
+
+  const productsAdapted = products
+    .map((product: Product) => ({
+      ...product,
+      features: product.features.map((feature: ProductFeature) => feature.name),
+      prices: {
+        monthly: {
+          id: product.prices?.find((price: ProductPrice) => price.interval === 'month')?.id,
+          amount: product.prices?.find((price: ProductPrice) => price.interval === 'month')
+            ?.unitAmount,
+          currency: product.prices?.find((price: ProductPrice) => price.interval === 'month')
+            ?.currency
+        },
+        yearly: {
+          id: product.prices?.find((price: ProductPrice) => price.interval === 'month')?.id,
+          amount: product.prices?.find((price: ProductPrice) => price.interval === 'year')
+            ?.unitAmount,
+          currency: product.prices?.find((price: ProductPrice) => price.interval === 'year')
+            ?.currency
+        }
+      },
+      ...getSubscriptionAbilities(product)
+    }))
+    .sort((a: any, b: any) => a.prices[showMode].amount - b.prices[showMode].amount);
+
+  const handleBuyClick = async (priceId: string) => {
+    if (userSubcription.isTrialing) {
+      const { data } = await API.subscription.cancelSubscription();
+    }
+
+    const { data } = await API.subscription.checkoutSession({ priceId });
+
+    console.log(data);
+  };
+
+  const handleCancelClick = async () => {
+    const { data } = await API.subscription.cancelSubscription();
+
+    console.log(data);
+  };
+
+  const handleUpdateClick = async (priceId: string) => {
+    const { data } = await API.subscription.updateSubscription({ priceId });
+
+    console.log(data);
+  };
 
   return (
     <div>
@@ -80,8 +100,24 @@ export const PlansTab: React.FC = () => {
       </div>
       <div className={b('desc')}>{t('plans.desc')}</div>
       <div className={b('cards')}>
-        {plans.map((plan, index) => (
-          <PlansCard key={`plan-${index}`} {...plan} showMode={showMode} />
+        {productsStatus === 'loading' && (
+          <>
+            <PlansCard isLoading />
+            <PlansCard isLoading />
+            <PlansCard isLoading />
+          </>
+        )}
+        {productsAdapted.map((product: any) => (
+          <PlansCard
+            key={`plan-${product.id}`}
+            {...product}
+            isActive={userSubcription.plan === product.name}
+            isTrialing={userSubcription.isTrialing}
+            showMode={showMode}
+            onBuyClick={handleBuyClick}
+            onCancelClick={handleCancelClick}
+            onUpdateClick={handleUpdateClick}
+          />
         ))}
       </div>
 

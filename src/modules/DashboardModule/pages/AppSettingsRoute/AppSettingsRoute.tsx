@@ -11,8 +11,7 @@ import './AppSettingsRoute.scss';
 const b = block('AppSettingsRoute');
 
 export const AppSettingsRoute: React.FunctionComponent = () => {
-  // @ts-ignore
-  const { tab } = useParams();
+  const { tab } = useParams<{ tab?: string }>();
 
   const { t } = useTranslation();
 

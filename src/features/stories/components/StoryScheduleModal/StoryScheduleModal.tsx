@@ -55,7 +55,7 @@ export const StoryScheduleModal: React.FC<StoryScheduleModalProps> = (props) => 
             id="StartDatePicker"
             label={t('dashboard.groups.startDate')}
             theme={theme}
-            value={DateTime.fromISO(time.startTime).toSeconds()}
+            value={time.startTime ? DateTime.fromISO(time.startTime).toSeconds() : null}
             withTime
             onChange={(date) => handleChangeDate(date.value, 'startTime')}
           />

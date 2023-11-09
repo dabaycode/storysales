@@ -1,6 +1,6 @@
 import { createAsyncThunk, createSlice, PayloadAction } from '@reduxjs/toolkit';
 import { API } from '@services';
-import { State, UserRole } from './types';
+import { State, UserPlan, UserRole } from './types';
 
 const initialState: State = {
   user: {
@@ -9,7 +9,8 @@ const initialState: State = {
     email: null,
     isEmailConfirmed: false,
     locale: 'en',
-    role: UserRole.MEMBER
+    role: UserRole.MEMBER,
+    plan: UserPlan.FREE
   },
   uiLocales: [
     {
@@ -75,7 +76,14 @@ export const fetchInitUser = createAsyncThunk(
           email: data.email,
           isEmailConfirmed: data.confirm,
           locale: state.user?.user?.locale ?? 'en',
-          role: data.role ?? UserRole.MEMBER
+          role: data.role ?? UserRole.MEMBER,
+          plan: data.plan,
+          subscriptionStatus: data.subscription_status,
+          subscriptionId: data.subscription_id,
+          trialStart: data.subscription_trial_start,
+          trialEnd: data.subscription_trial_finish,
+          subscriptionStart: data.subscription_start,
+          subscriptionEnd: data.subscription_finish
         })
       );
     } else {

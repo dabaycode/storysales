@@ -159,7 +159,7 @@ export const EditorSimpleTab = () => {
           height: WIDGET_PARAMS[WidgetsTypes.IMAGE].height,
           realWidth: WIDGET_PARAMS[WidgetsTypes.IMAGE].width,
           realHeight: WIDGET_PARAMS[WidgetsTypes.IMAGE].height,
-          isHeightLocked: false,
+          isHeightLocked: true,
           rotate: 0,
           origin: {
             x: WIDGET_PARAMS[WidgetsTypes.IMAGE].x,
@@ -190,7 +190,7 @@ export const EditorSimpleTab = () => {
           height: WIDGET_PARAMS[WidgetsTypes.VIDEO].height,
           realWidth: WIDGET_PARAMS[WidgetsTypes.VIDEO].width,
           realHeight: WIDGET_PARAMS[WidgetsTypes.VIDEO].height,
-          isHeightLocked: false,
+          isHeightLocked: true,
           rotate: 0,
           origin: {
             x: WIDGET_PARAMS[WidgetsTypes.VIDEO].x,

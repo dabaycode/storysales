@@ -575,5 +575,70 @@ export const API = {
         url: `/storages/${params.fileId}`
       });
     }
+  },
+  subscription: {
+    сustomer() {
+      return axios({
+        method: 'get',
+        url: '/stripe/customer'
+      });
+    },
+    products() {
+      return axios({
+        method: 'get',
+        url: '/stripe/products'
+      });
+    },
+    prices(params: { productId: string }) {
+      return axios({
+        method: 'get',
+        url: `/stripe/products/${params.productId}/prices`
+      });
+    },
+    productsTrials() {
+      return axios({
+        method: 'get',
+        url: 'stripe/products_trials'
+      });
+    },
+    createSubscription(params: { priceId: string }) {
+      return axios({
+        method: 'post',
+        url: '/stripe/subscription',
+        data: {
+          price_id: params.priceId
+        }
+      });
+    },
+    subscription() {
+      return axios({
+        method: 'get',
+        url: '/stripe/subscription'
+      });
+    },
+    cancelSubscription() {
+      return axios({
+        method: 'delete',
+        url: '/stripe/subscription'
+      });
+    },
+    updateSubscription(params: { priceId: string }) {
+      return axios({
+        method: 'put',
+        url: '/stripe/subscription',
+        data: {
+          price_id: params.priceId
+        }
+      });
+    },
+    checkoutSession(params: { priceId: string }) {
+      return axios({
+        method: 'post',
+        url: '/stripe/checkout_session',
+        data: {
+          price_id: params.priceId
+        }
+      });
+    }
   }
 };

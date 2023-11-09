@@ -7,5 +7,6 @@ export * from './user';
 export * from './inform';
 export * from './stories';
 export * from './storyTemplates';
+export * from './products';
 export * from './fonts';
 export * from './consts';

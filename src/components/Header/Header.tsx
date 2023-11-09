@@ -3,17 +3,20 @@ import { Link, useHistory } from 'react-router-dom';
 import block from 'bem-cn';
 import cn from 'classnames';
 import { useTranslation } from 'react-i18next';
-import { useDispatch } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
+import { RootState } from '@store';
 import {
   Logo,
   IconSelectArrowFresh,
   IconProfile,
   IconDashboardSettings,
-  IconLogout
+  IconLogout,
+  TrialTimer
 } from '@components';
 import { Auth, logout } from '@utils';
 import { Drop } from '@custom';
 import './Header.scss';
+import { useGetUserSubscription } from '@hooks';
 
 type HeaderProps = {
   leftNav?: React.ReactElement;
@@ -37,6 +40,9 @@ export const Header: React.FC<HeaderProps> = (props) => {
 
   const { t } = useTranslation();
 
+  const user = useSelector((state: RootState) => state.user.user);
+  const userSubcription = useGetUserSubscription();
+
   return (
     <header className={b()}>
       <div className={cn(`${b('container', { noLogo: !withLogo })}`, className)}>
@@ -50,6 +56,13 @@ export const Header: React.FC<HeaderProps> = (props) => {
         </div>
         <div className={b('col', { centered: true })}>{centerNav}</div>
         <div className={b('col', { right: true })}>
+          {userSubcription.isTrialing && (
+            <>
+              <TrialTimer trialLeftTime={userSubcription.trialLeft} userLocale={user.locale} />
+              <div className={b('separator')} />
+            </>
+          )}
+
           <Drop
             control={
               <div className={b('authControl')}>

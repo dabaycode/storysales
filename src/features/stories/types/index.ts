@@ -184,7 +184,7 @@ export interface LayerWidgetObjectType extends WidgetObjectType {
 }
 
 export type ScheduleTimeType = {
-  startTime: string;
+  startTime: string | null;
   endTime: string | null;
 };
 
