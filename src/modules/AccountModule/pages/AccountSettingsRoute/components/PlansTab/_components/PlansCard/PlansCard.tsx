@@ -2,6 +2,7 @@ import React, { FC } from 'react';
 import block from 'bem-cn';
 import { useTranslation } from 'react-i18next';
 import Skeleton from 'react-loading-skeleton';
+import { UserPlan } from '@features/user/types';
 import { IconCheckArrow } from '@components';
 import { FreshButton } from '@components/_fresh';
 import './PlansCard.scss';
@@ -18,12 +19,13 @@ type PlanPrice = {
 };
 
 interface PlansCardProps {
-  name?: string;
+  name?: UserPlan;
   description?: string;
   isLoading?: boolean;
   isActive?: boolean;
   isUpgradable?: boolean;
   isDowngradable?: boolean;
+  isUpgrading?: boolean;
   isTrialing?: boolean;
   showMode?: 'monthly' | 'yearly';
   prices?: {
@@ -31,9 +33,10 @@ interface PlansCardProps {
     yearly: PlanPrice;
   };
   features?: string[];
-  onBuyClick?: (priceId: string) => void;
+  onBuyClick?: (priceId: string, plan?: UserPlan) => void;
   onCancelClick?: () => void;
-  onUpdateClick?: () => void;
+  onUpgradeClick?: () => void;
+  onDowngradeClick?: () => void;
 }
 
 export const PlansCard: FC<PlansCardProps> = ({
@@ -47,13 +50,23 @@ export const PlansCard: FC<PlansCardProps> = ({
   isDowngradable,
   isLoading,
   features,
+  isUpgrading,
   onBuyClick,
   onCancelClick,
-  onUpdateClick
+  onUpgradeClick,
+  onDowngradeClick
 }) => {
   const { t } = useTranslation();
 
   const getButtonParams = () => {
+    if (isUpgrading) {
+      if (isDowngradable && !isUpgradable) {
+        return { title: t('plans.downgrading') };
+      }
+
+      return { title: t('plans.upgrading') };
+    }
+
     if (isTrialing) {
       return { title: t('plans.startNow'), action: onBuyClick };
     }
@@ -63,11 +76,11 @@ export const PlansCard: FC<PlansCardProps> = ({
     }
 
     if (isUpgradable) {
-      return { title: t('plans.upgrade'), action: onUpdateClick };
+      return { title: t('plans.upgrade'), action: onUpgradeClick };
     }
 
     if (isDowngradable) {
-      return { title: t('plans.upgrade'), action: onUpdateClick };
+      return { title: t('plans.downgrade'), action: onDowngradeClick };
     }
 
     return { title: t('plans.startNow'), action: onBuyClick };
@@ -163,12 +176,19 @@ export const PlansCard: FC<PlansCardProps> = ({
             <>
               <FreshButton
                 className={b('button').toString()}
+                color={
+                  (isActive && !isTrialing) ||
+                    (isDowngradable && !isActive && !isUpgradable && !isTrialing)
+                    ? 'grey-light'
+                    : 'pink'
+                }
+                disabled={isUpgrading}
                 size="md"
                 text={getButtonParams()?.title}
                 type="submit"
                 onClick={() => {
                   if (prices) {
-                    getButtonParams()?.action?.(prices[showMode].id);
+                    getButtonParams()?.action?.(prices[showMode].id, name);
                   }
                 }}
               />

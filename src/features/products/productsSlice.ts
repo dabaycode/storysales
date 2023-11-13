@@ -27,7 +27,7 @@ export const productsSlice = createSlice({
 
 export const fetchInitProducts = createAsyncThunk(
   'products/fetchInitProducts',
-  async (params, { dispatch, getState }) => {
+  async (params, { dispatch }) => {
     dispatch(productsSlice.actions.setStatus('loading'));
 
     const { data: productsData } = await API.subscription.products();

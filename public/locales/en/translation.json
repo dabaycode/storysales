@@ -144,6 +144,16 @@
                 "chooseGroupStep": "2. Choose group for templates:",
                 "chooseOnboardingStep": "3. Choose onboarding for templates:",
                 "addTemplates": "Add templates"
+            },
+            "cancelPlan": {
+                "title": "Are you sure cancel current plan?",
+                "close": "Close",
+                "cancelNow": "Cancel now"
+            },
+            "downgradePlan": {
+                "title": "Are you sure downgrade current plan?",
+                "close": "Close",
+                "downgradeNow": "Downgrade now"
             }
         },
         "stories": {
@@ -298,6 +308,8 @@
         "year": "year",
         "active": "Active",
         "cancel": "Cancel",
+        "upgrading": "Upgrading...",
+        "downgrading": "Downgrading...",
         "trialExpired": "Trial expired",
         "left": "left",
         "free": "free",
@@ -505,6 +517,10 @@
             "archived": "The story has been archived.",
             "updateError": "An error has occurred. The story has not been updated.",
             "saved": "Stories has been saved."
+        },
+        "subscription": {
+            "updated": "Subscription has updated successfully.",
+            "canceled": "Subscription has cancelled successfully."
         }
     },
     "user": {

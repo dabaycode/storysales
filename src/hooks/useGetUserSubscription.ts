@@ -5,6 +5,8 @@ import { UserPlan, UserRole, UserSubscriptionStatus } from '@features/user/types
 export const useGetUserSubscription = () => {
   const user = useSelector((store: RootState) => store.user.user);
 
+  console.log(user);
+
   if (user.id && user.plan) {
     return {
       plan: user.role === UserRole.ADMIN ? UserPlan.BUSINESS : user.plan,

@@ -2,7 +2,7 @@
 
 .GroupSettingsTab {
   &__formColumn {
-    width: 480px;
+    max-width: 480px;
     display: flex;
     flex-direction: column;
     align-items: flex-start;

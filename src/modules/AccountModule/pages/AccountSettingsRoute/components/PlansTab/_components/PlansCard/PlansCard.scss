@@ -30,8 +30,12 @@
     margin-bottom: 16px;
     gap: 8px;
 
-    * {
+    span {
       width: 100%;
+    }
+
+    .PlansCard__label {
+      width: auto;
     }
   }
 

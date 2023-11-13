@@ -4,7 +4,7 @@ import { useParams } from 'react-router-dom';
 import { useSelector } from 'react-redux';
 import { ConfirmEmailModal } from '@modules/AuthModule/_components';
 import { AddAppPage } from '@modules';
-import { useFetchApps, useSelectApp, ChooseAppContainer } from '@features';
+import { useFetchApps, useSelectApp, ChooseAppContainer, useFetchProducts } from '@features';
 import { Header } from '@components';
 import { useAuth } from '@hooks';
 import { AppSideNav } from '../AppSideNav/AppSideNav';
