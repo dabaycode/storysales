@@ -11,7 +11,8 @@ import {
   SettingsOpenLayerSelect,
   SIZE_PRESETS,
   SizePresetKeys,
-  Templates
+  Templates,
+  useGetActionByAccess
 } from '@features';
 import { RootState, useAppDispatch } from '@store';
 import {
@@ -45,6 +46,7 @@ import { useGroupPublish } from '@features/groups/hooks';
 import { COLOR_DEFAULT } from '@modules/EditorModule/widgets/_components/ColorPicker/constants/colorPickerStyles';
 import block from 'bem-cn';
 import { BackgroundColorType, BackgroundType, MediaType } from '@storysdk/react';
+import { AppFeatures } from '@features/user/consts';
 import { Icon, SwitchGroup } from '@components';
 import { getActiveStoriesFlattenedArr, getInitStoryParams } from '@utils';
 import { SettingsButton } from '../../editorSettings/components/SettingsButton/SettingsButton';
@@ -111,6 +113,8 @@ export const StoryDesignTools: React.FC = () => {
   const { t } = useTranslation();
 
   useGroupPublish(appId, groupId);
+
+  const getClickAction = useGetActionByAccess();
 
   const handleChangeBackground = (background: BackgroundBlob | BackgroundType): void => {
     if (background.type === 'video' || background.type === 'image') {
@@ -479,7 +483,13 @@ export const StoryDesignTools: React.FC = () => {
         <SettingsBox.Field>
           <SettingsButton
             icon={<Icon name={isPublished ? 'archive' : 'publish'} />}
-            onClick={() => handleChangeSatus(isPublished ? StoryStatus.DRAFT : StoryStatus.ACTIVE)}
+            onClick={() =>
+              !isPublished
+                ? getClickAction(AppFeatures.PUBLISH_STORIES, () =>
+                  handleChangeSatus(StoryStatus.ACTIVE)
+                )
+                : handleChangeSatus(StoryStatus.DRAFT)
+            }
           >
             {isPublished ? t('dashboard.stories.removeToDraft') : t('dashboard.stories.publish')}
           </SettingsButton>

@@ -1,6 +1,7 @@
 import React, { useCallback } from 'react';
 import block from 'bem-cn';
 import { useTranslation } from 'react-i18next';
+import { useHistory } from 'react-router-dom';
 import {
   IconClose,
   IconInfoInformation,
@@ -9,8 +10,8 @@ import {
   IconInfoWarning,
   Icon
 } from '@components';
-import './InformMessage.scss';
 import { FreshButton } from '@components/_fresh';
+import './InformMessage.scss';
 
 interface Props {
   id: string;
@@ -21,11 +22,12 @@ interface Props {
   action?: {
     text: string;
     icon: string;
-    onClick: () => void;
+    link: string;
   };
 }
 
 const b = block('InformMessage');
+
 export const InformMessage: React.FunctionComponent<Props> = ({
   id,
   type,
@@ -35,6 +37,8 @@ export const InformMessage: React.FunctionComponent<Props> = ({
   closeMessage
 }) => {
   const { t } = useTranslation();
+
+  const history = useHistory();
 
   const renderTitle = useCallback(() => {
     switch (type) {
@@ -102,7 +106,10 @@ export const InformMessage: React.FunctionComponent<Props> = ({
           leftIcon={<Icon name={action.icon} />}
           size="md"
           text={action.text}
-          onClick={action.onClick}
+          onClick={() => {
+            history?.push(action.link);
+            closeMessage(id);
+          }}
         />
       )}
 

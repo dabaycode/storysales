@@ -12,7 +12,7 @@ const b = block('MessagesContainer');
 const MAX_NOTIFICATION_COUNT = 3;
 const SHOW_TIME_SEC = 3;
 
-export const MessagesContainer: React.FunctionComponent = () => {
+export const MessagesContainer: React.FC = () => {
   const storeMessages = useSelector((store: RootState) => store.inform.messages);
   const dispatch = useAppDispatch();
 

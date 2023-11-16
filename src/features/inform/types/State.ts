@@ -16,7 +16,7 @@ export interface Message {
   action?: {
     text: string;
     icon: string;
-    onClick: () => void;
+    link: string;
   };
 }
 

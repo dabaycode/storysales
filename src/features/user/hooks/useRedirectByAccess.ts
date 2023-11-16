@@ -28,9 +28,7 @@ export const useRedirectByAccess = (feature: AppFeatures, redirectLink?: string)
         text: t('notification.subscription.dontHaveAccess'),
         action: {
           text: t('plans.upgrade'),
-          onClick: () => {
-            history.push('/account/plans');
-          },
+          link: '/account/plans',
           icon: 'upgrade-arrow'
         }
       })

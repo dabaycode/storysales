@@ -1,10 +1,11 @@
 import React from 'react';
 import block from 'bem-cn';
 import { useTranslation } from 'react-i18next';
+import { useGetActionByAccess } from '@features';
+import { AppFeatures } from '@features/user/consts';
 import { IconAddPlus } from '@components';
 import { useVisible } from '@hooks';
-import { LocaleItem, LocaleType } from '../LocaleItem/LocaleItem';
-
+import { LocaleType } from '../LocaleItem/LocaleItem';
 import './LocaleAdd.scss';
 
 const b = block('LocaleAdd');
@@ -24,13 +25,18 @@ export const LocaleAdd: React.FC<Props> = ({ locales, onLocaleClick }) => {
     setIsVisible(false);
   };
 
+  const onAddButtonClick = useGetActionByAccess();
+
   return (
     <div className={b()}>
       <button
         className={b('btn', { active: isVisible })}
         onClick={(e) => {
           e.preventDefault();
-          setIsVisible(!isVisible);
+
+          onAddButtonClick(AppFeatures.ALL_LOCALIZATIONS, () => {
+            setIsVisible(!isVisible);
+          });
         }}
       >
         <span className={b('addIconWrapper')}>
