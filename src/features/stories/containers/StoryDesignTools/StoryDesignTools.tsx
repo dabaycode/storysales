@@ -219,10 +219,6 @@ export const StoryDesignTools: React.FC = () => {
               templateId,
               story: {
                 ...stories[selectedLayersGroupId].layers[layerId],
-                widgets: stories[selectedLayersGroupId].layers[layerId].widgets.map((widget) => ({
-                  ...widget,
-                  id: `W${nanoid()}`
-                })),
                 layerData: {
                   ...layerData,
                   isDefaultLayer:
@@ -243,10 +239,6 @@ export const StoryDesignTools: React.FC = () => {
               groupId,
               story: {
                 ...stories[selectedLayersGroupId].layers[layerId],
-                widgets: stories[selectedLayersGroupId].layers[layerId].widgets.map((widget) => ({
-                  ...widget,
-                  id: `W${nanoid()}`
-                })),
                 layerData: {
                   ...layerData,
                   isDefaultLayer:
