@@ -18,6 +18,7 @@ import { useParams } from 'react-router-dom';
 import {
   BackgroundBlob,
   GroupsType,
+  MessageTypes,
   fetchUpdateStoryWidgetBackground,
   fetchUpdateTemplateStoryWidgetBackground,
   informSlice,
@@ -69,7 +70,7 @@ export const ImageWidgetSettings: React.FC<ImageWidgetProps> = (props) => {
     dispatch(
       informSlice.actions.addMessage({
         id: newModalId,
-        type: 'progress',
+        type: MessageTypes.PROGRESS,
         // @ts-ignore
         text: imageParams.value.name
       })

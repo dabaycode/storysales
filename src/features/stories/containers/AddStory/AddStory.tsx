@@ -3,10 +3,11 @@ import block from 'bem-cn';
 import { useSelector } from 'react-redux';
 import { useHistory, useParams } from 'react-router-dom';
 import { RootState, useAppDispatch } from '@store';
-import { GroupsType, Templates, fetchCreateTemplateStory } from '@features';
+import { GroupsType, Templates, fetchCreateTemplateStory, useGetActionByAccess } from '@features';
 import { useTranslation } from 'react-i18next';
 import { StoryEditorAction, useStoryEditorDispatch } from '@modules';
 import { useCurrentStoriesType } from '@features/stories/hooks';
+import { AppFeatures } from '@features/user/consts';
 import { Icon } from '@components';
 import { getInitStoryParams } from '@utils';
 import { fetchCreateStory } from '../../storiesSlice';
@@ -41,6 +42,8 @@ const AddStory: React.FC<AddStoryProps> = ({ isEditorMode, type }) => {
       lastLayersGroupPosition = story.position;
     }
   });
+
+  const getClickAction = useGetActionByAccess();
 
   const handleCreateStory = () => {
     storyEditorDispatch &&
@@ -83,7 +86,17 @@ const AddStory: React.FC<AddStoryProps> = ({ isEditorMode, type }) => {
 
   return (
     <>
-      <button className={b({ editorVariant: isEditorMode })} onClick={handleCreateStory}>
+      <button
+        className={b({ editorVariant: isEditorMode })}
+        onClick={() =>
+          getClickAction(
+            type === GroupsType.ONBOARDING
+              ? AppFeatures.CREATE_ONBOARDING
+              : AppFeatures.CREATE_STORIES,
+            handleCreateStory
+          )
+        }
+      >
         <div className={b('circle')}>
           {isEditorMode ? (
             <Icon className={b('plus-icon').toString()} name="add" variant="editor" />

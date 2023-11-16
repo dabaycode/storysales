@@ -3,7 +3,7 @@ import axios from 'axios';
 import { FormSubmitHandler } from 'redux-form';
 import { useHistory } from 'react-router-dom';
 import { SignUpForm } from '@forms';
-import { userSlice, informSlice } from '@features';
+import { userSlice, informSlice, MessageTypes } from '@features';
 import { useTranslation } from 'react-i18next';
 import { AuthLayout } from '@layouts';
 import { Auth } from '@utils';
@@ -43,7 +43,7 @@ export const SignUpPage: React.FunctionComponent = (props) => {
         } else {
           dispatch(
             informSlice.actions.addMessage({
-              type: 'error',
+              type: MessageTypes.ERROR,
               text: t('errors.somethingWentWrong')
             })
           );

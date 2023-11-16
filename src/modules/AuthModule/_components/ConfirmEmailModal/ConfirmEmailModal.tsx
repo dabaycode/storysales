@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import block from 'bem-cn';
 import { useTranslation } from 'react-i18next';
-import { informSlice } from '@features';
+import { MessageTypes, informSlice } from '@features';
 import { RootState, useAppDispatch } from '@store';
 import { useSelector } from 'react-redux';
 import { FreshModal } from '@components/_fresh';
@@ -32,7 +32,7 @@ export const ConfirmEmailModal: React.FunctionComponent<Props> = (props) => {
         if (response.error) {
           dispatch(
             informSlice.actions.addMessage({
-              type: 'error',
+              type: MessageTypes.ERROR,
               text: t('errors.somethingWentWrong')
             })
           );

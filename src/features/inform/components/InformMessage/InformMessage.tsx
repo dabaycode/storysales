@@ -6,16 +6,23 @@ import {
   IconInfoInformation,
   IconInfoError,
   IconInfoSuccess,
-  IconInfoWarning
+  IconInfoWarning,
+  Icon
 } from '@components';
 import './InformMessage.scss';
+import { FreshButton } from '@components/_fresh';
 
 interface Props {
   id: string;
   type: string;
   text: string;
   progress?: number;
-  closeMessage(id: string): void;
+  closeMessage: (id: string) => void;
+  action?: {
+    text: string;
+    icon: string;
+    onClick: () => void;
+  };
 }
 
 const b = block('InformMessage');
@@ -24,6 +31,7 @@ export const InformMessage: React.FunctionComponent<Props> = ({
   type,
   text,
   progress = 0,
+  action,
   closeMessage
 }) => {
   const { t } = useTranslation();
@@ -40,6 +48,10 @@ export const InformMessage: React.FunctionComponent<Props> = ({
         return t('notification.types.warn');
       case 'progress':
         return t('notification.types.progressUploading');
+      case 'need-action':
+        return t('notification.types.needAction');
+      case 'dont-have-access':
+        return t('notification.types.dontHaveAccess');
       default:
         return type;
     }
@@ -56,6 +68,10 @@ export const InformMessage: React.FunctionComponent<Props> = ({
       case 'progress':
         return <IconInfoInformation className={b('icon').toString()} />;
       case 'warn':
+        return <IconInfoWarning className={b('icon').toString()} />;
+      case 'need-action':
+        return <IconInfoWarning className={b('icon').toString()} />;
+      case 'dont-have-access':
         return <IconInfoWarning className={b('icon').toString()} />;
       default:
         return type;
@@ -79,7 +95,16 @@ export const InformMessage: React.FunctionComponent<Props> = ({
         <p className={b('title')}>{renderTitle()}</p>
       </section>
 
-      <p className={b('text', { marginBottom: type === 'progress' })}>{text}</p>
+      <p className={b('text', { marginBottom: type === 'progress' || !!action })}>{text}</p>
+
+      {action && (
+        <FreshButton
+          leftIcon={<Icon name={action.icon} />}
+          size="md"
+          text={action.text}
+          onClick={action.onClick}
+        />
+      )}
 
       {type === 'progress' && (
         <>

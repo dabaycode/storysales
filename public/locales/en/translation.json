@@ -488,7 +488,9 @@
             "error": "Error",
             "info": "Info",
             "warn": "Warning",
-            "progressUploading": "File uploading"
+            "progressUploading": "File uploading",
+            "needAction": "Need action",
+            "dontHaveAccess": "Don’t have access"
         },
         "files": {
             "uploaded": "The file has been uploaded.",
@@ -520,7 +522,8 @@
         },
         "subscription": {
             "updated": "Subscription has updated successfully.",
-            "canceled": "Subscription has cancelled successfully."
+            "canceled": "Subscription has cancelled successfully.",
+            "dontHaveAccess": "Sorry, you do not have access rights. Please upgrade your plan."
         }
     },
     "user": {
@@ -529,6 +532,8 @@
         "changePassword": "Change Password",
         "default": "Default",
         "makeDefault": "Make Default",
-        "delete": "Delete"
+        "delete": "Delete",
+        "plans": "Plans",
+        "billing": "Billing"
     }
 }

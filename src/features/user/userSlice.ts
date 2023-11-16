@@ -1,6 +1,6 @@
 import { createAsyncThunk, createSlice, PayloadAction } from '@reduxjs/toolkit';
 import { API } from '@services';
-import { informSlice } from '@features/inform';
+import { informSlice, MessageTypes } from '@features/inform';
 import i18n from '../../i18n/i18n';
 import { State, UserPlan, UserRole, UserSubscriptionStatus } from './types';
 
@@ -85,7 +85,8 @@ export const fetchInitUser = createAsyncThunk(
           trialStart: data.subscription_trial_start,
           trialEnd: data.subscription_trial_finish,
           subscriptionStart: data.subscription_start,
-          subscriptionEnd: data.subscription_finish
+          subscriptionEnd: data.subscription_finish,
+          isStartTrial: data.price_id === process.env.REACT_APP_STRIPE_DEFAULT_PRICE_ID
         })
       );
     } else {
@@ -117,7 +118,7 @@ export const fetchUpdateSubscription = createAsyncThunk(
 
       dispatch(
         informSlice.actions.addMessage({
-          type: 'success',
+          type: MessageTypes.SUCCESS,
           text: i18n.t('notification.subscription.updated')
         })
       );
@@ -148,7 +149,7 @@ export const fetchCancelSubscription = createAsyncThunk(
 
       dispatch(
         informSlice.actions.addMessage({
-          type: 'success',
+          type: MessageTypes.SUCCESS,
           text: i18n.t('notification.subscription.canceled')
         })
       );

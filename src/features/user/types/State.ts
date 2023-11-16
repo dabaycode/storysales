@@ -41,6 +41,7 @@ export interface State {
     trialEnd?: number;
     subscriptionStart?: number;
     subscriptionEnd?: number;
+    isStartTrial?: boolean;
   };
   status: 'idle' | 'loading' | 'loaded';
 }

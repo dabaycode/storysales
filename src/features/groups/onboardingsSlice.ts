@@ -1,6 +1,6 @@
 import { createAsyncThunk, createSlice, PayloadAction } from '@reduxjs/toolkit';
 import { API } from '@services';
-import { GroupsType, informSlice, StoriesGroup } from '@features';
+import { GroupsType, informSlice, MessageTypes, StoriesGroup } from '@features';
 import i18n from '../../i18n/i18n';
 
 interface State {
@@ -129,14 +129,14 @@ export const fetchDeleteOnboarding = createAsyncThunk(
       dispatch(onboardingsSlice.actions.remove(params.groupId));
       dispatch(
         informSlice.actions.addMessage({
-          type: 'success',
+          type: MessageTypes.SUCCESS,
           text: i18n.t('notification.groups.deleted')
         })
       );
     } else {
       dispatch(
         informSlice.actions.addMessage({
-          type: 'error',
+          type: MessageTypes.ERROR,
           text: i18n.t('notification.groups.deleteError')
         })
       );
@@ -185,7 +185,7 @@ export const fetchChangeOnboardingPublishStatus = createAsyncThunk(
       } else {
         dispatch(
           informSlice.actions.addMessage({
-            type: 'error',
+            type: MessageTypes.ERROR,
             text: i18n.t('notification.groups.updateError')
           })
         );
@@ -250,7 +250,7 @@ export const fetchUpdateOnboarding = createAsyncThunk(
         if (!params.noNotification) {
           dispatch(
             informSlice.actions.addMessage({
-              type: 'success',
+              type: MessageTypes.SUCCESS,
               text: i18n.t('notification.groups.updated')
             })
           );
@@ -258,7 +258,7 @@ export const fetchUpdateOnboarding = createAsyncThunk(
       } else {
         dispatch(
           informSlice.actions.addMessage({
-            type: 'error',
+            type: MessageTypes.ERROR,
             text: i18n.t('notification.groups.updateError')
           })
         );

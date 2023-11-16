@@ -86,7 +86,8 @@ import {
   IconLogoApple,
   IconLogoAndroid,
   IconLogoChrome,
-  IconLogoReact
+  IconLogoReact,
+  IconUpgradeArrow
 } from './icons';
 
 const icons: any = {
@@ -150,7 +151,8 @@ const icons: any = {
   'logo-apple': IconLogoApple,
   'logo-android': IconLogoAndroid,
   'logo-chrome': IconLogoChrome,
-  'logo-react': IconLogoReact
+  'logo-react': IconLogoReact,
+  'upgrade-arrow': IconUpgradeArrow
 };
 
 const flagIcons: any = {

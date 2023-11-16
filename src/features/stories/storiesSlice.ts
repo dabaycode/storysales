@@ -6,7 +6,8 @@ import {
   COPY_WIDGET_DEVIATION,
   makeNewWidgetFromExist,
   convertStoryFromRaw,
-  templateStoriesSlice
+  templateStoriesSlice,
+  MessageTypes
 } from '@features';
 import {
   BackgroundType,
@@ -816,7 +817,7 @@ export const fetchUpdateStoryBackground = createAsyncThunk(
     } else {
       dispatch(
         informSlice.actions.addMessage({
-          type: 'error',
+          type: MessageTypes.ERROR,
           text: i18n.t('notification.files.uploadeError')
         })
       );
@@ -873,14 +874,14 @@ export const fetchChangeStoriesLayerVisibility = createAsyncThunk<
     if (!params.isHidden) {
       dispatch(
         informSlice.actions.addMessage({
-          type: 'success',
+          type: MessageTypes.SUCCESS,
           text: i18n.t('notification.stories.shown')
         })
       );
     } else {
       dispatch(
         informSlice.actions.addMessage({
-          type: 'success',
+          type: MessageTypes.SUCCESS,
           text: i18n.t('notification.stories.hidden')
         })
       );
@@ -888,7 +889,7 @@ export const fetchChangeStoriesLayerVisibility = createAsyncThunk<
   } else {
     dispatch(
       informSlice.actions.addMessage({
-        type: 'error',
+        type: MessageTypes.ERROR,
         text: i18n.t('notification.stories.updateError')
       })
     );
@@ -937,14 +938,14 @@ export const fetchChangeStoryVisibility = createAsyncThunk<
     if (!params.isHidden) {
       dispatch(
         informSlice.actions.addMessage({
-          type: 'success',
+          type: MessageTypes.SUCCESS,
           text: i18n.t('notification.stories.shown')
         })
       );
     } else {
       dispatch(
         informSlice.actions.addMessage({
-          type: 'success',
+          type: MessageTypes.SUCCESS,
           text: i18n.t('notification.stories.hidden')
         })
       );
@@ -952,7 +953,7 @@ export const fetchChangeStoryVisibility = createAsyncThunk<
   } else {
     dispatch(
       informSlice.actions.addMessage({
-        type: 'error',
+        type: MessageTypes.ERROR,
         text: i18n.t('notification.stories.updateError')
       })
     );
@@ -1018,7 +1019,7 @@ export const fetchUpdateStoryWidgetBackground = createAsyncThunk(
     } else {
       dispatch(
         informSlice.actions.addMessage({
-          type: 'error',
+          type: MessageTypes.ERROR,
           text: i18n.t('notification.files.uploadeError')
         })
       );
@@ -1133,14 +1134,14 @@ export const fetchRemoveStory = createAsyncThunk(
 
       dispatch(
         informSlice.actions.addMessage({
-          type: 'success',
+          type: MessageTypes.SUCCESS,
           text: i18n.t('notification.stories.removed')
         })
       );
     } else {
       dispatch(
         informSlice.actions.addMessage({
-          type: 'error',
+          type: MessageTypes.ERROR,
           text: i18n.t('notification.stories.removeError')
         })
       );
@@ -1207,14 +1208,14 @@ export const fetchRemoveLayersGroup = createAsyncThunk(
     if (isRemoved) {
       dispatch(
         informSlice.actions.addMessage({
-          type: 'success',
+          type: MessageTypes.SUCCESS,
           text: i18n.t('notification.stories.removed')
         })
       );
     } else {
       dispatch(
         informSlice.actions.addMessage({
-          type: 'error',
+          type: MessageTypes.ERROR,
           text: i18n.t('notification.stories.removeError')
         })
       );
@@ -1270,14 +1271,14 @@ export const fetchUpdateLayersGroupSchedule = createAsyncThunk<
   if (isSuccessful) {
     dispatch(
       informSlice.actions.addMessage({
-        type: 'success',
+        type: MessageTypes.SUCCESS,
         text: i18n.t('notification.stories.saved')
       })
     );
   } else {
     dispatch(
       informSlice.actions.addMessage({
-        type: 'error',
+        type: MessageTypes.ERROR,
         text: i18n.t('notification.stories.updateError')
       })
     );
@@ -1333,7 +1334,7 @@ export const fetchUpdateLayersGroupStatus = createAsyncThunk<
       case StoryStatus.ACTIVE:
         dispatch(
           informSlice.actions.addMessage({
-            type: 'success',
+            type: MessageTypes.SUCCESS,
             text: i18n.t('notification.stories.published')
           })
         );
@@ -1342,7 +1343,7 @@ export const fetchUpdateLayersGroupStatus = createAsyncThunk<
       case StoryStatus.DRAFT:
         dispatch(
           informSlice.actions.addMessage({
-            type: 'success',
+            type: MessageTypes.SUCCESS,
             text: i18n.t('notification.stories.drafted')
           })
         );
@@ -1351,7 +1352,7 @@ export const fetchUpdateLayersGroupStatus = createAsyncThunk<
       case StoryStatus.INACTIVE:
         dispatch(
           informSlice.actions.addMessage({
-            type: 'success',
+            type: MessageTypes.SUCCESS,
             text: i18n.t('notification.stories.archived')
           })
         );
@@ -1360,7 +1361,7 @@ export const fetchUpdateLayersGroupStatus = createAsyncThunk<
   } else {
     dispatch(
       informSlice.actions.addMessage({
-        type: 'error',
+        type: MessageTypes.ERROR,
         text: i18n.t('notification.stories.updateError')
       })
     );
@@ -1409,7 +1410,7 @@ export const fetchUpdateStoryStatus = createAsyncThunk<
       case StoryStatus.ACTIVE:
         dispatch(
           informSlice.actions.addMessage({
-            type: 'success',
+            type: MessageTypes.SUCCESS,
             text: i18n.t('notification.stories.published')
           })
         );
@@ -1418,7 +1419,7 @@ export const fetchUpdateStoryStatus = createAsyncThunk<
       case StoryStatus.DRAFT:
         dispatch(
           informSlice.actions.addMessage({
-            type: 'success',
+            type: MessageTypes.SUCCESS,
             text: i18n.t('notification.stories.drafted')
           })
         );
@@ -1427,7 +1428,7 @@ export const fetchUpdateStoryStatus = createAsyncThunk<
       case StoryStatus.INACTIVE:
         dispatch(
           informSlice.actions.addMessage({
-            type: 'success',
+            type: MessageTypes.SUCCESS,
             text: i18n.t('notification.stories.archived')
           })
         );
@@ -1436,7 +1437,7 @@ export const fetchUpdateStoryStatus = createAsyncThunk<
   } else {
     dispatch(
       informSlice.actions.addMessage({
-        type: 'error',
+        type: MessageTypes.ERROR,
         text: i18n.t('notification.stories.updateError')
       })
     );
@@ -1469,7 +1470,7 @@ export const fetchSaveStories = createAsyncThunk(
     if (!params.noNotification) {
       dispatch(
         informSlice.actions.addMessage({
-          type: 'success',
+          type: MessageTypes.SUCCESS,
           // @ts-ignore
           text: i18n.t('notification.stories.saved')
         })

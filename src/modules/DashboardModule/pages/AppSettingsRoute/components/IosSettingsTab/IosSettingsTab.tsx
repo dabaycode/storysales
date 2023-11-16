@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import block from 'bem-cn';
 import { useSelector } from 'react-redux';
-import { informSlice } from '@features';
+import { MessageTypes, informSlice } from '@features';
 import { IconSaveFresh, IconIos } from '@components';
 import { FreshButton, FreshInput } from '@components/_fresh';
 import { RootState, useAppDispatch } from '../../../../../../store';
@@ -41,7 +41,7 @@ export const IosSettingsTab = () => {
       ).then((res) => {
         dispatch(
           informSlice.actions.addMessage({
-            type: 'success',
+            type: MessageTypes.SUCCESS,
             text: 'Update successful'
           })
         );

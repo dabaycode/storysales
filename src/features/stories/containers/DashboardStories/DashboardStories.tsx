@@ -17,8 +17,10 @@ import {
   StoryScheduleModal,
   StoryShareModal
 } from '@features/stories/components';
+import { AppFeatures } from '@features/user/consts';
 import { nanoid } from 'nanoid';
 import { MOCK_STORY_STYLE } from '@features/consts';
+import { useGetActionByAccess } from '@features/user';
 import { Icon } from '@components';
 import { getActiveStoriesFlattenedArr } from '@utils';
 import AddStory from '../AddStory/AddStory';
@@ -53,6 +55,8 @@ export const DashboardStories: React.FC<PropsType> = ({ isLoading, type }) => {
   const [shareStoryId, setShareStoryId] = useState<string | null>(null);
 
   const currentLocale = useSelector((store: RootState) => store.appManager.currentLocale) ?? 'en';
+
+  const getClickAction = useGetActionByAccess();
 
   let lastLayersGroupPosition = 0;
 
@@ -199,7 +203,12 @@ export const DashboardStories: React.FC<PropsType> = ({ isLoading, type }) => {
                     {(filter === StoryStatus.DRAFT || filter === StoryStatus.INACTIVE) && (
                       <button
                         className={b('btn')}
-                        onClick={handlePublish(story.layerData.layersGroupId, story)}
+                        onClick={() =>
+                          getClickAction(
+                            AppFeatures.PUBLISH_STORIES,
+                            handlePublish(story.layerData.layersGroupId, story)
+                          )
+                        }
                       >
                         <Icon className={b('btn-icon').toString()} name="publish" />
                         {t('dashboard.stories.publish')}

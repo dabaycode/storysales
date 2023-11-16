@@ -29,7 +29,7 @@ import { useTranslation } from 'react-i18next';
 import { EmojiData } from 'emoji-mart';
 import { API } from '@services';
 import { nanoid } from 'nanoid';
-import { onUploadProgress } from '@features/inform';
+import { MessageTypes, onUploadProgress } from '@features/inform';
 import {
   BackgroundColorType,
   QuizMultipleAnswerWithImageWidgetParamsType,
@@ -80,7 +80,7 @@ export const QuizMultipleAnswerWithImageWidgetSettings: React.FC<QuizMultipleAns
     if (files[0] && files[0].size / KB_IN_MB > MAX_ANSWER_IMAGE_SIZE_KB) {
       dispatch(
         informSlice.actions.addMessage({
-          type: 'warn',
+          type: MessageTypes.WARN,
           text: `${t('errors.fileSize')} ${MAX_ANSWER_IMAGE_SIZE_MB}MB.`
         })
       );
@@ -96,7 +96,7 @@ export const QuizMultipleAnswerWithImageWidgetSettings: React.FC<QuizMultipleAns
         dispatch(
           informSlice.actions.addMessage({
             id: newModalId,
-            type: 'progress',
+            type: MessageTypes.PROGRESS,
             // @ts-ignore
             text: file.name
           })

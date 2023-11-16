@@ -32,7 +32,7 @@ import {
 } from '@features/stories/storiesSlice';
 import { nanoid } from 'nanoid';
 import { BackgroundBlob, StoryStatus } from '@features/stories/types';
-import { informSlice } from '@features/inform';
+import { MessageTypes, informSlice } from '@features/inform';
 import { onUploadProgress } from '@features/inform/utils';
 import { useTranslation } from 'react-i18next';
 import {
@@ -119,7 +119,7 @@ export const StoryDesignTools: React.FC = () => {
       dispatch(
         informSlice.actions.addMessage({
           id: newModalId,
-          type: 'progress',
+          type: MessageTypes.PROGRESS,
           // @ts-ignore
           text: background.value.name
         })

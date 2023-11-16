@@ -12,6 +12,7 @@ import { RootState, useAppDispatch } from '@store';
 import {
   BackgroundBlob,
   GroupsType,
+  MessageTypes,
   createObjectWithPosition,
   fetchUpdateStoryWidgetBackground,
   fetchUpdateTemplateStoryWidgetBackground,
@@ -141,7 +142,7 @@ export const EditorSimpleTab = () => {
     dispatch(
       informSlice.actions.addMessage({
         id: newModalId,
-        type: 'progress',
+        type: MessageTypes.PROGRESS,
         // @ts-ignoresss
         text: file.name
       })

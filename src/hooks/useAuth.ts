@@ -1,13 +1,13 @@
 import { useEffect } from 'react';
 import { useHistory } from 'react-router-dom';
-import { useDispatch, useSelector } from 'react-redux';
+import { useSelector } from 'react-redux';
 import { fetchInitUser } from '@features';
-import { RootState } from '@store';
+import { RootState, useAppDispatch } from '@store';
 import { Auth } from '@utils';
 
 export const useAuth = () => {
   const history = useHistory();
-  const dispatch = useDispatch();
+  const dispatch = useAppDispatch();
   const user = useSelector((store: RootState) => store.user.user);
 
   useEffect(() => {

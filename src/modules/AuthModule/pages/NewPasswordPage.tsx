@@ -3,7 +3,7 @@ import React from 'react';
 import { FormSubmitHandler } from 'redux-form';
 import { useHistory } from 'react-router-dom';
 import { NewPasswordForm } from '@forms';
-import { informSlice } from '@features';
+import { MessageTypes, informSlice } from '@features';
 import { useTranslation } from 'react-i18next';
 import { Auth } from '@utils';
 import { AuthLayout } from '@layouts';
@@ -29,7 +29,7 @@ export const NewPasswordPage: React.FC = () => {
         } else {
           dispatch(
             informSlice.actions.addMessage({
-              type: 'error',
+              type: MessageTypes.ERROR,
               text: t('errors.somethingWentWrongs')
             })
           );

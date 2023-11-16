@@ -3,15 +3,17 @@ import { Link, useHistory } from 'react-router-dom';
 import block from 'bem-cn';
 import cn from 'classnames';
 import { useTranslation } from 'react-i18next';
-import { useDispatch, useSelector } from 'react-redux';
-import { RootState } from '@store';
+import { useSelector } from 'react-redux';
+import { RootState, useAppDispatch } from '@store';
+import { informSlice } from '@features';
 import {
   Logo,
   IconSelectArrowFresh,
   IconProfile,
   IconDashboardSettings,
   IconLogout,
-  TrialTimer
+  TrialTimer,
+  IconUpgradeArrow
 } from '@components';
 import { Auth, logout } from '@utils';
 import { Drop } from '@custom';
@@ -30,7 +32,7 @@ const b = block('Header');
 export const Header: React.FC<HeaderProps> = (props) => {
   const { leftNav, centerNav, className, withLogo = true } = props;
 
-  const dispatch = useDispatch();
+  const dispatch = useAppDispatch();
   const history = useHistory();
 
   const handleLogout = () => {

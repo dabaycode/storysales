@@ -74,7 +74,7 @@ export const PlansTab: React.FC = () => {
             ?.currency
         },
         yearly: {
-          id: product.prices?.find((price: ProductPrice) => price.interval === 'month')?.id,
+          id: product.prices?.find((price: ProductPrice) => price.interval === 'year')?.id,
           amount: product.prices?.find((price: ProductPrice) => price.interval === 'year')
             ?.unitAmount,
           currency: product.prices?.find((price: ProductPrice) => price.interval === 'year')
@@ -86,10 +86,6 @@ export const PlansTab: React.FC = () => {
     .sort((a: any, b: any) => a.prices[showMode].amount - b.prices[showMode].amount);
 
   const handleBuyClick = async (priceId: string) => {
-    if (userSubcription.isTrialing) {
-      await API.subscription.cancelSubscription();
-    }
-
     const { data } = await API.subscription.checkoutSession({ priceId });
 
     if (data?.url) {
