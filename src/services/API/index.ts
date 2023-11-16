@@ -322,8 +322,13 @@ export const API = {
           status: 'draft',
           is_hidden: false,
           start_time: DateTime.now().toISO(),
-          background: params.story?.background || '',
-          widgets: params.story?.widgets || []
+          background: params.story?.storyData[locale].background || '',
+          widgets: params.story?.storyData[locale].widgets
+            ? params.story?.storyData[locale].widgets.map((widget: any) => ({
+              ...widget,
+              id: `W${nanoid()}`
+            }))
+            : []
         };
       });
 
@@ -375,8 +380,8 @@ export const API = {
           locales.forEach((locale: string) => {
             data.story_data[locale] = {
               ...story.storyData[locale],
-              widgets: story.widgets,
-              background: story.background
+              widgets: story.storyData[locale].widgets,
+              background: story.storyData[locale].background
             };
           });
         }
@@ -411,8 +416,13 @@ export const API = {
           status: 'draft',
           is_hidden: false,
           start_time: DateTime.now().toISO(),
-          background: params.story?.background || '',
-          widgets: params.story?.widgets || []
+          background: params.story?.storyData[locale].background || '',
+          widgets: params.story?.storyData[locale].widgets
+            ? params.story?.storyData[locale].widgets.map((widget: any) => ({
+              ...widget,
+              id: `W${nanoid()}`
+            }))
+            : []
         };
       });
 
@@ -474,8 +484,8 @@ export const API = {
           locales.forEach((locale: string) => {
             data.story_data[locale] = {
               ...story.storyData[locale],
-              widgets: story.widgets,
-              background: story.background
+              widgets: story.storyData[locale].widgets,
+              background: story.storyData[locale].background
             };
           });
         }
