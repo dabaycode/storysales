@@ -151,7 +151,7 @@ export const SettingsFontSelector: React.FC<SettingsFontSelectorProps> = (props)
                       className={b('option', { current: font.family === value })}
                       key={font.family}
                       style={{ fontFamily: font.family }}
-                      onClick={handleSelect(font.family)}
+                      onClick={handleSelect(font.family ?? '')}
                     >
                       {font.family}
                       {font.family === value && <CheckIcon />}
