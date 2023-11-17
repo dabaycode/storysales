@@ -428,8 +428,6 @@ export const API = {
         }
       };
 
-      console.log(params.story);
-
       locales.forEach((locale: string) => {
         let background = '' as any;
 
