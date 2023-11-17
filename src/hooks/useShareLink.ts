@@ -6,14 +6,16 @@ import { useMemo } from 'react';
 export const useShareLink = ({
   groupId,
   storyId,
+  layerId,
   type
 }: {
   groupId: string;
   storyId?: string;
+  layerId?: string;
   type: GroupsType;
 }) => {
   const storiesGroup = useGroup(groupId, type);
-  const story = useGetStory(storyId);
+  const story = useGetStory(layerId, storyId);
 
   const link = useMemo(() => {
     if (story?.layerData.shortDataId) {

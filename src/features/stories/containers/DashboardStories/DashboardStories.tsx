@@ -49,8 +49,14 @@ export const DashboardStories: React.FC<PropsType> = ({ isLoading, type }) => {
   const filter = useSelector((state: RootState) => state.stories.filter);
   const onDefaultLocale = useIsDefaultLanguageChoosen();
   const [storyToSchedule, setStoryToSchedule] = useState<Story | null>(null);
-  const [publishedStoryId, setPublishedStoryId] = useState<string | null>(null);
-  const [shareStoryId, setShareStoryId] = useState<string | null>(null);
+  const [publishedStoryId, setPublishedStoryId] = useState<{
+    storyId: string;
+    layerId: string;
+  } | null>(null);
+  const [shareStoryId, setShareStoryId] = useState<{
+    storyId: string;
+    layerId: string;
+  } | null>(null);
 
   const currentLocale = useSelector((store: RootState) => store.appManager.currentLocale) ?? 'en';
 
@@ -78,7 +84,10 @@ export const DashboardStories: React.FC<PropsType> = ({ isLoading, type }) => {
     dispatch(
       fetchUpdateLayersGroupStatus({ appId, groupId, layersGroupId, status: StoryStatus.ACTIVE })
     ).then(() => {
-      setPublishedStoryId(story.id);
+      setPublishedStoryId({
+        storyId: story.id,
+        layerId: story.layerData.layersGroupId
+      });
     });
   };
 
@@ -105,6 +114,12 @@ export const DashboardStories: React.FC<PropsType> = ({ isLoading, type }) => {
             groupId,
             story: {
               ...stories[story.layerData.layersGroupId].layers[layerId],
+              widgets: stories[story.layerData.layersGroupId].layers[layerId].widgets.map(
+                (widget) => ({
+                  ...widget,
+                  id: `W${nanoid()}`
+                })
+              ),
               layerData: {
                 ...layerData,
                 isDefaultLayer:
@@ -140,8 +155,11 @@ export const DashboardStories: React.FC<PropsType> = ({ isLoading, type }) => {
     setStoryToSchedule(story);
   };
 
-  const openShareModal = (id: string) => {
-    setShareStoryId(id);
+  const openShareModal = ({ storyId, layerId }: { storyId: string; layerId: string }) => {
+    setShareStoryId({
+      storyId,
+      layerId
+    });
   };
 
   if (isLoading) {
@@ -225,7 +243,15 @@ export const DashboardStories: React.FC<PropsType> = ({ isLoading, type }) => {
                     </button>
 
                     {filter === StoryStatus.ACTIVE && (
-                      <button className={b('toolbarBtn')} onClick={() => openShareModal(story.id)}>
+                      <button
+                        className={b('toolbarBtn')}
+                        onClick={() =>
+                          openShareModal({
+                            storyId: story.id,
+                            layerId: story.layerData.layersGroupId
+                          })
+                        }
+                      >
                         <Icon className={b('toolbarBtnIcon').toString()} name="share" />
                       </button>
                     )}
@@ -283,7 +309,8 @@ export const DashboardStories: React.FC<PropsType> = ({ isLoading, type }) => {
           groupId={groupId}
           isAfterPublish={!!publishedStoryId}
           isOpen
-          storyId={publishedStoryId || shareStoryId || ''}
+          layerId={publishedStoryId?.layerId || shareStoryId?.layerId || ''}
+          storyId={publishedStoryId?.storyId || shareStoryId?.storyId || ''}
           type={type}
           onClose={() => {
             setPublishedStoryId(null);
