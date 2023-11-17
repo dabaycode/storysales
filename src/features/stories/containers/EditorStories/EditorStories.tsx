@@ -625,6 +625,7 @@ export const EditorStories: React.FC<EditorStoriesProps> = () => {
           groupId={groupId}
           isAfterPublish={shareStoryId === lastPublishedStoryId}
           isOpen
+          layerId={selectedLayersGroupId}
           storyId={shareStoryId}
           theme="dark"
           type={type}

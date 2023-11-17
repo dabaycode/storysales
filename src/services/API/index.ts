@@ -2,6 +2,7 @@ import axios from 'axios';
 import { nanoid } from 'nanoid';
 import { GroupsType, LayerData, Story, Templates } from '@features';
 import { DateTime } from 'luxon';
+import { BackgroundType } from '@modules';
 import { Auth } from '@utils';
 
 export const API = {
@@ -317,13 +318,35 @@ export const API = {
       };
 
       locales.forEach((locale: string) => {
+        let background = '' as any;
+
+        if (params.story?.storyData?.[locale].background) {
+          background = params.story?.storyData?.[locale].background;
+        } else if (params.story?.background) {
+          background = params.story?.background;
+        }
+
+        let widgets = [] as any;
+
+        if (params.story?.storyData?.[locale].widgets) {
+          widgets = params.story?.storyData?.[locale].widgets.map((widget: any) => ({
+            ...widget,
+            id: `W${nanoid()}`
+          }));
+        } else if (params.story?.widgets && params.story?.widgets.length) {
+          widgets = params.story?.widgets.map((widget: any) => ({
+            ...widget,
+            id: `W${nanoid()}`
+          }));
+        }
+
         // @ts-ignore
         data.story_data[locale] = {
           status: 'draft',
           is_hidden: false,
           start_time: DateTime.now().toISO(),
-          background: params.story?.background || '',
-          widgets: params.story?.widgets || []
+          background,
+          widgets
         };
       });
 
@@ -406,13 +429,35 @@ export const API = {
       };
 
       locales.forEach((locale: string) => {
+        let background = '' as any;
+
+        if (params.story?.storyData?.[locale].background) {
+          background = params.story?.storyData?.[locale].background;
+        } else if (params.story?.background) {
+          background = params.story?.background;
+        }
+
+        let widgets = [] as any;
+
+        if (params.story?.storyData?.[locale].widgets) {
+          widgets = params.story?.storyData?.[locale].widgets.map((widget: any) => ({
+            ...widget,
+            id: `W${nanoid()}`
+          }));
+        } else if (params.story?.widgets && params.story?.widgets.length) {
+          widgets = params.story?.widgets.map((widget: any) => ({
+            ...widget,
+            id: `W${nanoid()}`
+          }));
+        }
+
         // @ts-ignore
         data.story_data[locale] = {
           status: 'draft',
           is_hidden: false,
           start_time: DateTime.now().toISO(),
-          background: params.story?.background || '',
-          widgets: params.story?.widgets || []
+          background,
+          widgets
         };
       });
 
@@ -474,7 +519,10 @@ export const API = {
           locales.forEach((locale: string) => {
             data.story_data[locale] = {
               ...story.storyData[locale],
-              widgets: story.widgets,
+              widgets: story.widgets.map((widget: any) => ({
+                ...widget,
+                id: `W${nanoid()}`
+              })),
               background: story.background
             };
           });
@@ -482,7 +530,10 @@ export const API = {
 
         data.story_data[currentLocale] = {
           ...story.storyData[currentLocale],
-          widgets: story.widgets,
+          widgets: story.widgets.map((widget: any) => ({
+            ...widget,
+            id: `W${nanoid()}`
+          })),
           background: story.background
         };
       }

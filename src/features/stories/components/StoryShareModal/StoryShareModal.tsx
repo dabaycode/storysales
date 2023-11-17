@@ -13,6 +13,7 @@ interface StoryShareModalProps {
   isOpen: boolean;
   groupId: string;
   storyId: string;
+  layerId: string;
   type: GroupsType;
   isAfterPublish?: boolean;
   onClose(): void;
@@ -21,12 +22,22 @@ interface StoryShareModalProps {
 const b = block('StoryShareModal');
 
 export const StoryShareModal: React.FC<StoryShareModalProps> = (props) => {
-  const { isOpen, theme = 'light', type, isAfterPublish, groupId, storyId, onClose } = props;
+  const {
+    isOpen,
+    theme = 'light',
+    type,
+    layerId,
+    isAfterPublish,
+    groupId,
+    storyId,
+    onClose
+  } = props;
   const { t } = useTranslation();
 
   const link = useShareLink({
     groupId,
     storyId,
+    layerId,
     type
   });
 
