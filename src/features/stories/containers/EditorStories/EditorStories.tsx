@@ -54,6 +54,7 @@ export const INIT_LARGE_CARD_TOP = 17;
 export const INIT_SMALL_CARD_LARGE_TOP = 66;
 export const INIT_LARGE_CARD_PADDING = 169;
 const BACKGROUND_BORDER_RADIUS = 45;
+const HIDDEN_BORDER_RADIUS = 65;
 
 interface EditorStoriesProps {
   mode?: EditorStoriesMode;
@@ -438,6 +439,11 @@ export const EditorStories: React.FC<EditorStoriesProps> = () => {
 
   const cardScaleMemo = useMemo(() => cardScale, [cardScale]);
 
+  const hiddenBorderRadius = getReducedValue(
+    HIDDEN_BORDER_RADIUS * cardSize.width,
+    SIZE_PRESETS[SizePresetKeys.IphoneLarge].width
+  );
+
   const renderStory = useCallback(
     (story: Story) => {
       const isSelected = selectedLayersGroupId === story.layerData.layersGroupId;
@@ -453,6 +459,7 @@ export const EditorStories: React.FC<EditorStoriesProps> = () => {
             currentSizePreset={selectedSizePreset.title}
             editorSize={editorSize}
             groupType={type}
+            hiddenBorderRadius={hiddenBorderRadius}
             innerClassName={b('card', {
               selected: isSelected
             })}

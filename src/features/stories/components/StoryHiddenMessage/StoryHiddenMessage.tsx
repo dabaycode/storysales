@@ -7,19 +7,15 @@ import { Icon } from '@components';
 const b = block('StoryHiddenMessage');
 
 interface StoryHiddenMessageProps {
-  selected?: boolean;
   borderRadius?: number;
 }
 
-export const StoryHiddenMessage: React.FC<StoryHiddenMessageProps> = ({
-  selected,
-  borderRadius
-}) => {
+export const StoryHiddenMessage: React.FC<StoryHiddenMessageProps> = ({ borderRadius }) => {
   const { t } = useTranslation();
 
   return (
     <div
-      className={b({ selected })}
+      className={b()}
       style={{
         borderRadius
       }}

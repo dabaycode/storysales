@@ -7,6 +7,7 @@ import {
   fetchRemoveTemplateLayersGroup,
   fetchRemoveTemplateStory,
   fetchUpdateTemplateLayersGroupStatus,
+  getInteractiveWidgetIds,
   GroupsType,
   SettingsOpenLayerSelect,
   SIZE_PRESETS,
@@ -101,6 +102,8 @@ export const StoryDesignTools: React.FC = () => {
     value: index + 1,
     title: `#${index + 1}`
   }));
+
+  const interactiveWidgetIds = getInteractiveWidgetIds(selectedStory?.widgets ?? []);
 
   let lastLayersGroupPosition = 0;
 
@@ -485,9 +488,13 @@ export const StoryDesignTools: React.FC = () => {
             icon={<Icon name={isPublished ? 'archive' : 'publish'} />}
             onClick={() =>
               !isPublished
-                ? getClickAction(AppFeatures.PUBLISH_STORIES, () =>
-                  handleChangeSatus(StoryStatus.ACTIVE)
-                )
+                ? getClickAction(AppFeatures.PUBLISH_STORIES, () => {
+                  interactiveWidgetIds.length > 0
+                    ? getClickAction(AppFeatures.INTERACTIVE_WIDGETS, () => {
+                      handleChangeSatus(StoryStatus.ACTIVE);
+                    })
+                    : handleChangeSatus(StoryStatus.ACTIVE);
+                })
                 : handleChangeSatus(StoryStatus.DRAFT)
             }
           >

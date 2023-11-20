@@ -14,7 +14,7 @@ interface Props {
   handleSaveChanges(): void;
 }
 
-const SaveChangesModal: React.FunctionComponent<Props> = (props) => {
+const SaveChangesModal: React.FC<Props> = (props) => {
   const { isOpen, onClose, handleSaveChanges, handlRejectChanges } = props;
 
   const { t } = useTranslation();

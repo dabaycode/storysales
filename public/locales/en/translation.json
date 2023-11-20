@@ -146,14 +146,19 @@
                 "addTemplates": "Add templates"
             },
             "cancelPlan": {
-                "title": "Are you sure cancel current plan?",
+                "title": "Are you sure you want to cancel current plan?",
                 "close": "Close",
                 "cancelNow": "Cancel now"
             },
             "downgradePlan": {
-                "title": "Are you sure downgrade current plan?",
+                "title": "Are you sure yo want to downgrade current plan?",
                 "close": "Close",
                 "downgradeNow": "Downgrade now"
+            },
+            "deleteWidgets": {
+                "title": "Are you sure you want to delete all interactive widgets in the story?",
+                "delete": "Delete widgets",
+                "upgrade": "Upgrade plan"
             }
         },
         "stories": {
@@ -337,6 +342,7 @@
         "activateDesc": "All paid plans will be activated automatically after the purchase. You can cancel at any time. Local taxes may apply.",
         "processDesc": "Our order process is conducted by our online reseller Paddle.com. Paddle.com is the Merchant of Record for all our orders. Paddle provides all customer service inquiries and handles returns.",
         "limitsDesc": "*Rate limits per requested domain may apply to protect smaller websites (max 1 request / per second / per unique domain)",
+        "widgetFromAnotherPlanText": "The story contains widgets from another plan. Please update plan or delete widgets.",
         "features": {
             "supportSdk": "Support all SDK",
             "storiesEditor": "Stories editor", 

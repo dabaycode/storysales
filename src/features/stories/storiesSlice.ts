@@ -95,6 +95,12 @@ export const storiesSlice = createSlice({
         );
       }
     },
+    updateStoryWithoutSaving(state, action: PayloadAction<Story>) {
+      if (action.payload.layerData?.layersGroupId) {
+        state.stories[action.payload.layerData.layersGroupId].layers[action.payload.id] =
+          action.payload;
+      }
+    },
     updateStory(state, action: PayloadAction<Story>) {
       if (action.payload.layerData?.layersGroupId) {
         state.stories[action.payload.layerData.layersGroupId].layers[action.payload.id] =
@@ -1519,6 +1525,48 @@ export const fetchSaveStory = createAsyncThunk(
 
     dispatch(
       currentStoriesSlice.actions.setChangedObjectSavingStatusByLayersGroupId({
+        layersGroupId: params.story.layerData.layersGroupId,
+        status: SaveStatus.SAVED
+      })
+    );
+  }
+);
+
+export const fetchUpdateStory = createAsyncThunk(
+  'stories/fetchUpdateStory',
+  async (
+    params: {
+      appId?: string;
+      groupId?: string;
+      story: Story;
+    },
+    { dispatch, getState }
+  ) => {
+    dispatch(
+      storiesSlice.actions.setChangedObjectSavingStatusByLayersGroupId({
+        layersGroupId: params.story.layerData.layersGroupId,
+        status: SaveStatus.SAVING
+      })
+    );
+
+    const state = getState() as any;
+    const currentLocale = state.appManager.currentLocale;
+    const locales = state.appManager.appLocalization.languages.map((lang: any) => lang.shortName);
+
+    dispatch(storiesSlice.actions.updateStoryWithoutSaving(params.story));
+
+    if (params.appId && params.groupId) {
+      await API.stories.update({
+        ...params,
+        appId: params.appId,
+        groupId: params.groupId,
+        currentLocale,
+        locales
+      });
+    }
+
+    dispatch(
+      storiesSlice.actions.setChangedObjectSavingStatusByLayersGroupId({
         layersGroupId: params.story.layerData.layersGroupId,
         status: SaveStatus.SAVED
       })

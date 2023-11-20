@@ -82,11 +82,12 @@
     }
 
     &_white {
-      background: #F8F7F8;
+      background: #FFFFFF;
       color: map-get($fresh-theme-colors, 'black');
 
       &:hover {
-        background: map-get($fresh-theme-colors, 'grey');
+        background: map-get($fresh-theme-colors, 'grey-light');
+        color: map-get($fresh-theme-colors, 'black');
       }
     }
   }

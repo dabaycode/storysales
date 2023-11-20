@@ -92,6 +92,12 @@ export const templateStoriesSlice = createSlice({
         );
       }
     },
+    updateStoryWithoutSaving(state, action: PayloadAction<Story>) {
+      if (action.payload.layerData?.layersGroupId) {
+        state.stories[action.payload.layerData.layersGroupId].layers[action.payload.id] =
+          action.payload;
+      }
+    },
     updateStory(state, action: PayloadAction<Story>) {
       if (action.payload.layerData?.layersGroupId) {
         state.stories[action.payload.layerData.layersGroupId].layers[action.payload.id] =

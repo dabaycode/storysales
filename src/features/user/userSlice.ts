@@ -100,7 +100,10 @@ export const fetchUpdateSubscription = createAsyncThunk(
   async (params: { priceId: string; plan: UserPlan }, { dispatch, getState }) => {
     const { data } = await API.subscription.updateSubscription({ priceId: params.priceId });
 
-    if (data && data.status === UserSubscriptionStatus.ACTIVE) {
+    if (
+      (data && data.status === UserSubscriptionStatus.ACTIVE) ||
+      data.status === UserSubscriptionStatus.TRIALING
+    ) {
       const state: any = getState();
 
       dispatch(

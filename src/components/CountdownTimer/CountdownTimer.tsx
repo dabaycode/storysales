@@ -32,7 +32,7 @@ export const CountdownTimer: React.FC<CountdownTimerProps> = ({
     return () => clearInterval(interval);
   }, [time]);
 
-  const isExpired = time === 0;
+  const isExpired = time <= 0;
 
   const displayedDuration = humanizeDuration(time * 1000, {
     largest: 1,

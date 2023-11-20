@@ -1,7 +1,7 @@
 @import "./src/variables.scss";
 
 .StoryHiddenMessage {
-  width: 100%;
+  width: calc(100% + 1px);
   height: 100%;
   position: absolute;
   background: rgba($color: map-get($theme-colors, 'grey'), $alpha: 0.8);
