@@ -3,7 +3,8 @@ import block from 'bem-cn';
 import { useParams, useHistory } from 'react-router-dom';
 import { useSelector } from 'react-redux';
 import { useTranslation } from 'react-i18next';
-import { CropProps, GroupItem, GroupsType, StoriesGroup } from '@features';
+import { CropProps, GroupItem, GroupsType, StoriesGroup, useGetActionByAccess } from '@features';
+import { AppFeatures } from '@features/user/consts';
 import { Icon } from '@components';
 import { CreateGroupModal } from '../CreateGroupModal/CreateGroupModal';
 import { RootState, useAppDispatch } from '../../../../store';
@@ -36,6 +37,8 @@ export const GroupsLine: React.FC<GroupsLineProps> = ({
   const history = useHistory();
   const appState = useSelector((state: RootState) => state);
   const currentLocale = appState.appManager.currentLocale;
+
+  const onAddClick = useGetActionByAccess();
 
   const { t } = useTranslation();
   const { appId, groupId } = useParams<{ appId: string; groupId?: string }>();
@@ -93,7 +96,19 @@ export const GroupsLine: React.FC<GroupsLineProps> = ({
     <>
       <div className={b({ showed: !!appId })}>
         <div className={b('groupsList')}>
-          <button className={b('groupItem', { grey: true })} onClick={handleOpenModal}>
+          <button
+            className={b('groupItem', { grey: true })}
+            onClick={() =>
+              onAddClick(
+                type === GroupsType.GROUP
+                  ? AppFeatures.CREATE_STORIES
+                  : AppFeatures.CREATE_ONBOARDING,
+                () => {
+                  handleOpenModal();
+                }
+              )
+            }
+          >
             <span className={b('addGroup', { squared: type === GroupsType.ONBOARDING })}>
               <Icon className={b('addGroupIcon').toString()} name="add-large" variant="editor" />
             </span>

@@ -272,9 +272,9 @@ export const StoryEditor: React.FC<StoryEditorProps> = ({
 
         <div className={b('protector')}>
           {(groupType === GroupsType.GROUP || groupType === GroupsType.ONBOARDING) &&
-            !isInteractiveWidgetsAvailable &&
-            interactiveWidgetIds.length > 0 &&
-            subsription.plan !== UserPlan.FREE ? (
+          !isInteractiveWidgetsAvailable &&
+          interactiveWidgetIds.length > 0 &&
+          subsription.plan !== UserPlan.FREE ? (
             <StoryLimitedWidgets
               appId={appId}
               borderRadius={hiddenBorderRadius}
@@ -282,6 +282,7 @@ export const StoryEditor: React.FC<StoryEditorProps> = ({
               interactiveWidgetIds={interactiveWidgetIds}
               isEditorMode
               story={story}
+              type={type}
             />
           ) : (
             isHidden && <StoryHiddenMessage borderRadius={hiddenBorderRadius} />

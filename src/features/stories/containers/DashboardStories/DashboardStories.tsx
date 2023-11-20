@@ -55,7 +55,6 @@ export const DashboardStories: React.FC<PropsType> = ({ isLoading, type }) => {
   const filter = useSelector((state: RootState) => state.stories.filter);
   const onDefaultLocale = useIsDefaultLanguageChoosen();
   const [storyToSchedule, setStoryToSchedule] = useState<Story | null>(null);
-  const [isDeleteWidgetsModalOpen, setIsDeleteWidgetsModalOpen] = useState<boolean>(false);
   const [publishedStoryId, setPublishedStoryId] = useState<{
     storyId: string;
     layerId: string;
@@ -212,109 +211,112 @@ export const DashboardStories: React.FC<PropsType> = ({ isLoading, type }) => {
             return (
               <div className={b('storyItem')} key={story.id}>
                 <div className={b('story')}>
-                  {!isInteractiveWidgetsAvailable &&
-                    interactiveWidgetIds.length > 0 &&
-                    subsription.plan !== UserPlan.FREE ? (
-                    <StoryLimitedWidgets
-                      appId={appId}
-                      groupId={groupId}
-                      interactiveWidgetIds={interactiveWidgetIds}
-                      story={story}
-                    />
-                  ) : (
-                    <>
-                      <ErrorBoundary FallbackComponent={StoryRenderingFallback}>
-                        <StoryPreview dashboardVariant story={story} />
-                      </ErrorBoundary>
-                      <div className={b('overlay')}>
-                        <div className={b('mainButtons')}>
-                          <Link
-                            className={b('btn')}
-                            to={{
-                              pathname: `/editor/${appId}/${type}/${groupId}`,
-                              state: { story: story.id }
-                            }}
-                          >
-                            <Icon className={b('btn-icon').toString()} name="edit-fresh" />
-                            {t('dashboard.stories.openInEditor')}
-                          </Link>
-
-                          {(filter === StoryStatus.DRAFT || filter === StoryStatus.INACTIVE) && (
-                            <button
+                  <>
+                    <ErrorBoundary FallbackComponent={StoryRenderingFallback}>
+                      <StoryPreview dashboardVariant story={story} />
+                    </ErrorBoundary>
+                    <div className={b('overlay')}>
+                      {!isInteractiveWidgetsAvailable &&
+                        interactiveWidgetIds.length > 0 &&
+                        subsription.plan !== UserPlan.FREE ? (
+                        <StoryLimitedWidgets
+                          appId={appId}
+                          groupId={groupId}
+                          interactiveWidgetIds={interactiveWidgetIds}
+                          story={story}
+                          type={type}
+                        />
+                      ) : (
+                        <>
+                          <div className={b('mainButtons')}>
+                            <Link
                               className={b('btn')}
-                              onClick={() =>
-                                getClickAction(
-                                  AppFeatures.PUBLISH_STORIES,
-                                  handlePublish(story.layerData.layersGroupId, story)
-                                )
-                              }
+                              to={{
+                                pathname: `/editor/${appId}/${type}/${groupId}`,
+                                state: { story: story.id }
+                              }}
                             >
-                              <Icon className={b('btn-icon').toString()} name="publish" />
-                              {t('dashboard.stories.publish')}
-                            </button>
-                          )}
+                              <Icon className={b('btn-icon').toString()} name="edit-fresh" />
+                              {t('dashboard.stories.openInEditor')}
+                            </Link>
 
-                          {(filter === StoryStatus.ACTIVE || filter === StoryStatus.INACTIVE) && (
-                            <button
-                              className={b('btn')}
-                              onClick={handleUnpublish(story.layerData.layersGroupId)}
-                            >
-                              <Icon className={b('btn-icon').toString()} name="archive" />
-                              {t('dashboard.stories.removeToDraft')}
-                            </button>
-                          )}
-                        </div>
-                        <div className={b('toolBar')}>
-                          <button
-                            className={b('toolbarBtn')}
-                            onClick={() => openScheduleModal(story)}
-                          >
-                            <Icon
-                              className={b('toolbarBtnIcon', { white: true }).toString()}
-                              name="calendar-fresh"
-                            />
-                          </button>
+                            {(filter === StoryStatus.DRAFT || filter === StoryStatus.INACTIVE) && (
+                              <button
+                                className={b('btn')}
+                                onClick={() =>
+                                  getClickAction(
+                                    AppFeatures.PUBLISH_STORIES,
+                                    handlePublish(story.layerData.layersGroupId, story)
+                                  )
+                                }
+                              >
+                                <Icon className={b('btn-icon').toString()} name="publish" />
+                                {t('dashboard.stories.publish')}
+                              </button>
+                            )}
 
-                          {filter === StoryStatus.ACTIVE && (
+                            {(filter === StoryStatus.ACTIVE || filter === StoryStatus.INACTIVE) && (
+                              <button
+                                className={b('btn')}
+                                onClick={handleUnpublish(story.layerData.layersGroupId)}
+                              >
+                                <Icon className={b('btn-icon').toString()} name="archive" />
+                                {t('dashboard.stories.removeToDraft')}
+                              </button>
+                            )}
+                          </div>
+                          <div className={b('toolBar')}>
                             <button
                               className={b('toolbarBtn')}
-                              onClick={() =>
-                                openShareModal({
-                                  storyId: story.id,
-                                  layerId: story.layerData.layersGroupId
-                                })
-                              }
+                              onClick={() => openScheduleModal(story)}
                             >
-                              <Icon className={b('toolbarBtnIcon').toString()} name="share" />
+                              <Icon
+                                className={b('toolbarBtnIcon', { white: true }).toString()}
+                                name="calendar-fresh"
+                              />
                             </button>
-                          )}
 
-                          {onDefaultLocale && (
-                            <>
+                            {filter === StoryStatus.ACTIVE && (
                               <button
                                 className={b('toolbarBtn')}
-                                onClick={() => handleCopyLayersGroup(story)}
+                                onClick={() =>
+                                  openShareModal({
+                                    storyId: story.id,
+                                    layerId: story.layerData.layersGroupId
+                                  })
+                                }
                               >
-                                <Icon
-                                  className={b('toolbarBtnIcon', { white: true }).toString()}
-                                  name="copy"
-                                />
+                                <Icon className={b('toolbarBtnIcon').toString()} name="share" />
                               </button>
-                              <button
-                                className={b('toolbarBtn')}
-                                onClick={handleRemove(story.layerData.layersGroupId)}
-                              >
-                                <Icon
-                                  className={b('toolbarBtnIcon').toString()}
-                                  name="delete-fresh"
-                                />
-                              </button>
-                            </>
-                          )}
-                        </div>
-                      </div>
-                    </>
-                  )}
+                            )}
+
+                            {onDefaultLocale && (
+                              <>
+                                <button
+                                  className={b('toolbarBtn')}
+                                  onClick={() => handleCopyLayersGroup(story)}
+                                >
+                                  <Icon
+                                    className={b('toolbarBtnIcon', { white: true }).toString()}
+                                    name="copy"
+                                  />
+                                </button>
+                                <button
+                                  className={b('toolbarBtn')}
+                                  onClick={handleRemove(story.layerData.layersGroupId)}
+                                >
+                                  <Icon
+                                    className={b('toolbarBtnIcon').toString()}
+                                    name="delete-fresh"
+                                  />
+                                </button>
+                              </>
+                            )}
+                          </div>
+                        </>
+                      )}
+                    </div>
+                  </>
                 </div>
 
                 <div className={b('storyParams')}>

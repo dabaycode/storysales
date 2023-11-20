@@ -343,6 +343,7 @@
         "processDesc": "Our order process is conducted by our online reseller Paddle.com. Paddle.com is the Merchant of Record for all our orders. Paddle provides all customer service inquiries and handles returns.",
         "limitsDesc": "*Rate limits per requested domain may apply to protect smaller websites (max 1 request / per second / per unique domain)",
         "widgetFromAnotherPlanText": "The story contains widgets from another plan. Please update plan or delete widgets.",
+        "widgetFromAnotherPlanStoryText": "The story contains widgets from another plan. Please update plan or delete story.",
         "features": {
             "supportSdk": "Support all SDK",
             "storiesEditor": "Stories editor", 

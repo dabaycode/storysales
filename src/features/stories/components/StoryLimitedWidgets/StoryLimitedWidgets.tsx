@@ -3,7 +3,7 @@ import block from 'bem-cn';
 import { useTranslation } from 'react-i18next';
 import './StoryLimitedWidgets.scss';
 import { useHistory } from 'react-router-dom';
-import { Story, fetchUpdateStory } from '@features';
+import { GroupsType, Story, fetchRemoveStory, fetchUpdateStory } from '@features';
 import { useAppDispatch } from '@store';
 import { FreshButton } from '@components/_fresh';
 import { Icon } from '@components';
@@ -17,10 +17,12 @@ interface StoryLimitedWidgetsProps {
   groupId?: string;
   isEditorMode?: boolean;
   borderRadius?: number;
+  type: GroupsType;
 }
 
 export const StoryLimitedWidgets: React.FC<StoryLimitedWidgetsProps> = ({
   story,
+  type,
   interactiveWidgetIds,
   appId,
   groupId,
@@ -45,6 +47,19 @@ export const StoryLimitedWidgets: React.FC<StoryLimitedWidgetsProps> = ({
     );
   };
 
+  const handleDeleteStory = () => {
+    if (appId && groupId) {
+      dispatch(
+        fetchRemoveStory({
+          appId,
+          groupId,
+          storyId: story.id,
+          layersGroupId: story.layerData.layersGroupId
+        })
+      );
+    }
+  };
+
   return (
     <div
       className={b({ editor: isEditorMode })}
@@ -52,7 +67,11 @@ export const StoryLimitedWidgets: React.FC<StoryLimitedWidgetsProps> = ({
         borderRadius
       }}
     >
-      <p className={b('text')}>{t('plans.widgetFromAnotherPlanText')}</p>
+      <p className={b('text')}>
+        {type === GroupsType.GROUP
+          ? t('plans.widgetFromAnotherPlanText')
+          : t('plans.widgetFromAnotherPlanStoryText')}
+      </p>
       <FreshButton
         className={b('button')}
         leftIcon={<Icon name="upgrade-arrow" />}
@@ -69,7 +88,7 @@ export const StoryLimitedWidgets: React.FC<StoryLimitedWidgetsProps> = ({
         leftIcon={<Icon name="delete" />}
         size="md"
         text={t('dashboard.stories.delete')}
-        onClick={handleDeleteWidgets}
+        onClick={type === GroupsType.GROUP ? handleDeleteWidgets : handleDeleteStory}
       />
     </div>
   );
