@@ -22,16 +22,30 @@ export const useRedirectByAccess = (feature: AppFeatures, redirectLink?: string)
       history.goBack();
     }
 
-    dispatch(
-      informSlice.actions.addMessage({
-        type: MessageTypes.DONT_HAVE_ACCESS,
-        text: t('notification.subscription.dontHaveAccess'),
-        action: {
-          text: t('plans.upgrade'),
-          link: '/account/plans',
-          icon: 'upgrade-arrow'
-        }
-      })
-    );
+    if (userSubcription.isTrialing && userSubcription.trialLeft <= 0) {
+      dispatch(
+        informSlice.actions.addMessage({
+          type: MessageTypes.NEED_ACTION,
+          text: t('notification.subscription.needAction'),
+          action: {
+            text: t('plans.upgrade'),
+            link: '/account/plans',
+            icon: 'upgrade-arrow'
+          }
+        })
+      );
+    } else {
+      dispatch(
+        informSlice.actions.addMessage({
+          type: MessageTypes.DONT_HAVE_ACCESS,
+          text: t('notification.subscription.dontHaveAccess'),
+          action: {
+            text: t('plans.upgrade'),
+            link: '/account/plans',
+            icon: 'upgrade-arrow'
+          }
+        })
+      );
+    }
   }
 };

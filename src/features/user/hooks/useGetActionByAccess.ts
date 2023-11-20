@@ -8,7 +8,6 @@ import { AccesibleFeaturesByPlan, AppFeatures } from '../consts';
 
 export const useGetActionByAccess = () => {
   const userSubcription = useGetUserSubscription();
-  const history = useHistory();
   const dispatch = useAppDispatch();
 
   const { t } = useTranslation();
@@ -18,6 +17,18 @@ export const useGetActionByAccess = () => {
 
     if (AccesibleFeaturesByPlan[plan][feature]) {
       action();
+    } else if (userSubcription.isTrialing && userSubcription.trialLeft <= 0) {
+      dispatch(
+        informSlice.actions.addMessage({
+          type: MessageTypes.NEED_ACTION,
+          text: t('notification.subscription.needAction'),
+          action: {
+            text: t('plans.upgrade'),
+            link: '/account/plans',
+            icon: 'upgrade-arrow'
+          }
+        })
+      );
     } else {
       dispatch(
         informSlice.actions.addMessage({

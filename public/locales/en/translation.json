@@ -529,7 +529,8 @@
         "subscription": {
             "updated": "Subscription has updated successfully.",
             "canceled": "Subscription has cancelled successfully.",
-            "dontHaveAccess": "Sorry, you do not have access rights. Please upgrade your plan."
+            "dontHaveAccess": "Sorry, you do not have access rights. Please upgrade your plan.",
+            "needAction": "Your trial has expired, please choose a new plan to continue using StorySDK. After 10 days, we will return all your stories and onboardings to draft status."
         }
     },
     "user": {

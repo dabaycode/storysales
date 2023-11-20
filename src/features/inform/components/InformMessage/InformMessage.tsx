@@ -2,6 +2,7 @@ import React, { useCallback } from 'react';
 import block from 'bem-cn';
 import { useTranslation } from 'react-i18next';
 import { useHistory } from 'react-router-dom';
+import { MessageTypes } from '@features/inform/types';
 import {
   IconClose,
   IconInfoInformation,
@@ -15,7 +16,7 @@ import './InformMessage.scss';
 
 interface Props {
   id: string;
-  type: string;
+  type: MessageTypes;
   text: string;
   progress?: number;
   closeMessage: (id: string) => void;
@@ -28,7 +29,7 @@ interface Props {
 
 const b = block('InformMessage');
 
-export const InformMessage: React.FunctionComponent<Props> = ({
+export const InformMessage: React.FC<Props> = ({
   id,
   type,
   text,
@@ -42,19 +43,19 @@ export const InformMessage: React.FunctionComponent<Props> = ({
 
   const renderTitle = useCallback(() => {
     switch (type) {
-      case 'success':
+      case MessageTypes.SUCCESS:
         return t('notification.types.success');
-      case 'error':
+      case MessageTypes.ERROR:
         return t('notification.types.error');
-      case 'info':
+      case MessageTypes.INFO:
         return t('notification.types.info');
-      case 'warn':
+      case MessageTypes.WARN:
         return t('notification.types.warn');
-      case 'progress':
+      case MessageTypes.PROGRESS:
         return t('notification.types.progressUploading');
-      case 'need-action':
+      case MessageTypes.NEED_ACTION:
         return t('notification.types.needAction');
-      case 'dont-have-access':
+      case MessageTypes.DONT_HAVE_ACCESS:
         return t('notification.types.dontHaveAccess');
       default:
         return type;
@@ -63,19 +64,19 @@ export const InformMessage: React.FunctionComponent<Props> = ({
 
   const renderIcon = useCallback(() => {
     switch (type) {
-      case 'success':
+      case MessageTypes.SUCCESS:
         return <IconInfoSuccess className={b('icon').toString()} />;
-      case 'error':
+      case MessageTypes.ERROR:
         return <IconInfoError className={b('icon').toString()} />;
-      case 'info':
+      case MessageTypes.INFO:
         return <IconInfoInformation className={b('icon').toString()} />;
-      case 'progress':
+      case MessageTypes.PROGRESS:
         return <IconInfoInformation className={b('icon').toString()} />;
-      case 'warn':
+      case MessageTypes.WARN:
         return <IconInfoWarning className={b('icon').toString()} />;
-      case 'need-action':
+      case MessageTypes.NEED_ACTION:
         return <IconInfoWarning className={b('icon').toString()} />;
-      case 'dont-have-access':
+      case MessageTypes.DONT_HAVE_ACCESS:
         return <IconInfoWarning className={b('icon').toString()} />;
       default:
         return type;
@@ -99,7 +100,9 @@ export const InformMessage: React.FunctionComponent<Props> = ({
         <p className={b('title')}>{renderTitle()}</p>
       </section>
 
-      <p className={b('text', { marginBottom: type === 'progress' || !!action })}>{text}</p>
+      <p className={b('text', { marginBottom: type === MessageTypes.PROGRESS || !!action })}>
+        {text}
+      </p>
 
       {action && (
         <FreshButton
@@ -113,7 +116,7 @@ export const InformMessage: React.FunctionComponent<Props> = ({
         />
       )}
 
-      {type === 'progress' && (
+      {type === MessageTypes.PROGRESS && (
         <>
           <p className={b('text', { small: true })}>{`${progress}%`}</p>
           <div className={b('progressBar')}>
