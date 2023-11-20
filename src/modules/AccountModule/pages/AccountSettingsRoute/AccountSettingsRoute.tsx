@@ -31,7 +31,7 @@ export const AccountSettingsRoute: React.FC = () => {
     {
       id: 'billing',
       title: t('user.billing'),
-      link: `https://billing.stripe.com/p/login/dR6dSM0oh0DBaha8ww?prefilled_email=${userEmail}`
+      link: `${process.env.REACT_APP_STRIPE_BILLING_LINK}?prefilled_email=${userEmail}`
     }
   ];
 
