@@ -5,7 +5,6 @@ import cn from 'classnames';
 import { useTranslation } from 'react-i18next';
 import { useSelector } from 'react-redux';
 import { RootState, useAppDispatch } from '@store';
-import { informSlice } from '@features';
 import {
   Logo,
   IconSelectArrowFresh,
@@ -13,7 +12,7 @@ import {
   IconDashboardSettings,
   IconLogout,
   TrialTimer,
-  IconUpgradeArrow
+  HeaderAction
 } from '@components';
 import { Auth, logout } from '@utils';
 import { Drop } from '@custom';
@@ -58,10 +57,24 @@ export const Header: React.FC<HeaderProps> = (props) => {
         </div>
         <div className={b('col', { centered: true })}>{centerNav}</div>
         <div className={b('col', { right: true })}>
-          {userSubcription.isTrialing && (
+          {userSubcription.isUnpaid ? (
             <>
-              <TrialTimer trialLeftTime={userSubcription.trialLeft} userLocale={user.locale} />
+              <HeaderAction
+                actionLink={`${process.env.REACT_APP_STRIPE_BILLING_LINK}?prefilled_email=${user.email}`}
+                actionText={t('user.managePayments')}
+                isExternal
+                text={t('user.billingIssue')}
+              />
               <div className={b('separator')} />
+            </>
+          ) : (
+            <>
+              {userSubcription.isTrialing && (
+                <>
+                  <TrialTimer trialLeftTime={userSubcription.trialLeft} userLocale={user.locale} />
+                  <div className={b('separator')} />
+                </>
+              )}
             </>
           )}
 

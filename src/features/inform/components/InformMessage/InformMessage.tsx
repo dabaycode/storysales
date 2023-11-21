@@ -22,8 +22,9 @@ interface Props {
   closeMessage: (id: string) => void;
   action?: {
     text: string;
-    icon: string;
+    icon?: string;
     link: string;
+    isExternal?: boolean;
   };
 }
 
@@ -106,11 +107,16 @@ export const InformMessage: React.FC<Props> = ({
 
       {action && (
         <FreshButton
-          leftIcon={<Icon name={action.icon} />}
+          leftIcon={action.icon ? <Icon name={action.icon} /> : undefined}
           size="md"
           text={action.text}
           onClick={() => {
-            history?.push(action.link);
+            if (action.isExternal) {
+              window.open(action.link, '_blank');
+            } else {
+              history?.push(action.link);
+            }
+
             closeMessage(id);
           }}
         />

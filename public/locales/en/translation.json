@@ -531,7 +531,8 @@
             "updated": "Subscription has updated successfully.",
             "canceled": "Subscription has cancelled successfully.",
             "dontHaveAccess": "Sorry, you do not have access rights. Please upgrade your plan.",
-            "needAction": "Your trial has expired, please choose a new plan to continue using StorySDK. After 10 days, we will return all your stories and onboardings to draft status."
+            "needAction": "Your trial has expired, please choose a new plan to continue using StorySDK. After 10 days, we will return all your stories and onboardings to draft status.",
+            "billingIssue" :"We were unable to make payment. You have 10 days to correct the error. After 10 days, we will return all your stories and onboardings to draft status."
         }
     },
     "user": {
@@ -542,6 +543,9 @@
         "makeDefault": "Make Default",
         "delete": "Delete",
         "plans": "Plans",
-        "billing": "Billing"
+        "billing": "Billing",
+        "billingIssue": "Billing issue",
+        "managePayments": "Manage payments",
+        "updatePaymentMethod": "Update payment method"
     }
 }

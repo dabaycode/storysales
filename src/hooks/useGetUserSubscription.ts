@@ -16,9 +16,15 @@ export const useGetUserSubscription = () => {
     const isTrialExpired = trialLeft <= 0;
     const isSubscriptionExpired = subscriptionLeft <= 0;
 
+    const isUnpaid =
+      user.subscriptionStatus === UserSubscriptionStatus.INCOMPLETE ||
+      user.subscriptionStatus === UserSubscriptionStatus.UNPAID ||
+      user.subscriptionStatus === UserSubscriptionStatus.INCOMPLETE_EXPIRED;
+
     if (
       (user.subscriptionStatus === UserSubscriptionStatus.TRIALING && isTrialExpired) ||
-      (user.subscriptionStatus === UserSubscriptionStatus.ACTIVE && isSubscriptionExpired)
+      (user.subscriptionStatus === UserSubscriptionStatus.ACTIVE && isSubscriptionExpired) ||
+      isUnpaid
     ) {
       userPlan = UserPlan.FREE;
     } else if (user.role === UserRole.ADMIN) {
@@ -30,6 +36,7 @@ export const useGetUserSubscription = () => {
       isTrialing: user.subscriptionStatus === UserSubscriptionStatus.TRIALING && user.isStartTrial,
       trialLeft,
       subscriptionLeft,
+      isUnpaid,
       isSubscribed:
         (user.plan !== UserPlan.FREE &&
           !user.isStartTrial &&
@@ -44,6 +51,7 @@ export const useGetUserSubscription = () => {
     trialLeft: 0,
     subscriptionLeft: 0,
     isTrialing: false,
-    isSubscribed: false
+    isSubscribed: false,
+    isUnpaid: false
   };
 };

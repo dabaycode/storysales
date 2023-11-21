@@ -15,8 +15,9 @@ export interface Message {
   progress?: any;
   action?: {
     text: string;
-    icon: string;
+    icon?: string;
     link: string;
+    isExternal?: boolean;
   };
 }
 

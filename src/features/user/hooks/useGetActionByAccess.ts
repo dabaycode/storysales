@@ -1,14 +1,14 @@
-import React from 'react';
-import { useHistory } from 'react-router-dom';
 import { MessageTypes, informSlice } from '@features/inform';
 import { useTranslation } from 'react-i18next';
-import { useAppDispatch } from '@store';
+import { RootState, useAppDispatch } from '@store';
+import { useSelector } from 'react-redux';
 import { useGetUserSubscription } from '@hooks';
 import { AccesibleFeaturesByPlan, AppFeatures } from '../consts';
 
 export const useGetActionByAccess = () => {
   const userSubcription = useGetUserSubscription();
   const dispatch = useAppDispatch();
+  const user = useSelector((state: RootState) => state.user.user);
 
   const { t } = useTranslation();
 
@@ -26,6 +26,18 @@ export const useGetActionByAccess = () => {
             text: t('plans.upgrade'),
             link: '/account/plans',
             icon: 'upgrade-arrow'
+          }
+        })
+      );
+    } else if (userSubcription.isUnpaid) {
+      dispatch(
+        informSlice.actions.addMessage({
+          type: MessageTypes.NEED_ACTION,
+          text: t('notification.subscription.billingIssue'),
+          action: {
+            text: t('user.updatePaymentMethod'),
+            link: `${process.env.REACT_APP_STRIPE_BILLING_LINK}?prefilled_email=${user.email}`,
+            isExternal: true
           }
         })
       );
