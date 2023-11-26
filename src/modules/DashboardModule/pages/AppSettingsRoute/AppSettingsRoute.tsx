@@ -6,6 +6,7 @@ import { Tabs, TabType } from '@components';
 import { AppSettingsTab } from './components/AppSettingsTab/AppSettingsTab';
 import { LocalizationTab } from './components/LocalizationTab/LocalizationTab';
 import { StyleTab } from './components/StyleTab/StyleTab';
+import { TeamTab } from './components/TeamTab';
 import './AppSettingsRoute.scss';
 
 const b = block('AppSettingsRoute');
@@ -22,6 +23,11 @@ export const AppSettingsRoute: React.FunctionComponent = () => {
       component: AppSettingsTab
     },
     {
+      id: 'Team',
+      title: t('dashboard.apps.nav.team'),
+      component: TeamTab
+    },
+    {
       id: 'Style',
       title: t('dashboard.apps.nav.style'),
       component: StyleTab
@@ -31,17 +37,11 @@ export const AppSettingsRoute: React.FunctionComponent = () => {
       title: t('dashboard.apps.nav.localization'),
       component: LocalizationTab
     }
-
     // {
     //   id: 'TestDeviceTab',
     //   title: 'Test device',
     //   component: TestDeviceTab
     // },
-    // {
-    //   id: 'TeamTab',
-    //   title: 'Collabolators',
-    //   component: TeamTab
-    // }
   ];
 
   return (

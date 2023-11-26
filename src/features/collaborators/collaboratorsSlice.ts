@@ -1,13 +1,15 @@
 import { createAsyncThunk, createSlice, PayloadAction } from '@reduxjs/toolkit';
 import { API } from '@services';
+import { informSlice, MessageTypes } from '@features/inform';
+import i18n from '../../i18n/i18n';
+import { CollabaratorRole } from './types';
 
-interface Collabarator {
+export interface Collabarator {
   id: string;
   appId: string;
-  collabaratorEmail: string;
-  collabaratorId: string;
+  email: string;
   creatorId: string;
-  role: string;
+  role: CollabaratorRole;
   status: string;
   createdAt: string;
   updatedAt: string;
@@ -50,8 +52,7 @@ export const fetchCollaborators = createAsyncThunk(
           data.data.map((rawCollab: any) => ({
             id: rawCollab.id,
             appId: rawCollab.app_id,
-            collabaratorEmail: rawCollab.collabarator_email,
-            collabaratorId: rawCollab.collabarator_id,
+            email: rawCollab.collaborator_email,
             creatorId: rawCollab.creator_id,
             role: rawCollab.role,
             status: rawCollab.status,
@@ -66,11 +67,25 @@ export const fetchCollaborators = createAsyncThunk(
 
 export const fetchCreateCollaborator = createAsyncThunk(
   'collaborators/fetchCreateCollaborator',
-  async (params: { appId: string; collaboratorEmail: string; role: string }, { dispatch }) => {
+  async (params: { appId: string; email: string; role: CollabaratorRole }, { dispatch }) => {
     const { data } = await API.collabolators.create(params);
 
     if (data.data && !data.error) {
       dispatch(fetchCollaborators(params));
+
+      dispatch(
+        informSlice.actions.addMessage({
+          type: MessageTypes.SUCCESS,
+          text: i18n.t('notification.collaborators.added')
+        })
+      );
+    } else {
+      dispatch(
+        informSlice.actions.addMessage({
+          type: MessageTypes.ERROR,
+          text: i18n.t('notification.collaborators.addError')
+        })
+      );
     }
   }
 );

@@ -75,6 +75,16 @@
             "addGroup": "Add group",
             "addStories": "Add stories"
         },
+        "team": {
+            "title": "Team",
+            "inviteUser": "Invite user",
+            "user": "User",
+            "role": "Role",
+            "action": "Action",
+            "noData": "No team members. No data.",
+            "admin": "App Admin",
+            "member": "App Member"
+        },
         "modals": {
             "schedule": {
                 "title": "Setting publication dates",
@@ -127,6 +137,13 @@
                 "onboardingName": "Onboarding name",
                 "onboardingNamePlaceholder": "Enter onboarding name",
                 "addBtn": "Add onboarding"
+            },
+            "inviteTeamMember": {
+                "enterEmail": "Enter email",
+                "chooseRole": "Choose role",
+                "membersText": "App members have full access to all StorySDK features. But they can’t delete, transfer this app, invite new users and edit user’s roles.",
+                "adminsText": "App admin have full access to all StorySDK features. But they can’t delete and transfer this app. Only app owner can do this.",
+                "inviteUser": "Invite user"
             },
             "addNewTemplate": {
                 "title": "Add new template",
@@ -226,7 +243,8 @@
             "nav": {
                 "settings": "App Settings",
                 "style": "Style",
-                "localization": "Localization"
+                "localization": "Localization",
+                "team": "Team"
             },
             "appName": "App name",
             "appNamePlaceholder": "Application Name",
@@ -533,6 +551,14 @@
             "dontHaveAccess": "Sorry, you do not have access rights. Please upgrade your plan.",
             "needAction": "Your trial has expired, please choose a new plan to continue using StorySDK. After 10 days, we will return all your stories and onboardings to draft status.",
             "billingIssue" :"We were unable to make payment. You have 10 days to correct the error. After 10 days, we will return all your stories and onboardings to draft status."
+        },
+        "collaborators": {
+            "added": "The collaborator has been invited.",
+            "addError": "An error has occurred. The collaborator has not been invited.",
+            "updated": "The collaborator has been updated.",
+            "updateError": "An error has occurred. The collaborator has not been updated.",
+            "deleted": "The collaborator has been deleted.",
+            "deleteError": "An error has occurred. The collaborator has not been deleted."
         }
     },
     "user": {
