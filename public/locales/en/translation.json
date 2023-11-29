@@ -82,8 +82,12 @@
             "role": "Role",
             "action": "Action",
             "noData": "No team members. No data.",
-            "admin": "App Admin",
-            "member": "App Member"
+            "admin": "Admin",
+            "member": "Member",
+            "appAdmin": "App Admin",
+            "appMember": "App Member",
+            "owner": "Owner",
+            "appOwner": "App Owner"
         },
         "modals": {
             "schedule": {
@@ -143,7 +147,13 @@
                 "chooseRole": "Choose role",
                 "membersText": "App members have full access to all StorySDK features. But they can’t delete, transfer this app, invite new users and edit user’s roles.",
                 "adminsText": "App admin have full access to all StorySDK features. But they can’t delete and transfer this app. Only app owner can do this.",
-                "inviteUser": "Invite user"
+                "inviteUser": "Invite user",
+                "editRole": "Edit role"
+            },
+            "deleteTeamMember": {
+                "deleteText": "Are you sure you want to remove",
+                "delete": "Remove",
+                "cancel": "Cancel"
             },
             "addNewTemplate": {
                 "title": "Add new template",
@@ -557,8 +567,8 @@
             "addError": "An error has occurred. The collaborator has not been invited.",
             "updated": "The collaborator has been updated.",
             "updateError": "An error has occurred. The collaborator has not been updated.",
-            "deleted": "The collaborator has been deleted.",
-            "deleteError": "An error has occurred. The collaborator has not been deleted."
+            "removed": "The collaborator has been removed.",
+            "removeError": "An error has occurred. The collaborator has not been removed."
         }
     },
     "user": {

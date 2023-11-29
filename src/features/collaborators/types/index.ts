@@ -1,4 +1,5 @@
 export enum CollabaratorRole {
-  ADMIN = 'ADMIN',
-  MEMBER = 'MEMBER'
+  OWNER = 'Owner',
+  ADMIN = 'Admin',
+  MEMBER = 'Member'
 }

@@ -2,12 +2,21 @@ import React, { useEffect, useState } from 'react';
 import block from 'bem-cn';
 import { useTranslation } from 'react-i18next';
 import { RootState, useAppDispatch } from '@store';
-import { Collabarator, CollabaratorRole, fetchCollaborators } from '@features';
+import {
+  Collabarator,
+  CollabaratorRole,
+  fetchCollaborators,
+  fetchRemoveCollaborator,
+  useGetActionByAccess
+} from '@features';
 import { useParams } from 'react-router-dom';
 import { useSelector } from 'react-redux';
+import { AppFeatures } from '@features/user/consts';
 import { FreshButton, FreshTable, FreshTableDataRow } from '@components/_fresh';
-import './TeamTab.scss';
+import { IconDeleteFresh, IconEditFresh } from '@components';
 import { InviteTeamMemberModal } from './_components';
+import { RemoveTeamMemberModal } from './_components/RemoveTeamMemberModal';
+import './TeamTab.scss';
 
 const b = block('TeamTab');
 const s = block('GroupSettingsTab');
@@ -21,10 +30,12 @@ export const TeamTab: React.FC = () => {
 
   const status = useSelector((store: RootState) => store.collaborators.status);
   const rows = useSelector((store: RootState) => store.collaborators.list);
+  const currentUser = useSelector((store: RootState) => store.user.user);
 
-  console.log(rows);
+  const [currentCollaborator, setCurrentCollaborator] = useState<Collabarator>();
 
-  const [isModalOpen, setIsModalOpen] = useState(false);
+  const [isInviteModalOpen, setIsInviteModalOpen] = useState(false);
+  const [deleteCollaborator, setDeleteCollaborator] = useState<Collabarator>();
 
   useEffect(() => {
     dispatch(
@@ -32,7 +43,7 @@ export const TeamTab: React.FC = () => {
         appId
       })
     );
-  }, [appId, dispatch]);
+  }, [appId]);
 
   const teamTableHeaderCols = [
     {
@@ -50,17 +61,71 @@ export const TeamTab: React.FC = () => {
   ];
 
   const collaboratorsRoleMap = {
+    [CollabaratorRole.OWNER]: t('dashboard.team.owner'),
     [CollabaratorRole.ADMIN]: t('dashboard.team.admin'),
     [CollabaratorRole.MEMBER]: t('dashboard.team.member')
+  };
+
+  const handleOpenDeleteCollaboratorModal = (collaborator: Collabarator) => {
+    setDeleteCollaborator(collaborator);
+  };
+
+  const handleDeleteCollaborator = () => {
+    if (deleteCollaborator) {
+      dispatch(
+        fetchRemoveCollaborator({
+          appId,
+          collaboratorId: deleteCollaborator.id
+        })
+      );
+
+      setDeleteCollaborator(undefined);
+    }
+  };
+
+  const handleEditCollaborator = (collaborator: Collabarator) => {
+    setCurrentCollaborator(collaborator);
   };
 
   const getCollaboratorRow = (collaborator: Collabarator): FreshTableDataRow => ({
     user: collaborator.email,
     role: collaboratorsRoleMap[collaborator.role],
-    action: 'action'
+    action: (
+      <div className={b('actions')}>
+        <button
+          className={b('actionButton')}
+          disabled={collaborator.role === CollabaratorRole.OWNER}
+          onClick={() => handleEditCollaborator(collaborator)}
+        >
+          <IconEditFresh className={b('actionIcon', { stroke: true })} />
+        </button>
+        <button
+          className={b('actionButton')}
+          disabled={collaborator.role === CollabaratorRole.OWNER}
+          onClick={() => handleOpenDeleteCollaboratorModal(collaborator)}
+        >
+          <IconDeleteFresh className={b('actionIcon')} />
+        </button>
+      </div>
+    )
   });
 
-  const collaboratorRows = rows.map((collaborator) => getCollaboratorRow(collaborator));
+  const ownerData = {
+    id: currentUser?.id ?? '',
+    email: currentUser?.email ?? '',
+    role: CollabaratorRole.OWNER,
+    appId,
+    creatorId: '',
+    status: '',
+    createdAt: '',
+    updatedAt: ''
+  };
+
+  const collaboratorRows = [ownerData, ...rows].map((collaborator) =>
+    getCollaboratorRow(collaborator)
+  );
+
+  const onInviteClick = useGetActionByAccess();
 
   return (
     <>
@@ -74,7 +139,9 @@ export const TeamTab: React.FC = () => {
             size="md"
             text={t('dashboard.team.inviteUser')}
             onClick={() => {
-              setIsModalOpen(true);
+              onInviteClick(AppFeatures.COLLABORATORS, () => {
+                setIsInviteModalOpen(true);
+              });
             }}
           />
         </div>
@@ -88,9 +155,31 @@ export const TeamTab: React.FC = () => {
       </div>
 
       <InviteTeamMemberModal
-        isOpen={isModalOpen}
+        data={
+          currentCollaborator
+            ? {
+              id: currentCollaborator.id,
+              email: currentCollaborator.email,
+              role: currentCollaborator.role
+            }
+            : undefined
+        }
+        isOpen={isInviteModalOpen || !!currentCollaborator}
         onClose={() => {
-          setIsModalOpen(false);
+          setIsInviteModalOpen(false);
+
+          if (currentCollaborator) {
+            setCurrentCollaborator(undefined);
+          }
+        }}
+      />
+
+      <RemoveTeamMemberModal
+        handleRemoveTeamMember={handleDeleteCollaborator}
+        isOpen={!!deleteCollaborator}
+        title={deleteCollaborator?.email ?? ''}
+        onClose={() => {
+          setDeleteCollaborator(undefined);
         }}
       />
     </>

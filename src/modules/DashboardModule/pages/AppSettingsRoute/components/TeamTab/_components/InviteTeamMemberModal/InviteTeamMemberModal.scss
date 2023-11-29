@@ -23,6 +23,14 @@
     }
   }
 
+  &__input {
+    &_disabled {
+      input {
+        color: rgba($color: map-get($fresh-theme-colors, 'black'), $alpha: 0.5) !important;
+      }
+    }
+  }
+
   &__desc {
     font-size: 12px;
     font-style: normal;

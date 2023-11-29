@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import block from 'bem-cn';
 import { useParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { CollabaratorRole, fetchCreateCollaborator } from '@features';
+import { CollabaratorRole, fetchCreateCollaborator, fetchUpdateCollaborator } from '@features';
 import { useAppDispatch } from '@store';
 import { FormGroup, FormLabel, IconSelectArrowFresh } from '@components';
 import {
@@ -17,14 +17,19 @@ import { validators } from '@utils';
 
 const b = block('InviteTeamMemberModal');
 
-interface InviteTeamMemberModalProps {
-  isOpen: boolean;
-  onClose(): void;
-}
-
 interface State {
   email: string;
   role: CollabaratorRole;
+}
+
+interface InviteTeamMemberModalProps {
+  isOpen: boolean;
+  data?: {
+    id: string;
+    email: string;
+    role: CollabaratorRole;
+  };
+  onClose(): void;
 }
 
 export const InviteTeamMemberModal: React.FC<InviteTeamMemberModalProps> = (props) => {
@@ -33,7 +38,7 @@ export const InviteTeamMemberModal: React.FC<InviteTeamMemberModalProps> = (prop
     role: CollabaratorRole.MEMBER
   };
 
-  const { isOpen, onClose } = props;
+  const { isOpen, data, onClose } = props;
   const dispatch = useAppDispatch();
   const { appId } = useParams<{ appId: string }>();
 
@@ -41,7 +46,23 @@ export const InviteTeamMemberModal: React.FC<InviteTeamMemberModalProps> = (prop
 
   const [isInvalid, setInvalid] = useState(false);
   const [buttonDisabled, setButtonDisabled] = useState(true);
-  const [collaboratorForm, setCollaboratorForm] = useState(initialState);
+  const [collaboratorForm, setCollaboratorForm] = useState<State>(
+    data
+      ? {
+        email: data.email,
+        role: data.role
+      }
+      : initialState
+  );
+
+  useEffect(() => {
+    if (data) {
+      setCollaboratorForm({
+        email: data.email,
+        role: data.role
+      });
+    }
+  }, [data]);
 
   useEffect(() => {
     if (!validators.email(collaboratorForm.email)) {
@@ -62,8 +83,14 @@ export const InviteTeamMemberModal: React.FC<InviteTeamMemberModalProps> = (prop
   };
 
   const collaboratorsRoleMap = {
-    [CollabaratorRole.ADMIN]: t('dashboard.team.admin'),
-    [CollabaratorRole.MEMBER]: t('dashboard.team.member')
+    [CollabaratorRole.OWNER]: t('dashboard.team.appOwner'),
+    [CollabaratorRole.ADMIN]: t('dashboard.team.appAdmin'),
+    [CollabaratorRole.MEMBER]: t('dashboard.team.appMember')
+  };
+
+  const accessibleCollaboratorsRoleMap = {
+    [CollabaratorRole.ADMIN]: t('dashboard.team.appAdmin'),
+    [CollabaratorRole.MEMBER]: t('dashboard.team.appMember')
   };
 
   const handleChangeRole = (role: CollabaratorRole) => {
@@ -83,18 +110,39 @@ export const InviteTeamMemberModal: React.FC<InviteTeamMemberModalProps> = (prop
     onClose();
   };
 
+  const handleEditUser = () => {
+    if (!data) {
+      return;
+    }
+
+    dispatch(
+      fetchUpdateCollaborator({
+        appId,
+        collabolatorId: data.id,
+        role: collaboratorForm.role
+      })
+    );
+
+    setCollaboratorForm(initialState);
+    onClose();
+  };
+
   return (
     <>
       <FreshModal isOpen={isOpen} onClose={onClose}>
         <div className={b()}>
           <FreshModalTitle>{t('dashboard.modals.inviteTeamMember.inviteUser')}</FreshModalTitle>
           <FormGroup>
-            <FormLabel invalid={isInvalid} isBlack>
+            <FormLabel invalid={isInvalid} isBlack={!data}>
               {t('dashboard.modals.inviteTeamMember.enterEmail')}
             </FormLabel>
             <FreshInput
+              className={b('input', {
+                disabled: !!data?.email
+              })}
               fieldName="email"
               invalid={isInvalid}
+              isDisabled={!!data?.email}
               placeholder={t('dashboard.modals.inviteTeamMember.enterEmail')}
               type="text"
               value={collaboratorForm.email}
@@ -114,7 +162,7 @@ export const InviteTeamMemberModal: React.FC<InviteTeamMemberModalProps> = (prop
               }
             >
               <div className={b('drop')}>
-                {Object.keys(collaboratorsRoleMap).map((key) => (
+                {Object.keys(accessibleCollaboratorsRoleMap).map((key) => (
                   <div
                     className={b('dropItem')}
                     key={key}
@@ -136,8 +184,12 @@ export const InviteTeamMemberModal: React.FC<InviteTeamMemberModalProps> = (prop
           <FreshButton
             className={b('btn')}
             disabled={buttonDisabled}
-            text={t('dashboard.modals.inviteTeamMember.inviteUser')}
-            onClick={handleAddUser}
+            text={
+              data
+                ? t('dashboard.modals.inviteTeamMember.editRole')
+                : t('dashboard.modals.inviteTeamMember.inviteUser')
+            }
+            onClick={data ? handleEditUser : handleAddUser}
           />
         </div>
       </FreshModal>

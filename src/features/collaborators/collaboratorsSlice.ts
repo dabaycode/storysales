@@ -34,6 +34,18 @@ export const collaboratorsSlice = createSlice({
       state.list = action.payload;
       state.status = 'loaded';
     },
+    add: (state, action: PayloadAction<Collabarator>) => {
+      state.list.push(action.payload);
+    },
+    remove: (state, action: PayloadAction<string>) => {
+      const findIndex = state.list.findIndex(({ id }) => id === action.payload);
+      state.list.splice(findIndex, 1);
+    },
+    update: (state, action: PayloadAction<Collabarator>) => {
+      state.list = state.list.map((group) =>
+        group.id === action.payload.id ? action.payload : group
+      );
+    },
     setStatus: (state, action: PayloadAction<string>) => {
       state.status = action.payload;
     }
@@ -72,6 +84,9 @@ export const fetchCreateCollaborator = createAsyncThunk(
 
     if (data.data && !data.error) {
       dispatch(fetchCollaborators(params));
+      // dispatch(collaboratorsSlice.actions.add({
+
+      // }));
 
       dispatch(
         informSlice.actions.addMessage({
@@ -92,25 +107,50 @@ export const fetchCreateCollaborator = createAsyncThunk(
 
 export const fetchUpdateCollaborator = createAsyncThunk(
   'collaborators/fetchUpdateCollaborator',
-  async (
-    params: { appId: string; collabolatorId: string; role: string; status: string },
-    { dispatch }
-  ) => {
+  async (params: { appId: string; collabolatorId: string; role: string }, { dispatch }) => {
     const { data } = await API.collabolators.update(params);
 
     if (data.data && !data.error) {
       dispatch(fetchCollaborators(params));
+
+      dispatch(
+        informSlice.actions.addMessage({
+          type: MessageTypes.SUCCESS,
+          text: i18n.t('notification.collaborators.updated')
+        })
+      );
+    } else {
+      dispatch(
+        informSlice.actions.addMessage({
+          type: MessageTypes.SUCCESS,
+          text: i18n.t('notification.collaborators.updateError')
+        })
+      );
     }
   }
 );
 
 export const fetchRemoveCollaborator = createAsyncThunk(
   'collaborators/fetchRemoveCollaborator',
-  async (params: { appId: string; collabolatorId: string }, { dispatch }) => {
+  async (params: { appId: string; collaboratorId: string }, { dispatch }) => {
     const { data } = await API.collabolators.remove(params);
 
     if (data.data && !data.error) {
       dispatch(fetchCollaborators(params));
+
+      dispatch(
+        informSlice.actions.addMessage({
+          type: MessageTypes.SUCCESS,
+          text: i18n.t('notification.collaborators.removed')
+        })
+      );
+    } else {
+      dispatch(
+        informSlice.actions.addMessage({
+          type: MessageTypes.ERROR,
+          text: i18n.t('notification.collaborators.removeError')
+        })
+      );
     }
   }
 );
