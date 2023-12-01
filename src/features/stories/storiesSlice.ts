@@ -6,7 +6,8 @@ import {
   COPY_WIDGET_DEVIATION,
   makeNewWidgetFromExist,
   convertStoryFromRaw,
-  templateStoriesSlice
+  templateStoriesSlice,
+  getStoryWithoutFrontFields
 } from '@features';
 import {
   BackgroundType,
@@ -1488,6 +1489,8 @@ export const fetchSaveStory = createAsyncThunk(
   ) => {
     const currentStoriesSlice = params.templateId ? templateStoriesSlice : storiesSlice;
 
+    const storyData = getStoryWithoutFrontFields(params.story);
+
     dispatch(
       currentStoriesSlice.actions.setChangedObjectSavingStatusByLayersGroupId({
         layersGroupId: params.story.layerData.layersGroupId,
@@ -1502,6 +1505,7 @@ export const fetchSaveStory = createAsyncThunk(
     if (params.appId && params.groupId) {
       await API.stories.update({
         ...params,
+        story: storyData,
         appId: params.appId,
         groupId: params.groupId,
         currentLocale,
@@ -1510,6 +1514,7 @@ export const fetchSaveStory = createAsyncThunk(
     } else if (params.templateId) {
       await API.templateStories.update({
         ...params,
+        story: storyData,
         templateId: params.templateId,
         currentLocale,
         locales

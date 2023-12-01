@@ -207,7 +207,7 @@ export const EditorSimpleTab = () => {
           ...widget.content,
           params: {
             ...widget.content.params,
-            videoUrl: URL.createObjectURL(file),
+            videoPreviewUrl: URL.createObjectURL(file),
             metadata
           }
         }
