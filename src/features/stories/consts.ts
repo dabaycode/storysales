@@ -330,6 +330,18 @@ export const AllInteractiveWidgets = [
   WidgetsTypes.QUIZ_OPEN_ANSWER
 ];
 
+export const InteractiveWidgetsInPlan = [
+  WidgetsTypes.CHOOSE_ANSWER,
+  WidgetsTypes.TALK_ABOUT,
+  WidgetsTypes.EMOJI_REACTION,
+  WidgetsTypes.SLIDER,
+  WidgetsTypes.QUESTION,
+  WidgetsTypes.QUIZ_MULTIPLE_ANSWERS,
+  WidgetsTypes.QUIZ_MULTIPLE_ANSWER_WITH_IMAGE,
+  WidgetsTypes.QUIZ_ONE_ANSWER,
+  WidgetsTypes.QUIZ_OPEN_ANSWER
+];
+
 export const AnswerTypesMap = {
   [WidgetsTypes.QUIZ_MULTIPLE_ANSWERS]: SettingsAnswersType.EMOJI,
   [WidgetsTypes.QUIZ_MULTIPLE_ANSWER_WITH_IMAGE]: SettingsAnswersType.IMAGE,

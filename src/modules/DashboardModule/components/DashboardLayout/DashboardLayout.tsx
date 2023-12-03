@@ -4,11 +4,19 @@ import { useParams } from 'react-router-dom';
 import { useSelector } from 'react-redux';
 import { ConfirmEmailModal } from '@modules/AuthModule/_components';
 import { AddAppPage } from '@modules';
-import { useFetchApps, useSelectApp, ChooseAppContainer } from '@features';
+import {
+  useFetchApps,
+  useSelectApp,
+  ChooseAppContainer,
+  useFetchProducts,
+  informSlice,
+  MessageTypes
+} from '@features';
+import { useTranslation } from 'react-i18next';
 import { Header } from '@components';
-import { useAuth } from '@hooks';
+import { useAuth, useGetUserSubscription } from '@hooks';
 import { AppSideNav } from '../AppSideNav/AppSideNav';
-import { RootState } from '../../../../store';
+import { RootState, useAppDispatch } from '../../../../store';
 import './DashboardLayout.scss';
 
 const b = block('DashboardLayout');
@@ -23,6 +31,11 @@ export const DashboardLayout: React.FC<DashboardLayoutProps> = (props) => {
   const { appId } = useParams<{ appId: string }>();
   const userState = useSelector((store: RootState) => store.user);
   const app = useSelector((store: RootState) => store.appManager);
+  const [isShowedNotification, setIsShowedNotification] = useState(false);
+
+  const { t } = useTranslation();
+
+  const dispatch = useAppDispatch();
 
   const [isConfirmOpen, setIsConfrimOpen] = useState(false);
 
@@ -35,6 +48,26 @@ export const DashboardLayout: React.FC<DashboardLayoutProps> = (props) => {
   useAuth();
   useFetchApps(!appId && !isNoRedirect);
   useSelectApp(appId);
+
+  const userSubcription = useGetUserSubscription();
+
+  useEffect(() => {
+    if (userSubcription.isUnpaid && !isShowedNotification) {
+      dispatch(
+        informSlice.actions.addMessage({
+          type: MessageTypes.NEED_ACTION,
+          text: t('notification.subscription.billingIssue'),
+          action: {
+            text: t('user.updatePaymentMethod'),
+            link: `${process.env.REACT_APP_STRIPE_BILLING_LINK}?prefilled_email=${userState.user.email}`,
+            isExternal: true
+          }
+        })
+      );
+
+      setIsShowedNotification(true);
+    }
+  }, [userSubcription]);
 
   return (
     <div className={b()}>

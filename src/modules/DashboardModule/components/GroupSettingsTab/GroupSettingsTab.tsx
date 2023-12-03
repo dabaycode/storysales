@@ -11,7 +11,8 @@ import {
   informSlice,
   MAX_GROUP_AVATAR_SIZE_KB,
   MAX_GROUP_AVATAR_SIZE_MB,
-  GroupsType
+  GroupsType,
+  MessageTypes
 } from '@features';
 import { DateTime } from 'luxon';
 import { RootState, useAppDispatch } from '@store';
@@ -99,7 +100,7 @@ export const GroupSettingsTab: React.FC = () => {
     if (files[0] && files[0].size / KB_IN_MB > MAX_GROUP_AVATAR_SIZE_KB) {
       dispatch(
         informSlice.actions.addMessage({
-          type: 'warn',
+          type: MessageTypes.WARN,
           text: `${t('errors.fileSize')} ${MAX_GROUP_AVATAR_SIZE_MB}MB.`
         })
       );

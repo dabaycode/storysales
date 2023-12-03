@@ -18,6 +18,7 @@ import { nanoid } from 'nanoid';
 import {
   BackgroundBlob,
   GroupsType,
+  MessageTypes,
   fetchUpdateStoryWidgetBackground,
   fetchUpdateTemplateStoryWidgetBackground,
   informSlice,
@@ -69,7 +70,7 @@ export const VideoWidgetSettings: React.FC<VideoWidgetProps> = (props) => {
     dispatch(
       informSlice.actions.addMessage({
         id: newModalId,
-        type: 'progress',
+        type: MessageTypes.PROGRESS,
         // @ts-ignore
         text: videoParams.value.name
       })

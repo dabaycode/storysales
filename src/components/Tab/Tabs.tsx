@@ -9,7 +9,8 @@ export type TabType = {
   id: string;
   title: string;
   props?: any;
-  component: React.ComponentType<any>;
+  component?: React.ComponentType<any>;
+  link?: string;
   onClick?: () => void;
 };
 
@@ -50,7 +51,13 @@ export const Tabs: React.FC<Props> = (props) => {
                     tab.onClick();
                   }
 
-                  handleToggleTab(tab.id)();
+                  if (tab.link) {
+                    window.open(tab.link, '_blank');
+                  }
+
+                  if (tab.component) {
+                    handleToggleTab(tab.id)();
+                  }
                 }}
               >
                 {tab.title}
@@ -74,8 +81,7 @@ export const Tabs: React.FC<Props> = (props) => {
                 key={tab.id}
               >
                 {tabHeaderControl}
-
-                <Component {...tab.props} />
+                <>{Component && <Component {...tab.props} />}</>
               </div>
             );
           })}

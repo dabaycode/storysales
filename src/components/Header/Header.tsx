@@ -3,17 +3,21 @@ import { Link, useHistory } from 'react-router-dom';
 import block from 'bem-cn';
 import cn from 'classnames';
 import { useTranslation } from 'react-i18next';
-import { useDispatch } from 'react-redux';
+import { useSelector } from 'react-redux';
+import { RootState, useAppDispatch } from '@store';
 import {
   Logo,
   IconSelectArrowFresh,
   IconProfile,
   IconDashboardSettings,
-  IconLogout
+  IconLogout,
+  TrialTimer,
+  HeaderAction
 } from '@components';
 import { Auth, logout } from '@utils';
 import { Drop } from '@custom';
 import './Header.scss';
+import { useGetUserSubscription } from '@hooks';
 
 type HeaderProps = {
   leftNav?: React.ReactElement;
@@ -27,7 +31,7 @@ const b = block('Header');
 export const Header: React.FC<HeaderProps> = (props) => {
   const { leftNav, centerNav, className, withLogo = true } = props;
 
-  const dispatch = useDispatch();
+  const dispatch = useAppDispatch();
   const history = useHistory();
 
   const handleLogout = () => {
@@ -36,6 +40,9 @@ export const Header: React.FC<HeaderProps> = (props) => {
   };
 
   const { t } = useTranslation();
+
+  const user = useSelector((state: RootState) => state.user.user);
+  const userSubcription = useGetUserSubscription();
 
   return (
     <header className={b()}>
@@ -50,6 +57,27 @@ export const Header: React.FC<HeaderProps> = (props) => {
         </div>
         <div className={b('col', { centered: true })}>{centerNav}</div>
         <div className={b('col', { right: true })}>
+          {userSubcription.isUnpaid ? (
+            <>
+              <HeaderAction
+                actionLink={`${process.env.REACT_APP_STRIPE_BILLING_LINK}?prefilled_email=${user.email}`}
+                actionText={t('user.managePayments')}
+                isExternal
+                text={t('user.billingIssue')}
+              />
+              <div className={b('separator')} />
+            </>
+          ) : (
+            <>
+              {userSubcription.isTrialing && (
+                <>
+                  <TrialTimer trialLeftTime={userSubcription.trialLeft} userLocale={user.locale} />
+                  <div className={b('separator')} />
+                </>
+              )}
+            </>
+          )}
+
           <Drop
             control={
               <div className={b('authControl')}>

@@ -1,8 +1,20 @@
 import React, { useEffect, useRef, useState } from 'react';
 import block from 'bem-cn';
 import { ErrorBoundary } from 'react-error-boundary';
-import { StoryHiddenMessage, StoryRenderingFallback } from '@features/stories/components';
-import { checkWidgetChanged, GroupsType, SizePresetKeys, Story, Templates } from '@features';
+import {
+  StoryHiddenMessage,
+  StoryLimitedWidgets,
+  StoryRenderingFallback
+} from '@features/stories/components';
+import {
+  checkWidgetChanged,
+  getInteractiveWidgetIds,
+  GroupsType,
+  SizePresetKeys,
+  Story,
+  Templates,
+  useGetAccessByFeature
+} from '@features';
 import { StoryEditorAction, useStoryEditor, useStoryEditorDispatch } from '@modules';
 import { RootState, useAppDispatch } from '@store';
 import _ from 'lodash';
@@ -10,7 +22,9 @@ import { useCurrentStoriesSlice, useCurrentStoriesType } from '@features/stories
 import { useParams } from 'react-router-dom';
 import { WidgetsToImage } from '@features/stories/consts';
 import { useSelector } from 'react-redux';
-import { useDebounce } from '@hooks';
+import { AppFeatures } from '@features/user/consts';
+import { UserPlan } from '@features/user/types';
+import { useDebounce, useGetUserSubscription } from '@hooks';
 import largeIphoneMockup from '@images/iphone-15-mockup.svg';
 import smallIphoneMockup from '@images/iphone-se-mockup.svg';
 import StoryEditorInner from '../StoryEditorInner/StoryEditorInner';
@@ -30,6 +44,7 @@ interface StoryEditorProps {
   backgroundTop?: number;
   currentSizePreset: SizePresetKeys;
   backgroundBorderRadius: number;
+  hiddenBorderRadius: number;
   innerClassName?: string;
   isAltPressed: boolean;
   isShiftPressed: boolean;
@@ -79,12 +94,15 @@ export const StoryEditor: React.FC<StoryEditorProps> = ({
   presetWidth,
   presetHeight,
   backgroundBorderRadius,
+  hiddenBorderRadius,
   onToggleStory,
   onChangeSizePreset
 }) => {
   const storyEditorRef = useRef<HTMLDivElement>(null);
 
-  const { type } = useParams<{
+  const { appId, groupId, type } = useParams<{
+    appId?: string;
+    groupId?: string;
     type: GroupsType;
   }>();
   const currentStoriesSlice = useCurrentStoriesSlice(type);
@@ -95,6 +113,9 @@ export const StoryEditor: React.FC<StoryEditorProps> = ({
   );
 
   const dispatch = useAppDispatch();
+
+  const isInteractiveWidgetsAvailable = useGetAccessByFeature(AppFeatures.INTERACTIVE_WIDGETS);
+  const subsription = useGetUserSubscription();
 
   const storyEditorState = useStoryEditor();
   const story = storyEditorState?.story ?? storyPreview;
@@ -203,6 +224,8 @@ export const StoryEditor: React.FC<StoryEditorProps> = ({
 
   if (!story) return null;
 
+  const interactiveWidgetIds = getInteractiveWidgetIds(story.widgets);
+
   const currentBackgroundBorderRadius =
     type === GroupsType.GROUP && !story.background.isFilled ? 0 : backgroundBorderRadius;
 
@@ -248,7 +271,22 @@ export const StoryEditor: React.FC<StoryEditorProps> = ({
         />
 
         <div className={b('protector')}>
-          {isHidden && <StoryHiddenMessage borderRadius={backgroundBorderRadius} selected />}
+          {(groupType === GroupsType.GROUP || groupType === GroupsType.ONBOARDING) &&
+          !isInteractiveWidgetsAvailable &&
+          interactiveWidgetIds.length > 0 &&
+          subsription.plan !== UserPlan.FREE ? (
+            <StoryLimitedWidgets
+              appId={appId}
+              borderRadius={hiddenBorderRadius}
+              groupId={groupId}
+              interactiveWidgetIds={interactiveWidgetIds}
+              isEditorMode
+              story={story}
+              type={type}
+            />
+          ) : (
+            isHidden && <StoryHiddenMessage borderRadius={hiddenBorderRadius} />
+          )}
         </div>
 
         <img
@@ -292,6 +330,12 @@ export const StoryEditor: React.FC<StoryEditorProps> = ({
 
       {!isAltPressed &&
         !isHidden &&
+        !(
+          (groupType === GroupsType.GROUP || groupType === GroupsType.ONBOARDING) &&
+          !isInteractiveWidgetsAvailable &&
+          interactiveWidgetIds.length > 0 &&
+          subsription.plan !== UserPlan.FREE
+        ) &&
         !isLayerMoving &&
         !isReadOnly &&
         !isPickerOpen &&

@@ -8,6 +8,23 @@ export enum UserRole {
   MEMBER = 'member'
 }
 
+export enum UserPlan {
+  FREE = 'Free',
+  INDIE = 'Indie',
+  STARTUP = 'Startup',
+  BUSINESS = 'Business'
+}
+
+export enum UserSubscriptionStatus {
+  ACTIVE = 'active',
+  CANCELED = 'canceled',
+  PAST_DUE = 'past_due',
+  UNPAID = 'unpaid',
+  TRIALING = 'trialing',
+  INCOMPLETE = 'incomplete',
+  INCOMPLETE_EXPIRED = 'incomplete_expired'
+}
+
 export interface State {
   uiLocales: uiLocale[];
   user: {
@@ -17,6 +34,14 @@ export interface State {
     isEmailConfirmed: boolean;
     locale: string;
     role: UserRole;
+    plan: UserPlan;
+    subscriptionStatus?: UserSubscriptionStatus;
+    subscriptionId?: string;
+    trialStart?: number;
+    trialEnd?: number;
+    subscriptionStart?: number;
+    subscriptionEnd?: number;
+    isStartTrial?: boolean;
   };
   status: 'idle' | 'loading' | 'loaded';
 }

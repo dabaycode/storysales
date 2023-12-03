@@ -1,62 +1,236 @@
 import React, { FC } from 'react';
 import block from 'bem-cn';
 import { useTranslation } from 'react-i18next';
+import Skeleton from 'react-loading-skeleton';
+import { UserPlan } from '@features/user/types';
 import { IconCheckArrow } from '@components';
 import { FreshButton } from '@components/_fresh';
 import './PlansCard.scss';
 
 const b = block('PlansCard');
 
+const MONTHS_IN_YEAR = 12;
+const CENTS_IN_DOLLAR = 100;
+
+type PlanPrice = {
+  id: string;
+  amount: number;
+  currency: string;
+};
+
 interface PlansCardProps {
-  title: string;
-  desc: string;
-  showMode: 'monthly' | 'yearly';
-  prices: {
-    monthly: number;
-    yearly: number;
+  name?: UserPlan;
+  description?: string;
+  isLoading?: boolean;
+  isActive?: boolean;
+  isUpgradable?: boolean;
+  isDowngradable?: boolean;
+  isUpgrading?: boolean;
+  isTrialing?: boolean;
+  showMode?: 'monthly' | 'yearly';
+  prices?: {
+    monthly: PlanPrice;
+    yearly: PlanPrice;
   };
-  features: string[];
+  features?: string[];
+  onBuyClick?: (priceId: string, plan?: UserPlan) => void;
+  onCancelClick?: () => void;
+  onUpgradeClick?: () => void;
+  onDowngradeClick?: () => void;
 }
 
-export const PlansCard: FC<PlansCardProps> = ({ title, desc, showMode, prices, features }) => {
+export const PlansCard: FC<PlansCardProps> = ({
+  name,
+  description,
+  showMode = 'yearly',
+  prices,
+  isActive,
+  isTrialing,
+  isUpgradable,
+  isDowngradable,
+  isLoading,
+  features,
+  isUpgrading,
+  onBuyClick,
+  onCancelClick,
+  onUpgradeClick,
+  onDowngradeClick
+}) => {
   const { t } = useTranslation();
+
+  const getButtonParams = () => {
+    if (isUpgrading) {
+      if (isDowngradable && !isUpgradable) {
+        return { title: t('plans.downgrading') };
+      }
+
+      return { title: t('plans.upgrading') };
+    }
+
+    if (isTrialing) {
+      return { title: t('plans.startNow'), action: onBuyClick };
+    }
+
+    if (isActive) {
+      return { title: t('plans.cancel'), action: onCancelClick };
+    }
+
+    if (isUpgradable) {
+      return { title: t('plans.upgrade'), action: onUpgradeClick };
+    }
+
+    if (isDowngradable) {
+      return { title: t('plans.downgrade'), action: onDowngradeClick };
+    }
+
+    return { title: t('plans.startNow'), action: onBuyClick };
+  };
+
+  const getPrice = () => {
+    if (!prices) {
+      return 0;
+    }
+
+    if (showMode === 'yearly') {
+      return Math.round(prices[showMode].amount / CENTS_IN_DOLLAR / MONTHS_IN_YEAR);
+    }
+
+    return Math.round(prices[showMode].amount / CENTS_IN_DOLLAR);
+  };
+
+  const getCurrency = () => {
+    if (!prices) {
+      return '$';
+    }
+
+    return prices[showMode].currency === 'usd' ? '$' : prices[showMode].currency;
+  };
 
   return (
     <div className={b()}>
-      <div className={b('title')}>{title}</div>
-      <div className={b('desc')}>{desc}</div>
+      <div className={b('titleContainer')}>
+        {isLoading ? (
+          <Skeleton
+            height={22}
+            style={{
+              borderRadius: 12
+            }}
+            width="100%"
+          />
+        ) : (
+          <>
+            <div className={b('title')}>{name}</div>
+            {isActive && <span className={b('label')}>{t('plans.active')}</span>}
+          </>
+        )}
+      </div>
+      <div className={b('desc')}>
+        {isLoading ? (
+          <Skeleton
+            height={32}
+            style={{
+              borderRadius: 12
+            }}
+            width="100%"
+          />
+        ) : (
+          description
+        )}
+      </div>
       <div className={b('prices')}>
         <div className={b('price')}>
-          <div className={b('priceValue')}>
-            {prices[showMode]}$ / {t('plans.month')}
-          </div>
-          {showMode === 'yearly' && <p className={b('priceDesc')}>{t('plans.priceForAnnual')}</p>}
+          {isLoading ? (
+            <Skeleton
+              height={45}
+              style={{
+                borderRadius: 12
+              }}
+              width="100%"
+            />
+          ) : (
+            <>
+              <div className={b('priceValue')}>
+                {getPrice()}
+                {getCurrency()} / {t('plans.month')}
+              </div>
+              {showMode === 'yearly' && (
+                <p className={b('priceDesc')}>{t('plans.priceForAnnual')}</p>
+              )}
+            </>
+          )}
         </div>
       </div>
       <div className={b('buttonContainer')}>
-        <FreshButton
-          className={b('button').toString()}
-          size="md"
-          text={t('plans.startFreeTrial')}
-          type="submit"
-        />
-        <p className={b('buttonDesc')}>{t('plans.trialPeriod')}</p>
+        <>
+          {isLoading ? (
+            <>
+              <Skeleton
+                height={71}
+                style={{
+                  borderRadius: 12
+                }}
+                width="100%"
+              />
+            </>
+          ) : (
+            <>
+              <FreshButton
+                className={b('button').toString()}
+                color={
+                  (isActive && !isTrialing) ||
+                    (isDowngradable && !isActive && !isUpgradable && !isTrialing)
+                    ? 'grey-light'
+                    : 'pink'
+                }
+                disabled={isUpgrading}
+                size="md"
+                text={getButtonParams()?.title}
+                type="submit"
+                onClick={() => {
+                  if (prices) {
+                    getButtonParams()?.action?.(prices[showMode].id, name);
+                  }
+                }}
+              />
+              <p className={b('buttonDesc')}>
+                {isActive ? t('plans.renewAnytime') : t('plans.cancelAnytime')}
+              </p>
+            </>
+          )}
+        </>
       </div>
 
       <div className={b('features')}>
-        <p className={b('featuresTitle')}>{t('plans.keyFeatures')}</p>
+        {!isLoading && <p className={b('featuresTitle')}>{t('plans.keyFeatures')}</p>}
 
         <div className={b('featuresList')}>
-          {features.map((feature) => (
-            <div className={b('feature')} key={feature}>
-              <IconCheckArrow className={b('featureIcon').toString()} />
-              <p className={b('featureTitle')}>{feature}</p>
-            </div>
-          ))}
+          {isLoading ? (
+            <>
+              {Array.from({ length: 4 }).map((_, index) => (
+                <Skeleton
+                  height={24}
+                  key={`feature-${index}`}
+                  style={{
+                    borderRadius: 12
+                  }}
+                  width="100%"
+                />
+              ))}
+            </>
+          ) : (
+            <>
+              {features?.map((feature) => (
+                <div className={b('feature')} key={feature}>
+                  <IconCheckArrow className={b('featureIcon').toString()} />
+                  <p className={b('featureTitle')}>{feature}</p>
+                </div>
+              ))}
+            </>
+          )}
         </div>
       </div>
 
-      <a className={b('link')}>{t('plans.viewAllFeatures')}</a>
+      {!isLoading && <a className={b('link')}>{t('plans.viewAllFeatures')}</a>}
     </div>
   );
 };

@@ -12,6 +12,7 @@ import { RootState, useAppDispatch } from '@store';
 import {
   BackgroundBlob,
   GroupsType,
+  MessageTypes,
   createObjectWithPosition,
   fetchUpdateStoryWidgetBackground,
   fetchUpdateTemplateStoryWidgetBackground,
@@ -141,7 +142,7 @@ export const EditorSimpleTab = () => {
     dispatch(
       informSlice.actions.addMessage({
         id: newModalId,
-        type: 'progress',
+        type: MessageTypes.PROGRESS,
         // @ts-ignoresss
         text: file.name
       })
@@ -159,7 +160,7 @@ export const EditorSimpleTab = () => {
           height: WIDGET_PARAMS[WidgetsTypes.IMAGE].height,
           realWidth: WIDGET_PARAMS[WidgetsTypes.IMAGE].width,
           realHeight: WIDGET_PARAMS[WidgetsTypes.IMAGE].height,
-          isHeightLocked: false,
+          isHeightLocked: true,
           rotate: 0,
           origin: {
             x: WIDGET_PARAMS[WidgetsTypes.IMAGE].x,
@@ -190,7 +191,7 @@ export const EditorSimpleTab = () => {
           height: WIDGET_PARAMS[WidgetsTypes.VIDEO].height,
           realWidth: WIDGET_PARAMS[WidgetsTypes.VIDEO].width,
           realHeight: WIDGET_PARAMS[WidgetsTypes.VIDEO].height,
-          isHeightLocked: false,
+          isHeightLocked: true,
           rotate: 0,
           origin: {
             x: WIDGET_PARAMS[WidgetsTypes.VIDEO].x,

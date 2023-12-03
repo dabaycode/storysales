@@ -44,10 +44,6 @@ export const AccountSettingsTab: React.FunctionComponent = () => {
     i18n.changeLanguage(userLocale);
   };
 
-  // const handleChange = ({ fieldName, value }: any) => {
-  //   setFormData((prevState) => ({ ...prevState, [fieldName]: value }));
-  // };
-
   const handleChangePasswordClick = () => {
     fetch(`${process.env.REACT_APP_API_URL}/auth/reset-password`, {
       method: 'post',

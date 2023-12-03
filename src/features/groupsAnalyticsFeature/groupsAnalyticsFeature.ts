@@ -45,8 +45,8 @@ export const fetchGroupsAnalytic = createAsyncThunk(
 
     const groupsResponse = await API.groups.getList({
       appId: params.appId,
-      dateFrom,
-      dateTo,
+      dateFrom: dateFrom ?? undefined,
+      dateTo: dateTo ?? undefined,
       reqStatistic: true
     });
 

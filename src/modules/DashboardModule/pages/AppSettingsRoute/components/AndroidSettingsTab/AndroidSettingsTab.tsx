@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import block from 'bem-cn';
 import { useSelector } from 'react-redux';
-import { informSlice, fetchUpdateApp } from '@features';
+import { informSlice, fetchUpdateApp, MessageTypes } from '@features';
 import { IconSaveFresh, IconAndroinFresh } from '@components';
 import { FreshButton, FreshInput } from '@components/_fresh';
 import { RootState, useAppDispatch } from '../../../../../../store';
@@ -40,7 +40,7 @@ export const AndroidSettingsTab = () => {
       ).then((res) => {
         dispatch(
           informSlice.actions.addMessage({
-            type: 'success',
+            type: MessageTypes.SUCCESS,
             text: 'Update successful'
           })
         );

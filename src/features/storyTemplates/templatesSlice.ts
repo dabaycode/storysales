@@ -4,6 +4,7 @@ import {
   convertStoryFromRaw,
   GroupsType,
   informSlice,
+  MessageTypes,
   StoriesTemplateBase,
   Templates
 } from '@features';
@@ -125,14 +126,14 @@ export const fetchDeleteTemplate = createAsyncThunk(
       dispatch(templatesSlice.actions.remove(params.templateId));
       dispatch(
         informSlice.actions.addMessage({
-          type: 'success',
+          type: MessageTypes.SUCCESS,
           text: i18n.t('notification.groups.deleted')
         })
       );
     } else {
       dispatch(
         informSlice.actions.addMessage({
-          type: 'error',
+          type: MessageTypes.ERROR,
           text: i18n.t('notification.groups.deleteError')
         })
       );
@@ -182,7 +183,7 @@ export const fetchChangeTemplatePublishStatus = createAsyncThunk(
       } else {
         dispatch(
           informSlice.actions.addMessage({
-            type: 'error',
+            type: MessageTypes.ERROR,
             text: i18n.t('notification.groups.updateError')
           })
         );
@@ -257,7 +258,7 @@ export const fetchUpdateTemplate = createAsyncThunk(
         if (!params.noNotification) {
           dispatch(
             informSlice.actions.addMessage({
-              type: 'success',
+              type: MessageTypes.SUCCESS,
               text: i18n.t('notification.groups.updated')
             })
           );
@@ -265,7 +266,7 @@ export const fetchUpdateTemplate = createAsyncThunk(
       } else {
         dispatch(
           informSlice.actions.addMessage({
-            type: 'error',
+            type: MessageTypes.ERROR,
             text: i18n.t('notification.groups.updateError')
           })
         );

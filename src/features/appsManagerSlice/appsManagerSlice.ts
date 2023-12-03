@@ -1,6 +1,6 @@
 import { createAsyncThunk, createSlice, PayloadAction } from '@reduxjs/toolkit';
 import { API } from '@services';
-import { groupsSlice, informSlice } from '@features';
+import { groupsSlice, informSlice, MessageTypes } from '@features';
 import i18n from '../../i18n/i18n';
 import { App, FormState, AppState, LocaleType, SettingsType, SavingStatus } from './types';
 
@@ -203,7 +203,7 @@ export const fetchUpdateApp = createAsyncThunk(
       if (!params.noNotification) {
         dispatch(
           informSlice.actions.addMessage({
-            type: 'success',
+            type: MessageTypes.SUCCESS,
             text: i18n.t('notification.apps.updated')
           })
         );
@@ -211,7 +211,7 @@ export const fetchUpdateApp = createAsyncThunk(
     } else if (!params.noNotification) {
       dispatch(
         informSlice.actions.addMessage({
-          type: 'error',
+          type: MessageTypes.ERROR,
           text: i18n.t('notification.apps.updateError')
         })
       );
@@ -301,14 +301,14 @@ export const fetchRemoveApp = createAsyncThunk(
 
       dispatch(
         informSlice.actions.addMessage({
-          type: 'success',
+          type: MessageTypes.SUCCESS,
           text: i18n.t('notification.apps.deleted')
         })
       );
     } else {
       dispatch(
         informSlice.actions.addMessage({
-          type: 'error',
+          type: MessageTypes.ERROR,
           text: i18n.t('notification.apps.deleteError')
         })
       );

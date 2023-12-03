@@ -33,10 +33,10 @@ export const App: React.FC = () => {
             <AccountModule />
             <SharingModule />
           </QueryParamProvider>
+          <MessagesContainer />
         </Router>
 
         <FontsContainer />
-        <MessagesContainer />
       </LocaleWrapper>
     </ReduxProvider>
   );

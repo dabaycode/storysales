@@ -82,8 +82,8 @@ export const fetchAnalyticsStoriesGroup = createAsyncThunk(
     const storiesResponse = await API.stories.getList({
       appId: params.appId,
       groupId: params.groupId,
-      dateFrom,
-      dateTo,
+      dateFrom: dateFrom ?? undefined,
+      dateTo: dateTo ?? undefined,
       reqStatistic: true
     });
 

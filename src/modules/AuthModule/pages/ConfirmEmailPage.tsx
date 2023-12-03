@@ -1,8 +1,8 @@
 import React, { useEffect, useState } from 'react';
 // eslint-disable-next-line import/named
-import { useHistory, Link } from 'react-router-dom';
+import { useHistory } from 'react-router-dom';
 import { useSelector } from 'react-redux';
-import { informSlice } from '@features';
+import { MessageTypes, informSlice } from '@features';
 import { useTranslation } from 'react-i18next';
 import { AuthLayout } from '@layouts';
 import { AuthPageConfirmMessage } from '../_components/AuthPageConfirmMessage';
@@ -35,7 +35,7 @@ export const ConfirmEmailPage: React.FunctionComponent = () => {
         if (response.error) {
           dispatch(
             informSlice.actions.addMessage({
-              type: 'error',
+              type: MessageTypes.ERROR,
               text: t('errors.somethingWentWrong')
             })
           );

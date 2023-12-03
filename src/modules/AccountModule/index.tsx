@@ -5,7 +5,7 @@ import { AccountModuleLayout } from './_components/AccountModuleLayout/AccountMo
 
 export const AccountModule: React.FC = (props) => (
   <Switch>
-    <Route exact path="/account/settings">
+    <Route exact path="/account/:tab">
       <AccountModuleLayout>
         <AccountSettingsRoute />
       </AccountModuleLayout>

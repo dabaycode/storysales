@@ -9,7 +9,7 @@ import {
   SettingsInput,
   SettingsSlider
 } from '@features/stories/editorSettings/components';
-import { informSlice } from '@features/inform';
+import { MessageTypes, informSlice } from '@features/inform';
 import { fetchUpdateStoryWidgetBackground } from '@features/stories/storiesSlice';
 import { getChangedOpacityColor, getOpacityFromColor } from '@modules/EditorModule/utils';
 import { BackgroundBlob } from '@features/stories/types';
@@ -65,7 +65,7 @@ export const RectangleWidgetSettings: React.FC<Props> = (props) => {
       dispatch(
         informSlice.actions.addMessage({
           id: newModalId,
-          type: 'progress',
+          type: MessageTypes.PROGRESS,
           // @ts-ignore
           text: background.value.name
         })

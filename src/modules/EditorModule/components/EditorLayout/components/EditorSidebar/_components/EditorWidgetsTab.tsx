@@ -1,6 +1,6 @@
 import React from 'react';
 import { RootState } from '@store';
-import { getScalableValue, createObjectWithPosition } from '@features';
+import { getScalableValue, createObjectWithPosition, useGetAccessByFeature } from '@features';
 import { useTranslation } from 'react-i18next';
 import { useSelector } from 'react-redux';
 import { nanoid } from 'nanoid';
@@ -18,18 +18,24 @@ import {
   WidgetsTypes
 } from '@storysdk/react';
 import { useStoryEditorDispatch } from '@modules';
+import { AppFeatures } from '@features/user/consts';
 import { WIDGET_PARAMS } from './consts';
 import { WidgetItem, WidgetList } from './WidgetList/WidgetList';
+import { NoWidgetsAccessMessage } from './NoWidgetsAccessMessage';
 
-export const EditorWidgetsTab = () => {
+export const EditorWidgetsTab: React.FC = () => {
   const { t } = useTranslation();
 
   const recentFont = useSelector((store: RootState) => store.fonts.recentFont);
   const storyEditorDispatch = useStoryEditorDispatch();
 
+  const isWidgetsAvailable = useGetAccessByFeature(AppFeatures.INTERACTIVE_WIDGETS);
+
   return (
     <WidgetList>
+      {!isWidgetsAvailable && <NoWidgetsAccessMessage />}
       <WidgetItem
+        isDisabled={!isWidgetsAvailable}
         onClick={createObjectWithPosition({
           dispatch: storyEditorDispatch,
           type: WidgetsTypes.SLIDER,
@@ -64,6 +70,7 @@ export const EditorWidgetsTab = () => {
         />
       </WidgetItem>
       <WidgetItem
+        isDisabled={!isWidgetsAvailable}
         onClick={createObjectWithPosition({
           dispatch: storyEditorDispatch,
           type: WidgetsTypes.QUESTION,
@@ -100,6 +107,7 @@ export const EditorWidgetsTab = () => {
         />
       </WidgetItem>
       <WidgetItem
+        isDisabled={!isWidgetsAvailable}
         onClick={createObjectWithPosition({
           dispatch: storyEditorDispatch,
           type: WidgetsTypes.TALK_ABOUT,
@@ -133,6 +141,7 @@ export const EditorWidgetsTab = () => {
         />
       </WidgetItem>
       <WidgetItem
+        isDisabled={!isWidgetsAvailable}
         onClick={createObjectWithPosition({
           dispatch: storyEditorDispatch,
           type: WidgetsTypes.EMOJI_REACTION,
@@ -178,6 +187,7 @@ export const EditorWidgetsTab = () => {
         />
       </WidgetItem> */}
       <WidgetItem
+        isDisabled={!isWidgetsAvailable}
         onClick={createObjectWithPosition({
           dispatch: storyEditorDispatch,
           type: WidgetsTypes.CHOOSE_ANSWER,
@@ -230,6 +240,7 @@ export const EditorWidgetsTab = () => {
         />
       </WidgetItem>
       <WidgetItem
+        isDisabled={!isWidgetsAvailable}
         isFilled
         onClick={createObjectWithPosition({
           dispatch: storyEditorDispatch,
@@ -289,6 +300,7 @@ export const EditorWidgetsTab = () => {
         />
       </WidgetItem>
       <WidgetItem
+        isDisabled={!isWidgetsAvailable}
         isFilled
         onClick={createObjectWithPosition({
           dispatch: storyEditorDispatch,
@@ -348,6 +360,7 @@ export const EditorWidgetsTab = () => {
         />
       </WidgetItem>
       <WidgetItem
+        isDisabled={!isWidgetsAvailable}
         isFilled
         onClick={createObjectWithPosition({
           dispatch: storyEditorDispatch,
@@ -405,6 +418,7 @@ export const EditorWidgetsTab = () => {
         />
       </WidgetItem>
       <WidgetItem
+        isDisabled={!isWidgetsAvailable}
         isFilled
         onClick={createObjectWithPosition({
           dispatch: storyEditorDispatch,
@@ -437,6 +451,7 @@ export const EditorWidgetsTab = () => {
         />
       </WidgetItem>
       <WidgetItem
+        isDisabled={!isWidgetsAvailable}
         isFilled
         onClick={createObjectWithPosition({
           dispatch: storyEditorDispatch,

@@ -4,7 +4,7 @@ import { FormSubmitHandler } from 'redux-form';
 import { useHistory } from 'react-router-dom';
 import axios from 'axios';
 import { SignInForm } from '@forms';
-import { userSlice, informSlice } from '@features';
+import { userSlice, informSlice, MessageTypes } from '@features';
 import { useTranslation } from 'react-i18next';
 import { AuthLayout } from '@layouts';
 import { Auth } from '@utils';
@@ -54,14 +54,14 @@ export const SignInPage: React.FunctionComponent = () => {
         ) {
           dispatch(
             informSlice.actions.addMessage({
-              type: 'error',
+              type: MessageTypes.ERROR,
               text: t('errors.invalidEmailOrPassword')
             })
           );
         } else {
           dispatch(
             informSlice.actions.addMessage({
-              type: 'error',
+              type: MessageTypes.ERROR,
               text: t('errors.somethingWentWrong')
             })
           );

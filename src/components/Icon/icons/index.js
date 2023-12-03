@@ -129,6 +129,9 @@ import IconLogoApple from './icon-logo-apple';
 import IconLogoReact from './icon-logo-react';
 import IconLogoAndroid from './icon-logo-android';
 import IconLogoChrome from './icon-logo-chrome';
+import IconWarningCircleFresh from './icon-warning-circle-fresh';
+import IconSuccessCircleFreshSmall from './icon-success-circle-fresh-small';
+import IconUpgradeArrow from './icon-upgrade-arrow';
 
 export {
   IconElementAlignBottom,
@@ -261,5 +264,8 @@ export {
   IconLogoApple,
   IconLogoReact,
   IconLogoAndroid,
-  IconLogoChrome
+  IconLogoChrome,
+  IconWarningCircleFresh,
+  IconSuccessCircleFreshSmall,
+  IconUpgradeArrow
 };

@@ -6,7 +6,8 @@ import {
   KB_IN_MB,
   MAX_FILE_SIZE_KB,
   MAX_FILE_SIZE_MB,
-  MAX_VIDEO_DURATION_SEC
+  MAX_VIDEO_DURATION_SEC,
+  MessageTypes
 } from '@features';
 import cn from 'classnames';
 import './ImageLoaderWrapper.scss';
@@ -39,7 +40,7 @@ export const ImageLoaderWrapper: React.FC<Props> = (props) => {
         if (files[0] && files[0].size / KB_IN_MB > MAX_FILE_SIZE_KB) {
           dispatch(
             informSlice.actions.addMessage({
-              type: 'warn',
+              type: MessageTypes.WARN,
               text: `${t('errors.fileSize')} ${MAX_FILE_SIZE_MB}MB.`
             })
           );
@@ -59,7 +60,7 @@ export const ImageLoaderWrapper: React.FC<Props> = (props) => {
             if (duration > MAX_VIDEO_DURATION_SEC) {
               dispatch(
                 informSlice.actions.addMessage({
-                  type: 'warn',
+                  type: MessageTypes.WARN,
                   text: `${t('errors.videoDuration')} ${MAX_VIDEO_DURATION_SEC} sec.`
                 })
               );
