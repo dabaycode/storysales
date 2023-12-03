@@ -19,13 +19,7 @@ interface Props {
 }
 
 const b = block('InformMessage');
-export const InformMessage: React.FunctionComponent<Props> = ({
-  id,
-  type,
-  text,
-  progress = 0,
-  closeMessage
-}) => {
+export const InformMessage: React.FC<Props> = ({ id, type, text, progress = 0, closeMessage }) => {
   const { t } = useTranslation();
 
   const renderTitle = useCallback(() => {

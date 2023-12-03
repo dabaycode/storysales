@@ -105,6 +105,8 @@
   }
 
   &__text {
+    white-space: nowrap;
+
     &_marginLeft {
       margin-left: 8px;
     }
