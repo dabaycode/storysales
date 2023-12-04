@@ -12,8 +12,9 @@ export enum MessageTypes {
 export interface Message {
   id?: string;
   type: MessageTypes;
-  text: string;
+  text?: string;
   progress?: any;
+  shareLink?: string;
   action?: {
     text: string;
     icon?: string;

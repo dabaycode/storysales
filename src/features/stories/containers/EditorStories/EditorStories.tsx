@@ -27,6 +27,8 @@ import {
   fetchUpdateTemplate,
   getReducedValue,
   GroupsType,
+  informSlice,
+  MessageTypes,
   SIZE_PRESETS,
   SizePreset,
   SizePresetKeys,
@@ -396,6 +398,37 @@ export const EditorStories: React.FC<EditorStoriesProps> = () => {
     [storyEditorDispatch]
   );
 
+  useEffect(() => {
+    const storyId = shareStoryId || '';
+    const layerId = selectedLayersGroupId || '';
+
+    if (!!activeLayer && storyId && layerId && shareStoryId === lastPublishedStoryId) {
+      const selectedLayer = layerId ? stories[layerId].layers[storyId] : null;
+
+      if (selectedLayer?.layerData.shortDataId) {
+        const shareLink = `${process.env.REACT_APP_SITE_URL}/share/${selectedLayer?.layerData.shortDataId}`;
+
+        dispatch(
+          informSlice.actions.addMessage({
+            type: MessageTypes.SHARE,
+            shareLink
+          })
+        );
+
+        dispatch(storiesSlice.actions.setShareStoryId(null));
+        dispatch(currentStoriesSlice.actions.setLastPublishedStoryId(null));
+      }
+    }
+  }, [
+    activeLayer,
+    currentStoriesSlice.actions,
+    dispatch,
+    lastPublishedStoryId,
+    selectedLayersGroupId,
+    shareStoryId,
+    stories
+  ]);
+
   const toogleSyncWidgetsSize = useCallback(
     (isActive: boolean) => {
       storyEditorState?.story &&
@@ -627,21 +660,24 @@ export const EditorStories: React.FC<EditorStoriesProps> = () => {
         />
       )}
 
-      {!!activeLayer && groupId && selectedLayersGroupId && shareStoryId && (
-        <StoryShareModal
-          groupId={groupId}
-          isAfterPublish={shareStoryId === lastPublishedStoryId}
-          isOpen
-          layerId={selectedLayersGroupId}
-          storyId={shareStoryId}
-          theme="dark"
-          type={type}
-          onClose={() => {
-            dispatch(storiesSlice.actions.setShareStoryId(null));
-            dispatch(currentStoriesSlice.actions.setLastPublishedStoryId(null));
-          }}
-        />
-      )}
+      {!!activeLayer &&
+        groupId &&
+        selectedLayersGroupId &&
+        shareStoryId &&
+        shareStoryId !== lastPublishedStoryId && (
+          <StoryShareModal
+            groupId={groupId}
+            isOpen
+            layerId={selectedLayersGroupId}
+            storyId={shareStoryId}
+            theme="dark"
+            type={type}
+            onClose={() => {
+              dispatch(storiesSlice.actions.setShareStoryId(null));
+              dispatch(currentStoriesSlice.actions.setLastPublishedStoryId(null));
+            }}
+          />
+        )}
     </>
   );
 };

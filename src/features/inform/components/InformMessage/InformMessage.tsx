@@ -1,8 +1,9 @@
-import React, { useCallback } from 'react';
+import React, { useCallback, useRef } from 'react';
 import block from 'bem-cn';
 import { useTranslation } from 'react-i18next';
 import { useHistory } from 'react-router-dom';
-import { MessageTypes } from '@features/inform/types';
+import { Message, MessageTypes } from '@features/inform/types';
+import QRCode from 'react-qr-code';
 import {
   IconClose,
   IconInfoInformation,
@@ -11,21 +12,12 @@ import {
   IconInfoWarning,
   Icon
 } from '@components';
-import { FreshButton } from '@components/_fresh';
+import { FreshButton, FreshLinkOutput } from '@components/_fresh';
 import './InformMessage.scss';
 
-interface Props {
+interface Props extends Message {
   id: string;
-  type: MessageTypes;
-  text: string;
-  progress?: number;
   closeMessage: (id: string) => void;
-  action?: {
-    text: string;
-    icon?: string;
-    link: string;
-    isExternal?: boolean;
-  };
 }
 
 const b = block('InformMessage');
@@ -36,6 +28,7 @@ export const InformMessage: React.FC<Props> = ({
   text,
   progress = 0,
   action,
+  shareLink,
   closeMessage
 }) => {
   const { t } = useTranslation();
@@ -88,6 +81,8 @@ export const InformMessage: React.FC<Props> = ({
     }
   }, [type]);
 
+  const qrCodeRef = useRef(null);
+
   return (
     <article className={b({ type })}>
       <button
@@ -100,14 +95,42 @@ export const InformMessage: React.FC<Props> = ({
         <IconClose />
       </button>
 
-      <section className={b('titleContainer')}>
+      <section
+        className={b('titleContainer', {
+          marginBottom: type === MessageTypes.SHARE
+        })}
+      >
         {renderIcon()}
         <p className={b('title')}>{renderTitle()}</p>
       </section>
 
-      <p className={b('text', { marginBottom: type === MessageTypes.PROGRESS || !!action })}>
-        {text}
-      </p>
+      {type === MessageTypes.SHARE && shareLink && (
+        <div className={b('shareContainer')}>
+          <FreshLinkOutput className={b('link').toString()} value={shareLink} />
+
+          <p className={b('desc')}>{t('dashboard.modals.share.desc')}</p>
+
+          <div className={b('qrContainer')}>
+            <div className={b('qrWrapper')}>
+              <QRCode ref={qrCodeRef} size={172} value={shareLink} />
+            </div>
+          </div>
+
+          <FreshButton
+            leftIcon={<Icon className={b('btnIcon').toString()} name="play" />}
+            text={t('dashboard.modals.share.preview')}
+            onClick={() => {
+              window.open(shareLink, '_blank');
+            }}
+          />
+        </div>
+      )}
+
+      {text && (
+        <p className={b('text', { marginBottom: type === MessageTypes.PROGRESS || !!action })}>
+          {text}
+        </p>
+      )}
 
       {action && (
         <FreshButton

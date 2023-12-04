@@ -7,6 +7,7 @@ import { FreshModal, FreshModalTitle, FreshButton, FreshLinkOutput } from '@comp
 import { useShareLink } from '@hooks';
 import { downloadSvg } from '@utils';
 import './StoryShareModal.scss';
+import { Icon } from '@components';
 
 interface StoryShareModalProps {
   theme?: 'light' | 'dark';
@@ -32,6 +33,7 @@ export const StoryShareModal: React.FC<StoryShareModalProps> = (props) => {
     storyId,
     onClose
   } = props;
+
   const { t } = useTranslation();
 
   const link = useShareLink({
@@ -64,15 +66,8 @@ export const StoryShareModal: React.FC<StoryShareModalProps> = (props) => {
 
         <section className={b('btnContaier')}>
           <FreshButton
-            color="pink"
-            text={t('dashboard.modals.share.downloadBtn')}
-            onClick={() => {
-              downloadSvg(qrCodeRef.current, `StorySDK_QRCode_${storyId}`);
-            }}
-          />
-          <FreshButton
-            color={theme === 'dark' ? 'dark' : 'grey-light'}
-            text={t('dashboard.modals.share.openStory')}
+            leftIcon={<Icon className={b('btnIcon').toString()} name="play" />}
+            text={t('dashboard.modals.share.preview')}
             onClick={() => {
               window.open(link, '_blank');
             }}

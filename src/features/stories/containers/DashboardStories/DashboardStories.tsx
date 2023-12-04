@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import block from 'bem-cn';
 import { ErrorBoundary } from 'react-error-boundary';
 import { useSelector } from 'react-redux';
@@ -24,6 +24,7 @@ import { MOCK_STORY_STYLE } from '@features/consts';
 import { useGetAccessByFeature, useGetActionByAccess } from '@features/user';
 import { getInteractiveWidgetIds } from '@features/stories/utils';
 import { UserPlan } from '@features/user/types';
+import { MessageTypes, informSlice } from '@features/inform';
 import { Icon } from '@components';
 import { useGetUserSubscription } from '@hooks';
 import { getActiveStoriesFlattenedArr } from '@utils';
@@ -93,7 +94,13 @@ export const DashboardStories: React.FC<PropsType> = ({ isLoading, type }) => {
 
   const handlePublish = (layersGroupId: string, story: Story) => () => {
     dispatch(
-      fetchUpdateLayersGroupStatus({ appId, groupId, layersGroupId, status: StoryStatus.ACTIVE })
+      fetchUpdateLayersGroupStatus({
+        appId,
+        groupId,
+        layersGroupId,
+        status: StoryStatus.ACTIVE,
+        noNotification: true
+      })
     ).then(() => {
       setPublishedStoryId({
         storyId: story.id,
@@ -173,6 +180,29 @@ export const DashboardStories: React.FC<PropsType> = ({ isLoading, type }) => {
     });
   };
 
+  useEffect(() => {
+    const storyId = publishedStoryId?.storyId || '';
+    const layerId = publishedStoryId?.layerId || '';
+
+    if (storyId && layerId) {
+      const selectedLayer = layerId ? stories[layerId].layers[storyId] : null;
+
+      if (selectedLayer?.layerData.shortDataId) {
+        const shareLink = `${process.env.REACT_APP_SITE_URL}/share/${selectedLayer?.layerData.shortDataId}`;
+
+        dispatch(
+          informSlice.actions.addMessage({
+            type: MessageTypes.SHARE,
+            shareLink
+          })
+        );
+
+        setPublishedStoryId(null);
+        setShareStoryId(null);
+      }
+    }
+  }, [dispatch, publishedStoryId, shareStoryId, stories]);
+
   if (isLoading) {
     return (
       <div className={b()}>
@@ -217,8 +247,8 @@ export const DashboardStories: React.FC<PropsType> = ({ isLoading, type }) => {
                     </ErrorBoundary>
                     <div className={b('overlay')}>
                       {!isInteractiveWidgetsAvailable &&
-                        interactiveWidgetIds.length > 0 &&
-                        subsription.plan !== UserPlan.FREE ? (
+                      interactiveWidgetIds.length > 0 &&
+                      subsription.plan !== UserPlan.FREE ? (
                         <StoryLimitedWidgets
                           appId={appId}
                           groupId={groupId}
@@ -345,10 +375,9 @@ export const DashboardStories: React.FC<PropsType> = ({ isLoading, type }) => {
         />
       )}
 
-      {(publishedStoryId || shareStoryId) && (
+      {shareStoryId && (
         <StoryShareModal
           groupId={groupId}
-          isAfterPublish={!!publishedStoryId}
           isOpen
           layerId={publishedStoryId?.layerId || shareStoryId?.layerId || ''}
           storyId={publishedStoryId?.storyId || shareStoryId?.storyId || ''}

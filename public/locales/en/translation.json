@@ -88,7 +88,8 @@
                 "publishedTitle": "Story published successfully!",
                 "desc": "Scan QR code to launch your story. You can print and share QR code offline with your customers.",
                 "downloadBtn": "Download QR code",
-                "openStory": "Open story"
+                "openStory": "Open story",
+                "preview": "Preview"
             },
             "deleteApp": {
                 "title": "Delete",
@@ -193,7 +194,7 @@
             "shareLink": "Share link (only for published stories)",
             "qrDesc": "Scan QR code to launch your story. You can print and share QR code offline with your customers.",
             "deleteGroup": "Delete group",
-            "copyLink": "Copy link",
+            "copyLink": "Copy",
             "copied": "Copied"
         },
         "onboardings": {

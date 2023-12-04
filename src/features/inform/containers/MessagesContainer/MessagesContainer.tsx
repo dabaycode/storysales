@@ -54,6 +54,7 @@ export const MessagesContainer: React.FC = () => {
           id={item.id || nanoid(6)}
           key={item.id}
           progress={item.progress}
+          shareLink={item.shareLink}
           text={item.text}
           type={item.type}
         />

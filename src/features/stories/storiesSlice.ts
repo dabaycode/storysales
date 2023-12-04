@@ -1290,7 +1290,13 @@ export const fetchUpdateLayersGroupSchedule = createAsyncThunk<
 
 export const fetchUpdateLayersGroupStatus = createAsyncThunk<
   void,
-  { appId: string; groupId: string; layersGroupId: string; status: StoryStatus },
+  {
+    appId: string;
+    groupId: string;
+    layersGroupId: string;
+    status: StoryStatus;
+    noNotification?: boolean;
+  },
   { state: RootState }
 >('stories/fetchUpdateLayersGroupStatus', async (params, { dispatch, getState }) => {
   const { stories, appManager } = getState();
@@ -1331,6 +1337,10 @@ export const fetchUpdateLayersGroupStatus = createAsyncThunk<
       );
     }
   });
+
+  if (params.noNotification) {
+    return;
+  }
 
   if (isSuccessful) {
     switch (params.status) {

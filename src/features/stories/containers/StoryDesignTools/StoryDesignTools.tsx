@@ -308,7 +308,8 @@ export const StoryDesignTools: React.FC = () => {
           appId,
           groupId,
           layersGroupId: selectedLayersGroupId,
-          status
+          status,
+          noNotification: status === StoryStatus.ACTIVE
         })
       );
 
