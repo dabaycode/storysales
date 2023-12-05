@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import block from 'bem-cn';
 import { ErrorBoundary } from 'react-error-boundary';
 import { useSelector } from 'react-redux';
-import { Link, useParams } from 'react-router-dom';
+import { Link, useHistory, useParams } from 'react-router-dom';
 import { RootState, useAppDispatch } from '@store';
 import { DateTime } from 'luxon';
 import Skeleton from 'react-loading-skeleton';
@@ -32,7 +32,7 @@ import { MessageTypes, informSlice } from '@features/inform';
 import { StoryModal } from '@storysdk/react';
 import { Icon } from '@components';
 import { useGetUserSubscription } from '@hooks';
-import { getActiveStoriesFlattenedArr } from '@utils';
+import { getActiveStoriesFlattenedArr, getStoriesFlattenedArr } from '@utils';
 import AddStory from '../AddStory/AddStory';
 import {
   fetchCreateStory,
@@ -71,6 +71,8 @@ export const DashboardStories: React.FC<PropsType> = ({ isLoading, type }) => {
     layerId: string;
   } | null>(null);
 
+  const history = useHistory();
+
   const [previewStory, setPreviewStory] = useState<Story | null>(null);
 
   const currentLocale = useSelector((store: RootState) => store.appManager.currentLocale) ?? 'en';
@@ -81,6 +83,18 @@ export const DashboardStories: React.FC<PropsType> = ({ isLoading, type }) => {
   const isInteractiveWidgetsAvailable = useGetAccessByFeature(AppFeatures.INTERACTIVE_WIDGETS);
 
   let lastLayersGroupPosition = 0;
+
+  useEffect(() => {
+    const storiesArr = getStoriesFlattenedArr(stories);
+
+    if (
+      !storiesArr.length &&
+      subsription.plan !== UserPlan.INDIE &&
+      subsription.plan !== UserPlan.FREE
+    ) {
+      history.push(`/dashboard/${appId}/onboarding`);
+    }
+  }, []);
 
   Object.values(stories).forEach((story) => {
     if (story.position > lastLayersGroupPosition) {
