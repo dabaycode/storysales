@@ -8,3 +8,4 @@ export * from './useCurrentStoriesType';
 export * from './useCurrentStoriesSlice';
 export * from './useSaveLastPosition';
 export * from './useGetStory';
+export * from './useSetBodyOverflow';

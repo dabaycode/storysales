@@ -49,6 +49,16 @@
     flex-direction: column;
   }
 
+  &__toolbarBtnIcon {
+    width: 20px;
+    height: 20px;
+
+    &_large {
+      width: 24px;
+      height: 24px;
+    }
+  }
+
   &__btn {
     display: flex;
     justify-content: center;

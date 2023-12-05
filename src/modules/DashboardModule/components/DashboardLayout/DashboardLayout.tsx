@@ -8,7 +8,6 @@ import {
   useFetchApps,
   useSelectApp,
   ChooseAppContainer,
-  useFetchProducts,
   informSlice,
   MessageTypes
 } from '@features';

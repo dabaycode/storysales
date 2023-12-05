@@ -132,6 +132,7 @@ import IconLogoChrome from './icon-logo-chrome';
 import IconWarningCircleFresh from './icon-warning-circle-fresh';
 import IconSuccessCircleFreshSmall from './icon-success-circle-fresh-small';
 import IconUpgradeArrow from './icon-upgrade-arrow';
+import IconBilling from './icon-billing';
 
 export {
   IconElementAlignBottom,
@@ -267,5 +268,6 @@ export {
   IconLogoChrome,
   IconWarningCircleFresh,
   IconSuccessCircleFreshSmall,
-  IconUpgradeArrow
+  IconUpgradeArrow,
+  IconBilling
 };

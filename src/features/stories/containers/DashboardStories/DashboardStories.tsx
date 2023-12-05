@@ -8,7 +8,11 @@ import { DateTime } from 'luxon';
 import Skeleton from 'react-loading-skeleton';
 import { ScheduleTimeType, Story, StoryStatus } from '@features/stories/types';
 import { useTranslation } from 'react-i18next';
-import { useIsDefaultLanguageChoosen } from '@features/stories/hooks';
+import {
+  useGetCurrentGroup,
+  useIsDefaultLanguageChoosen,
+  useSetBodyOverflow
+} from '@features/stories/hooks';
 import { useGroupPublish } from '@features/groups/hooks';
 import { GroupsType } from '@features/groups';
 import {
@@ -20,11 +24,12 @@ import {
 } from '@features/stories/components';
 import { AppFeatures } from '@features/user/consts';
 import { nanoid } from 'nanoid';
-import { MOCK_STORY_STYLE } from '@features/consts';
+import { MOCK_STORY_STYLE, STORY_HEIGHT, STORY_WIDTH } from '@features/consts';
 import { useGetAccessByFeature, useGetActionByAccess } from '@features/user';
 import { getInteractiveWidgetIds } from '@features/stories/utils';
 import { UserPlan } from '@features/user/types';
 import { MessageTypes, informSlice } from '@features/inform';
+import { StoryModal } from '@storysdk/react';
 import { Icon } from '@components';
 import { useGetUserSubscription } from '@hooks';
 import { getActiveStoriesFlattenedArr } from '@utils';
@@ -54,6 +59,7 @@ export const DashboardStories: React.FC<PropsType> = ({ isLoading, type }) => {
   const app = useSelector((store: RootState) => store.appManager);
   const stories = useSelector((store: RootState) => store.stories.stories);
   const filter = useSelector((state: RootState) => state.stories.filter);
+  const currentGroup = useGetCurrentGroup(type, groupId);
   const onDefaultLocale = useIsDefaultLanguageChoosen();
   const [storyToSchedule, setStoryToSchedule] = useState<Story | null>(null);
   const [publishedStoryId, setPublishedStoryId] = useState<{
@@ -64,6 +70,8 @@ export const DashboardStories: React.FC<PropsType> = ({ isLoading, type }) => {
     storyId: string;
     layerId: string;
   } | null>(null);
+
+  const [previewStory, setPreviewStory] = useState<Story | null>(null);
 
   const currentLocale = useSelector((store: RootState) => store.appManager.currentLocale) ?? 'en';
 
@@ -203,6 +211,12 @@ export const DashboardStories: React.FC<PropsType> = ({ isLoading, type }) => {
     }
   }, [dispatch, publishedStoryId, shareStoryId, stories]);
 
+  const handleClosePreviewModal = () => {
+    setPreviewStory(null);
+  };
+
+  useSetBodyOverflow(!!previewStory);
+
   if (isLoading) {
     return (
       <div className={b()}>
@@ -247,8 +261,8 @@ export const DashboardStories: React.FC<PropsType> = ({ isLoading, type }) => {
                     </ErrorBoundary>
                     <div className={b('overlay')}>
                       {!isInteractiveWidgetsAvailable &&
-                      interactiveWidgetIds.length > 0 &&
-                      subsription.plan !== UserPlan.FREE ? (
+                        interactiveWidgetIds.length > 0 &&
+                        subsription.plan !== UserPlan.FREE ? (
                         <StoryLimitedWidgets
                           appId={appId}
                           groupId={groupId}
@@ -298,11 +312,14 @@ export const DashboardStories: React.FC<PropsType> = ({ isLoading, type }) => {
                           <div className={b('toolBar')}>
                             <button
                               className={b('toolbarBtn')}
-                              onClick={() => openScheduleModal(story)}
+                              onClick={() => setPreviewStory(story)}
                             >
                               <Icon
-                                className={b('toolbarBtnIcon', { white: true }).toString()}
-                                name="calendar-fresh"
+                                className={b('toolbarBtnIcon', {
+                                  white: true,
+                                  large: true
+                                }).toString()}
+                                name="play"
                               />
                             </button>
 
@@ -320,23 +337,37 @@ export const DashboardStories: React.FC<PropsType> = ({ isLoading, type }) => {
                               </button>
                             )}
 
+                            <button
+                              className={b('toolbarBtn')}
+                              onClick={() => openScheduleModal(story)}
+                            >
+                              <Icon
+                                className={b('toolbarBtnIcon', { white: true }).toString()}
+                                name="calendar-fresh"
+                              />
+                            </button>
+
                             {onDefaultLocale && (
                               <>
-                                <button
-                                  className={b('toolbarBtn')}
-                                  onClick={() => handleCopyLayersGroup(story)}
-                                >
-                                  <Icon
-                                    className={b('toolbarBtnIcon', { white: true }).toString()}
-                                    name="copy"
-                                  />
-                                </button>
+                                {filter === StoryStatus.DRAFT && (
+                                  <button
+                                    className={b('toolbarBtn')}
+                                    onClick={() => handleCopyLayersGroup(story)}
+                                  >
+                                    <Icon
+                                      className={b('toolbarBtnIcon', { white: true }).toString()}
+                                      name="copy"
+                                    />
+                                  </button>
+                                )}
                                 <button
                                   className={b('toolbarBtn')}
                                   onClick={handleRemove(story.layerData.layersGroupId)}
                                 >
                                   <Icon
-                                    className={b('toolbarBtnIcon').toString()}
+                                    className={b('toolbarBtnIcon', {
+                                      large: true
+                                    }).toString()}
                                     name="delete-fresh"
                                   />
                                 </button>
@@ -386,6 +417,45 @@ export const DashboardStories: React.FC<PropsType> = ({ isLoading, type }) => {
             setPublishedStoryId(null);
             setShareStoryId(null);
           }}
+        />
+      )}
+
+      {!!previewStory && (
+        <StoryModal
+          currentGroup={{
+            id: currentGroup.id,
+            imageUrl: currentGroup.image,
+            title: currentGroup.title,
+            type: currentGroup.type,
+            settings: currentGroup.settings,
+            stories: []
+          }}
+          isCacheDisabled
+          isEditorMode
+          isFirstGroup
+          isForceCloseAvailable
+          isLastGroup
+          isShowing
+          isStatusBarActive
+          startStoryId={previewStory.id}
+          stories={[previewStory].map((item) => ({
+            ...item,
+            storyData: item.widgets.map((widgetItem) => {
+              const positionByResolutions =
+                widgetItem.positionByResolutions[`${STORY_WIDTH}x${STORY_HEIGHT}`];
+
+              return {
+                ...widgetItem,
+                position: positionByResolutions
+              };
+            }),
+            positionIndex: item.position
+          }))}
+          storyHeight={STORY_HEIGHT}
+          storyWidth={STORY_WIDTH}
+          onClose={handleClosePreviewModal}
+          onNextGroup={() => undefined}
+          onPrevGroup={() => undefined}
         />
       )}
     </div>

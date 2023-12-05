@@ -133,6 +133,11 @@
 
       .Header__authControlDropdownItemIcon {
         stroke: map-get($fresh-theme-colors, 'black');
+
+        &_fill {
+          stroke: none;
+          fill: map-get($fresh-theme-colors, 'black');
+        }
       }
     }
 

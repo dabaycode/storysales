@@ -56,16 +56,7 @@ export const GroupsLine: React.FC<GroupsLineProps> = ({
     if (!groupId && groups.length > 0 && appId === currentAppId) {
       history.push(redirectLink);
     }
-
-    if (
-      !groupId &&
-      !groups.length &&
-      appId === currentAppId &&
-      appState.user.user.isEmailConfirmed
-    ) {
-      setOpen(true);
-    }
-  }, [appId, groupId, currentAppId, groups, appState.user.user, history]);
+  }, [appId, groupId, currentAppId, groups, appState.user.user, history, redirectLink]);
 
   const handleOpenModal = () => setOpen(true);
   const handleCloseModal = () => setOpen(false);

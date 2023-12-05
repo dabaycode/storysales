@@ -12,7 +12,8 @@ import {
   IconDashboardSettings,
   IconLogout,
   TrialTimer,
-  HeaderAction
+  HeaderAction,
+  IconBilling
 } from '@components';
 import { Auth, logout } from '@utils';
 import { Drop } from '@custom';
@@ -94,9 +95,23 @@ export const Header: React.FC<HeaderProps> = (props) => {
           >
             <div className={cn('SelectDropdown', `${b('authControlDropdown')}`)}>
               <Link className={b('authControlDropdownItem')} to="/account/settings">
-                <IconDashboardSettings className={b('authControlDropdownItemIcon').toString()} />
-                {t('nav.settings')}
+                <IconProfile className={b('authControlDropdownItemIcon').toString()} />
+                {t('nav.account')}
               </Link>
+              <div
+                className={b('authControlDropdownItem')}
+                onClick={() => {
+                  window.open(
+                    `${process.env.REACT_APP_STRIPE_BILLING_LINK}?prefilled_email=${user.email}`,
+                    '_blank'
+                  );
+                }}
+              >
+                <IconBilling
+                  className={b('authControlDropdownItemIcon', { fill: true }).toString()}
+                />
+                {t('nav.billing')}
+              </div>
               <div
                 className={b('authControlDropdownItem')}
                 role="button"

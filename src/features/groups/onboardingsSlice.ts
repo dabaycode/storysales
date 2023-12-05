@@ -92,8 +92,8 @@ export const fetchCreateOnboarding = createAsyncThunk(
       startTime: params.startTime,
       languages: languages.map((item: any) => item.shortName),
       settings: {
-        isProgressHidden: false,
-        isProhibitToClose: false,
+        isProgressHidden: true,
+        isProhibitToClose: true,
         addToStories: false
       }
     });
