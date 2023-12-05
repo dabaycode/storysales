@@ -84,17 +84,17 @@ export const DashboardStories: React.FC<PropsType> = ({ isLoading, type }) => {
 
   let lastLayersGroupPosition = 0;
 
-  useEffect(() => {
-    const storiesArr = getStoriesFlattenedArr(stories);
+  // useEffect(() => {
+  //   const storiesArr = getStoriesFlattenedArr(stories);
 
-    if (
-      !storiesArr.length &&
-      subsription.plan !== UserPlan.INDIE &&
-      subsription.plan !== UserPlan.FREE
-    ) {
-      history.push(`/dashboard/${appId}/onboarding`);
-    }
-  }, []);
+  //   if (
+  //     !storiesArr.length &&
+  //     subsription.plan !== UserPlan.INDIE &&
+  //     subsription.plan !== UserPlan.FREE
+  //   ) {
+  //     history.push(`/dashboard/${appId}/onboarding`);
+  //   }
+  // }, []);
 
   Object.values(stories).forEach((story) => {
     if (story.position > lastLayersGroupPosition) {
