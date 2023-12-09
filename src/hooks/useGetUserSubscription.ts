@@ -42,7 +42,8 @@ export const useGetUserSubscription = () => {
           !user.isStartTrial &&
           (user.subscriptionStatus === UserSubscriptionStatus.TRIALING ||
             user.subscriptionStatus === UserSubscriptionStatus.ACTIVE)) ||
-        user.role === UserRole.ADMIN
+        user.role === UserRole.ADMIN,
+      isLoaded: true
     };
   }
 
@@ -52,6 +53,7 @@ export const useGetUserSubscription = () => {
     subscriptionLeft: 0,
     isTrialing: false,
     isSubscribed: false,
-    isUnpaid: false
+    isUnpaid: false,
+    isLoaded: false
   };
 };

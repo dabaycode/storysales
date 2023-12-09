@@ -51,6 +51,8 @@ export const DashboardLayout: React.FC<DashboardLayoutProps> = (props) => {
   const userSubcription = useGetUserSubscription();
 
   useEffect(() => {
+    if (!userSubcription.isLoaded) return;
+
     if (userSubcription.isUnpaid && !isShowedNotification) {
       dispatch(
         informSlice.actions.addMessage({
@@ -60,6 +62,20 @@ export const DashboardLayout: React.FC<DashboardLayoutProps> = (props) => {
             text: t('user.updatePaymentMethod'),
             link: `${process.env.REACT_APP_STRIPE_BILLING_LINK}?prefilled_email=${userState.user.email}`,
             isExternal: true
+          }
+        })
+      );
+
+      setIsShowedNotification(true);
+    } else if (userSubcription.trialLeft <= 0 && !isShowedNotification) {
+      dispatch(
+        informSlice.actions.addMessage({
+          type: MessageTypes.NEED_ACTION,
+          text: t('notification.subscription.needAction'),
+          action: {
+            text: t('plans.upgrade'),
+            link: '/account/plans',
+            icon: 'upgrade-arrow'
           }
         })
       );

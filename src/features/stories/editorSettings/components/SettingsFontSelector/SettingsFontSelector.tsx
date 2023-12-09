@@ -125,13 +125,7 @@ export const SettingsFontSelector: React.FC<SettingsFontSelectorProps> = (props)
         <span className={b('title')}>{selectedTitle}</span>
         <Icon className={b('chevron').toString()} name="chevron-down-fresh" variant="icons" />
       </button>
-      <div
-        className={b('menu', { open: isVisible })}
-        ref={menuRef}
-        style={{
-          top: `-${offsetTop}px`
-        }}
-      >
+      <div className={b('menu', { open: isVisible })} ref={menuRef}>
         <input
           className={b('input')}
           placeholder={t('form.search')}
