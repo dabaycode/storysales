@@ -120,6 +120,9 @@ export const storiesSlice = createSlice({
     setChangedObjects(state, action: PayloadAction<ChangedObjectsType[]>) {
       state.editor.changedObjects = action.payload;
     },
+    setIsFirstLoad(state, action: PayloadAction<boolean>) {
+      state.isFirstLoad = action.payload;
+    },
     setScheduleLayersGroupId(state, action: PayloadAction<string | null>) {
       state.editor.scheduleLayersGroupId = action.payload;
     },

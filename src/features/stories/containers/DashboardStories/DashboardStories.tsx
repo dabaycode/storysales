@@ -38,7 +38,8 @@ import {
   fetchCreateStory,
   fetchRemoveLayersGroup,
   fetchUpdateLayersGroupSchedule,
-  fetchUpdateLayersGroupStatus
+  fetchUpdateLayersGroupStatus,
+  storiesSlice
 } from '../../storiesSlice';
 import { StoryRenderingFallback } from '../../components/StoryRenderingFallback/StoryRenderingFallback';
 import './DashboardStories.scss';
@@ -58,6 +59,8 @@ export const DashboardStories: React.FC<PropsType> = ({ isLoading, type }) => {
   const dispatch = useAppDispatch();
   const app = useSelector((store: RootState) => store.appManager);
   const stories = useSelector((store: RootState) => store.stories.stories);
+  const storiesStatus = useSelector((store: RootState) => store.stories.status);
+  const isFirstStoriesLoad = useSelector((store: RootState) => store.stories.isFirstLoad);
   const filter = useSelector((state: RootState) => state.stories.filter);
   const currentGroup = useGetCurrentGroup(type, groupId);
   const onDefaultLocale = useIsDefaultLanguageChoosen();
@@ -84,17 +87,20 @@ export const DashboardStories: React.FC<PropsType> = ({ isLoading, type }) => {
 
   let lastLayersGroupPosition = 0;
 
-  // useEffect(() => {
-  //   const storiesArr = getStoriesFlattenedArr(stories);
+  useEffect(() => {
+    const storiesArr = getStoriesFlattenedArr(stories);
 
-  //   if (
-  //     !storiesArr.length &&
-  //     subsription.plan !== UserPlan.INDIE &&
-  //     subsription.plan !== UserPlan.FREE
-  //   ) {
-  //     history.push(`/dashboard/${appId}/onboarding`);
-  //   }
-  // }, []);
+    if (
+      storiesStatus === 'loaded' &&
+      !isFirstStoriesLoad &&
+      !storiesArr.length &&
+      subsription.plan !== UserPlan.INDIE &&
+      subsription.plan !== UserPlan.FREE
+    ) {
+      dispatch(storiesSlice.actions.setIsFirstLoad(true));
+      history.push(`/dashboard/${appId}/onboarding`);
+    }
+  }, [storiesStatus, isFirstStoriesLoad]);
 
   Object.values(stories).forEach((story) => {
     if (story.position > lastLayersGroupPosition) {
