@@ -133,6 +133,7 @@ import IconWarningCircleFresh from './icon-warning-circle-fresh';
 import IconSuccessCircleFreshSmall from './icon-success-circle-fresh-small';
 import IconUpgradeArrow from './icon-upgrade-arrow';
 import IconBilling from './icon-billing';
+import IconDashboardCard from './icon-dashboard-card';
 
 export {
   IconElementAlignBottom,
@@ -269,5 +270,6 @@ export {
   IconWarningCircleFresh,
   IconSuccessCircleFreshSmall,
   IconUpgradeArrow,
-  IconBilling
+  IconBilling,
+  IconDashboardCard
 };

@@ -12,7 +12,7 @@ interface Props {
   value: string;
   label?: string;
   isCopy?: boolean;
-  theme?: 'light' | 'dark';
+  theme?: 'light' | 'dark' | 'transparent';
   className?: string;
 }
 
@@ -38,14 +38,17 @@ export const FreshOutput: React.FunctionComponent<Props> = ({
   return (
     <FormGroup className={className}>
       {label && (
-        <FormLabel color={theme === 'light' ? 'black' : 'white'} isBlack>
+        <FormLabel color={theme === 'light' || theme === 'transparent' ? 'black' : 'white'} isBlack>
           {label}
         </FormLabel>
       )}
 
       <section className={b('container')}>
         <article className={b('wrapper')}>
-          <output className={cn(`${b({ copy: isCopy })}`)}>{value}</output>
+          <output className={b({ copy: isCopy, transparent: theme === 'transparent' })}>
+            {' '}
+            {value}
+          </output>
 
           {isCopy && (
             <CopyToClipboard text={value} onCopy={copyValue}>

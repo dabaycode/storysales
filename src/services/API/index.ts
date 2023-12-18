@@ -1,8 +1,7 @@
 import axios from 'axios';
 import { nanoid } from 'nanoid';
-import { GroupsType, LayerData, Story, Templates } from '@features';
+import { AppStatus, GroupsType, LayerData, Story, Templates } from '@features';
 import { DateTime } from 'luxon';
-import { BackgroundType } from '@modules';
 import { Auth } from '@utils';
 
 export const API = {
@@ -27,6 +26,7 @@ export const API = {
           share: false,
           sdk_token: '',
           localization: params.localization,
+          status: AppStatus.INACTIVE,
           settings: {
             groupView: {
               ios: 'circle',

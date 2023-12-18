@@ -1,0 +1,41 @@
+import React from 'react';
+import block from 'bem-cn';
+import { useTranslation } from 'react-i18next';
+import { useSelector } from 'react-redux';
+import { RootState } from '@store';
+import { AppOrderCard, OrderSummaryCard } from './components';
+import './OrderSummaryTab.scss';
+
+const b = block('OrderSummaryTab');
+
+interface OrderSummaryTabProps {
+  appId: string;
+}
+
+export const OrderSummaryTab: React.FC<OrderSummaryTabProps> = ({ appId }) => {
+  const { t } = useTranslation();
+
+  const apps = useSelector((state: RootState) => state.appManager.appsList);
+  const currentApp = apps.find((item: any) => item.id === appId);
+
+  return (
+    <div className={b()}>
+      <div className={b('col')}>
+        <div className={b('header')}>
+          <p className={b('title')}>{t('dashboard.billing.addToBilling')}</p>
+          <p className={b('desc')}>{t('dashboard.billing.addToBillingDesc')}</p>
+        </div>
+
+        <div className={b('cards')}>{currentApp && <AppOrderCard app={currentApp} />}</div>
+      </div>
+      <div className={b('col')}>
+        <div className={b('headerRight')}>
+          <p className={b('titleRight')}>{t('dashboard.billing.orderSummary')}</p>
+          <a className={b('applyLink')}>{t('dashboard.billing.applyCoupon')}</a>
+        </div>
+
+        <OrderSummaryCard apps={apps} />
+      </div>
+    </div>
+  );
+};

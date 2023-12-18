@@ -3,7 +3,7 @@ import block from 'bem-cn';
 import { useParams } from 'react-router-dom';
 import { useSelector } from 'react-redux';
 import { ConfirmEmailModal } from '@modules/AuthModule/_components';
-import { AddAppPage } from '@modules';
+import { AddAppPage, PlansModal } from '@modules';
 import {
   useFetchApps,
   useSelectApp,
@@ -12,6 +12,7 @@ import {
   MessageTypes
 } from '@features';
 import { useTranslation } from 'react-i18next';
+import { useSetBodyOverflow } from '@features/stories/hooks';
 import { Header } from '@components';
 import { useAuth, useGetUserSubscription } from '@hooks';
 import { AppSideNav } from '../AppSideNav/AppSideNav';
@@ -37,9 +38,15 @@ export const DashboardLayout: React.FC<DashboardLayoutProps> = (props) => {
   const dispatch = useAppDispatch();
 
   const [isConfirmOpen, setIsConfrimOpen] = useState(false);
+  const [isPlansOpen, setIsPlansOpen] = useState(false);
 
   useEffect(() => {
-    if (userState.status === 'loaded' && userState.user.email && !userState.user.isEmailConfirmed) {
+    if (
+      userState.status === 'loaded' &&
+      userState.user.email &&
+      !userState.user.isEmailConfirmed &&
+      !(userSubcription.trialLeft <= 0 && !isShowedNotification)
+    ) {
       setIsConfrimOpen(true);
     }
   }, [userState]);
@@ -47,6 +54,8 @@ export const DashboardLayout: React.FC<DashboardLayoutProps> = (props) => {
   useAuth();
   useFetchApps(!appId && !isNoRedirect);
   useSelectApp(appId);
+
+  useSetBodyOverflow(!!isPlansOpen);
 
   const userSubcription = useGetUserSubscription();
 
@@ -67,20 +76,12 @@ export const DashboardLayout: React.FC<DashboardLayoutProps> = (props) => {
       );
 
       setIsShowedNotification(true);
-    } else if (userSubcription.trialLeft <= 0 && !isShowedNotification) {
-      dispatch(
-        informSlice.actions.addMessage({
-          type: MessageTypes.NEED_ACTION,
-          text: t('notification.subscription.needAction'),
-          action: {
-            text: t('plans.upgrade'),
-            link: '/account/plans',
-            icon: 'upgrade-arrow'
-          }
-        })
-      );
-
-      setIsShowedNotification(true);
+    } else if (
+      !userSubcription.isSubscribed &&
+      userSubcription.trialLeft <= 0 &&
+      !isShowedNotification
+    ) {
+      setIsPlansOpen(true);
     }
   }, [userSubcription]);
 
@@ -98,6 +99,7 @@ export const DashboardLayout: React.FC<DashboardLayoutProps> = (props) => {
         {!app.current && app.status === 'loaded' ? <AddAppPage /> : children}
       </section>
       <ConfirmEmailModal isOpen={isConfirmOpen} onClose={() => setIsConfrimOpen(false)} />
+      <PlansModal isOpen={isPlansOpen} onClose={() => setIsPlansOpen(false)} />
     </div>
   );
 };

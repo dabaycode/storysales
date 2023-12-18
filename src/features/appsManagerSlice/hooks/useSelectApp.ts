@@ -24,7 +24,8 @@ export const useSelectApp = (appId?: string) => {
           settingAndroid: currentApp.settingAndroid,
           settingIos: currentApp.settingIos,
           share: currentApp.share,
-          appLocalization: currentApp.appLocalization
+          appLocalization: currentApp.appLocalization,
+          status: currentApp.status
         })
       );
     }

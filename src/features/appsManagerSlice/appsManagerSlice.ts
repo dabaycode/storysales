@@ -143,7 +143,8 @@ export const fetchCreateApp = createAsyncThunk(
         sdkToken: data.data.sdk_token,
         settings: data.data.settings,
         share: data.data.share,
-        appLocalization
+        appLocalization,
+        status: data.data.status
       };
 
       dispatch(appsManagerSlice.actions.createApp(payload));

@@ -1,0 +1,25 @@
+@import 'src/variables.scss';
+
+.FreshActionOutput {
+  color: map-get($fresh-theme-colors, 'black');
+  font-size: 14px;
+  line-height: 20px;
+  width: 100%;
+  border: 1px solid #E9E6E9;
+  background: #F8F7F8;
+  border-radius: 12px;
+  padding: 14px 16px;
+
+  &_transparent {
+    background: transparent;
+  }
+
+  &__wrapper {
+    width: 100%;
+    position: relative;
+  }
+
+  &__container {
+    position: relative;
+  }
+}

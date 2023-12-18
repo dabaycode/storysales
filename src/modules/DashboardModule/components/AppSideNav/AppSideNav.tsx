@@ -12,7 +12,8 @@ import {
   IconDashboardStories,
   IconDashboardSettings,
   IconDashboardOnboarding,
-  IconDashboardTemplates
+  IconDashboardTemplates,
+  IconDashboardCard
 } from '@components';
 import './AppSideNav.scss';
 
@@ -134,6 +135,15 @@ export const AppSideNav: React.FC<AppSideNavProps> = (props) => {
               >
                 <IconDashboardSettings className={b('icon').toString()} />
                 {t('dashboard.sideMenu.settings')}
+              </Link>
+              <Link
+                className={b('link', {
+                  current: tab === 'billing'
+                })}
+                to={`/dashboard/${currentAppId}/billing`}
+              >
+                <IconDashboardCard className={b('icon', { filled: true }).toString()} />
+                {t('dashboard.sideMenu.billing')}
               </Link>
             </div>
           )}

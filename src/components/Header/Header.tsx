@@ -9,7 +9,6 @@ import {
   Logo,
   IconSelectArrowFresh,
   IconProfile,
-  IconDashboardSettings,
   IconLogout,
   TrialTimer,
   HeaderAction,
@@ -98,20 +97,6 @@ export const Header: React.FC<HeaderProps> = (props) => {
                 <IconProfile className={b('authControlDropdownItemIcon').toString()} />
                 {t('nav.account')}
               </Link>
-              <div
-                className={b('authControlDropdownItem')}
-                onClick={() => {
-                  window.open(
-                    `${process.env.REACT_APP_STRIPE_BILLING_LINK}?prefilled_email=${user.email}`,
-                    '_blank'
-                  );
-                }}
-              >
-                <IconBilling
-                  className={b('authControlDropdownItemIcon', { fill: true }).toString()}
-                />
-                {t('nav.billing')}
-              </div>
               <div
                 className={b('authControlDropdownItem')}
                 role="button"

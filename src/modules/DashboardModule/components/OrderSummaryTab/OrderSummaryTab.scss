@@ -1,0 +1,60 @@
+@import './src/variables.scss';
+
+.OrderSummaryTab {
+  display: grid;
+  grid-template-columns: minmax(50%, 600px) minmax(20%, 1fr);
+  gap: 73px;
+
+  &__title {
+    font-size: 30px;
+    font-style: normal;
+    font-weight: 600;
+    line-height: 40px;
+    margin-bottom: 12px;
+    color: map-get($fresh-theme-colors, 'black');
+  }
+
+  &__desc {
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 120%;
+    color: map-get($fresh-theme-colors, 'black');
+    margin: 0;
+  }
+
+  &__header {
+    margin-bottom: 28px;
+  }
+
+  &__headerRight {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 32px;
+  }
+
+  &__titleRight {
+    margin: 0;
+    font-size: 22px;
+    font-style: normal;
+    font-weight: 600;
+    color: map-get($fresh-theme-colors, 'black');
+    white-space: nowrap;
+  }
+
+  &__applyLink {
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 400;
+    white-space: nowrap;
+    text-decoration: none;
+    color: map-get($fresh-theme-colors, 'grey');
+    cursor: pointer;
+
+    &:hover {
+      text-decoration: none;
+      color: map-get($fresh-theme-colors, 'grey');
+    }
+  }
+}

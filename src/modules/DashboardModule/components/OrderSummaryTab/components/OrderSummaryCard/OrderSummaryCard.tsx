@@ -1,0 +1,43 @@
+import React from 'react';
+import block from 'bem-cn';
+import { useTranslation } from 'react-i18next';
+import { App } from '@features';
+import './OrderSummaryCard.scss';
+import { FreshActionOutput, FreshOutput } from '@components/_fresh';
+import { AppSubscriptionCard } from './components';
+
+const b = block('OrderSummaryCard');
+
+interface OrderSummaryCardProps {
+  apps: App[];
+}
+
+export const OrderSummaryCard: React.FC<OrderSummaryCardProps> = ({ apps }) => {
+  const { t } = useTranslation();
+
+  return (
+    <div className={b()}>
+      <div className={b('header')}>
+        <div className={b('headerLeft')}>
+          <p className={b('title')}>{t('dashboard.billing.total')}</p>
+          <p className={b('nextPayment')}>{t('dashboard.billing.nextPaymentIs')}</p>
+        </div>
+        <div className={b('headerRight')}>
+          <p className={b('cost')}>10$</p>
+        </div>
+      </div>
+      <div className={b('pricing')}>
+        <p className={b('title')}>{t('dashboard.billing.pricing')}</p>
+        <div className={b('pricingApps')}>
+          {apps.map((app: App) => (
+            <AppSubscriptionCard app={app} key={app.id} />
+          ))}
+        </div>
+      </div>
+      <div className={b('subscription')}>
+        <p className={b('title')}>{t('dashboard.billing.subscriptions')}</p>
+        <FreshActionOutput theme="transparent" value="Startup ($39/project)" />
+      </div>
+    </div>
+  );
+};

@@ -1,3 +1,4 @@
+export * from './FreshActionOutput';
 export * from './FreshButton';
 export * from './FreshCheckbox';
 export * from './FreshDrop';

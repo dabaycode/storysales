@@ -13,7 +13,7 @@ interface Props {
   onClose(): void;
 }
 
-export const ConfirmEmailModal: React.FunctionComponent<Props> = (props) => {
+export const ConfirmEmailModal: React.FC<Props> = (props) => {
   const { isOpen, onClose } = props;
 
   const userState = useSelector((store: RootState) => store.user);

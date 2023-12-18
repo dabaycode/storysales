@@ -63,7 +63,8 @@
             "templates": "Templates",
             "analytics": "Analytics",
             "onboarding": "Onboarding",
-            "settings": "Settings"
+            "settings": "Settings",
+            "billing": "Billing"
         },
         "header": {
             "addNewApp": "Add new app",
@@ -162,6 +163,10 @@
                 "title": "Are you sure you want to delete all interactive widgets in the story?",
                 "delete": "Delete widgets",
                 "upgrade": "Upgrade plan"
+            },
+            "plans": {
+                "title": "Upgrade your plan",
+                "desc": "Explore all the features of the platform. The price is for one application. With an annual plan you will receive significant savings"
             }
         },
         "stories": {
@@ -182,6 +187,23 @@
             "blankStory": "Blank story",
             "uploadImage": "Upload image",
             "schedule": "Schedule"
+        },
+        "billing": {
+            "addToBilling": "Add to billing",
+            "addToBillingDesc": "Add project to billing for unlock premium features",
+            "orderSummary": "Order summary",
+            "billing": "Billing",
+            "total": "Total",
+            "applyCoupon": "Apply coupon",
+            "nextPaymentIs": "Next payment is",
+            "pricing": "Pricing",
+            "month": "Month",
+            "discount": "Discount",
+            "subscriptions": "Subscriptions",
+            "project": "Project",
+            "change": "Change",
+            "billedMonthly": "Billed monthly",
+            "billedAnnually": "Billed annually"
         },
         "groups": {
             "identificator": "Identificator",

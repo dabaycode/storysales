@@ -42,7 +42,8 @@ export const ChooseAppContainer: React.FC = () => {
           settingAndroid: currentApp?.settingAndroid,
           settingIos: currentApp?.settingIos,
           share: currentApp?.share,
-          appLocalization: currentApp?.appLocalization
+          appLocalization: currentApp?.appLocalization,
+          status: currentApp?.status
         })
       );
 

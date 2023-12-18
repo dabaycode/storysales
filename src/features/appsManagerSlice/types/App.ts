@@ -1,3 +1,8 @@
+export enum AppStatus {
+  ACTIVE = 'active',
+  INACTIVE = 'inactive'
+}
+
 export interface App {
   id: string;
   appLocalization?: any;
@@ -10,4 +15,5 @@ export interface App {
   settingAndroid?: any;
   settingIos?: any;
   share?: boolean;
+  status: AppStatus;
 }
