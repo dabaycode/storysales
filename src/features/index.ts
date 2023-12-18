@@ -1,6 +1,6 @@
 export * from './groups';
 export * from './appsManagerSlice';
-export * from './collaboratorsFeature';
+export * from './collaborators';
 export * from './storiesAnalyticsFeature';
 export * from './groupsAnalyticsFeature';
 export * from './user';

@@ -559,30 +559,29 @@ export const API = {
         url: `/apps/${params.appId}/collaborations`
       });
     },
-    create(params: { appId: string; collaboratorEmail: string; role: string }) {
+    create(params: { appId: string; email: string; role: string }) {
       return axios({
         method: 'post',
         url: `/apps/${params.appId}/collaborations`,
         data: {
-          collaborator_email: params.collaboratorEmail,
+          collaborator_email: params.email,
           role: params.role
         }
       });
     },
-    update(params: { appId: string; collabolatorId: string; role: string; status: string }) {
+    update(params: { appId: string; collabolatorId: string; role: string }) {
       return axios({
         method: 'put',
         url: `/apps/${params.appId}/collaborations/${params.collabolatorId}`,
         data: {
-          role: params.role,
-          status: params.status
+          role: params.role
         }
       });
     },
-    remove(params: { appId: string; collabolatorId: string }) {
+    remove(params: { appId: string; collaboratorId: string }) {
       return axios({
         method: 'delete',
-        url: `/apps/${params.appId}/collaborations/${params.collabolatorId}`
+        url: `/apps/${params.appId}/collaborations/${params.collaboratorId}`
       });
     }
   },
