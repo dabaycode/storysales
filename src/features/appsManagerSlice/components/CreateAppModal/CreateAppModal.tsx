@@ -2,12 +2,12 @@ import React, { useEffect, useState } from 'react';
 import { CreateAppContainer } from '@features';
 import { FreshModal } from '@components/_fresh';
 
-interface Props {
+interface CreateAppModalProps {
   isOpen: boolean;
   onClose(): void;
 }
 
-export const CreateAppModal: React.FunctionComponent<Props> = (props) => {
+export const CreateAppModal: React.FC<CreateAppModalProps> = (props) => {
   const { isOpen, onClose } = props;
   const [isOpenModal, setOpenModal] = useState(isOpen);
 

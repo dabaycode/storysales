@@ -102,7 +102,7 @@ export const ChooseAppContainer: React.FC = () => {
         )}
       </div>
 
-      <CreateAppModal isOpen={modalIsOpen} onClose={handleCloseAppModal} />
+      {modalIsOpen && <CreateAppModal isOpen onClose={handleCloseAppModal} />}
     </>
   );
 };
