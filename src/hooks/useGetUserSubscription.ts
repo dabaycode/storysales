@@ -1,6 +1,7 @@
 import { useSelector } from 'react-redux';
 import { RootState } from '@store';
 import { UserPlan, UserRole, UserSubscriptionStatus } from '@features/user/types';
+import { App } from '@features';
 
 export const useGetUserSubscription = () => {
   const user = useSelector((store: RootState) => store.user.user);
@@ -32,6 +33,7 @@ export const useGetUserSubscription = () => {
     }
 
     return {
+      userId: user.id,
       plan: userPlan,
       isTrialing: user.subscriptionStatus === UserSubscriptionStatus.TRIALING && user.isStartTrial,
       trialLeft,
@@ -48,6 +50,7 @@ export const useGetUserSubscription = () => {
   }
 
   return {
+    userId: '',
     plan: UserPlan.FREE,
     trialLeft: 0,
     subscriptionLeft: 0,

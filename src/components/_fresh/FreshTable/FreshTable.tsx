@@ -68,7 +68,7 @@ export const FreshTable: React.FC<FreshTableProps> = ({
                 key={`fresh-table-col-skeleton-${col.key}-${index}`}
               >
                 <Skeleton
-                  height={64}
+                  height={48}
                   key={`fresh-table-skeleton-${index}`}
                   style={{
                     borderRadius: 12

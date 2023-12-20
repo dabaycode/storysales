@@ -129,7 +129,13 @@ export const InviteTeamMemberModal: React.FC<InviteTeamMemberModalProps> = (prop
 
   return (
     <>
-      <FreshModal isOpen={isOpen} onClose={onClose}>
+      <FreshModal
+        isOpen={isOpen}
+        onClose={() => {
+          setCollaboratorForm(initialState);
+          onClose();
+        }}
+      >
         <div className={b()}>
           <FreshModalTitle>{t('dashboard.modals.inviteTeamMember.inviteUser')}</FreshModalTitle>
           <FormGroup>

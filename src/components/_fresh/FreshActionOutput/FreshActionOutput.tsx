@@ -1,6 +1,5 @@
 import React from 'react';
 import block from 'bem-cn';
-import { useTranslation } from 'react-i18next';
 import { FormGroup, FormLabel } from '@components';
 import './FreshActionOutput.scss';
 
@@ -16,7 +15,7 @@ interface Props {
   action?: () => void;
 }
 
-export const FreshActionOutput: React.FunctionComponent<Props> = ({
+export const FreshActionOutput: React.FC<Props> = ({
   value,
   label,
   theme = 'light',
@@ -24,28 +23,24 @@ export const FreshActionOutput: React.FunctionComponent<Props> = ({
   className,
   actionText,
   action
-}) => {
-  const { t } = useTranslation();
+}) => (
+  <FormGroup className={className}>
+    {label && (
+      <FormLabel color={theme === 'light' || theme === 'transparent' ? 'black' : 'white'} isBlack>
+        {label}
+      </FormLabel>
+    )}
 
-  return (
-    <FormGroup className={className}>
-      {label && (
-        <FormLabel color={theme === 'light' || theme === 'transparent' ? 'black' : 'white'} isBlack>
-          {label}
-        </FormLabel>
-      )}
-
-      <div className={b()}>
-        <div className={b('valueContainer')}>
-          <p className={b('value')}>{value}</p>
-          {description && <p className={b('description')}>{description}</p>}
-        </div>
-        {actionText && action && (
-          <button className={b('action')} onClick={action}>
-            {actionText}
-          </button>
-        )}
+    <div className={b({ transparent: theme === 'transparent' })}>
+      <div className={b('valueContainer')}>
+        <p className={b('value')}>{value}</p>
+        {description && <p className={b('description')}>{description}</p>}
       </div>
-    </FormGroup>
-  );
-};
+      {actionText && action && (
+        <button className={b('action')} onClick={action}>
+          {actionText}
+        </button>
+      )}
+    </div>
+  </FormGroup>
+);

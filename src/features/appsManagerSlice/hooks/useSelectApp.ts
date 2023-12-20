@@ -25,7 +25,11 @@ export const useSelectApp = (appId?: string) => {
           settingIos: currentApp.settingIos,
           share: currentApp.share,
           appLocalization: currentApp.appLocalization,
-          status: currentApp.status
+          status: currentApp.status,
+          ownerId: currentApp.ownerId,
+          userSubscriptionStatus: currentApp.userSubscriptionStatus,
+          userPlan: currentApp.userPlan,
+          collaboratorRole: currentApp.collaboratorRole
         })
       );
     }

@@ -134,6 +134,7 @@ import IconSuccessCircleFreshSmall from './icon-success-circle-fresh-small';
 import IconUpgradeArrow from './icon-upgrade-arrow';
 import IconBilling from './icon-billing';
 import IconDashboardCard from './icon-dashboard-card';
+import IconResend from './icon-resend';
 
 export {
   IconElementAlignBottom,
@@ -271,5 +272,6 @@ export {
   IconSuccessCircleFreshSmall,
   IconUpgradeArrow,
   IconBilling,
-  IconDashboardCard
+  IconDashboardCard,
+  IconResend
 };

@@ -43,7 +43,11 @@ export const ChooseAppContainer: React.FC = () => {
           settingIos: currentApp?.settingIos,
           share: currentApp?.share,
           appLocalization: currentApp?.appLocalization,
-          status: currentApp?.status
+          status: currentApp?.status,
+          ownerId: currentApp?.ownerId,
+          collaboratorRole: currentApp?.collaboratorRole,
+          userPlan: currentApp?.userPlan,
+          userSubscriptionStatus: currentApp?.userSubscriptionStatus
         })
       );
 

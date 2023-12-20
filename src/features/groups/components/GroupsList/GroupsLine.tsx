@@ -3,8 +3,17 @@ import block from 'bem-cn';
 import { useParams, useHistory } from 'react-router-dom';
 import { useSelector } from 'react-redux';
 import { useTranslation } from 'react-i18next';
-import { CropProps, GroupItem, GroupsType, StoriesGroup, useGetActionByAccess } from '@features';
+import {
+  AppCollaborationFeatures,
+  CropProps,
+  GroupItem,
+  GroupsType,
+  StoriesGroup,
+  useGetActionByAccess,
+  useGetActionByCollaboratorRole
+} from '@features';
 import { AppFeatures } from '@features/user/consts';
+import { useGetCurrentApp } from '@features/stories/hooks';
 import { Icon } from '@components';
 import { CreateGroupModal } from '../CreateGroupModal/CreateGroupModal';
 import { RootState, useAppDispatch } from '../../../../store';
@@ -38,7 +47,10 @@ export const GroupsLine: React.FC<GroupsLineProps> = ({
   const appState = useSelector((state: RootState) => state);
   const currentLocale = appState.appManager.currentLocale;
 
-  const onAddClick = useGetActionByAccess();
+  const currentApp = useGetCurrentApp();
+
+  const onActionClick = useGetActionByAccess(currentApp);
+  const onActionClickCollaborator = useGetActionByCollaboratorRole(currentApp);
 
   const { t } = useTranslation();
   const { appId, groupId } = useParams<{ appId: string; groupId?: string }>();
@@ -89,16 +101,23 @@ export const GroupsLine: React.FC<GroupsLineProps> = ({
         <div className={b('groupsList')}>
           <button
             className={b('groupItem', { grey: true })}
-            onClick={() =>
-              onAddClick(
+            onClick={() => {
+              onActionClickCollaborator(
                 type === GroupsType.GROUP
-                  ? AppFeatures.CREATE_STORIES
-                  : AppFeatures.CREATE_ONBOARDING,
+                  ? AppCollaborationFeatures.CREATE_STORIES
+                  : AppCollaborationFeatures.CREATE_ONBOARDING,
                 () => {
-                  handleOpenModal();
+                  onActionClick(
+                    type === GroupsType.GROUP
+                      ? AppFeatures.CREATE_STORIES
+                      : AppFeatures.CREATE_ONBOARDING,
+                    () => {
+                      handleOpenModal();
+                    }
+                  );
                 }
-              )
-            }
+              );
+            }}
           >
             <span className={b('addGroup', { squared: type === GroupsType.ONBOARDING })}>
               <Icon className={b('addGroupIcon').toString()} name="add-large" variant="editor" />

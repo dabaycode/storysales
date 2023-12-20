@@ -12,13 +12,17 @@ import {
   MAX_GROUP_AVATAR_SIZE_KB,
   MAX_GROUP_AVATAR_SIZE_MB,
   GroupsType,
-  MessageTypes
+  MessageTypes,
+  useGetAccessByCollaboratorRole,
+  AppCollaborationFeatures,
+  useGetActionByCollaboratorRole
 } from '@features';
 import { DateTime } from 'luxon';
 import { RootState, useAppDispatch } from '@store';
 import { useTranslation } from 'react-i18next';
 import { useGroup } from '@features/groups/hooks';
 import QRCode from 'react-qr-code';
+import { useGetCurrentApp } from '@features/stories/hooks';
 import {
   FreshButton,
   FreshDropArea,
@@ -66,6 +70,15 @@ export const GroupSettingsTab: React.FC = () => {
   const storiesGroup = useGroup(groupId, GroupsType.GROUP);
   const app = appState.appManager;
   const { t } = useTranslation();
+
+  const currentApp = useGetCurrentApp();
+
+  const isDeleteAvailable = useGetAccessByCollaboratorRole({
+    feature: AppCollaborationFeatures.ARCHIVE_APP,
+    app: currentApp
+  });
+
+  const onActionClickCollaborator = useGetActionByCollaboratorRole(currentApp);
 
   const shareLink = useShareLink({
     groupId: storiesGroup?.id ?? '',
@@ -209,19 +222,26 @@ export const GroupSettingsTab: React.FC = () => {
             <FreshSwitchControl
               className={b('switch')}
               isChecked={formData.isActive}
-              onToggle={handleActiveToggle}
+              onToggle={() =>
+                onActionClickCollaborator(
+                  AppCollaborationFeatures.PUBLISH_STORIES,
+                  handleActiveToggle
+                )
+              }
             />
           </div>
 
-          <a
-            className={b('link')}
-            role="button"
-            tabIndex={0}
-            onClick={() => setDeleteOpen(true)}
-            onKeyDown={() => setDeleteOpen(true)}
-          >
-            {t('dashboard.groups.deleteGroup')}
-          </a>
+          {isDeleteAvailable && (
+            <a
+              className={b('link')}
+              role="button"
+              tabIndex={0}
+              onClick={() => setDeleteOpen(true)}
+              onKeyDown={() => setDeleteOpen(true)}
+            >
+              {t('dashboard.groups.deleteGroup')}
+            </a>
+          )}
         </div>
       </form>
 

@@ -36,7 +36,13 @@ export const OrderSummaryCard: React.FC<OrderSummaryCardProps> = ({ apps }) => {
       </div>
       <div className={b('subscription')}>
         <p className={b('title')}>{t('dashboard.billing.subscriptions')}</p>
-        <FreshActionOutput theme="transparent" value="Startup ($39/project)" />
+        <FreshActionOutput
+          action={() => { }}
+          actionText={t('dashboard.billing.change')}
+          description={t('dashboard.billing.billedMonthly')}
+          theme="transparent"
+          value="Startup ($39/project)"
+        />
       </div>
     </div>
   );

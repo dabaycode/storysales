@@ -585,6 +585,8 @@
             "updated": "Subscription has updated successfully.",
             "canceled": "Subscription has cancelled successfully.",
             "dontHaveAccess": "Sorry, you do not have access rights. Please upgrade your plan.",
+            "dontHaveAccessCollaborator": "Sorry, you do not have access rights. Please ask app owner to upgrade plan.",
+            "dontHaveAccessCollaboratorRole": "Sorry, you do not have access rights. Please ask app owner to change your role.",
             "needAction": "Your trial has expired, please choose a new plan to continue using StorySDK. After 10 days, we will return all your stories and onboardings to draft status.",
             "billingIssue" :"We were unable to make payment. You have 10 days to correct the error. After 10 days, we will return all your stories and onboardings to draft status."
         },
@@ -594,7 +596,8 @@
             "updated": "The collaborator has been updated.",
             "updateError": "An error has occurred. The collaborator has not been updated.",
             "removed": "The collaborator has been removed.",
-            "removeError": "An error has occurred. The collaborator has not been removed."
+            "removeError": "An error has occurred. The collaborator has not been removed.",
+            "alreadyExist": "The collaborator has been invited already."
         }
     },
     "user": {

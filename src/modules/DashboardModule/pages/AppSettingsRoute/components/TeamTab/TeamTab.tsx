@@ -3,17 +3,22 @@ import block from 'bem-cn';
 import { useTranslation } from 'react-i18next';
 import { RootState, useAppDispatch } from '@store';
 import {
+  AppCollaborationFeatures,
   Collabarator,
   CollabaratorRole,
+  CollabaratorStatus,
   fetchCollaborators,
   fetchRemoveCollaborator,
-  useGetActionByAccess
+  useGetActionByAccess,
+  useGetActionByCollaboratorRole
 } from '@features';
 import { useParams } from 'react-router-dom';
 import { useSelector } from 'react-redux';
 import { AppFeatures } from '@features/user/consts';
+import { nanoid } from 'nanoid';
+import { useGetCurrentApp } from '@features/stories/hooks';
 import { FreshButton, FreshTable, FreshTableDataRow } from '@components/_fresh';
-import { IconDeleteFresh, IconEditFresh } from '@components';
+import { IconDeleteFresh, IconEditFresh, IconResend } from '@components';
 import { InviteTeamMemberModal } from './_components';
 import { RemoveTeamMemberModal } from './_components/RemoveTeamMemberModal';
 import './TeamTab.scss';
@@ -36,6 +41,8 @@ export const TeamTab: React.FC = () => {
 
   const [isInviteModalOpen, setIsInviteModalOpen] = useState(false);
   const [deleteCollaborator, setDeleteCollaborator] = useState<Collabarator>();
+
+  const currentApp = useGetCurrentApp();
 
   useEffect(() => {
     dispatch(
@@ -87,22 +94,45 @@ export const TeamTab: React.FC = () => {
     setCurrentCollaborator(collaborator);
   };
 
+  const handleResendInvite = (collaboratorId: string) => { };
+
   const getCollaboratorRow = (collaborator: Collabarator): FreshTableDataRow => ({
     user: collaborator.email,
     role: collaboratorsRoleMap[collaborator.role],
     action: (
       <div className={b('actions')}>
+        {collaborator.status === CollabaratorStatus.NEW && (
+          <button
+            className={b('actionButton')}
+            disabled={collaborator.role === CollabaratorRole.OWNER}
+            onClick={() => handleResendInvite(collaborator.id)}
+          >
+            <IconResend className={b('actionIcon')} />
+          </button>
+        )}
+
+        {collaborator.status === CollabaratorStatus.CONFIRM && (
+          <button
+            className={b('actionButton')}
+            disabled={collaborator.role === CollabaratorRole.OWNER}
+            onClick={() =>
+              onActionClickCollaborator(AppCollaborationFeatures.EDIT_COLLABORATORS, () =>
+                handleEditCollaborator(collaborator)
+              )
+            }
+          >
+            <IconEditFresh className={b('actionIcon', { stroke: true })} />
+          </button>
+        )}
+
         <button
           className={b('actionButton')}
           disabled={collaborator.role === CollabaratorRole.OWNER}
-          onClick={() => handleEditCollaborator(collaborator)}
-        >
-          <IconEditFresh className={b('actionIcon', { stroke: true })} />
-        </button>
-        <button
-          className={b('actionButton')}
-          disabled={collaborator.role === CollabaratorRole.OWNER}
-          onClick={() => handleOpenDeleteCollaboratorModal(collaborator)}
+          onClick={() =>
+            onActionClickCollaborator(AppCollaborationFeatures.REMOVE_COLLABORATORS, () =>
+              handleOpenDeleteCollaboratorModal(collaborator)
+            )
+          }
         >
           <IconDeleteFresh className={b('actionIcon')} />
         </button>
@@ -111,12 +141,13 @@ export const TeamTab: React.FC = () => {
   });
 
   const ownerData = {
-    id: currentUser?.id ?? '',
+    id: nanoid(),
+    userId: currentUser?.id ?? '',
     email: currentUser?.email ?? '',
     role: CollabaratorRole.OWNER,
     appId,
     creatorId: '',
-    status: '',
+    status: CollabaratorStatus.CONFIRM,
     createdAt: '',
     updatedAt: ''
   };
@@ -125,7 +156,8 @@ export const TeamTab: React.FC = () => {
     getCollaboratorRow(collaborator)
   );
 
-  const onInviteClick = useGetActionByAccess();
+  const onActionClick = useGetActionByAccess(currentApp);
+  const onActionClickCollaborator = useGetActionByCollaboratorRole(currentApp);
 
   return (
     <>
@@ -138,11 +170,13 @@ export const TeamTab: React.FC = () => {
           <FreshButton
             size="md"
             text={t('dashboard.team.inviteUser')}
-            onClick={() => {
-              onInviteClick(AppFeatures.COLLABORATORS, () => {
-                setIsInviteModalOpen(true);
-              });
-            }}
+            onClick={() =>
+              onActionClickCollaborator(AppCollaborationFeatures.INVITE_COLLABORATORS, () => {
+                onActionClick(AppFeatures.COLLABORATORS, () => {
+                  setIsInviteModalOpen(true);
+                });
+              })
+            }
           />
         </div>
 
@@ -166,11 +200,8 @@ export const TeamTab: React.FC = () => {
         }
         isOpen={isInviteModalOpen || !!currentCollaborator}
         onClose={() => {
+          setCurrentCollaborator(undefined);
           setIsInviteModalOpen(false);
-
-          if (currentCollaborator) {
-            setCurrentCollaborator(undefined);
-          }
         }}
       />
 

@@ -5,6 +5,10 @@
   grid-template-columns: minmax(50%, 600px) minmax(20%, 1fr);
   gap: 73px;
 
+  @media screen and (max-width: 1200px) {
+    grid-template-columns: 1fr;
+  }
+
   &__title {
     font-size: 30px;
     font-style: normal;

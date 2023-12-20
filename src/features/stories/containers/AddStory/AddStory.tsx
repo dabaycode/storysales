@@ -3,10 +3,17 @@ import block from 'bem-cn';
 import { useSelector } from 'react-redux';
 import { useHistory, useParams } from 'react-router-dom';
 import { RootState, useAppDispatch } from '@store';
-import { GroupsType, Templates, fetchCreateTemplateStory, useGetActionByAccess } from '@features';
+import {
+  AppCollaborationFeatures,
+  GroupsType,
+  Templates,
+  fetchCreateTemplateStory,
+  useGetActionByAccess,
+  useGetActionByCollaboratorRole
+} from '@features';
 import { useTranslation } from 'react-i18next';
 import { StoryEditorAction, useStoryEditorDispatch } from '@modules';
-import { useCurrentStoriesType } from '@features/stories/hooks';
+import { useCurrentStoriesType, useGetCurrentApp } from '@features/stories/hooks';
 import { AppFeatures } from '@features/user/consts';
 import { Icon } from '@components';
 import { getInitStoryParams } from '@utils';
@@ -43,7 +50,9 @@ const AddStory: React.FC<AddStoryProps> = ({ isEditorMode, type }) => {
     }
   });
 
-  const getClickAction = useGetActionByAccess();
+  const currentApp = useGetCurrentApp();
+  const onActionClick = useGetActionByAccess(currentApp);
+  const onActionClickCollaborator = useGetActionByCollaboratorRole(currentApp);
 
   const handleCreateStory = () => {
     storyEditorDispatch &&
@@ -89,11 +98,18 @@ const AddStory: React.FC<AddStoryProps> = ({ isEditorMode, type }) => {
       <button
         className={b({ editorVariant: isEditorMode })}
         onClick={() =>
-          getClickAction(
+          onActionClickCollaborator(
             type === GroupsType.ONBOARDING
-              ? AppFeatures.CREATE_ONBOARDING
-              : AppFeatures.CREATE_STORIES,
-            handleCreateStory
+              ? AppCollaborationFeatures.CREATE_ONBOARDING
+              : AppCollaborationFeatures.CREATE_STORIES,
+            () => {
+              onActionClick(
+                type === GroupsType.ONBOARDING
+                  ? AppFeatures.CREATE_ONBOARDING
+                  : AppFeatures.CREATE_STORIES,
+                handleCreateStory
+              );
+            }
           )
         }
       >

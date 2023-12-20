@@ -1,6 +1,5 @@
 import { UserPlan } from './types';
 
-// @ts-ignore
 export enum AppFeatures {
   CREATE_STORIES = 'CREATE_STORIES',
   CREATE_ONBOARDING = 'CREATE_ONBOARDING',

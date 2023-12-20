@@ -1,11 +1,10 @@
 import React from 'react';
-import { useGetUserSubscription } from '@hooks';
+import { App } from '@features/appsManagerSlice';
 import { AccesibleFeaturesByPlan, AppFeatures } from '../consts';
+import { useGetUserPlanByApp } from './useGetUserPlanByApp';
 
-export const useGetAccessByFeature = (feature: AppFeatures) => {
-  const userSubcription = useGetUserSubscription();
-
-  const plan = userSubcription.plan;
+export const useGetAccessByFeature = ({ feature, app }: { feature: AppFeatures; app?: App }) => {
+  const plan = useGetUserPlanByApp(app);
 
   if (AccesibleFeaturesByPlan[plan][feature]) {
     return true;

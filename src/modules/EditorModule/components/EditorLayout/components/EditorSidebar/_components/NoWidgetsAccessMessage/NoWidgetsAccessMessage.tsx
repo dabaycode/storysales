@@ -8,21 +8,31 @@ import { Icon } from '@components';
 
 const b = block('NoWidgetsAccessMessage');
 
-export const NoWidgetsAccessMessage: React.FC = () => {
+interface NoWidgetsAccessMessageProps {
+  isAppOwner?: boolean;
+}
+
+export const NoWidgetsAccessMessage: React.FC<NoWidgetsAccessMessageProps> = ({ isAppOwner }) => {
   const { t } = useTranslation();
   const history = useHistory();
 
   return (
     <div className={b()}>
-      <div className={b('text')}>{t('notification.subscription.dontHaveAccess')}</div>
-      <FreshButton
-        leftIcon={<Icon name="upgrade-arrow" />}
-        size="md"
-        text={t('plans.upgrade')}
-        onClick={() => {
-          history.push('/account/plans');
-        }}
-      />
+      <div className={b('text')}>
+        {isAppOwner
+          ? t('notification.subscription.dontHaveAccess')
+          : t('notification.subscription.dontHaveAccessCollaborator')}
+      </div>
+      {isAppOwner && (
+        <FreshButton
+          leftIcon={<Icon name="upgrade-arrow" />}
+          size="md"
+          text={t('plans.upgrade')}
+          onClick={() => {
+            history.push('/account/plans');
+          }}
+        />
+      )}
     </div>
   );
 };

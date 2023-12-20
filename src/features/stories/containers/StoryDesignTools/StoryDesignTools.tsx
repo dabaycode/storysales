@@ -2,6 +2,7 @@ import React, { useCallback, useMemo } from 'react';
 import { useParams } from 'react-router-dom';
 import { useSelector } from 'react-redux';
 import {
+  AppCollaborationFeatures,
   fetchChangeTemplateStoriesLayerVisibility,
   fetchCreateTemplateStory,
   fetchRemoveTemplateLayersGroup,
@@ -13,7 +14,8 @@ import {
   SIZE_PRESETS,
   SizePresetKeys,
   Templates,
-  useGetActionByAccess
+  useGetActionByAccess,
+  useGetActionByCollaboratorRole
 } from '@features';
 import { RootState, useAppDispatch } from '@store';
 import {
@@ -40,6 +42,7 @@ import { useTranslation } from 'react-i18next';
 import {
   useCurrentStoriesSlice,
   useCurrentStoriesType,
+  useGetCurrentApp,
   useGetCurrentGroup,
   useIsDefaultLanguageChoosen
 } from '@features/stories/hooks';
@@ -117,7 +120,9 @@ export const StoryDesignTools: React.FC = () => {
 
   useGroupPublish(appId, groupId);
 
-  const getClickAction = useGetActionByAccess();
+  const currentApp = useGetCurrentApp();
+  const onActionClick = useGetActionByAccess(currentApp);
+  const onActionClickCollaborator = useGetActionByCollaboratorRole(currentApp);
 
   const handleChangeBackground = (background: BackgroundBlob | BackgroundType): void => {
     if (background.type === 'video' || background.type === 'image') {
@@ -488,15 +493,17 @@ export const StoryDesignTools: React.FC = () => {
           <SettingsButton
             icon={<Icon name={isPublished ? 'archive' : 'publish'} />}
             onClick={() =>
-              !isPublished
-                ? getClickAction(AppFeatures.PUBLISH_STORIES, () => {
-                  interactiveWidgetIds.length > 0
-                    ? getClickAction(AppFeatures.INTERACTIVE_WIDGETS, () => {
-                      handleChangeSatus(StoryStatus.ACTIVE);
-                    })
-                    : handleChangeSatus(StoryStatus.ACTIVE);
-                })
-                : handleChangeSatus(StoryStatus.DRAFT)
+              onActionClickCollaborator(AppCollaborationFeatures.PUBLISH_STORIES, () =>
+                !isPublished
+                  ? onActionClick(AppFeatures.PUBLISH_STORIES, () => {
+                    interactiveWidgetIds.length > 0
+                      ? onActionClick(AppFeatures.INTERACTIVE_WIDGETS, () => {
+                        handleChangeSatus(StoryStatus.ACTIVE);
+                      })
+                      : handleChangeSatus(StoryStatus.ACTIVE);
+                  })
+                  : handleChangeSatus(StoryStatus.DRAFT)
+              )
             }
           >
             {isPublished ? t('dashboard.stories.removeToDraft') : t('dashboard.stories.publish')}

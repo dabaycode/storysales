@@ -3,6 +3,7 @@ import block from 'bem-cn';
 import { useTranslation } from 'react-i18next';
 import { useGetActionByAccess } from '@features';
 import { AppFeatures } from '@features/user/consts';
+import { useGetCurrentApp } from '@features/stories/hooks';
 import { IconAddPlus } from '@components';
 import { useVisible } from '@hooks';
 import { LocaleType } from '../LocaleItem/LocaleItem';
@@ -25,7 +26,8 @@ export const LocaleAdd: React.FC<Props> = ({ locales, onLocaleClick }) => {
     setIsVisible(false);
   };
 
-  const onAddButtonClick = useGetActionByAccess();
+  const currentApp = useGetCurrentApp();
+  const onAddButtonClick = useGetActionByAccess(currentApp);
 
   return (
     <div className={b()}>

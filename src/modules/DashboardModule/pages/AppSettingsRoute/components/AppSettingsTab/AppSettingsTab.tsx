@@ -7,6 +7,12 @@ import { useTranslation } from 'react-i18next';
 import { RootState, useAppDispatch } from '@store';
 import { fetchUpdateApp, fetchRemoveApp } from '@features/appsManagerSlice/appsManagerSlice';
 import { DeleteAppModal } from '@features/appsManagerSlice/components/DeleteAppModal/DeleteAppModal';
+import { useGetCurrentApp } from '@features/stories/hooks';
+import {
+  AppCollaborationFeatures,
+  useGetAccessByCollaboratorRole,
+  useGetActionByCollaboratorRole
+} from '@features';
 import { IconSaveFresh } from '@components';
 import { FreshButton, FreshInput, FreshOutput } from '@components/_fresh';
 import './AppSettingsTab.scss';
@@ -32,6 +38,13 @@ export const AppSettingsTab = () => {
   const app = appState.appManager;
 
   const { t } = useTranslation();
+
+  const currentApp = useGetCurrentApp();
+  const onActionClickCollaborator = useGetActionByCollaboratorRole(currentApp);
+  const isDeleteAvailable = useGetAccessByCollaboratorRole({
+    feature: AppCollaborationFeatures.ARCHIVE_APP,
+    app: currentApp
+  });
 
   useEffect(() => {
     setFormData((prevState) => ({
@@ -112,15 +125,25 @@ export const AppSettingsTab = () => {
           </div>
         </div>
 
-        <a
-          className={cn(`${s('link')}`)}
-          role="button"
-          tabIndex={0}
-          onClick={() => setDeleteOpen(true)}
-          onKeyDown={() => setDeleteOpen(true)}
-        >
-          {t('dashboard.apps.deleteApp')}
-        </a>
+        {isDeleteAvailable && (
+          <a
+            className={cn(`${s('link')}`)}
+            role="button"
+            tabIndex={0}
+            onClick={() =>
+              onActionClickCollaborator(AppCollaborationFeatures.ARCHIVE_APP, () =>
+                setDeleteOpen(true)
+              )
+            }
+            onKeyDown={() =>
+              onActionClickCollaborator(AppCollaborationFeatures.ARCHIVE_APP, () =>
+                setDeleteOpen(true)
+              )
+            }
+          >
+            {t('dashboard.apps.deleteApp')}
+          </a>
+        )}
       </form>
 
       <DeleteAppModal

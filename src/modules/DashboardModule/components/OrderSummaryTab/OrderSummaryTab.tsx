@@ -3,6 +3,7 @@ import block from 'bem-cn';
 import { useTranslation } from 'react-i18next';
 import { useSelector } from 'react-redux';
 import { RootState } from '@store';
+import { App } from '@features';
 import { AppOrderCard, OrderSummaryCard } from './components';
 import './OrderSummaryTab.scss';
 
@@ -15,8 +16,11 @@ interface OrderSummaryTabProps {
 export const OrderSummaryTab: React.FC<OrderSummaryTabProps> = ({ appId }) => {
   const { t } = useTranslation();
 
+  const user = useSelector((state: RootState) => state.user.user);
   const apps = useSelector((state: RootState) => state.appManager.appsList);
   const currentApp = apps.find((item: any) => item.id === appId);
+
+  const ownedApps = apps.filter((app: App) => app.ownerId === user.id);
 
   return (
     <div className={b()}>
@@ -34,7 +38,7 @@ export const OrderSummaryTab: React.FC<OrderSummaryTabProps> = ({ appId }) => {
           <a className={b('applyLink')}>{t('dashboard.billing.applyCoupon')}</a>
         </div>
 
-        <OrderSummaryCard apps={apps} />
+        <OrderSummaryCard apps={ownedApps} />
       </div>
     </div>
   );

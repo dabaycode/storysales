@@ -1,3 +1,6 @@
+import { CollabaratorRole } from '@features/collaborators';
+import { UserPlan, UserSubscriptionStatus } from '@features/user/types';
+
 export enum AppStatus {
   ACTIVE = 'active',
   INACTIVE = 'inactive'
@@ -16,4 +19,8 @@ export interface App {
   settingIos?: any;
   share?: boolean;
   status: AppStatus;
+  ownerId: string;
+  userSubscriptionStatus: UserSubscriptionStatus;
+  userPlan: UserPlan;
+  collaboratorRole: CollabaratorRole;
 }

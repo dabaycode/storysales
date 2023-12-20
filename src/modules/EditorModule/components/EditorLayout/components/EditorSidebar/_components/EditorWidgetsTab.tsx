@@ -19,6 +19,7 @@ import {
 } from '@storysdk/react';
 import { useStoryEditorDispatch } from '@modules';
 import { AppFeatures } from '@features/user/consts';
+import { useGetCurrentApp } from '@features/stories/hooks';
 import { WIDGET_PARAMS } from './consts';
 import { WidgetItem, WidgetList } from './WidgetList/WidgetList';
 import { NoWidgetsAccessMessage } from './NoWidgetsAccessMessage';
@@ -26,14 +27,22 @@ import { NoWidgetsAccessMessage } from './NoWidgetsAccessMessage';
 export const EditorWidgetsTab: React.FC = () => {
   const { t } = useTranslation();
 
+  const user = useSelector((store: RootState) => store.user.user);
   const recentFont = useSelector((store: RootState) => store.fonts.recentFont);
   const storyEditorDispatch = useStoryEditorDispatch();
 
-  const isWidgetsAvailable = useGetAccessByFeature(AppFeatures.INTERACTIVE_WIDGETS);
+  const currentApp = useGetCurrentApp();
+
+  const isWidgetsAvailable = useGetAccessByFeature({
+    feature: AppFeatures.INTERACTIVE_WIDGETS,
+    app: currentApp
+  });
+
+  const isAppOwner = currentApp && currentApp.ownerId === user.id;
 
   return (
     <WidgetList>
-      {!isWidgetsAvailable && <NoWidgetsAccessMessage />}
+      {!isWidgetsAvailable && <NoWidgetsAccessMessage isAppOwner={isAppOwner} />}
       <WidgetItem
         isDisabled={!isWidgetsAvailable}
         onClick={createObjectWithPosition({

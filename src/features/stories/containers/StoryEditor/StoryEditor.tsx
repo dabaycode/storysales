@@ -18,7 +18,11 @@ import {
 import { StoryEditorAction, useStoryEditor, useStoryEditorDispatch } from '@modules';
 import { RootState, useAppDispatch } from '@store';
 import _ from 'lodash';
-import { useCurrentStoriesSlice, useCurrentStoriesType } from '@features/stories/hooks';
+import {
+  useCurrentStoriesSlice,
+  useCurrentStoriesType,
+  useGetCurrentApp
+} from '@features/stories/hooks';
 import { useParams } from 'react-router-dom';
 import { WidgetsToImage } from '@features/stories/consts';
 import { useSelector } from 'react-redux';
@@ -114,7 +118,13 @@ export const StoryEditor: React.FC<StoryEditorProps> = ({
 
   const dispatch = useAppDispatch();
 
-  const isInteractiveWidgetsAvailable = useGetAccessByFeature(AppFeatures.INTERACTIVE_WIDGETS);
+  const currentApp = useGetCurrentApp();
+
+  const isInteractiveWidgetsAvailable = useGetAccessByFeature({
+    feature: AppFeatures.INTERACTIVE_WIDGETS,
+    app: currentApp
+  });
+
   const subsription = useGetUserSubscription();
 
   const storyEditorState = useStoryEditor();
@@ -272,9 +282,9 @@ export const StoryEditor: React.FC<StoryEditorProps> = ({
 
         <div className={b('protector')}>
           {(groupType === GroupsType.GROUP || groupType === GroupsType.ONBOARDING) &&
-          !isInteractiveWidgetsAvailable &&
-          interactiveWidgetIds.length > 0 &&
-          subsription.plan !== UserPlan.FREE ? (
+            !isInteractiveWidgetsAvailable &&
+            interactiveWidgetIds.length > 0 &&
+            subsription.plan !== UserPlan.FREE ? (
             <StoryLimitedWidgets
               appId={appId}
               borderRadius={hiddenBorderRadius}

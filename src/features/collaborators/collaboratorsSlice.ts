@@ -2,15 +2,16 @@ import { createAsyncThunk, createSlice, PayloadAction } from '@reduxjs/toolkit';
 import { API } from '@services';
 import { informSlice, MessageTypes } from '@features/inform';
 import i18n from '../../i18n/i18n';
-import { CollabaratorRole } from './types';
+import { CollabaratorRole, CollabaratorStatus } from './types';
 
 export interface Collabarator {
   id: string;
   appId: string;
   email: string;
+  userId: string;
   creatorId: string;
   role: CollabaratorRole;
-  status: string;
+  status: CollabaratorStatus;
   createdAt: string;
   updatedAt: string;
 }
@@ -64,6 +65,7 @@ export const fetchCollaborators = createAsyncThunk(
           data.data.map((rawCollab: any) => ({
             id: rawCollab.id,
             appId: rawCollab.app_id,
+            userId: rawCollab.collaborator_id,
             email: rawCollab.collaborator_email,
             creatorId: rawCollab.creator_id,
             role: rawCollab.role,
@@ -79,14 +81,42 @@ export const fetchCollaborators = createAsyncThunk(
 
 export const fetchCreateCollaborator = createAsyncThunk(
   'collaborators/fetchCreateCollaborator',
-  async (params: { appId: string; email: string; role: CollabaratorRole }, { dispatch }) => {
+  async (
+    params: { appId: string; email: string; role: CollabaratorRole },
+    { dispatch, getState }
+  ) => {
+    const state = getState() as any;
+
+    const isExist = state.collaborators.list.find(
+      (collaborator: Collabarator) => collaborator.email === params.email
+    );
+
+    if (isExist) {
+      dispatch(
+        informSlice.actions.addMessage({
+          type: MessageTypes.ERROR,
+          text: i18n.t('notification.collaborators.alreadyExist')
+        })
+      );
+      return;
+    }
+
     const { data } = await API.collabolators.create(params);
 
     if (data.data && !data.error) {
-      dispatch(fetchCollaborators(params));
-      // dispatch(collaboratorsSlice.actions.add({
-
-      // }));
+      dispatch(
+        collaboratorsSlice.actions.add({
+          id: data.data.id,
+          appId: params.appId,
+          userId: data.data.collaborator_id,
+          email: data.data.collaborator_email,
+          creatorId: '',
+          role: data.data.role,
+          status: data.data.status,
+          createdAt: '',
+          updatedAt: ''
+        })
+      );
 
       dispatch(
         informSlice.actions.addMessage({
@@ -111,7 +141,19 @@ export const fetchUpdateCollaborator = createAsyncThunk(
     const { data } = await API.collabolators.update(params);
 
     if (data.data && !data.error) {
-      dispatch(fetchCollaborators(params));
+      dispatch(
+        collaboratorsSlice.actions.update({
+          id: params.collabolatorId,
+          appId: params.appId,
+          userId: data.data.collaborator_id,
+          email: data.data.collaborator_email,
+          creatorId: '',
+          role: data.data.role,
+          status: data.data.status,
+          createdAt: '',
+          updatedAt: ''
+        })
+      );
 
       dispatch(
         informSlice.actions.addMessage({
@@ -136,7 +178,7 @@ export const fetchRemoveCollaborator = createAsyncThunk(
     const { data } = await API.collabolators.remove(params);
 
     if (data.data && !data.error) {
-      dispatch(fetchCollaborators(params));
+      dispatch(collaboratorsSlice.actions.remove(params.collaboratorId));
 
       dispatch(
         informSlice.actions.addMessage({

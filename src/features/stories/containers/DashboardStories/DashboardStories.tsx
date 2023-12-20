@@ -9,6 +9,7 @@ import Skeleton from 'react-loading-skeleton';
 import { ScheduleTimeType, Story, StoryStatus } from '@features/stories/types';
 import { useTranslation } from 'react-i18next';
 import {
+  useGetCurrentApp,
   useGetCurrentGroup,
   useIsDefaultLanguageChoosen,
   useSetBodyOverflow
@@ -30,6 +31,7 @@ import { getInteractiveWidgetIds } from '@features/stories/utils';
 import { UserPlan } from '@features/user/types';
 import { MessageTypes, informSlice } from '@features/inform';
 import { StoryModal } from '@storysdk/react';
+import { AppCollaborationFeatures, useGetActionByCollaboratorRole } from '@features';
 import { Icon } from '@components';
 import { useGetUserSubscription } from '@hooks';
 import { getActiveStoriesFlattenedArr, getStoriesFlattenedArr } from '@utils';
@@ -80,10 +82,16 @@ export const DashboardStories: React.FC<PropsType> = ({ isLoading, type }) => {
 
   const currentLocale = useSelector((store: RootState) => store.appManager.currentLocale) ?? 'en';
 
-  const getClickAction = useGetActionByAccess();
+  const currentApp = useGetCurrentApp();
+
+  const onActionClick = useGetActionByAccess(currentApp);
+  const onActionClickCollaborator = useGetActionByCollaboratorRole(currentApp);
   const subsription = useGetUserSubscription();
 
-  const isInteractiveWidgetsAvailable = useGetAccessByFeature(AppFeatures.INTERACTIVE_WIDGETS);
+  const isInteractiveWidgetsAvailable = useGetAccessByFeature({
+    feature: AppFeatures.INTERACTIVE_WIDGETS,
+    app: currentApp
+  });
 
   let lastLayersGroupPosition = 0;
 
@@ -308,9 +316,14 @@ export const DashboardStories: React.FC<PropsType> = ({ isLoading, type }) => {
                               <button
                                 className={b('btn')}
                                 onClick={() =>
-                                  getClickAction(
-                                    AppFeatures.PUBLISH_STORIES,
-                                    handlePublish(story.layerData.layersGroupId, story)
+                                  onActionClickCollaborator(
+                                    AppCollaborationFeatures.PUBLISH_STORIES,
+                                    () => {
+                                      onActionClick(
+                                        AppFeatures.PUBLISH_STORIES,
+                                        handlePublish(story.layerData.layersGroupId, story)
+                                      );
+                                    }
                                   )
                                 }
                               >
@@ -322,7 +335,12 @@ export const DashboardStories: React.FC<PropsType> = ({ isLoading, type }) => {
                             {(filter === StoryStatus.ACTIVE || filter === StoryStatus.INACTIVE) && (
                               <button
                                 className={b('btn')}
-                                onClick={handleUnpublish(story.layerData.layersGroupId)}
+                                onClick={() =>
+                                  onActionClickCollaborator(
+                                    AppCollaborationFeatures.PUBLISH_STORIES,
+                                    handleUnpublish(story.layerData.layersGroupId)
+                                  )
+                                }
                               >
                                 <Icon className={b('btn-icon').toString()} name="archive" />
                                 {t('dashboard.stories.removeToDraft')}
@@ -382,7 +400,14 @@ export const DashboardStories: React.FC<PropsType> = ({ isLoading, type }) => {
                                 )}
                                 <button
                                   className={b('toolbarBtn')}
-                                  onClick={handleRemove(story.layerData.layersGroupId)}
+                                  onClick={() =>
+                                    onActionClickCollaborator(
+                                      AppCollaborationFeatures.REMOVE_STORIES,
+                                      () => {
+                                        handleRemove(story.layerData.layersGroupId);
+                                      }
+                                    )
+                                  }
                                 >
                                   <Icon
                                     className={b('toolbarBtnIcon', {

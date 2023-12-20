@@ -1,3 +1,4 @@
 export * from './useGetActionByAccess';
 export * from './useRedirectByAccess';
 export * from './useGetAccessByFeature';
+export * from './useGetUserPlanByApp';

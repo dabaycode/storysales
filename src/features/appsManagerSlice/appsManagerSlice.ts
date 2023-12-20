@@ -1,6 +1,7 @@
 import { createAsyncThunk, createSlice, PayloadAction } from '@reduxjs/toolkit';
 import { API } from '@services';
 import { groupsSlice, informSlice, MessageTypes } from '@features';
+import { asyncForEach } from '@utils';
 import i18n from '../../i18n/i18n';
 import { App, FormState, AppState, LocaleType, SettingsType, SavingStatus } from './types';
 
@@ -144,7 +145,11 @@ export const fetchCreateApp = createAsyncThunk(
         settings: data.data.settings,
         share: data.data.share,
         appLocalization,
-        status: data.data.status
+        status: data.data.status,
+        ownerId: data.data.user_id,
+        userSubscriptionStatus: data.data.user_subscription_status,
+        userPlan: data.data.user_plan,
+        collaboratorRole: data.data.collaboration_role
       };
 
       dispatch(appsManagerSlice.actions.createApp(payload));
@@ -246,28 +251,63 @@ export const fetchGetApps = createAsyncThunk(
     const { data } = await API.apps.getList();
     const state = getState();
     if (data.data && !data.error) {
-      const apps = data.data.map((app: any) => {
-        const appLocalization = {
-          ...app.localization,
-          languages: app.localization.languages.map((langItem: string) =>
-            // @ts-ignore
-            state.appManager.locales.find((locale: any) => locale.shortName === langItem)
-          )
-        };
+      const apps: App[] = [];
 
-        return {
-          id: app.id,
-          title: app.title,
-          sdkToken: app.sdk_token,
-          iosAppId: app.ios_app_id,
-          androidAppId: app.android_app_id,
-          settingAndroid: app.setting_android,
-          settingIos: app.setting_ios,
-          settings: app.settings,
-          share: app.share,
-          appLocalization
-        };
+      await asyncForEach(data.data, async (app: any) => {
+        const { data: appData } = await API.apps.get({ appId: app.id });
+
+        if (appData.data && !appData.error) {
+          const appLocalization = {
+            ...appData.data.localization,
+            languages: appData.data.localization.languages.map((langItem: string) =>
+              // @ts-ignore
+              state.appManager.locales.find((locale: any) => locale.shortName === langItem)
+            )
+          };
+
+          apps.push({
+            id: appData.data.id,
+            title: appData.data.title,
+            sdkToken: appData.data.sdk_token,
+            iosAppId: appData.data.ios_app_id,
+            androidAppId: appData.data.android_app_id,
+            settingAndroid: appData.data.setting_android,
+            settingIos: appData.data.setting_ios,
+            settings: appData.data.settings,
+            share: appData.data.share,
+            appLocalization,
+            ownerId: appData.data.user_id,
+            status: appData.data.status,
+            userSubscriptionStatus: appData.data.user_subscription_status,
+            userPlan: appData.data.user_plan,
+            collaboratorRole: appData.data.collaboration_role
+          });
+        }
       });
+
+      // const apps = data.data.map((app: any) => {
+      //   const appLocalization = {
+      //     ...app.localization,
+      //     languages: app.localization.languages.map((langItem: string) =>
+      //       // @ts-ignore
+      //       state.appManager.locales.find((locale: any) => locale.shortName === langItem)
+      //     )
+      //   };
+
+      //   return {
+      //     id: app.id,
+      //     title: app.title,
+      //     sdkToken: app.sdk_token,
+      //     iosAppId: app.ios_app_id,
+      //     androidAppId: app.android_app_id,
+      //     settingAndroid: app.setting_android,
+      //     settingIos: app.setting_ios,
+      //     settings: app.settings,
+      //     share: app.share,
+      //     appLocalization,
+      //     ownerId: app.user_id
+      //   };
+      // });
 
       dispatch(appsManagerSlice.actions.initApps(apps));
 
