@@ -597,7 +597,9 @@
             "updateError": "An error has occurred. The collaborator has not been updated.",
             "removed": "The collaborator has been removed.",
             "removeError": "An error has occurred. The collaborator has not been removed.",
-            "alreadyExist": "The collaborator has been invited already."
+            "alreadyExist": "The collaborator has been invited already.",
+            "resend": "The collaborator has been invited again.",
+            "resendError": "An error has occurred. The collaborator has not been invited again."
         }
     },
     "user": {

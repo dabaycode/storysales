@@ -19,7 +19,6 @@ export const OrderSummaryTab: React.FC<OrderSummaryTabProps> = ({ appId }) => {
   const user = useSelector((state: RootState) => state.user.user);
   const apps = useSelector((state: RootState) => state.appManager.appsList);
   const currentApp = apps.find((item: any) => item.id === appId);
-
   const ownedApps = apps.filter((app: App) => app.ownerId === user.id);
 
   return (

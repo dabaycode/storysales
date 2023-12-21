@@ -196,3 +196,26 @@ export const fetchRemoveCollaborator = createAsyncThunk(
     }
   }
 );
+
+export const fetchResendInviteToCollaborator = createAsyncThunk(
+  'collaborators/fetchResendInviteToCollaborator',
+  async (params: { appId: string; collaboratorId: string }, { dispatch }) => {
+    const { data } = await API.collabolators.resend(params);
+
+    if (data.data && !data.error) {
+      dispatch(
+        informSlice.actions.addMessage({
+          type: MessageTypes.SUCCESS,
+          text: i18n.t('notification.collaborators.resend')
+        })
+      );
+    } else {
+      dispatch(
+        informSlice.actions.addMessage({
+          type: MessageTypes.ERROR,
+          text: i18n.t('notification.collaborators.resendError')
+        })
+      );
+    }
+  }
+);

@@ -9,6 +9,7 @@ import {
   CollabaratorStatus,
   fetchCollaborators,
   fetchRemoveCollaborator,
+  fetchResendInviteToCollaborator,
   useGetActionByAccess,
   useGetActionByCollaboratorRole
 } from '@features';
@@ -94,7 +95,14 @@ export const TeamTab: React.FC = () => {
     setCurrentCollaborator(collaborator);
   };
 
-  const handleResendInvite = (collaboratorId: string) => { };
+  const handleResendInvite = (collaboratorId: string) => {
+    dispatch(
+      fetchResendInviteToCollaborator({
+        appId,
+        collaboratorId
+      })
+    );
+  };
 
   const getCollaboratorRow = (collaborator: Collabarator): FreshTableDataRow => ({
     user: collaborator.email,

@@ -1,8 +1,8 @@
-import React, { useState } from 'react';
+import React from 'react';
 import block from 'bem-cn';
 import { useTranslation } from 'react-i18next';
 import { useParams } from 'react-router-dom';
-import { RootState, useAppDispatch } from '@store';
+import { RootState } from '@store';
 import { useSelector } from 'react-redux';
 import { Tabs, TabType } from '@components';
 import { OrderSummaryTab } from '../../components';
@@ -13,9 +13,6 @@ const b = block('AppBillingRoute');
 export const AppBillingRoute: React.FC = () => {
   const { appId } = useParams<{ appId: string; groupId: string }>();
   const userEmail = useSelector((state: RootState) => state.user.user.email);
-
-  const dispatch = useAppDispatch();
-
   const { t } = useTranslation();
 
   const tabsItems: TabType[] = [
@@ -34,12 +31,10 @@ export const AppBillingRoute: React.FC = () => {
     }
   ];
 
-  const [tabs, setTabs] = useState(tabsItems);
-
   return (
     <div className={b()}>
       <div className={b('tabs')}>
-        <Tabs tabs={tabs} />
+        <Tabs tabs={tabsItems} />
       </div>
     </div>
   );

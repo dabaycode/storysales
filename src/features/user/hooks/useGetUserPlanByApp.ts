@@ -14,7 +14,7 @@ export const useGetUserPlanByApp = (app?: App) => {
       app.userSubscriptionStatus === UserSubscriptionStatus.TRIALING)
   ) {
     plan = app.userPlan;
-  } else if (!app) {
+  } else if (!app || app.ownerId === userSubcription.userId) {
     plan = userSubcription.plan;
   }
 
