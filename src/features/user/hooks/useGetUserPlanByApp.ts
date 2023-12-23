@@ -9,6 +9,7 @@ export const useGetUserPlanByApp = (app?: App) => {
 
   if (
     app &&
+    app.ownerId &&
     app.ownerId !== userSubcription.userId &&
     (app.userSubscriptionStatus === UserSubscriptionStatus.ACTIVE ||
       app.userSubscriptionStatus === UserSubscriptionStatus.TRIALING)

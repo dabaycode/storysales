@@ -138,25 +138,29 @@ export const fetchCreateApp = createAsyncThunk(
     };
 
     if (data && !data.error) {
-      const payload = {
-        id: data.data.id,
-        title: data.data.title,
-        sdkToken: data.data.sdk_token,
-        settings: data.data.settings,
-        share: data.data.share,
-        appLocalization,
-        status: data.data.status,
-        ownerId: data.data.user_id,
-        userSubscriptionStatus: data.data.user_subscription_status,
-        userPlan: data.data.user_plan,
-        collaboratorRole: data.data.collaboration_role
-      };
+      const { data: appData } = await API.apps.get({ appId: data.data.id });
 
-      dispatch(appsManagerSlice.actions.createApp(payload));
-      dispatch(appsManagerSlice.actions.selectApp(payload));
-      dispatch(groupsSlice.actions.reset());
+      if (appData && !appData.error) {
+        const payload = {
+          id: appData.data.id,
+          title: appData.data.title,
+          sdkToken: appData.data.sdk_token,
+          settings: appData.data.settings,
+          share: appData.data.share,
+          appLocalization,
+          status: appData.data.status,
+          ownerId: appData.data.user_id,
+          userSubscriptionStatus: appData.data.user_subscription_status,
+          userPlan: appData.data.user_plan,
+          collaboratorRole: appData.data.collaboration_role
+        };
 
-      return data.data.id;
+        dispatch(appsManagerSlice.actions.createApp(payload));
+        dispatch(appsManagerSlice.actions.selectApp(payload));
+        dispatch(groupsSlice.actions.reset());
+
+        return appData.data.id;
+      }
     }
 
     return '';

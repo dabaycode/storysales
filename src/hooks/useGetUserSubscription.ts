@@ -1,7 +1,6 @@
 import { useSelector } from 'react-redux';
 import { RootState } from '@store';
 import { UserPlan, UserRole, UserSubscriptionStatus } from '@features/user/types';
-import { App } from '@features';
 
 export const useGetUserSubscription = () => {
   const user = useSelector((store: RootState) => store.user.user);

@@ -1,7 +1,9 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import block from 'bem-cn';
 import { useParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
+import { useGetAccessByCollaboratorRole, AppCollaborationFeatures } from '@features';
+import { useGetCurrentApp } from '@features/stories/hooks';
 import { Tabs, TabType } from '@components';
 import { AppSettingsTab } from './components/AppSettingsTab/AppSettingsTab';
 import { LocalizationTab } from './components/LocalizationTab/LocalizationTab';
@@ -44,10 +46,27 @@ export const AppSettingsRoute: React.FunctionComponent = () => {
     // },
   ];
 
+  const currentApp = useGetCurrentApp();
+
+  const isTeamAvailable = useGetAccessByCollaboratorRole({
+    app: currentApp,
+    feature: AppCollaborationFeatures.INVITE_COLLABORATORS
+  });
+
+  const [tabs, setTabs] = useState(tabsItems);
+
+  useEffect(() => {
+    if (!isTeamAvailable) {
+      setTabs(tabsItems.filter((item) => item.id !== 'Team'));
+    } else {
+      setTabs(tabsItems);
+    }
+  }, [isTeamAvailable]);
+
   return (
     <div className={b()}>
       <div className={b('tabs')}>
-        <Tabs initialTabId={tab || 'AppSettingsTab'} tabs={tabsItems} />
+        <Tabs initialTabId={tab || 'AppSettingsTab'} tabs={tabs} />
       </div>
     </div>
   );

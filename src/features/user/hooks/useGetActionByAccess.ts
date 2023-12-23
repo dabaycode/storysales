@@ -13,7 +13,7 @@ export const useGetActionByAccess = (app?: App) => {
   const userSubcription = useGetUserSubscription();
   const plan = useGetUserPlanByApp(app);
 
-  const isAppOwner = app && app.ownerId === userSubcription.userId;
+  const isAppOwner = app && (app.ownerId === userSubcription.userId || !app.ownerId);
 
   return (feature: AppFeatures, action: (params?: any) => void) => {
     if (AccesibleFeaturesByPlan[plan][feature]) {

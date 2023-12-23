@@ -68,7 +68,7 @@ export const fetchInitUser = createAsyncThunk(
 
     const { data } = await API.user.init();
 
-    if (data) {
+    if (data && data.plan) {
       const state: any = getState();
 
       dispatch(
