@@ -53,15 +53,37 @@ export const AppSettingsRoute: React.FunctionComponent = () => {
     feature: AppCollaborationFeatures.INVITE_COLLABORATORS
   });
 
+  const isStyleAvailable = useGetAccessByCollaboratorRole({
+    app: currentApp,
+    feature: AppCollaborationFeatures.CHANGE_APP_STYLE
+  });
+
+  const isLocalizationAvailable = useGetAccessByCollaboratorRole({
+    app: currentApp,
+    feature: AppCollaborationFeatures.ADD_APP_LOCALIZATION
+  });
+
   const [tabs, setTabs] = useState(tabsItems);
 
   useEffect(() => {
-    if (!isTeamAvailable) {
-      setTabs(tabsItems.filter((item) => item.id !== 'Team'));
-    } else {
-      setTabs(tabsItems);
-    }
-  }, [isTeamAvailable]);
+    setTabs(
+      tabsItems.filter((item) => {
+        if (item.id === 'Team') {
+          return isTeamAvailable;
+        }
+
+        if (item.id === 'Style') {
+          return isStyleAvailable;
+        }
+
+        if (item.id === 'Localization') {
+          return isLocalizationAvailable;
+        }
+
+        return true;
+      })
+    );
+  }, [isTeamAvailable, isStyleAvailable, isLocalizationAvailable]);
 
   return (
     <div className={b()}>

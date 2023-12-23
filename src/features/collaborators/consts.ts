@@ -9,7 +9,12 @@ export enum AppCollaborationFeatures {
   INVITE_COLLABORATORS = 'INVITE_COLLABORATORS',
   REMOVE_COLLABORATORS = 'REMOVE_COLLABORATORS',
   EDIT_COLLABORATORS = 'EDIT_COLLABORATORS',
-  DELETE_GROUP = 'DELETE_GROUP'
+  DELETE_GROUP = 'DELETE_GROUP',
+  CHANGE_APP_NAME = 'CHANGE_NAME',
+  CHANGE_APP_STYLE = 'CHANGE_STYLE',
+  ADD_APP_LOCALIZATION = 'ADD_LOCALIZATION',
+  CHANGE_APP_SETTINGS = 'CHANGE_APP_SETTINGS',
+  BILLING_APP = 'BILLING_APP'
 }
 
 export const AccesibleFeaturesByCollaboratorRole = {
@@ -22,7 +27,12 @@ export const AccesibleFeaturesByCollaboratorRole = {
     [AppCollaborationFeatures.INVITE_COLLABORATORS]: true,
     [AppCollaborationFeatures.REMOVE_COLLABORATORS]: true,
     [AppCollaborationFeatures.EDIT_COLLABORATORS]: true,
-    [AppCollaborationFeatures.DELETE_GROUP]: true
+    [AppCollaborationFeatures.DELETE_GROUP]: true,
+    [AppCollaborationFeatures.CHANGE_APP_NAME]: true,
+    [AppCollaborationFeatures.CHANGE_APP_STYLE]: true,
+    [AppCollaborationFeatures.ADD_APP_LOCALIZATION]: true,
+    [AppCollaborationFeatures.CHANGE_APP_SETTINGS]: true,
+    [AppCollaborationFeatures.BILLING_APP]: true
   },
   [CollabaratorRole.ADMIN]: {
     [AppCollaborationFeatures.CREATE_STORIES]: true,
@@ -33,7 +43,12 @@ export const AccesibleFeaturesByCollaboratorRole = {
     [AppCollaborationFeatures.INVITE_COLLABORATORS]: true,
     [AppCollaborationFeatures.REMOVE_COLLABORATORS]: false,
     [AppCollaborationFeatures.EDIT_COLLABORATORS]: false,
-    [AppCollaborationFeatures.DELETE_GROUP]: true
+    [AppCollaborationFeatures.DELETE_GROUP]: true,
+    [AppCollaborationFeatures.CHANGE_APP_NAME]: false,
+    [AppCollaborationFeatures.CHANGE_APP_STYLE]: true,
+    [AppCollaborationFeatures.ADD_APP_LOCALIZATION]: true,
+    [AppCollaborationFeatures.CHANGE_APP_SETTINGS]: true,
+    [AppCollaborationFeatures.BILLING_APP]: false
   },
   [CollabaratorRole.MEMBER]: {
     [AppCollaborationFeatures.CREATE_STORIES]: true,
@@ -44,6 +59,11 @@ export const AccesibleFeaturesByCollaboratorRole = {
     [AppCollaborationFeatures.INVITE_COLLABORATORS]: false,
     [AppCollaborationFeatures.REMOVE_COLLABORATORS]: false,
     [AppCollaborationFeatures.EDIT_COLLABORATORS]: false,
-    [AppCollaborationFeatures.DELETE_GROUP]: false
+    [AppCollaborationFeatures.DELETE_GROUP]: false,
+    [AppCollaborationFeatures.CHANGE_APP_NAME]: false,
+    [AppCollaborationFeatures.CHANGE_APP_STYLE]: false,
+    [AppCollaborationFeatures.ADD_APP_LOCALIZATION]: false,
+    [AppCollaborationFeatures.CHANGE_APP_SETTINGS]: false,
+    [AppCollaborationFeatures.BILLING_APP]: false
   }
 };

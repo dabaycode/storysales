@@ -6,6 +6,9 @@ import { useTranslation } from 'react-i18next';
 import { useSelector } from 'react-redux';
 import { RootState } from '@store';
 import Skeleton from 'react-loading-skeleton';
+import './AppSideNav.scss';
+import { AppCollaborationFeatures, useGetAccessByCollaboratorRole } from '@features';
+import { useGetCurrentApp } from '@features/stories/hooks';
 import {
   Logo,
   IconDashboardAnalytics,
@@ -15,7 +18,6 @@ import {
   IconDashboardTemplates,
   IconDashboardCard
 } from '@components';
-import './AppSideNav.scss';
 
 const b = block('AppSideNav');
 
@@ -34,6 +36,18 @@ export const AppSideNav: React.FC<AppSideNavProps> = (props) => {
   const tab = location.pathname.split('/')[3];
 
   const { t } = useTranslation();
+
+  const currentApp = useGetCurrentApp();
+
+  const isAppSettingsAvailable = useGetAccessByCollaboratorRole({
+    feature: AppCollaborationFeatures.CHANGE_APP_SETTINGS,
+    app: currentApp
+  });
+
+  const isAppBillingAvailable = useGetAccessByCollaboratorRole({
+    feature: AppCollaborationFeatures.BILLING_APP,
+    app: currentApp
+  });
 
   return (
     <nav className={cn(b(), className)}>
@@ -127,24 +141,28 @@ export const AppSideNav: React.FC<AppSideNavProps> = (props) => {
                 <IconDashboardAnalytics className={b('icon').toString()} />
                 {t('dashboard.sideMenu.analytics')}
               </Link>
-              <Link
-                className={b('link', {
-                  current: tab === 'settings'
-                })}
-                to={`/dashboard/${currentAppId}/settings`}
-              >
-                <IconDashboardSettings className={b('icon').toString()} />
-                {t('dashboard.sideMenu.settings')}
-              </Link>
-              <Link
-                className={b('link', {
-                  current: tab === 'billing'
-                })}
-                to={`/dashboard/${currentAppId}/billing`}
-              >
-                <IconDashboardCard className={b('icon', { filled: true }).toString()} />
-                {t('dashboard.sideMenu.billing')}
-              </Link>
+              {isAppSettingsAvailable && (
+                <Link
+                  className={b('link', {
+                    current: tab === 'settings'
+                  })}
+                  to={`/dashboard/${currentAppId}/settings`}
+                >
+                  <IconDashboardSettings className={b('icon').toString()} />
+                  {t('dashboard.sideMenu.settings')}
+                </Link>
+              )}
+              {isAppBillingAvailable && (
+                <Link
+                  className={b('link', {
+                    current: tab === 'billing'
+                  })}
+                  to={`/dashboard/${currentAppId}/billing`}
+                >
+                  <IconDashboardCard className={b('icon', { filled: true }).toString()} />
+                  {t('dashboard.sideMenu.billing')}
+                </Link>
+              )}
             </div>
           )}
         </>

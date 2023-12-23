@@ -41,8 +41,14 @@ export const AppSettingsTab = () => {
 
   const currentApp = useGetCurrentApp();
   const onActionClickCollaborator = useGetActionByCollaboratorRole(currentApp);
+
   const isDeleteAvailable = useGetAccessByCollaboratorRole({
     feature: AppCollaborationFeatures.ARCHIVE_APP,
+    app: currentApp
+  });
+
+  const isNameAvailable = useGetAccessByCollaboratorRole({
+    feature: AppCollaborationFeatures.CHANGE_APP_NAME,
     app: currentApp
   });
 
@@ -89,30 +95,34 @@ export const AppSettingsTab = () => {
         <div className={s('formHeader')}>
           <h1 className={s('formHeaderTitle')}>{app.title}</h1>
 
-          <FreshButton
-            disabled={!formData.title}
-            leftIcon={<IconSaveFresh />}
-            size="md"
-            text={t('form.saveSettings')}
-            type="submit"
-          />
+          {isNameAvailable && (
+            <FreshButton
+              disabled={!formData.title}
+              leftIcon={<IconSaveFresh />}
+              size="md"
+              text={t('form.saveSettings')}
+              type="submit"
+            />
+          )}
         </div>
 
         <div className={s('formColumn')}>
-          <div className={s('filedSet')}>
-            <div className={s('fieldGroup')}>
-              <p className={s('fieldLabel')}>{t('dashboard.apps.appName')}</p>
+          {isNameAvailable && (
+            <div className={s('filedSet')}>
+              <div className={s('fieldGroup')}>
+                <p className={s('fieldLabel')}>{t('dashboard.apps.appName')}</p>
 
-              <FreshInput
-                fieldName="title"
-                invalid={!formData.title}
-                placeholder={t('dashboard.apps.appNamePlaceholder')}
-                type="text"
-                value={formData.title as string}
-                onChange={handleChange}
-              />
+                <FreshInput
+                  fieldName="title"
+                  invalid={!formData.title}
+                  placeholder={t('dashboard.apps.appNamePlaceholder')}
+                  type="text"
+                  value={formData.title as string}
+                  onChange={handleChange}
+                />
+              </div>
             </div>
-          </div>
+          )}
 
           <div className={s('filedSet')}>
             <div className={s('fieldGroup')}>
