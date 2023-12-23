@@ -216,7 +216,9 @@
             "schedule": "Schedule"
         },
         "billing": {
+            "active": "Active",
             "addToBilling": "Add to billing",
+            "removeFromBilling": "Switch off project",
             "addToBillingDesc": "Add project to billing for unlock premium features",
             "orderSummary": "Order summary",
             "billing": "Billing",

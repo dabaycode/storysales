@@ -3,7 +3,9 @@ import block from 'bem-cn';
 import { useTranslation } from 'react-i18next';
 import { App } from '@features';
 import './OrderSummaryCard.scss';
-import { FreshActionOutput, FreshOutput } from '@components/_fresh';
+import { useAppDispatch } from '@store';
+import { productsSlice } from '@features/products/productsSlice';
+import { FreshActionOutput } from '@components/_fresh';
 import { AppSubscriptionCard } from './components';
 
 const b = block('OrderSummaryCard');
@@ -14,6 +16,7 @@ interface OrderSummaryCardProps {
 
 export const OrderSummaryCard: React.FC<OrderSummaryCardProps> = ({ apps }) => {
   const { t } = useTranslation();
+  const dispatch = useAppDispatch();
 
   return (
     <div className={b()}>
@@ -26,18 +29,22 @@ export const OrderSummaryCard: React.FC<OrderSummaryCardProps> = ({ apps }) => {
           <p className={b('cost')}>10$</p>
         </div>
       </div>
-      <div className={b('pricing')}>
-        <p className={b('title')}>{t('dashboard.billing.pricing')}</p>
-        <div className={b('pricingApps')}>
-          {apps.map((app: App) => (
-            <AppSubscriptionCard app={app} key={app.id} />
-          ))}
+      {apps.length > 0 && (
+        <div className={b('pricing')}>
+          <p className={b('title')}>{t('dashboard.billing.pricing')}</p>
+          <div className={b('pricingApps')}>
+            {apps.map((app: App) => (
+              <AppSubscriptionCard app={app} key={app.id} />
+            ))}
+          </div>
         </div>
-      </div>
+      )}
       <div className={b('subscription')}>
         <p className={b('title')}>{t('dashboard.billing.subscriptions')}</p>
         <FreshActionOutput
-          action={() => { }}
+          action={() => {
+            dispatch(productsSlice.actions.setPlansModalOpen(true));
+          }}
           actionText={t('dashboard.billing.change')}
           description={t('dashboard.billing.billedMonthly')}
           theme="transparent"

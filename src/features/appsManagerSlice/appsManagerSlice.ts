@@ -1,9 +1,18 @@
 import { createAsyncThunk, createSlice, PayloadAction } from '@reduxjs/toolkit';
 import { API } from '@services';
-import { groupsSlice, informSlice, MessageTypes } from '@features';
+import { CollabaratorRole, groupsSlice, informSlice, MessageTypes } from '@features';
+import { UserSubscriptionStatus, UserPlan } from '@features/user/types';
 import { asyncForEach } from '@utils';
 import i18n from '../../i18n/i18n';
-import { App, FormState, AppState, LocaleType, SettingsType, SavingStatus } from './types';
+import {
+  App,
+  FormState,
+  AppState,
+  LocaleType,
+  SettingsType,
+  SavingStatus,
+  AppStatus
+} from './types';
 
 const initialState: AppState = {
   appsList: [],
@@ -172,14 +181,21 @@ export const fetchUpdateApp = createAsyncThunk(
   async (
     params: {
       id: string;
+      appLocalization?: any;
       title?: string;
-      settings?: any;
+      groupView?: string;
+      sdkToken?: string;
       iosAppId?: string;
+      settings?: any;
       androidAppId?: string;
       settingAndroid?: any;
       settingIos?: any;
       share?: boolean;
-      appLocalization?: any;
+      status?: AppStatus;
+      ownerId?: string;
+      userSubscriptionStatus?: UserSubscriptionStatus;
+      userPlan?: UserPlan;
+      collaboratorRole?: CollabaratorRole;
       noNotification?: boolean;
     },
     { dispatch, getState }

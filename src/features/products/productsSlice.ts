@@ -5,6 +5,7 @@ import { Product, ProductsState } from './types';
 
 const initialState: ProductsState = {
   products: [],
+  isPlansModalOpen: false,
   status: 'idle'
 };
 
@@ -21,6 +22,9 @@ export const productsSlice = createSlice({
     },
     setStatus: (state, action: PayloadAction<ProductsState['status']>) => {
       state.status = action.payload;
+    },
+    setPlansModalOpen: (state, action: PayloadAction<boolean>) => {
+      state.isPlansModalOpen = action.payload;
     }
   }
 });

@@ -13,6 +13,7 @@ import {
 } from '@features';
 import { useTranslation } from 'react-i18next';
 import { useSetBodyOverflow } from '@features/stories/hooks';
+import { productsSlice } from '@features/products/productsSlice';
 import { Header } from '@components';
 import { useAuth, useGetUserSubscription } from '@hooks';
 import { AppSideNav } from '../AppSideNav/AppSideNav';
@@ -31,6 +32,7 @@ export const DashboardLayout: React.FC<DashboardLayoutProps> = (props) => {
   const { appId } = useParams<{ appId: string }>();
   const userState = useSelector((store: RootState) => store.user);
   const app = useSelector((store: RootState) => store.appManager);
+  const isPlansOpen = useSelector((store: RootState) => store.products.isPlansModalOpen);
   const [isShowedNotification, setIsShowedNotification] = useState(false);
 
   const { t } = useTranslation();
@@ -38,7 +40,6 @@ export const DashboardLayout: React.FC<DashboardLayoutProps> = (props) => {
   const dispatch = useAppDispatch();
 
   const [isConfirmOpen, setIsConfrimOpen] = useState(false);
-  const [isPlansOpen, setIsPlansOpen] = useState(false);
 
   useEffect(() => {
     if (
@@ -81,7 +82,7 @@ export const DashboardLayout: React.FC<DashboardLayoutProps> = (props) => {
       userSubcription.trialLeft <= 0 &&
       !isShowedNotification
     ) {
-      setIsPlansOpen(true);
+      dispatch(productsSlice.actions.setPlansModalOpen(true));
     }
   }, [userSubcription]);
 
@@ -99,7 +100,10 @@ export const DashboardLayout: React.FC<DashboardLayoutProps> = (props) => {
         {!app.current && app.status === 'loaded' ? <AddAppPage /> : children}
       </section>
       <ConfirmEmailModal isOpen={isConfirmOpen} onClose={() => setIsConfrimOpen(false)} />
-      <PlansModal isOpen={isPlansOpen} onClose={() => setIsPlansOpen(false)} />
+      <PlansModal
+        isOpen={isPlansOpen ?? false}
+        onClose={() => dispatch(productsSlice.actions.setPlansModalOpen(false))}
+      />
     </div>
   );
 };
