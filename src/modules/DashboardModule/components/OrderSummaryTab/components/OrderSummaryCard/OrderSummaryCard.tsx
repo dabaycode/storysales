@@ -6,6 +6,7 @@ import './OrderSummaryCard.scss';
 import { useAppDispatch } from '@store';
 import { productsSlice } from '@features/products/productsSlice';
 import { FreshActionOutput } from '@components/_fresh';
+import { useGetUserSubscription } from '@hooks';
 import { AppSubscriptionCard } from './components';
 
 const b = block('OrderSummaryCard');
@@ -17,6 +18,8 @@ interface OrderSummaryCardProps {
 export const OrderSummaryCard: React.FC<OrderSummaryCardProps> = ({ apps }) => {
   const { t } = useTranslation();
   const dispatch = useAppDispatch();
+
+  const userSubcription = useGetUserSubscription();
 
   return (
     <div className={b()}>
@@ -48,7 +51,7 @@ export const OrderSummaryCard: React.FC<OrderSummaryCardProps> = ({ apps }) => {
           actionText={t('dashboard.billing.change')}
           description={t('dashboard.billing.billedMonthly')}
           theme="transparent"
-          value="Startup ($39/project)"
+          value={`${userSubcription.plan}`}
         />
       </div>
     </div>

@@ -29,7 +29,9 @@ export const OrderSummaryTab: React.FC<OrderSummaryTabProps> = ({ appId }) => {
           <p className={b('desc')}>{t('dashboard.billing.addToBillingDesc')}</p>
         </div>
 
-        <div className={b('cards')}>{currentApp && <AppOrderCard app={currentApp} />}</div>
+        <div className={b('cards')}>
+          {currentApp && currentApp.ownerId === user.id && <AppOrderCard app={currentApp} />}
+        </div>
       </div>
       <div className={b('col')}>
         <div className={b('headerRight')}>
