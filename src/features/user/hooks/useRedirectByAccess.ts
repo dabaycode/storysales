@@ -1,4 +1,3 @@
-import React from 'react';
 import { useHistory } from 'react-router-dom';
 import { useAppDispatch } from '@store';
 import { MessageTypes, informSlice } from '@features/inform';

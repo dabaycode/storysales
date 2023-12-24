@@ -8,7 +8,7 @@ import { PlansCards } from '../PlansCards';
 
 interface PlansModalProps {
   isOpen: boolean;
-  onClose(): void;
+  onClose?(): void;
 }
 
 export const PlansModal: React.FC<PlansModalProps> = ({ isOpen, onClose }) => {
@@ -19,7 +19,7 @@ export const PlansModal: React.FC<PlansModalProps> = ({ isOpen, onClose }) => {
   const [showMode, setShowMode] = React.useState<'monthly' | 'yearly'>('yearly');
 
   return (
-    <FreshModal isOpen={isOpen} size="lg">
+    <FreshModal isOpen={isOpen} size="lg" onClose={onClose}>
       <div className={b()}>
         <div className={b('header')}>
           <p className={b('title')}>{t('dashboard.modals.plans.title')}</p>

@@ -4,6 +4,8 @@ import { useTranslation } from 'react-i18next';
 import { useHistory } from 'react-router-dom';
 import { Message, MessageTypes } from '@features/inform/types';
 import QRCode from 'react-qr-code';
+import { useAppDispatch } from '@store';
+import { productsSlice } from '@features/products/productsSlice';
 import {
   IconClose,
   IconInfoInformation,
@@ -34,6 +36,7 @@ export const InformMessage: React.FC<Props> = ({
   const { t } = useTranslation();
 
   const history = useHistory();
+  const dispatch = useAppDispatch();
 
   const renderTitle = useCallback(() => {
     switch (type) {
@@ -138,7 +141,9 @@ export const InformMessage: React.FC<Props> = ({
           size="md"
           text={action.text}
           onClick={() => {
-            if (action.isExternal) {
+            if (action.link === '/account/plans') {
+              dispatch(productsSlice.actions.setPlansModalType('update'));
+            } else if (action.isExternal) {
               window.open(action.link, '_blank');
             } else {
               history?.push(action.link);

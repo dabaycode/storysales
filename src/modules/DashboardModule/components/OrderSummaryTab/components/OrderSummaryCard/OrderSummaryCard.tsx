@@ -43,7 +43,7 @@ export const OrderSummaryCard: React.FC<OrderSummaryCardProps> = ({ apps }) => {
         <p className={b('title')}>{t('dashboard.billing.subscriptions')}</p>
         <FreshActionOutput
           action={() => {
-            dispatch(productsSlice.actions.setPlansModalOpen(true));
+            dispatch(productsSlice.actions.setPlansModalType('update'));
           }}
           actionText={t('dashboard.billing.change')}
           description={t('dashboard.billing.billedMonthly')}

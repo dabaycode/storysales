@@ -19,6 +19,6 @@ export type Product = {
 
 export interface ProductsState {
   products: Product[];
-  isPlansModalOpen?: boolean;
+  plansModalType?: 'create' | 'update';
   status: 'idle' | 'loading' | 'loaded';
 }
