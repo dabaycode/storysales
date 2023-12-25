@@ -441,7 +441,10 @@ export const API = {
 
         let widgets = [] as any;
 
-        if (params.story?.storyData?.[locale].widgets) {
+        if (
+          params.story?.storyData?.[locale].widgets &&
+          params.story?.storyData?.[locale].widgets.length
+        ) {
           widgets = params.story?.storyData?.[locale].widgets.map((widget: any) => ({
             ...widget,
             id: `W${nanoid()}`

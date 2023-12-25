@@ -14,6 +14,7 @@ import {
   SIZE_PRESETS,
   SizePresetKeys,
   Templates,
+  useGetAccessByCollaboratorRole,
   useGetActionByAccess,
   useGetActionByCollaboratorRole
 } from '@features';
@@ -123,6 +124,16 @@ export const StoryDesignTools: React.FC = () => {
   const currentApp = useGetCurrentApp();
   const onActionClick = useGetActionByAccess(currentApp);
   const onActionClickCollaborator = useGetActionByCollaboratorRole(currentApp);
+
+  const isDeleteAvailable = useGetAccessByCollaboratorRole({
+    feature: AppCollaborationFeatures.REMOVE_STORIES,
+    app: currentApp
+  });
+
+  const isPublishAvailable = useGetAccessByCollaboratorRole({
+    feature: AppCollaborationFeatures.PUBLISH_STORIES,
+    app: currentApp
+  });
 
   const handleChangeBackground = (background: BackgroundBlob | BackgroundType): void => {
     if (background.type === 'video' || background.type === 'image') {
@@ -528,16 +539,24 @@ export const StoryDesignTools: React.FC = () => {
 
         <SettingsBox.Field>
           {onDefaultLocale ? (
-            <SettingsButton icon={<Icon name="delete" />} onClick={handleRemoveLayersGroup}>
-              {t('editor.delete')}
-            </SettingsButton>
+            <>
+              {isDeleteAvailable && (
+                <SettingsButton icon={<Icon name="delete" />} onClick={handleRemoveLayersGroup}>
+                  {t('editor.delete')}
+                </SettingsButton>
+              )}
+            </>
           ) : (
-            <SettingsButton
-              icon={<Icon name={isActive ? 'hide' : 'show'} />}
-              onClick={() => handleChangeVisibility(!!isActive)}
-            >
-              {isActive ? t('editor.hide') : t('editor.show')}
-            </SettingsButton>
+            <>
+              {isPublishAvailable && (
+                <SettingsButton
+                  icon={<Icon name={isActive ? 'hide' : 'show'} />}
+                  onClick={() => handleChangeVisibility(!!isActive)}
+                >
+                  {isActive ? t('editor.hide') : t('editor.show')}
+                </SettingsButton>
+              )}
+            </>
           )}
         </SettingsBox.Field>
       </SettingsBox.Group>

@@ -403,9 +403,7 @@ export const DashboardStories: React.FC<PropsType> = ({ isLoading, type }) => {
                                   onClick={() =>
                                     onActionClickCollaborator(
                                       AppCollaborationFeatures.REMOVE_STORIES,
-                                      () => {
-                                        handleRemove(story.layerData.layersGroupId);
-                                      }
+                                      handleRemove(story.layerData.layersGroupId)
                                     )
                                   }
                                 >
