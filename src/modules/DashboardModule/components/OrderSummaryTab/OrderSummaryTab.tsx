@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { useSelector } from 'react-redux';
 import { RootState } from '@store';
 import { App } from '@features';
+import Skeleton from 'react-loading-skeleton';
 import { AppOrderCard, OrderSummaryCard } from './components';
 import './OrderSummaryTab.scss';
 
@@ -30,16 +31,38 @@ export const OrderSummaryTab: React.FC<OrderSummaryTabProps> = ({ appId }) => {
         </div>
 
         <div className={b('cards')}>
-          {currentApp && currentApp.ownerId === user.id && <AppOrderCard app={currentApp} />}
+          {currentApp && currentApp.ownerId === user.id ? (
+            <AppOrderCard app={currentApp} />
+          ) : (
+            <Skeleton
+              height={218}
+              style={{
+                borderRadius: 12
+              }}
+              width="100%"
+            />
+          )}
         </div>
       </div>
       <div className={b('col')}>
         <div className={b('headerRight')}>
           <p className={b('titleRight')}>{t('dashboard.billing.orderSummary')}</p>
-          <a className={b('applyLink')}>{t('dashboard.billing.applyCoupon')}</a>
+          {currentApp && currentApp.ownerId === user.id && (
+            <a className={b('applyLink')}>{t('dashboard.billing.applyCoupon')}</a>
+          )}
         </div>
 
-        <OrderSummaryCard apps={ownedApps} />
+        {currentApp && currentApp.ownerId === user.id ? (
+          <OrderSummaryCard apps={ownedApps} />
+        ) : (
+          <Skeleton
+            height={277}
+            style={{
+              borderRadius: 12
+            }}
+            width="100%"
+          />
+        )}
       </div>
     </div>
   );

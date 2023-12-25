@@ -63,7 +63,7 @@ export const AccesibleFeaturesByCollaboratorRole = {
     [AppCollaborationFeatures.CHANGE_APP_NAME]: false,
     [AppCollaborationFeatures.CHANGE_APP_STYLE]: false,
     [AppCollaborationFeatures.ADD_APP_LOCALIZATION]: false,
-    [AppCollaborationFeatures.CHANGE_APP_SETTINGS]: false,
+    [AppCollaborationFeatures.CHANGE_APP_SETTINGS]: true,
     [AppCollaborationFeatures.BILLING_APP]: false
   }
 };

@@ -11,7 +11,8 @@ import { useGetCurrentApp } from '@features/stories/hooks';
 import {
   AppCollaborationFeatures,
   useGetAccessByCollaboratorRole,
-  useGetActionByCollaboratorRole
+  useGetActionByCollaboratorRole,
+  useRedirectByAccessCollaborator
 } from '@features';
 import { IconSaveFresh } from '@components';
 import { FreshButton, FreshInput, FreshOutput } from '@components/_fresh';
@@ -49,6 +50,11 @@ export const AppSettingsTab = () => {
 
   const isNameAvailable = useGetAccessByCollaboratorRole({
     feature: AppCollaborationFeatures.CHANGE_APP_NAME,
+    app: currentApp
+  });
+
+  useRedirectByAccessCollaborator({
+    feature: AppCollaborationFeatures.CHANGE_APP_SETTINGS,
     app: currentApp
   });
 
