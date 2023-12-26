@@ -19,12 +19,17 @@ export const SettingsTextarea: React.FC<Props> = ({
   onChange
 }) => {
   const [state, setState] = useState(value);
-
   const stateChanged = useDebounce(state);
 
   useEffect(() => {
     onChange(state);
   }, [stateChanged]);
+
+  useEffect(() => {
+    if (state !== value) {
+      setState(value);
+    }
+  }, [value]);
 
   return (
     <textarea
