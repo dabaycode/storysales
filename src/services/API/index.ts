@@ -1,7 +1,8 @@
 import axios from 'axios';
 import { nanoid } from 'nanoid';
-import { AppStatus, GroupsType, LayerData, Story, Templates } from '@features';
+import { AppStatus, CollabaratorRole, GroupsType, LayerData, Story, Templates } from '@features';
 import { DateTime } from 'luxon';
+import { UserPlan, UserSubscriptionStatus } from '@features/user/types';
 import { Auth } from '@utils';
 
 export const API = {
@@ -112,15 +113,16 @@ export const API = {
     },
     update(params: {
       id: string;
+      appLocalization?: any;
       title?: string;
-      sdkToken?: string;
       iosAppId?: string;
       settings?: any;
       androidAppId?: string;
       settingAndroid?: any;
       settingIos?: any;
       share?: boolean;
-      appLocalization?: any;
+      status?: AppStatus;
+      noNotification?: boolean;
     }) {
       return axios({
         method: 'put',
@@ -133,6 +135,7 @@ export const API = {
           android_app_id: params.androidAppId,
           setting_android: params.settingAndroid,
           share: params.share,
+          status: params.status,
           localization: {
             ...params.appLocalization,
             languages: params.appLocalization.languages.map((item: any) => item.shortName)
@@ -295,17 +298,15 @@ export const API = {
     get(params: { appId: string; groupId: string; reqStatistic?: boolean }) {
       return axios({
         method: 'get',
-        url: `/apps/${params.appId}/groups/${params.groupId}?statistic=${
-          params.reqStatistic || false
-        }`
+        url: `/apps/${params.appId}/groups/${params.groupId}?statistic=${params.reqStatistic || false
+          }`
       });
     },
     getList(params: { appId: string; dateFrom?: string; dateTo?: string; reqStatistic?: boolean }) {
       return axios({
         method: 'get',
-        url: `/apps/${params.appId}/groups${params.reqStatistic ? '?statistic=true' : ''}${
-          params.reqStatistic && params.dateFrom ? `&date_from=${params.dateFrom}` : ''
-        }${params.reqStatistic && params.dateFrom ? `&date_to=${params.dateTo}` : ''}`
+        url: `/apps/${params.appId}/groups${params.reqStatistic ? '?statistic=true' : ''}${params.reqStatistic && params.dateFrom ? `&date_from=${params.dateFrom}` : ''
+          }${params.reqStatistic && params.dateFrom ? `&date_to=${params.dateTo}` : ''}`
       });
     }
   },
@@ -481,19 +482,16 @@ export const API = {
     }) {
       return axios({
         method: 'get',
-        url: `/apps/${params.appId}/groups/${params.groupId}/stories${
-          params.reqStatistic ? '?statistic=true' : ''
-        }${params.reqStatistic && params.dateFrom ? `&date_from=${params.dateFrom}` : ''}${
-          params.reqStatistic && params.dateFrom ? `&date_to=${params.dateTo}` : ''
-        }`
+        url: `/apps/${params.appId}/groups/${params.groupId}/stories${params.reqStatistic ? '?statistic=true' : ''
+          }${params.reqStatistic && params.dateFrom ? `&date_from=${params.dateFrom}` : ''}${params.reqStatistic && params.dateFrom ? `&date_to=${params.dateTo}` : ''
+          }`
       });
     },
     getStory(params: { appId: string; groupId: string; storyId: string; reqStatistic?: boolean }) {
       return axios({
         method: 'get',
-        url: `/apps/${params.appId}/groups/${params.groupId}/stories/${params.storyId}?statistic=${
-          params.reqStatistic || false
-        }`
+        url: `/apps/${params.appId}/groups/${params.groupId}/stories/${params.storyId}?statistic=${params.reqStatistic || false
+          }`
       });
     },
     remove(params: { appId: string; groupId: string; storyId: string }) {

@@ -183,7 +183,6 @@ export const fetchUpdateApp = createAsyncThunk(
       id: string;
       appLocalization?: any;
       title?: string;
-      groupView?: string;
       sdkToken?: string;
       iosAppId?: string;
       settings?: any;
@@ -192,10 +191,6 @@ export const fetchUpdateApp = createAsyncThunk(
       settingIos?: any;
       share?: boolean;
       status?: AppStatus;
-      ownerId?: string;
-      userSubscriptionStatus?: UserSubscriptionStatus;
-      userPlan?: UserPlan;
-      collaboratorRole?: CollabaratorRole;
       noNotification?: boolean;
     },
     { dispatch, getState }
