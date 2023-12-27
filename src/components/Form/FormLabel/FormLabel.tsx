@@ -47,7 +47,7 @@ export const FormLabel = ({
     // {
     //   'text-white': valid && color === colors.WHITE,
     //   'text-black': valid && color === colors.BLACK,
-    { 'text-opacity-50': !active && !isBlack },
+    // { 'text-opacity-50': !active && !isBlack },
     //   'text-pink': invalid
     // },
     className

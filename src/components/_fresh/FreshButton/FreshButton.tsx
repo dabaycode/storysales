@@ -15,6 +15,7 @@ type PropTypes = {
   | 'dark-grey'
   | 'transparent-grey'
   | 'grey-light'
+  | 'transparent-grey-light'
   | 'dark';
   type?: ButtonType;
   leftIcon?: React.ReactElement;

@@ -58,6 +58,17 @@
       }
     }
 
+    &_transparent-grey-light {
+      background: transparent;
+      color: map-get($theme-colors, 'black');
+      border: 1px solid map-get($fresh-theme-colors, 'grey-light');
+
+      &:hover {
+        color: map-get($theme-colors, 'black');
+        background: map-get($fresh-theme-colors, 'grey-light');
+      }
+    }
+
     &_black {
       background: map-get($fresh-theme-colors, 'black');
       color: #ffffff;

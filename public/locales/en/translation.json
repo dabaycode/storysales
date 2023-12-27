@@ -49,7 +49,9 @@
         "forgetPassword": "Forget password",
         "welcomeBack": "Welcome back",
         "chekEmailText": "Check your email and enter the code",
-        "resentConfirmation": "Resent confirmation"
+        "resentConfirmation": "Resent confirmation",
+        "signInWithGoogle": "Sign In with Google",
+        "signUpWithGoogle": "Sign Up with Google"
     },
     "nav": {
         "settings": "Settings",
