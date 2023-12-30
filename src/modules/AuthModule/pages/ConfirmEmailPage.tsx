@@ -9,7 +9,7 @@ import { AuthPageConfirmMessage } from '../_components/AuthPageConfirmMessage';
 import { RootState, useAppDispatch } from '../../../store';
 import { FooterLinks } from '../_components';
 
-export const ConfirmEmailPage: React.FunctionComponent = () => {
+export const ConfirmEmailPage: React.FC = () => {
   const userState = useSelector((store: RootState) => store.user);
   const history = useHistory();
   const [isSending, setSending] = useState(false);

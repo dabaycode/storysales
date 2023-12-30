@@ -7,7 +7,8 @@ import {
   ResetPasswordPage,
   ConfirmEmailPage,
   ConfirmEmailRedirectPage,
-  ReturnToFigmaPage
+  ReturnToFigmaPage,
+  JoinTheTeamRedirectPage
 } from './pages';
 
 export const AuthModule: React.FunctionComponent = () => (
@@ -18,6 +19,7 @@ export const AuthModule: React.FunctionComponent = () => (
     <Route component={ResetPasswordPage} path="/auth/reset-password" />
     <Route component={NewPasswordPage} path="/auth/new-password" />
     <Route component={ConfirmEmailRedirectPage} exact path="/confirm/:token" />
+    <Route component={JoinTheTeamRedirectPage} exact path="/team/:appId/join/:id" />
     <Route component={ConfirmEmailPage} path="/confirm" />
   </Switch>
 );
