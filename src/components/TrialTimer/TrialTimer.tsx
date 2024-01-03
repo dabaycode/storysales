@@ -1,7 +1,8 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 import block from 'bem-cn';
-import { useHistory } from 'react-router-dom';
+import { useAppDispatch } from '@store';
+import { productsSlice } from '@features/products/productsSlice';
 import { CountdownTimer } from '@components/CountdownTimer';
 import { FreshButton } from '@components/_fresh';
 import { IconUpgradeArrow } from '@components/Icon';
@@ -16,7 +17,7 @@ const b = block('TrialTimer');
 
 export const TrialTimer: React.FC<TrialTimerProps> = ({ trialLeftTime, userLocale }) => {
   const { t } = useTranslation();
-  const history = useHistory();
+  const dispatch = useAppDispatch();
 
   return (
     <div className={b()}>
@@ -26,12 +27,13 @@ export const TrialTimer: React.FC<TrialTimerProps> = ({ trialLeftTime, userLocal
         text={t('plans.free')}
         timeLeft={trialLeftTime}
       />
+
       <FreshButton
         leftIcon={<IconUpgradeArrow />}
         size="sm"
         text={t('plans.upgrade')}
         onClick={() => {
-          history.push('/account/plans');
+          dispatch(productsSlice.actions.setPlansModalType('update'));
         }}
       />
     </div>
