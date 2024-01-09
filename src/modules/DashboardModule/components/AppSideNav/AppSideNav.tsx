@@ -40,13 +40,11 @@ export const AppSideNav: React.FC<AppSideNavProps> = (props) => {
   const currentApp = useGetCurrentApp();
 
   const isAppSettingsAvailable = useGetAccessByCollaboratorRole({
-    feature: AppCollaborationFeatures.CHANGE_APP_SETTINGS,
-    app: currentApp
+    feature: AppCollaborationFeatures.CHANGE_APP_SETTINGS
   });
 
   const isAppBillingAvailable = useGetAccessByCollaboratorRole({
-    feature: AppCollaborationFeatures.BILLING_APP,
-    app: currentApp
+    feature: AppCollaborationFeatures.BILLING_APP
   });
 
   return (

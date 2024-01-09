@@ -6,7 +6,6 @@ import { RootState, useAppDispatch } from '@store';
 import { useHistory, useParams } from 'react-router-dom';
 import { t } from 'i18next';
 import { AppFeatures } from '@features/user/consts';
-import { useGetCurrentApp } from '@features/stories/hooks';
 import { shortEnglishHumanizer } from '@utils';
 import { FreshTable, FreshTableDataRow } from '@components/_fresh';
 import './AnalyticsStoryGroupsTab.scss';
@@ -23,9 +22,7 @@ export const AnalyticsStoryGroupsTab = () => {
   const status = useSelector((store: RootState) => store.groupsAnalytic.status);
   const range = useSelector((store: RootState) => store.storiesAnalyticsGroup.range);
   const appsState = useSelector((store: RootState) => store.appManager);
-
-  const currentApp = useGetCurrentApp();
-  const onGroupClick = useGetActionByAccess(currentApp);
+  const onGroupClick = useGetActionByAccess();
 
   useEffect(() => {
     if (appId && range.from && range.to && appsState.status === 'loaded') {

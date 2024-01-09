@@ -22,7 +22,6 @@ import { RootState, useAppDispatch } from '@store';
 import { useTranslation } from 'react-i18next';
 import { useGroup } from '@features/groups/hooks';
 import QRCode from 'react-qr-code';
-import { useGetCurrentApp } from '@features/stories/hooks';
 import {
   FreshButton,
   FreshDropArea,
@@ -71,14 +70,11 @@ export const GroupSettingsTab: React.FC = () => {
   const app = appState.appManager;
   const { t } = useTranslation();
 
-  const currentApp = useGetCurrentApp();
-
   const isDeleteAvailable = useGetAccessByCollaboratorRole({
-    feature: AppCollaborationFeatures.ARCHIVE_APP,
-    app: currentApp
+    feature: AppCollaborationFeatures.ARCHIVE_APP
   });
 
-  const onActionClickCollaborator = useGetActionByCollaboratorRole(currentApp);
+  const onActionClickCollaborator = useGetActionByCollaboratorRole();
 
   const shareLink = useShareLink({
     groupId: storiesGroup?.id ?? '',

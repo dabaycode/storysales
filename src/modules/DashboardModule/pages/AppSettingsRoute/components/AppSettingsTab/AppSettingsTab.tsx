@@ -7,7 +7,6 @@ import { useTranslation } from 'react-i18next';
 import { RootState, useAppDispatch } from '@store';
 import { fetchUpdateApp, fetchRemoveApp } from '@features/appsManagerSlice/appsManagerSlice';
 import { DeleteAppModal } from '@features/appsManagerSlice/components/DeleteAppModal/DeleteAppModal';
-import { useGetCurrentApp } from '@features/stories/hooks';
 import {
   AppCollaborationFeatures,
   useGetAccessByCollaboratorRole,
@@ -39,23 +38,18 @@ export const AppSettingsTab = () => {
   const app = appState.appManager;
 
   const { t } = useTranslation();
-
-  const currentApp = useGetCurrentApp();
-  const onActionClickCollaborator = useGetActionByCollaboratorRole(currentApp);
+  const onActionClickCollaborator = useGetActionByCollaboratorRole();
 
   const isDeleteAvailable = useGetAccessByCollaboratorRole({
-    feature: AppCollaborationFeatures.ARCHIVE_APP,
-    app: currentApp
+    feature: AppCollaborationFeatures.ARCHIVE_APP
   });
 
   const isNameAvailable = useGetAccessByCollaboratorRole({
-    feature: AppCollaborationFeatures.CHANGE_APP_NAME,
-    app: currentApp
+    feature: AppCollaborationFeatures.CHANGE_APP_NAME
   });
 
   useRedirectByAccessCollaborator({
-    feature: AppCollaborationFeatures.CHANGE_APP_SETTINGS,
-    app: currentApp
+    feature: AppCollaborationFeatures.CHANGE_APP_SETTINGS
   });
 
   useEffect(() => {

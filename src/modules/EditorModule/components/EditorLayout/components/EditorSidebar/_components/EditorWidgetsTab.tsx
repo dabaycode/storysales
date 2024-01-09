@@ -34,8 +34,7 @@ export const EditorWidgetsTab: React.FC = () => {
   const currentApp = useGetCurrentApp();
 
   const isWidgetsAvailable = useGetAccessByFeature({
-    feature: AppFeatures.INTERACTIVE_WIDGETS,
-    app: currentApp
+    feature: AppFeatures.INTERACTIVE_WIDGETS
   });
 
   const isAppOwner = currentApp && currentApp.ownerId === user.id;

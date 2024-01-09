@@ -28,7 +28,8 @@ export const useSelectApp = (appId?: string) => {
           status: currentApp.status,
           ownerId: currentApp.ownerId,
           userSubscriptionStatus: currentApp.userSubscriptionStatus,
-          userPlan: currentApp.userPlan,
+          plan: currentApp.plan,
+          priceId: currentApp.priceId,
           collaboratorRole: currentApp.collaboratorRole
         })
       );

@@ -9,7 +9,6 @@ import Skeleton from 'react-loading-skeleton';
 import { ScheduleTimeType, Story, StoryStatus } from '@features/stories/types';
 import { useTranslation } from 'react-i18next';
 import {
-  useGetCurrentApp,
   useGetCurrentGroup,
   useIsDefaultLanguageChoosen,
   useSetBodyOverflow
@@ -28,7 +27,7 @@ import { nanoid } from 'nanoid';
 import { MOCK_STORY_STYLE, STORY_HEIGHT, STORY_WIDTH } from '@features/consts';
 import { useGetAccessByFeature, useGetActionByAccess } from '@features/user';
 import { getInteractiveWidgetIds } from '@features/stories/utils';
-import { UserPlan } from '@features/user/types';
+import { AppPlan } from '@features/user/types';
 import { MessageTypes, informSlice } from '@features/inform';
 import { StoryModal } from '@storysdk/react';
 import { AppCollaborationFeatures, useGetActionByCollaboratorRole } from '@features';
@@ -82,15 +81,12 @@ export const DashboardStories: React.FC<PropsType> = ({ isLoading, type }) => {
 
   const currentLocale = useSelector((store: RootState) => store.appManager.currentLocale) ?? 'en';
 
-  const currentApp = useGetCurrentApp();
-
-  const onActionClick = useGetActionByAccess(currentApp);
-  const onActionClickCollaborator = useGetActionByCollaboratorRole(currentApp);
+  const onActionClick = useGetActionByAccess();
+  const onActionClickCollaborator = useGetActionByCollaboratorRole();
   const subsription = useGetUserSubscription();
 
   const isInteractiveWidgetsAvailable = useGetAccessByFeature({
-    feature: AppFeatures.INTERACTIVE_WIDGETS,
-    app: currentApp
+    feature: AppFeatures.INTERACTIVE_WIDGETS
   });
 
   let lastLayersGroupPosition = 0;
@@ -102,8 +98,8 @@ export const DashboardStories: React.FC<PropsType> = ({ isLoading, type }) => {
       storiesStatus === 'loaded' &&
       !isFirstStoriesLoad &&
       !storiesArr.length &&
-      subsription.plan !== UserPlan.INDIE &&
-      subsription.plan !== UserPlan.FREE
+      subsription.plan !== AppPlan.INDIE &&
+      subsription.plan !== AppPlan.FREE
     ) {
       dispatch(storiesSlice.actions.setIsFirstLoad(true));
       history.push(`/dashboard/${appId}/onboarding`);
@@ -290,7 +286,7 @@ export const DashboardStories: React.FC<PropsType> = ({ isLoading, type }) => {
                     <div className={b('overlay')}>
                       {!isInteractiveWidgetsAvailable &&
                         interactiveWidgetIds.length > 0 &&
-                        subsription.plan !== UserPlan.FREE ? (
+                        subsription.plan !== AppPlan.FREE ? (
                         <StoryLimitedWidgets
                           appId={appId}
                           groupId={groupId}

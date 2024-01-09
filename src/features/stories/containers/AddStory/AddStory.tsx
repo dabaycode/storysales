@@ -13,7 +13,7 @@ import {
 } from '@features';
 import { useTranslation } from 'react-i18next';
 import { StoryEditorAction, useStoryEditorDispatch } from '@modules';
-import { useCurrentStoriesType, useGetCurrentApp } from '@features/stories/hooks';
+import { useCurrentStoriesType } from '@features/stories/hooks';
 import { AppFeatures } from '@features/user/consts';
 import { Icon } from '@components';
 import { getInitStoryParams } from '@utils';
@@ -50,9 +50,8 @@ const AddStory: React.FC<AddStoryProps> = ({ isEditorMode, type }) => {
     }
   });
 
-  const currentApp = useGetCurrentApp();
-  const onActionClick = useGetActionByAccess(currentApp);
-  const onActionClickCollaborator = useGetActionByCollaboratorRole(currentApp);
+  const onActionClick = useGetActionByAccess();
+  const onActionClickCollaborator = useGetActionByCollaboratorRole();
 
   const handleCreateStory = () => {
     storyEditorDispatch &&

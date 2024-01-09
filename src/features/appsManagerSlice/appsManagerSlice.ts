@@ -1,7 +1,7 @@
 import { createAsyncThunk, createSlice, PayloadAction } from '@reduxjs/toolkit';
 import { API } from '@services';
-import { CollabaratorRole, groupsSlice, informSlice, MessageTypes } from '@features';
-import { UserSubscriptionStatus, UserPlan } from '@features/user/types';
+import { groupsSlice, informSlice, MessageTypes } from '@features';
+import { AppPlan } from '@features/user/types';
 import { asyncForEach } from '@utils';
 import i18n from '../../i18n/i18n';
 import {
@@ -160,7 +160,8 @@ export const fetchCreateApp = createAsyncThunk(
           status: appData.data.status,
           ownerId: appData.data.user_id,
           userSubscriptionStatus: appData.data.user_subscription_status,
-          userPlan: appData.data.user_plan,
+          plan: appData.data.plan || AppPlan.FREE,
+          priceId: appData.data.price_id,
           collaboratorRole: appData.data.collaboration_role
         };
 
@@ -294,35 +295,12 @@ export const fetchGetApps = createAsyncThunk(
             ownerId: appData.data.user_id,
             status: appData.data.status,
             userSubscriptionStatus: appData.data.user_subscription_status,
-            userPlan: appData.data.user_plan,
+            plan: appData.data.plan || AppPlan.FREE,
+            priceId: appData.data.price_id,
             collaboratorRole: appData.data.collaboration_role
           });
         }
       });
-
-      // const apps = data.data.map((app: any) => {
-      //   const appLocalization = {
-      //     ...app.localization,
-      //     languages: app.localization.languages.map((langItem: string) =>
-      //       // @ts-ignore
-      //       state.appManager.locales.find((locale: any) => locale.shortName === langItem)
-      //     )
-      //   };
-
-      //   return {
-      //     id: app.id,
-      //     title: app.title,
-      //     sdkToken: app.sdk_token,
-      //     iosAppId: app.ios_app_id,
-      //     androidAppId: app.android_app_id,
-      //     settingAndroid: app.setting_android,
-      //     settingIos: app.setting_ios,
-      //     settings: app.settings,
-      //     share: app.share,
-      //     appLocalization,
-      //     ownerId: app.user_id
-      //   };
-      // });
 
       dispatch(appsManagerSlice.actions.initApps(apps));
 

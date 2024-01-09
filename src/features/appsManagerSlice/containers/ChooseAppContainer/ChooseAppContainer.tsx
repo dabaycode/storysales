@@ -46,7 +46,8 @@ export const ChooseAppContainer: React.FC = () => {
           status: currentApp?.status,
           ownerId: currentApp?.ownerId,
           collaboratorRole: currentApp?.collaboratorRole,
-          userPlan: currentApp?.userPlan,
+          plan: currentApp?.plan,
+          priceId: currentApp?.priceId,
           userSubscriptionStatus: currentApp?.userSubscriptionStatus
         })
       );

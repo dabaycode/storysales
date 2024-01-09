@@ -46,20 +46,15 @@ export const AppSettingsRoute: React.FunctionComponent = () => {
     // },
   ];
 
-  const currentApp = useGetCurrentApp();
-
   const isTeamAvailable = useGetAccessByCollaboratorRole({
-    app: currentApp,
     feature: AppCollaborationFeatures.INVITE_COLLABORATORS
   });
 
   const isStyleAvailable = useGetAccessByCollaboratorRole({
-    app: currentApp,
     feature: AppCollaborationFeatures.CHANGE_APP_STYLE
   });
 
   const isLocalizationAvailable = useGetAccessByCollaboratorRole({
-    app: currentApp,
     feature: AppCollaborationFeatures.ADD_APP_LOCALIZATION
   });
 

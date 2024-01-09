@@ -1,13 +1,14 @@
 import { MessageTypes, informSlice } from '@features/inform';
 import { RootState, useAppDispatch } from '@store';
-import { App } from '@features/appsManagerSlice';
 import { useTranslation } from 'react-i18next';
 import { useSelector } from 'react-redux';
+import { useGetCurrentApp } from '@features/stories/hooks';
 import { AccesibleFeaturesByCollaboratorRole, AppCollaborationFeatures } from '../consts';
 import { CollabaratorRole } from '../types';
 
-export const useGetActionByCollaboratorRole = (app?: App) => {
+export const useGetActionByCollaboratorRole = () => {
   const { t } = useTranslation();
+  const app = useGetCurrentApp();
 
   const dispatch = useAppDispatch();
   const user = useSelector((store: RootState) => store.user.user);

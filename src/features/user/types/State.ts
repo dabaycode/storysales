@@ -8,7 +8,7 @@ export enum UserRole {
   MEMBER = 'member'
 }
 
-export enum UserPlan {
+export enum AppPlan {
   FREE = 'Free',
   INDIE = 'Indie',
   STARTUP = 'Startup',
@@ -34,7 +34,6 @@ export interface State {
     isEmailConfirmed: boolean;
     locale: string;
     role: UserRole;
-    plan: UserPlan;
     subscriptionStatus?: UserSubscriptionStatus;
     subscriptionId?: string;
     trialStart?: number;

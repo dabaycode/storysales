@@ -13,7 +13,6 @@ import {
   useGetActionByCollaboratorRole
 } from '@features';
 import { AppFeatures } from '@features/user/consts';
-import { useGetCurrentApp } from '@features/stories/hooks';
 import { Icon } from '@components';
 import { CreateGroupModal } from '../CreateGroupModal/CreateGroupModal';
 import { RootState, useAppDispatch } from '../../../../store';
@@ -47,10 +46,8 @@ export const GroupsLine: React.FC<GroupsLineProps> = ({
   const appState = useSelector((state: RootState) => state);
   const currentLocale = appState.appManager.currentLocale;
 
-  const currentApp = useGetCurrentApp();
-
-  const onActionClick = useGetActionByAccess(currentApp);
-  const onActionClickCollaborator = useGetActionByCollaboratorRole(currentApp);
+  const onActionClick = useGetActionByAccess();
+  const onActionClickCollaborator = useGetActionByCollaboratorRole();
 
   const { t } = useTranslation();
   const { appId, groupId } = useParams<{ appId: string; groupId?: string }>();

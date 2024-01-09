@@ -18,16 +18,12 @@ import {
 import { StoryEditorAction, useStoryEditor, useStoryEditorDispatch } from '@modules';
 import { RootState, useAppDispatch } from '@store';
 import _ from 'lodash';
-import {
-  useCurrentStoriesSlice,
-  useCurrentStoriesType,
-  useGetCurrentApp
-} from '@features/stories/hooks';
+import { useCurrentStoriesSlice, useCurrentStoriesType } from '@features/stories/hooks';
 import { useParams } from 'react-router-dom';
 import { WidgetsToImage } from '@features/stories/consts';
 import { useSelector } from 'react-redux';
 import { AppFeatures } from '@features/user/consts';
-import { UserPlan } from '@features/user/types';
+import { AppPlan } from '@features/user/types';
 import { useDebounce, useGetUserSubscription } from '@hooks';
 import largeIphoneMockup from '@images/iphone-15-mockup.svg';
 import smallIphoneMockup from '@images/iphone-se-mockup.svg';
@@ -118,11 +114,8 @@ export const StoryEditor: React.FC<StoryEditorProps> = ({
 
   const dispatch = useAppDispatch();
 
-  const currentApp = useGetCurrentApp();
-
   const isInteractiveWidgetsAvailable = useGetAccessByFeature({
-    feature: AppFeatures.INTERACTIVE_WIDGETS,
-    app: currentApp
+    feature: AppFeatures.INTERACTIVE_WIDGETS
   });
 
   const subsription = useGetUserSubscription();
@@ -284,7 +277,7 @@ export const StoryEditor: React.FC<StoryEditorProps> = ({
           {(groupType === GroupsType.GROUP || groupType === GroupsType.ONBOARDING) &&
             !isInteractiveWidgetsAvailable &&
             interactiveWidgetIds.length > 0 &&
-            subsription.plan !== UserPlan.FREE ? (
+            subsription.plan !== AppPlan.FREE ? (
             <StoryLimitedWidgets
               appId={appId}
               borderRadius={hiddenBorderRadius}
@@ -344,7 +337,7 @@ export const StoryEditor: React.FC<StoryEditorProps> = ({
           (groupType === GroupsType.GROUP || groupType === GroupsType.ONBOARDING) &&
           !isInteractiveWidgetsAvailable &&
           interactiveWidgetIds.length > 0 &&
-          subsription.plan !== UserPlan.FREE
+          subsription.plan !== AppPlan.FREE
         ) &&
         !isLayerMoving &&
         !isReadOnly &&

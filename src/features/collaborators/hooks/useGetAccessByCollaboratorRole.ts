@@ -1,16 +1,15 @@
-import { App } from '@features/appsManagerSlice';
 import { useSelector } from 'react-redux';
 import { RootState } from '@store';
+import { useGetCurrentApp } from '@features/stories/hooks';
 import { AccesibleFeaturesByCollaboratorRole, AppCollaborationFeatures } from '../consts';
 
 export const useGetAccessByCollaboratorRole = ({
-  feature,
-  app
+  feature
 }: {
   feature: AppCollaborationFeatures;
-  app?: App;
 }) => {
   const user = useSelector((store: RootState) => store.user.user);
+  const app = useGetCurrentApp();
 
   if (!app) {
     return false;

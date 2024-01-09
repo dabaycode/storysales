@@ -2,7 +2,7 @@ import axios from 'axios';
 import { nanoid } from 'nanoid';
 import { AppStatus, CollabaratorRole, GroupsType, LayerData, Story, Templates } from '@features';
 import { DateTime } from 'luxon';
-import { UserPlan, UserSubscriptionStatus } from '@features/user/types';
+import { AppPlan, UserSubscriptionStatus } from '@features/user/types';
 import { Auth } from '@utils';
 
 export const API = {

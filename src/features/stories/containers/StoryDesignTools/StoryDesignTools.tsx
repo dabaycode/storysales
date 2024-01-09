@@ -43,7 +43,6 @@ import { useTranslation } from 'react-i18next';
 import {
   useCurrentStoriesSlice,
   useCurrentStoriesType,
-  useGetCurrentApp,
   useGetCurrentGroup,
   useIsDefaultLanguageChoosen
 } from '@features/stories/hooks';
@@ -120,19 +119,15 @@ export const StoryDesignTools: React.FC = () => {
   const { t } = useTranslation();
 
   useGroupPublish(appId, groupId);
-
-  const currentApp = useGetCurrentApp();
-  const onActionClick = useGetActionByAccess(currentApp);
-  const onActionClickCollaborator = useGetActionByCollaboratorRole(currentApp);
+  const onActionClick = useGetActionByAccess();
+  const onActionClickCollaborator = useGetActionByCollaboratorRole();
 
   const isDeleteAvailable = useGetAccessByCollaboratorRole({
-    feature: AppCollaborationFeatures.REMOVE_STORIES,
-    app: currentApp
+    feature: AppCollaborationFeatures.REMOVE_STORIES
   });
 
   const isPublishAvailable = useGetAccessByCollaboratorRole({
-    feature: AppCollaborationFeatures.PUBLISH_STORIES,
-    app: currentApp
+    feature: AppCollaborationFeatures.PUBLISH_STORIES
   });
 
   const handleChangeBackground = (background: BackgroundBlob | BackgroundType): void => {

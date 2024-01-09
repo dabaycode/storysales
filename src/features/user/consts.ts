@@ -1,4 +1,4 @@
-import { UserPlan } from './types';
+import { AppPlan } from './types';
 
 export enum AppFeatures {
   CREATE_STORIES = 'CREATE_STORIES',
@@ -17,7 +17,7 @@ export enum AppFeatures {
 }
 
 export const AccesibleFeaturesByPlan = {
-  [UserPlan.FREE]: {
+  [AppPlan.FREE]: {
     [AppFeatures.CREATE_STORIES]: false,
     [AppFeatures.CREATE_ONBOARDING]: false,
     [AppFeatures.BASE_ANALITICS]: true,
@@ -32,7 +32,7 @@ export const AccesibleFeaturesByPlan = {
     [AppFeatures.TEMPLATES]: false,
     [AppFeatures.COLLABORATORS]: false
   },
-  [UserPlan.INDIE]: {
+  [AppPlan.INDIE]: {
     [AppFeatures.CREATE_STORIES]: true,
     [AppFeatures.CREATE_ONBOARDING]: false,
     [AppFeatures.BASE_ANALITICS]: true,
@@ -47,7 +47,7 @@ export const AccesibleFeaturesByPlan = {
     [AppFeatures.TEMPLATES]: true,
     [AppFeatures.COLLABORATORS]: false
   },
-  [UserPlan.STARTUP]: {
+  [AppPlan.STARTUP]: {
     [AppFeatures.CREATE_STORIES]: true,
     [AppFeatures.CREATE_ONBOARDING]: true,
     [AppFeatures.BASE_ANALITICS]: true,
@@ -62,7 +62,7 @@ export const AccesibleFeaturesByPlan = {
     [AppFeatures.TEMPLATES]: true,
     [AppFeatures.COLLABORATORS]: true
   },
-  [UserPlan.BUSINESS]: {
+  [AppPlan.BUSINESS]: {
     [AppFeatures.CREATE_STORIES]: true,
     [AppFeatures.CREATE_ONBOARDING]: true,
     [AppFeatures.BASE_ANALITICS]: true,

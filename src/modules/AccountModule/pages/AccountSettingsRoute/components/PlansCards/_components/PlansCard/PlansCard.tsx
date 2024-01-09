@@ -2,7 +2,7 @@ import React, { FC } from 'react';
 import block from 'bem-cn';
 import { useTranslation } from 'react-i18next';
 import Skeleton from 'react-loading-skeleton';
-import { UserPlan } from '@features/user/types';
+import { AppPlan } from '@features/user/types';
 import { IconCheckArrow } from '@components';
 import { FreshButton } from '@components/_fresh';
 import './PlansCard.scss';
@@ -19,7 +19,7 @@ type PlanPrice = {
 };
 
 interface PlansCardProps {
-  name?: UserPlan;
+  name?: AppPlan;
   description?: string;
   isLoading?: boolean;
   isActive?: boolean;
@@ -33,7 +33,7 @@ interface PlansCardProps {
     yearly: PlanPrice;
   };
   features?: string[];
-  onBuyClick?: (priceId: string, plan?: UserPlan) => void;
+  onBuyClick?: (priceId: string, plan?: AppPlan) => void;
   onCancelClick?: () => void;
   onUpgradeClick?: () => void;
   onDowngradeClick?: () => void;

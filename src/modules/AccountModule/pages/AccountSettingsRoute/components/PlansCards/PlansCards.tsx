@@ -1,6 +1,5 @@
 import React, { useState } from 'react';
 import block from 'bem-cn';
-import { UserPlan } from '@features/user/types';
 import {
   Product,
   ProductFeature,
@@ -12,6 +11,7 @@ import {
 import { useSelector } from 'react-redux';
 import { API } from '@services';
 import { useAppDispatch } from '@store';
+import { AppPlan } from '@features/user/types';
 import { useGetUserSubscription } from '@hooks';
 import { PlansCard } from './_components/PlansCard';
 import { PlanCancelModal } from './_components/PlanCancelModal';
@@ -31,11 +31,11 @@ export const PlansCards: React.FC<PlansCardsProps> = ({ showMode }) => {
 
   useFetchProducts();
 
-  const [planUngrading, setPlanUngrading] = useState<UserPlan | undefined>();
+  const [planUngrading, setPlanUngrading] = useState<AppPlan | undefined>();
   const [isCancelModalOpen, setIsCancelModalOpen] = useState<boolean>(false);
   const [downgradablePlan, setDowngradablePlan] = useState<{
     priceId: string;
-    plan?: UserPlan;
+    plan?: AppPlan;
   }>({
     priceId: '',
     plan: undefined
@@ -47,8 +47,8 @@ export const PlansCards: React.FC<PlansCardsProps> = ({ showMode }) => {
   const getSubscriptionAbilities = (product: Product) => {
     if (userSubcription.isSubscribed) {
       return {
-        isDowngradable: userSubcription.plan !== UserPlan.INDIE,
-        isUpgradable: userSubcription.plan !== UserPlan.BUSINESS && product.name !== UserPlan.INDIE
+        isDowngradable: userSubcription.plan !== AppPlan.INDIE,
+        isUpgradable: userSubcription.plan !== AppPlan.BUSINESS && product.name !== AppPlan.INDIE
       };
     }
 
@@ -94,10 +94,10 @@ export const PlansCards: React.FC<PlansCardsProps> = ({ showMode }) => {
     setIsCancelModalOpen(true);
   };
 
-  const handleDowngradeClick = (priceId: string, plan?: UserPlan) => {
+  const handleDowngradeClick = (priceId: string, plan?: AppPlan) => {
     setDowngradablePlan({
       priceId,
-      plan: plan ?? UserPlan.FREE
+      plan: plan ?? AppPlan.FREE
     });
   };
 
@@ -122,7 +122,7 @@ export const PlansCards: React.FC<PlansCardsProps> = ({ showMode }) => {
       await dispatch(
         fetchUpdateSubscription({
           priceId: planData.priceId,
-          plan: planData.plan as UserPlan
+          plan: planData.plan as AppPlan
         })
       );
 
@@ -130,13 +130,13 @@ export const PlansCards: React.FC<PlansCardsProps> = ({ showMode }) => {
     }
   };
 
-  const handleUpdateClick = async (priceId: string, plan?: UserPlan) => {
+  const handleUpdateClick = async (priceId: string, plan?: AppPlan) => {
     setPlanUngrading(plan);
 
     await dispatch(
       fetchUpdateSubscription({
         priceId,
-        plan: plan ?? UserPlan.FREE
+        plan: plan ?? AppPlan.FREE
       })
     );
 

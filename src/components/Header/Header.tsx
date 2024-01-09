@@ -11,13 +11,12 @@ import {
   IconProfile,
   IconLogout,
   TrialTimer,
-  HeaderAction,
-  IconBilling
+  HeaderAction
 } from '@components';
 import { Auth, logout } from '@utils';
 import { Drop } from '@custom';
-import './Header.scss';
 import { useGetUserSubscription } from '@hooks';
+import './Header.scss';
 
 type HeaderProps = {
   leftNav?: React.ReactElement;

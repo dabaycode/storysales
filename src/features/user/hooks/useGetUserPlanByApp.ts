@@ -1,11 +1,11 @@
 import { App } from '@features/appsManagerSlice';
 import { useGetUserSubscription } from '@hooks';
-import { UserPlan, UserSubscriptionStatus } from '../types';
+import { AppPlan, UserSubscriptionStatus } from '../types';
 
 export const useGetUserPlanByApp = (app?: App) => {
   const userSubcription = useGetUserSubscription();
 
-  let plan = UserPlan.FREE;
+  let plan = AppPlan.FREE;
 
   if (
     app &&
@@ -14,7 +14,7 @@ export const useGetUserPlanByApp = (app?: App) => {
     (app.userSubscriptionStatus === UserSubscriptionStatus.ACTIVE ||
       app.userSubscriptionStatus === UserSubscriptionStatus.TRIALING)
   ) {
-    plan = app.userPlan;
+    plan = app.plan;
   } else if (!app || app.ownerId === userSubcription.userId) {
     plan = userSubcription.plan;
   }

@@ -1,5 +1,5 @@
 import { CollabaratorRole } from '@features/collaborators';
-import { UserPlan, UserSubscriptionStatus } from '@features/user/types';
+import { AppPlan, UserSubscriptionStatus } from '@features/user/types';
 
 export enum AppStatus {
   ACTIVE = 'active',
@@ -21,6 +21,7 @@ export interface App {
   status: AppStatus;
   ownerId: string;
   userSubscriptionStatus: UserSubscriptionStatus;
-  userPlan: UserPlan;
+  plan: AppPlan;
+  priceId: string;
   collaboratorRole: CollabaratorRole;
 }
