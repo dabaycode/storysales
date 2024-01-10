@@ -841,7 +841,7 @@ export const fetchChangeStoriesLayerVisibility = createAsyncThunk<
 >('stories/fetchUpdateLayersGroupStatus', async (params, { dispatch, getState }) => {
   const { stories, appManager } = getState();
 
-  const currentLocale = appManager.currentLocale || appManager.appLocalization.default;
+  const currentLocale = appManager.currentLocale || appManager.current?.appLocalization.default;
 
   const layers = Object.values(stories.stories[params.layersGroupId].layers);
 
@@ -912,7 +912,7 @@ export const fetchChangeStoryVisibility = createAsyncThunk<
 >('stories/fetchChangeStoryVisibility', async (params, { dispatch, getState }) => {
   const { stories, appManager } = getState();
 
-  const currentLocale = appManager.currentLocale || appManager.appLocalization.default;
+  const currentLocale = appManager.currentLocale || appManager.current?.appLocalization.default;
 
   const story = stories.stories[params.layersGroupId].layers[params.storyId];
 
@@ -1236,7 +1236,7 @@ export const fetchUpdateLayersGroupSchedule = createAsyncThunk<
 >('stories/fetchUpdateLayersGroupSchedule', async (params, { dispatch, getState }) => {
   const { stories, appManager } = getState();
 
-  const currentLocale = appManager.currentLocale || appManager.appLocalization.default;
+  const currentLocale = appManager.currentLocale || appManager.current?.appLocalization.default;
 
   const layers = Object.values(stories.stories[params.layersGroupId].layers);
 
@@ -1304,7 +1304,7 @@ export const fetchUpdateLayersGroupStatus = createAsyncThunk<
 >('stories/fetchUpdateLayersGroupStatus', async (params, { dispatch, getState }) => {
   const { stories, appManager } = getState();
 
-  const currentLocale = appManager.currentLocale || appManager.appLocalization.default;
+  const currentLocale = appManager.currentLocale || appManager.current?.appLocalization.default;
 
   const layers = Object.values(stories.stories[params.layersGroupId].layers);
 
@@ -1391,7 +1391,7 @@ export const fetchUpdateStoryStatus = createAsyncThunk<
 >('stories/fetchUpdateStoryStatus', async (params, { dispatch, getState }) => {
   const { stories, appManager } = getState();
 
-  const currentLocale = appManager.currentLocale || appManager.appLocalization.default;
+  const currentLocale = appManager.currentLocale || appManager.current?.appLocalization.default;
 
   const story = stories.stories[params.layersGroupId].layers[params.storyId];
 

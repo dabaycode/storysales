@@ -7,34 +7,32 @@ import i18n from '../../i18n/i18n';
 import {
   App,
   FormState,
-  AppState,
+  AppsState,
   LocaleType,
-  SettingsType,
+  AppSettings,
   SavingStatus,
   AppStatus
 } from './types';
 
-const initialState: AppState = {
+const initialState: AppsState = {
   appsList: [],
   status: 'idle',
   isFirstUsing: false,
   savingStatus: 'saved',
   current: null,
-  appLocalization: null,
+  // appLocalization: null,
   currentLocale: undefined,
-  title: '',
-  settings: {
-    groupView: {
-      ios: 'circle',
-      android: 'circle',
-      react: 'circle',
-      web: 'circle'
-    },
-    fonts: [],
-    defaultWidgetsContent: {},
-    isShowMockup: false
-  },
-  sdkToken: '',
+  // settings: {
+  //   groupView: {
+  //     ios: 'circle',
+  //     android: 'circle',
+  //     react: 'circle',
+  //     web: 'circle'
+  //   },
+  //   fonts: [],
+  //   defaultWidgetsContent: {},
+  //   isShowMockup: false
+  // },
   locales: []
 };
 
@@ -43,21 +41,25 @@ export const appsManagerSlice = createSlice({
   initialState,
   reducers: {
     reset: () => initialState,
-    initApps: (state, action: PayloadAction<AppState['appsList']>) => {
+    initApps: (state, action: PayloadAction<AppsState['appsList']>) => {
       state.appsList = action.payload;
       state.status = 'loaded';
     },
-    initLocales: (state, action: PayloadAction<AppState['locales']>) => {
+    initLocales: (state, action: PayloadAction<AppsState['locales']>) => {
       state.locales = action.payload;
     },
     addAppLocalization: (state, action: PayloadAction<{ id: string; language: LocaleType }>) => {
+      if (!state.current) {
+        return;
+      }
+
       if (
-        !state.appLocalization.languages.find(
+        !state.current.appLocalization.languages.find(
           (item: LocaleType) => item.shortName === action.payload.language.shortName
         )
       ) {
-        state.appLocalization.languages = [
-          ...state.appLocalization.languages,
+        state.current.appLocalization.languages = [
+          ...state.current.appLocalization.languages,
           action.payload.language
         ];
 
@@ -72,18 +74,26 @@ export const appsManagerSlice = createSlice({
       }
     },
     removeAppLocalization: (state, action: PayloadAction<string>) => {
-      const newLocales = state.appLocalization.languages.filter(
+      if (!state.current) {
+        return;
+      }
+
+      const newLocales = state.current.appLocalization.languages.filter(
         (item: any) => item.shortName !== action.payload
       );
 
-      if (action.payload === state.appLocalization.default) {
-        state.appLocalization.default = newLocales[0].shortName;
+      if (action.payload === state.current.appLocalization.default) {
+        state.current.appLocalization.default = newLocales[0].shortName;
       }
 
-      state.appLocalization.languages = newLocales;
+      state.current.appLocalization.languages = newLocales;
     },
     setDefaultLanguage: (state, action: PayloadAction<string>) => {
-      state.appLocalization.default = action.payload;
+      if (!state.current) {
+        return;
+      }
+
+      state.current.appLocalization.default = action.payload;
       state.currentLocale = action.payload;
     },
     setIsFirstUsing: (state, action: PayloadAction<boolean>) => {
@@ -92,11 +102,15 @@ export const appsManagerSlice = createSlice({
     setCurrentLocale: (state, action: PayloadAction<string>) => {
       state.currentLocale = action.payload;
     },
-    setSettings: (state, action: PayloadAction<SettingsType>) => {
-      state.settings = action.payload;
+    setSettings: (state, action: PayloadAction<AppSettings>) => {
+      if (state.current) {
+        state.current.settings = action.payload;
+      }
     },
     setTitle: (state, action: PayloadAction<string>) => {
-      state.title = action.payload;
+      if (state.current) {
+        state.current.title = action.payload;
+      }
     },
     setStatus: (state, action: PayloadAction<string>) => {
       state.status = action.payload;
@@ -105,12 +119,13 @@ export const appsManagerSlice = createSlice({
       state.savingStatus = action.payload;
     },
     selectApp: (state, action: PayloadAction<App>) => {
-      state.current = action.payload.id;
-      state.title = action.payload.title as string;
-      state.sdkToken = action.payload.sdkToken as string;
-      state.settings = action.payload.settings;
-      state.share = action.payload.share;
-      state.appLocalization = action.payload.appLocalization;
+      state.current = action.payload;
+
+      // state.title = action.payload.title as string;
+      // state.sdkToken = action.payload.sdkToken as string;
+      // state.settings = action.payload.settings;
+      // state.share = action.payload.share;
+      // state.appLocalization = action.payload.appLocalization;
 
       if (action.payload.appLocalization) {
         state.currentLocale = action.payload.appLocalization.default;
@@ -218,7 +233,7 @@ export const fetchUpdateApp = createAsyncThunk(
         );
       }
 
-      if (params.id === state.appManager.current && params.title) {
+      if (params.id === state.appManager.current.id && params.title) {
         dispatch(appsManagerSlice.actions.setTitle(params.title));
       }
 

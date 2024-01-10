@@ -860,7 +860,7 @@ export const fetchChangeTemplateStoriesLayerVisibility = createAsyncThunk<
 >('templateStories/fetchUpdateLayersGroupStatus', async (params, { dispatch, getState }) => {
   const { stories, appManager } = getState();
 
-  const currentLocale = appManager.currentLocale || appManager.appLocalization.default;
+  const currentLocale = appManager.currentLocale || appManager.current?.appLocalization.default;
 
   const layers = Object.values(stories.stories[params.layersGroupId].layers);
 
@@ -930,7 +930,7 @@ export const fetchChangeTemplateStoryVisibility = createAsyncThunk<
 >('templateStories/fetchChangeStoryVisibility', async (params, { dispatch, getState }) => {
   const { stories, appManager } = getState();
 
-  const currentLocale = appManager.currentLocale || appManager.appLocalization.default;
+  const currentLocale = appManager.currentLocale || appManager.current?.appLocalization.default;
 
   const story = stories.stories[params.layersGroupId].layers[params.storyId];
 
@@ -1230,7 +1230,7 @@ export const fetchUpdateTemplateLayersGroupSchedule = createAsyncThunk<
 >('templateStories/fetchUpdateLayersGroupSchedule', async (params, { dispatch, getState }) => {
   const { stories, appManager } = getState();
 
-  const currentLocale = appManager.currentLocale || appManager.appLocalization.default;
+  const currentLocale = appManager.currentLocale || appManager.current?.appLocalization.default;
 
   const layers = Object.values(stories.stories[params.layersGroupId].layers);
 
@@ -1292,7 +1292,7 @@ export const fetchUpdateTemplateLayersGroupStatus = createAsyncThunk<
 >('templateStories/fetchUpdateLayersGroupStatus', async (params, { dispatch, getState }) => {
   const { templateStories, appManager } = getState();
 
-  const currentLocale = appManager.currentLocale || appManager.appLocalization.default;
+  const currentLocale = appManager.currentLocale || appManager.current?.appLocalization.default;
 
   const layers = Object.values(templateStories.stories[params.layersGroupId].layers);
 
@@ -1375,7 +1375,7 @@ export const fetchUpdateTemplateStoryStatus = createAsyncThunk<
 >('templateStories/fetchUpdateStoryStatus', async (params, { dispatch, getState }) => {
   const { stories, appManager } = getState();
 
-  const currentLocale = appManager.currentLocale || appManager.appLocalization.default;
+  const currentLocale = appManager.currentLocale || appManager.current?.appLocalization.default;
 
   const story = stories.stories[params.layersGroupId].layers[params.storyId];
 

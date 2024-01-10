@@ -13,7 +13,7 @@ import './AppSettingsRoute.scss';
 
 const b = block('AppSettingsRoute');
 
-export const AppSettingsRoute: React.FunctionComponent = () => {
+export const AppSettingsRoute: React.FC = () => {
   const { tab } = useParams<{ tab?: string }>();
 
   const { t } = useTranslation();

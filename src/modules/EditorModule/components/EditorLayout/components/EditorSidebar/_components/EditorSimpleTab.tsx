@@ -51,7 +51,7 @@ export const EditorSimpleTab = () => {
 
   const storyEditorDispatch = useStoryEditorDispatch();
 
-  const appSettings = useSelector((store: RootState) => store.appManager.settings);
+  const appSettings = useSelector((store: RootState) => store.appManager.current?.settings);
   const recentFont = useSelector((store: RootState) => store.fonts.recentFont);
   const stories = useSelector((store: RootState) => store[currentStoriesType].stories);
   const selectedLayersGroupId = useSelector(
@@ -79,7 +79,7 @@ export const EditorSimpleTab = () => {
   const nextStoryId = getNextStoryId();
 
   const getContent = (type: WidgetsTypes) => {
-    let content = appSettings.defaultWidgetsContent?.[type];
+    let content = appSettings?.defaultWidgetsContent?.[type];
 
     if (content && type === WidgetsTypes.CLICK_ME) {
       content = {

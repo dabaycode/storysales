@@ -2,16 +2,23 @@ import { WidgetContentType } from '@features/stories';
 import { GoogleFont } from '@features/stories/editorSettings/components/SettingsFontSelector/SettingsFontSelector';
 import { App } from './App';
 
-export type SettingsType = {
-  isShowMockup: boolean;
-  groupView: {
-    ios: string;
-    android: string;
-    react: string;
-    web: string;
+export enum AppGroupStyle {
+  CIRCLE = 'circle',
+  SQUARE = 'square',
+  BIG_SQUARE = 'bigSquare',
+  RECTANGLE = 'rectangle'
+}
+
+export interface AppSettings {
+  isShowMockup?: boolean;
+  groupView?: {
+    ios: AppGroupStyle,
+    android: AppGroupStyle,
+    react: AppGroupStyle,
+    web: AppGroupStyle
   };
   fonts: GoogleFont[];
-  defaultWidgetsContent: {
+  defaultWidgetsContent?: {
     [key: string]: Partial<WidgetContentType>;
   };
 };
@@ -23,21 +30,13 @@ export type LocaleType = {
 };
 
 export type SavingStatus = 'not_saved' | 'saving' | 'saved';
-export interface AppState {
+export interface AppsState {
   appsList: App[];
   isFirstUsing?: boolean;
   currentLocale?: string;
-  appLocalization: App['appLocalization'];
-  current: App['id'] | null;
-  title: string;
+  current: App | null;
   status: string;
   savingStatus: SavingStatus;
-  sdkToken: string;
-  iosAppId?: string;
-  androidAppId?: string;
-  settingAndroid?: any;
-  settings: SettingsType;
-  settingIos?: any;
   share?: boolean;
   locales?: LocaleType[];
 }

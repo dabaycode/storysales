@@ -76,7 +76,7 @@ export const StartUseLayout: React.FC = () => {
         <>
           {step === StartStep.APP && <AddAppPage />}
           {step === StartStep.GROUP && appsState.current && (
-            <AddGroupPage currentAppId={appsState.current} onGroupCreated={handleGroupCreated} />
+            <AddGroupPage currentAppId={appsState.current.id} onGroupCreated={handleGroupCreated} />
           )}
           {step === StartStep.STORIES && currentGroup && (
             <ChooseTemplatePage

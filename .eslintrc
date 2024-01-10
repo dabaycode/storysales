@@ -1,7 +1,7 @@
 {
   "extends": [
     "airbnb",
-    "react-app",
+    // "react",
     "prettier"
   ],
   "plugins": [
@@ -11,7 +11,7 @@
     "prettier"
   ],
   "parserOptions": {
-    "ecmaVersion": 2018, // Allows for the parsing of modern ECMAScript features
+    "ecmaVersion": 2021, // Allows for the parsing of modern ECMAScript features
     "sourceType": "module" // Allows for the use of imports
   },
   "rules": {
@@ -29,21 +29,21 @@
       "error",
       "as-needed"
     ],
-    "@typescript-eslint/no-var-requires": 0,
+    "@typescript-eslint/no-var-requires": "off",
     "import/prefer-default-export": "off",
     "import/extensions": [
       "error",
       "never"
     ],
-    "no-shadow": ["warn"],
-    "import/no-unresolved": 0,
+    "no-shadow": "warn",
+    "import/no-unresolved": "off",
     "import/no-extraneous-dependencies": [
       "error",
       {
         "devDependencies": true
       }
     ],
-    "import/order": [ // https://github.com/benmosher/eslint-plugin-import/blob/master/docs/rules/order.md
+    "import/order": [
       "error",
       {
         "newlines-between": "never",
@@ -55,25 +55,21 @@
           "sibling",
           "index"
         ]
-        // "alphabetize": {"order": "asc", "caseInsensitive": true},
-        // "pathGroups": [
-        //   {"pattern": "@components", "group": "internal"}
-        // ]
       }
     ],
-    "react/require-default-props": 0,
-    "react/destructuring-assignment": 0,
-    "react/jsx-props-no-spreading": 0,
+    "react/require-default-props": "off",
+    "react/destructuring-assignment": "off",
+    "react/jsx-props-no-spreading": "off",
     "react/jsx-sort-props": [
-      2,
+      "error",
       {
         "callbacksLast": true
       }
     ],
     "react/prop-types": "off",
-    "react/forbid-prop-types": 0,
+    "react/forbid-prop-types": "off",
     "react/jsx-filename-extension": [
-      1,
+      "error",
       {
         "extensions": [
           ".js",
@@ -87,10 +83,10 @@
       "error",
       2
     ],
-    "prefer-destructuring": 0,
-    "react/no-array-index-key": 0,
+    "prefer-destructuring": "off",
+    "react/no-array-index-key": "off",
     "react-hooks/rules-of-hooks": "error",
-//    "react-hooks/exhaustive-deps": "error",
+    "react-hooks/exhaustive-deps": "error",
     "react/jsx-wrap-multilines": [
       "error",
       {
@@ -99,17 +95,17 @@
         "declaration": true,
         "condition": true,
         "logical": true
-      },
-    ], // https://github.com/yannickcr/eslint-plugin-react/blob/master/docs/rules/jsx-wrap-multilines.md
-    "jsx-a11y/label-has-for": 0,
-    "jsx-a11y/no-static-element-interactions":0,
-    "jsx-a11y/click-events-have-key-events": 0,
+      }
+    ],
+    "jsx-a11y/label-has-for": "off",
+    "jsx-a11y/no-static-element-interactions": "off",
+    "jsx-a11y/click-events-have-key-events": "off",
     "jsx-quotes": [
-      1,
+      "error",
       "prefer-double"
     ],
     "react/button-has-type": "off",
-    "no-param-reassign": 0
+    "no-param-reassign": "off"
   },
   "settings": {
     "import/ignore": [

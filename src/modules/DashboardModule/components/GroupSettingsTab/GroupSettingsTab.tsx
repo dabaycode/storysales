@@ -138,7 +138,7 @@ export const GroupSettingsTab: React.FC = () => {
     if (app.current && storiesGroup) {
       dispatch(
         fetchUpdateGroup({
-          appId: app.current as string,
+          appId: app.current.id,
           groupId: storiesGroup.id,
           image: croppedImage.blob ?? null,
           active: formData.isActive,
@@ -151,15 +151,18 @@ export const GroupSettingsTab: React.FC = () => {
   };
 
   const handleDeleteGroup = () => {
-    if (app && storiesGroup) {
+    if (app.current && storiesGroup) {
       dispatch(
         fetchDeleteGroup({
-          appId: app.current as string,
+          appId: app.current.id,
           groupId: storiesGroup.id
         })
       ).then((res) => {
         setDeleteOpen(false);
-        history.push(`/dashboard/${app.current}/stories`);
+
+        if (app.current) {
+          history.push(`/dashboard/${app.current.id}/stories`);
+        }
       });
     }
   };

@@ -75,9 +75,9 @@ export const ChooseAppContainer: React.FC = () => {
                     label: app.title as string
                   }))}
                   selected={{
-                    id: state.current || 'unknown',
+                    id: state.current?.id || 'unknown',
                     label:
-                      state.appsList.find((app) => app.id === state.current)?.title || 'unknown'
+                      state.appsList.find((app) => app.id === state.current?.id)?.title || 'unknown'
                   }}
                   withArrow
                   onChange={handleSelect}

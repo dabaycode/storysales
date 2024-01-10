@@ -55,7 +55,7 @@ export const AppSettingsTab = () => {
   useEffect(() => {
     setFormData((prevState) => ({
       ...prevState,
-      title: app.title
+      title: app.current?.title ?? ''
     }));
   }, [app]);
 
@@ -66,11 +66,11 @@ export const AppSettingsTab = () => {
   const handleSubmit = (e: any) => {
     e.preventDefault();
 
-    if (app) {
+    if (app.current) {
       dispatch(
         fetchUpdateApp({
-          id: app.current as string,
-          title: formData.title as string
+          id: app.current.id,
+          title: formData.title ?? ''
         })
       );
     }
@@ -80,7 +80,7 @@ export const AppSettingsTab = () => {
     if (app) {
       dispatch(
         fetchRemoveApp({
-          id: app.current as string
+          id: app.current?.id ?? ''
         })
       ).then((res) => {
         setDeleteOpen(false);
@@ -93,7 +93,7 @@ export const AppSettingsTab = () => {
     <>
       <form onSubmit={handleSubmit}>
         <div className={s('formHeader')}>
-          <h1 className={s('formHeaderTitle')}>{app.title}</h1>
+          <h1 className={s('formHeaderTitle')}>{app.current?.title}</h1>
 
           {isNameAvailable && (
             <FreshButton
@@ -128,7 +128,7 @@ export const AppSettingsTab = () => {
             <div className={s('fieldGroup')}>
               <p className={s('fieldLabel')}>{t('dashboard.apps.sdkToken')}</p>
 
-              <FreshOutput className={`${s('descGroup')}`} isCopy value={app.sdkToken} />
+              <FreshOutput className={`${s('descGroup')}`} isCopy value={app.current?.sdkToken ?? ''} />
 
               <p className={s('desc')}>{t('dashboard.apps.sdkTokenDesc')}</p>
             </div>

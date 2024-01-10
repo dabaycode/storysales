@@ -62,7 +62,7 @@ export const StoriesTemplatesCatalogContainer: React.FC<StoriesTemplatesCatalogC
   const currentApp = useSelector((state: RootState) => state.appManager.current);
   const groups = useSelector((state: RootState) => state.groups.groups);
   const onboardings = useSelector((state: RootState) => state.onboardings.onboardings);
-  const currentAppId = useSelector((state: RootState) => state.appManager.current);
+  const currentAppId = currentApp?.id;
 
   useEffect(() => {
     if (
@@ -79,8 +79,8 @@ export const StoriesTemplatesCatalogContainer: React.FC<StoriesTemplatesCatalogC
 
   useEffect(() => {
     if (currentApp) {
-      dispatch(fetchGroups({ appId: currentApp }));
-      dispatch(fetchOnboardings({ appId: currentApp }));
+      dispatch(fetchGroups({ appId: currentApp.id }));
+      dispatch(fetchOnboardings({ appId: currentApp.id }));
     }
   }, [currentApp, dispatch]);
 

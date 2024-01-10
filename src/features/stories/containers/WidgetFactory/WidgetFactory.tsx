@@ -139,11 +139,11 @@ const WidgetFactory: React.FC<WidgetFactoryProps> = memo((props) => {
       if (app?.current) {
         dispatch(
           fetchUpdateApp({
-            id: app.current,
+            id: app.current.id,
             settings: {
-              ...app.settings,
+              ...app.current.settings,
               defaultWidgetsContent: {
-                ...app.settings.defaultWidgetsContent,
+                ...app.current?.settings?.defaultWidgetsContent,
                 [widgetChanged.type]: widgetChanged
               }
             },

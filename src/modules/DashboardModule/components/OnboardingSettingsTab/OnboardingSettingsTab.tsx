@@ -88,7 +88,7 @@ export const OnboardingSettingsTab: React.FC = () => {
     if (app.current && storiesGroup) {
       dispatch(
         fetchUpdateOnboarding({
-          appId: app.current as string,
+          appId: app.current.id,
           groupId: storiesGroup.id,
           active: true,
           title: formData.name,
@@ -106,10 +106,10 @@ export const OnboardingSettingsTab: React.FC = () => {
   };
 
   const handleDeleteGroup = () => {
-    if (app && storiesGroup) {
+    if (app.current && storiesGroup) {
       dispatch(
         fetchDeleteOnboarding({
-          appId: app.current as string,
+          appId: app.current.id,
           groupId: storiesGroup.id
         })
       ).then((res) => {

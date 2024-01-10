@@ -30,12 +30,12 @@ export const AndroidSettingsTab = () => {
   const handleSubmit = (event: any) => {
     event.preventDefault();
 
-    if (app) {
+    if (app.current) {
       dispatch(
         fetchUpdateApp({
-          id: app.current as string,
+          id: app.current.id,
           androidAppId: formData.id as string,
-          settingAndroid: { ...app.settingAndroid, instance: formData.instance }
+          settingAndroid: { ...app.current.settingAndroid, instance: formData.instance }
         })
       ).then((res) => {
         dispatch(
@@ -52,8 +52,8 @@ export const AndroidSettingsTab = () => {
 
   useEffect(() => {
     setFormData({
-      id: app.androidAppId as string,
-      instance: app.settingAndroid ? app.settingAndroid.instance : ''
+      id: app.current?.androidAppId ?? '',
+      instance: app.current?.settingAndroid ? app.current.settingAndroid.instance : ''
     });
   }, [app]);
 
@@ -61,7 +61,7 @@ export const AndroidSettingsTab = () => {
     <form onSubmit={handleSubmit}>
       <div className={s('formHeader')}>
         <div className={s('formHeaderContent')}>
-          <h1 className={s('formHeaderTitle')}>{app.title}</h1>
+          <h1 className={s('formHeaderTitle')}>{app.current?.title}</h1>
 
           <IconAndroinFresh className={s('formHeaderTitleIcon')} />
         </div>

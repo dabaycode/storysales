@@ -9,12 +9,6 @@
     "test": "react-app-rewired test",
     "eject": "react-scripts eject"
   },
-  "eslintConfig": {
-    "extends": [
-      "react-app",
-      "react-app/jest"
-    ]
-  },
   "browserslist": [
     ">0.2%",
     "not dead",
@@ -27,7 +21,7 @@
     "@react-hook/resize-observer": "^1.2.6",
     "@react-hook/window-size": "^3.0.7",
     "@react-oauth/google": "^0.12.1",
-    "@reduxjs/toolkit": "^1.6.0",
+    "@reduxjs/toolkit": "^2.0.1",
     "@storysdk/core": "^0.16.8",
     "@storysdk/react": "^0.16.8",
     "@testing-library/jest-dom": "5.11.9",
@@ -76,7 +70,7 @@
     "react-redux": "^7.2.4",
     "react-resizable": "^3.0.4",
     "react-router-dom": "5.2.0",
-    "react-scripts": "4.0.3",
+    "react-scripts": "^5.0.1",
     "react-selecto": "^1.20.2",
     "react-slider": "1.1.4",
     "react-transition-group": "^4.4.5",
@@ -110,13 +104,13 @@
     "@types/redux-form": "^8.3.5",
     "@types/rgb-hex": "^3.0.0",
     "customize-cra": "1.0.0",
-    "eslint": "7.21.0",
-    "eslint-config-airbnb": "18.2.1",
+    "eslint": "^8.56.0",
+    "eslint-config-airbnb": "^19.0.4",
     "eslint-config-prettier": "^8.1.0",
     "eslint-import-resolver-alias": "1.1.2",
-    "eslint-plugin-import": "2.22.1",
+    "eslint-plugin-import": "^2.29.1",
     "eslint-plugin-prettier": "^3.3.1",
-    "eslint-plugin-react": "7.22.0",
+    "eslint-plugin-react": "^7.33.2",
     "file-loader": "^6.2.0",
     "prettier": "2.2.1",
     "react-app-rewired": "2.1.8"

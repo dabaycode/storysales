@@ -1,5 +1,6 @@
 import { CollabaratorRole } from '@features/collaborators';
 import { AppPlan, UserSubscriptionStatus } from '@features/user/types';
+import { AppSettings } from './AppState';
 
 export enum AppStatus {
   ACTIVE = 'active',
@@ -13,7 +14,7 @@ export interface App {
   groupView?: string;
   sdkToken?: string;
   iosAppId?: string;
-  settings?: any;
+  settings?: AppSettings;
   androidAppId?: string;
   settingAndroid?: any;
   settingIos?: any;

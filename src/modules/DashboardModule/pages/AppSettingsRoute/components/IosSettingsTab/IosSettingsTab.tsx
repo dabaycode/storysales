@@ -31,12 +31,12 @@ export const IosSettingsTab = () => {
   const handleSubmit = (event: any) => {
     event.preventDefault();
 
-    if (app) {
+    if (app.current) {
       dispatch(
         fetchUpdateApp({
-          id: app.current as string,
+          id: app.current.id,
           iosAppId: formData.id as string,
-          settingIos: { ...app.settingIos, instance: formData.instance }
+          settingIos: { ...app.current.settingIos, instance: formData.instance }
         })
       ).then((res) => {
         dispatch(
@@ -53,8 +53,8 @@ export const IosSettingsTab = () => {
 
   useEffect(() => {
     setFormData({
-      id: app.iosAppId as string,
-      instance: app.settingIos ? app.settingIos.instance : ''
+      id: app.current?.iosAppId ?? '',
+      instance: app.current?.settingIos ? app.current.settingIos.instance : ''
     });
   }, [app]);
 
@@ -62,7 +62,7 @@ export const IosSettingsTab = () => {
     <form onSubmit={handleSubmit}>
       <div className={s('formHeader')}>
         <div className={s('formHeaderContent')}>
-          <h1 className={s('formHeaderTitle')}>{app.title}</h1>
+          <h1 className={s('formHeaderTitle')}>{app.current?.title}</h1>
           <IconIos className={s('formHeaderTitleIcon')} />
         </div>
 
