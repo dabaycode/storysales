@@ -6,9 +6,7 @@ import { useTranslation } from 'react-i18next';
 import { useSelector } from 'react-redux';
 import { RootState } from '@store';
 import Skeleton from 'react-loading-skeleton';
-import './AppSideNav.scss';
 import { AppCollaborationFeatures, useGetAccessByCollaboratorRole } from '@features';
-import { useGetCurrentApp } from '@features/stories/hooks';
 import {
   Logo,
   IconDashboardAnalytics,
@@ -18,6 +16,7 @@ import {
   IconDashboardTemplates,
   IconDashboardCard
 } from '@components';
+import './AppSideNav.scss';
 
 const b = block('AppSideNav');
 
@@ -30,14 +29,12 @@ interface AppSideNavProps {
 export const AppSideNav: React.FC<AppSideNavProps> = (props) => {
   const { className, isLoading, onlyLogo } = props;
   const location = useLocation();
-  const currentAppId = useSelector((store: RootState) => store.appManager.current);
+  const currentAppId = useSelector((store: RootState) => store.appManager.current?.id);
 
   const module = location.pathname.split('/')[2];
   const tab = location.pathname.split('/')[3];
 
   const { t } = useTranslation();
-
-  const currentApp = useGetCurrentApp();
 
   const isAppSettingsAvailable = useGetAccessByCollaboratorRole({
     feature: AppCollaborationFeatures.CHANGE_APP_SETTINGS
@@ -54,7 +51,7 @@ export const AppSideNav: React.FC<AppSideNavProps> = (props) => {
       </Link>
 
       {!onlyLogo && (
-        <>
+        <div>
           {isLoading ? (
             <div className={b('loadContainer')}>
               <Skeleton
@@ -163,7 +160,7 @@ export const AppSideNav: React.FC<AppSideNavProps> = (props) => {
               )}
             </div>
           )}
-        </>
+        </div>
       )}
     </nav>
   );

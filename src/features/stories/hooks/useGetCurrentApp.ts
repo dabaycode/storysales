@@ -7,8 +7,12 @@ export const useGetCurrentApp = () => {
   const { appId } = useParams<{ appId: string }>();
 
   const app = useSelector((store: RootState) => store.appManager);
-  const currentAppId = appId ?? app.current;
-  const currentApp = app.appsList.find((app: App) => app.id === currentAppId);
+
+  if (app.current) {
+    return app.current;
+  }
+
+  const currentApp = app.appsList.find((app: App) => app.id === appId);
 
   return currentApp;
 };
