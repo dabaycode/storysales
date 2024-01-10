@@ -2,7 +2,8 @@ import React, { useState, useEffect } from 'react';
 import block from 'bem-cn';
 import { useSelector } from 'react-redux';
 import { useTranslation } from 'react-i18next';
-import { AppGroupStyle, fetchUpdateApp } from '@features';
+import { fetchUpdateApp } from '@features';
+import { AppGroupStyle } from '@features/appsManagerSlice/types/AppState';
 import { IconSaveFresh, FilterControlGroup } from '@components';
 import { FreshButton } from '@components/_fresh';
 import { RootState, useAppDispatch } from '../../../../../../store';
@@ -23,7 +24,12 @@ interface FormProps {
 const b = block('StyleTab');
 const s = block('GroupSettingsTab');
 
-const groupViewData = [AppGroupStyle.CIRCLE, AppGroupStyle.SQUARE, AppGroupStyle.BIG_SQUARE, AppGroupStyle.RECTANGLE];
+const groupViewData = [
+  AppGroupStyle.CIRCLE,
+  AppGroupStyle.SQUARE,
+  AppGroupStyle.BIG_SQUARE,
+  AppGroupStyle.RECTANGLE
+];
 
 export const StyleTab: React.FC = () => {
   const initialFormData = {

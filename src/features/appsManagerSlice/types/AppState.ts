@@ -2,6 +2,7 @@ import { WidgetContentType } from '@features/stories';
 import { GoogleFont } from '@features/stories/editorSettings/components/SettingsFontSelector/SettingsFontSelector';
 import { App } from './App';
 
+// eslint-disable-next-line no-shadow
 export enum AppGroupStyle {
   CIRCLE = 'circle',
   SQUARE = 'square',
@@ -12,16 +13,16 @@ export enum AppGroupStyle {
 export interface AppSettings {
   isShowMockup?: boolean;
   groupView?: {
-    ios: AppGroupStyle,
-    android: AppGroupStyle,
-    react: AppGroupStyle,
-    web: AppGroupStyle
+    ios: AppGroupStyle;
+    android: AppGroupStyle;
+    react: AppGroupStyle;
+    web: AppGroupStyle;
   };
   fonts: GoogleFont[];
   defaultWidgetsContent?: {
     [key: string]: Partial<WidgetContentType>;
   };
-};
+}
 
 export type LocaleType = {
   name: string;

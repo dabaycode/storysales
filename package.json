@@ -9,6 +9,12 @@
     "test": "react-app-rewired test",
     "eject": "react-scripts eject"
   },
+  "eslintConfig": {
+    "extends": [
+      "react-app",
+      "react-app/jest"
+    ]
+  },
   "browserslist": [
     ">0.2%",
     "not dead",
@@ -107,8 +113,10 @@
     "eslint": "^8.56.0",
     "eslint-config-airbnb": "^19.0.4",
     "eslint-config-prettier": "^8.1.0",
+    "eslint-config-react-app": "^7.0.1",
     "eslint-import-resolver-alias": "1.1.2",
     "eslint-plugin-import": "^2.29.1",
+    "eslint-plugin-jest": "^27.6.2",
     "eslint-plugin-prettier": "^3.3.1",
     "eslint-plugin-react": "^7.33.2",
     "file-loader": "^6.2.0",
