@@ -1,6 +1,6 @@
 import { WidgetContentType } from '@features/stories';
 import { GoogleFont } from '@features/stories/editorSettings/components/SettingsFontSelector/SettingsFontSelector';
-import { App } from './App';
+import { App, AppBase } from './App';
 
 // eslint-disable-next-line no-shadow
 export enum AppGroupStyle {
@@ -32,7 +32,7 @@ export type LocaleType = {
 
 export type SavingStatus = 'not_saved' | 'saving' | 'saved';
 export interface AppsState {
-  appsList: App[];
+  appsList: AppBase[];
   isFirstUsing?: boolean;
   currentLocale?: string;
   current: App | null;

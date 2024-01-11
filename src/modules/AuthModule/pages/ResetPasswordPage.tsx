@@ -38,25 +38,23 @@ export const ResetPasswordPage: React.FC = () => {
   return (
     <AuthLayout
       footer={
-        <>
-          <FooterLinks
-            links={[
-              {
-                title: t('auth.signIn'),
-                href: '/'
-              },
-              {
-                title: t('auth.signUp'),
-                href: '/signup'
-              },
-              {
-                title: t('auth.help'),
-                href: 'https://docs.storysdk.com/',
-                isExternal: true
-              }
-            ]}
-          />
-        </>
+        <FooterLinks
+          links={[
+            {
+              title: t('auth.signIn'),
+              href: '/'
+            },
+            {
+              title: t('auth.signUp'),
+              href: '/signup'
+            },
+            {
+              title: t('auth.help'),
+              href: 'https://docs.storysdk.com/',
+              isExternal: true
+            }
+          ]}
+        />
       }
       template="form"
       title={t('auth.resetPassword')}

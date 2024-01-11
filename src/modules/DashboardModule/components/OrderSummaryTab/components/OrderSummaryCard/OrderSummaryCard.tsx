@@ -1,7 +1,7 @@
 import React from 'react';
 import block from 'bem-cn';
 import { useTranslation } from 'react-i18next';
-import { App } from '@features';
+import { App, AppBase } from '@features';
 import './OrderSummaryCard.scss';
 import { useAppDispatch } from '@store';
 import { productsSlice } from '@features/products/productsSlice';
@@ -12,7 +12,7 @@ import { AppSubscriptionCard } from './components';
 const b = block('OrderSummaryCard');
 
 interface OrderSummaryCardProps {
-  apps: App[];
+  apps: AppBase[];
 }
 
 export const OrderSummaryCard: React.FC<OrderSummaryCardProps> = ({ apps }) => {
@@ -36,9 +36,9 @@ export const OrderSummaryCard: React.FC<OrderSummaryCardProps> = ({ apps }) => {
         <div className={b('pricing')}>
           <p className={b('title')}>{t('dashboard.billing.pricing')}</p>
           <div className={b('pricingApps')}>
-            {apps.map((app: App) => (
+            {/* {apps.map((app: AppBase) => (
               <AppSubscriptionCard app={app} key={app.id} />
-            ))}
+            ))} */}
           </div>
         </div>
       )}

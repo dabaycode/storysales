@@ -35,9 +35,7 @@ export const LocalizationTab = () => {
   const handleAddLocale = (locale: LocaleType) => {
     if (!app.current) return;
 
-    dispatch(
-      appsManagerSlice.actions.addAppLocalization({ id: app.current.id, language: locale })
-    );
+    dispatch(appsManagerSlice.actions.addAppLocalization(locale));
   };
   const handleMakeDefaultLocale = (localeShortName: string) => {
     dispatch(appsManagerSlice.actions.setDefaultLanguage(localeShortName));

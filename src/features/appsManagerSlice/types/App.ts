@@ -7,10 +7,14 @@ export enum AppStatus {
   INACTIVE = 'inactive'
 }
 
-export interface App {
+export interface AppBase {
   id: string;
+  title: string;
+  ownerId: string;
+}
+
+export interface App extends AppBase {
   appLocalization?: any;
-  title?: string;
   groupView?: string;
   sdkToken?: string;
   iosAppId?: string;
@@ -20,7 +24,6 @@ export interface App {
   settingIos?: any;
   share?: boolean;
   status: AppStatus;
-  ownerId: string;
   userSubscriptionStatus: UserSubscriptionStatus;
   plan: AppPlan;
   priceId: string;

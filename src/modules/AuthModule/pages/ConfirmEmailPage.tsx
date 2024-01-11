@@ -1,5 +1,4 @@
 import React, { useEffect, useState } from 'react';
-// eslint-disable-next-line import/named
 import { useHistory } from 'react-router-dom';
 import { useSelector } from 'react-redux';
 import { MessageTypes, informSlice } from '@features';
@@ -48,21 +47,19 @@ export const ConfirmEmailPage: React.FC = () => {
   return (
     <AuthLayout
       footer={
-        <>
-          <FooterLinks
-            links={[
-              {
-                title: t('auth.signIn'),
-                href: '/'
-              },
-              {
-                title: t('auth.help'),
-                href: 'https://docs.storysdk.com/',
-                isExternal: true
-              }
-            ]}
-          />
-        </>
+        <FooterLinks
+          links={[
+            {
+              title: t('auth.signIn'),
+              href: '/'
+            },
+            {
+              title: t('auth.help'),
+              href: 'https://docs.storysdk.com/',
+              isExternal: true
+            }
+          ]}
+        />
       }
       template="form"
       title={t('auth.congratulations')}

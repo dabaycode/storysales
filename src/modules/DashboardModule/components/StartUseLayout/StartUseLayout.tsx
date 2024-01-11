@@ -73,19 +73,17 @@ export const StartUseLayout: React.FC = () => {
       />
 
       <section className={b('content')}>
-        <>
-          {step === StartStep.APP && <AddAppPage />}
-          {step === StartStep.GROUP && appsState.current && (
-            <AddGroupPage currentAppId={appsState.current.id} onGroupCreated={handleGroupCreated} />
-          )}
-          {step === StartStep.STORIES && currentGroup && (
-            <ChooseTemplatePage
-              currentGroup={currentGroup}
-              templateId={currentTemplateId}
-              onSelectTemplate={handleSelectTemplate}
-            />
-          )}
-        </>
+        {step === StartStep.APP && <AddAppPage />}
+        {step === StartStep.GROUP && appsState.current && (
+          <AddGroupPage currentAppId={appsState.current.id} onGroupCreated={handleGroupCreated} />
+        )}
+        {step === StartStep.STORIES && currentGroup && (
+          <ChooseTemplatePage
+            currentGroup={currentGroup}
+            templateId={currentTemplateId}
+            onSelectTemplate={handleSelectTemplate}
+          />
+        )}
       </section>
     </div>
   );

@@ -34,7 +34,7 @@ export const AppAnalyticsStoriesRoute: React.FC = () => {
   useRedirectByAccess({
     feature: AppFeatures.EXTENDED_ANALITICS,
     redirectLink: `/dashboard/${appId}/analytics`,
-    app: currentApp
+    app: currentApp ?? undefined
   });
 
   useEffect(() => {

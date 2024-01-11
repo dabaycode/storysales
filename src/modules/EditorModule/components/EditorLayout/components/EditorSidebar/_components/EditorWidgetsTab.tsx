@@ -41,7 +41,7 @@ export const EditorWidgetsTab: React.FC = () => {
 
   return (
     <WidgetList>
-      {!isWidgetsAvailable && <NoWidgetsAccessMessage isAppOwner={isAppOwner} />}
+      {!isWidgetsAvailable && <NoWidgetsAccessMessage isAppOwner={isAppOwner ?? false} />}
       <WidgetItem
         isDisabled={!isWidgetsAvailable}
         onClick={createObjectWithPosition({

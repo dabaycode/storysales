@@ -21,7 +21,7 @@ export const AppBillingRoute: React.FC = () => {
 
   useRedirectByAccessCollaborator({
     feature: AppCollaborationFeatures.BILLING_APP,
-    app: currentApp
+    app: currentApp ?? undefined
   });
 
   const tabsItems: TabType[] = [

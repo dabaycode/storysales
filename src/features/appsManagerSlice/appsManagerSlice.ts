@@ -1,7 +1,9 @@
+// eslint-disable-next-line import/named
 import { createAsyncThunk, createSlice, PayloadAction } from '@reduxjs/toolkit';
 import { API } from '@services';
 import { groupsSlice, informSlice, MessageTypes } from '@features';
 import { AppPlan } from '@features/user/types';
+import { RootState } from '@store';
 import { asyncForEach } from '@utils';
 import i18n from '../../i18n/i18n';
 import {
@@ -11,7 +13,8 @@ import {
   LocaleType,
   AppSettings,
   SavingStatus,
-  AppStatus
+  AppStatus,
+  AppBase
 } from './types';
 
 const initialState: AppsState = {
@@ -20,19 +23,7 @@ const initialState: AppsState = {
   isFirstUsing: false,
   savingStatus: 'saved',
   current: null,
-  // appLocalization: null,
   currentLocale: undefined,
-  // settings: {
-  //   groupView: {
-  //     ios: 'circle',
-  //     android: 'circle',
-  //     react: 'circle',
-  //     web: 'circle'
-  //   },
-  //   fonts: [],
-  //   defaultWidgetsContent: {},
-  //   isShowMockup: false
-  // },
   locales: []
 };
 
@@ -48,29 +39,20 @@ export const appsManagerSlice = createSlice({
     initLocales: (state, action: PayloadAction<AppsState['locales']>) => {
       state.locales = action.payload;
     },
-    addAppLocalization: (state, action: PayloadAction<{ id: string; language: LocaleType }>) => {
+    addAppLocalization: (state, action: PayloadAction<LocaleType>) => {
       if (!state.current) {
         return;
       }
 
       if (
         !state.current.appLocalization.languages.find(
-          (item: LocaleType) => item.shortName === action.payload.language.shortName
+          (item: LocaleType) => item.shortName === action.payload.shortName
         )
       ) {
         state.current.appLocalization.languages = [
           ...state.current.appLocalization.languages,
-          action.payload.language
+          action.payload
         ];
-
-        const app = state.appsList.find((item: any) => item.id === action.payload.id);
-
-        if (app) {
-          app.appLocalization.languages = [
-            ...app.appLocalization.languages,
-            action.payload.language
-          ];
-        }
       }
     },
     removeAppLocalization: (state, action: PayloadAction<string>) => {
@@ -121,18 +103,18 @@ export const appsManagerSlice = createSlice({
     selectApp: (state, action: PayloadAction<App>) => {
       state.current = action.payload;
 
-      // state.title = action.payload.title as string;
-      // state.sdkToken = action.payload.sdkToken as string;
-      // state.settings = action.payload.settings;
-      // state.share = action.payload.share;
-      // state.appLocalization = action.payload.appLocalization;
-
       if (action.payload.appLocalization) {
         state.currentLocale = action.payload.appLocalization.default;
       }
     },
     createApp: (state, action: PayloadAction<App>) => {
-      state.appsList = state.appsList.concat([action.payload]);
+      state.appsList = state.appsList.concat([
+        {
+          id: action.payload.id,
+          title: action.payload.title,
+          ownerId: action.payload.ownerId
+        }
+      ]);
     },
     updateApp: (state, action: PayloadAction<App>) => {
       state.appsList = state.appsList.map((app) =>
@@ -275,52 +257,93 @@ export const fetchGetLocales = createAsyncThunk(
   }
 );
 
+export const fetchGetApp = createAsyncThunk(
+  'appsManager/fetchGetApp',
+  async (params: { appId: string }, { dispatch, getState }) => {
+    const { data } = await API.apps.get(params);
+    const state = getState() as RootState;
+
+    if (data.data && !data.error) {
+      const appLocalization = {
+        ...data.data.localization,
+        languages: data.data.localization.languages.map((langItem: string) =>
+          state.appManager.locales?.find((locale: any) => locale.shortName === langItem)
+        )
+      };
+
+      dispatch(
+        appsManagerSlice.actions.selectApp({
+          id: data.data.id,
+          title: data.data.title,
+          sdkToken: data.data.sdk_token,
+          iosAppId: data.data.ios_app_id,
+          androidAppId: data.data.android_app_id,
+          settingAndroid: data.data.setting_android,
+          settingIos: data.data.setting_ios,
+          settings: data.data.settings,
+          share: data.data.share,
+          appLocalization,
+          ownerId: data.data.user_id,
+          status: data.data.status,
+          userSubscriptionStatus: data.data.user_subscription_status,
+          plan: data.data.plan || AppPlan.FREE,
+          priceId: data.data.price_id,
+          collaboratorRole: data.data.collaboration_role
+        })
+      );
+    }
+  }
+);
+
 export const fetchGetApps = createAsyncThunk(
   'appsManager/fetchGetApps',
   async (params, { dispatch, getState }) => {
     dispatch(appsManagerSlice.actions.setStatus('pending'));
     const { data } = await API.apps.getList();
-    const state = getState();
+    // const state = getState() as RootState;
     if (data.data && !data.error) {
-      const apps: App[] = [];
+      const apps: AppBase[] = data.data.map((app: any) => ({
+        id: app.id,
+        title: app.title,
+        ownerId: app.user_id
+      }));
 
-      await asyncForEach(data.data, async (app: any) => {
-        const { data: appData } = await API.apps.get({ appId: app.id });
+      // await asyncForEach(data.data, async (app: any) => {
+      //   const { data: appData } = await API.apps.get({ appId: app.id });
 
-        if (appData.data && !appData.error) {
-          const appLocalization = {
-            ...appData.data.localization,
-            languages: appData.data.localization.languages.map((langItem: string) =>
-              // @ts-ignore
-              state.appManager.locales.find((locale: any) => locale.shortName === langItem)
-            )
-          };
+      //   if (appData.data && !appData.error) {
+      //     const appLocalization = {
+      //       ...appData.data.localization,
+      //       languages: appData.data.localization.languages.map((langItem: string) =>
+      //         state.appManager.locales?.find((locale: any) => locale.shortName === langItem)
+      //       )
+      //     };
 
-          apps.push({
-            id: appData.data.id,
-            title: appData.data.title,
-            sdkToken: appData.data.sdk_token,
-            iosAppId: appData.data.ios_app_id,
-            androidAppId: appData.data.android_app_id,
-            settingAndroid: appData.data.setting_android,
-            settingIos: appData.data.setting_ios,
-            settings: appData.data.settings,
-            share: appData.data.share,
-            appLocalization,
-            ownerId: appData.data.user_id,
-            status: appData.data.status,
-            userSubscriptionStatus: appData.data.user_subscription_status,
-            plan: appData.data.plan || AppPlan.FREE,
-            priceId: appData.data.price_id,
-            collaboratorRole: appData.data.collaboration_role
-          });
-        }
-      });
+      //     apps.push({
+      //       id: appData.data.id,
+      //       title: appData.data.title,
+      //       sdkToken: appData.data.sdk_token,
+      //       iosAppId: appData.data.ios_app_id,
+      //       androidAppId: appData.data.android_app_id,
+      //       settingAndroid: appData.data.setting_android,
+      //       settingIos: appData.data.setting_ios,
+      //       settings: appData.data.settings,
+      //       share: appData.data.share,
+      //       appLocalization,
+      //       ownerId: appData.data.user_id,
+      //       status: appData.data.status,
+      //       userSubscriptionStatus: appData.data.user_subscription_status,
+      //       plan: appData.data.plan || AppPlan.FREE,
+      //       priceId: appData.data.price_id,
+      //       collaboratorRole: appData.data.collaboration_role
+      //     });
+      //   }
+      // });
 
       dispatch(appsManagerSlice.actions.initApps(apps));
 
       if (apps.length) {
-        dispatch(appsManagerSlice.actions.selectApp(apps[0]));
+        // dispatch(fetchGetApp({ appId: apps[0].id }));
 
         return apps[0].id;
       }

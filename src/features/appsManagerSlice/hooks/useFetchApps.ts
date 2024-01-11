@@ -13,6 +13,8 @@ export const useFetchApps = (redirectToDashboard?: boolean) => {
     if (appsState.status === 'idle') {
       dispatch(fetchGetLocales()).then(() => {
         dispatch(fetchGetApps()).then((app) => {
+          console.log('app', app);
+
           if (app.payload && redirectToDashboard) {
             history.push(`/dashboard/${app.payload}/stories`);
           }

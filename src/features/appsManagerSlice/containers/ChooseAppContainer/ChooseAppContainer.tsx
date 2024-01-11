@@ -28,31 +28,16 @@ export const ChooseAppContainer: React.FC = () => {
   const handleCloseAppModal = () => toggleModal(false);
 
   const handleSelect = (params: any) => {
-    const currentApp = state.appsList.find((app) => app.id === params.value.id);
+    if (params.value.id) {
+      // dispatch(
+      //   appsManagerSlice.actions.selectApp({
+      //     id: params.value.id,
+      //     title: params.value.label,
+      //     ownerId: currentApp.ownerId
+      //   })
+      // );
 
-    if (currentApp) {
-      dispatch(
-        appsManagerSlice.actions.selectApp({
-          id: params.value.id as string,
-          title: params.value.label as string,
-          sdkToken: currentApp?.sdkToken as string,
-          iosAppId: currentApp?.iosAppId as string,
-          androidAppId: currentApp?.androidAppId as string,
-          settings: currentApp?.settings,
-          settingAndroid: currentApp?.settingAndroid,
-          settingIos: currentApp?.settingIos,
-          share: currentApp?.share,
-          appLocalization: currentApp?.appLocalization,
-          status: currentApp?.status,
-          ownerId: currentApp?.ownerId,
-          collaboratorRole: currentApp?.collaboratorRole,
-          plan: currentApp?.plan,
-          priceId: currentApp?.priceId,
-          userSubscriptionStatus: currentApp?.userSubscriptionStatus
-        })
-      );
-
-      history.push(`/dashboard/${currentApp.id}/stories`);
+      history.push(`/dashboard/${params.value.id}/stories`);
     }
   };
 
@@ -75,9 +60,8 @@ export const ChooseAppContainer: React.FC = () => {
                     label: app.title as string
                   }))}
                   selected={{
-                    id: state.current?.id || 'unknown',
-                    label:
-                      state.appsList.find((app) => app.id === state.current?.id)?.title || 'unknown'
+                    id: state.current?.id || '',
+                    label: state.current?.title || 'unknown'
                   }}
                   withArrow
                   onChange={handleSelect}
