@@ -12,7 +12,8 @@
   "eslintConfig": {
     "extends": [
       "react-app",
-      "react-app/jest"
+      "react-app/jest",
+      "plugin:jsx-a11y/recommended"
     ]
   },
   "browserslist": [
@@ -117,6 +118,7 @@
     "eslint-import-resolver-alias": "1.1.2",
     "eslint-plugin-import": "^2.29.1",
     "eslint-plugin-jest": "^27.6.2",
+    "eslint-plugin-jsx-a11y": "^6.8.0",
     "eslint-plugin-prettier": "^3.3.1",
     "eslint-plugin-react": "^7.33.2",
     "file-loader": "^6.2.0",

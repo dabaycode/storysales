@@ -1,15 +1,15 @@
 import { fetchGetApp } from '@features';
-import { useAppDispatch } from '@store';
+import { RootState, useAppDispatch } from '@store';
 import { useEffect } from 'react';
-import { useHistory } from 'react-router-dom';
+import { useSelector } from 'react-redux';
 
 export const useSelectApp = (appId?: string) => {
+  const appsState = useSelector((store: RootState) => store.appManager);
   const dispatch = useAppDispatch();
-  const history = useHistory();
 
   useEffect(() => {
-    if (appId) {
+    if (appId && (!appsState.current || appsState.current.id !== appId)) {
       dispatch(fetchGetApp({ appId }));
     }
-  }, [dispatch, appId, history]);
+  }, [dispatch, appId]);
 };

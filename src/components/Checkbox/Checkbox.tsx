@@ -15,7 +15,6 @@ export const Checkbox: React.FunctionComponent<Props> = (props) => {
   const { label, name, value, onChange } = props;
 
   return (
-    // eslint-disable-next-line jsx-a11y/label-has-associated-control
     <label className={b()}>
       <input
         checked={value}

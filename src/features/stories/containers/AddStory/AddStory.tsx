@@ -93,36 +93,34 @@ const AddStory: React.FC<AddStoryProps> = ({ isEditorMode, type }) => {
   };
 
   return (
-    <>
-      <button
-        className={b({ editorVariant: isEditorMode })}
-        onClick={() =>
-          onActionClickCollaborator(
-            type === GroupsType.ONBOARDING
-              ? AppCollaborationFeatures.CREATE_ONBOARDING
-              : AppCollaborationFeatures.CREATE_STORIES,
-            () => {
-              onActionClick(
-                type === GroupsType.ONBOARDING
-                  ? AppFeatures.CREATE_ONBOARDING
-                  : AppFeatures.CREATE_STORIES,
-                handleCreateStory
-              );
-            }
-          )
-        }
-      >
-        <div className={b('circle')}>
-          {isEditorMode ? (
-            <Icon className={b('plus-icon').toString()} name="add" variant="editor" />
-          ) : (
-            <Icon className={b('plus-icon').toString()} name="add-large" variant="editor" />
-          )}
-        </div>
+    <button
+      className={b({ editorVariant: isEditorMode })}
+      onClick={() =>
+        onActionClickCollaborator(
+          type === GroupsType.ONBOARDING
+            ? AppCollaborationFeatures.CREATE_ONBOARDING
+            : AppCollaborationFeatures.CREATE_STORIES,
+          () => {
+            onActionClick(
+              type === GroupsType.ONBOARDING
+                ? AppFeatures.CREATE_ONBOARDING
+                : AppFeatures.CREATE_STORIES,
+              handleCreateStory
+            );
+          }
+        )
+      }
+    >
+      <div className={b('circle')}>
+        {isEditorMode ? (
+          <Icon className={b('plus-icon').toString()} name="add" variant="editor" />
+        ) : (
+          <Icon className={b('plus-icon').toString()} name="add-large" variant="editor" />
+        )}
+      </div>
 
-        <p className={b('text')}>{t('dashboard.stories.add')}</p>
-      </button>
-    </>
+      <p className={b('text')}>{t('dashboard.stories.add')}</p>
+    </button>
   );
 };
 

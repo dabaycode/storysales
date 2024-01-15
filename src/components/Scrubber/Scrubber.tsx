@@ -119,7 +119,6 @@ export class Scrubber extends React.Component<Props, State> {
 
   render() {
     return (
-      // eslint-disable-next-line jsx-a11y/no-static-element-interactions
       <span
         style={{ cursor: this.props.disabled ? 'auto' : 'ew-resize' }}
         onMouseDown={this.handleMouseDown}

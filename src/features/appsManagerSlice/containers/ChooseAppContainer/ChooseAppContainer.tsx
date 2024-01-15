@@ -8,15 +8,13 @@ import { useTranslation } from 'react-i18next';
 import { CreateAppModal } from '@features';
 import { Select } from '@custom';
 import { IconAddPlus } from '@components';
-import { RootState, useAppDispatch } from '../../../../store';
-import { appsManagerSlice } from '../../index';
+import { RootState } from '../../../../store';
 
 const b = block('ChooseAppContainer');
 
 export const ChooseAppContainer: React.FC = () => {
   const history = useHistory();
   const state = useSelector((store: RootState) => store.appManager);
-  const dispatch = useAppDispatch();
 
   const { t } = useTranslation();
 
@@ -29,14 +27,6 @@ export const ChooseAppContainer: React.FC = () => {
 
   const handleSelect = (params: any) => {
     if (params.value.id) {
-      // dispatch(
-      //   appsManagerSlice.actions.selectApp({
-      //     id: params.value.id,
-      //     title: params.value.label,
-      //     ownerId: currentApp.ownerId
-      //   })
-      // );
-
       history.push(`/dashboard/${params.value.id}/stories`);
     }
   };

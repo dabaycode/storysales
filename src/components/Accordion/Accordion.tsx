@@ -27,10 +27,9 @@ export const Accordion: React.FunctionComponent<Props> = (props) => {
 
   return (
     <div className={b()}>
-      {/* eslint-disable-next-line jsx-a11y/click-events-have-key-events,jsx-a11y/no-static-element-interactions */}
       <div
         className={b('header', { noClickable: toggleSwitch })}
-        onClick={toggleSwitch ? () => {} : handleToggle}
+        onClick={toggleSwitch ? () => { } : handleToggle}
       >
         <div className={b('titleColumn')}>
           {icon && (

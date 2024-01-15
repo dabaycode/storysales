@@ -1,6 +1,7 @@
 import { createAsyncThunk, createSlice, PayloadAction } from '@reduxjs/toolkit';
 import { API } from '@services';
 import { informSlice, MessageTypes } from '@features/inform';
+import { RootState } from '@store';
 import i18n from '../../i18n/i18n';
 import { CollabaratorRole, CollabaratorStatus } from './types';
 
@@ -85,7 +86,7 @@ export const fetchCreateCollaborator = createAsyncThunk(
     params: { appId: string; email: string; role: CollabaratorRole },
     { dispatch, getState }
   ) => {
-    const state = getState() as any;
+    const state = getState() as RootState;
 
     const isExist = state.collaborators.list.find(
       (collaborator: Collabarator) => collaborator.email === params.email

@@ -1,5 +1,4 @@
 import React from 'react';
-// eslint-disable-next-line import/named
 import { FormSubmitHandler } from 'redux-form';
 import { useHistory } from 'react-router-dom';
 import { NewPasswordForm } from '@forms';

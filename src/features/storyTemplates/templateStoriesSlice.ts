@@ -790,7 +790,7 @@ export const fetchGetTemplateStories = createAsyncThunk(
   async (params: { templateId: string }, { dispatch, getState }) => {
     dispatch(templateStoriesSlice.actions.setLoadingStatus('pending'));
 
-    const state = getState() as any;
+    const state = getState() as RootState;
     const currentLocale = state.appManager.currentLocale;
 
     const stories = await API.templateStories.getList(params);
@@ -1061,8 +1061,8 @@ export const fetchCreateTemplateStory = createAsyncThunk(
   ) => {
     dispatch(templateStoriesSlice.actions.setCreatingStatus('creating'));
 
-    const state = getState() as any;
-    const appLangs = state.appManager.appLocalization.languages;
+    const state = getState() as RootState;
+    const appLangs = state.appManager.current?.appLocalization.languages;
     const currentLocale = state.appManager.currentLocale;
 
     const { data, error } = await (
@@ -1156,7 +1156,7 @@ export const fetchRemoveTemplateLayersGroup = createAsyncThunk(
     },
     { dispatch, getState }
   ) => {
-    const state = getState() as any;
+    const state = getState() as RootState;
     const layers = Object.values(
       state.templateStories.stories[params.layersGroupId].layers
     ) as Story[];
@@ -1454,9 +1454,11 @@ export const fetchSaveTemplateStories = createAsyncThunk(
     },
     { dispatch, getState }
   ) => {
-    const state = getState() as any;
+    const state = getState() as RootState;
     const currentLocale = state.appManager.currentLocale;
-    const locales = state.appManager.appLocalization.languages.map((lang: any) => lang.shortName);
+    const locales = state.appManager.current?.appLocalization.languages.map(
+      (lang: any) => lang.shortName
+    );
 
     await Promise.all(
       params.stories.map((story) =>
@@ -1489,9 +1491,11 @@ export const fetchSaveTemplateStory = createAsyncThunk(
   ) => {
     dispatch(templateStoriesSlice.actions.deleteChangedObjectsByStoryId(params.story.id));
 
-    const state = getState() as any;
+    const state = getState() as RootState;
     const currentLocale = state.appManager.currentLocale;
-    const locales = state.appManager.appLocalization.languages.map((lang: any) => lang.shortName);
+    const locales = state.appManager.current?.appLocalization.languages.map(
+      (lang: any) => lang.shortName
+    );
 
     await API.templateStories.update({ ...params, currentLocale, locales });
   }

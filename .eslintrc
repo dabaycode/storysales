@@ -8,7 +8,8 @@
     "@typescript-eslint",
     "import",
     "react-hooks",
-    "prettier"
+    "prettier",
+    "jsx-a11y"
   ],
   "parserOptions": {
     "ecmaVersion": 2021, // Allows for the parsing of modern ECMAScript features
@@ -36,6 +37,7 @@
       "never"
     ],
     "no-shadow": "warn",
+    "import/named": "warn",
     "import/no-unresolved": "off",
     "import/no-extraneous-dependencies": [
       "error",
@@ -105,6 +107,8 @@
     "jsx-a11y/label-has-for": "off",
     "jsx-a11y/no-static-element-interactions": "off",
     "jsx-a11y/click-events-have-key-events": "off",
+    "jsx-a11y/control-has-associated-label": "off",
+    "jsx-a11y/label-has-associated-control": "off",
     "jsx-quotes": [
       "error",
       "prefer-double"

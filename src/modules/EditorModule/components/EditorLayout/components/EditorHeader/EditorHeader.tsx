@@ -117,96 +117,92 @@ export const EditorHeader: React.FC = memo(() => {
   };
 
   return (
-    <>
-      <div className={b()}>
-        <div className={b('column', { left: true })}>
-          <HeaderButton
-            color="transparent"
-            icon="back-fresh"
-            iconVariant="editor"
-            onClick={handleGoBack}
-          >
-            {t('editor.header.back')}
-          </HeaderButton>
-          <LocaleSelector />
-        </div>
-        <div className={b('column')}>
-          <GroupSelector currentId={currentId} groups={groupList} onChange={handleSelectGroup} />
-        </div>
-        <div className={b('column', { right: true })}>
-          <>
-            {isPublished && type !== GroupsType.TEMPLATE && (
-              <button className={b('shareBtn')} onClick={openShareModal}>
-                <IconShare className={b('shareBtnIcon').toString()} />
-              </button>
-            )}
-
-            {Object.values(stories).length > 0 && currentGroup && (
-              <>
-                <CustomGroupControl
-                  group={{
-                    id: currentGroup?.id,
-                    imageUrl: currentGroup?.image,
-                    title: currentGroup?.title,
-                    type: currentGroup.type,
-                    settings: currentGroup.settings,
-                    // @ts-ignore
-                    stories: getStoriesFlattenedArr(stories)
-                      .filter((item) => currentLocale && !item.storyData[currentLocale].is_hidden)
-                      .sort((storyA, storyB) => (storyA.position < storyB.position ? -1 : 1))
-                      .map((item) => ({
-                        ...item,
-                        storyData: item.widgets.map((widgetItem) => {
-                          let positionByResolutions =
-                            widgetItem.positionByResolutions[`${STORY_WIDTH}x${STORY_HEIGHT}`];
-
-                          if (
-                            widgetItem.positionByResolutions[
-                            `${currentSizePreset.width}x${currentSizePreset.height}`
-                            ]
-                          ) {
-                            positionByResolutions =
-                              widgetItem.positionByResolutions[
-                              `${currentSizePreset.width}x${currentSizePreset.height}`
-                              ];
-                          }
-
-                          return {
-                            ...widgetItem,
-                            position: positionByResolutions
-                          };
-                        }),
-                        positionIndex: item.position
-                      }))
-                  }}
-                  handleCloseModal={handleClosePreviewModal}
-                  handleNextGroup={() => undefined}
-                  handlePrevGroup={() => undefined}
-                  isCacheDisabled
-                  isEditorMode
-                  isFirstGroup
-                  isForceCloseAvailable
-                  isLastGroup
-                  isShowMockup={isShowMockup}
-                  isShowing={isPreviewOpen}
-                  isStatusBarActive
-                  startStoryId={selectedStoryId ?? undefined}
-                  storyHeight={currentSizePreset.height}
-                  storyWidth={currentSizePreset.width}
-                >
-                  <HeaderButton color="primary" icon="play" onClick={() => setIsPreviewOpen(true)}>
-                    {t('editor.header.preview')}
-                  </HeaderButton>
-                </CustomGroupControl>
-                <PreviewSettings
-                  isShowMockup={isShowMockup}
-                  onToggleMockup={(isShow) => setIsShowMockup(isShow)}
-                />
-              </>
-            )}
-          </>
-        </div>
+    <div className={b()}>
+      <div className={b('column', { left: true })}>
+        <HeaderButton
+          color="transparent"
+          icon="back-fresh"
+          iconVariant="editor"
+          onClick={handleGoBack}
+        >
+          {t('editor.header.back')}
+        </HeaderButton>
+        <LocaleSelector />\
       </div>
-    </>
+      <div className={b('column')}>
+        <GroupSelector currentId={currentId} groups={groupList} onChange={handleSelectGroup} />
+      </div>
+      <div className={b('column', { right: true })}>
+        {isPublished && type !== GroupsType.TEMPLATE && (
+          <button className={b('shareBtn')} onClick={openShareModal}>
+            <IconShare className={b('shareBtnIcon').toString()} />
+          </button>
+        )}
+
+        {Object.values(stories).length > 0 && currentGroup && (
+          <>
+            <CustomGroupControl
+              group={{
+                id: currentGroup?.id,
+                imageUrl: currentGroup?.image,
+                title: currentGroup?.title,
+                type: currentGroup.type,
+                settings: currentGroup.settings,
+                // @ts-ignore
+                stories: getStoriesFlattenedArr(stories)
+                  .filter((item) => currentLocale && !item.storyData[currentLocale].is_hidden)
+                  .sort((storyA, storyB) => (storyA.position < storyB.position ? -1 : 1))
+                  .map((item) => ({
+                    ...item,
+                    storyData: item.widgets.map((widgetItem) => {
+                      let positionByResolutions =
+                        widgetItem.positionByResolutions[`${STORY_WIDTH}x${STORY_HEIGHT}`];
+
+                      if (
+                        widgetItem.positionByResolutions[
+                        `${currentSizePreset.width}x${currentSizePreset.height}`
+                        ]
+                      ) {
+                        positionByResolutions =
+                          widgetItem.positionByResolutions[
+                          `${currentSizePreset.width}x${currentSizePreset.height}`
+                          ];
+                      }
+
+                      return {
+                        ...widgetItem,
+                        position: positionByResolutions
+                      };
+                    }),
+                    positionIndex: item.position
+                  }))
+              }}
+              handleCloseModal={handleClosePreviewModal}
+              handleNextGroup={() => undefined}
+              handlePrevGroup={() => undefined}
+              isCacheDisabled
+              isEditorMode
+              isFirstGroup
+              isForceCloseAvailable
+              isLastGroup
+              isShowMockup={isShowMockup}
+              isShowing={isPreviewOpen}
+              isStatusBarActive
+              startStoryId={selectedStoryId ?? undefined}
+              storyHeight={currentSizePreset.height}
+              storyWidth={currentSizePreset.width}
+            >
+              <HeaderButton color="primary" icon="play" onClick={() => setIsPreviewOpen(true)}>
+                {t('editor.header.preview')}
+              </HeaderButton>
+            </CustomGroupControl>
+            <PreviewSettings
+              isShowMockup={isShowMockup}
+              onToggleMockup={(isShow) => setIsShowMockup(isShow)}
+            />
+          </>
+        )}
+      </div>
+    </div>
   );
 });

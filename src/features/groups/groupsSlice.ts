@@ -1,6 +1,7 @@
 import { createAsyncThunk, createSlice, PayloadAction } from '@reduxjs/toolkit';
 import { API } from '@services';
 import { GroupsType, informSlice, MessageTypes, StoriesGroup } from '@features';
+import { RootState } from '@store';
 import i18n from '../../i18n/i18n';
 
 interface State {
@@ -66,7 +67,7 @@ export const fetchCreateGroup = createAsyncThunk(
     params: { name: string; image: Blob | null; appId: string; startTime: string },
     { dispatch, getState }
   ) => {
-    const state = getState() as any;
+    const state = getState() as RootState;
     const languages = state.appManager.locales;
     const currentLocale = state.appManager.currentLocale;
 
@@ -89,12 +90,12 @@ export const fetchCreateGroup = createAsyncThunk(
       fileId,
       name: params.name,
       startTime: params.startTime,
-      languages: languages.map((item: any) => item.shortName)
+      languages: languages?.map((item: any) => item.shortName)
     });
 
     if (data.data && !data.error) {
       const shareData = {
-        appToken: state.appManager.sdkToken,
+        appToken: state.appManager.current?.sdkToken,
         groupId: data.data.id
       };
 
@@ -171,18 +172,18 @@ export const fetchDeleteGroup = createAsyncThunk(
 export const fetchChangeGroupPublishStatus = createAsyncThunk(
   'groups/fetchChangeGroupPublishStatus',
   async (params: { groupId: string; appId: string; active: boolean }, { dispatch, getState }) => {
-    const state = getState() as any;
+    const state = getState() as RootState;
     const currentLocale = state.appManager.currentLocale;
     const currentGroup = state.groups.groups.find(
       (item: StoriesGroup) => item.id === params.groupId
     );
 
     if (currentGroup) {
-      const reqParams = { ...currentGroup, active: params.active };
+      const reqParams = { ...currentGroup, active: params.active } as any;
 
       reqParams.type = GroupsType.GROUP;
-      reqParams.title = currentGroup.groupData.title;
-      reqParams.image = currentGroup.groupData.image;
+      reqParams.title = currentGroup.groupData?.title;
+      reqParams.image = currentGroup.groupData?.image;
       reqParams.groupId = currentGroup.id;
       reqParams.startTime = currentGroup.startDate;
       reqParams.endTime = currentGroup.endDate;
@@ -222,7 +223,7 @@ export const fetchChangeGroupPublishStatus = createAsyncThunk(
 export const fetchUpdateGroup = createAsyncThunk(
   'groups/fetchUpdateGroup',
   async (params: any, { dispatch, getState }) => {
-    const state = getState() as any;
+    const state = getState() as RootState;
     const currentLocale = state.appManager.currentLocale;
     const currentGroup = state.groups.groups.find(
       (item: StoriesGroup) => item.id === params.groupId
@@ -241,13 +242,13 @@ export const fetchUpdateGroup = createAsyncThunk(
       const reqParams = { ...currentGroup, ...params };
       let image = null;
 
-      reqParams.title = { ...currentGroup.groupData.title, [currentLocale]: params.title };
+      reqParams.title = { ...currentGroup.groupData?.title, [currentLocale]: params.title };
 
       if (storageData && storageData.data) {
         image = storageData.data.data.file_url;
-        reqParams.image = { ...currentGroup.groupData.image, [currentLocale]: image };
+        reqParams.image = { ...currentGroup.groupData?.image, [currentLocale]: image };
       } else {
-        reqParams.image = currentGroup.groupData.image;
+        reqParams.image = currentGroup.groupData?.image;
       }
 
       reqParams.type = GroupsType.GROUP;
@@ -296,7 +297,7 @@ export const fetchGroups = createAsyncThunk(
   async (params: { appId: string }, { dispatch, getState }) => {
     dispatch(groupsSlice.actions.setStatus('pending'));
 
-    const state = getState() as any;
+    const state = getState() as RootState;
     const currentLocale = state.appManager.currentLocale;
 
     const { data } = await API.groups.getList(params);

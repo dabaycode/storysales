@@ -771,7 +771,7 @@ export const fetchGetStories = createAsyncThunk(
   async (params: { appId: string; groupId: string }, { dispatch, getState }) => {
     dispatch(storiesSlice.actions.setLoadingStatus('pending'));
 
-    const state = getState() as any;
+    const state = getState() as RootState;
     const currentLocale = state.appManager.currentLocale;
 
     const stories = await API.stories.getList(params);
@@ -1044,8 +1044,8 @@ export const fetchCreateStory = createAsyncThunk(
   ) => {
     dispatch(storiesSlice.actions.setCreatingStatus('creating'));
 
-    const state = getState() as any;
-    const appLangs = state.appManager.appLocalization.languages;
+    const state = getState() as RootState;
+    const appLangs = state.appManager.current?.appLocalization.languages;
     const currentLocale = state.appManager.currentLocale;
 
     const { data, error } = await (
@@ -1057,7 +1057,7 @@ export const fetchCreateStory = createAsyncThunk(
 
     if (data && !error) {
       const shareData = {
-        appToken: state.appManager.sdkToken,
+        appToken: state.appManager.current?.sdkToken,
         groupId: params.groupId,
         storyId: data.id
       };
@@ -1066,7 +1066,7 @@ export const fetchCreateStory = createAsyncThunk(
         data: shareData
       });
 
-      const story = convertStoryFromRaw(data, currentLocale, 'new');
+      const story = convertStoryFromRaw(data, currentLocale ?? 'en', 'new');
 
       const storyData = {
         ...story,
@@ -1165,7 +1165,7 @@ export const fetchRemoveLayersGroup = createAsyncThunk(
     },
     { dispatch, getState }
   ) => {
-    const state = getState() as any;
+    const state = getState() as RootState;
     const layers = Object.values(state.stories.stories[params.layersGroupId].layers) as Story[];
     const removedStories = layers.map((layer) => layer.id);
     let isRemoved = false;
@@ -1471,9 +1471,11 @@ export const fetchSaveStories = createAsyncThunk(
     },
     { dispatch, getState }
   ) => {
-    const state = getState() as any;
+    const state = getState() as RootState;
     const currentLocale = state.appManager.currentLocale;
-    const locales = state.appManager.appLocalization.languages.map((lang: any) => lang.shortName);
+    const locales = state.appManager.current?.appLocalization.languages.map(
+      (lang: any) => lang.shortName
+    );
 
     await Promise.all(
       params.stories.map((story) =>
@@ -1515,9 +1517,11 @@ export const fetchSaveStory = createAsyncThunk(
       })
     );
 
-    const state = getState() as any;
+    const state = getState() as RootState;
     const currentLocale = state.appManager.currentLocale;
-    const locales = state.appManager.appLocalization.languages.map((lang: any) => lang.shortName);
+    const locales = state.appManager.current?.appLocalization.languages.map(
+      (lang: any) => lang.shortName
+    );
 
     if (params.appId && params.groupId) {
       await API.stories.update({
@@ -1562,9 +1566,11 @@ export const fetchUpdateStory = createAsyncThunk(
       })
     );
 
-    const state = getState() as any;
+    const state = getState() as RootState;
     const currentLocale = state.appManager.currentLocale;
-    const locales = state.appManager.appLocalization.languages.map((lang: any) => lang.shortName);
+    const locales = state.appManager.current?.appLocalization.languages.map(
+      (lang: any) => lang.shortName
+    );
 
     dispatch(storiesSlice.actions.updateStoryWithoutSaving(params.story));
 
@@ -1611,7 +1617,7 @@ export const fetchSaveWidgetImage = createAsyncThunk(
       })
     );
 
-    const state = getState() as any;
+    const state = getState() as RootState;
 
     const newStory = {
       ...params.story
@@ -1755,7 +1761,9 @@ export const fetchSaveWidgetImage = createAsyncThunk(
     }
 
     const currentLocale = state.appManager.currentLocale;
-    const locales = state.appManager.appLocalization.languages.map((lang: any) => lang.shortName);
+    const locales = state.appManager.current?.appLocalization.languages.map(
+      (lang: any) => lang.shortName
+    );
 
     if (params.appId && params.groupId) {
       await API.stories.update({

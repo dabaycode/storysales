@@ -1,10 +1,8 @@
-// eslint-disable-next-line import/named
 import { createAsyncThunk, createSlice, PayloadAction } from '@reduxjs/toolkit';
 import { API } from '@services';
 import { groupsSlice, informSlice, MessageTypes } from '@features';
 import { AppPlan } from '@features/user/types';
 import { RootState } from '@store';
-import { asyncForEach } from '@utils';
 import i18n from '../../i18n/i18n';
 import {
   App,
@@ -23,7 +21,7 @@ const initialState: AppsState = {
   isFirstUsing: false,
   savingStatus: 'saved',
   current: null,
-  currentLocale: undefined,
+  currentLocale: 'en',
   locales: []
 };
 
@@ -117,9 +115,15 @@ export const appsManagerSlice = createSlice({
       ]);
     },
     updateApp: (state, action: PayloadAction<App>) => {
+      state.current =
+        state.current?.id === action.payload.id
+          ? { ...state.current, ...action.payload }
+          : state.current;
+
       state.appsList = state.appsList.map((app) =>
         app.id === action.payload.id ? { ...app, ...action.payload } : app
       );
+
       state.savingStatus = 'saved';
     },
     removeApp: (state, action: PayloadAction<string>) => {
@@ -133,7 +137,7 @@ export const fetchCreateApp = createAsyncThunk(
   'appsManager/fetchCreateApp',
   async (form: FormState, { dispatch, getState }) => {
     const { data } = await API.apps.create(form);
-    const state = getState();
+    const state = getState() as RootState;
 
     const appLocalization = {
       ...form.localization,
@@ -194,11 +198,11 @@ export const fetchUpdateApp = createAsyncThunk(
     { dispatch, getState }
   ) => {
     dispatch(appsManagerSlice.actions.setSavingStatus('saving'));
-    const state = getState() as any;
-    const app = state.appManager.appsList.filter((item: App) => item.id === params.id)[0];
+    const state = getState() as RootState;
+    const app = state.appManager.current;
     const { data } = await API.apps.update({ ...app, ...params });
 
-    if (data.data && !data.error) {
+    if (data.data && !data.error && app) {
       dispatch(
         appsManagerSlice.actions.updateApp({
           ...app,
@@ -206,7 +210,7 @@ export const fetchUpdateApp = createAsyncThunk(
         })
       );
 
-      if (params.id === state.appManager.current && params.settings) {
+      if (params.id === state.appManager.current?.id && params.settings) {
         dispatch(
           appsManagerSlice.actions.setSettings({
             ...app.settings,
@@ -215,7 +219,7 @@ export const fetchUpdateApp = createAsyncThunk(
         );
       }
 
-      if (params.id === state.appManager.current.id && params.title) {
+      if (params.id === state.appManager.current?.id && params.title) {
         dispatch(appsManagerSlice.actions.setTitle(params.title));
       }
 
@@ -356,7 +360,7 @@ export const fetchRemoveApp = createAsyncThunk(
   'appsManager/fetchRemoveApp',
   async (params: { id: string }, { dispatch, getState }) => {
     const { data } = await API.apps.remove({ id: params.id });
-    const state = getState() as any;
+    const state = getState() as RootState;
 
     if (data.data && !data.error) {
       dispatch(appsManagerSlice.actions.removeApp(params.id));
@@ -366,7 +370,7 @@ export const fetchRemoveApp = createAsyncThunk(
       dispatch(groupsSlice.actions.reset());
 
       if (leftApps.length) {
-        dispatch(appsManagerSlice.actions.selectApp(leftApps[0]));
+        dispatch(fetchGetApp({ appId: leftApps[0].id }));
       } else {
         dispatch(appsManagerSlice.actions.reset());
       }

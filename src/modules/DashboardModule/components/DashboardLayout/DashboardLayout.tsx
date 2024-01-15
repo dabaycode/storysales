@@ -34,11 +34,8 @@ export const DashboardLayout: React.FC<DashboardLayoutProps> = (props) => {
   const app = useSelector((store: RootState) => store.appManager);
   const plansModalType = useSelector((store: RootState) => store.products.plansModalType);
   const [isShowedNotification, setIsShowedNotification] = useState(false);
-
   const { t } = useTranslation();
-
   const dispatch = useAppDispatch();
-
   const [isConfirmOpen, setIsConfrimOpen] = useState(false);
 
   useEffect(() => {

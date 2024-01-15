@@ -1,7 +1,7 @@
 import React, { memo, useCallback, useEffect, useState } from 'react';
 import block from 'bem-cn';
-import './StoryEditorSelect.scss';
 import { Story } from '@features';
+import './StoryEditorSelect.scss';
 
 const b = block('StoryEditorSelect');
 
