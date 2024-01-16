@@ -72,6 +72,7 @@
       "namedComponents": "arrow-function",
       "unnamedComponents": "arrow-function"
     }],
+    "default-param-last": "off",
     "react/prop-types": "off",
     "react/forbid-prop-types": "off",
     "react/jsx-filename-extension": [

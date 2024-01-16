@@ -18,7 +18,6 @@ import { BackgroundColorType, TextWidgetParamsType, WidgetPositionType } from '@
 import { Icon } from '@components';
 
 type TextWidgetSettingsProps = {
-  id: string;
   position: WidgetPositionType;
   params: TextWidgetParamsType;
   onChange(params: TextWidgetParamsType): void;

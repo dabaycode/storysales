@@ -35,7 +35,6 @@ import { useCurrentStoriesSlice } from '@features/stories/hooks';
 import { Icon, SwitchGroup } from '@components';
 
 interface QuizOneAnswerWidgetSettingsProps {
-  id: string;
   params: QuizOneAnswerWidgetParamsType;
   position: WidgetPositionType;
   positionLimits: WidgetPositionLimitsType;

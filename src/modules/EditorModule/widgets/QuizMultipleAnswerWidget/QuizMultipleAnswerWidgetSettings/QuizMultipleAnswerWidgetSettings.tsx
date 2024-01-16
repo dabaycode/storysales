@@ -35,7 +35,6 @@ import { useCurrentStoriesSlice } from '@features/stories/hooks';
 import { Icon, SwitchGroup } from '@components';
 
 interface QuizMultipleAnswerWidgetSettingsProps {
-  id: string;
   params: QuizMultipleAnswerWidgetParamsType;
   position: WidgetPositionType;
   positionLimits: WidgetPositionLimitsType;

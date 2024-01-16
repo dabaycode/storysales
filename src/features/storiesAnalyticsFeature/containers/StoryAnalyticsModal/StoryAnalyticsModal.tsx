@@ -20,7 +20,6 @@ const b = block('StoryAnalyticsModal');
 
 interface StoryAnalyticsModalProps {
   isOpen: boolean;
-  loadStatus: string;
   onClose(): void;
 }
 

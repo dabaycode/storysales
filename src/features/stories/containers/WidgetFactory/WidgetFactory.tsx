@@ -116,7 +116,7 @@ const WidgetFactory: React.FC<WidgetFactoryProps> = memo((props) => {
     resizeObserver.observe(widgetRef.current);
     // eslint-disable-next-line consistent-return
     return () => resizeObserver.disconnect();
-  }, [widgetRef.current]);
+  }, []);
 
   const handleHoverObject = () => {
     onHover && onHover(id);

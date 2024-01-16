@@ -29,12 +29,10 @@ import { Icon } from '@components';
 
 type Props = {
   id: string;
-  keepRatio: boolean;
   onChange(params: EllipseWidgetParamsType): void;
   onChangePosition(params: WidgetPositionType, stopSave?: boolean): void;
   position: WidgetPositionType;
   params: EllipseWidgetParamsType;
-  onChangeKeepRatio(isKeeping: boolean): void;
   onChangeAlign(alignParams: SettingAlignOnChangeType): void;
 };
 

@@ -15,7 +15,7 @@ export const WidgetOutline: React.FC<WidgetOutlineProps> = ({ children, position
 
   const getTop = () => {
     if (position.origin?.y) {
-      return position.origin?.y - position.y;
+      return position.origin.y - position.y;
     }
 
     return 0;
@@ -23,7 +23,7 @@ export const WidgetOutline: React.FC<WidgetOutlineProps> = ({ children, position
 
   const getLeft = () => {
     if (position.origin?.x) {
-      return position.origin?.x - position.x;
+      return position.origin.x - position.x;
     }
 
     return 0;

@@ -30,7 +30,6 @@ type StoryStateType = Story & {
 interface StoryEditorProps {
   story: StoryStateType;
   scale: number;
-  borderRadius: number;
   editorRef: RefObject<HTMLDivElement>;
   isAltPressed?: boolean;
   isShiftPressed?: boolean;

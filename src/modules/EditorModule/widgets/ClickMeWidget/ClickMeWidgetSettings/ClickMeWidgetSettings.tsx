@@ -29,28 +29,17 @@ import {
 import { Icon, IconResize } from '@components';
 
 export interface ClickMeWidgetSettingsProps {
-  id: string;
   keepRatio: boolean;
   params: ClickMeWidgetParamsType;
   position: WidgetPositionType;
   positionLimits: WidgetPositionLimitsType;
   onChangePosition(params: WidgetPositionType, stopSaveImage?: boolean): void;
   onChange(params: ClickMeWidgetParamsType, stopSaveImage?: boolean): void;
-  onChangeKeepRatio(isKeeping: boolean): void;
   onChangeAlign(alignParams: SettingAlignOnChangeType): void;
 }
 
 export const ClickMeWidgetSettings = React.memo((props: ClickMeWidgetSettingsProps) => {
-  const {
-    params,
-    position,
-    keepRatio,
-    positionLimits,
-    onChange,
-    onChangePosition,
-    onChangeKeepRatio,
-    onChangeAlign
-  } = props;
+  const { params, position, positionLimits, onChange, onChangePosition, onChangeAlign } = props;
 
   const { t } = useTranslation();
 

@@ -313,7 +313,6 @@ export const StoryEditor: React.FC<StoryEditorProps> = ({
         >
           <ErrorBoundary FallbackComponent={StoryRenderingFallback}>
             <StoryEditorInner
-              borderRadius={backgroundBorderRadius}
               editorRef={storyEditorRef}
               isAltPressed={isAltPressed}
               isHidden={isHidden}

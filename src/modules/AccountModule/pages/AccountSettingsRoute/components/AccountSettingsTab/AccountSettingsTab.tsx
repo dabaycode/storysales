@@ -3,7 +3,7 @@ import block from 'bem-cn';
 import { useSelector } from 'react-redux';
 import { RootState } from '@store';
 import cn from 'classnames';
-import i18n from 'i18next';
+import { changeLanguage } from 'i18next';
 import { useTranslation } from 'react-i18next';
 import { Auth } from '@utils';
 import { FreshOutput, FreshDropInput, FreshDrop, FreshButton } from '@components/_fresh';
@@ -41,7 +41,7 @@ export const AccountSettingsTab: React.FunctionComponent = () => {
   const handleSubmit = (event: any) => {
     event.preventDefault();
 
-    i18n.changeLanguage(userLocale);
+    changeLanguage(userLocale);
   };
 
   const handleChangePasswordClick = () => {

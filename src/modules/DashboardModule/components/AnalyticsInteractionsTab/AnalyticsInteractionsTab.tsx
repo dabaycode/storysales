@@ -69,11 +69,7 @@ export const AnalyticsInteractionsTab = () => {
                   ))}
               </div>
 
-              <StoryAnalyticsModal
-                isOpen={isMoreOpen}
-                loadStatus={storyLoadStatus}
-                onClose={handleMoreClose}
-              />
+              <StoryAnalyticsModal isOpen={isMoreOpen} onClose={handleMoreClose} />
             </>
           ) : (
             <div className={b('stories')}>

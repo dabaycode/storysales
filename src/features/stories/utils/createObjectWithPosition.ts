@@ -7,8 +7,6 @@ import { WidgetContentType } from '../types';
 import { getScalableValue } from './calculateWidgetsValues';
 import StoryWidgetFactory from './StoryWidgetFactory';
 
-const storyWidgetFactory = new StoryWidgetFactory();
-
 export const createObjectWithPosition = ({
   dispatch,
   type,
@@ -29,7 +27,7 @@ export const createObjectWithPosition = ({
   dispatch &&
     dispatch({
       type: StoryEditorAction.ADD_STORY_WIDGET,
-      payload: storyWidgetFactory.makeWithPosition({
+      payload: StoryWidgetFactory.makeWithPosition({
         type,
         position: {
           rotate: 0,

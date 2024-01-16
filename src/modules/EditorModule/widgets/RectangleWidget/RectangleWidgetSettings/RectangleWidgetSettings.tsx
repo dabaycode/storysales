@@ -29,12 +29,10 @@ import { Icon } from '@components';
 
 type Props = {
   id: string;
-  keepRatio: boolean;
   position: WidgetPositionType;
   params: RectangleWidgetParamsType;
   onChange(params: RectangleWidgetParamsType): void;
   onChangePosition(params: WidgetPositionType, stopSave?: boolean): void;
-  onChangeKeepRatio(isKeeping: boolean): void;
   onChangeAlign(alignParams: SettingAlignOnChangeType): void;
 };
 

@@ -1,4 +1,4 @@
-import React, { useState, useRef, useEffect } from 'react';
+import React, { useState, useRef } from 'react';
 import cn from 'classnames';
 import block from 'bem-cn';
 import { Icon } from '@components';
@@ -8,7 +8,6 @@ import './FreshDropArea.scss';
 type PropTypes = {
   className?: string;
   currentImage: string | ArrayBuffer | null;
-  theme?: 'dark' | 'light';
   defaultImage?: string;
   isNoHover?: boolean;
   isNoDefultImage?: boolean;

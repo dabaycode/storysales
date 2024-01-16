@@ -26,7 +26,6 @@ import './ChooseAnswerWidgetSettings.scss';
 const b = block('ChooseAnswerWidgetSettings');
 
 interface ChooseAnswerWidgetSettingsProps {
-  id: string;
   params: ChooseAnswerWidgetParamsType;
   position: WidgetPositionType;
   positionLimits: WidgetPositionLimitsType;

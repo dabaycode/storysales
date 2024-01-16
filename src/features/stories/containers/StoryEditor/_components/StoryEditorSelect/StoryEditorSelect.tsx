@@ -284,6 +284,7 @@ export const StoryEditorSelect: React.FC<StoryEditorSelectProps> = memo(
       if (!container) {
         return;
       }
+
       const resizeObserver = new ResizeObserver(() => {
         if (!container) return;
 
@@ -300,7 +301,7 @@ export const StoryEditorSelect: React.FC<StoryEditorSelectProps> = memo(
       resizeObserver.observe(container);
       // eslint-disable-next-line consistent-return
       return () => resizeObserver.disconnect();
-    }, [container, selectedStory, scale]);
+    }, []);
 
     useEffect(() => {
       document.addEventListener('mousedown', handleMouseDown);

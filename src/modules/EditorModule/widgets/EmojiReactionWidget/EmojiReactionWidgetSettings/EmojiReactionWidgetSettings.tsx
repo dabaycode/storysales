@@ -25,7 +25,6 @@ import './EmojiReactionWidgetSettings.scss';
 const b = block('EmojiReactionWidgetSettings');
 
 interface Props {
-  id: string;
   params: EmojiReactionWidgetParamsType;
   position: WidgetPositionType;
   positionLimits: WidgetPositionLimitsType;

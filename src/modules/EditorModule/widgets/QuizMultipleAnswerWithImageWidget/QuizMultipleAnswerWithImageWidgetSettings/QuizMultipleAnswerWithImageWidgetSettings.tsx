@@ -41,7 +41,6 @@ import { useParams } from 'react-router-dom';
 import { Icon, SwitchGroup } from '@components';
 
 interface QuizMultipleAnswerWithImageWidgetSettingsProps {
-  id: string;
   params: QuizMultipleAnswerWithImageWidgetParamsType;
   position: WidgetPositionType;
   positionLimits: WidgetPositionLimitsType;
@@ -97,7 +96,6 @@ export const QuizMultipleAnswerWithImageWidgetSettings: React.FC<QuizMultipleAns
           informSlice.actions.addMessage({
             id: newModalId,
             type: MessageTypes.PROGRESS,
-            // @ts-ignore
             text: file.name
           })
         );

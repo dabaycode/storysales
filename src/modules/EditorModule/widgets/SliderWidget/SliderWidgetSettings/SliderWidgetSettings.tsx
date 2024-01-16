@@ -57,6 +57,7 @@ export const SliderWidgetSettings = memo(
     const { type } = useParams<{
       type: GroupsType;
     }>();
+
     const currentStoriesSlice = useCurrentStoriesSlice(type);
 
     const handleChangeText = useCallback(
