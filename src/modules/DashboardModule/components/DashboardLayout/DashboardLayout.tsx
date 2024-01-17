@@ -93,7 +93,11 @@ export const DashboardLayout: React.FC<DashboardLayoutProps> = (props) => {
       <AppSideNav className={`${b('side-nav')}`} isLoading={!app.current} />
 
       <section className={b('content')}>
-        {!app.current && app.status === 'loaded' ? <AddAppPage /> : children}
+        {app.appsList.length === 0 && !app.current && app.status === 'loaded' ? (
+          <AddAppPage />
+        ) : (
+          children
+        )}
       </section>
       <ConfirmEmailModal isOpen={isConfirmOpen} onClose={() => setIsConfrimOpen(false)} />
       <PlansModal

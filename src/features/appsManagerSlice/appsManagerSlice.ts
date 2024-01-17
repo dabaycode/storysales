@@ -304,7 +304,7 @@ export const fetchGetApps = createAsyncThunk(
   async (params, { dispatch, getState }) => {
     dispatch(appsManagerSlice.actions.setStatus('pending'));
     const { data } = await API.apps.getList();
-    // const state = getState() as RootState;
+
     if (data.data && !data.error) {
       const apps: AppBase[] = data.data.map((app: any) => ({
         id: app.id,
@@ -312,43 +312,9 @@ export const fetchGetApps = createAsyncThunk(
         ownerId: app.user_id
       }));
 
-      // await asyncForEach(data.data, async (app: any) => {
-      //   const { data: appData } = await API.apps.get({ appId: app.id });
-
-      //   if (appData.data && !appData.error) {
-      //     const appLocalization = {
-      //       ...appData.data.localization,
-      //       languages: appData.data.localization.languages.map((langItem: string) =>
-      //         state.appManager.locales?.find((locale: any) => locale.shortName === langItem)
-      //       )
-      //     };
-
-      //     apps.push({
-      //       id: appData.data.id,
-      //       title: appData.data.title,
-      //       sdkToken: appData.data.sdk_token,
-      //       iosAppId: appData.data.ios_app_id,
-      //       androidAppId: appData.data.android_app_id,
-      //       settingAndroid: appData.data.setting_android,
-      //       settingIos: appData.data.setting_ios,
-      //       settings: appData.data.settings,
-      //       share: appData.data.share,
-      //       appLocalization,
-      //       ownerId: appData.data.user_id,
-      //       status: appData.data.status,
-      //       userSubscriptionStatus: appData.data.user_subscription_status,
-      //       plan: appData.data.plan || AppPlan.FREE,
-      //       priceId: appData.data.price_id,
-      //       collaboratorRole: appData.data.collaboration_role
-      //     });
-      //   }
-      // });
-
       dispatch(appsManagerSlice.actions.initApps(apps));
 
       if (apps.length) {
-        // dispatch(fetchGetApp({ appId: apps[0].id }));
-
         return apps[0].id;
       }
     }
