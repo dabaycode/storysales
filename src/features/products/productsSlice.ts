@@ -35,13 +35,19 @@ export const fetchInitProducts = createAsyncThunk(
 
     const { data: productsData } = await API.subscription.products();
 
-    if (productsData) {
-      const activeProducts = productsData.filter((product: any) => product.active);
+    if (productsData.data && !productsData.error) {
+      const activeProducts = productsData.data.filter((product: any) => product.active);
 
       await asyncForEach(activeProducts, async (product: any) => {
         const { data: prices } = await API.subscription.prices({ productId: product.id });
 
-        product.prices = prices.filter((price: any) => price.active && price.currency === 'usd');
+        if (prices.data && !prices.error) {
+          product.prices = prices.data.filter(
+            (price: any) => price.active && price.currency === 'usd'
+          );
+        } else {
+          product.prices = [];
+        }
       });
 
       const products = activeProducts.map((product: any) => ({

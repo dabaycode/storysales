@@ -97,31 +97,29 @@ export const EditorTemplatesTab: React.FC = () => {
       ) : (
         <SimpleBar style={{ maxHeight: '100%' }}>
           <div className={b()}>
-            <>
-              {!isLoading && templates.templates?.length === 0 ? (
-                <div className={b('empty')}>{t('editor.noTemplates')}</div>
-              ) : (
-                <>
-                  {isLoading ? (
-                    <>
-                      {Array.from({ length: 3 }).map((_, index) => (
-                        <EditorTemplateCard isLoading key={`loading-template-${index}`} />
-                      ))}
-                    </>
-                  ) : (
-                    <>
-                      {templates.templates.map((template) => (
-                        <EditorTemplateCard
-                          key={`editor-template-${template.id}`}
-                          template={template}
-                          onClick={(id: string) => setTemplateId(id)}
-                        />
-                      ))}
-                    </>
-                  )}
-                </>
-              )}
-            </>
+            {!isLoading && templates.templates?.length === 0 ? (
+              <div className={b('empty')}>{t('editor.noTemplates')}</div>
+            ) : (
+              <>
+                {isLoading ? (
+                  <>
+                    {Array.from({ length: 3 }).map((_, index) => (
+                      <EditorTemplateCard isLoading key={`loading-template-${index}`} />
+                    ))}
+                  </>
+                ) : (
+                  <>
+                    {templates.templates.map((template) => (
+                      <EditorTemplateCard
+                        key={`editor-template-${template.id}`}
+                        template={template}
+                        onClick={(id: string) => setTemplateId(id)}
+                      />
+                    ))}
+                  </>
+                )}
+              </>
+            )}
           </div>
         </SimpleBar>
       )}

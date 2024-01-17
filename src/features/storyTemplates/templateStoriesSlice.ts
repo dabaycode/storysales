@@ -1062,7 +1062,7 @@ export const fetchCreateTemplateStory = createAsyncThunk(
     dispatch(templateStoriesSlice.actions.setCreatingStatus('creating'));
 
     const state = getState() as RootState;
-    const appLangs = state.appManager.current?.appLocalization.languages;
+    const appLangs = state.appManager.locales ?? ['en'];
     const currentLocale = state.appManager.currentLocale;
 
     const { data, error } = await (

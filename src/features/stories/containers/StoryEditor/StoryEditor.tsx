@@ -269,7 +269,8 @@ export const StoryEditor: React.FC<StoryEditorProps> = ({
           showBounds={showBounds}
           showTopbar={
             (isOnboarding && currentSizePreset === SizePresetKeys.IphoneLarge) ||
-            type === GroupsType.GROUP
+            type === GroupsType.GROUP ||
+            type === GroupsType.TEMPLATE
           }
         />
 
@@ -296,7 +297,9 @@ export const StoryEditor: React.FC<StoryEditorProps> = ({
           alt=""
           className={b('mockup')}
           src={
-            currentSizePreset === SizePresetKeys.IphoneLarge || type === GroupsType.GROUP
+            currentSizePreset === SizePresetKeys.IphoneLarge ||
+              type === GroupsType.GROUP ||
+              type === GroupsType.TEMPLATE
               ? largeIphoneMockup
               : smallIphoneMockup
           }
@@ -307,7 +310,11 @@ export const StoryEditor: React.FC<StoryEditorProps> = ({
           style={{
             width: cardSize.width,
             height: cardSize.height,
-            borderRadius: type === GroupsType.GROUP ? 0 : backgroundBorderRadius,
+            borderRadius:
+              type === GroupsType.GROUP ||
+                (type === GroupsType.TEMPLATE && templateCategory === Templates.Category.STORIES)
+                ? 0
+                : backgroundBorderRadius,
             top: cardTop
           }}
         >

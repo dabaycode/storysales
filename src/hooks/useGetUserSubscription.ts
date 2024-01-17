@@ -21,7 +21,19 @@ export const useGetUserSubscription = () => {
   });
 
   useEffect(() => {
-    if (user.id && currentApp?.plan) {
+    if (user.id && user.role === UserRole.ADMIN) {
+      setUserSubcription({
+        userId: user.id,
+        plan: AppPlan.BUSINESS,
+        trialLeft: 0,
+        subscriptionLeft: 0,
+        isTrialing: false,
+        isSubscribed: true,
+        isUnpaid: false,
+        isLoaded: true,
+        isAppOwner: currentApp?.ownerId === user.id
+      });
+    } else if (user.id && currentApp?.plan) {
       const trialLeft = user.trialEnd ? (user.trialEnd * 1000 - Date.now()) / 1000 : 0;
       const subscriptionLeft = user.subscriptionEnd
         ? (user.subscriptionEnd * 1000 - Date.now()) / 1000
@@ -38,13 +50,12 @@ export const useGetUserSubscription = () => {
         user.subscriptionStatus === UserSubscriptionStatus.INCOMPLETE_EXPIRED;
 
       if (
-        (user.subscriptionStatus === UserSubscriptionStatus.TRIALING && isTrialExpired) ||
-        (user.subscriptionStatus === UserSubscriptionStatus.ACTIVE && isSubscriptionExpired) ||
-        isUnpaid
+        ((user.subscriptionStatus === UserSubscriptionStatus.TRIALING && isTrialExpired) ||
+          (user.subscriptionStatus === UserSubscriptionStatus.ACTIVE && isSubscriptionExpired) ||
+          isUnpaid) &&
+        user.role === UserRole.MEMBER
       ) {
         userPlan = AppPlan.FREE;
-      } else if (user.role === UserRole.ADMIN) {
-        userPlan = AppPlan.BUSINESS;
       }
 
       setUserSubcription({
@@ -57,11 +68,10 @@ export const useGetUserSubscription = () => {
         subscriptionLeft,
         isUnpaid,
         isSubscribed:
-          (currentApp.plan !== AppPlan.FREE &&
-            !user.isStartTrial &&
-            (user.subscriptionStatus === UserSubscriptionStatus.TRIALING ||
-              user.subscriptionStatus === UserSubscriptionStatus.ACTIVE)) ||
-          user.role === UserRole.ADMIN,
+          currentApp.plan !== AppPlan.FREE &&
+          !user.isStartTrial &&
+          (user.subscriptionStatus === UserSubscriptionStatus.TRIALING ||
+            user.subscriptionStatus === UserSubscriptionStatus.ACTIVE),
         isLoaded: true,
         isAppOwner: currentApp.ownerId === user.id
       });

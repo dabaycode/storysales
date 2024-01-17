@@ -219,12 +219,10 @@ export const fetchUpdateTemplate = createAsyncThunk(
 
       reqParams.title = { ...currentGroup.templateData.title, [currentLocale]: params.title };
 
-      if (params.description) {
-        reqParams.description = {
-          ...currentGroup.templateData.description,
-          [currentLocale]: params.description
-        };
-      }
+      reqParams.description = {
+        ...currentGroup.templateData.description,
+        [currentLocale]: params.description
+      };
 
       if (storageData && storageData.data) {
         image = storageData.data.data.file_url;

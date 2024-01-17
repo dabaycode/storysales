@@ -10,6 +10,8 @@ export const useSelectApp = (appId?: string) => {
   useEffect(() => {
     if (appId && (!appsState.current || appsState.current.id !== appId)) {
       dispatch(fetchGetApp({ appId }));
+    } else if (!appId && appsState.appsList.length) {
+      dispatch(fetchGetApp({ appId: appsState.appsList[0].id }));
     }
-  }, [dispatch, appId]);
+  }, [dispatch, appId, appsState.appsList]);
 };

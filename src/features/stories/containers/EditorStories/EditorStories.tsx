@@ -269,11 +269,17 @@ export const EditorStories: React.FC<EditorStoriesProps> = () => {
     containerRef,
     storyWidth:
       mockupsInitSize[
-        type === GroupsType.GROUP ? SizePresetKeys.IphoneLarge : selectedSizePreset.title
+        type === GroupsType.GROUP ||
+          (type === GroupsType.TEMPLATE && category === Templates.Category.STORIES)
+          ? SizePresetKeys.IphoneLarge
+          : selectedSizePreset.title
       ].width,
     storyHeight:
       mockupsInitSize[
-        type === GroupsType.GROUP ? SizePresetKeys.IphoneLarge : selectedSizePreset.title
+        type === GroupsType.GROUP ||
+          (type === GroupsType.TEMPLATE && category === Templates.Category.STORIES)
+          ? SizePresetKeys.IphoneLarge
+          : selectedSizePreset.title
       ].height,
     containerPaddingTop: !isShowTitle ? TOOGLE_HEIGHT : 0
   });
@@ -282,21 +288,31 @@ export const EditorStories: React.FC<EditorStoriesProps> = () => {
     containerRef,
     storyWidth: selectedSizePreset.width,
     storyHeight: selectedSizePreset.height,
-    gap: type === GroupsType.GROUP ? cardLargePadding : cardTop * 2,
+    gap:
+      type === GroupsType.GROUP ||
+        (type === GroupsType.TEMPLATE && category === Templates.Category.STORIES)
+        ? cardLargePadding
+        : cardTop * 2,
     containerPaddingTop: !isShowTitle ? TOOGLE_HEIGHT : 0
   });
 
   const backgroundSize = useCardSize({
     containerRef,
     storyWidth:
-      type === GroupsType.GROUP
+      type === GroupsType.GROUP ||
+        (type === GroupsType.TEMPLATE && category === Templates.Category.STORIES)
         ? SIZE_PRESETS[SizePresetKeys.IphoneLarge].width
         : selectedSizePreset.width,
     storyHeight:
-      type === GroupsType.GROUP
+      type === GroupsType.GROUP ||
+        (type === GroupsType.TEMPLATE && category === Templates.Category.STORIES)
         ? SIZE_PRESETS[SizePresetKeys.IphoneLarge].height
         : selectedSizePreset.height,
-    gap: type === GroupsType.GROUP ? backgroundTopLarge * 2 : cardTop * 2,
+    gap:
+      type === GroupsType.GROUP ||
+        (type === GroupsType.TEMPLATE && category === Templates.Category.STORIES)
+        ? backgroundTopLarge * 2
+        : cardTop * 2,
     containerPaddingTop: !isShowTitle ? TOOGLE_HEIGHT : 0
   });
 
@@ -449,11 +465,19 @@ export const EditorStories: React.FC<EditorStoriesProps> = () => {
 
   const getBackgroundBorderRadius = useCallback(
     (isFilled?: boolean) => {
-      if (type === GroupsType.GROUP && !isFilled) {
+      if (
+        (type === GroupsType.GROUP ||
+          (type === GroupsType.TEMPLATE && category === Templates.Category.STORIES)) &&
+        !isFilled
+      ) {
         return 0;
       }
 
-      if (selectedSizePreset.title === SizePresetKeys.IphoneLarge || type === GroupsType.GROUP) {
+      if (
+        selectedSizePreset.title === SizePresetKeys.IphoneLarge ||
+        type === GroupsType.GROUP ||
+        (type === GroupsType.TEMPLATE && category === Templates.Category.STORIES)
+      ) {
         return getReducedValue(
           BACKGROUND_BORDER_RADIUS * cardSize.width,
           SIZE_PRESETS[SizePresetKeys.IphoneLarge].width
@@ -486,9 +510,19 @@ export const EditorStories: React.FC<EditorStoriesProps> = () => {
           <StoryEditor
             backgroundBorderRadius={getBackgroundBorderRadius(story.background.isFilled)}
             backgroundSize={backgroundSize}
-            backgroundTop={type === GroupsType.GROUP ? backgroundTopLarge : undefined}
+            backgroundTop={
+              type === GroupsType.GROUP ||
+                (type === GroupsType.TEMPLATE && category === Templates.Category.STORIES)
+                ? backgroundTopLarge
+                : undefined
+            }
             cardSize={cardSize}
-            cardTop={type === GroupsType.GROUP ? smallCardTopLarge : cardTop}
+            cardTop={
+              type === GroupsType.GROUP ||
+                (type === GroupsType.TEMPLATE && category === Templates.Category.STORIES)
+                ? smallCardTopLarge
+                : cardTop
+            }
             currentSizePreset={selectedSizePreset.title}
             editorSize={editorSize}
             groupType={type}
@@ -518,7 +552,12 @@ export const EditorStories: React.FC<EditorStoriesProps> = () => {
       return (
         <StoryEditorPreview
           backgroundSize={backgroundSize}
-          backgroundTop={type === GroupsType.GROUP ? cardTopLarge : cardTop}
+          backgroundTop={
+            type === GroupsType.GROUP ||
+              (type === GroupsType.TEMPLATE && category === Templates.Category.STORIES)
+              ? cardTopLarge
+              : cardTop
+          }
           cardHeight={cardSize.height}
           cardTop={cardTop}
           cardWeight={cardSize.width}
@@ -637,7 +676,7 @@ export const EditorStories: React.FC<EditorStoriesProps> = () => {
                   top: cardTop
                 }}
               >
-                {onDefaultLocale ? (
+                {onDefaultLocale || type === GroupsType.TEMPLATE ? (
                   <AddStory isEditorMode type={type} />
                 ) : (
                   <StoryCardMessage text={t('editor.noCreateStories')} />

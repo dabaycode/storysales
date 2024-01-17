@@ -80,7 +80,6 @@ export const EditorHeader: React.FC = memo(() => {
 
   const groupList = getGroups() as any;
   const currentId = type === GroupsType.TEMPLATE ? templateId : groupId;
-
   const [isPreviewOpen, setIsPreviewOpen] = useState<boolean>(false);
   const currentLocale = useSelector((store: RootState) => store.appManager.currentLocale);
   const [isShowMockup, setIsShowMockup] = useState<boolean>(true);
