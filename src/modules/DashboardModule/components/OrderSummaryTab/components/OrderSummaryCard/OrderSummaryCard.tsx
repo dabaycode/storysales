@@ -1,59 +1,78 @@
-import React from 'react';
+import React, { useMemo } from 'react';
 import block from 'bem-cn';
 import { useTranslation } from 'react-i18next';
-import { App, AppBase } from '@features';
-import './OrderSummaryCard.scss';
-import { useAppDispatch } from '@store';
-import { productsSlice } from '@features/products/productsSlice';
-import { FreshActionOutput } from '@components/_fresh';
-import { useGetUserSubscription } from '@hooks';
+import { AppBase, Subscription } from '@features';
+import { DateTime } from 'luxon';
 import { AppSubscriptionCard } from './components';
+import './OrderSummaryCard.scss';
 
 const b = block('OrderSummaryCard');
 
 interface OrderSummaryCardProps {
+  currentAppId?: string;
+  nextPayment?: number;
   apps: AppBase[];
+  subscriptions: Subscription[];
 }
 
-export const OrderSummaryCard: React.FC<OrderSummaryCardProps> = ({ apps }) => {
+export const OrderSummaryCard: React.FC<OrderSummaryCardProps> = ({
+  currentAppId,
+  subscriptions,
+  nextPayment,
+  apps
+}) => {
   const { t } = useTranslation();
-  const dispatch = useAppDispatch();
 
-  const userSubcription = useGetUserSubscription();
+  const totalCost = useMemo(
+    () =>
+      subscriptions.reduce((acc, subscription) => {
+        const amount = subscription.plan?.amount ? +subscription.plan.amount : 0;
+        const totalAmount = amount / 100;
+
+        return acc + totalAmount;
+      }, 0),
+    [subscriptions]
+  );
+
+  const notCurrentSubscriptions = useMemo(
+    () =>
+      subscriptions.filter(
+        (subscription) =>
+          subscription.appId !== currentAppId && apps.find((app) => app.id === subscription.appId)
+      ),
+    [subscriptions, currentAppId]
+  );
 
   return (
     <div className={b()}>
-      <div className={b('header')}>
+      <div className={b('header', { borderBottom: notCurrentSubscriptions.length > 0 })}>
         <div className={b('headerLeft')}>
           <p className={b('title')}>{t('dashboard.billing.total')}</p>
-          <p className={b('nextPayment')}>{t('dashboard.billing.nextPaymentIs')}</p>
+          {nextPayment && (
+            <p className={b('nextPayment')}>
+              {t('dashboard.billing.nextPaymentIs')}{' '}
+              {DateTime.fromSeconds(nextPayment).toLocaleString({
+                month: 'long',
+                day: 'numeric',
+                year: 'numeric'
+              })}
+            </p>
+          )}
         </div>
         <div className={b('headerRight')}>
-          <p className={b('cost')}>10$</p>
+          <p className={b('cost')}>{totalCost}$</p>
         </div>
       </div>
-      {apps.length > 0 && (
+      {notCurrentSubscriptions.length > 0 && (
         <div className={b('pricing')}>
           <p className={b('title')}>{t('dashboard.billing.pricing')}</p>
           <div className={b('pricingApps')}>
-            {/* {apps.map((app: AppBase) => (
-              <AppSubscriptionCard app={app} key={app.id} />
-            ))} */}
+            {notCurrentSubscriptions.map((subscription) => (
+              <AppSubscriptionCard key={subscription.id} subscription={subscription} />
+            ))}
           </div>
         </div>
       )}
-      <div className={b('subscription')}>
-        <p className={b('title')}>{t('dashboard.billing.subscriptions')}</p>
-        <FreshActionOutput
-          action={() => {
-            dispatch(productsSlice.actions.setPlansModalType('update'));
-          }}
-          actionText={t('dashboard.billing.change')}
-          description={t('dashboard.billing.billedMonthly')}
-          theme="transparent"
-          value={`${userSubcription.plan}`}
-        />
-      </div>
     </div>
   );
 };

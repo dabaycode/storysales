@@ -1,53 +1,217 @@
-import React from 'react';
+import React, { useMemo, useState } from 'react';
 import block from 'bem-cn';
 import { useTranslation } from 'react-i18next';
-import { useAppDispatch } from '@store';
-import { App, AppStatus, fetchUpdateApp } from '@features';
-import { FreshButton } from '@components/_fresh';
+import { RootState, useAppDispatch } from '@store';
+import { App, Subscription } from '@features';
+import { productsSlice } from '@features/products/productsSlice';
+import { DateTime } from 'luxon';
+import { useSelector } from 'react-redux';
+import { FreshActionOutput, FreshButton } from '@components/_fresh';
+import { useGetUserSubscription } from '@hooks';
+import { IconInfoWarning } from '@components';
+import { SubscriptionStatusModal } from '../SubscriptionStatusModal';
 import './AppOrderCard.scss';
 
 const b = block('AppOrderCard');
 
 interface AppOrderCardProps {
   app: App;
+  subscription?: Subscription;
 }
 
-export const AppOrderCard: React.FC<AppOrderCardProps> = ({ app }) => {
+export const AppOrderCard: React.FC<AppOrderCardProps> = ({ app, subscription }) => {
   const { t } = useTranslation();
 
   const dispatch = useAppDispatch();
 
-  const toogleAppStatus = () => {
-    dispatch(
-      fetchUpdateApp({
-        id: app.id,
-        status: app.status === AppStatus.INACTIVE ? AppStatus.ACTIVE : AppStatus.INACTIVE
-      })
-    );
+  const userEmail = useSelector((state: RootState) => state.user.user.email);
+  const userSubcription = useGetUserSubscription();
+
+  const price = useMemo(() => {
+    if (!subscription) return null;
+
+    const amount = subscription.plan?.amount ? +subscription.plan.amount : 0;
+    const currency = subscription.plan?.currency;
+    const totalAmount = amount / 100;
+    const interval = subscription.plan?.interval === 'month' ? t('plans.month') : t('plans.year');
+
+    if (currency === 'eur') return `${totalAmount} € / ${interval}`;
+    if (currency === 'usd') return `$${totalAmount} / ${interval}`;
+
+    return `${totalAmount} ${currency} / ${interval}`;
+  }, [subscription]);
+
+  const [isModalOpen, setIsModalOpen] = useState(false);
+
+  const getSubscriptionStatus = () => {
+    if (userSubcription.isTrialing) {
+      return t('dashboard.billing.trial');
+    }
+
+    if (subscription?.status === 'active' || subscription?.status === 'trialing') {
+      return t('dashboard.billing.active');
+    }
+
+    if (subscription?.status === 'past_due') {
+      return t('dashboard.billing.pastDue');
+    }
+
+    return t('dashboard.billing.inactive');
   };
 
+  if (!subscription || subscription?.status === 'canceled') {
+    return (
+      <div className={b()}>
+        <div className={b('titleContainer')}>
+          <p className={b('title')}>{t('dashboard.billing.subscription')}</p>
+          <p className={b('desc')}>{t('dashboard.billing.choosePlanDesc')}</p>
+        </div>
+        <FreshButton
+          className={b('button')}
+          size="md"
+          text={t('dashboard.billing.choosePlan')}
+          onClick={() => {
+            dispatch(productsSlice.actions.setPlansModalType('create'));
+          }}
+        />
+      </div>
+    );
+  }
+
   return (
-    <div className={b()}>
-      <div className={b('titleContainer')}>
-        <p className={b('title')}>{app.title}</p>
-        {app.status === AppStatus.ACTIVE && (
-          <span className={b('activeLabel')}>{t('dashboard.billing.active')}</span>
-        )}
+    <>
+      <div className={b()}>
+        <div className={b('titleContainer')}>
+          <p className={b('title')}>
+            {t('dashboard.billing.subscription')} - {subscription?.plan?.name}
+          </p>
+          <p className={b('desc')}>{subscription?.plan?.description}</p>
+        </div>
+
+        <FreshActionOutput
+          action={() => {
+            dispatch(productsSlice.actions.setPlansModalType('update'));
+          }}
+          actionText={t('dashboard.billing.change')}
+          className={b('actionContainer').toString()}
+          description={
+            subscription?.plan?.interval === 'month'
+              ? t('dashboard.billing.billedMonthly')
+              : t('dashboard.billing.billedAnnually')
+          }
+          theme="transparent"
+          value={`${app.plan} (${price})`}
+        />
+
+        <div className={b('info')}>
+          {!userSubcription.isTrialing && (
+            <p className={b('infoItem')}>
+              {t('dashboard.billing.nextPaymentIs')}{' '}
+              <span className={b('infoItemValue')}>
+                {DateTime.fromSeconds(subscription.billingCycleAnchor).toLocaleString({
+                  month: 'long',
+                  day: 'numeric',
+                  year: 'numeric'
+                })}
+              </span>
+            </p>
+          )}
+
+          {subscription.defaultPaymentMethod && (
+            <p className={b('infoItem')}>
+              {t('dashboard.billing.paymentMethod')}{' '}
+              <span className={b('infoItemValue')}>
+                {subscription.defaultPaymentMethod?.type === 'card'
+                  ? t('dashboard.billing.creditCard')
+                  : subscription.defaultPaymentMethod?.type}
+              </span>
+              <a
+                className={b('infoItemLink')}
+                href={`${process.env.REACT_APP_STRIPE_BILLING_LINK}?prefilled_email=${userEmail}`}
+                rel="noreferrer"
+                target="_blank"
+              >
+                {t('dashboard.billing.change')}
+              </a>
+            </p>
+          )}
+
+          <p className={b('infoItem')}>
+            {t('dashboard.billing.statusSubscription')}{' '}
+            <span className={b('infoItemValue')}>{getSubscriptionStatus()}</span>
+            {(subscription.status === 'active' ||
+              subscription.status === 'paused' ||
+              (subscription.status === 'trialing' && !userSubcription.isTrialing)) && (
+                <a
+                  className={b('infoItemLink')}
+                  onClick={() => {
+                    setIsModalOpen(true);
+                  }}
+                >
+                  {t('dashboard.billing.change')}
+                </a>
+              )}
+          </p>
+
+          {userSubcription.isUnpaid && (
+            <div className={b('infoItemContainer')}>
+              <IconInfoWarning className={b('icon').toString()} />
+              <p className={b('infoItem')}>
+                {t('dashboard.billing.additional')}{' '}
+                <span className={b('infoItemValue')}>{t('dashboard.billing.billingIssue')}</span>
+              </p>
+            </div>
+          )}
+
+          {userSubcription.isTrialing && subscription.trialEnd && (
+            <p className={b('infoItem')}>
+              {t('dashboard.billing.trialEndDay')}{' '}
+              <span className={b('infoItemValue')}>
+                {DateTime.fromSeconds(subscription.trialEnd).toLocaleString({
+                  month: 'long',
+                  day: 'numeric',
+                  year: 'numeric'
+                })}
+              </span>
+            </p>
+          )}
+        </div>
+
+        <div className={b('buttonContainer')}>
+          {(userSubcription.isTrialing || userSubcription.isUnpaid) && (
+            <FreshButton
+              className={b('button')}
+              size="md"
+              text={t('dashboard.billing.payNow')}
+              onClick={() => {
+                dispatch(productsSlice.actions.setPlansModalType('update'));
+              }}
+            />
+          )}
+
+          {userSubcription.isUnpaid && (
+            <FreshButton
+              className={b('button')}
+              size="md"
+              text={t('dashboard.billing.goToBilling')}
+              onClick={() => {
+                window.open(
+                  `${process.env.REACT_APP_STRIPE_BILLING_LINK}?prefilled_email=${userEmail}`,
+                  '_blank'
+                );
+              }}
+            />
+          )}
+        </div>
       </div>
 
-      <p className={b('price')}>10$ / {t('plans.month')}</p>
-      <p className={b('priceDesc')}>{t('plans.priceForAnnual')}</p>
-      <FreshButton
-        className={b('button')}
-        color={app.status === AppStatus.INACTIVE ? 'pink' : 'grey'}
-        size="md"
-        text={
-          app.status === AppStatus.INACTIVE
-            ? t('dashboard.billing.addToBilling')
-            : t('dashboard.billing.removeFromBilling')
-        }
-        onClick={toogleAppStatus}
+      <SubscriptionStatusModal
+        isOpen={isModalOpen}
+        subscriptionId={subscription.id}
+        onClose={() => {
+          setIsModalOpen(false);
+        }}
       />
-    </div>
+    </>
   );
 };

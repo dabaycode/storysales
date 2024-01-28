@@ -1,8 +1,7 @@
 import { createAsyncThunk, createSlice, PayloadAction } from '@reduxjs/toolkit';
 import { API } from '@services';
-import { informSlice, MessageTypes } from '@features/inform';
-import i18n from '../../i18n/i18n';
-import { AppPlan, State, UserRole, UserSubscriptionStatus } from './types';
+import { RootState } from '@store';
+import { State, UserRole } from './types';
 
 const initialState: State = {
   user: {
@@ -68,7 +67,7 @@ export const fetchInitUser = createAsyncThunk(
     const { data } = await API.user.init();
 
     if (data) {
-      const state: any = getState();
+      const state = getState() as RootState;
 
       const user = {
         id: data.id,
@@ -76,84 +75,12 @@ export const fetchInitUser = createAsyncThunk(
         email: data.email,
         isEmailConfirmed: data.confirm,
         locale: state.user?.user?.locale ?? 'en',
-        role: data.role ?? UserRole.MEMBER,
-        subscriptionStatus: data.subscription_status,
-        subscriptionId: data.subscription_id,
-        trialStart: data.subscription_trial_start,
-        trialEnd: data.subscription_trial_finish,
-        subscriptionStart: data.subscription_start,
-        subscriptionEnd: data.subscription_finish,
-        isStartTrial: data.price_id === process.env.REACT_APP_STRIPE_DEFAULT_PRICE_ID
+        role: data.role ?? UserRole.MEMBER
       };
 
       dispatch(userSlice.actions.setUser(user));
     } else {
       dispatch(userSlice.actions.setStatus('loaded'));
-    }
-  }
-);
-
-export const fetchUpdateSubscription = createAsyncThunk(
-  'user/fetchUpdateSubscription',
-  async (params: { priceId: string; plan: AppPlan }, { dispatch, getState }) => {
-    const { data } = await API.subscription.updateSubscription({ priceId: params.priceId });
-
-    if (
-      (data && data.status === UserSubscriptionStatus.ACTIVE) ||
-      data.status === UserSubscriptionStatus.TRIALING
-    ) {
-      const state: any = getState();
-
-      dispatch(
-        userSlice.actions.setUser({
-          ...state.user.user,
-          plan: params.plan,
-          subscriptionStatus: data.status,
-          subscriptionId: data.id,
-          subscriptionStart: data.current_period_start,
-          subscriptionEnd: data.current_period_end,
-          trialStart: data.trial_start,
-          trialEnd: data.trial_end
-        })
-      );
-
-      dispatch(
-        informSlice.actions.addMessage({
-          type: MessageTypes.SUCCESS,
-          text: i18n.t('notification.subscription.updated')
-        })
-      );
-    }
-  }
-);
-
-export const fetchCancelSubscription = createAsyncThunk(
-  'user/fetchCancelSubscription',
-  async (params, { dispatch, getState }) => {
-    const { data } = await API.subscription.cancelSubscription();
-
-    if (data && data.status === UserSubscriptionStatus.CANCELED) {
-      const state: any = getState();
-
-      dispatch(
-        userSlice.actions.setUser({
-          ...state.user.user,
-          plan: AppPlan.FREE,
-          subscriptionStatus: UserSubscriptionStatus.CANCELED,
-          subscriptionId: undefined,
-          subscriptionStart: undefined,
-          subscriptionEnd: undefined,
-          trialStart: undefined,
-          trialEnd: undefined
-        })
-      );
-
-      dispatch(
-        informSlice.actions.addMessage({
-          type: MessageTypes.SUCCESS,
-          text: i18n.t('notification.subscription.canceled')
-        })
-      );
     }
   }
 );

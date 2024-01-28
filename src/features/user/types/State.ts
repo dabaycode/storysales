@@ -34,13 +34,6 @@ export interface State {
     isEmailConfirmed: boolean;
     locale: string;
     role: UserRole;
-    subscriptionStatus?: UserSubscriptionStatus;
-    subscriptionId?: string;
-    trialStart?: number;
-    trialEnd?: number;
-    subscriptionStart?: number;
-    subscriptionEnd?: number;
-    isStartTrial?: boolean;
   };
   status: 'idle' | 'loading' | 'loaded';
 }

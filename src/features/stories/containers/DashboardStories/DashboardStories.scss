@@ -95,8 +95,8 @@
   }
 
   &__toolbarBtn {
-    width: 48px;
-    height: 48px;
+    width: 40px;
+    height: 40px;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -105,11 +105,6 @@
     background: transparent;
     border-radius: 12px;
     transition: .225s all ease-in-out;
-    margin-right: 12px;
-
-    &:last-child {
-      margin-right: 0;
-    }
 
     &:hover {
       background: map-get($fresh-theme-colors, 'black');
@@ -129,6 +124,7 @@
     width: calc(100% - 20px);
     display: flex;
     justify-content: center;
+    gap: 3px;
   }
 
   &__btn-icon {

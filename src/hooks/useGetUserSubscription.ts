@@ -10,6 +10,7 @@ export const useGetUserSubscription = () => {
 
   const [userSubcription, setUserSubcription] = useState({
     userId: '',
+    subscriptionId: '',
     plan: AppPlan.FREE,
     trialLeft: 0,
     subscriptionLeft: 0,
@@ -24,6 +25,7 @@ export const useGetUserSubscription = () => {
     if (user.id && user.role === UserRole.ADMIN) {
       setUserSubcription({
         userId: user.id,
+        subscriptionId: currentApp?.subscriptionId || '',
         plan: AppPlan.BUSINESS,
         trialLeft: 0,
         subscriptionLeft: 0,
@@ -34,9 +36,9 @@ export const useGetUserSubscription = () => {
         isAppOwner: currentApp?.ownerId === user.id
       });
     } else if (user.id && currentApp?.plan) {
-      const trialLeft = user.trialEnd ? (user.trialEnd * 1000 - Date.now()) / 1000 : 0;
-      const subscriptionLeft = user.subscriptionEnd
-        ? (user.subscriptionEnd * 1000 - Date.now()) / 1000
+      const trialLeft = currentApp?.trialEnd ? (currentApp.trialEnd * 1000 - Date.now()) / 1000 : 0;
+      const subscriptionLeft = currentApp?.subscriptionEnd
+        ? (currentApp.subscriptionEnd * 1000 - Date.now()) / 1000
         : 0;
 
       let userPlan = currentApp.plan;
@@ -45,13 +47,14 @@ export const useGetUserSubscription = () => {
       const isSubscriptionExpired = subscriptionLeft <= 0;
 
       const isUnpaid =
-        user.subscriptionStatus === UserSubscriptionStatus.INCOMPLETE ||
-        user.subscriptionStatus === UserSubscriptionStatus.UNPAID ||
-        user.subscriptionStatus === UserSubscriptionStatus.INCOMPLETE_EXPIRED;
-
+        currentApp.subscriptionStatus === UserSubscriptionStatus.INCOMPLETE ||
+        currentApp.subscriptionStatus === UserSubscriptionStatus.UNPAID ||
+        currentApp.subscriptionStatus === UserSubscriptionStatus.INCOMPLETE_EXPIRED ||
+        currentApp.subscriptionStatus === UserSubscriptionStatus.PAST_DUE;
       if (
-        ((user.subscriptionStatus === UserSubscriptionStatus.TRIALING && isTrialExpired) ||
-          (user.subscriptionStatus === UserSubscriptionStatus.ACTIVE && isSubscriptionExpired) ||
+        ((currentApp.subscriptionStatus === UserSubscriptionStatus.TRIALING && isTrialExpired) ||
+          (currentApp.subscriptionStatus === UserSubscriptionStatus.ACTIVE &&
+            isSubscriptionExpired) ||
           isUnpaid) &&
         user.role === UserRole.MEMBER
       ) {
@@ -61,17 +64,19 @@ export const useGetUserSubscription = () => {
       setUserSubcription({
         userId: user.id,
         plan: userPlan,
+        subscriptionId: currentApp?.subscriptionId || '',
         isTrialing:
-          (user.subscriptionStatus === UserSubscriptionStatus.TRIALING && user.isStartTrial) ||
+          (currentApp.subscriptionStatus === UserSubscriptionStatus.TRIALING &&
+            currentApp.isStartTrial) ||
           false,
         trialLeft,
         subscriptionLeft,
         isUnpaid,
         isSubscribed:
           currentApp.plan !== AppPlan.FREE &&
-          !user.isStartTrial &&
-          (user.subscriptionStatus === UserSubscriptionStatus.TRIALING ||
-            user.subscriptionStatus === UserSubscriptionStatus.ACTIVE),
+          !currentApp.isStartTrial &&
+          (currentApp.subscriptionStatus === UserSubscriptionStatus.TRIALING ||
+            currentApp.subscriptionStatus === UserSubscriptionStatus.ACTIVE),
         isLoaded: true,
         isAppOwner: currentApp.ownerId === user.id
       });

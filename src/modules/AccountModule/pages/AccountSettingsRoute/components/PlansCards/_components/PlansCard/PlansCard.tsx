@@ -68,7 +68,7 @@ export const PlansCard: FC<PlansCardProps> = ({
     }
 
     if (isTrialing) {
-      return { title: t('plans.startNow'), action: onBuyClick };
+      return { title: t('plans.choose'), action: onBuyClick };
     }
 
     if (isActive) {
@@ -83,7 +83,7 @@ export const PlansCard: FC<PlansCardProps> = ({
       return { title: t('plans.downgrade'), action: onDowngradeClick };
     }
 
-    return { title: t('plans.startNow'), action: onBuyClick };
+    return { title: t('plans.choose'), action: onBuyClick };
   };
 
   const getPrice = () => {
@@ -161,43 +161,39 @@ export const PlansCard: FC<PlansCardProps> = ({
         </div>
       </div>
       <div className={b('buttonContainer')}>
-        <>
-          {isLoading ? (
-            <>
-              <Skeleton
-                height={71}
-                style={{
-                  borderRadius: 12
-                }}
-                width="100%"
-              />
-            </>
-          ) : (
-            <>
-              <FreshButton
-                className={b('button').toString()}
-                color={
-                  (isActive && !isTrialing) ||
-                    (isDowngradable && !isActive && !isUpgradable && !isTrialing)
-                    ? 'grey-light'
-                    : 'pink'
+        {isLoading ? (
+          <Skeleton
+            height={71}
+            style={{
+              borderRadius: 12
+            }}
+            width="100%"
+          />
+        ) : (
+          <>
+            <FreshButton
+              className={b('button').toString()}
+              color={
+                (isActive && !isTrialing) ||
+                  (isDowngradable && !isActive && !isUpgradable && !isTrialing)
+                  ? 'grey-light'
+                  : 'pink'
+              }
+              disabled={isUpgrading}
+              size="md"
+              text={getButtonParams()?.title}
+              type="submit"
+              onClick={() => {
+                if (prices) {
+                  getButtonParams()?.action?.(prices[showMode].id, name);
                 }
-                disabled={isUpgrading}
-                size="md"
-                text={getButtonParams()?.title}
-                type="submit"
-                onClick={() => {
-                  if (prices) {
-                    getButtonParams()?.action?.(prices[showMode].id, name);
-                  }
-                }}
-              />
-              <p className={b('buttonDesc')}>
-                {isActive ? t('plans.renewAnytime') : t('plans.cancelAnytime')}
-              </p>
-            </>
-          )}
-        </>
+              }}
+            />
+            <p className={b('buttonDesc')}>
+              {isActive ? t('plans.renewAnytime') : t('plans.cancelAnytime')}
+            </p>
+          </>
+        )}
       </div>
 
       <div className={b('features')}>

@@ -10,9 +10,12 @@
     display: flex;
     justify-content: space-between;
     align-items: flex-start;
-    margin-bottom: 24px;
-    padding-bottom: 24px;
-    border-bottom: 1px solid map-get($fresh-theme-colors, 'grey-light');
+
+    &_borderBottom {
+      margin-bottom: 24px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid map-get($fresh-theme-colors, 'grey-light');
+    }
   }
 
   &__title {

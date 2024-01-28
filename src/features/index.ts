@@ -8,5 +8,6 @@ export * from './inform';
 export * from './stories';
 export * from './storyTemplates';
 export * from './products';
+export * from './subscriptions';
 export * from './fonts';
 export * from './consts';

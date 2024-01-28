@@ -1,19 +1,10 @@
 import { createAsyncThunk, createSlice, PayloadAction } from '@reduxjs/toolkit';
 import { API } from '@services';
-import { groupsSlice, informSlice, MessageTypes } from '@features';
-import { AppPlan } from '@features/user/types';
+import { groupsSlice, informSlice, MessageTypes, subscriptionsSlice } from '@features';
+import { AppPlan, UserSubscriptionStatus } from '@features/user/types';
 import { RootState } from '@store';
 import i18n from '../../i18n/i18n';
-import {
-  App,
-  FormState,
-  AppsState,
-  LocaleType,
-  AppSettings,
-  SavingStatus,
-  AppStatus,
-  AppBase
-} from './types';
+import { App, FormState, AppsState, LocaleType, AppSettings, SavingStatus, AppBase } from './types';
 
 const initialState: AppsState = {
   appsList: [],
@@ -158,12 +149,20 @@ export const fetchCreateApp = createAsyncThunk(
           settings: appData.data.settings,
           share: appData.data.share,
           appLocalization,
-          status: appData.data.status,
+          isActive:
+            appData.data.subscription_status === UserSubscriptionStatus.ACTIVE ||
+            appData.data.subscription_status === UserSubscriptionStatus.TRIALING,
           ownerId: appData.data.user_id,
-          userSubscriptionStatus: appData.data.user_subscription_status,
           plan: appData.data.plan || AppPlan.FREE,
           priceId: appData.data.price_id,
-          collaboratorRole: appData.data.collaboration_role
+          collaboratorRole: appData.data.collaboration_role,
+          subscriptionStatus: appData.data.subscription_status,
+          subscriptionId: appData.data.subscription_id,
+          trialStart: appData.data.subscription_trial_start,
+          trialEnd: appData.data.subscription_trial_finish,
+          subscriptionStart: appData.data.subscription_start,
+          subscriptionEnd: appData.data.subscription_finish,
+          isStartTrial: appData.data.price_id === process.env.REACT_APP_STRIPE_DEFAULT_PRICE_ID
         };
 
         dispatch(appsManagerSlice.actions.createApp(payload));
@@ -192,7 +191,6 @@ export const fetchUpdateApp = createAsyncThunk(
       settingAndroid?: any;
       settingIos?: any;
       share?: boolean;
-      status?: AppStatus;
       noNotification?: boolean;
     },
     { dispatch, getState }
@@ -275,6 +273,8 @@ export const fetchGetApp = createAsyncThunk(
         )
       };
 
+      dispatch(subscriptionsSlice.actions.setCurrentSubscription(null));
+
       dispatch(
         appsManagerSlice.actions.selectApp({
           id: data.data.id,
@@ -288,11 +288,19 @@ export const fetchGetApp = createAsyncThunk(
           share: data.data.share,
           appLocalization,
           ownerId: data.data.user_id,
-          status: data.data.status,
-          userSubscriptionStatus: data.data.user_subscription_status,
+          isActive:
+            data.data.subscription_status === UserSubscriptionStatus.ACTIVE ||
+            data.data.subscription_status === UserSubscriptionStatus.TRIALING,
           plan: data.data.plan || AppPlan.FREE,
           priceId: data.data.price_id,
-          collaboratorRole: data.data.collaboration_role
+          collaboratorRole: data.data.collaboration_role,
+          subscriptionStatus: data.data.subscription_status,
+          subscriptionId: data.data.subscription_id,
+          trialStart: data.data.subscription_trial_start,
+          trialEnd: data.data.subscription_trial_finish,
+          subscriptionStart: data.data.subscription_start,
+          subscriptionEnd: data.data.subscription_finish,
+          isStartTrial: data.data.price_id === process.env.REACT_APP_STRIPE_DEFAULT_PRICE_ID
         })
       );
     }

@@ -1,8 +1,7 @@
 import axios from 'axios';
 import { nanoid } from 'nanoid';
-import { AppStatus, CollabaratorRole, GroupsType, LayerData, Story, Templates } from '@features';
+import { GroupsType, LayerData, Story, Templates } from '@features';
 import { DateTime } from 'luxon';
-import { AppPlan, UserSubscriptionStatus } from '@features/user/types';
 import { Auth } from '@utils';
 
 export const API = {
@@ -27,7 +26,6 @@ export const API = {
           share: false,
           sdk_token: '',
           localization: params.localization,
-          status: AppStatus.INACTIVE,
           settings: {
             groupView: {
               ios: 'circle',
@@ -121,7 +119,6 @@ export const API = {
       settingAndroid?: any;
       settingIos?: any;
       share?: boolean;
-      status?: AppStatus;
       noNotification?: boolean;
     }) {
       return axios({
@@ -135,7 +132,6 @@ export const API = {
           android_app_id: params.androidAppId,
           setting_android: params.settingAndroid,
           share: params.share,
-          status: params.status,
           localization: {
             ...params.appLocalization,
             languages: params.appLocalization.languages.map((item: any) => item.shortName)
@@ -651,6 +647,12 @@ export const API = {
         url: '/stripe/products'
       });
     },
+    subscriptions() {
+      return axios({
+        method: 'get',
+        url: '/stripe/subscriptions'
+      });
+    },
     prices(params: { productId: string }) {
       return axios({
         method: 'get',
@@ -663,25 +665,55 @@ export const API = {
         url: 'stripe/products_trials'
       });
     },
-    createSubscription(params: { priceId: string }) {
+    createSubscription(params: { appId: string; priceId: string }) {
       return axios({
         method: 'post',
         url: '/stripe/subscription',
         data: {
+          app_id: params.appId,
           price_id: params.priceId
         }
       });
     },
-    subscription() {
+    updateSubscriptionItem(params: {
+      subscriptionId: string;
+      subscriptionItemId: string;
+      priceId: string;
+    }) {
       return axios({
-        method: 'get',
-        url: '/stripe/subscription'
+        method: 'put',
+        url: `/stripe/subscriptions/${params.subscriptionId}/subscription_items/${params.subscriptionItemId}`,
+        data: {
+          price: params.priceId
+        }
       });
     },
-    cancelSubscription() {
+    subscription(params: { subscriptionId: string }) {
+      return axios({
+        method: 'get',
+        url: `/stripe/subscriptions/${params.subscriptionId}`
+      });
+    },
+    resumeSubscription(params: { subscriptionId: string }) {
+      return axios({
+        method: 'post',
+        url: `/stripe/subscriptions/${params.subscriptionId}/resume`,
+        data: {
+          billing_cycle_anchor: 'now',
+          proration_behavior: 'always_invoice'
+        }
+      });
+    },
+    cancelSubscription(params: { subscriptionId: string }) {
       return axios({
         method: 'delete',
-        url: '/stripe/subscription'
+        url: `/stripe/subscriptions/${params.subscriptionId}/cancel`
+      });
+    },
+    pauseSubscription(params: { subscriptionId: string }) {
+      return axios({
+        method: 'get',
+        url: `/stripe/subscriptions/${params.subscriptionId}/pause`
       });
     },
     updateSubscription(params: { priceId: string }) {
@@ -693,11 +725,12 @@ export const API = {
         }
       });
     },
-    checkoutSession(params: { priceId: string }) {
+    checkoutSession(params: { appId: string; priceId: string }) {
       return axios({
         method: 'post',
         url: '/stripe/checkout_session',
         data: {
+          app_id: params.appId,
           price_id: params.priceId
         }
       });

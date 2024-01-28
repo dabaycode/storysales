@@ -103,7 +103,8 @@ export const TeamTab: React.FC = () => {
 
   const getCollaboratorRow = (collaborator: Collabarator): FreshTableDataRow => ({
     user: collaborator.email,
-    role: collaboratorsRoleMap[collaborator.role],
+    role: `${collaboratorsRoleMap[collaborator.role]} ${collaborator.status === CollabaratorStatus.NEW ? `(${t('dashboard.team.waitText')})` : ''
+      }`,
     action: (
       <div className={b('actions')}>
         {collaborator.status === CollabaratorStatus.NEW && (
@@ -186,6 +187,7 @@ export const TeamTab: React.FC = () => {
         </div>
 
         <FreshTable
+          alignStart
           dataRows={collaboratorRows ?? []}
           emptyText={t('dashboard.team.noData')}
           headerCols={teamTableHeaderCols}

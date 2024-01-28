@@ -102,11 +102,9 @@ export const DashboardLayout: React.FC<DashboardLayoutProps> = (props) => {
       <ConfirmEmailModal isOpen={isConfirmOpen} onClose={() => setIsConfrimOpen(false)} />
       <PlansModal
         isOpen={!!plansModalType}
-        onClose={
-          plansModalType === 'update'
-            ? () => dispatch(productsSlice.actions.setPlansModalType(undefined))
-            : undefined
-        }
+        onClose={() => {
+          dispatch(productsSlice.actions.setPlansModalType(undefined));
+        }}
       />
     </div>
   );

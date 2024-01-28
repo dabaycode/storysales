@@ -1,17 +1,18 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import block from 'bem-cn';
 import {
   Product,
   ProductFeature,
   ProductPrice,
-  fetchCancelSubscription,
-  fetchUpdateSubscription,
+  fetchPauseSubscription,
+  fetchUpdateSubscriptionItem,
   useFetchProducts
 } from '@features';
 import { useSelector } from 'react-redux';
 import { API } from '@services';
-import { useAppDispatch } from '@store';
+import { RootState, useAppDispatch } from '@store';
 import { AppPlan } from '@features/user/types';
+import { useGetCurrentApp } from '@features/stories/hooks';
 import { useGetUserSubscription } from '@hooks';
 import { PlansCard } from './_components/PlansCard';
 import { PlanCancelModal } from './_components/PlanCancelModal';
@@ -28,11 +29,12 @@ interface PlansCardsProps {
 export const PlansCards: React.FC<PlansCardsProps> = ({ showMode }) => {
   const userSubcription = useGetUserSubscription();
   const dispatch = useAppDispatch();
+  const currentApp = useGetCurrentApp();
 
   useFetchProducts();
 
   const [planUngrading, setPlanUngrading] = useState<AppPlan | undefined>();
-  const [isCancelModalOpen, setIsCancelModalOpen] = useState<boolean>(false);
+  const [cancelSubscriptionId, setCancelSubscriptionId] = useState<string>();
   const [downgradablePlan, setDowngradablePlan] = useState<{
     priceId: string;
     plan?: AppPlan;
@@ -41,8 +43,11 @@ export const PlansCards: React.FC<PlansCardsProps> = ({ showMode }) => {
     plan: undefined
   });
 
-  const productsStatus = useSelector((store: any) => store.products.status);
-  const products = useSelector((store: any) => store.products.products);
+  const productsStatus = useSelector((store: RootState) => store.products.status);
+  const products = useSelector((store: RootState) => store.products.products);
+  const currentSubscription = useSelector(
+    (store: RootState) => store.subscriptions.currentSubscription
+  );
 
   const getSubscriptionAbilities = (product: Product) => {
     if (userSubcription.isSubscribed) {
@@ -83,15 +88,19 @@ export const PlansCards: React.FC<PlansCardsProps> = ({ showMode }) => {
     .sort((a: any, b: any) => a.prices[showMode].amount - b.prices[showMode].amount);
 
   const handleBuyClick = async (priceId: string) => {
-    const { data } = await API.subscription.checkoutSession({ priceId });
+    if (!currentApp) return;
 
-    if (data?.url) {
-      window.open(data.url, '_self');
+    const { data } = await API.subscription.checkoutSession({ appId: currentApp.id, priceId });
+
+    if (data?.data.url && !data.error) {
+      window.open(data.data.url, '_self');
     }
   };
 
   const handleCancelClick = () => {
-    setIsCancelModalOpen(true);
+    if (!userSubcription.subscriptionId) return;
+
+    setCancelSubscriptionId(userSubcription.subscriptionId);
   };
 
   const handleDowngradeClick = (priceId: string, plan?: AppPlan) => {
@@ -102,12 +111,24 @@ export const PlansCards: React.FC<PlansCardsProps> = ({ showMode }) => {
   };
 
   const handleCancelPlan = async () => {
-    await dispatch(fetchCancelSubscription());
-    setIsCancelModalOpen(false);
+    if (!cancelSubscriptionId) {
+      return;
+    }
+
+    await dispatch(
+      fetchPauseSubscription({
+        subscriptionId: cancelSubscriptionId
+      })
+    );
+    setCancelSubscriptionId(undefined);
   };
 
   const handleDowngradePlan = async () => {
-    if (downgradablePlan.priceId !== '' && downgradablePlan.plan) {
+    if (
+      downgradablePlan.priceId !== '' &&
+      downgradablePlan.plan &&
+      currentSubscription?.subscriptionItemId
+    ) {
       const planData = {
         ...downgradablePlan
       };
@@ -120,9 +141,10 @@ export const PlansCards: React.FC<PlansCardsProps> = ({ showMode }) => {
       setPlanUngrading(downgradablePlan.plan);
 
       await dispatch(
-        fetchUpdateSubscription({
+        fetchUpdateSubscriptionItem({
           priceId: planData.priceId,
-          plan: planData.plan as AppPlan
+          subscriptionId: userSubcription.subscriptionId,
+          subscriptionItemId: currentSubscription.subscriptionItemId
         })
       );
 
@@ -133,12 +155,15 @@ export const PlansCards: React.FC<PlansCardsProps> = ({ showMode }) => {
   const handleUpdateClick = async (priceId: string, plan?: AppPlan) => {
     setPlanUngrading(plan);
 
-    await dispatch(
-      fetchUpdateSubscription({
-        priceId,
-        plan: plan ?? AppPlan.FREE
-      })
-    );
+    if (currentSubscription?.subscriptionItemId) {
+      await dispatch(
+        fetchUpdateSubscriptionItem({
+          priceId,
+          subscriptionId: userSubcription.subscriptionId,
+          subscriptionItemId: currentSubscription.subscriptionItemId
+        })
+      );
+    }
 
     setPlanUngrading(undefined);
   };
@@ -171,8 +196,8 @@ export const PlansCards: React.FC<PlansCardsProps> = ({ showMode }) => {
 
       <PlanCancelModal
         handleCancelPlan={handleCancelPlan}
-        isOpen={isCancelModalOpen}
-        onClose={() => setIsCancelModalOpen(false)}
+        isOpen={!!cancelSubscriptionId}
+        onClose={() => setCancelSubscriptionId(undefined)}
       />
 
       <PlanDowngradeModal

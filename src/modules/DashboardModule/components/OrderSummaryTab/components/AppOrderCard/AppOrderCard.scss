@@ -16,9 +16,60 @@
 
   &__titleContainer {
     display: flex;
-    align-items: center;
-    margin-bottom: 24px;
+    flex-direction: column;
+    margin-bottom: 16px;
     gap: 12px;
+  }
+
+  &__actionContainer {
+    margin-bottom: 24px !important;
+  }
+
+  &__desc {
+    font-size: 12px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 120%;
+    margin: 0;
+  }
+
+  &__info {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-bottom: 24px;
+  }
+
+  &__infoItemLink {
+    cursor: pointer;
+    margin-left: 10px;
+    font-size: 12px;
+    font-style: normal;
+    font-weight: 400;
+    color: map-get($fresh-theme-colors, 'pink');
+
+    &:hover {
+      text-decoration: none;
+      color: map-get($fresh-theme-colors, 'pink');
+    }
+  }
+
+  &__infoItemContainer {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  &__infoItem {
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 18px;
+    margin: 0;
+  }
+
+  &__infoItemValue {
+    font-weight: 700;
   }
 
   &__price {
@@ -53,5 +104,11 @@
     font-style: normal;
     font-weight: 400;
     line-height: 120%;
+  }
+
+  &__buttonContainer {
+    display: flex;
+    align-items: center;
+    gap: 12px;
   }
 }

@@ -16,16 +16,21 @@ interface FreshTableProps {
   headerCols: FreshTableHeaderCol[];
   dataRows: FreshTableDataRow[];
   emptyText: string;
+  alignStart?: boolean;
   isLoading?: boolean;
 }
 
 const b = block('FreshTable');
 
-const renderDataRow = (row: FreshTableDataRow, headerCols: FreshTableHeaderCol[]) => (
+const renderDataRow = (
+  row: FreshTableDataRow,
+  headerCols: FreshTableHeaderCol[],
+  alignStart?: boolean
+) => (
   <div className={b('tableRow')}>
     {headerCols.map((col: FreshTableHeaderCol, index) => (
       <div
-        className={b('tableCol', { first: index === 0 })}
+        className={b('tableCol', { first: index === 0, start: alignStart })}
         key={`fresh-table-col-${col.key}-${index}`}
       >
         {typeof row[col.key] === 'string' ? (
@@ -42,7 +47,8 @@ export const FreshTable: React.FC<FreshTableProps> = ({
   headerCols,
   dataRows,
   isLoading,
-  emptyText
+  emptyText,
+  alignStart
 }) => (
   <div
     className={b()}
@@ -52,7 +58,7 @@ export const FreshTable: React.FC<FreshTableProps> = ({
   >
     <div className={b('tableHeader')}>
       {headerCols.map((col, index) => (
-        <div className={b('tableCol', { first: index === 0, head: true })}>
+        <div className={b('tableCol', { first: index === 0, head: true, start: alignStart })}>
           <p className={b('tableText', { bold: true })}>{col.title}</p>
         </div>
       ))}
@@ -84,7 +90,7 @@ export const FreshTable: React.FC<FreshTableProps> = ({
       <>
         {dataRows.length > 0 ? (
           <div className={b('tableContent')}>
-            {dataRows.map((row) => renderDataRow(row, headerCols))}
+            {dataRows.map((row) => renderDataRow(row, headerCols, alignStart))}
           </div>
         ) : (
           <div

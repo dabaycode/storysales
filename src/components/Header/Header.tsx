@@ -23,12 +23,13 @@ type HeaderProps = {
   centerNav?: React.ReactElement;
   className?: string;
   withLogo?: boolean;
+  noTrialTimer?: boolean;
 };
 
 const b = block('Header');
 
 export const Header: React.FC<HeaderProps> = (props) => {
-  const { leftNav, centerNav, className, withLogo = true } = props;
+  const { leftNav, centerNav, className, withLogo = true, noTrialTimer } = props;
 
   const dispatch = useAppDispatch();
   const history = useHistory();
@@ -68,7 +69,7 @@ export const Header: React.FC<HeaderProps> = (props) => {
             </>
           ) : (
             <>
-              {userSubcription.isTrialing && (
+              {userSubcription.isTrialing && !noTrialTimer && (
                 <>
                   <TrialTimer trialLeftTime={userSubcription.trialLeft} userLocale={user.locale} />
                   <div className={b('separator')} />

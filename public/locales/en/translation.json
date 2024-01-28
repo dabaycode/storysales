@@ -92,7 +92,8 @@
             "appAdmin": "App Admin",
             "appMember": "App Member",
             "owner": "Owner",
-            "appOwner": "App Owner"
+            "appOwner": "App Owner",
+            "waitText": "We are waiting for invite to be accepted"
         },
         "modals": {
             "schedule": {
@@ -219,6 +220,9 @@
         },
         "billing": {
             "active": "Active",
+            "trial": "Trial",
+            "pastDue": "Past due",
+            "inactive": "Inactive",
             "addToBilling": "Add to billing",
             "removeFromBilling": "Switch off project",
             "addToBillingDesc": "Add project to billing for unlock premium features",
@@ -234,7 +238,24 @@
             "project": "Project",
             "change": "Change",
             "billedMonthly": "Billed monthly",
-            "billedAnnually": "Billed annually"
+            "billedAnnually": "Billed annually",
+            "subscription": "Subscription",
+            "paymentMethod": "Payment method",
+            "creditCard": "Credit card",
+            "statusSubscription": "Status subscription is",
+            "trialEndDay": "Trial end day is",
+            "goToBilling": "Go to Billing Account",
+            "payNow": "Pay now",
+            "changeSubsriptionStatusModalTitle": "Change status for your subscription",
+            "chooseStatus": "Choose status",
+            "cancel": "Cancel",
+            "choosePlan": "Choose plan",
+            "updateSubscription": "Update subscription",
+            "yourSubscriptionWillEnd": "Your subscription will end",
+            "updateStatus": "Update status",
+            "choosePlanDesc": "Choose plan for your app",
+            "additional": "Additional:",
+            "billingIssue":"Billing issue"
         },
         "groups": {
             "identificator": "Identificator",
@@ -375,6 +396,7 @@
         "trialExpired": "Trial expired",
         "left": "left",
         "free": "free",
+        "choose": "Choose",
         "upgrade": "Upgrade",
         "downgrade": "Downgrade",
         "indie": "Indie",

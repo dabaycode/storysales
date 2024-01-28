@@ -1,11 +1,11 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import block from 'bem-cn';
 import { useTranslation } from 'react-i18next';
 import { useSelector } from 'react-redux';
-import { RootState } from '@store';
-import { App, AppBase } from '@features';
+import { RootState, useAppDispatch } from '@store';
+import { fetchInitSubscription, fetchInitSubscriptions } from '@features';
 import Skeleton from 'react-loading-skeleton';
-import { AppOrderCard, OrderSummaryCard } from './components';
+import { AppOrderCard } from './components';
 import './OrderSummaryTab.scss';
 
 const b = block('OrderSummaryTab');
@@ -14,15 +14,26 @@ interface OrderSummaryTabProps {
   appId: string;
 }
 
-export const OrderSummaryTab: React.FC<OrderSummaryTabProps> = ({ appId }) => {
+export const OrderSummaryTab: React.FC<OrderSummaryTabProps> = () => {
   const { t } = useTranslation();
 
   const user = useSelector((state: RootState) => state.user.user);
   const apps = useSelector((state: RootState) => state.appManager);
-  const currentApp = apps.current;
-  const ownedApps = apps.appsList.filter(
-    (app: AppBase) => app.ownerId === user.id && app.id !== appId
+  const currentSubscription = useSelector(
+    (state: RootState) => state.subscriptions.currentSubscription
   );
+  const currentApp = apps.current;
+
+  const dispatch = useAppDispatch();
+
+  useEffect(() => {
+    dispatch(fetchInitSubscriptions());
+  }, []);
+
+  useEffect(() => {
+    if (!currentApp?.subscriptionId) return;
+    dispatch(fetchInitSubscription({ subscriptionId: currentApp.subscriptionId }));
+  }, [currentApp]);
 
   return (
     <div className={b()}>
@@ -31,10 +42,9 @@ export const OrderSummaryTab: React.FC<OrderSummaryTabProps> = ({ appId }) => {
           <p className={b('title')}>{t('dashboard.billing.addToBilling')}</p>
           <p className={b('desc')}>{t('dashboard.billing.addToBillingDesc')}</p>
         </div>
-
         <div className={b('cards')}>
           {currentApp && currentApp.ownerId === user.id ? (
-            <AppOrderCard app={currentApp} />
+            <AppOrderCard app={currentApp} subscription={currentSubscription ?? undefined} />
           ) : (
             <Skeleton
               height={218}
@@ -45,26 +55,6 @@ export const OrderSummaryTab: React.FC<OrderSummaryTabProps> = ({ appId }) => {
             />
           )}
         </div>
-      </div>
-      <div className={b('col')}>
-        <div className={b('headerRight')}>
-          <p className={b('titleRight')}>{t('dashboard.billing.orderSummary')}</p>
-          {currentApp && currentApp.ownerId === user.id && (
-            <a className={b('applyLink')}>{t('dashboard.billing.applyCoupon')}</a>
-          )}
-        </div>
-
-        {currentApp && currentApp.ownerId === user.id ? (
-          <OrderSummaryCard apps={ownedApps} />
-        ) : (
-          <Skeleton
-            height={277}
-            style={{
-              borderRadius: 12
-            }}
-            width="100%"
-          />
-        )}
       </div>
     </div>
   );

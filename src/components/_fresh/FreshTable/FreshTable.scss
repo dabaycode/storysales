@@ -34,6 +34,10 @@
     padding: 22px;
     transition: 0.225s ease all;
 
+    &_start {
+      justify-content: flex-start;
+    }
+
     &_head {
       background-color: #F8F7F8;
       border: none;

@@ -356,19 +356,17 @@ export const DashboardStories: React.FC<PropsType> = ({ isLoading, type }) => {
                             />
                           </button>
 
-                          {filter === StoryStatus.ACTIVE && (
-                            <button
-                              className={b('toolbarBtn')}
-                              onClick={() =>
-                                openShareModal({
-                                  storyId: story.id,
-                                  layerId: story.layerData.layersGroupId
-                                })
-                              }
-                            >
-                              <Icon className={b('toolbarBtnIcon').toString()} name="share" />
-                            </button>
-                          )}
+                          <button
+                            className={b('toolbarBtn')}
+                            onClick={() =>
+                              openShareModal({
+                                storyId: story.id,
+                                layerId: story.layerData.layersGroupId
+                              })
+                            }
+                          >
+                            <Icon className={b('toolbarBtnIcon').toString()} name="share" />
+                          </button>
 
                           <button
                             className={b('toolbarBtn')}

@@ -26,14 +26,19 @@ export const PlansModal: React.FC<PlansModalProps> = ({ isOpen, onClose }) => {
           <p className={b('desc')}>{t('dashboard.modals.plans.desc')}</p>
           <div className={b('switch')}>
             <FreshButton
-              color="transparent-grey"
-              leftIcon={<IconSwitch className={b('switchIcon')} />}
+              color={showMode === 'yearly' ? 'transparent-grey' : 'pink'}
+              leftIcon={
+                <IconSwitch className={b('switchIcon', { white: showMode === 'monthly' })} />
+              }
               size="sm"
-              text={showMode === 'monthly' ? t('plans.switchToAnnual') : t('plans.switchToMonthly')}
+              text={
+                showMode === 'monthly'
+                  ? `${t('plans.switchToAnnual')} (-20%)`
+                  : t('plans.switchToMonthly')
+              }
               type="submit"
               onClick={() => setShowMode(showMode === 'monthly' ? 'yearly' : 'monthly')}
             />
-            <p className={b('switchDesc')}>{t('plans.save20')}</p>
           </div>
         </div>
         <PlansCards showMode={showMode} />
