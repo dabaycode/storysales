@@ -19,9 +19,7 @@ export const OrderSummaryTab: React.FC<OrderSummaryTabProps> = () => {
 
   const user = useSelector((state: RootState) => state.user.user);
   const apps = useSelector((state: RootState) => state.appManager);
-  const currentSubscription = useSelector(
-    (state: RootState) => state.subscriptions.currentSubscription
-  );
+  const subscriptions = useSelector((state: RootState) => state.subscriptions);
   const currentApp = apps.current;
 
   const dispatch = useAppDispatch();
@@ -43,8 +41,13 @@ export const OrderSummaryTab: React.FC<OrderSummaryTabProps> = () => {
           <p className={b('desc')}>{t('dashboard.billing.addToBillingDesc')}</p>
         </div>
         <div className={b('cards')}>
-          {currentApp && currentApp.ownerId === user.id ? (
-            <AppOrderCard app={currentApp} subscription={currentSubscription ?? undefined} />
+          {currentApp &&
+            currentApp.ownerId === user.id &&
+            subscriptions.currentSubscriptionStatus === 'loaded' ? (
+            <AppOrderCard
+              app={currentApp}
+              subscription={subscriptions.currentSubscription ?? undefined}
+            />
           ) : (
             <Skeleton
               height={218}

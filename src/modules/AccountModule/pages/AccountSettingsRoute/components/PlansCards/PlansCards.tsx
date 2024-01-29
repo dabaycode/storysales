@@ -1,10 +1,10 @@
-import React, { useEffect, useState } from 'react';
+import React, { useState } from 'react';
 import block from 'bem-cn';
 import {
   Product,
   ProductFeature,
   ProductPrice,
-  fetchPauseSubscription,
+  fetchCancelSubscription,
   fetchUpdateSubscriptionItem,
   useFetchProducts
 } from '@features';
@@ -116,7 +116,7 @@ export const PlansCards: React.FC<PlansCardsProps> = ({ showMode }) => {
     }
 
     await dispatch(
-      fetchPauseSubscription({
+      fetchCancelSubscription({
         subscriptionId: cancelSubscriptionId
       })
     );

@@ -1,8 +1,8 @@
-import React from 'react';
+import React, { useState } from 'react';
 import block from 'bem-cn';
 import { useTranslation } from 'react-i18next';
 import { useAppDispatch } from '@store';
-import { fetchPauseSubscription, fetchResumeSubscription } from '@features';
+import { fetchCancelSubscription } from '@features';
 import { FreshButton, FreshModal, FreshModalTitle } from '@components/_fresh';
 import { Drop } from '@custom';
 import { Icon } from '@components';
@@ -14,11 +14,12 @@ interface Props {
   onClose(): void;
 }
 
-export const SubscriptionStatusModal: React.FunctionComponent<Props> = (props) => {
+export const SubscriptionStatusModal: React.FC<Props> = (props) => {
   const { isOpen, subscriptionId, onClose } = props;
 
   const b = block('SubscriptionStatusModal');
   const { t } = useTranslation();
+  const [isUpdating, setIsUpdating] = useState(false);
 
   const dispatch = useAppDispatch();
 
@@ -27,7 +28,7 @@ export const SubscriptionStatusModal: React.FunctionComponent<Props> = (props) =
     cancel: t('dashboard.billing.cancel')
   };
 
-  const [currentStatus, setCurrentStatus] = React.useState<'active' | 'cancel'>('active');
+  const [currentStatus, setCurrentStatus] = useState<'active' | 'cancel'>('active');
 
   const control = (
     <div className={b('selector')}>
@@ -65,25 +66,28 @@ export const SubscriptionStatusModal: React.FunctionComponent<Props> = (props) =
           </div>
         </Drop>
 
+        {currentStatus === 'cancel' && (
+          <div className={b('cancelInfo')}>
+            <p className={b('cancelInfoText')}>{t('dashboard.billing.cancelText')}</p>
+          </div>
+        )}
+
         <FreshButton
           className={b('btn').toString()}
-          text={t('dashboard.billing.updateStatus')}
+          disabled={isUpdating}
+          text={isUpdating ? t('dashboard.billing.updating') : t('dashboard.billing.updateStatus')}
           onClick={() => {
-            if (currentStatus === 'active') {
+            if (currentStatus === 'cancel') {
+              setIsUpdating(true);
               dispatch(
-                fetchResumeSubscription({
+                fetchCancelSubscription({
                   subscriptionId
                 })
-              );
-            } else {
-              dispatch(
-                fetchPauseSubscription({
-                  subscriptionId
-                })
-              );
+              ).then(() => {
+                setIsUpdating(false);
+                onClose();
+              });
             }
-
-            onClose();
           }}
         />
       </div>

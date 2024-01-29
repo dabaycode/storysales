@@ -253,9 +253,12 @@
             "updateSubscription": "Update subscription",
             "yourSubscriptionWillEnd": "Your subscription will end",
             "updateStatus": "Update status",
+            "updating": "Updating...",
             "choosePlanDesc": "Choose plan for your app",
             "additional": "Additional:",
-            "billingIssue":"Billing issue"
+            "billingIssue":"Billing issue",
+            "cancelText": "If you cancel your subscription, it will be permanently deleted.",
+            "subscriptionEndText": "Your subscription will end:"
         },
         "groups": {
             "identificator": "Identificator",

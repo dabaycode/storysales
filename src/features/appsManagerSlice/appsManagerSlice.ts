@@ -1,6 +1,12 @@
 import { createAsyncThunk, createSlice, PayloadAction } from '@reduxjs/toolkit';
 import { API } from '@services';
-import { groupsSlice, informSlice, MessageTypes, subscriptionsSlice } from '@features';
+import {
+  fetchCancelSubscription,
+  groupsSlice,
+  informSlice,
+  MessageTypes,
+  subscriptionsSlice
+} from '@features';
 import { AppPlan, UserSubscriptionStatus } from '@features/user/types';
 import { RootState } from '@store';
 import i18n from '../../i18n/i18n';
@@ -116,6 +122,11 @@ export const appsManagerSlice = createSlice({
       );
 
       state.savingStatus = 'saved';
+    },
+    updateSubscriptionStatus: (state, action: PayloadAction<UserSubscriptionStatus>) => {
+      if (state.current) {
+        state.current.subscriptionStatus = action.payload;
+      }
     },
     removeApp: (state, action: PayloadAction<string>) => {
       const findIndex = state.appsList.findIndex(({ id }) => id === action.payload);
@@ -274,7 +285,6 @@ export const fetchGetApp = createAsyncThunk(
       };
 
       dispatch(subscriptionsSlice.actions.setCurrentSubscription(null));
-
       dispatch(
         appsManagerSlice.actions.selectApp({
           id: data.data.id,
@@ -332,36 +342,47 @@ export const fetchGetApps = createAsyncThunk(
 
 export const fetchRemoveApp = createAsyncThunk(
   'appsManager/fetchRemoveApp',
-  async (params: { id: string }, { dispatch, getState }) => {
-    const { data } = await API.apps.remove({ id: params.id });
+  async (params: { id?: string; subscriptionId?: string }, { dispatch, getState }) => {
     const state = getState() as RootState;
 
-    if (data.data && !data.error) {
-      dispatch(appsManagerSlice.actions.removeApp(params.id));
-
-      const leftApps = state.appManager.appsList.filter((item: any) => item.id !== params.id);
-
-      dispatch(groupsSlice.actions.reset());
-
-      if (leftApps.length) {
-        dispatch(fetchGetApp({ appId: leftApps[0].id }));
-      } else {
-        dispatch(appsManagerSlice.actions.reset());
+    const removeApp = async () => {
+      if (!params.id) {
+        return;
       }
 
-      dispatch(
-        informSlice.actions.addMessage({
-          type: MessageTypes.SUCCESS,
-          text: i18n.t('notification.apps.deleted')
-        })
-      );
-    } else {
-      dispatch(
-        informSlice.actions.addMessage({
-          type: MessageTypes.ERROR,
-          text: i18n.t('notification.apps.deleteError')
-        })
-      );
+      const { data } = await API.apps.remove({ id: params.id });
+      if (data.data && !data.error) {
+        dispatch(appsManagerSlice.actions.removeApp(params.id));
+
+        const leftApps = state.appManager.appsList.filter((item: any) => item.id !== params.id);
+
+        dispatch(groupsSlice.actions.reset());
+
+        if (leftApps.length) {
+          dispatch(fetchGetApp({ appId: leftApps[0].id }));
+        } else {
+          dispatch(appsManagerSlice.actions.reset());
+        }
+
+        dispatch(
+          informSlice.actions.addMessage({
+            type: MessageTypes.SUCCESS,
+            text: i18n.t('notification.apps.deleted')
+          })
+        );
+      } else {
+        dispatch(
+          informSlice.actions.addMessage({
+            type: MessageTypes.ERROR,
+            text: i18n.t('notification.apps.deleteError')
+          })
+        );
+      }
+    };
+    if (params.id && params.subscriptionId) {
+      dispatch(fetchCancelSubscription({ subscriptionId: params.subscriptionId })).then(removeApp);
+    } else if (params.id) {
+      removeApp();
     }
   }
 );

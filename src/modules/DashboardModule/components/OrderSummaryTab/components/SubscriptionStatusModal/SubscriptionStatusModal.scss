@@ -65,4 +65,17 @@
     margin: 0;
     color: map-get($theme-colors, 'black');
   }
+
+  &__cancelInfoText {
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 18px;
+    color: map-get($theme-colors, 'black');
+    margin: 0;
+  }
+
+  &__cancelInfo {
+    margin-top: 16px;
+  }
 }

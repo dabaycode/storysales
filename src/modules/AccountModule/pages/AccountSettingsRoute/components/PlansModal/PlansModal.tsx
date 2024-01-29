@@ -1,10 +1,10 @@
-import React from 'react';
+import React, { useState } from 'react';
 import block from 'bem-cn';
-import './PlansModal.scss';
 import { useTranslation } from 'react-i18next';
 import { FreshButton, FreshModal } from '@components/_fresh';
 import { IconSwitch } from '@components';
 import { PlansCards } from '../PlansCards';
+import './PlansModal.scss';
 
 interface PlansModalProps {
   isOpen: boolean;
@@ -16,7 +16,7 @@ export const PlansModal: React.FC<PlansModalProps> = ({ isOpen, onClose }) => {
 
   const { t } = useTranslation();
 
-  const [showMode, setShowMode] = React.useState<'monthly' | 'yearly'>('yearly');
+  const [showMode, setShowMode] = useState<'monthly' | 'yearly'>('yearly');
 
   return (
     <FreshModal isOpen={isOpen} size="lg" onClose={onClose}>

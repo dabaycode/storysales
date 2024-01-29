@@ -80,7 +80,8 @@ export const AppSettingsTab = () => {
     if (app) {
       dispatch(
         fetchRemoveApp({
-          id: app.current?.id ?? ''
+          id: app.current?.id,
+          subscriptionId: app.current?.subscriptionId
         })
       ).then((res) => {
         setDeleteOpen(false);
@@ -128,7 +129,11 @@ export const AppSettingsTab = () => {
             <div className={s('fieldGroup')}>
               <p className={s('fieldLabel')}>{t('dashboard.apps.sdkToken')}</p>
 
-              <FreshOutput className={`${s('descGroup')}`} isCopy value={app.current?.sdkToken ?? ''} />
+              <FreshOutput
+                className={`${s('descGroup')}`}
+                isCopy
+                value={app.current?.sdkToken ?? ''}
+              />
 
               <p className={s('desc')}>{t('dashboard.apps.sdkTokenDesc')}</p>
             </div>

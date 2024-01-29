@@ -1,11 +1,14 @@
 import { createAsyncThunk, createSlice, PayloadAction } from '@reduxjs/toolkit';
 import { API } from '@services';
+import { appsManagerSlice } from '@features/appsManagerSlice';
+import { RootState } from '@store';
 import { Subscription, SubscriptionsState } from './types';
 
 const initialState: SubscriptionsState = {
   subscriptions: [],
   currentSubscription: null,
-  status: 'idle'
+  status: 'idle',
+  currentSubscriptionStatus: 'idle'
 };
 
 export const subscriptionsSlice = createSlice({
@@ -27,6 +30,12 @@ export const subscriptionsSlice = createSlice({
     },
     setStatus: (state, action: PayloadAction<SubscriptionsState['status']>) => {
       state.status = action.payload;
+    },
+    setCurrentSubscriptionStatus: (
+      state,
+      action: PayloadAction<SubscriptionsState['currentSubscriptionStatus']>
+    ) => {
+      state.currentSubscriptionStatus = action.payload;
     }
   }
 });
@@ -63,6 +72,7 @@ export const fetchInitSubscriptions = createAsyncThunk(
           }))
         )
       );
+      dispatch(subscriptionsSlice.actions.setStatus('loaded'));
     } else {
       dispatch(subscriptionsSlice.actions.setStatus('loaded'));
     }
@@ -73,7 +83,7 @@ export const fetchUpdateSubscriptionItem = createAsyncThunk(
   'subscriptions/fetchUpdateSubscriptionItem',
   async (
     params: { subscriptionId: string; priceId: string; subscriptionItemId: string },
-    { dispatch }
+    { dispatch, getState }
   ) => {
     const { data } = await API.subscription.updateSubscriptionItem({
       subscriptionId: params.subscriptionId,
@@ -81,18 +91,34 @@ export const fetchUpdateSubscriptionItem = createAsyncThunk(
       subscriptionItemId: params.subscriptionItemId
     });
 
-    console.log(data);
+    const state = getState() as RootState;
 
-    // dispatch(
-    //   subscriptionsSlice.actions.updateCurrentSubscription({
-    //     plan: {
-    //       id: data.data.items.data[0].plan.id,
-    //       amount: data.data.items.data[0].plan.amount,
-    //       interval: data.data.items.data[0].plan.interval,
-    //       currency: data.data.items.data[0].plan.currency
-    //     }
-    //   })
-    // );
+    const currentApp = state.appManager.current;
+
+    if (currentApp) {
+      dispatch(
+        appsManagerSlice.actions.updateApp({
+          ...currentApp,
+          plan: data.data.plan.product.name,
+          subscriptionId: data.data.subscription
+        })
+      );
+    }
+
+    dispatch(
+      subscriptionsSlice.actions.updateCurrentSubscription({
+        id: data.data.subscription,
+        subscriptionItemId: data.data.id,
+        plan: {
+          id: data.data.plan.id,
+          amount: data.data.plan.amount,
+          interval: data.data.plan.interval,
+          currency: data.data.plan.currency,
+          name: data.data.plan.product.name,
+          description: data.data.plan.product.description
+        }
+      })
+    );
   }
 );
 
@@ -115,6 +141,7 @@ export const fetchCancelSubscription = createAsyncThunk(
     });
 
     dispatch(subscriptionsSlice.actions.updateCurrentSubscription({ status: data.data.status }));
+    dispatch(appsManagerSlice.actions.updateSubscriptionStatus(data.data.status));
   }
 );
 
@@ -135,6 +162,8 @@ export const fetchInitSubscription = createAsyncThunk(
     const { data: subscriptionData } = await API.subscription.subscription({
       subscriptionId: params.subscriptionId
     });
+
+    dispatch(subscriptionsSlice.actions.setCurrentSubscriptionStatus('loading'));
 
     if (subscriptionData.data && !subscriptionData.error) {
       const appPlan = subscriptionData.data.items.data.length
@@ -178,6 +207,10 @@ export const fetchInitSubscription = createAsyncThunk(
             : undefined
         })
       );
+
+      dispatch(subscriptionsSlice.actions.setCurrentSubscriptionStatus('loaded'));
+    } else {
+      dispatch(subscriptionsSlice.actions.setCurrentSubscriptionStatus('loaded'));
     }
   }
 );

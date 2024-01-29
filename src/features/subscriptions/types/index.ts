@@ -29,5 +29,6 @@ export interface Subscription {
 export interface SubscriptionsState {
   subscriptions: Subscription[];
   currentSubscription: Subscription | null;
+  currentSubscriptionStatus: 'idle' | 'loading' | 'loaded';
   status: 'idle' | 'loading' | 'loaded';
 }
