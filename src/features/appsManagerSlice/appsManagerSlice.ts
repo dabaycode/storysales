@@ -284,7 +284,6 @@ export const fetchGetApp = createAsyncThunk(
         )
       };
 
-      dispatch(subscriptionsSlice.actions.setCurrentSubscription(null));
       dispatch(
         appsManagerSlice.actions.selectApp({
           id: data.data.id,

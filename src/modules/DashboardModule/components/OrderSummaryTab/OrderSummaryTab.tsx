@@ -3,7 +3,7 @@ import block from 'bem-cn';
 import { useTranslation } from 'react-i18next';
 import { useSelector } from 'react-redux';
 import { RootState, useAppDispatch } from '@store';
-import { fetchInitSubscription, fetchInitSubscriptions } from '@features';
+import { fetchInitSubscription, fetchInitSubscriptions, subscriptionsSlice } from '@features';
 import Skeleton from 'react-loading-skeleton';
 import { AppOrderCard } from './components';
 import './OrderSummaryTab.scss';
@@ -29,8 +29,18 @@ export const OrderSummaryTab: React.FC<OrderSummaryTabProps> = () => {
   }, []);
 
   useEffect(() => {
-    if (!currentApp?.subscriptionId) return;
-    dispatch(fetchInitSubscription({ subscriptionId: currentApp.subscriptionId }));
+    if (!currentApp) return;
+
+    if (!currentApp.subscriptionId) {
+      dispatch(subscriptionsSlice.actions.setCurrentSubscription(null));
+      dispatch(subscriptionsSlice.actions.setCurrentSubscriptionStatus('loaded'));
+      return;
+    }
+
+    if (currentApp.subscriptionId !== subscriptions.currentSubscription?.id) {
+      dispatch(subscriptionsSlice.actions.setCurrentSubscriptionStatus('loading'));
+      dispatch(fetchInitSubscription({ subscriptionId: currentApp.subscriptionId }));
+    }
   }, [currentApp]);
 
   return (

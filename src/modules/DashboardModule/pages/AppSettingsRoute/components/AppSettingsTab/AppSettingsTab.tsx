@@ -83,7 +83,7 @@ export const AppSettingsTab = () => {
           id: app.current?.id,
           subscriptionId: app.current?.subscriptionId
         })
-      ).then((res) => {
+      ).then(() => {
         setDeleteOpen(false);
         history.push(`/dashboard`);
       });
