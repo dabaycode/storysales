@@ -10,9 +10,17 @@ type PropsTypes = {
   handleOpen?: (isOpen: boolean) => void;
   children: any;
   isRight?: boolean;
+  container?: string | HTMLElement | React.RefObject<HTMLElement> | undefined;
 };
 
-export const Drop = ({ className, control, children, isRight, handleOpen }: PropsTypes) => {
+export const Drop = ({
+  className,
+  container,
+  control,
+  children,
+  isRight,
+  handleOpen
+}: PropsTypes) => {
   const [dropdownOpen, setDropdownOpen] = useState(false);
 
   const toggleDropdown = useCallback(() => setDropdownOpen(!dropdownOpen), [dropdownOpen]);
@@ -35,6 +43,10 @@ export const Drop = ({ className, control, children, isRight, handleOpen }: Prop
       <DropdownMenu
         className={`${CLASS_NAME}__dropdown ${isRight ? `${CLASS_NAME}__dropdown_right` : null}`}
         right={isRight}
+        onClick={(e) => {
+          e.stopPropagation();
+          setDropdownOpen(false);
+        }}
       >
         {children}
       </DropdownMenu>

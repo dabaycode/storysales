@@ -15,6 +15,7 @@ export type Product = {
   description: string;
   prices: ProductPrice[];
   features: ProductFeature[];
+  isDisabledForSoon?: boolean;
 };
 
 export interface ProductsState {

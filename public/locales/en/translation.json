@@ -393,6 +393,7 @@
         "month": "month",
         "year": "year",
         "active": "Active",
+        "soon": "Soon",
         "cancel": "Cancel",
         "upgrading": "Upgrading...",
         "downgrading": "Downgrading...",

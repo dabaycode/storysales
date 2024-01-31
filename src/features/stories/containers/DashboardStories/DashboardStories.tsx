@@ -60,6 +60,7 @@ export const DashboardStories: React.FC<PropsType> = ({ isLoading, type }) => {
   const dispatch = useAppDispatch();
   const app = useSelector((store: RootState) => store.appManager);
   const stories = useSelector((store: RootState) => store.stories.stories);
+  const onboardings = useSelector((store: RootState) => store.onboardings.onboardings);
   const storiesStatus = useSelector((store: RootState) => store.stories.status);
   const isFirstStoriesLoad = useSelector((store: RootState) => store.stories.isFirstLoad);
   const filter = useSelector((state: RootState) => state.stories.filter);
@@ -99,7 +100,8 @@ export const DashboardStories: React.FC<PropsType> = ({ isLoading, type }) => {
       !isFirstStoriesLoad &&
       !storiesArr.length &&
       subsription.plan !== AppPlan.INDIE &&
-      subsription.plan !== AppPlan.FREE
+      subsription.plan !== AppPlan.FREE &&
+      onboardings.length
     ) {
       dispatch(storiesSlice.actions.setIsFirstLoad(true));
       history.push(`/dashboard/${appId}/onboarding`);

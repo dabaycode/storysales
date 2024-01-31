@@ -28,6 +28,7 @@ interface PlansCardProps {
   isUpgrading?: boolean;
   isTrialing?: boolean;
   showMode?: 'monthly' | 'yearly';
+  isDisabledForSoon?: boolean;
   prices?: {
     monthly: PlanPrice;
     yearly: PlanPrice;
@@ -44,6 +45,7 @@ export const PlansCard: FC<PlansCardProps> = ({
   description,
   showMode = 'yearly',
   prices,
+  isDisabledForSoon,
   isActive,
   isTrialing,
   isUpgradable,
@@ -59,6 +61,10 @@ export const PlansCard: FC<PlansCardProps> = ({
   const { t } = useTranslation();
 
   const getButtonParams = () => {
+    if (isDisabledForSoon) {
+      return { title: t('plans.choose') };
+    }
+
     if (isUpgrading) {
       if (isDowngradable && !isUpgradable) {
         return { title: t('plans.downgrading') };
@@ -107,7 +113,11 @@ export const PlansCard: FC<PlansCardProps> = ({
   };
 
   return (
-    <div className={b()}>
+    <div
+      className={b({
+        disabled: isDisabledForSoon
+      })}
+    >
       <div className={b('titleContainer')}>
         {isLoading ? (
           <Skeleton
@@ -121,6 +131,9 @@ export const PlansCard: FC<PlansCardProps> = ({
           <>
             <div className={b('title')}>{name}</div>
             {isActive && <span className={b('label')}>{t('plans.active')}</span>}
+            {isDisabledForSoon && (
+              <span className={b('label', { right: true })}>{t('plans.soon')}</span>
+            )}
           </>
         )}
       </div>
