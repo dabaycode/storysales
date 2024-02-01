@@ -69,7 +69,7 @@ export const LocaleSelector: React.FC<Props> = memo(({ theme = 'dark', isRight }
                 >
                   <div
                     className={b('icon')}
-                    dangerouslySetInnerHTML={{ __html: item.icon as string }}
+                    dangerouslySetInnerHTML={{ __html: item?.icon ? (item.icon as string) : '' }}
                   />
                   <p className={b('menuItemTitle')}>{item.name}</p>
 
