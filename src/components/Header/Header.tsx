@@ -48,6 +48,10 @@ export const Header: React.FC<HeaderProps> = (props) => {
   const userSubcription = useGetUserSubscription();
 
   const getHeaderAction = () => {
+    if (userSubcription.isTrialing && !noTrialTimer) {
+      return <TrialTimer trialLeftTime={userSubcription.trialLeft} userLocale={user.locale} />;
+    }
+
     if (userSubcription.isUnpaid) {
       return (
         <HeaderAction

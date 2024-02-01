@@ -100,7 +100,7 @@ export const AppOrderCard: React.FC<AppOrderCardProps> = ({ app, subscription })
               : t('dashboard.billing.billedAnnually')
           }
           theme="transparent"
-          value={`${app.plan} (${price})`}
+          value={`${subscription?.plan?.name ?? app.plan} (${price})`}
         />
 
         <div className={b('info')}>
