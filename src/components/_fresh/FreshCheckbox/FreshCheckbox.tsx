@@ -18,7 +18,6 @@ export const FreshCheckbox: React.FunctionComponent<Props> = (props) => {
   const { label, name, type = 'square', value, className, onChange, invalid } = props;
 
   return (
-    // eslint-disable-next-line jsx-a11y/label-has-associated-control
     <label
       className={`${b({
         disabled: !onChange

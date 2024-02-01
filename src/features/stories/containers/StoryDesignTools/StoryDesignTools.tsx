@@ -2,16 +2,21 @@ import React, { useCallback, useMemo } from 'react';
 import { useParams } from 'react-router-dom';
 import { useSelector } from 'react-redux';
 import {
+  AppCollaborationFeatures,
   fetchChangeTemplateStoriesLayerVisibility,
   fetchCreateTemplateStory,
   fetchRemoveTemplateLayersGroup,
   fetchRemoveTemplateStory,
   fetchUpdateTemplateLayersGroupStatus,
+  getInteractiveWidgetIds,
   GroupsType,
   SettingsOpenLayerSelect,
   SIZE_PRESETS,
   SizePresetKeys,
-  Templates
+  Templates,
+  useGetAccessByCollaboratorRole,
+  useGetActionByAccess,
+  useGetActionByCollaboratorRole
 } from '@features';
 import { RootState, useAppDispatch } from '@store';
 import {
@@ -32,7 +37,7 @@ import {
 } from '@features/stories/storiesSlice';
 import { nanoid } from 'nanoid';
 import { BackgroundBlob, StoryStatus } from '@features/stories/types';
-import { informSlice } from '@features/inform';
+import { MessageTypes, informSlice } from '@features/inform';
 import { onUploadProgress } from '@features/inform/utils';
 import { useTranslation } from 'react-i18next';
 import {
@@ -45,6 +50,7 @@ import { useGroupPublish } from '@features/groups/hooks';
 import { COLOR_DEFAULT } from '@modules/EditorModule/widgets/_components/ColorPicker/constants/colorPickerStyles';
 import block from 'bem-cn';
 import { BackgroundColorType, BackgroundType, MediaType } from '@storysdk/react';
+import { AppFeatures } from '@features/user/consts';
 import { Icon, SwitchGroup } from '@components';
 import { getActiveStoriesFlattenedArr, getInitStoryParams } from '@utils';
 import { SettingsButton } from '../../editorSettings/components/SettingsButton/SettingsButton';
@@ -100,6 +106,8 @@ export const StoryDesignTools: React.FC = () => {
     title: `#${index + 1}`
   }));
 
+  const interactiveWidgetIds = getInteractiveWidgetIds(selectedStory?.widgets ?? []);
+
   let lastLayersGroupPosition = 0;
 
   Object.values(stories).forEach((story) => {
@@ -111,6 +119,16 @@ export const StoryDesignTools: React.FC = () => {
   const { t } = useTranslation();
 
   useGroupPublish(appId, groupId);
+  const onActionClick = useGetActionByAccess();
+  const onActionClickCollaborator = useGetActionByCollaboratorRole();
+
+  const isDeleteAvailable = useGetAccessByCollaboratorRole({
+    feature: AppCollaborationFeatures.REMOVE_STORIES
+  });
+
+  const isPublishAvailable = useGetAccessByCollaboratorRole({
+    feature: AppCollaborationFeatures.PUBLISH_STORIES
+  });
 
   const handleChangeBackground = (background: BackgroundBlob | BackgroundType): void => {
     if (background.type === 'video' || background.type === 'image') {
@@ -119,7 +137,7 @@ export const StoryDesignTools: React.FC = () => {
       dispatch(
         informSlice.actions.addMessage({
           id: newModalId,
-          type: 'progress',
+          type: MessageTypes.PROGRESS,
           // @ts-ignore
           text: background.value.name
         })
@@ -301,7 +319,8 @@ export const StoryDesignTools: React.FC = () => {
           appId,
           groupId,
           layersGroupId: selectedLayersGroupId,
-          status
+          status,
+          noNotification: status === StoryStatus.ACTIVE
         })
       );
 
@@ -479,7 +498,19 @@ export const StoryDesignTools: React.FC = () => {
         <SettingsBox.Field>
           <SettingsButton
             icon={<Icon name={isPublished ? 'archive' : 'publish'} />}
-            onClick={() => handleChangeSatus(isPublished ? StoryStatus.DRAFT : StoryStatus.ACTIVE)}
+            onClick={() =>
+              onActionClickCollaborator(AppCollaborationFeatures.PUBLISH_STORIES, () =>
+                !isPublished
+                  ? onActionClick(AppFeatures.PUBLISH_STORIES, () => {
+                    interactiveWidgetIds.length > 0
+                      ? onActionClick(AppFeatures.INTERACTIVE_WIDGETS, () => {
+                        handleChangeSatus(StoryStatus.ACTIVE);
+                      })
+                      : handleChangeSatus(StoryStatus.ACTIVE);
+                  })
+                  : handleChangeSatus(StoryStatus.DRAFT)
+              )
+            }
           >
             {isPublished ? t('dashboard.stories.removeToDraft') : t('dashboard.stories.publish')}
           </SettingsButton>
@@ -503,16 +534,24 @@ export const StoryDesignTools: React.FC = () => {
 
         <SettingsBox.Field>
           {onDefaultLocale ? (
-            <SettingsButton icon={<Icon name="delete" />} onClick={handleRemoveLayersGroup}>
-              {t('editor.delete')}
-            </SettingsButton>
+            <>
+              {isDeleteAvailable && (
+                <SettingsButton icon={<Icon name="delete" />} onClick={handleRemoveLayersGroup}>
+                  {t('editor.delete')}
+                </SettingsButton>
+              )}
+            </>
           ) : (
-            <SettingsButton
-              icon={<Icon name={isActive ? 'hide' : 'show'} />}
-              onClick={() => handleChangeVisibility(!!isActive)}
-            >
-              {isActive ? t('editor.hide') : t('editor.show')}
-            </SettingsButton>
+            <>
+              {isPublishAvailable && (
+                <SettingsButton
+                  icon={<Icon name={isActive ? 'hide' : 'show'} />}
+                  onClick={() => handleChangeVisibility(!!isActive)}
+                >
+                  {isActive ? t('editor.hide') : t('editor.show')}
+                </SettingsButton>
+              )}
+            </>
           )}
         </SettingsBox.Field>
       </SettingsBox.Group>

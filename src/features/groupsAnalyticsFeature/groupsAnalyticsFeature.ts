@@ -3,6 +3,7 @@ import { API } from '@services';
 import { groupStatisticDataAdapter, storiesAnalyticsGroupSlice, StoriesGroupBase } from '@features';
 import { RangeType } from '@features/storiesAnalyticsFeature/types';
 import { DateTime } from 'luxon';
+import { RootState } from '@store';
 
 interface GroupsState {
   appId: string | null;
@@ -37,7 +38,7 @@ export const fetchGroupsAnalytic = createAsyncThunk(
   async (params: { appId: string; range: RangeType }, { dispatch, getState }) => {
     dispatch(groupsAnalyticsFeature.actions.setStatus('pending'));
 
-    const state = getState() as any;
+    const state = getState() as RootState;
     const currentLocale = state.appManager.currentLocale;
 
     const dateFrom = params.range.from ? DateTime.fromSeconds(params.range.from).toJSON() : '';
@@ -45,8 +46,8 @@ export const fetchGroupsAnalytic = createAsyncThunk(
 
     const groupsResponse = await API.groups.getList({
       appId: params.appId,
-      dateFrom,
-      dateTo,
+      dateFrom: dateFrom ?? undefined,
+      dateTo: dateTo ?? undefined,
       reqStatistic: true
     });
 

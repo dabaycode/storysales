@@ -34,7 +34,6 @@ import {
 import './TalkAboutWidgetSettings.scss';
 
 interface Props {
-  id: string;
   params: TalkAboutWidgetParamsType;
   position: WidgetPositionType;
   positionLimits: WidgetPositionLimitsType;

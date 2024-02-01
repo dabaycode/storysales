@@ -2,7 +2,6 @@ import axios from 'axios';
 import { nanoid } from 'nanoid';
 import { GroupsType, LayerData, Story, Templates } from '@features';
 import { DateTime } from 'luxon';
-import { BackgroundType } from '@modules';
 import { Auth } from '@utils';
 
 export const API = {
@@ -112,15 +111,15 @@ export const API = {
     },
     update(params: {
       id: string;
+      appLocalization?: any;
       title?: string;
-      sdkToken?: string;
       iosAppId?: string;
       settings?: any;
       androidAppId?: string;
       settingAndroid?: any;
       settingIos?: any;
       share?: boolean;
-      appLocalization?: any;
+      noNotification?: boolean;
     }) {
       return axios({
         method: 'put',
@@ -439,7 +438,10 @@ export const API = {
 
         let widgets = [] as any;
 
-        if (params.story?.storyData?.[locale].widgets) {
+        if (
+          params.story?.storyData?.[locale].widgets &&
+          params.story?.storyData?.[locale].widgets.length
+        ) {
           widgets = params.story?.storyData?.[locale].widgets.map((widget: any) => ({
             ...widget,
             id: `W${nanoid()}`
@@ -559,30 +561,35 @@ export const API = {
         url: `/apps/${params.appId}/collaborations`
       });
     },
-    create(params: { appId: string; collaboratorEmail: string; role: string }) {
+    create(params: { appId: string; email: string; role: string }) {
       return axios({
         method: 'post',
         url: `/apps/${params.appId}/collaborations`,
         data: {
-          collaborator_email: params.collaboratorEmail,
+          collaborator_email: params.email,
           role: params.role
         }
       });
     },
-    update(params: { appId: string; collabolatorId: string; role: string; status: string }) {
+    update(params: { appId: string; collabolatorId: string; role: string }) {
       return axios({
         method: 'put',
         url: `/apps/${params.appId}/collaborations/${params.collabolatorId}`,
         data: {
-          role: params.role,
-          status: params.status
+          role: params.role
         }
       });
     },
-    remove(params: { appId: string; collabolatorId: string }) {
+    remove(params: { appId: string; collaboratorId: string }) {
       return axios({
         method: 'delete',
-        url: `/apps/${params.appId}/collaborations/${params.collabolatorId}`
+        url: `/apps/${params.appId}/collaborations/${params.collaboratorId}`
+      });
+    },
+    resend(params: { appId: string; collaboratorId: string }) {
+      return axios({
+        method: 'get',
+        url: `/apps/${params.appId}/collaborations/${params.collaboratorId}/resend`
       });
     }
   },
@@ -624,6 +631,108 @@ export const API = {
       return axios({
         method: 'delete',
         url: `/storages/${params.fileId}`
+      });
+    }
+  },
+  subscription: {
+    сustomer() {
+      return axios({
+        method: 'get',
+        url: '/stripe/customer'
+      });
+    },
+    products() {
+      return axios({
+        method: 'get',
+        url: '/stripe/products'
+      });
+    },
+    subscriptions() {
+      return axios({
+        method: 'get',
+        url: '/stripe/subscriptions'
+      });
+    },
+    prices(params: { productId: string }) {
+      return axios({
+        method: 'get',
+        url: `/stripe/products/${params.productId}/prices`
+      });
+    },
+    productsTrials() {
+      return axios({
+        method: 'get',
+        url: 'stripe/products_trials'
+      });
+    },
+    createSubscription(params: { appId: string; priceId: string }) {
+      return axios({
+        method: 'post',
+        url: '/stripe/subscription',
+        data: {
+          app_id: params.appId,
+          price_id: params.priceId
+        }
+      });
+    },
+    updateSubscriptionItem(params: {
+      subscriptionId: string;
+      subscriptionItemId: string;
+      priceId: string;
+    }) {
+      return axios({
+        method: 'put',
+        url: `/stripe/subscriptions/${params.subscriptionId}/subscription_items/${params.subscriptionItemId}`,
+        data: {
+          price: params.priceId
+        }
+      });
+    },
+    subscription(params: { subscriptionId: string }) {
+      return axios({
+        method: 'get',
+        url: `/stripe/subscriptions/${params.subscriptionId}`
+      });
+    },
+    resumeSubscription(params: { subscriptionId: string }) {
+      return axios({
+        method: 'post',
+        url: `/stripe/subscriptions/${params.subscriptionId}/resume`,
+        data: {
+          billing_cycle_anchor: 'now',
+          proration_behavior: 'always_invoice'
+        }
+      });
+    },
+    cancelSubscription(params: { subscriptionId: string }) {
+      return axios({
+        method: 'delete',
+        url: `/stripe/subscriptions/${params.subscriptionId}/cancel`
+      });
+    },
+    pauseSubscription(params: { subscriptionId: string }) {
+      return axios({
+        method: 'get',
+        url: `/stripe/subscriptions/${params.subscriptionId}/pause`
+      });
+    },
+    updateSubscription(params: { priceId: string }) {
+      return axios({
+        method: 'put',
+        url: '/stripe/subscription',
+        data: {
+          price_id: params.priceId
+        }
+      });
+    },
+    checkoutSession(params: { appId: string; priceId: string }) {
+      return axios({
+        method: 'post',
+        url: '/stripe/checkout_session',
+        data: {
+          app_id: params.appId,
+          price_id: params.priceId
+        }
       });
     }
   }

@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import block from 'bem-cn';
 import { useSelector } from 'react-redux';
-import { informSlice, fetchUpdateApp } from '@features';
+import { informSlice, fetchUpdateApp, MessageTypes } from '@features';
 import { IconSaveFresh, IconAndroinFresh } from '@components';
 import { FreshButton, FreshInput } from '@components/_fresh';
 import { RootState, useAppDispatch } from '../../../../../../store';
@@ -30,17 +30,17 @@ export const AndroidSettingsTab = () => {
   const handleSubmit = (event: any) => {
     event.preventDefault();
 
-    if (app) {
+    if (app.current) {
       dispatch(
         fetchUpdateApp({
-          id: app.current as string,
+          id: app.current.id,
           androidAppId: formData.id as string,
-          settingAndroid: { ...app.settingAndroid, instance: formData.instance }
+          settingAndroid: { ...app.current.settingAndroid, instance: formData.instance }
         })
       ).then((res) => {
         dispatch(
           informSlice.actions.addMessage({
-            type: 'success',
+            type: MessageTypes.SUCCESS,
             text: 'Update successful'
           })
         );
@@ -52,8 +52,8 @@ export const AndroidSettingsTab = () => {
 
   useEffect(() => {
     setFormData({
-      id: app.androidAppId as string,
-      instance: app.settingAndroid ? app.settingAndroid.instance : ''
+      id: app.current?.androidAppId ?? '',
+      instance: app.current?.settingAndroid ? app.current.settingAndroid.instance : ''
     });
   }, [app]);
 
@@ -61,7 +61,7 @@ export const AndroidSettingsTab = () => {
     <form onSubmit={handleSubmit}>
       <div className={s('formHeader')}>
         <div className={s('formHeaderContent')}>
-          <h1 className={s('formHeaderTitle')}>{app.title}</h1>
+          <h1 className={s('formHeaderTitle')}>{app.current?.title}</h1>
 
           <IconAndroinFresh className={s('formHeaderTitleIcon')} />
         </div>

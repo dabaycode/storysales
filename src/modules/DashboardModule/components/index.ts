@@ -10,3 +10,4 @@ export * from './AnalyticsLogicsTab';
 export * from './GroupGeneralAnalytics';
 export * from './StartUseLayout';
 export * from './StartStepsHeader';
+export * from './OrderSummaryTab';

@@ -1,4 +1,4 @@
-import { informSlice } from '@features/inform';
+import { MessageTypes, informSlice } from '@features/inform';
 import i18n from '../../../i18n/i18n';
 
 export const onUploadProgress = (dispatch: any) => (value: number, modalProgressId?: string) => {
@@ -15,8 +15,7 @@ export const onUploadProgress = (dispatch: any) => (value: number, modalProgress
 
       dispatch(
         informSlice.actions.addMessage({
-          type: 'success',
-          // @ts-ignore
+          type: MessageTypes.SUCCESS,
           text: i18n.t('notification.files.uploaded')
         })
       );

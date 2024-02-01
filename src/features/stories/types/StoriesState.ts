@@ -42,4 +42,5 @@ export interface StoriesState {
   status: 'idle' | 'pending' | 'loaded';
   creatingStatus: 'notcreated' | 'creating' | 'created';
   savingStatus: 'saved' | 'saving' | 'error';
+  isFirstLoad?: boolean;
 }

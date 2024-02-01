@@ -4,8 +4,8 @@ import { useSelector } from 'react-redux';
 export const useIsDefaultLanguageChoosen = () => {
   const app = useSelector((store: RootState) => store.appManager);
 
-  if (app.appLocalization && app.currentLocale) {
-    return app.currentLocale === app.appLocalization.default;
+  if (app.current?.appLocalization && app.currentLocale) {
+    return app.currentLocale === app.current.appLocalization.default;
   }
 
   return false;

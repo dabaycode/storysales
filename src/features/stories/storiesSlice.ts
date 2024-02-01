@@ -6,7 +6,8 @@ import {
   COPY_WIDGET_DEVIATION,
   makeNewWidgetFromExist,
   convertStoryFromRaw,
-  templateStoriesSlice
+  templateStoriesSlice,
+  MessageTypes
 } from '@features';
 import {
   BackgroundType,
@@ -94,6 +95,12 @@ export const storiesSlice = createSlice({
         );
       }
     },
+    updateStoryWithoutSaving(state, action: PayloadAction<Story>) {
+      if (action.payload.layerData?.layersGroupId) {
+        state.stories[action.payload.layerData.layersGroupId].layers[action.payload.id] =
+          action.payload;
+      }
+    },
     updateStory(state, action: PayloadAction<Story>) {
       if (action.payload.layerData?.layersGroupId) {
         state.stories[action.payload.layerData.layersGroupId].layers[action.payload.id] =
@@ -112,6 +119,9 @@ export const storiesSlice = createSlice({
     },
     setChangedObjects(state, action: PayloadAction<ChangedObjectsType[]>) {
       state.editor.changedObjects = action.payload;
+    },
+    setIsFirstLoad(state, action: PayloadAction<boolean>) {
+      state.isFirstLoad = action.payload;
     },
     setScheduleLayersGroupId(state, action: PayloadAction<string | null>) {
       state.editor.scheduleLayersGroupId = action.payload;
@@ -761,7 +771,7 @@ export const fetchGetStories = createAsyncThunk(
   async (params: { appId: string; groupId: string }, { dispatch, getState }) => {
     dispatch(storiesSlice.actions.setLoadingStatus('pending'));
 
-    const state = getState() as any;
+    const state = getState() as RootState;
     const currentLocale = state.appManager.currentLocale;
 
     const stories = await API.stories.getList(params);
@@ -816,7 +826,7 @@ export const fetchUpdateStoryBackground = createAsyncThunk(
     } else {
       dispatch(
         informSlice.actions.addMessage({
-          type: 'error',
+          type: MessageTypes.ERROR,
           text: i18n.t('notification.files.uploadeError')
         })
       );
@@ -831,7 +841,7 @@ export const fetchChangeStoriesLayerVisibility = createAsyncThunk<
 >('stories/fetchUpdateLayersGroupStatus', async (params, { dispatch, getState }) => {
   const { stories, appManager } = getState();
 
-  const currentLocale = appManager.currentLocale || appManager.appLocalization.default;
+  const currentLocale = appManager.currentLocale || appManager.current?.appLocalization.default;
 
   const layers = Object.values(stories.stories[params.layersGroupId].layers);
 
@@ -873,14 +883,14 @@ export const fetchChangeStoriesLayerVisibility = createAsyncThunk<
     if (!params.isHidden) {
       dispatch(
         informSlice.actions.addMessage({
-          type: 'success',
+          type: MessageTypes.SUCCESS,
           text: i18n.t('notification.stories.shown')
         })
       );
     } else {
       dispatch(
         informSlice.actions.addMessage({
-          type: 'success',
+          type: MessageTypes.SUCCESS,
           text: i18n.t('notification.stories.hidden')
         })
       );
@@ -888,7 +898,7 @@ export const fetchChangeStoriesLayerVisibility = createAsyncThunk<
   } else {
     dispatch(
       informSlice.actions.addMessage({
-        type: 'error',
+        type: MessageTypes.ERROR,
         text: i18n.t('notification.stories.updateError')
       })
     );
@@ -902,7 +912,7 @@ export const fetchChangeStoryVisibility = createAsyncThunk<
 >('stories/fetchChangeStoryVisibility', async (params, { dispatch, getState }) => {
   const { stories, appManager } = getState();
 
-  const currentLocale = appManager.currentLocale || appManager.appLocalization.default;
+  const currentLocale = appManager.currentLocale || appManager.current?.appLocalization.default;
 
   const story = stories.stories[params.layersGroupId].layers[params.storyId];
 
@@ -937,14 +947,14 @@ export const fetchChangeStoryVisibility = createAsyncThunk<
     if (!params.isHidden) {
       dispatch(
         informSlice.actions.addMessage({
-          type: 'success',
+          type: MessageTypes.SUCCESS,
           text: i18n.t('notification.stories.shown')
         })
       );
     } else {
       dispatch(
         informSlice.actions.addMessage({
-          type: 'success',
+          type: MessageTypes.SUCCESS,
           text: i18n.t('notification.stories.hidden')
         })
       );
@@ -952,7 +962,7 @@ export const fetchChangeStoryVisibility = createAsyncThunk<
   } else {
     dispatch(
       informSlice.actions.addMessage({
-        type: 'error',
+        type: MessageTypes.ERROR,
         text: i18n.t('notification.stories.updateError')
       })
     );
@@ -1018,7 +1028,7 @@ export const fetchUpdateStoryWidgetBackground = createAsyncThunk(
     } else {
       dispatch(
         informSlice.actions.addMessage({
-          type: 'error',
+          type: MessageTypes.ERROR,
           text: i18n.t('notification.files.uploadeError')
         })
       );
@@ -1034,8 +1044,8 @@ export const fetchCreateStory = createAsyncThunk(
   ) => {
     dispatch(storiesSlice.actions.setCreatingStatus('creating'));
 
-    const state = getState() as any;
-    const appLangs = state.appManager.appLocalization.languages;
+    const state = getState() as RootState;
+    const appLangs = state.appManager.current?.appLocalization.languages;
     const currentLocale = state.appManager.currentLocale;
 
     const { data, error } = await (
@@ -1047,7 +1057,7 @@ export const fetchCreateStory = createAsyncThunk(
 
     if (data && !error) {
       const shareData = {
-        appToken: state.appManager.sdkToken,
+        appToken: state.appManager.current?.sdkToken,
         groupId: params.groupId,
         storyId: data.id
       };
@@ -1056,7 +1066,7 @@ export const fetchCreateStory = createAsyncThunk(
         data: shareData
       });
 
-      const story = convertStoryFromRaw(data, currentLocale, 'new');
+      const story = convertStoryFromRaw(data, currentLocale ?? 'en', 'new');
 
       const storyData = {
         ...story,
@@ -1130,14 +1140,14 @@ export const fetchRemoveStory = createAsyncThunk(
 
       dispatch(
         informSlice.actions.addMessage({
-          type: 'success',
+          type: MessageTypes.SUCCESS,
           text: i18n.t('notification.stories.removed')
         })
       );
     } else {
       dispatch(
         informSlice.actions.addMessage({
-          type: 'error',
+          type: MessageTypes.ERROR,
           text: i18n.t('notification.stories.removeError')
         })
       );
@@ -1155,7 +1165,7 @@ export const fetchRemoveLayersGroup = createAsyncThunk(
     },
     { dispatch, getState }
   ) => {
-    const state = getState() as any;
+    const state = getState() as RootState;
     const layers = Object.values(state.stories.stories[params.layersGroupId].layers) as Story[];
     const removedStories = layers.map((layer) => layer.id);
     let isRemoved = false;
@@ -1204,14 +1214,14 @@ export const fetchRemoveLayersGroup = createAsyncThunk(
     if (isRemoved) {
       dispatch(
         informSlice.actions.addMessage({
-          type: 'success',
+          type: MessageTypes.SUCCESS,
           text: i18n.t('notification.stories.removed')
         })
       );
     } else {
       dispatch(
         informSlice.actions.addMessage({
-          type: 'error',
+          type: MessageTypes.ERROR,
           text: i18n.t('notification.stories.removeError')
         })
       );
@@ -1226,7 +1236,7 @@ export const fetchUpdateLayersGroupSchedule = createAsyncThunk<
 >('stories/fetchUpdateLayersGroupSchedule', async (params, { dispatch, getState }) => {
   const { stories, appManager } = getState();
 
-  const currentLocale = appManager.currentLocale || appManager.appLocalization.default;
+  const currentLocale = appManager.currentLocale || appManager.current?.appLocalization.default;
 
   const layers = Object.values(stories.stories[params.layersGroupId].layers);
 
@@ -1267,14 +1277,14 @@ export const fetchUpdateLayersGroupSchedule = createAsyncThunk<
   if (isSuccessful) {
     dispatch(
       informSlice.actions.addMessage({
-        type: 'success',
+        type: MessageTypes.SUCCESS,
         text: i18n.t('notification.stories.saved')
       })
     );
   } else {
     dispatch(
       informSlice.actions.addMessage({
-        type: 'error',
+        type: MessageTypes.ERROR,
         text: i18n.t('notification.stories.updateError')
       })
     );
@@ -1283,12 +1293,18 @@ export const fetchUpdateLayersGroupSchedule = createAsyncThunk<
 
 export const fetchUpdateLayersGroupStatus = createAsyncThunk<
   void,
-  { appId: string; groupId: string; layersGroupId: string; status: StoryStatus },
+  {
+    appId: string;
+    groupId: string;
+    layersGroupId: string;
+    status: StoryStatus;
+    noNotification?: boolean;
+  },
   { state: RootState }
 >('stories/fetchUpdateLayersGroupStatus', async (params, { dispatch, getState }) => {
   const { stories, appManager } = getState();
 
-  const currentLocale = appManager.currentLocale || appManager.appLocalization.default;
+  const currentLocale = appManager.currentLocale || appManager.current?.appLocalization.default;
 
   const layers = Object.values(stories.stories[params.layersGroupId].layers);
 
@@ -1325,12 +1341,16 @@ export const fetchUpdateLayersGroupStatus = createAsyncThunk<
     }
   });
 
+  if (params.noNotification) {
+    return;
+  }
+
   if (isSuccessful) {
     switch (params.status) {
       case StoryStatus.ACTIVE:
         dispatch(
           informSlice.actions.addMessage({
-            type: 'success',
+            type: MessageTypes.SUCCESS,
             text: i18n.t('notification.stories.published')
           })
         );
@@ -1339,7 +1359,7 @@ export const fetchUpdateLayersGroupStatus = createAsyncThunk<
       case StoryStatus.DRAFT:
         dispatch(
           informSlice.actions.addMessage({
-            type: 'success',
+            type: MessageTypes.SUCCESS,
             text: i18n.t('notification.stories.drafted')
           })
         );
@@ -1348,7 +1368,7 @@ export const fetchUpdateLayersGroupStatus = createAsyncThunk<
       case StoryStatus.INACTIVE:
         dispatch(
           informSlice.actions.addMessage({
-            type: 'success',
+            type: MessageTypes.SUCCESS,
             text: i18n.t('notification.stories.archived')
           })
         );
@@ -1357,7 +1377,7 @@ export const fetchUpdateLayersGroupStatus = createAsyncThunk<
   } else {
     dispatch(
       informSlice.actions.addMessage({
-        type: 'error',
+        type: MessageTypes.ERROR,
         text: i18n.t('notification.stories.updateError')
       })
     );
@@ -1371,7 +1391,7 @@ export const fetchUpdateStoryStatus = createAsyncThunk<
 >('stories/fetchUpdateStoryStatus', async (params, { dispatch, getState }) => {
   const { stories, appManager } = getState();
 
-  const currentLocale = appManager.currentLocale || appManager.appLocalization.default;
+  const currentLocale = appManager.currentLocale || appManager.current?.appLocalization.default;
 
   const story = stories.stories[params.layersGroupId].layers[params.storyId];
 
@@ -1406,7 +1426,7 @@ export const fetchUpdateStoryStatus = createAsyncThunk<
       case StoryStatus.ACTIVE:
         dispatch(
           informSlice.actions.addMessage({
-            type: 'success',
+            type: MessageTypes.SUCCESS,
             text: i18n.t('notification.stories.published')
           })
         );
@@ -1415,7 +1435,7 @@ export const fetchUpdateStoryStatus = createAsyncThunk<
       case StoryStatus.DRAFT:
         dispatch(
           informSlice.actions.addMessage({
-            type: 'success',
+            type: MessageTypes.SUCCESS,
             text: i18n.t('notification.stories.drafted')
           })
         );
@@ -1424,7 +1444,7 @@ export const fetchUpdateStoryStatus = createAsyncThunk<
       case StoryStatus.INACTIVE:
         dispatch(
           informSlice.actions.addMessage({
-            type: 'success',
+            type: MessageTypes.SUCCESS,
             text: i18n.t('notification.stories.archived')
           })
         );
@@ -1433,7 +1453,7 @@ export const fetchUpdateStoryStatus = createAsyncThunk<
   } else {
     dispatch(
       informSlice.actions.addMessage({
-        type: 'error',
+        type: MessageTypes.ERROR,
         text: i18n.t('notification.stories.updateError')
       })
     );
@@ -1451,9 +1471,11 @@ export const fetchSaveStories = createAsyncThunk(
     },
     { dispatch, getState }
   ) => {
-    const state = getState() as any;
+    const state = getState() as RootState;
     const currentLocale = state.appManager.currentLocale;
-    const locales = state.appManager.appLocalization.languages.map((lang: any) => lang.shortName);
+    const locales = state.appManager.current?.appLocalization.languages.map(
+      (lang: any) => lang.shortName
+    );
 
     await Promise.all(
       params.stories.map((story) =>
@@ -1466,7 +1488,7 @@ export const fetchSaveStories = createAsyncThunk(
     if (!params.noNotification) {
       dispatch(
         informSlice.actions.addMessage({
-          type: 'success',
+          type: MessageTypes.SUCCESS,
           // @ts-ignore
           text: i18n.t('notification.stories.saved')
         })
@@ -1495,9 +1517,11 @@ export const fetchSaveStory = createAsyncThunk(
       })
     );
 
-    const state = getState() as any;
+    const state = getState() as RootState;
     const currentLocale = state.appManager.currentLocale;
-    const locales = state.appManager.appLocalization.languages.map((lang: any) => lang.shortName);
+    const locales = state.appManager.current?.appLocalization.languages.map(
+      (lang: any) => lang.shortName
+    );
 
     if (params.appId && params.groupId) {
       await API.stories.update({
@@ -1518,6 +1542,50 @@ export const fetchSaveStory = createAsyncThunk(
 
     dispatch(
       currentStoriesSlice.actions.setChangedObjectSavingStatusByLayersGroupId({
+        layersGroupId: params.story.layerData.layersGroupId,
+        status: SaveStatus.SAVED
+      })
+    );
+  }
+);
+
+export const fetchUpdateStory = createAsyncThunk(
+  'stories/fetchUpdateStory',
+  async (
+    params: {
+      appId?: string;
+      groupId?: string;
+      story: Story;
+    },
+    { dispatch, getState }
+  ) => {
+    dispatch(
+      storiesSlice.actions.setChangedObjectSavingStatusByLayersGroupId({
+        layersGroupId: params.story.layerData.layersGroupId,
+        status: SaveStatus.SAVING
+      })
+    );
+
+    const state = getState() as RootState;
+    const currentLocale = state.appManager.currentLocale;
+    const locales = state.appManager.current?.appLocalization.languages.map(
+      (lang: any) => lang.shortName
+    );
+
+    dispatch(storiesSlice.actions.updateStoryWithoutSaving(params.story));
+
+    if (params.appId && params.groupId) {
+      await API.stories.update({
+        ...params,
+        appId: params.appId,
+        groupId: params.groupId,
+        currentLocale,
+        locales
+      });
+    }
+
+    dispatch(
+      storiesSlice.actions.setChangedObjectSavingStatusByLayersGroupId({
         layersGroupId: params.story.layerData.layersGroupId,
         status: SaveStatus.SAVED
       })
@@ -1549,7 +1617,7 @@ export const fetchSaveWidgetImage = createAsyncThunk(
       })
     );
 
-    const state = getState() as any;
+    const state = getState() as RootState;
 
     const newStory = {
       ...params.story
@@ -1693,7 +1761,9 @@ export const fetchSaveWidgetImage = createAsyncThunk(
     }
 
     const currentLocale = state.appManager.currentLocale;
-    const locales = state.appManager.appLocalization.languages.map((lang: any) => lang.shortName);
+    const locales = state.appManager.current?.appLocalization.languages.map(
+      (lang: any) => lang.shortName
+    );
 
     if (params.appId && params.groupId) {
       await API.stories.update({

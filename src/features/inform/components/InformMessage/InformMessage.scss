@@ -17,6 +17,12 @@
   animation-duration: 0.4s;
   animation-timing-function: ease-in-out;
 
+  &_type {
+    &_share {
+      width: 360px;
+    }
+  }
+
   &__closeBtn {
     display: flex;
     justify-content: center;
@@ -46,6 +52,30 @@
     margin: 0;
   }
 
+  &__shareContainer {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  &__qrContainer {
+    display: flex;
+    justify-content: center;
+  }
+
+  &__qrWrapper {
+    padding: 10px;
+    background: #FFFFFF;
+  }
+
+  &__desc {
+    font-size: 14px;
+    line-height: 20px;
+    color: map-get($theme-colors, 'grey');
+    margin: 0;
+    text-align: center;
+  }
+
   &__text {
     font-size: 14px;
     line-height: 20px;
@@ -60,15 +90,23 @@
       font-size: 12px;
     }
   }
-  
+
   &__titleContainer {
     display: flex;
     align-items: center;
     margin-bottom: 15px;
+
+    &_marginBottom {
+      margin-bottom: 40px;
+    }
   }
 
   &__icon {
     margin-right: 15px;
+  }
+
+  &__btnIcon {
+    stroke: #FFFFFF;
   }
 
   &__progressBar {
@@ -90,6 +128,7 @@
     transition: 0.225s ease all;
   }
 }
+
 @keyframes toTop {
   from {
     margin-top: 500px;

@@ -116,7 +116,7 @@ const WidgetFactory: React.FC<WidgetFactoryProps> = memo((props) => {
     resizeObserver.observe(widgetRef.current);
     // eslint-disable-next-line consistent-return
     return () => resizeObserver.disconnect();
-  }, [widgetRef.current]);
+  }, []);
 
   const handleHoverObject = () => {
     onHover && onHover(id);
@@ -139,11 +139,11 @@ const WidgetFactory: React.FC<WidgetFactoryProps> = memo((props) => {
       if (app?.current) {
         dispatch(
           fetchUpdateApp({
-            id: app.current,
+            id: app.current.id,
             settings: {
-              ...app.settings,
+              ...app.current.settings,
               defaultWidgetsContent: {
-                ...app.settings.defaultWidgetsContent,
+                ...app.current?.settings?.defaultWidgetsContent,
                 [widgetChanged.type]: widgetChanged
               }
             },

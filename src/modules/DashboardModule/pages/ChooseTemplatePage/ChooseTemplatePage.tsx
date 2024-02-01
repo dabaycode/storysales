@@ -41,7 +41,7 @@ export const ChooseTemplatePage: React.FC<ChooseTemplatePageProps> = ({
     isOnlyActive: true
   });
 
-  const currentAppId = useSelector((store: RootState) => store.appManager.current) ?? '';
+  const currentAppId = useSelector((store: RootState) => store.appManager.current?.id) ?? '';
   const currentGroupId = useSelector((store: RootState) => store.groups.current) ?? '';
 
   const [currentTemplate, setCurrentTemplate] = React.useState<StoriesTemplateBase | null>(null);

@@ -2,6 +2,7 @@ import { createAsyncThunk, createSlice, PayloadAction } from '@reduxjs/toolkit';
 import { API } from '@services';
 import { DateTime } from 'luxon';
 import { groupStatisticDataAdapter, storyStatisticDataAdapter } from '@features/stories/utils';
+import { RootState } from '@store';
 import { Story } from '../stories/types';
 import { AnalitycsStoriesGroup, RangeType, AnalitycsStoriesGroupState } from './types';
 
@@ -72,7 +73,7 @@ export const fetchAnalyticsStoriesGroup = createAsyncThunk(
   async (params: { appId: string; groupId: string; range: RangeType }, { dispatch, getState }) => {
     dispatch(storiesAnalyticsGroupSlice.actions.setStatus('pending'));
 
-    const state = getState() as any;
+    const state = getState() as RootState;
     const currentLocale = state.appManager.currentLocale;
 
     const dateFrom = params.range.from ? DateTime.fromSeconds(params.range.from).toJSON() : '';
@@ -82,8 +83,8 @@ export const fetchAnalyticsStoriesGroup = createAsyncThunk(
     const storiesResponse = await API.stories.getList({
       appId: params.appId,
       groupId: params.groupId,
-      dateFrom,
-      dateTo,
+      dateFrom: dateFrom ?? undefined,
+      dateTo: dateTo ?? undefined,
       reqStatistic: true
     });
 
@@ -113,7 +114,7 @@ export const fetchAnalyticsStory = createAsyncThunk(
   async (params: { appId: string; groupId: string; storyId: string }, { dispatch, getState }) => {
     dispatch(storiesAnalyticsGroupSlice.actions.setStoryStatus('pending'));
 
-    const state = getState() as any;
+    const state = getState() as RootState;
     const currentLocale = state.appManager.currentLocale;
 
     const storyResponse = await API.stories.getStory({ ...params, reqStatistic: true });
@@ -133,7 +134,7 @@ export const fetchAnalyticsStoryById = createAsyncThunk(
   async (params: { appId: string; groupId: string; storyId: string }, { dispatch, getState }) => {
     dispatch(storiesAnalyticsGroupSlice.actions.setLoadingStory(params.storyId));
 
-    const state = getState() as any;
+    const state = getState() as RootState;
     const currentLocale = state.appManager.currentLocale;
 
     const storyResponse = await API.stories.getStory({ ...params, reqStatistic: true });

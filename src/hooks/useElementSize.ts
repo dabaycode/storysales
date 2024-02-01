@@ -20,8 +20,10 @@ export const useElementSize = (target: MutableRefObject<HTMLElement | null>) => 
       if (resizeObserver && target.current) {
         resizeObserver.unobserve(target.current);
       }
+
+      resizeObserver?.disconnect();
     };
-  }, [target.current, target]);
+  }, [target.current]);
 
   return size;
 };

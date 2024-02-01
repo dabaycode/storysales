@@ -1,9 +1,8 @@
 import React from 'react';
-// eslint-disable-next-line import/named
 import { FormSubmitHandler } from 'redux-form';
 import { useHistory } from 'react-router-dom';
 import { ResetPasswordForm } from '@forms';
-import { informSlice } from '@features';
+import { MessageTypes, informSlice } from '@features';
 import { useTranslation } from 'react-i18next';
 import { AuthLayout } from '@layouts';
 import { useAppDispatch } from '../../../store';
@@ -27,7 +26,7 @@ export const ResetPasswordPage: React.FC = () => {
         } else {
           dispatch(
             informSlice.actions.addMessage({
-              type: 'error',
+              type: MessageTypes.ERROR,
               text: t('errors.somethingWentWrong')
             })
           );
@@ -38,25 +37,23 @@ export const ResetPasswordPage: React.FC = () => {
   return (
     <AuthLayout
       footer={
-        <>
-          <FooterLinks
-            links={[
-              {
-                title: t('auth.signIn'),
-                href: '/'
-              },
-              {
-                title: t('auth.signUp'),
-                href: '/signup'
-              },
-              {
-                title: t('auth.help'),
-                href: 'https://docs.storysdk.com/',
-                isExternal: true
-              }
-            ]}
-          />
-        </>
+        <FooterLinks
+          links={[
+            {
+              title: t('auth.signIn'),
+              href: '/'
+            },
+            {
+              title: t('auth.signUp'),
+              href: '/signup'
+            },
+            {
+              title: t('auth.help'),
+              href: 'https://docs.storysdk.com/',
+              isExternal: true
+            }
+          ]}
+        />
       }
       template="form"
       title={t('auth.resetPassword')}

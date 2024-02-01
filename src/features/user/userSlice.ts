@@ -1,5 +1,6 @@
 import { createAsyncThunk, createSlice, PayloadAction } from '@reduxjs/toolkit';
 import { API } from '@services';
+import { RootState } from '@store';
 import { State, UserRole } from './types';
 
 const initialState: State = {
@@ -66,18 +67,18 @@ export const fetchInitUser = createAsyncThunk(
     const { data } = await API.user.init();
 
     if (data) {
-      const state: any = getState();
+      const state = getState() as RootState;
 
-      dispatch(
-        userSlice.actions.setUser({
-          id: data.id,
-          name: data.full_name,
-          email: data.email,
-          isEmailConfirmed: data.confirm,
-          locale: state.user?.user?.locale ?? 'en',
-          role: data.role ?? UserRole.MEMBER
-        })
-      );
+      const user = {
+        id: data.id,
+        name: data.full_name,
+        email: data.email,
+        isEmailConfirmed: data.confirm,
+        locale: state.user?.user?.locale ?? 'en',
+        role: data.role ?? UserRole.MEMBER
+      };
+
+      dispatch(userSlice.actions.setUser(user));
     } else {
       dispatch(userSlice.actions.setStatus('loaded'));
     }

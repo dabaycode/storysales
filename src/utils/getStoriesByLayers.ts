@@ -4,7 +4,10 @@ export const getStoriesByLayers = (stories: Story[]): StoryLayers => {
   const storiesByLayers: StoryLayers = {};
 
   stories
-    .sort((layerA, layerB) => layerA.layerData?.positionInGroup - layerB.layerData?.positionInGroup)
+    .sort(
+      (layerA, layerB) =>
+        (layerA.layerData?.positionInGroup || 0) - (layerB.layerData?.positionInGroup || 0)
+    )
     .forEach((item: Story) => {
       if (item.layerData) {
         if (!storiesByLayers[item.layerData.layersGroupId]) {

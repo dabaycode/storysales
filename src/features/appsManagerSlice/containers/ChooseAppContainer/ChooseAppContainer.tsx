@@ -8,15 +8,13 @@ import { useTranslation } from 'react-i18next';
 import { CreateAppModal } from '@features';
 import { Select } from '@custom';
 import { IconAddPlus } from '@components';
-import { RootState, useAppDispatch } from '../../../../store';
-import { appsManagerSlice } from '../../index';
+import { RootState } from '../../../../store';
 
 const b = block('ChooseAppContainer');
 
 export const ChooseAppContainer: React.FC = () => {
   const history = useHistory();
   const state = useSelector((store: RootState) => store.appManager);
-  const dispatch = useAppDispatch();
 
   const { t } = useTranslation();
 
@@ -28,25 +26,8 @@ export const ChooseAppContainer: React.FC = () => {
   const handleCloseAppModal = () => toggleModal(false);
 
   const handleSelect = (params: any) => {
-    const currentApp = state.appsList.find((app) => app.id === params.value.id);
-
-    if (currentApp) {
-      dispatch(
-        appsManagerSlice.actions.selectApp({
-          id: params.value.id as string,
-          title: params.value.label as string,
-          sdkToken: currentApp?.sdkToken as string,
-          iosAppId: currentApp?.iosAppId as string,
-          androidAppId: currentApp?.androidAppId as string,
-          settings: currentApp?.settings,
-          settingAndroid: currentApp?.settingAndroid,
-          settingIos: currentApp?.settingIos,
-          share: currentApp?.share,
-          appLocalization: currentApp?.appLocalization
-        })
-      );
-
-      history.push(`/dashboard/${currentApp.id}/stories`);
+    if (params.value.id) {
+      history.push(`/dashboard/${params.value.id}/stories`);
     }
   };
 
@@ -69,9 +50,8 @@ export const ChooseAppContainer: React.FC = () => {
                     label: app.title as string
                   }))}
                   selected={{
-                    id: state.current || 'unknown',
-                    label:
-                      state.appsList.find((app) => app.id === state.current)?.title || 'unknown'
+                    id: state.current?.id || '',
+                    label: state.current?.title || 'unknown'
                   }}
                   withArrow
                   onChange={handleSelect}
@@ -97,7 +77,7 @@ export const ChooseAppContainer: React.FC = () => {
         )}
       </div>
 
-      <CreateAppModal isOpen={modalIsOpen} onClose={handleCloseAppModal} />
+      {modalIsOpen && <CreateAppModal isOpen onClose={handleCloseAppModal} />}
     </>
   );
 };

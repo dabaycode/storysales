@@ -9,7 +9,7 @@ import {
   SettingsSlider
 } from '@features/stories/editorSettings/components';
 import { useAppDispatch } from '@store';
-import { informSlice } from '@features/inform';
+import { MessageTypes, informSlice } from '@features/inform';
 import { getChangedOpacityColor, getOpacityFromColor } from '@modules/EditorModule/utils';
 import { onUploadProgress } from '@features/inform/utils';
 import { fetchUpdateStoryWidgetBackground } from '@features/stories/storiesSlice';
@@ -29,12 +29,10 @@ import { Icon } from '@components';
 
 type Props = {
   id: string;
-  keepRatio: boolean;
   onChange(params: EllipseWidgetParamsType): void;
   onChangePosition(params: WidgetPositionType, stopSave?: boolean): void;
   position: WidgetPositionType;
   params: EllipseWidgetParamsType;
-  onChangeKeepRatio(isKeeping: boolean): void;
   onChangeAlign(alignParams: SettingAlignOnChangeType): void;
 };
 
@@ -56,7 +54,7 @@ export const EllipseWidgetSettings: React.FC<Props> = (props) => {
       dispatch(
         informSlice.actions.addMessage({
           id: newModalId,
-          type: 'progress',
+          type: MessageTypes.PROGRESS,
           // @ts-ignore
           text: background.value.name
         })

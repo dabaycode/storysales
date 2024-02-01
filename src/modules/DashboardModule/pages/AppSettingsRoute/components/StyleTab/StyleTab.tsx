@@ -3,6 +3,7 @@ import block from 'bem-cn';
 import { useSelector } from 'react-redux';
 import { useTranslation } from 'react-i18next';
 import { fetchUpdateApp } from '@features';
+import { AppGroupStyle } from '@features/appsManagerSlice/types/AppState';
 import { IconSaveFresh, FilterControlGroup } from '@components';
 import { FreshButton } from '@components/_fresh';
 import { RootState, useAppDispatch } from '../../../../../../store';
@@ -10,7 +11,7 @@ import { GroupViewContainer, MockupViewContainer } from './_components';
 
 import './StyleTab.scss';
 
-type groupViewType = 'circle' | 'square' | 'bigSquare' | 'rectangle' | string;
+type groupViewType = AppGroupStyle | string;
 type platformType = 'ios' | 'android' | 'react' | 'web';
 
 interface FormProps {
@@ -23,14 +24,19 @@ interface FormProps {
 const b = block('StyleTab');
 const s = block('GroupSettingsTab');
 
-const groupViewData = ['circle', 'square', 'bigSquare', 'rectangle'];
+const groupViewData = [
+  AppGroupStyle.CIRCLE,
+  AppGroupStyle.SQUARE,
+  AppGroupStyle.BIG_SQUARE,
+  AppGroupStyle.RECTANGLE
+];
 
-export const StyleTab = () => {
+export const StyleTab: React.FC = () => {
   const initialFormData = {
-    ios: 'circle',
-    android: 'circle',
-    react: 'circle',
-    web: 'circle'
+    ios: AppGroupStyle.CIRCLE,
+    android: AppGroupStyle.CIRCLE,
+    react: AppGroupStyle.CIRCLE,
+    web: AppGroupStyle.CIRCLE
   };
 
   const appState = useSelector((state: RootState) => state);
@@ -43,12 +49,12 @@ export const StyleTab = () => {
   const handleSubmit = (e: any) => {
     e.preventDefault();
 
-    if (app) {
+    if (app.current) {
       dispatch(
         fetchUpdateApp({
-          id: app.current as string,
+          id: app.current.id,
           settings: {
-            ...app.settings,
+            ...app.current.settings,
             groupView: formData,
             isShowMockup
           }
@@ -66,8 +72,10 @@ export const StyleTab = () => {
   const [subTab, setSubTab] = useState<platformType | string>('ios');
 
   useEffect(() => {
-    setFormData((prevState) => ({ ...prevState, ...app.settings?.groupView }));
-    setIsShowMockup(app.settings?.isShowMockup ?? false);
+    if (app.current) {
+      setFormData((prevState) => ({ ...prevState, ...app.current?.settings?.groupView }));
+      setIsShowMockup(app.current.settings?.isShowMockup ?? false);
+    }
   }, [app]);
 
   return (

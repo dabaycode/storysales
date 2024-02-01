@@ -16,7 +16,7 @@ export const FormGroup = ({ className = '', children, ...props }: PropsType) => 
   const groupClasses = cn(b().toString(), className);
 
   return (
-    <FormGroupComponent className={groupClasses} {...props}>
+    <FormGroupComponent {...props} className={groupClasses}>
       {children}
     </FormGroupComponent>
   );

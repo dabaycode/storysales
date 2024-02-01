@@ -27,7 +27,14 @@ export const FreshDrop = ({ control, children, isRight, handleOpen }: PropsTypes
       <DropdownToggle className={`${CLASS_NAME}__toggle`} color="transperent">
         {control}
       </DropdownToggle>
-      <DropdownMenu className={`${CLASS_NAME}__dropdown`} right={isRight}>
+      <DropdownMenu
+        className={`${CLASS_NAME}__dropdown`}
+        right={isRight}
+        onClick={(e) => {
+          e.stopPropagation();
+          setDropdownOpen(false);
+        }}
+      >
         {children}
       </DropdownMenu>
     </Dropdown>

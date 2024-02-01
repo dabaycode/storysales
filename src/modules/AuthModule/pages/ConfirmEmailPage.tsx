@@ -1,15 +1,14 @@
 import React, { useEffect, useState } from 'react';
-// eslint-disable-next-line import/named
-import { useHistory, Link } from 'react-router-dom';
+import { useHistory } from 'react-router-dom';
 import { useSelector } from 'react-redux';
-import { informSlice } from '@features';
+import { MessageTypes, informSlice } from '@features';
 import { useTranslation } from 'react-i18next';
 import { AuthLayout } from '@layouts';
 import { AuthPageConfirmMessage } from '../_components/AuthPageConfirmMessage';
 import { RootState, useAppDispatch } from '../../../store';
 import { FooterLinks } from '../_components';
 
-export const ConfirmEmailPage: React.FunctionComponent = () => {
+export const ConfirmEmailPage: React.FC = () => {
   const userState = useSelector((store: RootState) => store.user);
   const history = useHistory();
   const [isSending, setSending] = useState(false);
@@ -35,7 +34,7 @@ export const ConfirmEmailPage: React.FunctionComponent = () => {
         if (response.error) {
           dispatch(
             informSlice.actions.addMessage({
-              type: 'error',
+              type: MessageTypes.ERROR,
               text: t('errors.somethingWentWrong')
             })
           );
@@ -48,21 +47,19 @@ export const ConfirmEmailPage: React.FunctionComponent = () => {
   return (
     <AuthLayout
       footer={
-        <>
-          <FooterLinks
-            links={[
-              {
-                title: t('auth.signIn'),
-                href: '/'
-              },
-              {
-                title: t('auth.help'),
-                href: 'https://docs.storysdk.com/',
-                isExternal: true
-              }
-            ]}
-          />
-        </>
+        <FooterLinks
+          links={[
+            {
+              title: t('auth.signIn'),
+              href: '/'
+            },
+            {
+              title: t('auth.help'),
+              href: 'https://docs.storysdk.com/',
+              isExternal: true
+            }
+          ]}
+        />
       }
       template="form"
       title={t('auth.congratulations')}

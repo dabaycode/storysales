@@ -57,7 +57,6 @@ const renderWidget = (
   keepRatio: boolean,
   handleChangeParams: any,
   handleChangePosition: any,
-  handleKeepRationChange: (isKeeping: boolean) => void,
   handleChangeWidgetAlign: (alignParams: SettingAlignOnChangeType) => void
 ) => {
   switch (type) {
@@ -65,12 +64,10 @@ const renderWidget = (
       return (
         <RectangleWidgetSettings
           id={id}
-          keepRatio={keepRatio}
           params={params}
           position={position}
           onChange={handleChangeParams}
           onChangeAlign={handleChangeWidgetAlign}
-          onChangeKeepRatio={handleKeepRationChange}
           onChangePosition={handleChangePosition}
         />
       );
@@ -78,19 +75,16 @@ const renderWidget = (
       return (
         <EllipseWidgetSettings
           id={id}
-          keepRatio={keepRatio}
           params={params}
           position={position}
           onChange={handleChangeParams}
           onChangeAlign={handleChangeWidgetAlign}
-          onChangeKeepRatio={handleKeepRationChange}
           onChangePosition={handleChangePosition}
         />
       );
     case WidgetsTypes.TEXT:
       return (
         <TextWidgetSettings
-          id={id}
           params={params}
           position={position}
           onChange={handleChangeParams}
@@ -137,7 +131,6 @@ const renderWidget = (
     case WidgetsTypes.CLICK_ME:
       return (
         <ClickMeWidgetSettings
-          id={id}
           keepRatio={keepRatio}
           key={id}
           params={params}
@@ -145,7 +138,6 @@ const renderWidget = (
           positionLimits={positionLimits}
           onChange={handleChangeParams}
           onChangeAlign={handleChangeWidgetAlign}
-          onChangeKeepRatio={handleKeepRationChange}
           onChangePosition={handleChangePosition}
         />
       );
@@ -176,7 +168,6 @@ const renderWidget = (
     case WidgetsTypes.TALK_ABOUT:
       return (
         <TalkAboutWidgetSettings
-          id={id}
           key={id}
           params={params}
           position={position}
@@ -189,7 +180,6 @@ const renderWidget = (
     case WidgetsTypes.EMOJI_REACTION:
       return (
         <EmojiReactionWidgetSettings
-          id={id}
           key={id}
           params={params}
           position={position}
@@ -202,7 +192,6 @@ const renderWidget = (
     case WidgetsTypes.TIMER:
       return (
         <TimerWidgetSettings
-          id={id}
           key={id}
           params={params}
           position={position}
@@ -215,7 +204,6 @@ const renderWidget = (
     case WidgetsTypes.CHOOSE_ANSWER:
       return (
         <ChooseAnswerWidgetSettings
-          id={id}
           key={id}
           params={params}
           position={position}
@@ -228,22 +216,18 @@ const renderWidget = (
     case WidgetsTypes.GIPHY:
       return (
         <GiphyWidgetSettings
-          id={id}
-          keepRatio={keepRatio}
           key={id}
           params={params}
           position={position}
           positionLimits={positionLimits}
           onChange={handleChangeParams}
           onChangeAlign={handleChangeWidgetAlign}
-          onChangeKeepRatio={handleKeepRationChange}
           onChangePosition={handleChangePosition}
         />
       );
     case WidgetsTypes.QUIZ_ONE_ANSWER:
       return (
         <QuizOneAnswerWidgetSettings
-          id={id}
           key={id}
           params={params}
           position={position}
@@ -256,7 +240,6 @@ const renderWidget = (
     case WidgetsTypes.QUIZ_MULTIPLE_ANSWERS:
       return (
         <QuizMultipleAnswerWidgetSettings
-          id={id}
           key={id}
           params={params}
           position={position}
@@ -269,7 +252,6 @@ const renderWidget = (
     case WidgetsTypes.QUIZ_MULTIPLE_ANSWER_WITH_IMAGE:
       return (
         <QuizMultipleAnswerWithImageWidgetSettings
-          id={id}
           key={id}
           params={params}
           position={position}
@@ -282,7 +264,6 @@ const renderWidget = (
     case WidgetsTypes.QUIZ_OPEN_ANSWER:
       return (
         <QuizOpenAnswerWidgetSettings
-          id={id}
           key={id}
           params={params}
           position={position}
@@ -295,7 +276,6 @@ const renderWidget = (
     case WidgetsTypes.QUIZ_RATE:
       return (
         <QuizRateWidgetSettings
-          id={id}
           key={id}
           params={params}
           position={position}
@@ -426,7 +406,6 @@ export const SettingsFactory: React.FC = memo(() => {
           keepRatio ?? false,
           handleChangeParams,
           handleChangePosition,
-          handleKeepRationChange,
           handleChangeWidgetAlign
         )}
       </SettingsBox>

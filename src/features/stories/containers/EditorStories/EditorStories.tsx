@@ -27,6 +27,8 @@ import {
   fetchUpdateTemplate,
   getReducedValue,
   GroupsType,
+  informSlice,
+  MessageTypes,
   SIZE_PRESETS,
   SizePreset,
   SizePresetKeys,
@@ -54,6 +56,7 @@ export const INIT_LARGE_CARD_TOP = 17;
 export const INIT_SMALL_CARD_LARGE_TOP = 66;
 export const INIT_LARGE_CARD_PADDING = 169;
 const BACKGROUND_BORDER_RADIUS = 45;
+const HIDDEN_BORDER_RADIUS = 65;
 
 interface EditorStoriesProps {
   mode?: EditorStoriesMode;
@@ -266,11 +269,17 @@ export const EditorStories: React.FC<EditorStoriesProps> = () => {
     containerRef,
     storyWidth:
       mockupsInitSize[
-        type === GroupsType.GROUP ? SizePresetKeys.IphoneLarge : selectedSizePreset.title
+        type === GroupsType.GROUP ||
+          (type === GroupsType.TEMPLATE && category === Templates.Category.STORIES)
+          ? SizePresetKeys.IphoneLarge
+          : selectedSizePreset.title
       ].width,
     storyHeight:
       mockupsInitSize[
-        type === GroupsType.GROUP ? SizePresetKeys.IphoneLarge : selectedSizePreset.title
+        type === GroupsType.GROUP ||
+          (type === GroupsType.TEMPLATE && category === Templates.Category.STORIES)
+          ? SizePresetKeys.IphoneLarge
+          : selectedSizePreset.title
       ].height,
     containerPaddingTop: !isShowTitle ? TOOGLE_HEIGHT : 0
   });
@@ -279,21 +288,31 @@ export const EditorStories: React.FC<EditorStoriesProps> = () => {
     containerRef,
     storyWidth: selectedSizePreset.width,
     storyHeight: selectedSizePreset.height,
-    gap: type === GroupsType.GROUP ? cardLargePadding : cardTop * 2,
+    gap:
+      type === GroupsType.GROUP ||
+        (type === GroupsType.TEMPLATE && category === Templates.Category.STORIES)
+        ? cardLargePadding
+        : cardTop * 2,
     containerPaddingTop: !isShowTitle ? TOOGLE_HEIGHT : 0
   });
 
   const backgroundSize = useCardSize({
     containerRef,
     storyWidth:
-      type === GroupsType.GROUP
+      type === GroupsType.GROUP ||
+        (type === GroupsType.TEMPLATE && category === Templates.Category.STORIES)
         ? SIZE_PRESETS[SizePresetKeys.IphoneLarge].width
         : selectedSizePreset.width,
     storyHeight:
-      type === GroupsType.GROUP
+      type === GroupsType.GROUP ||
+        (type === GroupsType.TEMPLATE && category === Templates.Category.STORIES)
         ? SIZE_PRESETS[SizePresetKeys.IphoneLarge].height
         : selectedSizePreset.height,
-    gap: type === GroupsType.GROUP ? backgroundTopLarge * 2 : cardTop * 2,
+    gap:
+      type === GroupsType.GROUP ||
+        (type === GroupsType.TEMPLATE && category === Templates.Category.STORIES)
+        ? backgroundTopLarge * 2
+        : cardTop * 2,
     containerPaddingTop: !isShowTitle ? TOOGLE_HEIGHT : 0
   });
 
@@ -395,6 +414,37 @@ export const EditorStories: React.FC<EditorStoriesProps> = () => {
     [storyEditorDispatch]
   );
 
+  useEffect(() => {
+    const storyId = shareStoryId || '';
+    const layerId = selectedLayersGroupId || '';
+
+    if (!!activeLayer && storyId && layerId && shareStoryId === lastPublishedStoryId) {
+      const selectedLayer = layerId ? stories[layerId].layers[storyId] : null;
+
+      if (selectedLayer?.layerData.shortDataId) {
+        const shareLink = `${process.env.REACT_APP_SITE_URL}/share/${selectedLayer?.layerData.shortDataId}`;
+
+        dispatch(
+          informSlice.actions.addMessage({
+            type: MessageTypes.SHARE,
+            shareLink
+          })
+        );
+
+        dispatch(storiesSlice.actions.setShareStoryId(null));
+        dispatch(currentStoriesSlice.actions.setLastPublishedStoryId(null));
+      }
+    }
+  }, [
+    activeLayer,
+    currentStoriesSlice.actions,
+    dispatch,
+    lastPublishedStoryId,
+    selectedLayersGroupId,
+    shareStoryId,
+    stories
+  ]);
+
   const toogleSyncWidgetsSize = useCallback(
     (isActive: boolean) => {
       storyEditorState?.story &&
@@ -415,11 +465,19 @@ export const EditorStories: React.FC<EditorStoriesProps> = () => {
 
   const getBackgroundBorderRadius = useCallback(
     (isFilled?: boolean) => {
-      if (type === GroupsType.GROUP && !isFilled) {
+      if (
+        (type === GroupsType.GROUP ||
+          (type === GroupsType.TEMPLATE && category === Templates.Category.STORIES)) &&
+        !isFilled
+      ) {
         return 0;
       }
 
-      if (selectedSizePreset.title === SizePresetKeys.IphoneLarge || type === GroupsType.GROUP) {
+      if (
+        selectedSizePreset.title === SizePresetKeys.IphoneLarge ||
+        type === GroupsType.GROUP ||
+        (type === GroupsType.TEMPLATE && category === Templates.Category.STORIES)
+      ) {
         return getReducedValue(
           BACKGROUND_BORDER_RADIUS * cardSize.width,
           SIZE_PRESETS[SizePresetKeys.IphoneLarge].width
@@ -438,6 +496,11 @@ export const EditorStories: React.FC<EditorStoriesProps> = () => {
 
   const cardScaleMemo = useMemo(() => cardScale, [cardScale]);
 
+  const hiddenBorderRadius = getReducedValue(
+    HIDDEN_BORDER_RADIUS * cardSize.width,
+    SIZE_PRESETS[SizePresetKeys.IphoneLarge].width
+  );
+
   const renderStory = useCallback(
     (story: Story) => {
       const isSelected = selectedLayersGroupId === story.layerData.layersGroupId;
@@ -447,12 +510,23 @@ export const EditorStories: React.FC<EditorStoriesProps> = () => {
           <StoryEditor
             backgroundBorderRadius={getBackgroundBorderRadius(story.background.isFilled)}
             backgroundSize={backgroundSize}
-            backgroundTop={type === GroupsType.GROUP ? backgroundTopLarge : undefined}
+            backgroundTop={
+              type === GroupsType.GROUP ||
+                (type === GroupsType.TEMPLATE && category === Templates.Category.STORIES)
+                ? backgroundTopLarge
+                : undefined
+            }
             cardSize={cardSize}
-            cardTop={type === GroupsType.GROUP ? smallCardTopLarge : cardTop}
+            cardTop={
+              type === GroupsType.GROUP ||
+                (type === GroupsType.TEMPLATE && category === Templates.Category.STORIES)
+                ? smallCardTopLarge
+                : cardTop
+            }
             currentSizePreset={selectedSizePreset.title}
             editorSize={editorSize}
             groupType={type}
+            hiddenBorderRadius={hiddenBorderRadius}
             innerClassName={b('card', {
               selected: isSelected
             })}
@@ -478,7 +552,12 @@ export const EditorStories: React.FC<EditorStoriesProps> = () => {
       return (
         <StoryEditorPreview
           backgroundSize={backgroundSize}
-          backgroundTop={type === GroupsType.GROUP ? cardTopLarge : cardTop}
+          backgroundTop={
+            type === GroupsType.GROUP ||
+              (type === GroupsType.TEMPLATE && category === Templates.Category.STORIES)
+              ? cardTopLarge
+              : cardTop
+          }
           cardHeight={cardSize.height}
           cardTop={cardTop}
           cardWeight={cardSize.width}
@@ -597,7 +676,7 @@ export const EditorStories: React.FC<EditorStoriesProps> = () => {
                   top: cardTop
                 }}
               >
-                {onDefaultLocale ? (
+                {onDefaultLocale || type === GroupsType.TEMPLATE ? (
                   <AddStory isEditorMode type={type} />
                 ) : (
                   <StoryCardMessage text={t('editor.noCreateStories')} />
@@ -620,21 +699,24 @@ export const EditorStories: React.FC<EditorStoriesProps> = () => {
         />
       )}
 
-      {!!activeLayer && groupId && selectedLayersGroupId && shareStoryId && (
-        <StoryShareModal
-          groupId={groupId}
-          isAfterPublish={shareStoryId === lastPublishedStoryId}
-          isOpen
-          layerId={selectedLayersGroupId}
-          storyId={shareStoryId}
-          theme="dark"
-          type={type}
-          onClose={() => {
-            dispatch(storiesSlice.actions.setShareStoryId(null));
-            dispatch(currentStoriesSlice.actions.setLastPublishedStoryId(null));
-          }}
-        />
-      )}
+      {!!activeLayer &&
+        groupId &&
+        selectedLayersGroupId &&
+        shareStoryId &&
+        shareStoryId !== lastPublishedStoryId && (
+          <StoryShareModal
+            groupId={groupId}
+            isOpen
+            layerId={selectedLayersGroupId}
+            storyId={shareStoryId}
+            theme="dark"
+            type={type}
+            onClose={() => {
+              dispatch(storiesSlice.actions.setShareStoryId(null));
+              dispatch(currentStoriesSlice.actions.setLastPublishedStoryId(null));
+            }}
+          />
+        )}
     </>
   );
 };

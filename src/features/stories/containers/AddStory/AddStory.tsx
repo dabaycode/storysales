@@ -3,10 +3,18 @@ import block from 'bem-cn';
 import { useSelector } from 'react-redux';
 import { useHistory, useParams } from 'react-router-dom';
 import { RootState, useAppDispatch } from '@store';
-import { GroupsType, Templates, fetchCreateTemplateStory } from '@features';
+import {
+  AppCollaborationFeatures,
+  GroupsType,
+  Templates,
+  fetchCreateTemplateStory,
+  useGetActionByAccess,
+  useGetActionByCollaboratorRole
+} from '@features';
 import { useTranslation } from 'react-i18next';
 import { StoryEditorAction, useStoryEditorDispatch } from '@modules';
 import { useCurrentStoriesType } from '@features/stories/hooks';
+import { AppFeatures } from '@features/user/consts';
 import { Icon } from '@components';
 import { getInitStoryParams } from '@utils';
 import { fetchCreateStory } from '../../storiesSlice';
@@ -41,6 +49,9 @@ const AddStory: React.FC<AddStoryProps> = ({ isEditorMode, type }) => {
       lastLayersGroupPosition = story.position;
     }
   });
+
+  const onActionClick = useGetActionByAccess();
+  const onActionClickCollaborator = useGetActionByCollaboratorRole();
 
   const handleCreateStory = () => {
     storyEditorDispatch &&
@@ -82,19 +93,34 @@ const AddStory: React.FC<AddStoryProps> = ({ isEditorMode, type }) => {
   };
 
   return (
-    <>
-      <button className={b({ editorVariant: isEditorMode })} onClick={handleCreateStory}>
-        <div className={b('circle')}>
-          {isEditorMode ? (
-            <Icon className={b('plus-icon').toString()} name="add" variant="editor" />
-          ) : (
-            <Icon className={b('plus-icon').toString()} name="add-large" variant="editor" />
-          )}
-        </div>
+    <button
+      className={b({ editorVariant: isEditorMode })}
+      onClick={() =>
+        onActionClickCollaborator(
+          type === GroupsType.ONBOARDING
+            ? AppCollaborationFeatures.CREATE_ONBOARDING
+            : AppCollaborationFeatures.CREATE_STORIES,
+          () => {
+            onActionClick(
+              type === GroupsType.ONBOARDING
+                ? AppFeatures.CREATE_ONBOARDING
+                : AppFeatures.CREATE_STORIES,
+              handleCreateStory
+            );
+          }
+        )
+      }
+    >
+      <div className={b('circle')}>
+        {isEditorMode ? (
+          <Icon className={b('plus-icon').toString()} name="add" variant="editor" />
+        ) : (
+          <Icon className={b('plus-icon').toString()} name="add-large" variant="editor" />
+        )}
+      </div>
 
-        <p className={b('text')}>{t('dashboard.stories.add')}</p>
-      </button>
-    </>
+      <p className={b('text')}>{t('dashboard.stories.add')}</p>
+    </button>
   );
 };
 

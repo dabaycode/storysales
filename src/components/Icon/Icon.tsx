@@ -86,8 +86,11 @@ import {
   IconLogoApple,
   IconLogoAndroid,
   IconLogoChrome,
-  IconLogoReact
+  IconLogoReact,
+  IconUpgradeArrow,
+  IconWarningCircleFresh
 } from './icons';
+import IconCircleFire from './icons/icon-circle-fire';
 
 const icons: any = {
   google: IconGoogle,
@@ -150,7 +153,10 @@ const icons: any = {
   'logo-apple': IconLogoApple,
   'logo-android': IconLogoAndroid,
   'logo-chrome': IconLogoChrome,
-  'logo-react': IconLogoReact
+  'logo-react': IconLogoReact,
+  'upgrade-arrow': IconUpgradeArrow,
+  'warning-circle': IconWarningCircleFresh,
+  'fire-circle': IconCircleFire
 };
 
 const flagIcons: any = {

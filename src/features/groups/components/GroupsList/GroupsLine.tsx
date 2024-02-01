@@ -3,7 +3,16 @@ import block from 'bem-cn';
 import { useParams, useHistory } from 'react-router-dom';
 import { useSelector } from 'react-redux';
 import { useTranslation } from 'react-i18next';
-import { CropProps, GroupItem, GroupsType, StoriesGroup } from '@features';
+import {
+  AppCollaborationFeatures,
+  CropProps,
+  GroupItem,
+  GroupsType,
+  StoriesGroup,
+  useGetActionByAccess,
+  useGetActionByCollaboratorRole
+} from '@features';
+import { AppFeatures } from '@features/user/consts';
 import { Icon } from '@components';
 import { CreateGroupModal } from '../CreateGroupModal/CreateGroupModal';
 import { RootState, useAppDispatch } from '../../../../store';
@@ -37,6 +46,9 @@ export const GroupsLine: React.FC<GroupsLineProps> = ({
   const appState = useSelector((state: RootState) => state);
   const currentLocale = appState.appManager.currentLocale;
 
+  const onActionClick = useGetActionByAccess();
+  const onActionClickCollaborator = useGetActionByCollaboratorRole();
+
   const { t } = useTranslation();
   const { appId, groupId } = useParams<{ appId: string; groupId?: string }>();
   const [isOpen, setOpen] = useState(false);
@@ -44,8 +56,8 @@ export const GroupsLine: React.FC<GroupsLineProps> = ({
   const [hoveringGroup, setHoveringGroup] = useState<string | null>(null);
 
   useEffect(() => {
-    if (appState.appManager.current && currentLocale && appState.appManager.status === 'loaded') {
-      onLoad(appState.appManager.current);
+    if (appState.appManager.current?.id && currentLocale && appState.appManager.status === 'loaded') {
+      onLoad(appState.appManager.current.id);
     }
   }, [dispatch, currentLocale, appState.appManager]);
 
@@ -53,16 +65,7 @@ export const GroupsLine: React.FC<GroupsLineProps> = ({
     if (!groupId && groups.length > 0 && appId === currentAppId) {
       history.push(redirectLink);
     }
-
-    if (
-      !groupId &&
-      !groups.length &&
-      appId === currentAppId &&
-      appState.user.user.isEmailConfirmed
-    ) {
-      setOpen(true);
-    }
-  }, [appId, groupId, currentAppId, groups, appState.user.user, history]);
+  }, [appId, groupId, currentAppId, groups, appState.user.user, history, redirectLink]);
 
   const handleOpenModal = () => setOpen(true);
   const handleCloseModal = () => setOpen(false);
@@ -93,7 +96,26 @@ export const GroupsLine: React.FC<GroupsLineProps> = ({
     <>
       <div className={b({ showed: !!appId })}>
         <div className={b('groupsList')}>
-          <button className={b('groupItem', { grey: true })} onClick={handleOpenModal}>
+          <button
+            className={b('groupItem', { grey: true })}
+            onClick={() => {
+              onActionClickCollaborator(
+                type === GroupsType.GROUP
+                  ? AppCollaborationFeatures.CREATE_STORIES
+                  : AppCollaborationFeatures.CREATE_ONBOARDING,
+                () => {
+                  onActionClick(
+                    type === GroupsType.GROUP
+                      ? AppFeatures.CREATE_STORIES
+                      : AppFeatures.CREATE_ONBOARDING,
+                    () => {
+                      handleOpenModal();
+                    }
+                  );
+                }
+              );
+            }}
+          >
             <span className={b('addGroup', { squared: type === GroupsType.ONBOARDING })}>
               <Icon className={b('addGroupIcon').toString()} name="add-large" variant="editor" />
             </span>

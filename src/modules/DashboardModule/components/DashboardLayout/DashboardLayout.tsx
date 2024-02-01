@@ -3,12 +3,21 @@ import block from 'bem-cn';
 import { useParams } from 'react-router-dom';
 import { useSelector } from 'react-redux';
 import { ConfirmEmailModal } from '@modules/AuthModule/_components';
-import { AddAppPage } from '@modules';
-import { useFetchApps, useSelectApp, ChooseAppContainer } from '@features';
+import { AddAppPage, PlansModal } from '@modules';
+import {
+  useFetchApps,
+  useSelectApp,
+  ChooseAppContainer,
+  informSlice,
+  MessageTypes
+} from '@features';
+import { useTranslation } from 'react-i18next';
+import { useSetBodyOverflow } from '@features/stories/hooks';
+import { productsSlice } from '@features/products/productsSlice';
 import { Header } from '@components';
-import { useAuth } from '@hooks';
+import { useAuth, useGetUserSubscription } from '@hooks';
 import { AppSideNav } from '../AppSideNav/AppSideNav';
-import { RootState } from '../../../../store';
+import { RootState, useAppDispatch } from '../../../../store';
 import './DashboardLayout.scss';
 
 const b = block('DashboardLayout');
@@ -23,11 +32,19 @@ export const DashboardLayout: React.FC<DashboardLayoutProps> = (props) => {
   const { appId } = useParams<{ appId: string }>();
   const userState = useSelector((store: RootState) => store.user);
   const app = useSelector((store: RootState) => store.appManager);
-
+  const plansModalType = useSelector((store: RootState) => store.products.plansModalType);
+  const [isShowedNotification, setIsShowedNotification] = useState(false);
+  const { t } = useTranslation();
+  const dispatch = useAppDispatch();
   const [isConfirmOpen, setIsConfrimOpen] = useState(false);
 
   useEffect(() => {
-    if (userState.status === 'loaded' && userState.user.email && !userState.user.isEmailConfirmed) {
+    if (
+      userState.status === 'loaded' &&
+      userState.user.email &&
+      !userState.user.isEmailConfirmed &&
+      !(userSubcription.trialLeft <= 0 && !isShowedNotification)
+    ) {
       setIsConfrimOpen(true);
     }
   }, [userState]);
@@ -35,6 +52,35 @@ export const DashboardLayout: React.FC<DashboardLayoutProps> = (props) => {
   useAuth();
   useFetchApps(!appId && !isNoRedirect);
   useSelectApp(appId);
+  useSetBodyOverflow(!!plansModalType);
+
+  const userSubcription = useGetUserSubscription();
+
+  useEffect(() => {
+    if (!userSubcription.isLoaded) return;
+
+    if (userSubcription.isUnpaid && !isShowedNotification) {
+      dispatch(
+        informSlice.actions.addMessage({
+          type: MessageTypes.NEED_ACTION,
+          text: t('notification.subscription.billingIssue'),
+          action: {
+            text: t('user.updatePaymentMethod'),
+            link: `${process.env.REACT_APP_STRIPE_BILLING_LINK}?prefilled_email=${userState.user.email}`,
+            isExternal: true
+          }
+        })
+      );
+
+      setIsShowedNotification(true);
+    } else if (
+      !userSubcription.isSubscribed &&
+      userSubcription.trialLeft <= 0 &&
+      !isShowedNotification
+    ) {
+      dispatch(productsSlice.actions.setPlansModalType('create'));
+    }
+  }, [userSubcription]);
 
   return (
     <div className={b()}>
@@ -47,9 +93,19 @@ export const DashboardLayout: React.FC<DashboardLayoutProps> = (props) => {
       <AppSideNav className={`${b('side-nav')}`} isLoading={!app.current} />
 
       <section className={b('content')}>
-        {!app.current && app.status === 'loaded' ? <AddAppPage /> : children}
+        {app.appsList.length === 0 && !app.current && app.status === 'loaded' ? (
+          <AddAppPage />
+        ) : (
+          children
+        )}
       </section>
       <ConfirmEmailModal isOpen={isConfirmOpen} onClose={() => setIsConfrimOpen(false)} />
+      <PlansModal
+        isOpen={!!plansModalType}
+        onClose={() => {
+          dispatch(productsSlice.actions.setPlansModalType(undefined));
+        }}
+      />
     </div>
   );
 };

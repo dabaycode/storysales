@@ -10,8 +10,9 @@ import { RootState, useAppDispatch } from '../../../../store';
 const b = block('MessagesContainer');
 
 const MAX_NOTIFICATION_COUNT = 3;
+const SHOW_TIME_SEC = 3;
 
-export const MessagesContainer: React.FunctionComponent = () => {
+export const MessagesContainer: React.FC = () => {
   const storeMessages = useSelector((store: RootState) => store.inform.messages);
   const dispatch = useAppDispatch();
 
@@ -33,7 +34,7 @@ export const MessagesContainer: React.FunctionComponent = () => {
       } else {
         timeout = setTimeout(() => {
           closeMessage(storeMessages[storeMessages.length - 1].id as string);
-        }, 3000);
+        }, SHOW_TIME_SEC * 1000);
       }
     }
 
@@ -48,10 +49,12 @@ export const MessagesContainer: React.FunctionComponent = () => {
     <section className={b()}>
       {storeMessages.map((item) => (
         <InformMessage
+          action={item.action}
           closeMessage={closeMessage}
           id={item.id || nanoid(6)}
           key={item.id}
           progress={item.progress}
+          shareLink={item.shareLink}
           text={item.text}
           type={item.type}
         />

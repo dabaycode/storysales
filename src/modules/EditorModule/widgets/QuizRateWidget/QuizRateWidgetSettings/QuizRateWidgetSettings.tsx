@@ -27,7 +27,6 @@ import {
 import { Icon, SwitchGroup } from '@components';
 
 interface QuizRateWidgetSettingsProps {
-  id: string;
   params: QuizRateWidgetParamsType;
   position: WidgetPositionType;
   positionLimits: WidgetPositionLimitsType;

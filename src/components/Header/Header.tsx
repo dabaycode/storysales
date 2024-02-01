@@ -3,31 +3,38 @@ import { Link, useHistory } from 'react-router-dom';
 import block from 'bem-cn';
 import cn from 'classnames';
 import { useTranslation } from 'react-i18next';
-import { useDispatch } from 'react-redux';
+import { useSelector } from 'react-redux';
+import { RootState, useAppDispatch } from '@store';
+import { productsSlice } from '@features/products/productsSlice';
+import { AppPlan } from '@features/user/types';
 import {
   Logo,
   IconSelectArrowFresh,
   IconProfile,
-  IconDashboardSettings,
-  IconLogout
+  IconLogout,
+  TrialTimer,
+  HeaderAction
 } from '@components';
 import { Auth, logout } from '@utils';
 import { Drop } from '@custom';
+import { useGetUserSubscription } from '@hooks';
 import './Header.scss';
+import IconCircleFire from '@components/Icon/icons/icon-circle-fire';
 
 type HeaderProps = {
   leftNav?: React.ReactElement;
   centerNav?: React.ReactElement;
   className?: string;
   withLogo?: boolean;
+  noTrialTimer?: boolean;
 };
 
 const b = block('Header');
 
 export const Header: React.FC<HeaderProps> = (props) => {
-  const { leftNav, centerNav, className, withLogo = true } = props;
+  const { leftNav, centerNav, className, withLogo = true, noTrialTimer } = props;
 
-  const dispatch = useDispatch();
+  const dispatch = useAppDispatch();
   const history = useHistory();
 
   const handleLogout = () => {
@@ -36,6 +43,57 @@ export const Header: React.FC<HeaderProps> = (props) => {
   };
 
   const { t } = useTranslation();
+
+  const user = useSelector((state: RootState) => state.user.user);
+  const userSubcription = useGetUserSubscription();
+
+  const getHeaderAction = () => {
+    if (userSubcription.isUnpaid) {
+      return (
+        <HeaderAction
+          actionLink={`${process.env.REACT_APP_STRIPE_BILLING_LINK}?prefilled_email=${user.email}`}
+          actionText={t('user.managePayments')}
+          isExternal
+          text={t('user.billingIssue')}
+        />
+      );
+    }
+
+    if (userSubcription.isTrialing && !noTrialTimer) {
+      return <TrialTimer trialLeftTime={userSubcription.trialLeft} userLocale={user.locale} />;
+    }
+
+    if (userSubcription.subscriptionStatus === 'canceled') {
+      return (
+        <HeaderAction
+          actionText={t('plans.upgrade')}
+          btnIcon="upgrade-arrow"
+          text={t('user.subscriptionIsCanceled')}
+          onClick={() => {
+            dispatch(productsSlice.actions.setPlansModalType('update'));
+          }}
+        />
+      );
+    }
+
+    if (
+      userSubcription.subscriptionStatus === 'active' ||
+      userSubcription.subscriptionStatus === 'trialing' ||
+      userSubcription.isSubscribed
+    ) {
+      return (
+        <div className={b('subscription')}>
+          <IconCircleFire />
+          <span className={b('subscriptionText')}>
+            {userSubcription.plan}:{' '}
+            {userSubcription.plan === AppPlan.STARTUP ? t('user.maxEnergy') : t('user.goodChoise')}
+          </span>
+        </div>
+      );
+    }
+
+    return null;
+  };
 
   return (
     <header className={b()}>
@@ -50,6 +108,8 @@ export const Header: React.FC<HeaderProps> = (props) => {
         </div>
         <div className={b('col', { centered: true })}>{centerNav}</div>
         <div className={b('col', { right: true })}>
+          {getHeaderAction()}
+          <div className={b('separator')} />
           <Drop
             control={
               <div className={b('authControl')}>
@@ -66,8 +126,8 @@ export const Header: React.FC<HeaderProps> = (props) => {
           >
             <div className={cn('SelectDropdown', `${b('authControlDropdown')}`)}>
               <Link className={b('authControlDropdownItem')} to="/account/settings">
-                <IconDashboardSettings className={b('authControlDropdownItemIcon').toString()} />
-                {t('nav.settings')}
+                <IconProfile className={b('authControlDropdownItemIcon').toString()} />
+                {t('nav.account')}
               </Link>
               <div
                 className={b('authControlDropdownItem')}

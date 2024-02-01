@@ -5,6 +5,9 @@
   align-items: center;
   justify-content: center;
   gap: 45px;
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
 
   &__step {
     display: flex;
@@ -18,6 +21,7 @@
     line-height: 20px;
     color: map-get($fresh-theme-colors, 'grey');
     transition: .225s ease all;
+    white-space: nowrap;
 
     &_active {
       color: map-get($theme-colors, 'grey');

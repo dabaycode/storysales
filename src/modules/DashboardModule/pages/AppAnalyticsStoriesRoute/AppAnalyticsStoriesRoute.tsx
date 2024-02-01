@@ -8,8 +8,10 @@ import {
 import { useSelector } from 'react-redux';
 import { RootState, useAppDispatch } from '@store';
 import { useParams } from 'react-router-dom';
-import { fetchAnalyticsStoriesGroup } from '@features';
+import { fetchAnalyticsStoriesGroup, useRedirectByAccess } from '@features';
 import './AppAnalyticsStoriesRoute.scss';
+import { AppFeatures } from '@features/user/consts';
+import { useGetCurrentApp } from '@features/stories/hooks';
 
 const b = block('AppAnalyticsStoriesRoute');
 
@@ -26,6 +28,14 @@ export const AppAnalyticsStoriesRoute: React.FC = () => {
   const appStatus = useSelector((store: RootState) => store.appManager.status);
   const range = useSelector((store: RootState) => store.storiesAnalyticsGroup.range);
   const currentLocale = useSelector((store: RootState) => store.appManager.currentLocale);
+
+  const currentApp = useGetCurrentApp();
+
+  useRedirectByAccess({
+    feature: AppFeatures.EXTENDED_ANALITICS,
+    redirectLink: `/dashboard/${appId}/analytics`,
+    app: currentApp ?? undefined
+  });
 
   useEffect(() => {
     if (

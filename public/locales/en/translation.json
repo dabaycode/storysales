@@ -49,10 +49,14 @@
         "forgetPassword": "Forget password",
         "welcomeBack": "Welcome back",
         "chekEmailText": "Check your email and enter the code",
-        "resentConfirmation": "Resent confirmation"
+        "resentConfirmation": "Resent confirmation",
+        "signInWithGoogle": "Sign In with Google",
+        "signUpWithGoogle": "Sign Up with Google"
     },
     "nav": {
         "settings": "Settings",
+        "account": "Account",
+        "billing": "Billing",
         "logout": "Logout"
     },
     "dashboard": {
@@ -61,7 +65,8 @@
             "templates": "Templates",
             "analytics": "Analytics",
             "onboarding": "Onboarding",
-            "settings": "Settings"
+            "settings": "Settings",
+            "billing": "Billing"
         },
         "header": {
             "addNewApp": "Add new app",
@@ -74,6 +79,21 @@
             "addNewApp":"Add new app",
             "addGroup": "Add group",
             "addStories": "Add stories"
+        },
+        "team": {
+            "title": "Team",
+            "inviteUser": "Invite user",
+            "user": "User",
+            "role": "Role",
+            "action": "Action",
+            "noData": "No team members. No data.",
+            "admin": "Admin",
+            "member": "Member",
+            "appAdmin": "App Admin",
+            "appMember": "App Member",
+            "owner": "Owner",
+            "appOwner": "App Owner",
+            "waitText": "We are waiting for invite to be accepted"
         },
         "modals": {
             "schedule": {
@@ -88,7 +108,8 @@
                 "publishedTitle": "Story published successfully!",
                 "desc": "Scan QR code to launch your story. You can print and share QR code offline with your customers.",
                 "downloadBtn": "Download QR code",
-                "openStory": "Open story"
+                "openStory": "Open story",
+                "preview": "Preview"
             },
             "deleteApp": {
                 "title": "Delete",
@@ -128,6 +149,19 @@
                 "onboardingNamePlaceholder": "Enter onboarding name",
                 "addBtn": "Add onboarding"
             },
+            "inviteTeamMember": {
+                "enterEmail": "Enter email",
+                "chooseRole": "Choose role",
+                "membersText": "App members have full access to all StorySDK features. But they can’t delete, transfer this app, invite new users and edit user’s roles.",
+                "adminsText": "App admin have full access to all StorySDK features. But they can’t delete and transfer this app. Only app owner can do this.",
+                "inviteUser": "Invite user",
+                "editRole": "Edit role"
+            },
+            "deleteTeamMember": {
+                "deleteText": "Are you sure you want to remove",
+                "delete": "Remove",
+                "cancel": "Cancel"
+            },
             "addNewTemplate": {
                 "title": "Add new template",
                 "templateName": "Template name",
@@ -144,6 +178,25 @@
                 "chooseGroupStep": "2. Choose group for templates:",
                 "chooseOnboardingStep": "3. Choose onboarding for templates:",
                 "addTemplates": "Add templates"
+            },
+            "cancelPlan": {
+                "title": "Are you sure you want to cancel current plan?",
+                "close": "Close",
+                "cancelNow": "Cancel now"
+            },
+            "downgradePlan": {
+                "title": "Are you sure yo want to downgrade current plan?",
+                "close": "Close",
+                "downgradeNow": "Downgrade now"
+            },
+            "deleteWidgets": {
+                "title": "Are you sure you want to delete all interactive widgets in the story?",
+                "delete": "Delete widgets",
+                "upgrade": "Upgrade plan"
+            },
+            "plans": {
+                "title": "Upgrade your plan",
+                "desc": "Explore all the features of the platform. The price is for one application. With an annual plan you will receive significant savings"
             }
         },
         "stories": {
@@ -165,6 +218,49 @@
             "uploadImage": "Upload image",
             "schedule": "Schedule"
         },
+        "billing": {
+            "active": "Active",
+            "trial": "Trial",
+            "pastDue": "Past due",
+            "inactive": "Inactive",
+            "addToBilling": "Add to billing",
+            "removeFromBilling": "Switch off project",
+            "addToBillingDesc": "Add project to billing for unlock premium features",
+            "orderSummary": "Order summary",
+            "billing": "Billing",
+            "total": "Total",
+            "applyCoupon": "Apply coupon",
+            "nextPaymentIs": "Next payment is",
+            "pricing": "Pricing",
+            "month": "Month",
+            "discount": "Discount",
+            "subscriptions": "Subscriptions",
+            "project": "Project",
+            "change": "Change",
+            "billedMonthly": "Billed monthly",
+            "billedAnnually": "Billed annually",
+            "subscription": "Subscription",
+            "paymentMethod": "Payment method",
+            "creditCard": "Credit card",
+            "statusSubscription": "Status subscription is",
+            "trialEndDay": "Trial end day is",
+            "goToBilling": "Go to Billing Account",
+            "payNow": "Pay now",
+            "changeSubsriptionStatusModalTitle": "Change status for your subscription",
+            "chooseStatus": "Choose status",
+            "cancel": "Cancel",
+            "choosePlan": "Choose plan",
+            "updateSubscription": "Update subscription",
+            "yourSubscriptionWillEnd": "Your subscription will end",
+            "updateStatus": "Update status",
+            "updating": "Updating...",
+            "choosePlanDesc": "Choose plan for your app",
+            "additional": "Additional:",
+            "billingIssue":"Billing issue",
+            "cancelText": "If you cancel your subscription, it will be permanently deleted.",
+            "subscriptionEndText": "Your subscription will end:",
+            "expiresIs": "Expires is"
+        },
         "groups": {
             "identificator": "Identificator",
             "identificatorDesc": "Use this ID to show group",
@@ -178,7 +274,7 @@
             "shareLink": "Share link (only for published stories)",
             "qrDesc": "Scan QR code to launch your story. You can print and share QR code offline with your customers.",
             "deleteGroup": "Delete group",
-            "copyLink": "Copy link",
+            "copyLink": "Copy",
             "copied": "Copied"
         },
         "onboardings": {
@@ -211,7 +307,8 @@
             "nav": {
                 "settings": "App Settings",
                 "style": "Style",
-                "localization": "Localization"
+                "localization": "Localization",
+                "team": "Team"
             },
             "appName": "App name",
             "appNamePlaceholder": "Application Name",
@@ -296,6 +393,17 @@
         "desc": "Explore all the features of the platform. The price is for one application. With an annual plan you will receive significant savings.",
         "month": "month",
         "year": "year",
+        "active": "Active",
+        "soon": "Soon",
+        "cancel": "Cancel",
+        "upgrading": "Upgrading...",
+        "downgrading": "Downgrading...",
+        "trialExpired": "Trial expired",
+        "left": "left",
+        "free": "free",
+        "choose": "Choose",
+        "upgrade": "Upgrade",
+        "downgrade": "Downgrade",
         "indie": "Indie",
         "indieDesc": "Perfect for small teams or for using stories widget for site or mobile apps",
         "startup": "Startup",
@@ -306,6 +414,9 @@
         "startFreeTrial": "Start free trial",
         "trialPeriod": "14 day free trial included",
         "keyFeatures": "Key features",
+        "startNow": "Start now",
+        "renewAnytime": "Renew anytime",
+        "cancelAnytime": "Cancel anytime",
         "viewAllFeatures": "View all features",
         "addons": "Addons",
         "addonsDesc": "Add new features to expand the capabilities of your tariff plan",
@@ -315,6 +426,8 @@
         "activateDesc": "All paid plans will be activated automatically after the purchase. You can cancel at any time. Local taxes may apply.",
         "processDesc": "Our order process is conducted by our online reseller Paddle.com. Paddle.com is the Merchant of Record for all our orders. Paddle provides all customer service inquiries and handles returns.",
         "limitsDesc": "*Rate limits per requested domain may apply to protect smaller websites (max 1 request / per second / per unique domain)",
+        "widgetFromAnotherPlanText": "The story contains widgets from another plan. Please update plan or delete widgets.",
+        "widgetFromAnotherPlanStoryText": "The story contains widgets from another plan. Please update plan or delete story.",
         "features": {
             "supportSdk": "Support all SDK",
             "storiesEditor": "Stories editor", 
@@ -463,10 +576,13 @@
     "notification": {
         "types": {
             "success": "Succesfully",
+            "share": "Story successfully published",
             "error": "Error",
             "info": "Info",
             "warn": "Warning",
-            "progressUploading": "File uploading"
+            "progressUploading": "File uploading",
+            "needAction": "Need action",
+            "dontHaveAccess": "Don’t have access"
         },
         "files": {
             "uploaded": "The file has been uploaded.",
@@ -495,6 +611,26 @@
             "archived": "The story has been archived.",
             "updateError": "An error has occurred. The story has not been updated.",
             "saved": "Stories has been saved."
+        },
+        "subscription": {
+            "updated": "Subscription has updated successfully.",
+            "canceled": "Subscription has cancelled successfully.",
+            "dontHaveAccess": "Sorry, you do not have access rights. Please upgrade your plan.",
+            "dontHaveAccessCollaborator": "Sorry, you do not have access rights. Please ask app owner to upgrade plan.",
+            "dontHaveAccessCollaboratorRole": "Sorry, you do not have access rights. Please ask app owner to change your role.",
+            "needAction": "Your trial has expired, please choose a new plan to continue using StorySDK. After 10 days, we will return all your stories and onboardings to draft status.",
+            "billingIssue" :"We were unable to make payment. You have 10 days to correct the error. After 10 days, we will return all your stories and onboardings to draft status."
+        },
+        "collaborators": {
+            "added": "The collaborator has been invited.",
+            "addError": "An error has occurred. The collaborator has not been invited.",
+            "updated": "The collaborator has been updated.",
+            "updateError": "An error has occurred. The collaborator has not been updated.",
+            "removed": "The collaborator has been removed.",
+            "removeError": "An error has occurred. The collaborator has not been removed.",
+            "alreadyExist": "The collaborator has been invited already.",
+            "resend": "The collaborator has been invited again.",
+            "resendError": "An error has occurred. The collaborator has not been invited again."
         }
     },
     "user": {
@@ -503,6 +639,14 @@
         "changePassword": "Change Password",
         "default": "Default",
         "makeDefault": "Make Default",
-        "delete": "Delete"
+        "delete": "Delete",
+        "plans": "Plans",
+        "billing": "Billing",
+        "billingIssue": "Billing issue",
+        "managePayments": "Manage payments",
+        "updatePaymentMethod": "Update payment method",
+        "subscriptionIsCanceled": "Subscription is canceled",
+        "maxEnergy": "Max energy",
+        "goodChoise": "Good choise" 
     }
 }

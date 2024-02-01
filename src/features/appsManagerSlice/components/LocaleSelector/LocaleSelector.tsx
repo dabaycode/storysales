@@ -58,7 +58,7 @@ export const LocaleSelector: React.FC<Props> = memo(({ theme = 'dark', isRight }
             </Link>
 
             <div className={b('menuContent')}>
-              {app.appLocalization?.languages?.map((item: any) => (
+              {app.current?.appLocalization?.languages?.map((item: any) => (
                 <div
                   className={b('menuItem')}
                   key={`menuLocale-${item.shortName}`}

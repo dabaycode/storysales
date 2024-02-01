@@ -12,6 +12,7 @@ import { RootState, useAppDispatch } from '@store';
 import {
   BackgroundBlob,
   GroupsType,
+  MessageTypes,
   createObjectWithPosition,
   fetchUpdateStoryWidgetBackground,
   fetchUpdateTemplateStoryWidgetBackground,
@@ -34,8 +35,6 @@ import { useParams } from 'react-router-dom';
 import { WidgetItem, WidgetList } from './WidgetList/WidgetList';
 import { WIDGET_PARAMS } from './consts';
 
-const storyWidgetFactory = new StoryWidgetFactory();
-
 export const EditorSimpleTab = () => {
   const { type } = useParams<{
     type: GroupsType;
@@ -50,7 +49,7 @@ export const EditorSimpleTab = () => {
 
   const storyEditorDispatch = useStoryEditorDispatch();
 
-  const appSettings = useSelector((store: RootState) => store.appManager.settings);
+  const appSettings = useSelector((store: RootState) => store.appManager.current?.settings);
   const recentFont = useSelector((store: RootState) => store.fonts.recentFont);
   const stories = useSelector((store: RootState) => store[currentStoriesType].stories);
   const selectedLayersGroupId = useSelector(
@@ -78,7 +77,7 @@ export const EditorSimpleTab = () => {
   const nextStoryId = getNextStoryId();
 
   const getContent = (type: WidgetsTypes) => {
-    let content = appSettings.defaultWidgetsContent?.[type];
+    let content = appSettings?.defaultWidgetsContent?.[type];
 
     if (content && type === WidgetsTypes.CLICK_ME) {
       content = {
@@ -98,13 +97,13 @@ export const EditorSimpleTab = () => {
     storyEditorDispatch &&
       storyEditorDispatch({
         type: StoryEditorAction.ADD_STORY_WIDGET,
-        payload: storyWidgetFactory.make(type, getContent(type))
+        payload: StoryWidgetFactory.make(type, getContent(type))
       });
     e.currentTarget.blur();
   };
 
   const createText = (e: React.MouseEvent<HTMLButtonElement>) => {
-    const textParams = storyWidgetFactory.makeWithPosition({
+    const textParams = StoryWidgetFactory.makeWithPosition({
       type: WidgetsTypes.TEXT,
       position: {
         x: WIDGET_PARAMS[WidgetsTypes.TEXT].x,
@@ -141,7 +140,7 @@ export const EditorSimpleTab = () => {
     dispatch(
       informSlice.actions.addMessage({
         id: newModalId,
-        type: 'progress',
+        type: MessageTypes.PROGRESS,
         // @ts-ignoresss
         text: file.name
       })
@@ -150,7 +149,7 @@ export const EditorSimpleTab = () => {
     let newWidget;
 
     if (contentType === MediaType.IMAGE) {
-      const widget = storyWidgetFactory.makeWithPosition({
+      const widget = StoryWidgetFactory.makeWithPosition({
         type: WidgetsTypes.IMAGE,
         position: {
           x: WIDGET_PARAMS[WidgetsTypes.IMAGE].x,
@@ -159,7 +158,7 @@ export const EditorSimpleTab = () => {
           height: WIDGET_PARAMS[WidgetsTypes.IMAGE].height,
           realWidth: WIDGET_PARAMS[WidgetsTypes.IMAGE].width,
           realHeight: WIDGET_PARAMS[WidgetsTypes.IMAGE].height,
-          isHeightLocked: false,
+          isHeightLocked: true,
           rotate: 0,
           origin: {
             x: WIDGET_PARAMS[WidgetsTypes.IMAGE].x,
@@ -181,7 +180,7 @@ export const EditorSimpleTab = () => {
         }
       } as WidgetObjectType;
     } else if (contentType === MediaType.VIDEO) {
-      const widget = storyWidgetFactory.makeWithPosition({
+      const widget = StoryWidgetFactory.makeWithPosition({
         type: WidgetsTypes.VIDEO,
         position: {
           x: WIDGET_PARAMS[WidgetsTypes.VIDEO].x,
@@ -190,7 +189,7 @@ export const EditorSimpleTab = () => {
           height: WIDGET_PARAMS[WidgetsTypes.VIDEO].height,
           realWidth: WIDGET_PARAMS[WidgetsTypes.VIDEO].width,
           realHeight: WIDGET_PARAMS[WidgetsTypes.VIDEO].height,
-          isHeightLocked: false,
+          isHeightLocked: true,
           rotate: 0,
           origin: {
             x: WIDGET_PARAMS[WidgetsTypes.VIDEO].x,
@@ -213,7 +212,7 @@ export const EditorSimpleTab = () => {
         }
       } as WidgetObjectType;
     } else {
-      newWidget = storyWidgetFactory.make(WidgetsTypes.RECTANGLE);
+      newWidget = StoryWidgetFactory.make(WidgetsTypes.RECTANGLE);
     }
 
     await dispatch(currentStoriesSlice.actions.addStoryWidget(newWidget));

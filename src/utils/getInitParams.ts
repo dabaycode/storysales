@@ -11,7 +11,7 @@ export const getInitStoryParams = (
   id: nanoid(),
   type: 'new',
   widgets: [],
-  createdAt: DateTime.now().toISO(),
+  createdAt: DateTime.now().toISO() ?? '',
   position,
   background: {
     type: isGreyBackground ? 'color' : 'gradient',

@@ -23,17 +23,19 @@ export const LocalizationTab = () => {
   const handleSubmit = (e: any) => {
     e.preventDefault();
 
+    if (!app.current) return;
+
     dispatch(
       fetchUpdateApp({
-        id: app.current as string,
-        appLocalization: app.appLocalization
+        id: app.current.id,
+        appLocalization: app.current.appLocalization
       })
     );
   };
   const handleAddLocale = (locale: LocaleType) => {
-    dispatch(
-      appsManagerSlice.actions.addAppLocalization({ id: app.current as string, language: locale })
-    );
+    if (!app.current) return;
+
+    dispatch(appsManagerSlice.actions.addAppLocalization(locale));
   };
   const handleMakeDefaultLocale = (localeShortName: string) => {
     dispatch(appsManagerSlice.actions.setDefaultLanguage(localeShortName));
@@ -59,11 +61,11 @@ export const LocalizationTab = () => {
       <div className={b('languages')}>
         <p className={b('languagesTitle')}>{t('dashboard.apps.localizations.desc')}</p>
 
-        {app.locales && (
+        {app.current && app.locales && (
           <LocaleItemGroup
-            appLocales={app.appLocalization?.languages || []}
-            defaultLang={app.appLocalization?.default}
-            isDeleteAvailable={app.appLocalization?.languages.length > 1}
+            appLocales={app.current.appLocalization?.languages || []}
+            defaultLang={app.current.appLocalization?.default}
+            isDeleteAvailable={app.current.appLocalization?.languages.length > 1}
             locales={app.locales}
             onAddLocale={handleAddLocale}
             onDeleteLocale={handleDeleteLocale}

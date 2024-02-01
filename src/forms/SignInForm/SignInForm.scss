@@ -1,5 +1,18 @@
+@import './src/variables.scss';
+
 .SignInForm {
   &__btn {
     margin-top: 40px;
+  }
+
+  &__btnIcon {
+    width: 20px;
+    height: 20px;
+  }
+
+  &__socialContainer {
+    padding-bottom: 40px;
+    border-bottom: 1px solid map-get($fresh-theme-colors, 'grey-light');
+    margin-bottom: 40px;
   }
 }

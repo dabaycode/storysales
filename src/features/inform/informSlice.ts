@@ -24,6 +24,9 @@ export const informSlice = createSlice({
     },
     addMessage: (state, action: PayloadAction<Message>) => {
       const newMessage = { ...action.payload, id: action.payload.id || nanoid(6) };
+
+      state.messages = state.messages.filter((item) => item.type !== newMessage.type);
+
       state.messages.push(newMessage);
     },
     removeMessage: (state, action: PayloadAction<string>) => {

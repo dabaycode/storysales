@@ -5,7 +5,7 @@ import { RootState } from '@store';
 import axios from 'axios';
 import { Auth } from '@utils';
 
-export const ConfirmEmailRedirectPage: React.FunctionComponent = () => {
+export const ConfirmEmailRedirectPage: React.FC = () => {
   const history = useHistory();
   const { token } = useParams<{ token: string }>();
   const userState = useSelector((store: RootState) => store.user);
@@ -31,6 +31,9 @@ export const ConfirmEmailRedirectPage: React.FunctionComponent = () => {
           } else {
             history.push('/');
           }
+        })
+        .catch(() => {
+          history.push('/');
         });
     } else {
       history.push('/');

@@ -26,7 +26,6 @@ import { Icon, Datepicker } from '@components';
 const b = block('TimerWidgetSettings');
 
 interface TimerWidgetSettingsProps {
-  id: string;
   params: TimerWidgetParamsType;
   position: WidgetPositionType;
   positionLimits: WidgetPositionLimitsType;

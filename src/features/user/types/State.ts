@@ -8,6 +8,23 @@ export enum UserRole {
   MEMBER = 'member'
 }
 
+export enum AppPlan {
+  FREE = 'Free',
+  INDIE = 'Indie',
+  STARTUP = 'All-in',
+  BUSINESS = 'Ecommerce'
+}
+
+export enum UserSubscriptionStatus {
+  ACTIVE = 'active',
+  CANCELED = 'canceled',
+  PAST_DUE = 'past_due',
+  UNPAID = 'unpaid',
+  TRIALING = 'trialing',
+  INCOMPLETE = 'incomplete',
+  INCOMPLETE_EXPIRED = 'incomplete_expired'
+}
+
 export interface State {
   uiLocales: uiLocale[];
   user: {

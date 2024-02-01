@@ -91,7 +91,7 @@ export const StoryEditorPreview: React.FC<StoryEditorProps> = memo(
             top: getProtectorTop()
           }}
         >
-          {isHidden && <StoryHiddenMessage borderRadius={PREVIEW_BORDER_RADIUS} selected={false} />}
+          {isHidden && <StoryHiddenMessage borderRadius={PREVIEW_BORDER_RADIUS} />}
         </div>
 
         <div

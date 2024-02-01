@@ -69,23 +69,22 @@ export const StartUseLayout: React.FC = () => {
       <Header
         centerNav={<StartStepsHeader completedSteps={completedSteps} currentStep={step} />}
         className={`${b('header')}`}
+        noTrialTimer
         withLogo={false}
       />
 
       <section className={b('content')}>
-        <>
-          {step === StartStep.APP && <AddAppPage />}
-          {step === StartStep.GROUP && appsState.current && (
-            <AddGroupPage currentAppId={appsState.current} onGroupCreated={handleGroupCreated} />
-          )}
-          {step === StartStep.STORIES && currentGroup && (
-            <ChooseTemplatePage
-              currentGroup={currentGroup}
-              templateId={currentTemplateId}
-              onSelectTemplate={handleSelectTemplate}
-            />
-          )}
-        </>
+        {step === StartStep.APP && <AddAppPage />}
+        {step === StartStep.GROUP && appsState.current && (
+          <AddGroupPage currentAppId={appsState.current.id} onGroupCreated={handleGroupCreated} />
+        )}
+        {step === StartStep.STORIES && currentGroup && (
+          <ChooseTemplatePage
+            currentGroup={currentGroup}
+            templateId={currentTemplateId}
+            onSelectTemplate={handleSelectTemplate}
+          />
+        )}
       </section>
     </div>
   );

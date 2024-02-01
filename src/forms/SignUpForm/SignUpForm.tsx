@@ -3,7 +3,7 @@ import { Field, reduxForm } from 'redux-form';
 import block from 'bem-cn';
 import { useTranslation } from 'react-i18next';
 import { validators, renderLightField } from '@utils';
-import { FormGroup } from '@components';
+import { FormGroup, IconGoogle } from '@components';
 import { FreshButton, FreshCheckbox } from '@components/_fresh';
 import i18n from '../../i18n/i18n';
 
@@ -31,6 +31,15 @@ export const SignUpForm = reduxForm({
 
   return (
     <form className={b()} onSubmit={handleSubmit}>
+      <div className={b('socialContainer')}>
+        <FreshButton
+          className={b('btn')}
+          color="transparent-grey-light"
+          leftIcon={<IconGoogle className={b('btnIcon').toString()} />}
+          text={t('auth.signUpWithGoogle')}
+        />
+      </div>
+
       <Field
         component={renderLightField}
         label={t('auth.email')}

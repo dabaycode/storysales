@@ -11,7 +11,11 @@ import {
   informSlice,
   MAX_GROUP_AVATAR_SIZE_KB,
   MAX_GROUP_AVATAR_SIZE_MB,
-  GroupsType
+  GroupsType,
+  MessageTypes,
+  useGetAccessByCollaboratorRole,
+  AppCollaborationFeatures,
+  useGetActionByCollaboratorRole
 } from '@features';
 import { DateTime } from 'luxon';
 import { RootState, useAppDispatch } from '@store';
@@ -66,6 +70,12 @@ export const GroupSettingsTab: React.FC = () => {
   const app = appState.appManager;
   const { t } = useTranslation();
 
+  const isDeleteAvailable = useGetAccessByCollaboratorRole({
+    feature: AppCollaborationFeatures.ARCHIVE_APP
+  });
+
+  const onActionClickCollaborator = useGetActionByCollaboratorRole();
+
   const shareLink = useShareLink({
     groupId: storiesGroup?.id ?? '',
     type: GroupsType.GROUP
@@ -99,7 +109,7 @@ export const GroupSettingsTab: React.FC = () => {
     if (files[0] && files[0].size / KB_IN_MB > MAX_GROUP_AVATAR_SIZE_KB) {
       dispatch(
         informSlice.actions.addMessage({
-          type: 'warn',
+          type: MessageTypes.WARN,
           text: `${t('errors.fileSize')} ${MAX_GROUP_AVATAR_SIZE_MB}MB.`
         })
       );
@@ -128,7 +138,7 @@ export const GroupSettingsTab: React.FC = () => {
     if (app.current && storiesGroup) {
       dispatch(
         fetchUpdateGroup({
-          appId: app.current as string,
+          appId: app.current.id,
           groupId: storiesGroup.id,
           image: croppedImage.blob ?? null,
           active: formData.isActive,
@@ -141,15 +151,18 @@ export const GroupSettingsTab: React.FC = () => {
   };
 
   const handleDeleteGroup = () => {
-    if (app && storiesGroup) {
+    if (app.current && storiesGroup) {
       dispatch(
         fetchDeleteGroup({
-          appId: app.current as string,
+          appId: app.current.id,
           groupId: storiesGroup.id
         })
       ).then((res) => {
         setDeleteOpen(false);
-        history.push(`/dashboard/${app.current}/stories`);
+
+        if (app.current) {
+          history.push(`/dashboard/${app.current.id}/stories`);
+        }
       });
     }
   };
@@ -208,19 +221,26 @@ export const GroupSettingsTab: React.FC = () => {
             <FreshSwitchControl
               className={b('switch')}
               isChecked={formData.isActive}
-              onToggle={handleActiveToggle}
+              onToggle={() =>
+                onActionClickCollaborator(
+                  AppCollaborationFeatures.PUBLISH_STORIES,
+                  handleActiveToggle
+                )
+              }
             />
           </div>
 
-          <a
-            className={b('link')}
-            role="button"
-            tabIndex={0}
-            onClick={() => setDeleteOpen(true)}
-            onKeyDown={() => setDeleteOpen(true)}
-          >
-            {t('dashboard.groups.deleteGroup')}
-          </a>
+          {isDeleteAvailable && (
+            <a
+              className={b('link')}
+              role="button"
+              tabIndex={0}
+              onClick={() => setDeleteOpen(true)}
+              onKeyDown={() => setDeleteOpen(true)}
+            >
+              {t('dashboard.groups.deleteGroup')}
+            </a>
+          )}
         </div>
       </form>
 

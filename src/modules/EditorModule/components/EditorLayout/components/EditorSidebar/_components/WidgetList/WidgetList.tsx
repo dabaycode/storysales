@@ -8,20 +8,26 @@ const b = block('WidgetList');
 
 interface WidgetItemProps {
   isFilled?: boolean;
+  isDisabled?: boolean;
   onClick?(event: React.MouseEvent<HTMLButtonElement>): void;
 }
 
 export const WidgetItem: React.FC<WidgetItemProps> = (props) => {
-  const { children, isFilled, onClick } = props;
+  const { children, isFilled, isDisabled, onClick } = props;
 
   return (
-    <button className={b('item', { filled: isFilled })} onClick={onClick}>
+    <button
+      className={b('item', { filled: isFilled, disabled: isDisabled })}
+      onClick={isDisabled ? undefined : onClick}
+    >
       {children}
     </button>
   );
 };
 
-export const WidgetList: React.FC = (props) => {
+export const WidgetList: React.FC<{
+  children: React.ReactNode;
+}> = (props) => {
   const { children } = props;
 
   return (

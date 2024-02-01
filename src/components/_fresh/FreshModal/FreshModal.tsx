@@ -12,7 +12,7 @@ interface FreshModalProps {
   theme?: 'dark' | 'light';
   className?: string;
   isProhibitedOutsideClick?: boolean;
-  onClose(): void;
+  onClose?(): void;
 }
 
 export const FreshModalTitle: React.FC<{ centered?: true }> = (props) => {
@@ -42,7 +42,8 @@ export const FreshModal: React.FC<FreshModalProps> = (props) => {
         !isProhibitedOutsideClick &&
         modalRef.current &&
         !modalRef.current.contains(target) &&
-        target.id !== 'downloadLink'
+        target.id !== 'downloadLink' &&
+        onClose
       ) {
         onClose();
       }
@@ -60,20 +61,22 @@ export const FreshModal: React.FC<FreshModalProps> = (props) => {
 
   return (
     <div className={b({ isOpen })}>
-      <div className={b('wrapper', { isOpen, position, theme })}>
+      <div className={b('wrapper', { isOpen, position, theme, size })}>
         <div
           className={`${b('dialog', { size, template: theme })} ${className || ''}`}
           ref={modalRef}
         >
-          <button
-            aria-label="Close"
-            className={b('closeBtn')}
-            tabIndex={0}
-            onClick={onClose}
-            onKeyDown={onClose}
-          >
-            <IconClose className={b('closeBtnIcon').toString()} />
-          </button>
+          {!!onClose && (
+            <button
+              aria-label="Close"
+              className={b('closeBtn')}
+              tabIndex={0}
+              onClick={onClose}
+              onKeyDown={onClose}
+            >
+              <IconClose className={b('closeBtnIcon').toString()} />
+            </button>
+          )}
 
           {children}
         </div>

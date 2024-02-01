@@ -16,28 +16,16 @@ import {
 import { Icon } from '@components';
 
 type GiphyWidgetSettingsProps = {
-  id: string;
-  keepRatio: boolean;
   position: WidgetPositionType;
   positionLimits: WidgetPositionLimitsType;
   params: GiphyWidgetParamsType;
   onChange(params: GiphyWidgetParamsType): void;
   onChangePosition(params: WidgetPositionType): void;
-  onChangeKeepRatio(isKeeping: boolean): void;
   onChangeAlign(alignParams: SettingAlignOnChangeType): void;
 };
 
 export const GiphyWidgetSettings: React.FC<GiphyWidgetSettingsProps> = (props) => {
-  const {
-    keepRatio,
-    params,
-    position,
-    positionLimits,
-    onChange,
-    onChangeAlign,
-    onChangePosition,
-    onChangeKeepRatio
-  } = props;
+  const { params, position, positionLimits, onChange, onChangeAlign, onChangePosition } = props;
 
   const { t } = useTranslation();
 

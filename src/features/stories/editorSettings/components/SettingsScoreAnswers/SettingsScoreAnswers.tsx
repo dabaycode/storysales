@@ -1,15 +1,9 @@
 import React from 'react';
 import block from 'bem-cn';
 import { Emoji } from 'emoji-mart';
-import {
-  GroupsType,
-  LayerWidgetObjectType,
-  ScoreType,
-  SettingsAnswersType,
-  storiesSlice
-} from '@features';
+import { GroupsType, LayerWidgetObjectType, ScoreType, SettingsAnswersType } from '@features';
 import { useTranslation } from 'react-i18next';
-import { useDispatch } from 'react-redux';
+import { useAppDispatch } from '@store';
 import { useCurrentStoriesSlice } from '@features/stories/hooks';
 import { Icon } from '@components';
 import './SettingsScoreAnswers.scss';
@@ -36,7 +30,7 @@ export const SettingsScoreAnswers: React.FC<SettingsAnswersPropsType> = ({
   markCorrectAnswer
 }) => {
   const { t } = useTranslation();
-  const dispatch = useDispatch();
+  const dispatch = useAppDispatch();
 
   const currentStorySlice = useCurrentStoriesSlice(groupType);
 

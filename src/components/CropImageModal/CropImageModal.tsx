@@ -1,6 +1,6 @@
 import React, { useState, useRef } from 'react';
 import block from 'bem-cn';
-import Cropper from 'react-cropper';
+import { Cropper } from 'react-cropper';
 import { Modal, ModalTitle } from '@components';
 import { Button } from '@custom';
 import 'cropperjs/dist/cropper.css';

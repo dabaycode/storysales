@@ -32,7 +32,7 @@ import i18n from '../../../i18n/i18n';
 import { getScalableValue } from './calculateWidgetsValues';
 
 class StoryWidgetFactory {
-  protected [WidgetsTypes.CHOOSE_ANSWER] = (): ChooseAnswerWidgetParamsType => ({
+  protected static [WidgetsTypes.CHOOSE_ANSWER] = (): ChooseAnswerWidgetParamsType => ({
     text: i18n.t('editor.widgets.howAreYou'),
     color: 'black',
     markCorrectAnswer: false,
@@ -58,7 +58,7 @@ class StoryWidgetFactory {
     isTitleHidden: false
   });
 
-  protected [WidgetsTypes.CLICK_ME] = (
+  protected static [WidgetsTypes.CLICK_ME] = (
     font?: string,
     nextStoryId?: string
   ): ClickMeWidgetParamsType => ({
@@ -84,7 +84,7 @@ class StoryWidgetFactory {
     }
   });
 
-  protected [WidgetsTypes.ELLIPSE] = (): EllipseWidgetParamsType => ({
+  protected static [WidgetsTypes.ELLIPSE] = (): EllipseWidgetParamsType => ({
     fillColor: { type: BackgroundColorType.COLOR, value: '#5E50B5' },
     fillOpacity: 100,
     widgetOpacity: 100,
@@ -94,18 +94,18 @@ class StoryWidgetFactory {
     hasBorder: false
   });
 
-  protected [WidgetsTypes.IMAGE] = (): ImageWidgetParamsType => ({
+  protected static [WidgetsTypes.IMAGE] = (): ImageWidgetParamsType => ({
     borderRadius: 0,
     widgetOpacity: 100,
     imageUrl: ''
   });
 
-  protected [WidgetsTypes.VIDEO] = (): VideoWidgetParamsType => ({
+  protected static [WidgetsTypes.VIDEO] = (): VideoWidgetParamsType => ({
     widgetOpacity: 100,
     videoUrl: ''
   });
 
-  protected [WidgetsTypes.EMOJI_REACTION] = (): EmojiReactionWidgetParamsType => ({
+  protected static [WidgetsTypes.EMOJI_REACTION] = (): EmojiReactionWidgetParamsType => ({
     color: 'white',
     emoji: [
       { name: 'smile', unicode: '1f604' },
@@ -114,7 +114,7 @@ class StoryWidgetFactory {
     ]
   });
 
-  protected [WidgetsTypes.QUESTION] = (): QuestionWidgetParamsType => ({
+  protected static [WidgetsTypes.QUESTION] = (): QuestionWidgetParamsType => ({
     question: i18n.t('editor.widgets.howAreYou'),
     confirm: i18n.t('form.yes'),
     decline: i18n.t('form.no'),
@@ -125,7 +125,7 @@ class StoryWidgetFactory {
     fontColor: { type: BackgroundColorType.COLOR, value: '#FFFFFF' }
   });
 
-  protected [WidgetsTypes.RECTANGLE] = (): RectangleWidgetParamsType => ({
+  protected static [WidgetsTypes.RECTANGLE] = (): RectangleWidgetParamsType => ({
     fillColor: { type: BackgroundColorType.COLOR, value: '#5E50B5' },
     fillBorderRadius: 5,
     widgetOpacity: 100,
@@ -136,7 +136,7 @@ class StoryWidgetFactory {
     hasBorder: false
   });
 
-  protected [WidgetsTypes.SLIDER] = (): SliderWidgetParamsType => ({
+  protected static [WidgetsTypes.SLIDER] = (): SliderWidgetParamsType => ({
     value: 50,
     emoji: { name: 'smile', unicode: '1f604' },
     text: i18n.t('editor.widgets.howAreYou'),
@@ -146,7 +146,7 @@ class StoryWidgetFactory {
     fontColor: { type: BackgroundColorType.COLOR, value: '#000000' }
   });
 
-  protected [WidgetsTypes.SWIPE_UP] = (font?: string): SwipeUpWidgetParamsType => ({
+  protected static [WidgetsTypes.SWIPE_UP] = (font?: string): SwipeUpWidgetParamsType => ({
     text: i18n.t('editor.widgets.swipeUp'),
     fontFamily: font ?? 'Roboto',
     fontSize: 21,
@@ -160,7 +160,7 @@ class StoryWidgetFactory {
     }
   });
 
-  protected [WidgetsTypes.TALK_ABOUT] = (font?: string): TalkAboutWidgetParamsType => ({
+  protected static [WidgetsTypes.TALK_ABOUT] = (font?: string): TalkAboutWidgetParamsType => ({
     text: i18n.t('editor.widgets.talkAbout'),
     image: null,
     color: 'white',
@@ -170,7 +170,7 @@ class StoryWidgetFactory {
     fontColor: { type: BackgroundColorType.COLOR, value: '#000000' }
   });
 
-  protected [WidgetsTypes.TEXT] = (font?: string): TextWidgetParamsType => ({
+  protected static [WidgetsTypes.TEXT] = (font?: string): TextWidgetParamsType => ({
     text: i18n.t('editor.widgets.yourText'),
     fontFamily: font ?? 'Roboto',
     fontSize: 21,
@@ -184,19 +184,19 @@ class StoryWidgetFactory {
     backgroundOpacity: 100
   });
 
-  protected [WidgetsTypes.TIMER] = (): TimerWidgetParamsType => ({
+  protected static [WidgetsTypes.TIMER] = (): TimerWidgetParamsType => ({
     time: new Date(new Date().getTime() + 1000 * 3600 * 12 * 3).getTime(),
     text: i18n.t('editor.widgets.timer'),
     color: 'white'
   });
 
-  protected [WidgetsTypes.GIPHY] = (): GiphyWidgetParamsType => ({
+  protected static [WidgetsTypes.GIPHY] = (): GiphyWidgetParamsType => ({
     gif: 'null',
     widgetOpacity: 100,
     borderRadius: 0
   });
 
-  protected [WidgetsTypes.QUIZ_ONE_ANSWER] = (): QuizOneAnswerWidgetParamsType => ({
+  protected static [WidgetsTypes.QUIZ_ONE_ANSWER] = (): QuizOneAnswerWidgetParamsType => ({
     title: i18n.t('editor.widgets.quizOneAnswer'),
     answers: [
       {
@@ -231,7 +231,7 @@ class StoryWidgetFactory {
     }
   });
 
-  protected [WidgetsTypes.QUIZ_MULTIPLE_ANSWERS] = (): QuizMultipleAnswerWidgetParamsType => ({
+  protected static [WidgetsTypes.QUIZ_MULTIPLE_ANSWERS] = (): QuizMultipleAnswerWidgetParamsType => ({
     title: i18n.t('editor.widgets.quizMultipleAnswer'),
     answers: [
       {
@@ -266,7 +266,7 @@ class StoryWidgetFactory {
     }
   });
 
-  protected [WidgetsTypes.QUIZ_MULTIPLE_ANSWER_WITH_IMAGE] = (): QuizMultipleAnswerWithImageWidgetParamsType => ({
+  protected static [WidgetsTypes.QUIZ_MULTIPLE_ANSWER_WITH_IMAGE] = (): QuizMultipleAnswerWithImageWidgetParamsType => ({
     title: i18n.t('editor.widgets.quizMultipleAnswerWithImage'),
     answers: [
       {
@@ -299,7 +299,7 @@ class StoryWidgetFactory {
     }
   });
 
-  protected [WidgetsTypes.QUIZ_RATE] = (): QuizRateWidgetParamsType => ({
+  protected static [WidgetsTypes.QUIZ_RATE] = (): QuizRateWidgetParamsType => ({
     title: i18n.t('editor.widgets.quizRate'),
     storeLinks: {
       ios: '',
@@ -313,7 +313,7 @@ class StoryWidgetFactory {
     fontColor: { type: BackgroundColorType.COLOR, value: '#FFFFFF' }
   });
 
-  protected [WidgetsTypes.QUIZ_OPEN_ANSWER] = (): QuizOpenAnswerWidgetParamsType => ({
+  protected static [WidgetsTypes.QUIZ_OPEN_ANSWER] = (): QuizOpenAnswerWidgetParamsType => ({
     title: i18n.t('editor.widgets.quizOpenAnswer'),
     isTitleHidden: false,
     fontFamily: 'Roboto',
@@ -321,82 +321,88 @@ class StoryWidgetFactory {
     fontColor: { type: BackgroundColorType.COLOR, value: '#FFFFFF' }
   });
 
-  public getDefaultParams(
+  public static getDefaultParams(
     type: WidgetsTypes,
     font?: string,
     nextStoryId?: string
   ): WidgetObjectType['content'] {
     switch (type) {
       case WidgetsTypes.TIMER:
-        return { type: WidgetsTypes.TIMER, params: this[WidgetsTypes.TIMER]() };
+        return { type: WidgetsTypes.TIMER, params: StoryWidgetFactory[WidgetsTypes.TIMER]() };
       case WidgetsTypes.TEXT:
-        return { type: WidgetsTypes.TEXT, params: this[WidgetsTypes.TEXT](font) };
+        return { type: WidgetsTypes.TEXT, params: StoryWidgetFactory[WidgetsTypes.TEXT](font) };
       case WidgetsTypes.TALK_ABOUT:
         return {
           type: WidgetsTypes.TALK_ABOUT,
-          params: this[WidgetsTypes.TALK_ABOUT]()
+          params: StoryWidgetFactory[WidgetsTypes.TALK_ABOUT]()
         };
       case WidgetsTypes.SWIPE_UP:
-        return { type: WidgetsTypes.SWIPE_UP, params: this[WidgetsTypes.SWIPE_UP](font) };
+        return {
+          type: WidgetsTypes.SWIPE_UP,
+          params: StoryWidgetFactory[WidgetsTypes.SWIPE_UP](font)
+        };
       case WidgetsTypes.SLIDER:
-        return { type: WidgetsTypes.SLIDER, params: this[WidgetsTypes.SLIDER]() };
+        return { type: WidgetsTypes.SLIDER, params: StoryWidgetFactory[WidgetsTypes.SLIDER]() };
       case WidgetsTypes.RECTANGLE:
-        return { type: WidgetsTypes.RECTANGLE, params: this[WidgetsTypes.RECTANGLE]() };
+        return {
+          type: WidgetsTypes.RECTANGLE,
+          params: StoryWidgetFactory[WidgetsTypes.RECTANGLE]()
+        };
       case WidgetsTypes.QUESTION:
-        return { type: WidgetsTypes.QUESTION, params: this[WidgetsTypes.QUESTION]() };
+        return { type: WidgetsTypes.QUESTION, params: StoryWidgetFactory[WidgetsTypes.QUESTION]() };
       case WidgetsTypes.GIPHY:
-        return { type: WidgetsTypes.GIPHY, params: this[WidgetsTypes.GIPHY]() };
+        return { type: WidgetsTypes.GIPHY, params: StoryWidgetFactory[WidgetsTypes.GIPHY]() };
       case WidgetsTypes.EMOJI_REACTION:
         return {
           type: WidgetsTypes.EMOJI_REACTION,
-          params: this[WidgetsTypes.EMOJI_REACTION]()
+          params: StoryWidgetFactory[WidgetsTypes.EMOJI_REACTION]()
         };
       case WidgetsTypes.ELLIPSE:
-        return { type: WidgetsTypes.ELLIPSE, params: this[WidgetsTypes.ELLIPSE]() };
+        return { type: WidgetsTypes.ELLIPSE, params: StoryWidgetFactory[WidgetsTypes.ELLIPSE]() };
       case WidgetsTypes.CLICK_ME:
         return {
           type: WidgetsTypes.CLICK_ME,
-          params: this[WidgetsTypes.CLICK_ME](font, nextStoryId)
+          params: StoryWidgetFactory[WidgetsTypes.CLICK_ME](font, nextStoryId)
         };
       case WidgetsTypes.CHOOSE_ANSWER:
         return {
           type: WidgetsTypes.CHOOSE_ANSWER,
-          params: this[WidgetsTypes.CHOOSE_ANSWER]()
+          params: StoryWidgetFactory[WidgetsTypes.CHOOSE_ANSWER]()
         };
       case WidgetsTypes.QUIZ_ONE_ANSWER:
         return {
           type: WidgetsTypes.QUIZ_ONE_ANSWER,
-          params: this[WidgetsTypes.QUIZ_ONE_ANSWER]()
+          params: StoryWidgetFactory[WidgetsTypes.QUIZ_ONE_ANSWER]()
         };
       case WidgetsTypes.QUIZ_MULTIPLE_ANSWERS:
         return {
           type: WidgetsTypes.QUIZ_MULTIPLE_ANSWERS,
-          params: this[WidgetsTypes.QUIZ_MULTIPLE_ANSWERS]()
+          params: StoryWidgetFactory[WidgetsTypes.QUIZ_MULTIPLE_ANSWERS]()
         };
       case WidgetsTypes.QUIZ_MULTIPLE_ANSWER_WITH_IMAGE:
         return {
           type: WidgetsTypes.QUIZ_MULTIPLE_ANSWER_WITH_IMAGE,
-          params: this[WidgetsTypes.QUIZ_MULTIPLE_ANSWER_WITH_IMAGE]()
+          params: StoryWidgetFactory[WidgetsTypes.QUIZ_MULTIPLE_ANSWER_WITH_IMAGE]()
         };
       case WidgetsTypes.QUIZ_OPEN_ANSWER:
         return {
           type: WidgetsTypes.QUIZ_OPEN_ANSWER,
-          params: this[WidgetsTypes.QUIZ_OPEN_ANSWER]()
+          params: StoryWidgetFactory[WidgetsTypes.QUIZ_OPEN_ANSWER]()
         };
       case WidgetsTypes.QUIZ_RATE:
         return {
           type: WidgetsTypes.QUIZ_RATE,
-          params: this[WidgetsTypes.QUIZ_RATE]()
+          params: StoryWidgetFactory[WidgetsTypes.QUIZ_RATE]()
         };
       case WidgetsTypes.IMAGE:
         return {
           type: WidgetsTypes.IMAGE,
-          params: this[WidgetsTypes.IMAGE]()
+          params: StoryWidgetFactory[WidgetsTypes.IMAGE]()
         };
       case WidgetsTypes.VIDEO:
         return {
           type: WidgetsTypes.VIDEO,
-          params: this[WidgetsTypes.VIDEO]()
+          params: StoryWidgetFactory[WidgetsTypes.VIDEO]()
         };
       default:
         throw new Error('Unknown widget');
@@ -483,11 +489,11 @@ class StoryWidgetFactory {
     }
   }
 
-  public make(type: WidgetsTypes, content?: any): WidgetObjectType {
+  public static make(type: WidgetsTypes, content?: any): WidgetObjectType {
     const widgetSize = StoryWidgetFactory.getDefaultSize(type);
     const initElementsSize = getInitWidgetSizes(type);
 
-    return this.makeWithPosition({
+    return StoryWidgetFactory.makeWithPosition({
       type,
       position: {
         x: getScalableValue(DEFAULT_WIDGET_PARAMS.x),
@@ -509,7 +515,7 @@ class StoryWidgetFactory {
     });
   }
 
-  public makeWithPosition({
+  public static makeWithPosition({
     type,
     position,
     font,
@@ -524,17 +530,18 @@ class StoryWidgetFactory {
   }): WidgetObjectType {
     const positionByResolutions: WidgetObjectType['positionByResolutions'] = {};
 
-    // eslint-disable-next-line guard-for-in
     for (const key in SIZE_PRESETS) {
-      const { width, height } = SIZE_PRESETS[key];
-      positionByResolutions[`${width}x${height}`] = position;
+      if (Object.prototype.hasOwnProperty.call(SIZE_PRESETS, key)) {
+        const { width, height } = SIZE_PRESETS[key];
+        positionByResolutions[`${width}x${height}`] = position;
+      }
     }
 
     return {
       id: `W${nanoid()}`,
       positionByResolutions,
       positionLimits: getWidgetPositionLimits(type),
-      content: content ?? this.getDefaultParams(type, font, nextStoryId)
+      content: content ?? StoryWidgetFactory.getDefaultParams(type, font, nextStoryId)
     };
   }
 }

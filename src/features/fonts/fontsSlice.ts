@@ -54,7 +54,7 @@ export const fetchGetFonts = createAsyncThunk<
   }
 >('fonts/fetchGetFonts', async (appId: string, { dispatch, getState }) => {
   const state = getState();
-  const app = state.appManager.appsList.filter((item) => item.id === appId)[0];
+  const app = state.appManager.current;
 
   const response = await fetch(
     `https://www.googleapis.com/webfonts/v1/webfonts?key=AIzaSyC-9VCGf0XoxtERAHI1iSi81AvzLCSRkDE`
@@ -80,7 +80,11 @@ export const fetchInstallFont = createAsyncThunk<
   dispatch(fontsSlice.actions.installFont(font));
 
   if (state.fonts.appId) {
-    const app = state.appManager.appsList.filter((item) => item.id === state.fonts.appId)[0];
+    const app = state.appManager.current;
+
+    if (!app) {
+      return;
+    }
 
     const { data } = await API.apps.update({
       ...app,

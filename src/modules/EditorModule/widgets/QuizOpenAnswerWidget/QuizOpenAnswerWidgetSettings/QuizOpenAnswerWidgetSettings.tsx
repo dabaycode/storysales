@@ -26,7 +26,6 @@ import {
 import { Icon, SwitchGroup } from '@components';
 
 interface QuizOpenAnswerWidgetSettingsProps {
-  id: string;
   params: QuizOpenAnswerWidgetParamsType;
   position: WidgetPositionType;
   positionLimits: WidgetPositionLimitsType;

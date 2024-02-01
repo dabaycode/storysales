@@ -3,7 +3,13 @@ import block from 'bem-cn';
 import { useParams } from 'react-router-dom';
 import { DateTime } from 'luxon';
 import { useTranslation } from 'react-i18next';
-import { CropProps, informSlice, KB_IN_MB, MAX_GROUP_AVATAR_SIZE_KB } from '@features';
+import {
+  CropProps,
+  informSlice,
+  KB_IN_MB,
+  MAX_GROUP_AVATAR_SIZE_KB,
+  MessageTypes
+} from '@features';
 import { MAX_GROUP_AVATAR_SIZE_MB } from '@features/consts';
 import { FormGroup, FormLabel } from '@components';
 import { FreshModalTitle, FreshButton, FreshInput, FreshDropArea } from '@components/_fresh';
@@ -28,7 +34,7 @@ interface State {
 }
 
 const initialState: State = {
-  name: '',
+  name: 'First group',
   image: null
 };
 
@@ -95,7 +101,7 @@ export const CreateGroupContainer: React.FC<CreateGroupContainerProps> = (props)
     if (files[0] && files[0].size / KB_IN_MB > MAX_GROUP_AVATAR_SIZE_KB) {
       dispatch(
         informSlice.actions.addMessage({
-          type: 'warn',
+          type: MessageTypes.WARN,
           text: `${t('errors.fileSize')} ${MAX_GROUP_AVATAR_SIZE_MB}MB.`
         })
       );

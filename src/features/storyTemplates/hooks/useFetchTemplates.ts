@@ -32,5 +32,5 @@ export const useFetchTemplates = ({
     ) {
       dispatch(fetchTemplates({ category, isWithStories, isOnlyActive }));
     }
-  }, [dispatch, currentLocale, prevLocale, stopFetching, category]);
+  }, [dispatch, currentLocale, prevLocale, stopFetching, category, appStatus]);
 };

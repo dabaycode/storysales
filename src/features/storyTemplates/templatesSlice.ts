@@ -4,9 +4,11 @@ import {
   convertStoryFromRaw,
   GroupsType,
   informSlice,
+  MessageTypes,
   StoriesTemplateBase,
   Templates
 } from '@features';
+import { RootState } from '@store';
 import { asyncForEach, getStoriesByLayers } from '@utils';
 import i18n from '../../i18n/i18n';
 
@@ -64,7 +66,7 @@ export const fetchCreateTemplate = createAsyncThunk(
     },
     { dispatch, getState }
   ) => {
-    const state = getState() as any;
+    const state = getState() as RootState;
     const languages = state.appManager.locales;
     const currentLocale = state.appManager.currentLocale;
 
@@ -87,7 +89,7 @@ export const fetchCreateTemplate = createAsyncThunk(
       category: params.category,
       type: GroupsType.TEMPLATE,
       name: params.name,
-      languages: languages.map((item: any) => item.shortName)
+      languages: languages?.map((item: any) => item.shortName)
     };
 
     const { data } = await API.templates.create(reqParams);
@@ -125,14 +127,14 @@ export const fetchDeleteTemplate = createAsyncThunk(
       dispatch(templatesSlice.actions.remove(params.templateId));
       dispatch(
         informSlice.actions.addMessage({
-          type: 'success',
+          type: MessageTypes.SUCCESS,
           text: i18n.t('notification.groups.deleted')
         })
       );
     } else {
       dispatch(
         informSlice.actions.addMessage({
-          type: 'error',
+          type: MessageTypes.ERROR,
           text: i18n.t('notification.groups.deleteError')
         })
       );
@@ -143,14 +145,14 @@ export const fetchDeleteTemplate = createAsyncThunk(
 export const fetchChangeTemplatePublishStatus = createAsyncThunk(
   'templates/fetchChangeTemplatePublishStatus',
   async (params: { templateId: string; active: boolean }, { dispatch, getState }) => {
-    const state = getState() as any;
+    const state = getState() as RootState;
     const currentLocale = state.appManager.currentLocale;
     const currentGroup = state.templates.templates.find(
       (item: StoriesTemplateBase) => item.id === params.templateId
     );
 
     if (currentGroup) {
-      const reqParams = { ...currentGroup, active: params.active };
+      const reqParams = { ...currentGroup, active: params.active } as any;
 
       reqParams.type = GroupsType.TEMPLATE;
       reqParams.title = currentGroup.templateData.title;
@@ -182,7 +184,7 @@ export const fetchChangeTemplatePublishStatus = createAsyncThunk(
       } else {
         dispatch(
           informSlice.actions.addMessage({
-            type: 'error',
+            type: MessageTypes.ERROR,
             text: i18n.t('notification.groups.updateError')
           })
         );
@@ -194,7 +196,7 @@ export const fetchChangeTemplatePublishStatus = createAsyncThunk(
 export const fetchUpdateTemplate = createAsyncThunk(
   'templates/fetchUpdateTemplate',
   async (params: any, { dispatch, getState }) => {
-    const state = getState() as any;
+    const state = getState() as RootState;
 
     const currentLocale = state.appManager.currentLocale;
     const currentGroup = state.templates.templates.find(
@@ -217,12 +219,10 @@ export const fetchUpdateTemplate = createAsyncThunk(
 
       reqParams.title = { ...currentGroup.templateData.title, [currentLocale]: params.title };
 
-      if (params.description) {
-        reqParams.description = {
-          ...currentGroup.templateData.description,
-          [currentLocale]: params.description
-        };
-      }
+      reqParams.description = {
+        ...currentGroup.templateData.description,
+        [currentLocale]: params.description
+      };
 
       if (storageData && storageData.data) {
         image = storageData.data.data.file_url;
@@ -257,7 +257,7 @@ export const fetchUpdateTemplate = createAsyncThunk(
         if (!params.noNotification) {
           dispatch(
             informSlice.actions.addMessage({
-              type: 'success',
+              type: MessageTypes.SUCCESS,
               text: i18n.t('notification.groups.updated')
             })
           );
@@ -265,7 +265,7 @@ export const fetchUpdateTemplate = createAsyncThunk(
       } else {
         dispatch(
           informSlice.actions.addMessage({
-            type: 'error',
+            type: MessageTypes.ERROR,
             text: i18n.t('notification.groups.updateError')
           })
         );
@@ -282,7 +282,7 @@ export const fetchTemplates = createAsyncThunk(
   ) => {
     dispatch(templatesSlice.actions.setStatus('pending'));
 
-    const state = getState() as any;
+    const state = getState() as RootState;
     const currentLocale = state.appManager.currentLocale;
 
     const { data } = await API.templates.getList();
