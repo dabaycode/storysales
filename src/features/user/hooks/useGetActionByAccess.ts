@@ -4,6 +4,7 @@ import { useAppDispatch } from '@store';
 import { useCallback } from 'react';
 import { useGetUserSubscription } from '@hooks';
 import { AccesibleFeaturesByPlan, AppFeatures } from '../consts';
+import { AppPlan } from '../types';
 
 export const useGetActionByAccess = () => {
   const dispatch = useAppDispatch();
@@ -13,9 +14,19 @@ export const useGetActionByAccess = () => {
 
   const isAppOwner = userSubcription.isAppOwner;
 
+  let plan = userSubcription.plan;
+
+  if (plan === 'Startup') {
+    plan = AppPlan.STARTUP;
+  } else if (plan === 'Indie') {
+    plan = AppPlan.INDIE;
+  } else if (plan === 'Business') {
+    plan = AppPlan.BUSINESS;
+  }
+
   return useCallback(
     (feature: AppFeatures, action: (params?: any) => void) => {
-      if (AccesibleFeaturesByPlan[userSubcription.plan][feature]) {
+      if (AccesibleFeaturesByPlan[plan as AppPlan][feature]) {
         action();
       } else if (userSubcription.isTrialing && userSubcription.trialLeft <= 0) {
         dispatch(

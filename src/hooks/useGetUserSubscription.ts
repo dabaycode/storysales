@@ -7,7 +7,7 @@ import { useEffect, useState } from 'react';
 interface UserSubscription {
   userId: string;
   subscriptionId: string;
-  plan: AppPlan;
+  plan: AppPlan | string;
   trialLeft: number;
   subscriptionLeft: number;
   isTrialing: boolean;
