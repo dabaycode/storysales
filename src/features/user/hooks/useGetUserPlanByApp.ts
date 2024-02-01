@@ -2,7 +2,7 @@ import { App } from '@features/appsManagerSlice';
 import { useGetUserSubscription } from '@hooks';
 import { AppPlan, UserSubscriptionStatus } from '../types';
 
-export const useGetUserPlanByApp = (app?: App) => {
+export const useGetUserPlanByApp = (app?: App): AppPlan => {
   const userSubcription = useGetUserSubscription();
 
   let plan: AppPlan | string = AppPlan.FREE;
@@ -27,5 +27,5 @@ export const useGetUserPlanByApp = (app?: App) => {
     }
   }
 
-  return plan;
+  return plan as AppPlan;
 };
