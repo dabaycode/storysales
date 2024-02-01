@@ -20,6 +20,20 @@
     border-radius: 0px 0px 16px 16px;
   }
 
+  &__subscription {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: map-get($theme-colors, 'black');
+  }
+
+  &__subscriptionText {
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 600;
+    line-height: 20px;
+  }
+
   &__brand {
     margin-right: 20px;
   }

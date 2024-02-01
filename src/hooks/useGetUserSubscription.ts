@@ -4,11 +4,25 @@ import { AppPlan, UserRole, UserSubscriptionStatus } from '@features/user/types'
 import { useGetCurrentApp } from '@features/stories/hooks';
 import { useEffect, useState } from 'react';
 
+interface UserSubscription {
+  userId: string;
+  subscriptionId: string;
+  plan: AppPlan;
+  trialLeft: number;
+  subscriptionLeft: number;
+  isTrialing: boolean;
+  isSubscribed: boolean;
+  isUnpaid: boolean;
+  isLoaded: boolean;
+  isAppOwner: boolean;
+  subscriptionStatus?: UserSubscriptionStatus;
+}
+
 export const useGetUserSubscription = () => {
   const user = useSelector((store: RootState) => store.user.user);
   const currentApp = useGetCurrentApp();
 
-  const [userSubcription, setUserSubcription] = useState({
+  const [userSubcription, setUserSubcription] = useState<UserSubscription>({
     userId: '',
     subscriptionId: '',
     plan: AppPlan.FREE,
@@ -18,7 +32,8 @@ export const useGetUserSubscription = () => {
     isSubscribed: false,
     isUnpaid: false,
     isLoaded: false,
-    isAppOwner: false
+    isAppOwner: false,
+    subscriptionStatus: UserSubscriptionStatus.INCOMPLETE
   });
 
   useEffect(() => {
@@ -33,7 +48,8 @@ export const useGetUserSubscription = () => {
         isSubscribed: true,
         isUnpaid: false,
         isLoaded: true,
-        isAppOwner: currentApp?.ownerId === user.id
+        isAppOwner: currentApp?.ownerId === user.id,
+        subscriptionStatus: UserSubscriptionStatus.ACTIVE
       });
     } else if (user.id && currentApp?.plan) {
       const trialLeft = currentApp?.trialEnd ? (currentApp.trialEnd * 1000 - Date.now()) / 1000 : 0;
@@ -78,7 +94,8 @@ export const useGetUserSubscription = () => {
           (currentApp.subscriptionStatus === UserSubscriptionStatus.TRIALING ||
             currentApp.subscriptionStatus === UserSubscriptionStatus.ACTIVE),
         isLoaded: true,
-        isAppOwner: currentApp.ownerId === user.id
+        isAppOwner: currentApp.ownerId === user.id,
+        subscriptionStatus: currentApp.subscriptionStatus
       });
     }
   }, [user, currentApp]);

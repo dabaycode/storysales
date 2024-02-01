@@ -34,7 +34,7 @@ interface State {
 }
 
 const initialState: State = {
-  name: '',
+  name: 'First group',
   image: null
 };
 

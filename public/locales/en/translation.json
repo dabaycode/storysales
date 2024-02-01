@@ -258,7 +258,8 @@
             "additional": "Additional:",
             "billingIssue":"Billing issue",
             "cancelText": "If you cancel your subscription, it will be permanently deleted.",
-            "subscriptionEndText": "Your subscription will end:"
+            "subscriptionEndText": "Your subscription will end:",
+            "expiresIs": "Expires is"
         },
         "groups": {
             "identificator": "Identificator",
@@ -643,6 +644,9 @@
         "billing": "Billing",
         "billingIssue": "Billing issue",
         "managePayments": "Manage payments",
-        "updatePaymentMethod": "Update payment method"
+        "updatePaymentMethod": "Update payment method",
+        "subscriptionIsCanceled": "Subscription is canceled",
+        "maxEnergy": "Max energy",
+        "goodChoise": "Good choise" 
     }
 }

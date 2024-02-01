@@ -7,6 +7,7 @@ import { fetchInitSubscription, fetchInitSubscriptions, subscriptionsSlice } fro
 import Skeleton from 'react-loading-skeleton';
 import { AppOrderCard } from './components';
 import './OrderSummaryTab.scss';
+import { SubscriptionCancelledCard } from './components/SubscriptionCancelledCard';
 
 const b = block('OrderSummaryTab');
 
@@ -54,10 +55,15 @@ export const OrderSummaryTab: React.FC<OrderSummaryTabProps> = () => {
           {currentApp &&
             currentApp.ownerId === user.id &&
             subscriptions.currentSubscriptionStatus === 'loaded' ? (
-            <AppOrderCard
-              app={currentApp}
-              subscription={subscriptions.currentSubscription ?? undefined}
-            />
+            <>
+              <AppOrderCard
+                app={currentApp}
+                subscription={subscriptions.currentSubscription ?? undefined}
+              />
+              {subscriptions.currentSubscription?.status === 'canceled' && (
+                <SubscriptionCancelledCard subscription={subscriptions.currentSubscription} />
+              )}
+            </>
           ) : (
             <Skeleton
               height={218}

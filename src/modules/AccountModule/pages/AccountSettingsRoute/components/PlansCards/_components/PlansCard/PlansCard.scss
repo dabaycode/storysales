@@ -114,6 +114,7 @@
     display: flex;
     flex-direction: column;
     gap: 10px;
+    margin-bottom: 10px;
   }
 
   &__feature {
@@ -138,6 +139,7 @@
     text-decoration-line: underline;
     text-align: center;
     cursor: pointer;
+    margin-top: auto;
 
     &:hover {
       color: map-get($fresh-theme-colors, 'black');

@@ -5,6 +5,8 @@ import cn from 'classnames';
 import { useTranslation } from 'react-i18next';
 import { useSelector } from 'react-redux';
 import { RootState, useAppDispatch } from '@store';
+import { productsSlice } from '@features/products/productsSlice';
+import { AppPlan } from '@features/user/types';
 import {
   Logo,
   IconSelectArrowFresh,
@@ -17,6 +19,7 @@ import { Auth, logout } from '@utils';
 import { Drop } from '@custom';
 import { useGetUserSubscription } from '@hooks';
 import './Header.scss';
+import IconCircleFire from '@components/Icon/icons/icon-circle-fire';
 
 type HeaderProps = {
   leftNav?: React.ReactElement;
@@ -44,6 +47,54 @@ export const Header: React.FC<HeaderProps> = (props) => {
   const user = useSelector((state: RootState) => state.user.user);
   const userSubcription = useGetUserSubscription();
 
+  const getHeaderAction = () => {
+    if (userSubcription.isUnpaid) {
+      return (
+        <HeaderAction
+          actionLink={`${process.env.REACT_APP_STRIPE_BILLING_LINK}?prefilled_email=${user.email}`}
+          actionText={t('user.managePayments')}
+          isExternal
+          text={t('user.billingIssue')}
+        />
+      );
+    }
+
+    if (userSubcription.isTrialing && !noTrialTimer) {
+      return <TrialTimer trialLeftTime={userSubcription.trialLeft} userLocale={user.locale} />;
+    }
+
+    if (userSubcription.subscriptionStatus === 'canceled') {
+      return (
+        <HeaderAction
+          actionText={t('plans.upgrade')}
+          btnIcon="upgrade-arrow"
+          text={t('user.subscriptionIsCanceled')}
+          onClick={() => {
+            dispatch(productsSlice.actions.setPlansModalType('update'));
+          }}
+        />
+      );
+    }
+
+    if (
+      userSubcription.subscriptionStatus === 'active' ||
+      userSubcription.subscriptionStatus === 'trialing' ||
+      userSubcription.isSubscribed
+    ) {
+      return (
+        <div className={b('subscription')}>
+          <IconCircleFire />
+          <span className={b('subscriptionText')}>
+            {userSubcription.plan}:{' '}
+            {userSubcription.plan === AppPlan.STARTUP ? t('user.maxEnergy') : t('user.goodChoise')}
+          </span>
+        </div>
+      );
+    }
+
+    return null;
+  };
+
   return (
     <header className={b()}>
       <div className={cn(`${b('container', { noLogo: !withLogo })}`, className)}>
@@ -57,27 +108,8 @@ export const Header: React.FC<HeaderProps> = (props) => {
         </div>
         <div className={b('col', { centered: true })}>{centerNav}</div>
         <div className={b('col', { right: true })}>
-          {userSubcription.isUnpaid ? (
-            <>
-              <HeaderAction
-                actionLink={`${process.env.REACT_APP_STRIPE_BILLING_LINK}?prefilled_email=${user.email}`}
-                actionText={t('user.managePayments')}
-                isExternal
-                text={t('user.billingIssue')}
-              />
-              <div className={b('separator')} />
-            </>
-          ) : (
-            <>
-              {userSubcription.isTrialing && !noTrialTimer && (
-                <>
-                  <TrialTimer trialLeftTime={userSubcription.trialLeft} userLocale={user.locale} />
-                  <div className={b('separator')} />
-                </>
-              )}
-            </>
-          )}
-
+          {getHeaderAction()}
+          <div className={b('separator')} />
           <Drop
             control={
               <div className={b('authControl')}>
