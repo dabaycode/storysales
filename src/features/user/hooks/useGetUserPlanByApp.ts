@@ -5,7 +5,7 @@ import { AppPlan, UserSubscriptionStatus } from '../types';
 export const useGetUserPlanByApp = (app?: App) => {
   const userSubcription = useGetUserSubscription();
 
-  let plan = AppPlan.FREE;
+  let plan: AppPlan | string = AppPlan.FREE;
 
   if (
     app &&
@@ -17,6 +17,14 @@ export const useGetUserPlanByApp = (app?: App) => {
     plan = app.plan;
   } else if (!app || app.ownerId === userSubcription.userId) {
     plan = userSubcription.plan;
+
+    if (plan === 'Startup') {
+      plan = AppPlan.STARTUP;
+    } else if (plan === 'Indie') {
+      plan = AppPlan.INDIE;
+    } else if (plan === 'Business') {
+      plan = AppPlan.BUSINESS;
+    }
   }
 
   return plan;
