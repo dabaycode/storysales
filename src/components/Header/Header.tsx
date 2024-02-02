@@ -27,12 +27,20 @@ type HeaderProps = {
   className?: string;
   withLogo?: boolean;
   noTrialTimer?: boolean;
+  noSubscriptionStatus?: boolean;
 };
 
 const b = block('Header');
 
 export const Header: React.FC<HeaderProps> = (props) => {
-  const { leftNav, centerNav, className, withLogo = true, noTrialTimer } = props;
+  const {
+    leftNav,
+    centerNav,
+    className,
+    withLogo = true,
+    noTrialTimer,
+    noSubscriptionStatus
+  } = props;
 
   const dispatch = useAppDispatch();
   const history = useHistory();
@@ -52,7 +60,7 @@ export const Header: React.FC<HeaderProps> = (props) => {
       return <TrialTimer trialLeftTime={userSubcription.trialLeft} userLocale={user.locale} />;
     }
 
-    if (userSubcription.isUnpaid) {
+    if (userSubcription.isUnpaid && !noSubscriptionStatus) {
       return (
         <HeaderAction
           actionLink={`${process.env.REACT_APP_STRIPE_BILLING_LINK}?prefilled_email=${user.email}`}
@@ -63,11 +71,7 @@ export const Header: React.FC<HeaderProps> = (props) => {
       );
     }
 
-    if (userSubcription.isTrialing && !noTrialTimer) {
-      return <TrialTimer trialLeftTime={userSubcription.trialLeft} userLocale={user.locale} />;
-    }
-
-    if (userSubcription.subscriptionStatus === 'canceled') {
+    if (userSubcription.subscriptionStatus === 'canceled' && !noSubscriptionStatus) {
       return (
         <HeaderAction
           actionText={t('plans.upgrade')}
@@ -84,7 +88,8 @@ export const Header: React.FC<HeaderProps> = (props) => {
       (userSubcription.subscriptionStatus === 'active' ||
         userSubcription.subscriptionStatus === 'trialing' ||
         userSubcription.isSubscribed) &&
-      userSubcription.plan !== AppPlan.FREE
+      userSubcription.plan !== AppPlan.FREE &&
+      !noSubscriptionStatus
     ) {
       return (
         <div className={b('subscription')}>
@@ -115,6 +120,7 @@ export const Header: React.FC<HeaderProps> = (props) => {
         <div className={b('col', { right: true })}>
           {getHeaderAction()}
           <div className={b('separator')} />
+
           <Drop
             control={
               <div className={b('authControl')}>
