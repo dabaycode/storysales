@@ -8,9 +8,13 @@ export const useSelectApp = (appId?: string) => {
   const dispatch = useAppDispatch();
 
   useEffect(() => {
-    if (appId && (!appsState.current || appsState.current.id !== appId)) {
+    if (
+      appId &&
+      appsState.locales?.length &&
+      (!appsState.current || appsState.current.id !== appId)
+    ) {
       dispatch(fetchGetApp({ appId }));
-    } else if (!appId && appsState.appsList.length) {
+    } else if (!appId && appsState.locales?.length && appsState.appsList.length) {
       dispatch(fetchGetApp({ appId: appsState.appsList[0].id }));
     }
   }, [dispatch, appId, appsState.appsList]);

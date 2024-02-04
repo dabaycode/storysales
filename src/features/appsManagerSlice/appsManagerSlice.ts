@@ -1,12 +1,6 @@
 import { createAsyncThunk, createSlice, PayloadAction } from '@reduxjs/toolkit';
 import { API } from '@services';
-import {
-  fetchCancelSubscription,
-  groupsSlice,
-  informSlice,
-  MessageTypes,
-  subscriptionsSlice
-} from '@features';
+import { fetchCancelSubscription, groupsSlice, informSlice, MessageTypes } from '@features';
 import { AppPlan, UserSubscriptionStatus } from '@features/user/types';
 import { RootState } from '@store';
 import i18n from '../../i18n/i18n';

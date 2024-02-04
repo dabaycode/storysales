@@ -71,9 +71,9 @@ export const LocaleSelector: React.FC<Props> = memo(({ theme = 'dark', isRight }
                     className={b('icon')}
                     dangerouslySetInnerHTML={{ __html: item?.icon ? (item.icon as string) : '' }}
                   />
-                  <p className={b('menuItemTitle')}>{item.name}</p>
+                  <p className={b('menuItemTitle')}>{item?.name ?? ''}</p>
 
-                  {currentLocale.shortName === item.shortName && (
+                  {currentLocale.shortName === item?.shortName && (
                     <IconCheckDown className={b('checkIcon').toString()} />
                   )}
                 </div>
