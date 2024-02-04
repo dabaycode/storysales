@@ -40,6 +40,13 @@ export const SignUpPage: React.FunctionComponent = (props) => {
 
           axios.defaults.headers.common = { Authorization: `Bearer ${response.access_token}` };
           history.push('/dashboard');
+        } else if (response.error.includes('duplicate key error collection')) {
+          dispatch(
+            informSlice.actions.addMessage({
+              type: MessageTypes.ERROR,
+              text: t('errors.userExists')
+            })
+          );
         } else {
           dispatch(
             informSlice.actions.addMessage({
@@ -54,21 +61,19 @@ export const SignUpPage: React.FunctionComponent = (props) => {
   return (
     <AuthLayout
       footer={
-        <>
-          <FooterLinks
-            links={[
-              {
-                title: t('auth.signIn'),
-                href: '/'
-              },
-              {
-                title: t('auth.help'),
-                href: 'https://docs.storysdk.com/',
-                isExternal: true
-              }
-            ]}
-          />
-        </>
+        <FooterLinks
+          links={[
+            {
+              title: t('auth.signIn'),
+              href: '/'
+            },
+            {
+              title: t('auth.help'),
+              href: 'https://docs.storysdk.com/',
+              isExternal: true
+            }
+          ]}
+        />
       }
       template="form"
       title={t('auth.createAccountNow')}

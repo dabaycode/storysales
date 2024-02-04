@@ -3,7 +3,8 @@
         "somethingWentWrong": "Something went wrong",
         "invalidEmailOrPassword": "Invalid email or password",
         "fileSize": "File size must not exceed",
-        "videoDuration": "Video duration must not exceed"
+        "videoDuration": "Video duration must not exceed",
+        "userExists": "User with this email already exists"
     },
     "form": {
         "required": "Required field",
