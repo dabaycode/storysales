@@ -67,7 +67,7 @@ export const SignUpForm = reduxForm({
       />
       <Field
         className={b('privacy')}
-        component={({ name, input, meta: { touched, error, warning } }: any) => (
+        component={({ name, input, meta: { error, warning } }: any) => (
           <FormGroup>
             <FreshCheckbox
               invalid={!!error}
