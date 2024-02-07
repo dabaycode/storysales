@@ -52,6 +52,7 @@ export const SettingsAnswers: React.FC<SettingsAnswersPropsType> = ({
                   <Drop
                     control={<Emoji emoji={answer.emoji.name} set="apple" size={18} />}
                     handleOpen={handleDropChangeOpen}
+                    isPreventClose
                   >
                     <EmojiWidget onChange={handleChangeEmoji(index)} />
                   </Drop>
