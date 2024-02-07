@@ -7,15 +7,15 @@ const CLASS_NAME = 'Drop';
 type PropsTypes = {
   className?: string;
   control: any;
-  handleOpen?: (isOpen: boolean) => void;
   children: any;
   isRight?: boolean;
-  container?: string | HTMLElement | React.RefObject<HTMLElement> | undefined;
+  isPreventClose?: boolean;
+  handleOpen?: (isOpen: boolean) => void;
 };
 
 export const Drop = ({
   className,
-  container,
+  isPreventClose,
   control,
   children,
   isRight,
@@ -42,11 +42,16 @@ export const Drop = ({
       </DropdownToggle>
       <DropdownMenu
         className={`${CLASS_NAME}__dropdown ${isRight ? `${CLASS_NAME}__dropdown_right` : null}`}
+        flip
         right={isRight}
-        onClick={(e) => {
-          e.stopPropagation();
-          setDropdownOpen(false);
-        }}
+        onClick={
+          isPreventClose
+            ? (e) => {
+              e.stopPropagation();
+              setDropdownOpen(false);
+            }
+            : undefined
+        }
       >
         {children}
       </DropdownMenu>
