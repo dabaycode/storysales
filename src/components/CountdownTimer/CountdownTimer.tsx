@@ -44,9 +44,9 @@ export const CountdownTimer: React.FC<CountdownTimerProps> = ({
   return (
     <div className={b()}>
       {isExpired ? (
-        <IconWarningCircleFresh className={b('icon')} />
+        <IconWarningCircleFresh className={b('icon').toString()} />
       ) : (
-        <IconSuccessCircleFreshSmall className={b('icon')} />
+        <IconSuccessCircleFreshSmall className={b('icon').toString()} />
       )}
       <div className={b('text')}>{isExpired ? expiredText : `${displayedDuration} ${text}`}</div>
     </div>

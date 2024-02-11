@@ -1,5 +1,3 @@
-import './AccountModuleLayout.scss';
-
 import React from 'react';
 import block from 'bem-cn';
 import { useSelector } from 'react-redux';
@@ -9,6 +7,7 @@ import { useFetchApps } from '@features';
 import { Header, NavButton } from '@components';
 import { useAuth } from '@hooks';
 import { RootState } from '../../../../store';
+import './AccountModuleLayout.scss';
 
 const b = block('AccountModuleLayout');
 
