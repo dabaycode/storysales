@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { appsManagerSlice, fetchGetApps, fetchGetLocales } from '@features';
+import { appsManagerSlice, fetchGetApp, fetchGetApps, fetchGetLocales } from '@features';
 import { useSelector } from 'react-redux';
 import { RootState, useAppDispatch } from '@store';
 import { useHistory } from 'react-router-dom';
@@ -15,6 +15,11 @@ export const useFetchApps = (redirectToDashboard?: boolean) => {
         dispatch(fetchGetApps()).then((app) => {
           if (app.payload && redirectToDashboard) {
             history.push(`/dashboard/${app.payload}/stories`);
+          } else if (
+            app.payload &&
+            (!appsState.current || appsState.current.id !== (app.payload as string))
+          ) {
+            dispatch(fetchGetApp({ appId: app.payload as string }));
           }
         });
       });

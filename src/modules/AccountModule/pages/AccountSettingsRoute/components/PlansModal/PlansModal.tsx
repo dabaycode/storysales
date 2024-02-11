@@ -28,7 +28,9 @@ export const PlansModal: React.FC<PlansModalProps> = ({ isOpen, onClose }) => {
             <FreshButton
               color={showMode === 'yearly' ? 'transparent-grey' : 'pink'}
               leftIcon={
-                <IconSwitch className={b('switchIcon', { white: showMode === 'monthly' })} />
+                <IconSwitch
+                  className={b('switchIcon', { white: showMode === 'monthly' }).toString()}
+                />
               }
               size="sm"
               text={

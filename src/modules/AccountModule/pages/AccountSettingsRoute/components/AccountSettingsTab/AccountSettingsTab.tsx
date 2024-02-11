@@ -64,11 +64,11 @@ export const AccountSettingsTab: React.FunctionComponent = () => {
   useEffect(() => {
     if (Auth.isLoggedIn) {
       setFormData({
-        name: Auth.user?.fullName as string,
-        email: Auth.user?.email as string
+        name: user.user.name,
+        email: user.user.email
       });
     }
-  }, []);
+  }, [user.user]);
 
   const handleSubmitNewPasswordForm = (data: any) => {
     fetch(`${process.env.REACT_APP_API_URL}/auth/new-password`, {

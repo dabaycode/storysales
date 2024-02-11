@@ -8,7 +8,8 @@ import {
   ConfirmEmailPage,
   ConfirmEmailRedirectPage,
   ReturnToFigmaPage,
-  JoinTheTeamRedirectPage
+  JoinTheTeamRedirectPage,
+  GoogleAuthRedirectPage
 } from './pages';
 
 export const AuthModule: React.FunctionComponent = () => (
@@ -18,6 +19,7 @@ export const AuthModule: React.FunctionComponent = () => (
     <Route component={ReturnToFigmaPage} exact path="/returnToFigma" />
     <Route component={ResetPasswordPage} path="/auth/reset-password" />
     <Route component={NewPasswordPage} path="/auth/new-password" />
+    <Route component={GoogleAuthRedirectPage} path="/auth/google_callback" />
     <Route component={ConfirmEmailRedirectPage} exact path="/confirm/:token" />
     <Route component={JoinTheTeamRedirectPage} exact path="/team/:appId/join/:id" />
     <Route component={ConfirmEmailPage} path="/confirm" />
