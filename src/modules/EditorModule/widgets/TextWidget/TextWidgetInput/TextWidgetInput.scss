@@ -26,6 +26,11 @@
     word-break: break-word;
     white-space: pre-line;
     padding: 0;
+    font-style: inherit;
+    font-weight: inherit;
+    font-size: inherit;
+    line-height: inherit;
+    font-family: inherit;
   }
 
   &__background {
