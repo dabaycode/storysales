@@ -36,8 +36,7 @@ export const StoryPreview: React.FC<StoryPreviewProps> = memo((props) => {
       })} ${className ?? ''}`}
       style={{
         background: renderBackgroundStyles(story.background),
-        transform: !dashboardVariant ? `scale(${scaleIndex ?? scale})` : undefined,
-        transformOrigin: scale > 1 && !dashboardVariant ? 'left' : 'top left'
+        transform: !dashboardVariant ? `scale(${scaleIndex ?? scale})` : undefined
       }}
     >
       {story.widgets.map((widget) => {
