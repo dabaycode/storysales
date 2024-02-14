@@ -8,6 +8,7 @@ import {
   fetchRemoveTemplateLayersGroup,
   fetchRemoveTemplateStory,
   fetchUpdateTemplateLayersGroupStatus,
+  fetchUpdateTemplateStoryBackground,
   getInteractiveWidgetIds,
   GroupsType,
   SettingsOpenLayerSelect,
@@ -143,15 +144,27 @@ export const StoryDesignTools: React.FC = () => {
         })
       );
 
-      dispatch(
-        fetchUpdateStoryBackground({
-          storyId: selectedStoryId,
-          layersGroupId: selectedLayersGroupId,
-          background: background as BackgroundBlob,
-          onUploadProgress: onUploadProgress(dispatch),
-          modalProgressId: newModalId
-        })
-      );
+      if (type === GroupsType.TEMPLATE && templateId) {
+        dispatch(
+          fetchUpdateTemplateStoryBackground({
+            storyId: selectedStoryId,
+            layersGroupId: selectedLayersGroupId,
+            background: background as BackgroundBlob,
+            onUploadProgress: onUploadProgress(dispatch),
+            modalProgressId: newModalId
+          })
+        );
+      } else {
+        dispatch(
+          fetchUpdateStoryBackground({
+            storyId: selectedStoryId,
+            layersGroupId: selectedLayersGroupId,
+            background: background as BackgroundBlob,
+            onUploadProgress: onUploadProgress(dispatch),
+            modalProgressId: newModalId
+          })
+        );
+      }
     } else {
       storyEditorDispatch?.({
         type: StoryEditorAction.UPDATE_STORY,
