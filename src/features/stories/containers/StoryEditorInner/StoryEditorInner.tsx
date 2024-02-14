@@ -190,8 +190,6 @@ const StoryEditorInner: React.FC<StoryEditorProps> = ({
 
     const storyObject = getStoryObject(e.target);
 
-    console.log(storyObject);
-
     if (storyObject && storyObject.id && storyObject.widgetType) {
       onLayerMoving(true);
       dispatch(currentStoriesSlice.actions.setEditorMode(EditorMode.DESIGN));
