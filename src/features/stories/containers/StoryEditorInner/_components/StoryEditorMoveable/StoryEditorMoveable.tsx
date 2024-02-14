@@ -270,17 +270,15 @@ export const StoryEditorMoveable: React.FC<StoryEditorMoveableProps> = memo((pro
 
   const handleClickGroup = (e: OnClickGroup) => {
     if (e.moveableTarget) {
-      storyEditorDispatch &&
-        storyEditorDispatch({
-          type: StoryEditorAction.SET_SELECTED_WIDGETS_IDS,
-          payload: [e.moveableTarget.id]
-        });
+      storyEditorDispatch?.({
+        type: StoryEditorAction.SET_SELECTED_WIDGETS_IDS,
+        payload: [e.moveableTarget.id]
+      });
     } else {
-      storyEditorDispatch &&
-        storyEditorDispatch({
-          type: StoryEditorAction.SET_SELECTED_WIDGETS_IDS,
-          payload: []
-        });
+      storyEditorDispatch?.({
+        type: StoryEditorAction.SET_SELECTED_WIDGETS_IDS,
+        payload: []
+      });
     }
   };
 

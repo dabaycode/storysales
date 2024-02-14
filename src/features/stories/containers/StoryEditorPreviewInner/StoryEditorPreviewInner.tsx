@@ -16,11 +16,13 @@ interface StoryEditorPreviewProps {
   editorRef: RefObject<HTMLDivElement>;
   isAltPressed?: boolean;
   isBorderVisible?: boolean;
+  isEditWidgetMode?: boolean;
   handleWidgetChange?(payload: WidgetObjectType, isFirst?: boolean): void;
   handleOpenContextMenu?(e: React.MouseEvent<HTMLDivElement, MouseEvent>): void;
   handleMouseDown?(e: React.MouseEvent<HTMLDivElement, MouseEvent>): void;
   handleMouseUp?(e: React.MouseEvent<HTMLDivElement, MouseEvent>): void;
   handleHover?(id: string | null): void;
+  handleDoubleClick?(e: React.MouseEvent<HTMLDivElement, MouseEvent>): void;
 }
 
 export const StoryEditorPreviewInner: React.FC<StoryEditorPreviewProps> = memo(
@@ -35,11 +37,13 @@ export const StoryEditorPreviewInner: React.FC<StoryEditorPreviewProps> = memo(
     isBorderVisible,
     presetHeight,
     presetWidth,
+    isEditWidgetMode,
     handleWidgetChange,
     handleHover,
     handleOpenContextMenu,
     handleMouseDown,
-    handleMouseUp
+    handleMouseUp,
+    handleDoubleClick
   }) => (
     <div
       className={b({
@@ -52,6 +56,7 @@ export const StoryEditorPreviewInner: React.FC<StoryEditorPreviewProps> = memo(
         width: presetWidth
       }}
       onContextMenu={handleOpenContextMenu}
+      onDoubleClick={handleDoubleClick}
       onMouseDown={handleMouseDown}
       onMouseUp={handleMouseUp}
     >
@@ -63,22 +68,21 @@ export const StoryEditorPreviewInner: React.FC<StoryEditorPreviewProps> = memo(
         const isGroupMode = selectedWidgetIds && selectedWidgetIds.length > 1;
 
         return (
-          <>
-            <StoryObjectComponent
-              hasSelected={hasSelected}
-              hoveredWidget={hoveredWidget}
-              isAltPressed={isAltPressed}
-              isGroupMode={isGroupMode}
-              isHovered={isHovered}
-              isSelected={isSelectedWidget}
-              key={widget.id}
-              presetHeight={presetHeight}
-              presetWidth={presetWidth}
-              widget={widget}
-              onChangeWidget={handleWidgetChange}
-              onHover={handleHover}
-            />
-          </>
+          <StoryObjectComponent
+            hasSelected={hasSelected}
+            hoveredWidget={hoveredWidget}
+            isAltPressed={isAltPressed}
+            isEditWidgetMode={isEditWidgetMode}
+            isGroupMode={isGroupMode}
+            isHovered={isHovered}
+            isSelected={isSelectedWidget}
+            key={widget.id}
+            presetHeight={presetHeight}
+            presetWidth={presetWidth}
+            widget={widget}
+            onChangeWidget={handleWidgetChange}
+            onHover={handleHover}
+          />
         );
       })}
 

@@ -12,17 +12,24 @@ export type StoryActionType = {
   payload?: any;
 };
 
+export enum SelectedWidgetMode {
+  VIEW = 'view',
+  EDIT = 'edit'
+}
+
 type StoryEditorStateType = {
   story: StoryStateType | null;
   group: GroupPositionType | null;
   selectedWidgetsIds: string[];
   keepRatio?: boolean;
+  selectedWidgetMode: SelectedWidgetMode;
 };
 
 const initState = {
   story: null,
   group: null,
   keepRatio: false,
+  selectedWidgetMode: SelectedWidgetMode.VIEW,
   selectedWidgetsIds: []
 };
 
@@ -43,7 +50,8 @@ export enum StoryEditorAction {
   SET_SELECTED_WIDGETS_IDS = 'SET_SELECTED_WIDGETS_IDS',
   ADD_STORY_WIDGET = 'ADD_STORY_WIDGET',
   ADD_STORY_WIDGETS = 'ADD_STORY_WIDGETS',
-  REMOVE_SELECTED_STORY_WIDGETS = 'REMOVE_SELECTED_STORY_WIDGETS'
+  REMOVE_SELECTED_STORY_WIDGETS = 'REMOVE_SELECTED_STORY_WIDGETS',
+  SET_SELECTED_WIDGET_MODE = 'SET_SELECTED_WIDGET_MODE'
 }
 
 const storyEditorReducer = (state: StoryEditorStateType, action: StoryActionType) => {
@@ -225,6 +233,9 @@ const storyEditorReducer = (state: StoryEditorStateType, action: StoryActionType
     }
     case StoryEditorAction.SET_KEEP_RATIO: {
       return { ...state, keepRatio: action.payload };
+    }
+    case StoryEditorAction.SET_SELECTED_WIDGET_MODE: {
+      return { ...state, selectedWidgetMode: action.payload };
     }
     default: {
       throw Error(`Unknown action: ${action.type}`);

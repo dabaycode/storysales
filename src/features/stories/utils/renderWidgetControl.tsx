@@ -11,7 +11,6 @@ import {
   SliderWidget,
   SwipeUpWidget,
   TalkAboutWidget,
-  TextWidget,
   TimerWidget,
   ChooseAnswerWidget,
   QuizOneAnswerWidget,
@@ -24,20 +23,36 @@ import {
   VideoWidget,
   WidgetObjectType
 } from '@storysdk/react';
+import { TextWidgetInput } from '@modules';
 
-export function renderWidgetControl(
-  content: WidgetObjectType['content'],
-  position?: WidgetPositionType,
-  positionLimits?: WidgetPositionLimitsType,
-  elementsSize?: WidgetPositionType['elementsSize']
-) {
+export const renderWidgetControl = ({
+  content,
+  position,
+  positionLimits,
+  elementsSize,
+  isEditWidgetMode,
+  handleChangheWidgetContent
+}: {
+  content: WidgetObjectType['content'];
+  position?: WidgetPositionType;
+  positionLimits?: WidgetPositionLimitsType;
+  elementsSize?: WidgetPositionType['elementsSize'];
+  isEditWidgetMode?: boolean;
+  handleChangheWidgetContent?: (payload: WidgetObjectType['content']['params']) => void;
+}) => {
   switch (content.type) {
     case WidgetsTypes.RECTANGLE:
       return <RectangleWidget params={content.params} />;
     case WidgetsTypes.ELLIPSE:
       return <EllipseWidget params={content.params} />;
     case WidgetsTypes.TEXT:
-      return <TextWidget params={content.params} />;
+      return (
+        <TextWidgetInput
+          handleChangheWidgetContent={handleChangheWidgetContent}
+          isEditWidgetMode={isEditWidgetMode}
+          params={content.params}
+        />
+      );
     case WidgetsTypes.SWIPE_UP:
       return <SwipeUpWidget isReadOnly params={content.params} />;
     case WidgetsTypes.SLIDER:
@@ -85,4 +100,4 @@ export function renderWidgetControl(
     default:
       throw new Error('Unknown widget');
   }
-}
+};

@@ -15,7 +15,12 @@ import {
   Templates,
   useGetAccessByFeature
 } from '@features';
-import { StoryEditorAction, useStoryEditor, useStoryEditorDispatch } from '@modules';
+import {
+  SelectedWidgetMode,
+  StoryEditorAction,
+  useStoryEditor,
+  useStoryEditorDispatch
+} from '@modules';
 import { RootState, useAppDispatch } from '@store';
 import _ from 'lodash';
 import { useCurrentStoriesSlice, useCurrentStoriesType } from '@features/stories/hooks';
@@ -122,6 +127,7 @@ export const StoryEditor: React.FC<StoryEditorProps> = ({
 
   const storyEditorState = useStoryEditor();
   const story = storyEditorState?.story ?? storyPreview;
+  const selectedWidgetMode = storyEditorState?.selectedWidgetMode;
   const storyStateChanged = useDebounce(storyEditorState?.story, 100);
   const storyEditorDispatch = useStoryEditorDispatch();
   const isOnboarding =
@@ -129,11 +135,10 @@ export const StoryEditor: React.FC<StoryEditorProps> = ({
   const [isLayerMoving, setIsLayerMoving] = useState(false);
 
   const handleSelectChange = (ids: string[]) => {
-    storyEditorDispatch &&
-      storyEditorDispatch({
-        type: StoryEditorAction.SET_SELECTED_WIDGETS_IDS,
-        payload: ids
-      });
+    storyEditorDispatch?.({
+      type: StoryEditorAction.SET_SELECTED_WIDGETS_IDS,
+      payload: ids
+    });
   };
 
   const [showBounds, setShowBounds] = useState<BondsType>({ top: false, bottom: false });
@@ -145,11 +150,10 @@ export const StoryEditor: React.FC<StoryEditorProps> = ({
   };
 
   useEffect(() => {
-    storyEditorDispatch &&
-      storyEditorDispatch({
-        type: StoryEditorAction.SET_STORY,
-        payload: storyPreview
-      });
+    storyEditorDispatch?.({
+      type: StoryEditorAction.SET_STORY,
+      payload: storyPreview
+    });
   }, [storyPreview]);
 
   useEffect(() => {
@@ -338,6 +342,7 @@ export const StoryEditor: React.FC<StoryEditorProps> = ({
       </div>
 
       {!isAltPressed &&
+        selectedWidgetMode !== SelectedWidgetMode.EDIT &&
         !isHidden &&
         !(
           (groupType === GroupsType.GROUP || groupType === GroupsType.ONBOARDING) &&

@@ -16,9 +16,14 @@ import Moveable, { OnSnap } from 'react-moveable';
 import _ from 'lodash';
 import { useParams } from 'react-router-dom';
 import { useCurrentStoriesSlice, useCurrentStoriesType } from '@features/stories/hooks';
-import { StoryEditorAction, useStoryEditor, useStoryEditorDispatch } from '@modules';
+import {
+  SelectedWidgetMode,
+  StoryEditorAction,
+  useStoryEditor,
+  useStoryEditorDispatch
+} from '@modules';
 import { getWidgetPositionLimits } from '@features/stories/consts';
-import { WidgetObjectType, WidgetPositionType } from '@storysdk/react';
+import { WidgetObjectType, WidgetPositionType, WidgetsTypes } from '@storysdk/react';
 import { useDebounce } from '@hooks';
 import { StoryEditorMoveable } from './_components/StoryEditorMoveable';
 import { WidgetContextMenu } from './_components/WidgetContextMenu';
@@ -71,6 +76,7 @@ const StoryEditorInner: React.FC<StoryEditorProps> = ({
 
   const editorMode = useSelector((store: RootState) => store[currentStoriesType].editor.editorMode);
   const storyEditorState = useStoryEditor();
+  const selectedWidgetMode = storyEditorState?.selectedWidgetMode;
   const selectedWidgetIds = storyEditorState?.selectedWidgetsIds ?? [];
   const keepRatio = storyEditorState?.keepRatio ?? false;
   const widgetsGroupPosition = storyEditorState?.group;
@@ -87,15 +93,14 @@ const StoryEditorInner: React.FC<StoryEditorProps> = ({
   };
 
   const handleWidgetChange = (payload: WidgetObjectType) => {
-    storyEditorDispatch &&
-      storyEditorDispatch({
-        type: StoryEditorAction.UPDATE_STORY_WIDGET,
-        payload: {
-          widget: payload,
-          storyWidth: presetWidth,
-          storyHeight: presetHeight
-        }
-      });
+    storyEditorDispatch?.({
+      type: StoryEditorAction.UPDATE_STORY_WIDGET,
+      payload: {
+        widget: payload,
+        storyWidth: presetWidth,
+        storyHeight: presetHeight
+      }
+    });
   };
 
   const handleGroupChange = (payload: GroupPositionType) => {
@@ -110,14 +115,12 @@ const StoryEditorInner: React.FC<StoryEditorProps> = ({
   const moveableRef = useRef<Moveable>(null);
 
   useEffect(() => {
-    storyEditorDispatch &&
-      storyEditorDispatch({ type: StoryEditorAction.SET_GROUP, payload: groupChanged });
+    storyEditorDispatch?.({ type: StoryEditorAction.SET_GROUP, payload: groupChanged });
   }, [groupChanged]);
 
   useEffect(() => {
     if (isShiftPressed !== undefined) {
-      storyEditorDispatch &&
-        storyEditorDispatch({ type: StoryEditorAction.SET_KEEP_RATIO, payload: isShiftPressed });
+      storyEditorDispatch?.({ type: StoryEditorAction.SET_KEEP_RATIO, payload: isShiftPressed });
     }
   }, [isShiftPressed]);
 
@@ -187,35 +190,66 @@ const StoryEditorInner: React.FC<StoryEditorProps> = ({
 
     const storyObject = getStoryObject(e.target);
 
-    if (storyObject) {
+    console.log(storyObject);
+
+    if (storyObject && storyObject.id && storyObject.widgetType) {
       onLayerMoving(true);
       dispatch(currentStoriesSlice.actions.setEditorMode(EditorMode.DESIGN));
 
-      if (isShiftPressed) {
-        storyEditorDispatch &&
-          storyEditorDispatch({
-            type: StoryEditorAction.SET_SELECTED_WIDGETS_IDS,
-            payload: [...selectedWidgetIds, storyObject.id]
-          });
-      } else {
-        storyEditorDispatch &&
-          storyEditorDispatch({
-            type: StoryEditorAction.SET_SELECTED_WIDGETS_IDS,
-            payload: [storyObject.id]
-          });
+      if (isShiftPressed && selectedWidgetMode !== SelectedWidgetMode.EDIT) {
+        storyEditorDispatch?.({
+          type: StoryEditorAction.SET_SELECTED_WIDGETS_IDS,
+          payload: [...selectedWidgetIds, storyObject.id]
+        });
+      } else if (
+        (storyObject.isOriginal && storyObject.widgetType === WidgetsTypes.TEXT) ||
+        storyObject.widgetType !== WidgetsTypes.TEXT
+      ) {
+        storyEditorDispatch?.({
+          type: StoryEditorAction.SET_SELECTED_WIDGET_MODE,
+          payload: SelectedWidgetMode.VIEW
+        });
+
+        storyEditorDispatch?.({
+          type: StoryEditorAction.SET_SELECTED_WIDGETS_IDS,
+          payload: [storyObject.id]
+        });
       }
     } else if (e.target?.className.includes('moveable-area')) {
       onLayerMoving(true);
     } else {
-      storyEditorDispatch &&
-        storyEditorDispatch({
-          type: StoryEditorAction.SET_SELECTED_WIDGETS_IDS,
-          payload: []
-        });
+      storyEditorDispatch?.({
+        type: StoryEditorAction.SET_SELECTED_WIDGET_MODE,
+        payload: SelectedWidgetMode.VIEW
+      });
+
+      storyEditorDispatch?.({
+        type: StoryEditorAction.SET_SELECTED_WIDGETS_IDS,
+        payload: []
+      });
     }
 
     if (e.target !== contextMenuRef.current) {
       setContextWidgetIds([]);
+    }
+  };
+
+  const handleDoubleClick = (e: any) => {
+    const storyObject = getStoryObject(e.target);
+    const widgetType = storyObject?.widgetType;
+
+    if (widgetType === WidgetsTypes.TEXT) {
+      if (storyEditorState?.selectedWidgetMode !== SelectedWidgetMode.EDIT) {
+        storyEditorDispatch?.({
+          type: StoryEditorAction.SET_SELECTED_WIDGET_MODE,
+          payload: SelectedWidgetMode.EDIT
+        });
+      } else {
+        storyEditorDispatch?.({
+          type: StoryEditorAction.SET_SELECTED_WIDGET_MODE,
+          payload: SelectedWidgetMode.VIEW
+        });
+      }
     }
   };
 
@@ -257,11 +291,10 @@ const StoryEditorInner: React.FC<StoryEditorProps> = ({
       }
     });
 
-    storyEditorDispatch &&
-      storyEditorDispatch({
-        type: StoryEditorAction.SET_STORY_WIDGETS,
-        payload: { widgets: newWidgets, saveAll: true }
-      });
+    storyEditorDispatch?.({
+      type: StoryEditorAction.SET_STORY_WIDGETS,
+      payload: { widgets: newWidgets, saveAll: true }
+    });
   };
 
   const handleLayerUp = (widgetIds: string[]) => {
@@ -283,11 +316,10 @@ const StoryEditorInner: React.FC<StoryEditorProps> = ({
       }
     });
 
-    storyEditorDispatch &&
-      storyEditorDispatch({
-        type: StoryEditorAction.SET_STORY_WIDGETS,
-        payload: { widgets: newWidgets, saveAll: true }
-      });
+    storyEditorDispatch?.({
+      type: StoryEditorAction.SET_STORY_WIDGETS,
+      payload: { widgets: newWidgets, saveAll: true }
+    });
   };
 
   const contextWidgetsIdsSorted = useMemo(() => sortByString([...contexWidgetIds]).join(','), [
@@ -327,16 +359,15 @@ const StoryEditorInner: React.FC<StoryEditorProps> = ({
   };
 
   const handleChangeWidgetPosition = (widgetId: string, payload: Partial<WidgetPositionType>) => {
-    storyEditorDispatch &&
-      storyEditorDispatch({
-        type: StoryEditorAction.UPDATE_STORY_WIDGET_POSITION,
-        payload: {
-          id: widgetId,
-          position: payload,
-          storyWidth: presetWidth,
-          storyHeight: presetHeight
-        }
-      });
+    storyEditorDispatch?.({
+      type: StoryEditorAction.UPDATE_STORY_WIDGET_POSITION,
+      payload: {
+        id: widgetId,
+        position: payload,
+        storyWidth: presetWidth,
+        storyHeight: presetHeight
+      }
+    });
   };
 
   const handleKeyDown = useCallback(
@@ -390,16 +421,15 @@ const StoryEditorInner: React.FC<StoryEditorProps> = ({
             };
           }
 
-          storyEditorDispatch &&
-            storyEditorDispatch({
-              type: StoryEditorAction.UPDATE_STORY_WIDGET_POSITION,
-              payload: {
-                id: currentWidget.id,
-                position: selectedWidgetPosition,
-                storyWidth: presetWidth,
-                storyHeight: presetHeight
-              }
-            });
+          storyEditorDispatch?.({
+            type: StoryEditorAction.UPDATE_STORY_WIDGET_POSITION,
+            payload: {
+              id: currentWidget.id,
+              position: selectedWidgetPosition,
+              storyWidth: presetWidth,
+              storyHeight: presetHeight
+            }
+          });
         });
       }
     },
@@ -439,6 +469,7 @@ const StoryEditorInner: React.FC<StoryEditorProps> = ({
     <>
       <StoryEditorPreviewInner
         editorRef={editorRef}
+        handleDoubleClick={handleDoubleClick}
         handleHover={!isLayerMoving ? setHoveredWidgetId : undefined}
         handleMouseDown={handleMouseDown}
         handleMouseUp={handleMouseUp}
@@ -447,42 +478,45 @@ const StoryEditorInner: React.FC<StoryEditorProps> = ({
         hoveredWidget={hoveredWidget}
         isAltPressed={isAltPressed && !isLayerMoving}
         isBorderVisible={isShouldShowBorder && isBorderVisible}
+        isEditWidgetMode={selectedWidgetMode === SelectedWidgetMode.EDIT}
         presetHeight={presetHeight}
         presetWidth={presetWidth}
         scale={scale}
         selectedWidgetIds={selectedWidgetIds}
         widgets={story?.widgets ?? []}
       >
-        {!!selectedWidgetIds?.length && editorMode !== EditorMode.LOGIC && (
-          <StoryEditorMoveable
-            container={editorRef.current}
-            containerHeight={presetHeight}
-            containerWidth={presetWidth}
-            groupPosition={widgetsGroupPosition ?? null}
-            isAltPressed={isAltPressed}
-            isShiftPressed={isShiftPressed}
-            keepRatio={
-              selectedWidgets?.length === 1 &&
-              (keepRatio ||
-                selectedWidgets[0].positionByResolutions[`${presetWidth}x${presetHeight}`]
-                  .isHeightLocked) &&
-              selectedWidgets[0].positionLimits.keepRatio !== false
-            }
-            moveableRef={moveableRef}
-            positionLimits={
-              selectedWidgets?.length
-                ? getWidgetPositionLimits(selectedWidgets[0].content.type)
-                : undefined
-            }
-            scaleIndex={scale}
-            widgetIds={selectedWidgetIds}
-            onBoundsChange={onBoundsChange}
-            onChangeGroup={handleGroupChange}
-            onChangeWidgetPosition={handleChangeWidgetPosition}
-            onMove={handleLayerMove}
-            onSnap={handleSnap}
-          />
-        )}
+        {!!selectedWidgetIds?.length &&
+          editorMode !== EditorMode.LOGIC &&
+          selectedWidgetMode === SelectedWidgetMode.VIEW && (
+            <StoryEditorMoveable
+              container={editorRef.current}
+              containerHeight={presetHeight}
+              containerWidth={presetWidth}
+              groupPosition={widgetsGroupPosition ?? null}
+              isAltPressed={isAltPressed}
+              isShiftPressed={isShiftPressed}
+              keepRatio={
+                selectedWidgets?.length === 1 &&
+                (keepRatio ||
+                  selectedWidgets[0].positionByResolutions[`${presetWidth}x${presetHeight}`]
+                    .isHeightLocked) &&
+                selectedWidgets[0].positionLimits.keepRatio !== false
+              }
+              moveableRef={moveableRef}
+              positionLimits={
+                selectedWidgets?.length
+                  ? getWidgetPositionLimits(selectedWidgets[0].content.type)
+                  : undefined
+              }
+              scaleIndex={scale}
+              widgetIds={selectedWidgetIds}
+              onBoundsChange={onBoundsChange}
+              onChangeGroup={handleGroupChange}
+              onChangeWidgetPosition={handleChangeWidgetPosition}
+              onMove={handleLayerMove}
+              onSnap={handleSnap}
+            />
+          )}
       </StoryEditorPreviewInner>
 
       {!!contextWidgets?.length && (

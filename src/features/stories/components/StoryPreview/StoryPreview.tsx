@@ -56,12 +56,12 @@ export const StoryPreview: React.FC<StoryPreviewProps> = memo((props) => {
               transform: `rotate(${currentPosition.rotate}deg)`
             }}
           >
-            {renderWidgetControl(
-              widget.content,
-              currentPosition,
+            {renderWidgetControl({
+              content: widget.content,
+              position: currentPosition,
               positionLimits,
-              currentPosition.elementsSize
-            )}
+              elementsSize: currentPosition.elementsSize
+            })}
           </div>
         );
       })}

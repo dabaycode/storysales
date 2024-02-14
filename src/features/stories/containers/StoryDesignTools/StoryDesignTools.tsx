@@ -153,23 +153,21 @@ export const StoryDesignTools: React.FC = () => {
         })
       );
     } else {
-      storyEditorDispatch &&
-        storyEditorDispatch({
-          type: StoryEditorAction.UPDATE_STORY,
-          payload: {
-            background: {
-              ...background,
-              isFilled: selectedStory?.background.isFilled ?? false
-            }
+      storyEditorDispatch?.({
+        type: StoryEditorAction.UPDATE_STORY,
+        payload: {
+          background: {
+            ...background,
+            isFilled: selectedStory?.background.isFilled ?? false
           }
-        });
+        }
+      });
     }
   };
 
   const handleChangeBackgroundFilled = (isFilled: boolean) => {
-    storyEditorDispatch &&
-      storyEditorState?.story &&
-      storyEditorDispatch({
+    storyEditorState?.story &&
+      storyEditorDispatch?.({
         type: StoryEditorAction.UPDATE_STORY,
         payload: {
           background: {
@@ -183,8 +181,7 @@ export const StoryDesignTools: React.FC = () => {
   const handleChangeSyncDesign = useCallback(
     (isSynced: boolean) => {
       storyEditorState?.story &&
-        storyEditorDispatch &&
-        storyEditorDispatch({
+        storyEditorDispatch?.({
           type: StoryEditorAction.UPDATE_STORY,
           payload: {
             layerData: {
