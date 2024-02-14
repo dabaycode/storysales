@@ -94,11 +94,10 @@ export const EditorSimpleTab = () => {
   };
 
   const createObject = (type: WidgetsTypes) => (e: React.MouseEvent<HTMLButtonElement>) => {
-    storyEditorDispatch &&
-      storyEditorDispatch({
-        type: StoryEditorAction.ADD_STORY_WIDGET,
-        payload: StoryWidgetFactory.make(type, getContent(type))
-      });
+    storyEditorDispatch?.({
+      type: StoryEditorAction.ADD_STORY_WIDGET,
+      payload: StoryWidgetFactory.make(type, getContent(type))
+    });
     e.currentTarget.blur();
   };
 
@@ -125,11 +124,10 @@ export const EditorSimpleTab = () => {
       content: getContent(WidgetsTypes.TEXT)
     });
 
-    storyEditorDispatch &&
-      storyEditorDispatch({
-        type: StoryEditorAction.ADD_STORY_WIDGET,
-        payload: textParams
-      });
+    storyEditorDispatch?.({
+      type: StoryEditorAction.ADD_STORY_WIDGET,
+      payload: textParams
+    });
 
     e.currentTarget.blur();
   };

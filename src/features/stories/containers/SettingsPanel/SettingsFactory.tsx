@@ -349,37 +349,34 @@ export const SettingsFactory: React.FC = memo(() => {
   }
 
   const handleChangeParams = (params: any, stopSaveImage?: boolean) => {
-    storyEditorDispatch &&
-      storyEditorDispatch({
-        type: StoryEditorAction.UPDATE_STORY_WIDGET_CONTENT,
-        payload: {
-          id: selectedStoryWidget.id,
-          content: params,
-          stopSaveImage
-        }
-      });
+    storyEditorDispatch?.({
+      type: StoryEditorAction.UPDATE_STORY_WIDGET_CONTENT,
+      payload: {
+        id: selectedStoryWidget.id,
+        content: params,
+        stopSaveImage
+      }
+    });
   };
 
   const handleChangePosition = (params: WidgetPositionType, stopSaveImage?: boolean) => {
-    storyEditorDispatch &&
-      storyEditorDispatch({
-        type: StoryEditorAction.SET_STORY_WIDGET_POSITION,
-        payload: {
-          id: selectedStoryWidget.id,
-          position: params,
-          storyWidth: currentSizePreset.width,
-          storyHeight: currentSizePreset.height,
-          stopSaveImage
-        }
-      });
+    storyEditorDispatch?.({
+      type: StoryEditorAction.SET_STORY_WIDGET_POSITION,
+      payload: {
+        id: selectedStoryWidget.id,
+        position: params,
+        storyWidth: currentSizePreset.width,
+        storyHeight: currentSizePreset.height,
+        stopSaveImage
+      }
+    });
   };
 
   const handleKeepRationChange = (isKeeping: boolean) => {
-    storyEditorDispatch &&
-      storyEditorDispatch({
-        type: StoryEditorAction.SET_KEEP_RATIO,
-        payload: isKeeping
-      });
+    storyEditorDispatch?.({
+      type: StoryEditorAction.SET_KEEP_RATIO,
+      payload: isKeeping
+    });
   };
 
   const handleChangeWidgetAlign = (alignParams: SettingAlignOnChangeType) => {

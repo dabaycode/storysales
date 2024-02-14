@@ -41,22 +41,20 @@ export const StoryGroupTools: React.FC<StoryGroupToolsProps> = ({ currentSizePre
       });
 
       newWidgets.forEach((widget) => {
-        storyEditorDispatch &&
-          storyEditorDispatch({
-            type: StoryEditorAction.UPDATE_STORY_WIDGET,
-            payload: {
-              widget,
-              storyWidth: currentSizePreset.width,
-              storyHeight: currentSizePreset.height
-            }
-          });
+        storyEditorDispatch?.({
+          type: StoryEditorAction.UPDATE_STORY_WIDGET,
+          payload: {
+            widget,
+            storyWidth: currentSizePreset.width,
+            storyHeight: currentSizePreset.height
+          }
+        });
       });
 
-      storyEditorDispatch &&
-        storyEditorDispatch({
-          type: StoryEditorAction.SET_GROUP_ALIGN,
-          payload: params.horizontal
-        });
+      storyEditorDispatch?.({
+        type: StoryEditorAction.SET_GROUP_ALIGN,
+        payload: params.horizontal
+      });
     } else if (params.vertical && groupPosition && widgets) {
       const newWidgets = getAlignVerticalWidgets({
         align: params.vertical,
@@ -67,18 +65,15 @@ export const StoryGroupTools: React.FC<StoryGroupToolsProps> = ({ currentSizePre
       });
 
       newWidgets.forEach((widget) => {
-        storyEditorDispatch &&
-          storyEditorDispatch({
-            type: StoryEditorAction.UPDATE_STORY_WIDGET,
-            payload: { widget }
-          });
-      });
-
-      storyEditorDispatch &&
-        storyEditorDispatch({
-          type: StoryEditorAction.SET_GROUP_ALIGN,
-          payload: params.vertical
+        storyEditorDispatch?.({
+          type: StoryEditorAction.UPDATE_STORY_WIDGET,
+          payload: { widget }
         });
+      });
+      storyEditorDispatch?.({
+        type: StoryEditorAction.SET_GROUP_ALIGN,
+        payload: params.vertical
+      });
     }
   };
 

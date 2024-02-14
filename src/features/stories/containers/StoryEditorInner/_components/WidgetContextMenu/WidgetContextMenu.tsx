@@ -108,8 +108,7 @@ export const WidgetContextMenu: React.FC<WidgetContextMenuProps> = ({
   const handleDelete = (e: any) => {
     e.preventDefault();
 
-    storyEditorDispatch &&
-      storyEditorDispatch({ type: StoryEditorAction.REMOVE_SELECTED_STORY_WIDGETS });
+    storyEditorDispatch?.({ type: StoryEditorAction.REMOVE_SELECTED_STORY_WIDGETS });
 
     if (onClose) {
       onClose();

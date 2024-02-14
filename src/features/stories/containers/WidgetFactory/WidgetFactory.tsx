@@ -1,10 +1,10 @@
 import React, { useEffect, useState, memo, useRef } from 'react';
+import block from 'bem-cn';
 import { getWidgetPositionLimits } from '@features/stories/consts';
 import { RootState, useAppDispatch } from '@store';
 import { useSelector } from 'react-redux';
 import { WidgetObjectTypeExtended, fetchUpdateApp } from '@features';
 import { WidgetObjectType, WidgetsTypes } from '@storysdk/react';
-import block from 'bem-cn';
 import { useCurrentWidgetPosititon, useDebounce, useWidgetElementsSize } from '@hooks';
 import { WidgetElementsSizes, renderWidgetControl } from '../../utils';
 import { WidgetLines } from './_components/WidgetLines';
@@ -23,6 +23,7 @@ interface WidgetFactoryProps {
   presetWidth: number;
   isAltPressed?: boolean;
   hasSelected?: boolean;
+  isEditWidgetMode?: boolean;
   onChangeWidget?(payload: WidgetObjectTypeExtended, isFirst?: boolean): void;
   onHover?(id: string | null): void;
   onRightClick?(id: string | null): void;
@@ -46,6 +47,7 @@ const WidgetFactory: React.FC<WidgetFactoryProps> = memo((props) => {
     presetHeight,
     presetWidth,
     isGroupMode,
+    isEditWidgetMode,
     onChangeWidget,
     onHover,
     onRightClick
@@ -134,6 +136,14 @@ const WidgetFactory: React.FC<WidgetFactoryProps> = memo((props) => {
     }
   };
 
+  const handleChangheWidgetContent = (newContent: WidgetObjectType['content']['params']) => {
+    onChangeWidget &&
+      onChangeWidget({
+        ...widget,
+        content: { ...(widget.content as any), params: newContent }
+      });
+  };
+
   useEffect(() => {
     if (!isFirst && widgetRememberTypes.includes(widgetChanged.type)) {
       if (app?.current) {
@@ -215,6 +225,7 @@ const WidgetFactory: React.FC<WidgetFactoryProps> = memo((props) => {
         isSelectedTop: isSelected && isAltPressed,
         isHoveredTop: isHovered && isAltPressed
       })}
+      data-widget-type={widget.content.type}
       id={id}
       key={id}
       ref={widgetRef}
@@ -230,8 +241,15 @@ const WidgetFactory: React.FC<WidgetFactoryProps> = memo((props) => {
       onMouseEnter={handleHoverObject}
       onMouseLeave={handleUnhoverObject}
     >
-      <div className={b('wrapper')}>
-        {renderWidgetControl(content, currentPosition, positionLimits, elementsSize)}
+      <div className={b('wrapper', { transparent: isEditWidgetMode })}>
+        {renderWidgetControl({
+          content,
+          position: currentPosition,
+          positionLimits,
+          elementsSize,
+          isEditWidgetMode,
+          handleChangheWidgetContent
+        })}
       </div>
       {isAltPressed && !isGroupMode && (
         <>

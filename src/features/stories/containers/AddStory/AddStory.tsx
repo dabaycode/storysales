@@ -54,11 +54,10 @@ const AddStory: React.FC<AddStoryProps> = ({ isEditorMode, type }) => {
   const onActionClickCollaborator = useGetActionByCollaboratorRole();
 
   const handleCreateStory = () => {
-    storyEditorDispatch &&
-      storyEditorDispatch({
-        type: StoryEditorAction.SET_SELECTED_WIDGETS_IDS,
-        payload: []
-      });
+    storyEditorDispatch?.({
+      type: StoryEditorAction.SET_SELECTED_WIDGETS_IDS,
+      payload: []
+    });
 
     if (templateId && type === GroupsType.TEMPLATE) {
       dispatch(

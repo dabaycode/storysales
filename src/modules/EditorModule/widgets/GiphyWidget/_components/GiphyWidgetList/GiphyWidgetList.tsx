@@ -37,29 +37,29 @@ const GiphyWidgetListComponent: React.FC = () => {
   const handleGifClick = (gif: IGif) => {
     const positionByResolutions: WidgetObjectType['positionByResolutions'] = {};
 
-    // eslint-disable-next-line guard-for-in
     for (const key in SIZE_PRESETS) {
-      const { width, height } = SIZE_PRESETS[key];
-      positionByResolutions[`${width}x${height}`] = position;
+      if (Object.prototype.hasOwnProperty.call(SIZE_PRESETS, key)) {
+        const { width, height } = SIZE_PRESETS[key];
+        positionByResolutions[`${width}x${height}`] = position;
+      }
     }
 
-    storyEditorDispatch &&
-      storyEditorDispatch({
-        type: StoryEditorAction.ADD_STORY_WIDGET,
-        payload: {
-          id: `WG${nanoid()}`,
-          positionByResolutions,
-          positionLimits: getWidgetPositionLimits(WidgetsTypes.GIPHY),
-          content: {
-            type: WidgetsTypes.GIPHY,
-            params: {
-              gif: gif.images.original.webp,
-              widgetOpacity: 100,
-              borderRadius: 0
-            }
+    storyEditorDispatch?.({
+      type: StoryEditorAction.ADD_STORY_WIDGET,
+      payload: {
+        id: `WG${nanoid()}`,
+        positionByResolutions,
+        positionLimits: getWidgetPositionLimits(WidgetsTypes.GIPHY),
+        content: {
+          type: WidgetsTypes.GIPHY,
+          params: {
+            gif: gif.images.original.webp,
+            widgetOpacity: 100,
+            borderRadius: 0
           }
         }
-      });
+      }
+    });
   };
 
   return (

@@ -119,7 +119,9 @@ export const StoryAnalyticsModal: React.FC<StoryAnalyticsModalProps> = (props) =
                           })}
                         >
                           <div className={b('widget')} style={WidgetInitSize[widget.content.type]}>
-                            {renderWidgetControl(widget.content)}
+                            {renderWidgetControl({
+                              content: widget.content
+                            })}
                           </div>
                         </div>
                       </SwiperSlide>

@@ -205,11 +205,10 @@ export const EditorStories: React.FC<EditorStoriesProps> = () => {
   );
 
   useEffect(() => {
-    storyEditorDispatch &&
-      storyEditorDispatch({
-        type: StoryEditorAction.SET_STORY,
-        payload: activeLayer
-      });
+    storyEditorDispatch?.({
+      type: StoryEditorAction.SET_STORY,
+      payload: activeLayer
+    });
   }, [selectedStoryId]);
 
   const currentStoriesSlice = useCurrentStoriesSlice(type);
@@ -361,8 +360,7 @@ export const EditorStories: React.FC<EditorStoriesProps> = () => {
         (event.code === 'Backspace' || event.code === 'Delete') &&
         checkIsNotInput(event)
       ) {
-        storyEditorDispatch &&
-          storyEditorDispatch({ type: StoryEditorAction.REMOVE_SELECTED_STORY_WIDGETS });
+        storyEditorDispatch?.({ type: StoryEditorAction.REMOVE_SELECTED_STORY_WIDGETS });
       }
     },
     [dispatch, keyPressed, selectedStoryId, selectedWidgetIds]
@@ -404,11 +402,10 @@ export const EditorStories: React.FC<EditorStoriesProps> = () => {
               item.classList.contains('EditorStories__card'))
         )
       ) {
-        storyEditorDispatch &&
-          storyEditorDispatch({
-            type: StoryEditorAction.SET_SELECTED_WIDGETS_IDS,
-            payload: []
-          });
+        storyEditorDispatch?.({
+          type: StoryEditorAction.SET_SELECTED_WIDGETS_IDS,
+          payload: []
+        });
       }
     },
     [storyEditorDispatch]
@@ -449,8 +446,7 @@ export const EditorStories: React.FC<EditorStoriesProps> = () => {
     (isActive: boolean) => {
       storyEditorState?.story &&
         storyEditorState.story.layerData.isWidgetsSizeSyncActive !== isActive &&
-        storyEditorDispatch &&
-        storyEditorDispatch({
+        storyEditorDispatch?.({
           type: StoryEditorAction.UPDATE_STORY,
           payload: {
             layerData: {
