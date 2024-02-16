@@ -21,6 +21,7 @@ interface WidgetFactoryProps {
   isGroupMode?: boolean;
   presetHeight: number;
   presetWidth: number;
+  scale?: number;
   isAltPressed?: boolean;
   hasSelected?: boolean;
   isEditWidgetMode?: boolean;
@@ -48,6 +49,7 @@ const WidgetFactory: React.FC<WidgetFactoryProps> = memo((props) => {
     presetWidth,
     isGroupMode,
     isEditWidgetMode,
+    scale,
     onChangeWidget,
     onHover,
     onRightClick
@@ -241,7 +243,15 @@ const WidgetFactory: React.FC<WidgetFactoryProps> = memo((props) => {
       onMouseEnter={handleHoverObject}
       onMouseLeave={handleUnhoverObject}
     >
-      <div className={b('wrapper', { transparent: isEditWidgetMode })}>
+      <div className={b('wrapper', { transparent: isEditWidgetMode && isSelected })}>
+        {isEditWidgetMode && isSelected && (
+          <div
+            className={b('outline')}
+            style={{
+              borderWidth: scale && isEditWidgetMode ? `${scale}px` : '0px'
+            }}
+          />
+        )}
         {renderWidgetControl({
           content,
           position: currentPosition,

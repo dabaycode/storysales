@@ -5,6 +5,8 @@
   border: 1px solid map-get($fresh-theme-colors, 'grey-light');
   border-radius: 16px;
   padding: 16px;
+  display: flex;
+  flex-direction: column;
   transition: .225s ease all;
 
   &_choosen {
@@ -56,6 +58,7 @@
     line-height: 20px;
     color: map-get($fresh-theme-colors, 'grey');
     margin: 0;
+    margin-bottom: 12px;
   }
 
   &__btnContainer {
@@ -75,7 +78,7 @@
   }
 
   &__actionsContainer {
-    margin-top: 12px;
+    margin-top: auto;
     display: flex;
     flex-direction: column;
     gap: 6px;

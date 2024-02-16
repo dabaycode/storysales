@@ -8,8 +8,15 @@ import { RootState, useAppDispatch } from '@store';
 import block from 'bem-cn';
 import { useTranslation } from 'react-i18next';
 import React, { useEffect, useState } from 'react';
-import { fetchCreateStory, Story } from '@features';
+import {
+  fetchCreateStory,
+  fetchCreateTemplateStory,
+  GroupsType,
+  Story,
+  Templates
+} from '@features';
 import { useParams } from 'react-router-dom';
+import { useCurrentStoriesType } from '@features/stories/hooks';
 import { useDebounce } from '@hooks';
 import { IconExtLink, IconStory, IconUrl } from '@components';
 import { getActiveStories, getInitStoryParams } from '@utils';
@@ -22,6 +29,7 @@ interface LinkAndActionSelectProps {
   params: any;
   isActionFrist?: boolean;
   isOnlyAction?: boolean;
+
   onChangeLink?: (value: string) => void;
   onChangeStoryId: (value: string) => void;
   onChangeCustomFields?: (value: { [key: string]: string }) => void;
@@ -46,10 +54,20 @@ export const LinkAndActionSelect: React.FC<LinkAndActionSelectProps> = ({
 }) => {
   const dispatch = useAppDispatch();
 
-  const stories = useSelector((store: RootState) => store.stories.stories);
+  const { appId, groupId, templateId, type, category } = useParams<{
+    appId?: string;
+    groupId?: string;
+    templateId?: string;
+    type: GroupsType;
+    category?: Templates.Category;
+  }>();
+
+  const currentStoriesType = useCurrentStoriesType(type);
+
+  const stories = useSelector((store: RootState) => store[currentStoriesType].stories);
   const activeStories = getActiveStories(stories);
   const selectedLayersGroupId = useSelector(
-    (store: RootState) => store.stories.editor.selectedLayersGroupId
+    (store: RootState) => store[currentStoriesType].editor.selectedLayersGroupId
   );
   const selectedStoryId = selectedLayersGroupId
     ? stories[selectedLayersGroupId].activeLayerId
@@ -67,19 +85,23 @@ export const LinkAndActionSelect: React.FC<LinkAndActionSelectProps> = ({
 
   const { t } = useTranslation();
 
-  const { appId, groupId } = useParams<{
-    groupId: string;
-    appId: string;
-  }>();
-
   const handleCreateStory = () => {
-    dispatch(
-      fetchCreateStory({
-        appId,
-        groupId,
-        story: getInitStoryParams()
-      })
-    );
+    if (type === GroupsType.TEMPLATE && templateId) {
+      dispatch(
+        fetchCreateTemplateStory({
+          templateId,
+          story: getInitStoryParams()
+        })
+      );
+    } else if (appId && groupId) {
+      dispatch(
+        fetchCreateStory({
+          appId,
+          groupId,
+          story: getInitStoryParams()
+        })
+      );
+    }
   };
 
   const actionOptions = [
@@ -124,7 +146,7 @@ export const LinkAndActionSelect: React.FC<LinkAndActionSelectProps> = ({
     }
   }, []);
 
-  const [slelectActionType, setSelectActionType] = useState<string | null>(null);
+  const [selectActionType, setSelectActionType] = useState<string | null>(null);
 
   const handleChangeActionType = (option: string) => {
     setSelectActionType(option);
@@ -193,15 +215,15 @@ export const LinkAndActionSelect: React.FC<LinkAndActionSelectProps> = ({
   }, [currentValueDebounced]);
 
   const getDisplayValue = () => {
-    if (slelectActionType === 'link') {
+    if (selectActionType === 'link') {
       return t('editor.linkPlaceholder');
     }
 
-    if (slelectActionType === 'story') {
+    if (selectActionType === 'story') {
       return t('editor.selectStoryPlaceholder');
     }
 
-    if (slelectActionType === 'custom') {
+    if (selectActionType === 'custom') {
       return t('editor.customFieldPlaceholder');
     }
 
@@ -225,15 +247,15 @@ export const LinkAndActionSelect: React.FC<LinkAndActionSelectProps> = ({
       return <StoryPreviewIcon story={selectedStory} />;
     }
 
-    if (slelectActionType === 'link' || (params.url && params.actionType === 'link')) {
+    if (selectActionType === 'link' || (params.url && params.actionType === 'link')) {
       return <IconUrl className={b('iconUrl').toString()} />;
     }
 
-    if (slelectActionType === 'story') {
+    if (selectActionType === 'story') {
       return <IconStory className={b('iconStory').toString()} />;
     }
 
-    if (slelectActionType === 'custom') {
+    if (selectActionType === 'custom') {
       return <IconExtLink className={b('iconExtLink').toString()} />;
     }
 
@@ -248,11 +270,11 @@ export const LinkAndActionSelect: React.FC<LinkAndActionSelectProps> = ({
         leftTitleChildren={getTitleIcon()}
         options={actionOptions}
         titleClassName={b('selectTitle')}
-        value={slelectActionType}
+        value={selectActionType}
         onChange={handleChangeActionType}
       />
 
-      {slelectActionType === 'link' && (
+      {selectActionType === 'link' && (
         <SettingsInputText
           name="url"
           placeholder={t('editor.clickMePlaceholder')}
@@ -265,7 +287,7 @@ export const LinkAndActionSelect: React.FC<LinkAndActionSelectProps> = ({
         />
       )}
 
-      {slelectActionType === 'story' && (
+      {selectActionType === 'story' && (
         <SettingsStoriesPreview
           stories={storiesToSelect}
           onClick={handleStoryChoose}
@@ -273,7 +295,7 @@ export const LinkAndActionSelect: React.FC<LinkAndActionSelectProps> = ({
         />
       )}
 
-      {slelectActionType === 'custom' && (
+      {selectActionType === 'custom' && (
         <div className={b('fields')}>
           <SettingsInputText
             icon="logo-apple"

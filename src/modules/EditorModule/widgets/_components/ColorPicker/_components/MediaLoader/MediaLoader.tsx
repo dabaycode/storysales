@@ -12,7 +12,7 @@ import {
   MessageTypes
 } from '@features';
 import { BackgroundFillType, MediaType } from '@storysdk/react';
-import { Icon } from '@components';
+import { Icon, IconUploadArrow } from '@components';
 import './MediaLoader.scss';
 
 const b = block('MediaLoader');
@@ -116,7 +116,7 @@ const MediaLoader: React.FC<Props> = (props) => {
       ) : (
         <FileDrop className={b('fileDrop').toString()} onTargetClick={onTargetClick}>
           <div className={b('fileDropTarget')}>
-            <Icon className={b('icon').toString()} name="image" variant="editor" />
+            <IconUploadArrow className={b('icon').toString()} />
             <div className={b('title')}>
               {t('editor.dragAndDrop')}{' '}
               <span className={b('fileInputControl')}>{t('editor.chooseFile')}</span>

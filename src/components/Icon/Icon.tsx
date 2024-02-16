@@ -239,7 +239,6 @@ const strokeIcons: any = [
   'save',
   'send',
   'settings',
-  // 'swipe-up',
   'template',
   'token',
   'tool',

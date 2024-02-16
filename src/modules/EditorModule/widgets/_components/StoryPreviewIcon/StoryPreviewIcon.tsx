@@ -7,6 +7,6 @@ const b = block('StoryPreviewIcon');
 
 export const StoryPreviewIcon: React.FC<{ story: Story }> = ({ story }) => (
   <div className={b('storyImage')}>
-    <StoryPreview className={b('storyImageIcon')} scaleIndex={0.017} story={story} />
+    <StoryPreview className={b('storyImageIcon')} scaleIndex={0.045} story={story} />
   </div>
 );

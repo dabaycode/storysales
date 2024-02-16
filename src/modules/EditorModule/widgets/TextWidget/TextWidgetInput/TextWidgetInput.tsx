@@ -50,7 +50,7 @@ export const TextWidgetInput: WidgetComponent<PropsType> = React.memo((props: Pr
 
       if (textarea) {
         textarea.focus();
-        textarea.setSelectionRange(textarea.value.length, textarea.value.length);
+        textarea.select();
       }
     }
   }, [isEditWidgetMode]);
@@ -74,10 +74,16 @@ export const TextWidgetInput: WidgetComponent<PropsType> = React.memo((props: Pr
         <textarea
           className={b('textarea')}
           ref={textareaRef}
-          style={{ height: `${textareaRef.current?.scrollHeight}px` }}
+          spellCheck="false"
           value={text}
           onChange={(e) => {
             handleTextChange(e.target.value);
+          }}
+          onInput={() => {
+            if (textareaRef.current) {
+              textareaRef.current.style.height = 'auto';
+              textareaRef.current.style.height = `${textareaRef.current.scrollHeight}px`;
+            }
           }}
         />
       </div>

@@ -135,6 +135,7 @@ import IconUpgradeArrow from './icon-upgrade-arrow';
 import IconBilling from './icon-billing';
 import IconDashboardCard from './icon-dashboard-card';
 import IconResend from './icon-resend';
+import IconUploadArrow from './icon-upload-arrow';
 
 export {
   IconElementAlignBottom,
@@ -143,6 +144,7 @@ export {
   IconElementAlignRight,
   IconElementAlignCenterHorizontal,
   IconElementAlignCenterVertical,
+  IconUploadArrow,
   IconAngle,
   IconGoogle,
   IconView,
