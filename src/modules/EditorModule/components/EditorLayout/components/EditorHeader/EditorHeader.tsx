@@ -187,11 +187,11 @@ export const EditorHeader: React.FC = memo(() => {
               isShowMockup={isShowMockup}
               isShowing={isPreviewOpen}
               isStatusBarActive
+              startStoryId={selectedStoryId ?? undefined}
               // isStatusBarActive={
               //   (type === GroupsType.TEMPLATE && category !== Templates.Category.ONBOARDING) ||
               //   type !== GroupsType.TEMPLATE
               // }
-              // startStoryId={selectedStoryId ?? undefined}
               storyHeight={currentSizePreset.height}
               storyWidth={currentSizePreset.width}
             >
