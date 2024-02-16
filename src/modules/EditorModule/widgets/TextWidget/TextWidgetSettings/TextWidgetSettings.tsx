@@ -142,12 +142,6 @@ export const TextWidgetSettings: React.FC<TextWidgetSettingsProps> = (props) => 
         </SettingsBox.Field>
       </SettingsBox.Group>
 
-      <SettingsBox.Group title={t('editor.title')}>
-        <SettingsBox.Field>
-          <SettingsTextarea value={params.text} onChange={handleChange('text')} />
-        </SettingsBox.Field>
-      </SettingsBox.Group>
-
       <SettingsBox.Group title={t('editor.text')}>
         <SettingsBox.Field>
           <SettingsFontSelector value={params.fontFamily} onChange={handleChange('fontFamily')} />

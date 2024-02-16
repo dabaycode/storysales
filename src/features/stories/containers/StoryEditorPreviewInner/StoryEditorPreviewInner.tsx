@@ -79,6 +79,7 @@ export const StoryEditorPreviewInner: React.FC<StoryEditorPreviewProps> = memo(
             key={widget.id}
             presetHeight={presetHeight}
             presetWidth={presetWidth}
+            scale={scale}
             widget={widget}
             onChangeWidget={handleWidgetChange}
             onHover={handleHover}

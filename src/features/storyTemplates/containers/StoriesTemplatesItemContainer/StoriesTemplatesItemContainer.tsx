@@ -113,7 +113,10 @@ export const StoriesTemplatesItemContainer: React.FC<StoriesTemplatesItemContain
             {t('editor.header.back')}
           </HeaderButton>
 
-          <h1 className={b('title')}>{currentTemplate?.title}</h1>
+          <div className={b('titleContainer')}>
+            <h1 className={b('title')}>{currentTemplate?.title}</h1>
+            <p className={b('desc')}>{currentTemplate?.description}</p>
+          </div>
 
           <div className={b('btnsContainer')}>
             {isAdmin && (
@@ -138,45 +141,41 @@ export const StoriesTemplatesItemContainer: React.FC<StoriesTemplatesItemContain
             )}
           </div>
         </div>
-
-        <p className={b('desc')}>{currentTemplate?.description}</p>
       </div>
 
       <div className={b('storiesContainer')}>
-        <>
-          {isLoading ? (
-            <>
-              {Array.from({ length: 4 }).map((_, index) => (
-                <div className={b('storyItem')} key={`storyMockPreview-${index}`}>
-                  <Skeleton
-                    height={MOCK_STORY_STYLE.height}
-                    style={{ borderRadius: MOCK_STORY_STYLE.borderRadius }}
-                    width={MOCK_STORY_STYLE.width}
-                  />
-                </div>
-              ))}
-            </>
-          ) : (
-            <>
-              {currentStories.length > 0 && currentTemplate ? (
-                currentStories.map((story) => (
-                  <StoryChoosePreview
-                    handleChoose={onChooseStory}
-                    isChoosen={!!chosenStories.find((currentStory) => currentStory.id === story.id)}
-                    isFilled
-                    isWithActions
-                    key={`story-card-preview-${story.id}`}
-                    stories={currentStories}
-                    story={story}
-                    template={currentTemplate}
-                  />
-                ))
-              ) : (
-                <div className={b('empty')}>{t('dashboard.stories.emptyText')}</div>
-              )}
-            </>
-          )}
-        </>
+        {isLoading ? (
+          <>
+            {Array.from({ length: 4 }).map((_, index) => (
+              <div className={b('storyItem')} key={`storyMockPreview-${index}`}>
+                <Skeleton
+                  height={MOCK_STORY_STYLE.height}
+                  style={{ borderRadius: MOCK_STORY_STYLE.borderRadius }}
+                  width={MOCK_STORY_STYLE.width}
+                />
+              </div>
+            ))}
+          </>
+        ) : (
+          <>
+            {currentStories.length > 0 && currentTemplate ? (
+              currentStories.map((story) => (
+                <StoryChoosePreview
+                  handleChoose={onChooseStory}
+                  isChoosen={!!chosenStories.find((currentStory) => currentStory.id === story.id)}
+                  isFilled
+                  isWithActions
+                  key={`story-card-preview-${story.id}`}
+                  stories={currentStories}
+                  story={story}
+                  template={currentTemplate}
+                />
+              ))
+            ) : (
+              <div className={b('empty')}>{t('dashboard.stories.emptyText')}</div>
+            )}
+          </>
+        )}
       </div>
     </div>
   );

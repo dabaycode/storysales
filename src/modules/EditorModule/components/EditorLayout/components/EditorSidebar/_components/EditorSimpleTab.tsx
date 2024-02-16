@@ -29,7 +29,14 @@ import { nanoid } from 'nanoid';
 import { onUploadProgress } from '@features/inform/utils';
 import { useSelector } from 'react-redux';
 import StoryWidgetFactory from '@features/stories/utils/StoryWidgetFactory';
-import { ClickMeState, MediaType, WidgetObjectType, WidgetsTypes } from '@storysdk/react';
+import {
+  ClickMeState,
+  MediaType,
+  TextState,
+  TextWidgetParamsType,
+  WidgetObjectType,
+  WidgetsTypes
+} from '@storysdk/react';
 import { useCurrentStoriesSlice, useCurrentStoriesType } from '@features/stories/hooks';
 import { useParams } from 'react-router-dom';
 import { WidgetItem, WidgetList } from './WidgetList/WidgetList';
@@ -88,6 +95,14 @@ export const EditorSimpleTab = () => {
           storyId: nextStoryId ?? ''
         }
       } as ClickMeState;
+    } else if (content && type === WidgetsTypes.TEXT) {
+      content = {
+        ...content,
+        params: {
+          ...content.params,
+          text: (content.params as TextWidgetParamsType)?.text || t('editor.widgets.yourText')
+        }
+      } as TextState;
     }
 
     return content;

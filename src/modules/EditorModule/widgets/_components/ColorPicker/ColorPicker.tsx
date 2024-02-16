@@ -37,10 +37,10 @@ type PropsType = {
 };
 
 export const ImageIcon = ({ color }: { color?: string }) => (
-  <svg fill="none" height="24" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+  <svg fill="none" height="32" viewBox="0 0 32 32" width="32" xmlns="http://www.w3.org/2000/svg">
     <path
       clipRule="evenodd"
-      d="M12 1C5.92736 1 1.00421 5.92462 1.00421 11.9998C1.00421 13.6181 1.35354 15.1548 1.98088 16.5385L7.47532 12.5078C7.8734 12.2158 8.42501 12.2579 8.77405 12.6071L11.292 15.1259C11.6826 15.5166 12.3159 15.5166 12.7065 15.1259L16.4012 11.4299C16.7918 11.0392 17.4252 11.0392 17.8157 11.4299L22.2845 15.9002C22.7442 14.688 22.9958 13.3733 22.9958 11.9998C22.9958 5.92462 18.0726 1 12 1ZM0.00421143 11.9998C0.00421143 5.37267 5.37474 0 12 0C18.6252 0 23.9958 5.37267 23.9958 11.9998C23.9958 18.627 18.6252 23.9996 12 23.9996C5.37474 23.9996 0.00421143 18.627 0.00421143 11.9998ZM11.9995 9.44449C13.4104 9.44449 14.5542 8.30035 14.5542 6.88897C14.5542 5.4776 13.4104 4.33346 11.9995 4.33346C10.5887 4.33346 9.44493 5.4776 9.44493 6.88897C9.44493 8.30035 10.5887 9.44449 11.9995 9.44449Z"
+      d="M16.0001 1.16663C7.808 1.16663 1.16699 7.80772 1.16699 15.9999C1.16699 18.1946 1.64359 20.2779 2.49892 22.152L10.1958 16.5076C10.5938 16.2157 11.1452 16.2579 11.4942 16.6069L15.2915 20.4042C15.6821 20.7947 16.3152 20.7947 16.7057 20.4042L22.1062 15.0036C22.4968 14.6131 23.1299 14.6131 23.5205 15.0036L29.8468 21.33C30.4839 19.6758 30.8332 17.8787 30.8332 15.9999C30.8332 7.80772 24.1922 1.16663 16.0001 1.16663ZM0.166992 15.9999C0.166992 7.25545 7.25571 0.166626 16.0001 0.166626C24.7445 0.166626 31.8332 7.25545 31.8332 15.9999C31.8332 24.7444 24.7445 31.8333 16.0001 31.8333C7.25571 31.8333 0.166992 24.7444 0.166992 15.9999ZM15.9998 12.5928C17.8816 12.5928 19.4071 11.0672 19.4071 9.18536C19.4071 7.3035 17.8816 5.77795 15.9998 5.77795C14.1179 5.77795 12.5924 7.3035 12.5924 9.18536C12.5924 11.0672 14.1179 12.5928 15.9998 12.5928Z"
       fill={color ?? '#AFAFAF'}
       fillRule="evenodd"
     />
@@ -48,20 +48,11 @@ export const ImageIcon = ({ color }: { color?: string }) => (
 );
 
 export const VideoIcon = ({ color }: { color?: string }) => (
-  <svg fill="none" height="24" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+  <svg fill="none" height="32" viewBox="0 0 32 32" width="32" xmlns="http://www.w3.org/2000/svg">
     <path
       clipRule="evenodd"
-      d="M12 21V21C7.029 21 3 16.971 3 12V12C3 7.029 7.029 3 12 3V3C16.971 3 21 7.029 21 12V12C21 16.971 16.971 21 12 21Z"
-      fillRule="evenodd"
-      stroke={color ?? '#A49BA4'}
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      strokeWidth="1.5"
-    />
-    <path
-      clipRule="evenodd"
-      d="M11.0713 9.00375V9C11.2722 9.00045 11.469 9.0602 11.6391 9.17244L14.4959 11.0467C14.8095 11.2522 15 11.6128 15 12.0007C15 12.3887 14.8095 12.7493 14.4959 12.9548L11.6391 14.8291C11.3091 15.0456 10.8931 15.0572 10.5526 14.8594C10.2121 14.6616 10.0005 14.2855 10 13.8769V10.1283C10 9.50724 10.4796 9.00375 11.0713 9.00375Z"
-      fill={color ?? '#A49BA4'}
+      d="M1.16699 15.9999C1.16699 7.80772 7.808 1.16663 16.0001 1.16663C24.1922 1.16663 30.8332 7.80772 30.8332 15.9999C30.8332 24.1922 24.1922 30.8333 16.0001 30.8333C7.808 30.8333 1.16699 24.1922 1.16699 15.9999ZM16.0001 0.166626C7.25571 0.166626 0.166992 7.25545 0.166992 15.9999C0.166992 24.7444 7.25571 31.8333 16.0001 31.8333C24.7445 31.8333 31.8332 24.7444 31.8332 15.9999C31.8332 7.25545 24.7445 0.166626 16.0001 0.166626ZM13.491 8.63184V8.64104C12.0379 8.64104 10.8599 9.87764 10.8599 11.4031V20.6098C10.8611 21.6132 11.3807 22.537 12.2171 23.0228C13.0534 23.5086 14.075 23.4801 14.8856 22.9483L21.9021 18.345C22.6722 17.8404 23.1401 16.9548 23.1401 16.0018C23.1401 15.0489 22.6722 14.1633 21.9021 13.6587L14.8856 9.05535C14.4678 8.7797 13.9845 8.63294 13.491 8.63184Z"
+      fill={color ?? '#AFAFAF'}
       fillRule="evenodd"
     />
   </svg>
@@ -175,24 +166,29 @@ export const ColorPicker = ({ onChange, value, availableTypes, light, className 
             </button>
           )}
 
-          {(availableTypes.includes(MediaType.IMAGE) ||
-            availableTypes.includes(MediaType.VIDEO)) && (
-              <button
-                className={b('tabControl', {
-                  current: currentTab === MediaType.IMAGE || currentTab === MediaType.VIDEO,
-                  type: MediaType.IMAGE
-                })}
-                onClick={() => setTab(MediaType.IMAGE)}
-              >
-                <ImageIcon
-                  color={
-                    currentTab === MediaType.IMAGE || currentTab === MediaType.VIDEO
-                      ? '#FF00D0'
-                      : '#474764'
-                  }
-                />
-              </button>
-            )}
+          {availableTypes.includes(MediaType.IMAGE) && (
+            <button
+              className={b('tabControl', {
+                current: currentTab === MediaType.IMAGE,
+                type: MediaType.IMAGE
+              })}
+              onClick={() => setTab(MediaType.IMAGE)}
+            >
+              <ImageIcon color={currentTab === MediaType.IMAGE ? '#FF00D0' : '#474764'} />
+            </button>
+          )}
+
+          {availableTypes.includes(MediaType.VIDEO) && (
+            <button
+              className={b('tabControl', {
+                current: currentTab === MediaType.VIDEO,
+                type: MediaType.VIDEO
+              })}
+              onClick={() => setTab(MediaType.VIDEO)}
+            >
+              <VideoIcon color={currentTab === MediaType.VIDEO ? '#FF00D0' : '#474764'} />
+            </button>
+          )}
         </div>
 
         <div className={b('tabs')}>
@@ -217,12 +213,24 @@ export const ColorPicker = ({ onChange, value, availableTypes, light, className 
 
           <div
             className={b('tab', {
-              current: currentTab === MediaType.IMAGE || currentTab === MediaType.VIDEO
+              current: currentTab === MediaType.IMAGE
             })}
           >
             <MediaLoader
-              availableTypes={availableTypes}
+              availableTypes={[MediaType.IMAGE]}
               value={value.type === MediaType.IMAGE ? (value.value as string) : null}
+              onLoad={handleChangeFile}
+            />
+          </div>
+
+          <div
+            className={b('tab', {
+              current: currentTab === MediaType.VIDEO
+            })}
+          >
+            <MediaLoader
+              availableTypes={[MediaType.VIDEO]}
+              value={null}
               onLoad={handleChangeFile}
             />
           </div>

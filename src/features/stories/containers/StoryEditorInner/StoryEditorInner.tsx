@@ -215,6 +215,16 @@ const StoryEditorInner: React.FC<StoryEditorProps> = ({
       }
     } else if (e.target?.className.includes('moveable-area')) {
       onLayerMoving(true);
+    } else if (selectedWidgetIds.length && selectedWidgetMode === SelectedWidgetMode.EDIT) {
+      storyEditorDispatch?.({
+        type: StoryEditorAction.SET_SELECTED_WIDGET_MODE,
+        payload: SelectedWidgetMode.VIEW
+      });
+
+      storyEditorDispatch?.({
+        type: StoryEditorAction.SET_SELECTED_WIDGETS_IDS,
+        payload: selectedWidgetIds
+      });
     } else {
       storyEditorDispatch?.({
         type: StoryEditorAction.SET_SELECTED_WIDGET_MODE,
@@ -241,11 +251,6 @@ const StoryEditorInner: React.FC<StoryEditorProps> = ({
         storyEditorDispatch?.({
           type: StoryEditorAction.SET_SELECTED_WIDGET_MODE,
           payload: SelectedWidgetMode.EDIT
-        });
-      } else {
-        storyEditorDispatch?.({
-          type: StoryEditorAction.SET_SELECTED_WIDGET_MODE,
-          payload: SelectedWidgetMode.VIEW
         });
       }
     }
