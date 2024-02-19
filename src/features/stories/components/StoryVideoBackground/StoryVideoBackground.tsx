@@ -7,7 +7,9 @@ const b = block('StoryVideoBackground');
 type PropTypes = {
   src: string;
   isLoading?: boolean;
+  isFilled?: boolean;
   autoplay?: boolean;
+  borderRadius?: number;
   onLoadStart?: () => void;
   onLoadEnd?: () => void;
 };
@@ -16,13 +18,20 @@ export const StoryVideoBackground = ({
   src,
   autoplay = false,
   isLoading,
+  isFilled,
+  borderRadius,
   onLoadStart,
   onLoadEnd
 }: PropTypes) => (
-  <div className={b()}>
+  <div
+    className={b()}
+    style={{
+      borderRadius
+    }}
+  >
     <video
       autoPlay={autoplay}
-      className={b('video', { loading: isLoading })}
+      className={b('video', { loading: isLoading, cover: isFilled })}
       loop
       muted
       playsInline

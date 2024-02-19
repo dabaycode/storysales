@@ -55,6 +55,13 @@ export const TextWidgetInput: WidgetComponent<PropsType> = React.memo((props: Pr
     }
   }, [isEditWidgetMode]);
 
+  useEffect(() => {
+    if (textareaRef.current) {
+      textareaRef.current.style.height = 'auto';
+      textareaRef.current.style.height = `${textareaRef.current.scrollHeight}px`;
+    }
+  }, [params.lineHeight, params.fontSize]);
+
   return (
     <div className={b()}>
       <div
@@ -67,6 +74,7 @@ export const TextWidgetInput: WidgetComponent<PropsType> = React.memo((props: Pr
           fontWeight: params.fontParams.weight,
           fontFamily: params.fontFamily,
           fontSize: `${params.fontSize}px`,
+          lineHeight: `${params.lineHeight}px`,
           textAlign: params.align,
           ...renderTextBackgroundStyles({ color: params.color })
         }}

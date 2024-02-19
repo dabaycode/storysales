@@ -174,6 +174,7 @@ class StoryWidgetFactory {
     text: i18n.t('editor.widgets.yourText'),
     fontFamily: font ?? 'Roboto',
     fontSize: 21,
+    lineHeight: 28,
     fontParams: { style: 'normal', weight: 400 },
     align: 'left',
     color: { type: BackgroundColorType.COLOR, value: '#000000' },

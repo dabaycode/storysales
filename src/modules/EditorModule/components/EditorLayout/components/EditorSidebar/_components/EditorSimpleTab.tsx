@@ -100,6 +100,7 @@ export const EditorSimpleTab = () => {
         ...content,
         params: {
           ...content.params,
+          lineHeight: (content.params as TextWidgetParamsType)?.lineHeight || 28,
           text: (content.params as TextWidgetParamsType)?.text || t('editor.widgets.yourText')
         }
       } as TextState;
