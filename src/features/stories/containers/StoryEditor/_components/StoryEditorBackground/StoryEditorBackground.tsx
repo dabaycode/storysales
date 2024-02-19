@@ -7,6 +7,7 @@ import { BondsType, CARD_WIDTH_INIT } from '@features';
 import block from 'bem-cn';
 import { useTranslation } from 'react-i18next';
 import { DateTime } from 'luxon';
+import { STORY_SIZE_LARGE } from '@storysdk/react';
 import iphoneMockupBottom from '@images/iphone-footer.png';
 import dynamicIslandMockup from '@images/dynamic-island-mockup.svg';
 import { IconIphoneBattery, IconIphoneCellular, IconIphoneWifi } from '@components';
@@ -15,10 +16,10 @@ import './StoryEditorBackground.scss';
 interface StoryEditorBackgroundProps {
   selectedStory: Story;
   cardTop: number;
-  cardWeight: number;
   cardHeight: number;
   backgroundTop?: number;
   isOnboarding?: boolean;
+  isLarge?: boolean;
   backgroundSize: {
     width: number;
     height: number;
@@ -57,7 +58,6 @@ const b = block('StoryEditorBackground');
 export const StoryEditorBackground: React.FC<StoryEditorBackgroundProps> = ({
   selectedStory,
   cardTop,
-  cardWeight,
   cardHeight,
   isFilled,
   backgroundSize,
@@ -66,6 +66,7 @@ export const StoryEditorBackground: React.FC<StoryEditorBackgroundProps> = ({
   showTopbar,
   isSafeZones,
   borderRadius,
+  isLarge,
   isCentered,
   backgroundTop
 }) => {
@@ -161,6 +162,8 @@ export const StoryEditorBackground: React.FC<StoryEditorBackgroundProps> = ({
         {selectedStory.background.type === 'video' && (
           <StoryVideoBackground
             autoplay
+            borderRadius={borderRadius}
+            isFilled={isFilled || isLarge}
             isLoading={isVideoLoading}
             src={selectedStory.background.value}
             onLoadEnd={() => {
@@ -252,42 +255,40 @@ export const StoryEditorBackground: React.FC<StoryEditorBackgroundProps> = ({
       )}
 
       {isSafeZones && (
-        <>
-          <div
-            className={b('backroundMockBottom', {
-              yellow: showBounds.bottom,
-              transparent: isFilled && !showBounds.bottom
-            })}
-            style={{
-              bottom: tooltipPostition,
-              height: backgroundSize.height - cardHeight - cardTop + tooltipPostition,
-              paddingTop: paddingTopMockBottom,
-              paddingLeft: paddingSideMockBottom,
-              paddingRight: paddingSideMockBottom,
-              paddingBottom: paddingBottomMockBottom,
-              borderBottomLeftRadius: borderRadiusSafeZone,
-              borderBottomRightRadius: borderRadiusSafeZone
-            }}
-          >
-            {showBounds.bottom ? (
-              <div
-                className={b('tooltip')}
-                style={{
-                  bottom: 0,
-                  fontSize: tooltipFontSize
-                }}
-              >
-                {t('editor.safeZoneTooltipText')}
-              </div>
-            ) : (
-              <img
-                alt=""
-                className={b('backroundMockBottomImage', { hide: isFilled })}
-                src={iphoneMockupBottom}
-              />
-            )}
-          </div>
-        </>
+        <div
+          className={b('backroundMockBottom', {
+            yellow: showBounds.bottom,
+            transparent: isFilled && !showBounds.bottom
+          })}
+          style={{
+            bottom: tooltipPostition,
+            height: backgroundSize.height - cardHeight - cardTop + tooltipPostition,
+            paddingTop: paddingTopMockBottom,
+            paddingLeft: paddingSideMockBottom,
+            paddingRight: paddingSideMockBottom,
+            paddingBottom: paddingBottomMockBottom,
+            borderBottomLeftRadius: borderRadiusSafeZone,
+            borderBottomRightRadius: borderRadiusSafeZone
+          }}
+        >
+          {showBounds.bottom ? (
+            <div
+              className={b('tooltip')}
+              style={{
+                bottom: 0,
+                fontSize: tooltipFontSize
+              }}
+            >
+              {t('editor.safeZoneTooltipText')}
+            </div>
+          ) : (
+            <img
+              alt=""
+              className={b('backroundMockBottomImage', { hide: isFilled })}
+              src={iphoneMockupBottom}
+            />
+          )}
+        </div>
       )}
     </>
   );

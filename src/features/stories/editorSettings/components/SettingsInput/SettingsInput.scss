@@ -10,6 +10,10 @@
   padding: 0 12px;
   width: 95px;
 
+  &_sub {
+    border-radius: 0 8px 8px 0;
+  }
+
   &_grow {
     flex-grow: 1;
   }
@@ -58,7 +62,7 @@
     box-shadow: none;
   }
 
-  &_withIcon + &_withPostfix {
+  &_withIcon+&_withPostfix {
     .SettingsInput__input {
       min-width: 20px;
     }

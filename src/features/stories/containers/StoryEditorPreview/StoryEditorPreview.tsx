@@ -2,7 +2,7 @@ import React, { memo, useRef } from 'react';
 import block from 'bem-cn';
 import { ErrorBoundary } from 'react-error-boundary';
 import { StoryHiddenMessage, StoryRenderingFallback } from '@features/stories/components';
-import { Story, StoryEditorPreviewInner } from '@features';
+import { SizePresetKeys, Story, StoryEditorPreviewInner } from '@features';
 import { StoryEditorBackground } from '../StoryEditor/_components';
 import '../StoryEditor/StoryEditor.scss';
 
@@ -18,6 +18,7 @@ interface StoryEditorProps {
   presetHeight: number;
   presetWidth: number;
   cardTop: number;
+  currentSizePreset: SizePresetKeys;
   innerClassName?: string;
   backgroundTop: number;
   isHidden: boolean;
@@ -40,6 +41,7 @@ export const StoryEditorPreview: React.FC<StoryEditorProps> = memo(
     scale,
     presetHeight,
     presetWidth,
+    currentSizePreset,
     backgroundSize,
     innerClassName,
     backgroundTop,
@@ -77,9 +79,9 @@ export const StoryEditorPreview: React.FC<StoryEditorProps> = memo(
           borderRadius={PREVIEW_BORDER_RADIUS}
           cardHeight={cardHeight}
           cardTop={cardTop}
-          cardWeight={cardWeight}
           isCentered={false}
           isFilled={story.background.isFilled && !isOnboarding}
+          isLarge={currentSizePreset === SizePresetKeys.IphoneLarge}
           isSafeZones={false}
           selectedStory={story}
           showBounds={{ top: false, bottom: false }}

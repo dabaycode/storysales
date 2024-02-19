@@ -184,14 +184,13 @@ export const EditorHeader: React.FC = memo(() => {
               isFirstGroup
               isForceCloseAvailable
               isLastGroup
+              isProgressHidden={
+                type === GroupsType.TEMPLATE && category === Templates.Category.ONBOARDING
+              }
               isShowMockup={isShowMockup}
               isShowing={isPreviewOpen}
               isStatusBarActive
               startStoryId={selectedStoryId ?? undefined}
-              // isStatusBarActive={
-              //   (type === GroupsType.TEMPLATE && category !== Templates.Category.ONBOARDING) ||
-              //   type !== GroupsType.TEMPLATE
-              // }
               storyHeight={currentSizePreset.height}
               storyWidth={currentSizePreset.width}
             >

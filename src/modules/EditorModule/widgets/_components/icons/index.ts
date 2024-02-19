@@ -12,3 +12,4 @@ export * from './ThicknessIcon';
 export * from './FontSizeIcon';
 export * from './ButtonIcon';
 export * from './SwipeUpCircleIcon';
+export * from './TextLineHeightIcon';

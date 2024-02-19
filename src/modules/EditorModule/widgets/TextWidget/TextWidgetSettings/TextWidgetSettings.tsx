@@ -1,10 +1,9 @@
 import React, { useCallback, useMemo } from 'react';
-import { SettingsBox, ColorPicker, DropIcon, FontSizeIcon } from '@modules';
+import { SettingsBox, ColorPicker, DropIcon, FontSizeIcon, TextLineHeightIcon } from '@modules';
 import {
   ControlGroup,
   SettingsInput,
   SettingsSelect,
-  SettingsTextarea,
   SettingsSlider,
   SettingsTextAlign,
   SettingAlignOnChangeType,
@@ -15,7 +14,11 @@ import { getChangedOpacityColor, getOpacityFromColor } from '@modules/EditorModu
 import { SettingsFontSelector } from '@features/stories/editorSettings/components/SettingsFontSelector/SettingsFontSelector';
 import { useTranslation } from 'react-i18next';
 import { BackgroundColorType, TextWidgetParamsType, WidgetPositionType } from '@storysdk/react';
+import block from 'bem-cn';
 import { Icon } from '@components';
+import './TextWidgetSettings.scss';
+
+const b = block('TextWidgetSettings');
 
 type TextWidgetSettingsProps = {
   position: WidgetPositionType;
@@ -180,7 +183,18 @@ export const TextWidgetSettings: React.FC<TextWidgetSettingsProps> = (props) => 
           </ControlGroup>
         </SettingsBox.Field>
         <SettingsBox.Field>
-          <SettingsTextAlign value={params.align} onChange={handleChange('align')} />
+          <ControlGroup sub>
+            <SettingsTextAlign value={params.align} onChange={handleChange('align')} />
+            <SettingsInput
+              className={b('textInput').toString()}
+              icon={<TextLineHeightIcon />}
+              max={FONT_SIZE_LIMITS.max}
+              min={FONT_SIZE_LIMITS.min}
+              type="number"
+              value={params.lineHeight}
+              onChange={handleChange('lineHeight')}
+            />
+          </ControlGroup>
         </SettingsBox.Field>
       </SettingsBox.Group>
 

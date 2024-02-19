@@ -264,9 +264,9 @@ export const StoryEditor: React.FC<StoryEditorProps> = ({
           borderRadius={isReadOnly ? PREVIEW_BORDER_RADIUS : currentBackgroundBorderRadius}
           cardHeight={cardSize.height}
           cardTop={cardTop}
-          cardWeight={cardSize.width}
           isCentered
           isFilled={story?.background.isFilled && !isOnboarding}
+          isLarge={isOnboarding && currentSizePreset === SizePresetKeys.IphoneLarge}
           isOnboarding={isOnboarding}
           isSafeZones={!isOnboarding && !isReadOnly}
           selectedStory={story}

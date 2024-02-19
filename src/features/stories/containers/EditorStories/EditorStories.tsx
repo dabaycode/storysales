@@ -557,6 +557,7 @@ export const EditorStories: React.FC<EditorStoriesProps> = () => {
           cardHeight={cardSize.height}
           cardTop={cardTop}
           cardWeight={cardSize.width}
+          currentSizePreset={selectedSizePreset.title}
           innerClassName={b('card')}
           isHidden={story.storyData[currentLocale].is_hidden && !onDefaultLocale}
           isOnboarding={
