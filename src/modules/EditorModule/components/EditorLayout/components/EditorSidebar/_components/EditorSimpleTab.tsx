@@ -145,6 +145,11 @@ export const EditorSimpleTab = () => {
       payload: textParams
     });
 
+    storyEditorDispatch?.({
+      type: StoryEditorAction.SET_SELECTED_WIDGETS_IDS,
+      payload: [textParams.id]
+    });
+
     e.currentTarget.blur();
   };
 

@@ -1633,6 +1633,10 @@ export const fetchSaveWidgetImage = createAsyncThunk(
         state.fonts.fonts
       );
 
+      if (!widgetLayoutData) {
+        return;
+      }
+
       try {
         const { data } = await API.stories.html2img({ js: '', ...widgetLayoutData });
 
