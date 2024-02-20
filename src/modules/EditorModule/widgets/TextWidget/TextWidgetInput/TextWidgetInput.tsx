@@ -89,8 +89,6 @@ export const TextWidgetInput: WidgetComponent<PropsType> = React.memo((props: Pr
             handleTextChange(e.target.value);
           }}
           onInput={() => {
-            console.log('input');
-
             if (textareaRef.current) {
               textareaRef.current.style.height = 'auto';
               textareaRef.current.style.height = `${textareaRef.current.scrollHeight}px`;
