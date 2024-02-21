@@ -257,7 +257,7 @@ const WidgetFactory: React.FC<WidgetFactoryProps> = memo((props) => {
           position: currentPosition,
           positionLimits,
           elementsSize,
-          isEditWidgetMode,
+          isEditWidgetMode: isEditWidgetMode && isSelected,
           handleChangheWidgetContent
         })}
       </div>

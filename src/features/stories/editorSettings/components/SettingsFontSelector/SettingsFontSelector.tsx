@@ -172,19 +172,23 @@ export const SettingsFontSelector: React.FC<SettingsFontSelectorProps> = (props)
                     onClick={handleInstallFont(googleFont)}
                   >
                     {googleFont.family}
-                    <svg
-                      className={b('plus')}
-                      fill="none"
-                      height="10"
-                      viewBox="0 0 11 10"
-                      width="11"
-                      xmlns="http://www.w3.org/2000/svg"
-                    >
-                      <path
-                        d="M6.83832 4H9.86862C10.4265 4 10.8787 4.44772 10.8787 5C10.8787 5.55228 10.4265 6 9.86862 6H6.83832V9C6.83832 9.55229 6.38608 10 5.82821 10C5.27035 10 4.81811 9.55229 4.81811 9V6H1.78781C1.22995 6 0.77771 5.55228 0.77771 5C0.77771 4.44772 1.22995 4 1.78781 4H4.81811V1C4.81811 0.447715 5.27035 0 5.82821 0C6.38608 0 6.83832 0.447715 6.83832 1V4Z"
-                        fill="white"
-                      />
-                    </svg>
+                    {googleFont.family === value ? (
+                      <CheckIcon />
+                    ) : (
+                      <svg
+                        className={b('plus')}
+                        fill="none"
+                        height="10"
+                        viewBox="0 0 11 10"
+                        width="11"
+                        xmlns="http://www.w3.org/2000/svg"
+                      >
+                        <path
+                          d="M6.83832 4H9.86862C10.4265 4 10.8787 4.44772 10.8787 5C10.8787 5.55228 10.4265 6 9.86862 6H6.83832V9C6.83832 9.55229 6.38608 10 5.82821 10C5.27035 10 4.81811 9.55229 4.81811 9V6H1.78781C1.22995 6 0.77771 5.55228 0.77771 5C0.77771 4.44772 1.22995 4 1.78781 4H4.81811V1C4.81811 0.447715 5.27035 0 5.82821 0C6.38608 0 6.83832 0.447715 6.83832 1V4Z"
+                          fill="white"
+                        />
+                      </svg>
+                    )}
                   </button>
                 ))}
             </div>

@@ -60,7 +60,7 @@ export const TextWidgetInput: WidgetComponent<PropsType> = React.memo((props: Pr
       textareaRef.current.style.height = 'auto';
       textareaRef.current.style.height = `${textareaRef.current.scrollHeight}px`;
     }
-  }, [params.lineHeight, params.fontSize]);
+  }, [params.lineHeight, params.fontSize, text]);
 
   return (
     <div className={b()}>
@@ -74,7 +74,7 @@ export const TextWidgetInput: WidgetComponent<PropsType> = React.memo((props: Pr
           fontWeight: params.fontParams.weight,
           fontFamily: params.fontFamily,
           fontSize: `${params.fontSize}px`,
-          lineHeight: `${params.lineHeight}px`,
+          lineHeight: `${params.lineHeight}%`,
           textAlign: params.align,
           ...renderTextBackgroundStyles({ color: params.color })
         }}
@@ -82,6 +82,7 @@ export const TextWidgetInput: WidgetComponent<PropsType> = React.memo((props: Pr
         <textarea
           className={b('textarea')}
           ref={textareaRef}
+          rows={1}
           spellCheck="false"
           value={text}
           onChange={(e) => {
