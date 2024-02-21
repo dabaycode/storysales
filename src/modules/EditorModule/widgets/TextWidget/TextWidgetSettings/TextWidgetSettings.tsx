@@ -9,7 +9,11 @@ import {
   SettingAlignOnChangeType,
   SettingsAlign
 } from '@features/stories/editorSettings/components';
-import { FONT_STYLES, FONT_SIZE_LIMITS } from '@features/stories/editorSettings/constants';
+import {
+  FONT_STYLES,
+  FONT_SIZE_LIMITS,
+  FONT_LINE_HEIGHT_LIMITS
+} from '@features/stories/editorSettings/constants';
 import { getChangedOpacityColor, getOpacityFromColor } from '@modules/EditorModule/utils';
 import { SettingsFontSelector } from '@features/stories/editorSettings/components/SettingsFontSelector/SettingsFontSelector';
 import { useTranslation } from 'react-i18next';
@@ -188,8 +192,9 @@ export const TextWidgetSettings: React.FC<TextWidgetSettingsProps> = (props) => 
             <SettingsInput
               className={b('textInput').toString()}
               icon={<TextLineHeightIcon />}
-              max={FONT_SIZE_LIMITS.max}
-              min={FONT_SIZE_LIMITS.min}
+              max={FONT_LINE_HEIGHT_LIMITS.max}
+              min={FONT_LINE_HEIGHT_LIMITS.min}
+              postfix="%"
               type="number"
               value={params.lineHeight}
               onChange={handleChange('lineHeight')}
