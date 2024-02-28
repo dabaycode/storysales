@@ -3,7 +3,7 @@ import block from 'bem-cn';
 import { useParams } from 'react-router-dom';
 import { API } from '@services';
 import { Story } from '@storysdk/core';
-import '@storysdk/core/dist/bundle.css';
+import '@storysdk/core/dist/bundle.umd.css';
 import './SharingRoute.scss';
 
 const b = block('SharingRoute');

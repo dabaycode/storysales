@@ -1,7 +1,7 @@
-import React, { memo, useEffect, useState } from 'react';
+import React, { memo, useEffect, useMemo, useState } from 'react';
 import block from 'bem-cn';
 import { SCALE_INDEX } from '@features/consts';
-import { BondsType, checkIsInRange, GroupPositionType } from '@features';
+import { BondsType, GroupPositionType } from '@features';
 import Moveable, {
   OnChangeTargets,
   OnClickGroup,
@@ -29,6 +29,8 @@ interface StoryEditorMoveableProps {
   isShiftPressed?: boolean;
   scaleIndex?: number;
   keepRatio?: boolean;
+  topBarHeight?: number;
+  bottomBarHeight?: number;
   container: HTMLDivElement | null;
   containerWidth?: number;
   containerHeight?: number;
@@ -64,14 +66,19 @@ export const StoryEditorMoveable: React.FC<StoryEditorMoveableProps> = memo((pro
   const [isResizing, setIsResizing] = useState(false);
   const [renderDirections, setRenderDirections] = useState<string[]>(RENDER_DIRECTIONS_ALL);
 
+  const topBarHeight = useMemo(() => props.topBarHeight || 0, [props.topBarHeight]);
+  const bottomBarHeight = useMemo(() => props.bottomBarHeight || 0, [props.bottomBarHeight]);
+
   const storyEditorDispatch = useStoryEditorDispatch();
 
   const handleDrag = (e: OnDrag, isGroup?: boolean) => {
     if (!isGroup) {
       const rect = e.moveable.getRect();
 
-      const isOnTop = checkIsInRange(rect.top);
-      const isOnBottom = checkIsInRange(rect.top + rect.height, containerHeight);
+      const isOnTop = rect.top <= topBarHeight;
+      const isOnBottom = containerHeight
+        ? rect.top + rect.height >= containerHeight - bottomBarHeight
+        : false;
 
       if (onBoundsChange) {
         onBoundsChange({
@@ -88,8 +95,11 @@ export const StoryEditorMoveable: React.FC<StoryEditorMoveableProps> = memo((pro
   const handleDragGroup = (e: OnDragGroup) => {
     const events = e.events;
     const rect = e.moveable.getRect();
-    const isOnTop = checkIsInRange(rect.top);
-    const isOnBottom = checkIsInRange(rect.top + rect.height, containerHeight);
+
+    const isOnTop = rect.top <= topBarHeight;
+    const isOnBottom = containerHeight
+      ? rect.top + rect.height >= containerHeight - bottomBarHeight
+      : false;
 
     if (onBoundsChange) {
       onBoundsChange({
@@ -331,7 +341,6 @@ export const StoryEditorMoveable: React.FC<StoryEditorMoveableProps> = memo((pro
 
   return (
     <Moveable
-      bounds={{ top: 0, bottom: containerHeight }}
       className={b()}
       draggable
       horizontalGuidelines={containerHeight ? [containerHeight / 2] : []}

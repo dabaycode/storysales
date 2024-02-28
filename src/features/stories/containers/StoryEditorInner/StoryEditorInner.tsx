@@ -39,6 +39,8 @@ interface StoryEditorProps {
   isAltPressed?: boolean;
   isShiftPressed?: boolean;
   isLayerMoving?: boolean;
+  topBarHeight?: number;
+  bottomBarHeight?: number;
   isHidden?: boolean;
   isShouldShowBorder?: boolean;
   presetWidth: number;
@@ -60,6 +62,8 @@ const StoryEditorInner: React.FC<StoryEditorProps> = ({
   isShouldShowBorder,
   isHidden,
   presetWidth,
+  topBarHeight,
+  bottomBarHeight,
   presetHeight,
   onBoundsChange,
   onLayerMoving
@@ -492,6 +496,7 @@ const StoryEditorInner: React.FC<StoryEditorProps> = ({
           editorMode !== EditorMode.LOGIC &&
           selectedWidgetMode === SelectedWidgetMode.VIEW && (
             <StoryEditorMoveable
+              bottomBarHeight={bottomBarHeight}
               container={editorRef.current}
               containerHeight={presetHeight}
               containerWidth={presetWidth}
@@ -512,6 +517,7 @@ const StoryEditorInner: React.FC<StoryEditorProps> = ({
                   : undefined
               }
               scaleIndex={scale}
+              topBarHeight={topBarHeight}
               widgetIds={selectedWidgetIds}
               onBoundsChange={onBoundsChange}
               onChangeGroup={handleGroupChange}
