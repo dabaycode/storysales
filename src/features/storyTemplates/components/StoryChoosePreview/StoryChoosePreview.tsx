@@ -25,7 +25,7 @@ interface StoryChoosePreviewProps {
 const b = block('StoryChoosePreview');
 
 const CARD_WIDTH_DEFAULT = 174;
-const CARD_HEIGHT_DEFAULT = 309;
+const CARD_HEIGHT_DEFAULT = 377;
 
 export const StoryChoosePreview: React.FC<StoryChoosePreviewProps> = ({
   story,
