@@ -115,6 +115,19 @@ export const EditorHeader: React.FC = memo(() => {
     dispatch(storiesSlice.actions.setShareStoryId(selectedStoryId));
   };
 
+  const getCurrentGroupType = () => {
+    if (currentGroup.type === GroupsType.TEMPLATE) {
+      if (currentGroup.category === Templates.Category.STORIES) {
+        return GroupsType.GROUP;
+      }
+      if (currentGroup.category === Templates.Category.ONBOARDING) {
+        return GroupsType.ONBOARDING;
+      }
+    }
+
+    return currentGroup.type;
+  };
+
   return (
     <div className={b()}>
       <div className={b('column', { left: true })}>
@@ -145,7 +158,7 @@ export const EditorHeader: React.FC = memo(() => {
                 id: currentGroup?.id,
                 imageUrl: currentGroup?.image,
                 title: currentGroup?.title,
-                type: currentGroup.type,
+                type: getCurrentGroupType(),
                 settings: currentGroup.settings,
                 // @ts-ignore
                 stories: getStoriesFlattenedArr(stories)

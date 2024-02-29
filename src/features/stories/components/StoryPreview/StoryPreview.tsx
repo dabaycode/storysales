@@ -32,7 +32,8 @@ export const StoryPreview: React.FC<StoryPreviewProps> = memo((props) => {
   return (
     <div
       className={`${b({
-        dashboardVariant
+        dashboardVariant,
+        large: true
       })} ${className ?? ''}`}
       style={{
         background: renderBackgroundStyles(story.background),
