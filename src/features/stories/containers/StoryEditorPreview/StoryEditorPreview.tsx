@@ -81,7 +81,7 @@ export const StoryEditorPreview: React.FC<StoryEditorProps> = memo(
           cardTop={cardTop}
           isCentered={false}
           isFilled={story.background.isFilled && !isOnboarding}
-          isLarge={isOnboarding && currentSizePreset === SizePresetKeys.IphoneLarge}
+          isLarge={isOnboarding}
           selectedStory={story}
         />
 
