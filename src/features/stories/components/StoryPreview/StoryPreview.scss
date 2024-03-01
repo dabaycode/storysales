@@ -32,7 +32,15 @@
   }
 
   &_dashboardVariant {
-    transform: scale(0.745, 0.747);
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0.65, 0.648);
+    transform-origin: center;
+  }
+
+  &_templateVariant {
+    top: 50%;
+    left: 50%;
   }
 
   &__widget {

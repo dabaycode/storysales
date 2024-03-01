@@ -113,7 +113,12 @@ export const StoriesTemplateCard: React.FC<StoriesTemplateCardProps> = ({
               />
             )}
 
-            <StoryPreview scaleIndex={scaleIndex} story={story} />
+            <StoryPreview
+              isOnboarding={template.category === Templates.Category.ONBOARDING}
+              scaleIndex={scaleIndex}
+              story={story}
+              templateVariant
+            />
           </div>
         ))}
       </div>
@@ -136,7 +141,10 @@ export const StoriesTemplateCard: React.FC<StoriesTemplateCardProps> = ({
               id: template?.id,
               imageUrl: `${process.env.REACT_APP_SITE_URL}/images/group-default.jpg`,
               title: template.title,
-              type: GroupType.GROUP,
+              type:
+                template.category === Templates.Category.STORIES
+                  ? GroupType.GROUP
+                  : GroupType.ONBOARDING,
               settings: {},
               stories: [...activeStories]
                 .sort((storyA, storyB) => storyA.position - storyB.position)

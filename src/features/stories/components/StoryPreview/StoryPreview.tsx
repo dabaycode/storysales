@@ -13,12 +13,14 @@ const b = block('StoryPreview');
 interface StoryPreviewProps {
   story: Story;
   scaleIndex?: number;
+  isOnboarding?: boolean;
   dashboardVariant?: boolean;
+  templateVariant?: boolean;
   className?: string;
 }
 
 export const StoryPreview: React.FC<StoryPreviewProps> = memo((props) => {
-  const { story, dashboardVariant, className, scaleIndex } = props;
+  const { story, isOnboarding, dashboardVariant, templateVariant, className, scaleIndex } = props;
   const [isVideoLoading, setVideoLoading] = useState(false);
 
   useEffect(() => {
@@ -33,11 +35,14 @@ export const StoryPreview: React.FC<StoryPreviewProps> = memo((props) => {
     <div
       className={`${b({
         dashboardVariant,
+        templateVariant,
         large: true
       })} ${className ?? ''}`}
       style={{
         background: renderBackgroundStyles(story.background),
-        transform: !dashboardVariant ? `scale(${scaleIndex ?? scale})` : undefined
+        transform: !dashboardVariant
+          ? `scale(${scaleIndex ?? scale}) ${templateVariant ? 'translate(-50%, -50%)' : ''}`
+          : undefined
       }}
     >
       {story.widgets.map((widget) => {
@@ -69,6 +74,7 @@ export const StoryPreview: React.FC<StoryPreviewProps> = memo((props) => {
 
       {story.background.type === 'video' && (
         <StoryVideoBackground
+          isFilled={story?.background.isFilled || isOnboarding}
           isLoading={isVideoLoading}
           src={story.background.value}
           onLoadEnd={() => {
