@@ -277,14 +277,12 @@ export const StoryEditor: React.FC<StoryEditorProps> = ({
           />
         )}
 
-        {!isOnboarding && (
-          <div
-            className={b('backFilling')}
-            style={{
-              borderRadius: hiddenBorderRadius
-            }}
-          />
-        )}
+        <div
+          className={b('backFilling')}
+          style={{
+            borderRadius: hiddenBorderRadius
+          }}
+        />
 
         <StoryEditorBackground
           backgroundSize={backgroundSize}
@@ -296,7 +294,7 @@ export const StoryEditor: React.FC<StoryEditorProps> = ({
           cardTop={!isOnboarding ? cardTop + topBarHeight : cardTop}
           isCentered
           isFilled={story?.background.isFilled && !isOnboarding}
-          isLarge={isOnboarding && currentSizePreset === SizePresetKeys.IphoneLarge}
+          isLarge={isOnboarding}
           selectedStory={story}
         />
 
