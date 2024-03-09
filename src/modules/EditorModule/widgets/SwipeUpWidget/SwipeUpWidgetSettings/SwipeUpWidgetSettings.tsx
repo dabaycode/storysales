@@ -6,7 +6,9 @@ import {
   SettingsSelect,
   SettingsInput,
   SettingAlignOnChangeType,
-  SettingsAlign
+  SettingsAlign,
+  MIN_ANGLE_VALUE,
+  MAX_ANGLE_VALUE
 } from '@features/stories/editorSettings/components';
 import { FONT_STYLES, FONT_SIZE_LIMITS } from '@features/stories/editorSettings/constants';
 import { getChangedOpacityColor, getOpacityFromColor } from '@modules/EditorModule/utils';
@@ -121,9 +123,11 @@ export const SwipeUpWidgetSettings = memo(
           <SettingsBox.Field separate>
             <SettingsInput
               icon={<Icon name="angle" />}
-              type="text"
+              max={MAX_ANGLE_VALUE}
+              min={MIN_ANGLE_VALUE}
+              postfix="°"
+              type="number"
               value={position.rotate ? Math.round(position.rotate) : 0}
-              valuePostfix="°"
               onChange={handleChangePosition('rotate')}
             />
           </SettingsBox.Field>

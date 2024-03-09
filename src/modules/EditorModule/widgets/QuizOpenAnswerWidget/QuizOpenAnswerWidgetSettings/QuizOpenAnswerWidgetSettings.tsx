@@ -14,7 +14,9 @@ import {
   SettingsAlign,
   FONT_STYLES,
   SettingsFontSelector,
-  SettingsSelect
+  SettingsSelect,
+  MIN_ANGLE_VALUE,
+  MAX_ANGLE_VALUE
 } from '@features';
 import { useTranslation } from 'react-i18next';
 import {
@@ -154,9 +156,11 @@ export const QuizOpenAnswerWidgetSettings: React.FC<QuizOpenAnswerWidgetSettings
         <SettingsBox.Field separate>
           <SettingsInput
             icon={<Icon name="angle" />}
-            type="text"
+            max={MAX_ANGLE_VALUE}
+            min={MIN_ANGLE_VALUE}
+            postfix="°"
+            type="number"
             value={position.rotate ? Math.round(position.rotate) : 0}
-            valuePostfix="°"
             onChange={handleChangePosition('rotate')}
           />
         </SettingsBox.Field>

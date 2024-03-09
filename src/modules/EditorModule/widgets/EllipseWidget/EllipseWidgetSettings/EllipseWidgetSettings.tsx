@@ -3,6 +3,8 @@ import { SettingsBox, ColorPicker, DropIcon, ThicknessIcon } from '@modules';
 import { fetchUpdateTemplateStoryWidgetBackground, GroupsType } from '@features';
 import {
   ControlGroup,
+  MAX_ANGLE_VALUE,
+  MIN_ANGLE_VALUE,
   SettingAlignOnChangeType,
   SettingsAlign,
   SettingsInput,
@@ -192,9 +194,11 @@ export const EllipseWidgetSettings: React.FC<Props> = (props) => {
         <SettingsBox.Field separate>
           <SettingsInput
             icon={<Icon name="angle" />}
-            type="text"
+            max={MAX_ANGLE_VALUE}
+            min={MIN_ANGLE_VALUE}
+            postfix="°"
+            type="number"
             value={position.rotate ? Math.round(position.rotate) : 0}
-            valuePostfix="°"
             onChange={handleChangePosition('rotate')}
           />
         </SettingsBox.Field>

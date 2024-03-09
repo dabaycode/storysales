@@ -1,6 +1,10 @@
 .StoryEditor {
   position: relative;
 
+  * {
+    user-select: none;
+  }
+
   &__mockup {
     position: relative;
     width: 100%;

@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useMemo } from 'react';
+import React, { useState, useEffect, memo } from 'react';
 import block from 'bem-cn';
 import { Scrubber } from '@components';
 import './SettingsInput.scss';
@@ -10,7 +10,7 @@ interface Props {
   icon?: React.ReactNode;
   prefix?: string;
   postfix?: string;
-  value?: string | number;
+  value: string | number;
   onChange?(value: string | number): void;
   disabled?: boolean;
   min?: number;
@@ -21,7 +21,11 @@ interface Props {
   grow?: boolean;
 }
 
-export const SettingsInput: React.FC<Props> = (props) => {
+const MAX_VALUE = 9999;
+export const MAX_ANGLE_VALUE = 360;
+export const MIN_ANGLE_VALUE = -360;
+
+export const SettingsInput: React.FC<Props> = memo((props) => {
   const {
     onChange,
     icon,
@@ -38,37 +42,39 @@ export const SettingsInput: React.FC<Props> = (props) => {
     valuePostfix
   } = props;
 
-  const [valueWithPostFix, setValueWithPostfix] = useState<string>('');
-
-  const currentValue = useMemo(() => (type === 'number' ? Number(value) : value), [type, value]);
+  const [isFirst, setIsFirst] = useState<boolean>(true);
+  const [tempValue, setTempValue] = useState<string | number>(value);
 
   useEffect(() => {
-    if (valuePostfix && value !== undefined) {
-      setValueWithPostfix(`${value}${valuePostfix}`);
+    if (!isFirst && value !== tempValue) {
+      setTempValue(value);
     }
-  }, [value, valuePostfix]);
+    setIsFirst(false);
+  }, [value]);
 
-  const handleChange = (event: React.ChangeEvent<HTMLInputElement>) => {
-    if (valuePostfix && type === 'text') {
-      const newValue = event.target.value.replace(valuePostfix, '');
+  useEffect(() => {
+    if (!isFirst && tempValue !== value) {
+      let newValue = tempValue;
 
-      if (onChange && newValue) {
-        onChange(+newValue || 0);
+      if (type === 'number') {
+        newValue = tempValue !== undefined ? +tempValue : 0;
       }
 
-      return;
-    }
+      if (type === 'text') {
+        newValue = tempValue !== undefined ? tempValue : '';
+      }
 
-    if (type === 'number') {
-      onChange && onChange(parseInt(event.target.value, 10));
-      return;
+      onChange?.(newValue);
     }
+    setIsFirst(false);
+  }, [tempValue]);
 
-    onChange && onChange(event.target.value);
+  const handleChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+    setTempValue(event.target.value);
   };
 
   const handleChangeScrub = (num: number) => {
-    onChange && onChange(num);
+    setTempValue(num);
   };
 
   const wrapScrub = (content: React.ReactNode) => {
@@ -76,10 +82,10 @@ export const SettingsInput: React.FC<Props> = (props) => {
       return (
         <Scrubber
           disabled={disabled}
-          max={max || 9999}
+          max={max || MAX_VALUE}
           min={min || 0}
           steps={1}
-          value={currentValue ? +currentValue : 0}
+          value={tempValue !== undefined ? +tempValue : 100}
           onChange={handleChangeScrub}
           onScrubEnd={() => { }}
         >
@@ -106,13 +112,13 @@ export const SettingsInput: React.FC<Props> = (props) => {
       <input
         className={`${b('input')} ${inputClassName || ''}`}
         disabled={disabled}
-        max={max || 9999}
+        max={max || MAX_VALUE}
         min={min || 0}
         type={type}
-        value={valuePostfix ? valueWithPostFix : currentValue}
+        value={tempValue}
         onChange={handleChange}
       />
       {postfix && <div className={b('postfix')}>{postfix}</div>}
     </div>
   );
-};
+});

@@ -25,7 +25,7 @@ export const WIDGET_PARAMS = {
   },
   [WidgetsTypes.CLICK_ME]: {
     width: 300,
-    height: 64,
+    height: 54,
     x: 30,
     y: 100
   },

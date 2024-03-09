@@ -351,13 +351,10 @@ export const EditorStories: React.FC<EditorStoriesProps> = () => {
   const handleEditorClick = useCallback(
     (e: any) => {
       if (
-        e.nativeEvent?.path?.some(
-          (item: any) =>
-            item.classList &&
-            (item.classList.contains('StoryPreview') ||
-              item.classList.contains('StoryEditor') ||
-              item.classList.contains('EditorStories__card'))
-        )
+        e.nativeEvent?.target?.classList?.contains('StoryEditor') ||
+        e.nativeEvent?.target?.classList?.contains('EditorStories') ||
+        e.nativeEvent?.target?.classList?.contains('simplebar-content') ||
+        e.nativeEvent?.target?.classList?.contains('EditorStories__titleContainer')
       ) {
         storyEditorDispatch?.({
           type: StoryEditorAction.SET_SELECTED_WIDGETS_IDS,
