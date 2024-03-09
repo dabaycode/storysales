@@ -10,8 +10,16 @@ export const JoinTheTeamRedirectPage: React.FC = () => {
       fetch(`${process.env.REACT_APP_API_URL}/apps/${appId}/collaborations/${id}/confirm`, {
         method: 'get'
       })
-        .then(() => {
-          history.push('/');
+        .then((response) => {
+          if (response.status === 200) {
+            if (localStorage.getItem('auth')) {
+              history.push(`/dashboard/${appId}/stories`);
+            } else {
+              history.push(`/?joinApp=${appId}`);
+            }
+          } else {
+            history.push('/');
+          }
         })
         .catch(() => {
           history.push('/');

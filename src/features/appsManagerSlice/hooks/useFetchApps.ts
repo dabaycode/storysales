@@ -14,7 +14,14 @@ export const useFetchApps = (redirectToDashboard?: boolean) => {
       dispatch(fetchGetLocales()).then(() => {
         dispatch(fetchGetApps()).then((app) => {
           if (app.payload && redirectToDashboard) {
-            history.push(`/dashboard/${app.payload}/stories`);
+            let appId = app.payload;
+
+            if (localStorage.getItem('joinAppId')) {
+              appId = localStorage.getItem('joinAppId') as string;
+              localStorage.removeItem('joinAppId');
+            }
+
+            history.push(`/dashboard/${appId}/stories`);
           } else if (
             app.payload &&
             (!appsState.current || appsState.current.id !== (app.payload as string))
