@@ -24,7 +24,7 @@ import {
 } from '@features/stories/components';
 import { AppFeatures } from '@features/user/consts';
 import { nanoid } from 'nanoid';
-import { MOCK_STORY_STYLE, STORY_HEIGHT, STORY_WIDTH } from '@features/consts';
+import { MOCK_STORY_STYLE, STORY_HEIGHT_LARGE, STORY_WIDTH } from '@features/consts';
 import { useGetAccessByFeature, useGetActionByAccess } from '@features/user';
 import { getInteractiveWidgetIds } from '@features/stories/utils';
 import { AppPlan } from '@features/user/types';
@@ -282,7 +282,11 @@ export const DashboardStories: React.FC<PropsType> = ({ isLoading, type }) => {
               <div className={b('storyItem')} key={story.id}>
                 <div className={b('story')}>
                   <ErrorBoundary FallbackComponent={StoryRenderingFallback}>
-                    <StoryPreview dashboardVariant story={story} />
+                    <StoryPreview
+                      dashboardVariant
+                      isOnboarding={type === GroupsType.ONBOARDING}
+                      story={story}
+                    />
                   </ErrorBoundary>
                   <div className={b('overlay')}>
                     {!isInteractiveWidgetsAvailable &&
@@ -472,6 +476,7 @@ export const DashboardStories: React.FC<PropsType> = ({ isLoading, type }) => {
           isFirstGroup
           isForceCloseAvailable
           isLastGroup
+          isShowMockup={app.current?.settings?.isShowMockup}
           isShowing
           isStatusBarActive
           startStoryId={previewStory.id}
@@ -479,7 +484,7 @@ export const DashboardStories: React.FC<PropsType> = ({ isLoading, type }) => {
             ...item,
             storyData: item.widgets.map((widgetItem) => {
               const positionByResolutions =
-                widgetItem.positionByResolutions[`${STORY_WIDTH}x${STORY_HEIGHT}`];
+                widgetItem.positionByResolutions[`${STORY_WIDTH}x${STORY_HEIGHT_LARGE}`];
 
               return {
                 ...widgetItem,
@@ -488,7 +493,7 @@ export const DashboardStories: React.FC<PropsType> = ({ isLoading, type }) => {
             }),
             positionIndex: item.position
           }))}
-          storyHeight={STORY_HEIGHT}
+          storyHeight={STORY_HEIGHT_LARGE}
           storyWidth={STORY_WIDTH}
           onClose={handleClosePreviewModal}
           onNextGroup={() => undefined}

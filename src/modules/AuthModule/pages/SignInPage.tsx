@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { useQueryParam, StringParam } from 'use-query-params';
 import { FormSubmitHandler } from 'redux-form';
 import { useHistory } from 'react-router-dom';
@@ -18,12 +18,19 @@ export const SignInPage: React.FunctionComponent = () => {
   const { t } = useTranslation();
 
   const [figmaToken] = useQueryParam('figmaToken', StringParam);
+  const [joinApp] = useQueryParam('joinApp', StringParam);
 
   if (localStorage.getItem('auth')) {
     if (!figmaToken) {
       history.push('/dashboard');
     }
   }
+
+  useEffect(() => {
+    if (joinApp) {
+      localStorage.setItem('joinAppId', joinApp);
+    }
+  }, [joinApp]);
 
   const handleSubmit: FormSubmitHandler = (data: any) => {
     fetch(`${process.env.REACT_APP_API_URL}/auth/sign-in`, {
@@ -72,25 +79,23 @@ export const SignInPage: React.FunctionComponent = () => {
   return (
     <AuthLayout
       footer={
-        <>
-          <FooterLinks
-            links={[
-              {
-                title: t('auth.forgetPassword'),
-                href: '/auth/reset-password'
-              },
-              {
-                title: t('auth.signUp'),
-                href: '/signup'
-              },
-              {
-                title: t('auth.help'),
-                href: 'https://docs.storysdk.com/',
-                isExternal: true
-              }
-            ]}
-          />
-        </>
+        <FooterLinks
+          links={[
+            {
+              title: t('auth.forgetPassword'),
+              href: '/auth/reset-password'
+            },
+            {
+              title: t('auth.signUp'),
+              href: '/signup'
+            },
+            {
+              title: t('auth.help'),
+              href: 'https://docs.storysdk.com/',
+              isExternal: true
+            }
+          ]}
+        />
       }
       template="form"
       title={t('auth.welcomeBack')}

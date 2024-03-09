@@ -1,10 +1,15 @@
 .StoryEditor {
   position: relative;
 
+  * {
+    user-select: none;
+  }
+
   &__mockup {
     position: relative;
     width: 100%;
     height: auto;
+    pointer-events: none;
     -webkit-user-drag: none;
     user-select: none;
     -moz-user-select: none;
@@ -24,6 +29,17 @@
     &_allowEvents {
       pointer-events: all;
     }
+  }
+
+  &__backFilling {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 98%;
+    height: 98%;
+    background: #000000;
+    pointer-events: none;
   }
 
   &__sizeToogle {

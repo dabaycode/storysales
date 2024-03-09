@@ -2,6 +2,8 @@ import React from 'react';
 import { SettingsBox } from '@modules';
 import {
   ControlGroup,
+  MAX_ANGLE_VALUE,
+  MIN_ANGLE_VALUE,
   SettingAlignOnChangeType,
   SettingsAlign,
   SettingsInput,
@@ -107,9 +109,11 @@ export const GiphyWidgetSettings: React.FC<GiphyWidgetSettingsProps> = (props) =
         <SettingsBox.Field separate>
           <SettingsInput
             icon={<Icon name="angle" />}
-            type="text"
+            max={MAX_ANGLE_VALUE}
+            min={MIN_ANGLE_VALUE}
+            postfix="°"
+            type="number"
             value={position.rotate ? Math.round(position.rotate) : 0}
-            valuePostfix="°"
             onChange={handleChangePosition('rotate')}
           />
           <SettingsInput

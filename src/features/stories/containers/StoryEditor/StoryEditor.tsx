@@ -7,8 +7,10 @@ import {
   StoryRenderingFallback
 } from '@features/stories/components';
 import {
+  CARD_WIDTH_INIT,
   checkWidgetChanged,
   getInteractiveWidgetIds,
+  getReducedValue,
   GroupsType,
   SizePresetKeys,
   Story,
@@ -33,7 +35,7 @@ import { useDebounce, useGetUserSubscription } from '@hooks';
 import largeIphoneMockup from '@images/iphone-15-mockup.svg';
 import smallIphoneMockup from '@images/iphone-se-mockup.svg';
 import StoryEditorInner from '../StoryEditorInner/StoryEditorInner';
-import { StoryEditorBackground, StoryEditorSelect } from './_components';
+import { StoryEditorBackground, StoryEditorSafeZones, StoryEditorSelect } from './_components';
 import { StorySizeToogle } from './_components/StorySizeToogle';
 import './StoryEditor.scss';
 
@@ -49,6 +51,7 @@ interface StoryEditorProps {
   backgroundTop?: number;
   currentSizePreset: SizePresetKeys;
   backgroundBorderRadius: number;
+  innerBorderRadius: number;
   hiddenBorderRadius: number;
   innerClassName?: string;
   isAltPressed: boolean;
@@ -77,6 +80,11 @@ interface StoryEditorProps {
 
 const PREVIEW_BORDER_RADIUS = 0;
 
+const INIT_BACKGROUND_ELEMENT_STYLES = {
+  topBarHeight: 73,
+  bottomBarHeight: 73
+};
+
 const b = block('StoryEditor');
 
 export const StoryEditor: React.FC<StoryEditorProps> = ({
@@ -93,6 +101,7 @@ export const StoryEditor: React.FC<StoryEditorProps> = ({
   backgroundSize,
   editorSize,
   isReadOnly,
+  innerBorderRadius,
   templateCategory,
   storyPreview,
   isNoSelectable,
@@ -133,6 +142,16 @@ export const StoryEditor: React.FC<StoryEditorProps> = ({
   const isOnboarding =
     groupType === GroupsType.ONBOARDING || templateCategory === Templates.Category.ONBOARDING;
   const [isLayerMoving, setIsLayerMoving] = useState(false);
+
+  const topBarHeight = getReducedValue(
+    INIT_BACKGROUND_ELEMENT_STYLES.topBarHeight * backgroundSize.width,
+    CARD_WIDTH_INIT
+  );
+
+  const bottomBarHeight = getReducedValue(
+    INIT_BACKGROUND_ELEMENT_STYLES.bottomBarHeight * backgroundSize.width,
+    CARD_WIDTH_INIT
+  );
 
   const handleSelectChange = (ids: string[]) => {
     storyEditorDispatch?.({
@@ -258,24 +277,25 @@ export const StoryEditor: React.FC<StoryEditorProps> = ({
           />
         )}
 
+        <div
+          className={b('backFilling')}
+          style={{
+            borderRadius: hiddenBorderRadius
+          }}
+        />
+
         <StoryEditorBackground
           backgroundSize={backgroundSize}
           backgroundTop={backgroundTop}
           borderRadius={isReadOnly ? PREVIEW_BORDER_RADIUS : currentBackgroundBorderRadius}
-          cardHeight={cardSize.height}
-          cardTop={cardTop}
+          cardHeight={
+            !isOnboarding ? cardSize.height - topBarHeight - bottomBarHeight : cardSize.height
+          }
+          cardTop={!isOnboarding ? cardTop + topBarHeight : cardTop}
           isCentered
           isFilled={story?.background.isFilled && !isOnboarding}
-          isLarge={isOnboarding && currentSizePreset === SizePresetKeys.IphoneLarge}
-          isOnboarding={isOnboarding}
-          isSafeZones={!isOnboarding && !isReadOnly}
+          isLarge={isOnboarding}
           selectedStory={story}
-          showBounds={showBounds}
-          showTopbar={
-            (isOnboarding && currentSizePreset === SizePresetKeys.IphoneLarge) ||
-            type === GroupsType.GROUP ||
-            type === GroupsType.TEMPLATE
-          }
         />
 
         <div className={b('protector')}>
@@ -297,48 +317,60 @@ export const StoryEditor: React.FC<StoryEditorProps> = ({
           )}
         </div>
 
-        <img
-          alt=""
-          className={b('mockup')}
-          src={
-            currentSizePreset === SizePresetKeys.IphoneLarge ||
-              type === GroupsType.GROUP ||
-              type === GroupsType.TEMPLATE
-              ? largeIphoneMockup
-              : smallIphoneMockup
-          }
-        />
-
         <div
           className={innerClassName ?? ''}
           style={{
             width: cardSize.width,
             height: cardSize.height,
             borderRadius:
-              type === GroupsType.GROUP ||
-                (type === GroupsType.TEMPLATE && templateCategory === Templates.Category.STORIES)
+              isOnboarding && currentSizePreset === SizePresetKeys.IphoneSmall
                 ? 0
-                : backgroundBorderRadius,
+                : innerBorderRadius,
             top: cardTop
           }}
         >
           <ErrorBoundary FallbackComponent={StoryRenderingFallback}>
             <StoryEditorInner
+              bottomBarHeight={INIT_BACKGROUND_ELEMENT_STYLES.bottomBarHeight}
               editorRef={storyEditorRef}
               isAltPressed={isAltPressed}
               isHidden={isHidden}
               isLayerMoving={isLayerMoving}
               isShiftPressed={isShiftPressed}
-              isShouldShowBorder={!isOnboarding}
               presetHeight={presetHeight}
               presetWidth={presetWidth}
               scale={scale}
               story={story}
+              topBarHeight={INIT_BACKGROUND_ELEMENT_STYLES.topBarHeight}
               onBoundsChange={!isOnboarding ? handleBoundsChange : undefined}
               onLayerMoving={setIsLayerMoving}
             />
           </ErrorBoundary>
         </div>
+
+        <StoryEditorSafeZones
+          backgroundSize={backgroundSize}
+          backgroundTop={!isOnboarding ? cardTop : backgroundTop}
+          borderRadius={isReadOnly ? PREVIEW_BORDER_RADIUS : currentBackgroundBorderRadius}
+          bottomBarHeight={bottomBarHeight}
+          cardHeight={cardSize.height}
+          cardTop={cardTop}
+          isCentered
+          isFilled={story?.background.isFilled && !isOnboarding}
+          isOnboarding={isOnboarding}
+          isSafeZones={!isOnboarding && !isReadOnly}
+          showBounds={showBounds}
+          showTopbar={currentSizePreset === SizePresetKeys.IphoneLarge}
+          topBarHeight={topBarHeight}
+        />
+
+        <img
+          alt=""
+          className={b('mockup')}
+          src={
+            currentSizePreset === SizePresetKeys.IphoneLarge ? largeIphoneMockup : smallIphoneMockup
+          }
+        />
       </div>
 
       {!isAltPressed &&

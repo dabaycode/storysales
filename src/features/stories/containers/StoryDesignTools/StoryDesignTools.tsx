@@ -98,7 +98,7 @@ export const StoryDesignTools: React.FC = () => {
 
   const currentGroup = useGetCurrentGroup(type, templateId ?? groupId, !!templateId);
   const currentSizePreset = useMemo(
-    () => currentGroup.settings?.sizePreset ?? SizePresetKeys.IphoneSmall,
+    () => currentGroup.settings?.sizePreset ?? SizePresetKeys.IphoneLarge,
     [currentGroup.settings?.sizePreset]
   );
 

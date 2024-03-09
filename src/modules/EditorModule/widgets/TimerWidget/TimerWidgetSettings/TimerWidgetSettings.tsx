@@ -5,7 +5,9 @@ import {
   ControlGroup,
   SettingsInput,
   SettingAlignOnChangeType,
-  SettingsAlign
+  SettingsAlign,
+  MIN_ANGLE_VALUE,
+  MAX_ANGLE_VALUE
 } from '@features/stories/editorSettings/components';
 import { SettingsBox, WidgetThemes, WidgetThemesColor } from '@modules';
 import { GroupsType } from '@features';
@@ -142,9 +144,11 @@ export const TimerWidgetSettings: React.FC<TimerWidgetSettingsProps> = (props) =
         <SettingsBox.Field separate>
           <SettingsInput
             icon={<Icon name="angle" />}
-            type="text"
+            max={MAX_ANGLE_VALUE}
+            min={MIN_ANGLE_VALUE}
+            postfix="°"
+            type="number"
             value={position.rotate ? Math.round(position.rotate) : 0}
-            valuePostfix="°"
             onChange={handleChangePosition('rotate')}
           />
         </SettingsBox.Field>

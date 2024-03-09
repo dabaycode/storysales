@@ -2,7 +2,6 @@ import React, { useCallback, useEffect, useMemo } from 'react';
 import block from 'bem-cn';
 import { useTranslation } from 'react-i18next';
 import { useHistory } from 'react-router-dom';
-import './StoriesTemplatesItemContainer.scss';
 import { Story, StoryChoosePreview, Templates, useFetchTemplateStories } from '@features';
 import { useSelector } from 'react-redux';
 import { RootState } from '@store';
@@ -11,6 +10,7 @@ import { HeaderButton, IconEditFresh } from '@components';
 import { FreshButton } from '@components/_fresh';
 import { getActiveStoriesFlattenedArr } from '@utils';
 import { useIsAdmin } from '@hooks';
+import './StoriesTemplatesItemContainer.scss';
 
 const b = block('StoriesTemplatesItemContainer');
 

@@ -29,8 +29,10 @@ export const useCardSize = ({
     const currentContainerGap = containerPaddingTop ?? 0;
 
     setCardSize({
-      width: (storyWidth * (containerSize.height - currentContainerGap - currentGap)) / storyHeight,
-      height: containerSize.height - currentContainerGap - currentGap
+      width: Math.ceil(
+        (storyWidth * (containerSize.height - currentContainerGap - currentGap)) / storyHeight
+      ),
+      height: Math.ceil(containerSize.height - currentContainerGap - currentGap)
     });
   }, [
     storyWidth,

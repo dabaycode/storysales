@@ -244,21 +244,6 @@ export const EditorStories: React.FC<EditorStoriesProps> = () => {
 
   const cardTop = getReducedValue(currentCardTop * containerSize.height, selectedSizePreset.height);
 
-  const cardTopLarge = getReducedValue(
-    INIT_LARGE_CARD_TOP * containerSize.height,
-    SIZE_PRESETS[SizePresetKeys.IphoneLarge].height
-  );
-
-  const smallCardTopLarge = getReducedValue(
-    INIT_SMALL_CARD_LARGE_TOP * containerSize.height,
-    SIZE_PRESETS[SizePresetKeys.IphoneLarge].height
-  );
-
-  const cardLargePadding = getReducedValue(
-    INIT_LARGE_CARD_PADDING * containerSize.height,
-    SIZE_PRESETS[SizePresetKeys.IphoneLarge].height
-  );
-
   const backgroundTopLarge = getReducedValue(
     INIT_LARGE_CARD_TOP * containerSize.height,
     SIZE_PRESETS[SizePresetKeys.IphoneLarge].height
@@ -266,20 +251,8 @@ export const EditorStories: React.FC<EditorStoriesProps> = () => {
 
   const editorSize = useCardSize({
     containerRef,
-    storyWidth:
-      mockupsInitSize[
-        type === GroupsType.GROUP ||
-          (type === GroupsType.TEMPLATE && category === Templates.Category.STORIES)
-          ? SizePresetKeys.IphoneLarge
-          : selectedSizePreset.title
-      ].width,
-    storyHeight:
-      mockupsInitSize[
-        type === GroupsType.GROUP ||
-          (type === GroupsType.TEMPLATE && category === Templates.Category.STORIES)
-          ? SizePresetKeys.IphoneLarge
-          : selectedSizePreset.title
-      ].height,
+    storyWidth: mockupsInitSize[selectedSizePreset.title].width,
+    storyHeight: mockupsInitSize[selectedSizePreset.title].height,
     containerPaddingTop: !isShowTitle ? TOOGLE_HEIGHT : 0
   });
 
@@ -287,31 +260,15 @@ export const EditorStories: React.FC<EditorStoriesProps> = () => {
     containerRef,
     storyWidth: selectedSizePreset.width,
     storyHeight: selectedSizePreset.height,
-    gap:
-      type === GroupsType.GROUP ||
-        (type === GroupsType.TEMPLATE && category === Templates.Category.STORIES)
-        ? cardLargePadding
-        : cardTop * 2,
+    gap: cardTop * 2,
     containerPaddingTop: !isShowTitle ? TOOGLE_HEIGHT : 0
   });
 
   const backgroundSize = useCardSize({
     containerRef,
-    storyWidth:
-      type === GroupsType.GROUP ||
-        (type === GroupsType.TEMPLATE && category === Templates.Category.STORIES)
-        ? SIZE_PRESETS[SizePresetKeys.IphoneLarge].width
-        : selectedSizePreset.width,
-    storyHeight:
-      type === GroupsType.GROUP ||
-        (type === GroupsType.TEMPLATE && category === Templates.Category.STORIES)
-        ? SIZE_PRESETS[SizePresetKeys.IphoneLarge].height
-        : selectedSizePreset.height,
-    gap:
-      type === GroupsType.GROUP ||
-        (type === GroupsType.TEMPLATE && category === Templates.Category.STORIES)
-        ? backgroundTopLarge * 2
-        : cardTop * 2,
+    storyWidth: selectedSizePreset.width,
+    storyHeight: selectedSizePreset.height,
+    gap: cardTop * 2,
     containerPaddingTop: !isShowTitle ? TOOGLE_HEIGHT : 0
   });
 
@@ -394,13 +351,10 @@ export const EditorStories: React.FC<EditorStoriesProps> = () => {
   const handleEditorClick = useCallback(
     (e: any) => {
       if (
-        e.nativeEvent?.path?.some(
-          (item: any) =>
-            item.classList &&
-            (item.classList.contains('StoryPreview') ||
-              item.classList.contains('StoryEditor') ||
-              item.classList.contains('EditorStories__card'))
-        )
+        e.nativeEvent?.target?.classList?.contains('StoryEditor') ||
+        e.nativeEvent?.target?.classList?.contains('EditorStories') ||
+        e.nativeEvent?.target?.classList?.contains('simplebar-content') ||
+        e.nativeEvent?.target?.classList?.contains('EditorStories__titleContainer')
       ) {
         storyEditorDispatch?.({
           type: StoryEditorAction.SET_SELECTED_WIDGETS_IDS,
@@ -497,6 +451,11 @@ export const EditorStories: React.FC<EditorStoriesProps> = () => {
     SIZE_PRESETS[SizePresetKeys.IphoneLarge].width
   );
 
+  const innerBorderRadius = getReducedValue(
+    BACKGROUND_BORDER_RADIUS * cardSize.width,
+    SIZE_PRESETS[SizePresetKeys.IphoneLarge].width
+  );
+
   const renderStory = useCallback(
     (story: Story) => {
       const isSelected = selectedLayersGroupId === story.layerData.layersGroupId;
@@ -513,16 +472,12 @@ export const EditorStories: React.FC<EditorStoriesProps> = () => {
                 : undefined
             }
             cardSize={cardSize}
-            cardTop={
-              type === GroupsType.GROUP ||
-                (type === GroupsType.TEMPLATE && category === Templates.Category.STORIES)
-                ? smallCardTopLarge
-                : cardTop
-            }
+            cardTop={cardTop}
             currentSizePreset={selectedSizePreset.title}
             editorSize={editorSize}
             groupType={type}
             hiddenBorderRadius={hiddenBorderRadius}
+            innerBorderRadius={innerBorderRadius}
             innerClassName={b('card', {
               selected: isSelected
             })}
@@ -548,12 +503,7 @@ export const EditorStories: React.FC<EditorStoriesProps> = () => {
       return (
         <StoryEditorPreview
           backgroundSize={backgroundSize}
-          backgroundTop={
-            type === GroupsType.GROUP ||
-              (type === GroupsType.TEMPLATE && category === Templates.Category.STORIES)
-              ? cardTopLarge
-              : cardTop
-          }
+          backgroundTop={cardTop}
           cardHeight={cardSize.height}
           cardTop={cardTop}
           cardWeight={cardSize.width}

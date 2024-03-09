@@ -74,7 +74,6 @@ export const getWidgetPositionLimits = (type: WidgetsTypes): WidgetPositionLimit
     case WidgetsTypes.IMAGE: {
       return {
         minWidth: 10,
-        maxWidth: 360,
         minHeight: 10,
         isResizableX: true,
         isResizableY: false,
@@ -85,7 +84,6 @@ export const getWidgetPositionLimits = (type: WidgetsTypes): WidgetPositionLimit
     case WidgetsTypes.VIDEO: {
       return {
         minWidth: 10,
-        maxWidth: 360,
         minHeight: 10,
         isResizableX: true,
         isResizableY: false,

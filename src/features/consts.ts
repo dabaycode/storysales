@@ -12,6 +12,7 @@ export const SCALE_INDEX = 1;
 export const REDUCE_INDEX = 3;
 export const STORY_WIDTH = 360;
 export const STORY_HEIGHT = 640;
+export const STORY_HEIGHT_LARGE = 780;
 
 export const STORY_CENTER = {
   x: STORY_WIDTH / 2,
@@ -49,13 +50,13 @@ export enum SizePresetKeys {
 export const SIZE_PRESETS: SizePresets = {
   [SizePresetKeys.IphoneLarge]: {
     title: SizePresetKeys.IphoneLarge,
-    width: 360,
-    height: 780
+    width: STORY_WIDTH,
+    height: STORY_HEIGHT_LARGE,
+    isDefault: true
   },
   [SizePresetKeys.IphoneSmall]: {
     title: SizePresetKeys.IphoneSmall,
-    width: 360,
-    height: 640,
-    isDefault: true
+    width: STORY_WIDTH,
+    height: STORY_HEIGHT
   }
 };

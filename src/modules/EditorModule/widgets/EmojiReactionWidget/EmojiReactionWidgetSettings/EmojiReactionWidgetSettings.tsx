@@ -5,6 +5,8 @@ import { SettingsBox, EmojiWidget, WidgetThemes, WidgetThemesColor } from '@modu
 import { useAppDispatch } from '@store';
 import {
   ControlGroup,
+  MAX_ANGLE_VALUE,
+  MIN_ANGLE_VALUE,
   SettingAlignOnChangeType,
   SettingsAlign,
   SettingsInput
@@ -150,9 +152,11 @@ export const EmojiReactionWidgetSettings: React.FunctionComponent<Props> = (prop
         <SettingsBox.Field separate>
           <SettingsInput
             icon={<Icon name="angle" />}
-            type="text"
+            max={MAX_ANGLE_VALUE}
+            min={MIN_ANGLE_VALUE}
+            postfix="°"
+            type="number"
             value={position.rotate ? Math.round(position.rotate) : 0}
-            valuePostfix="°"
             onChange={handleChangePosition('rotate')}
           />
         </SettingsBox.Field>

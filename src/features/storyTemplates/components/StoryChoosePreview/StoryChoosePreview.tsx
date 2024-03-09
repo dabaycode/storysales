@@ -5,7 +5,7 @@ import { STORY_WIDTH } from '@features/consts';
 import { ErrorBoundary } from 'react-error-boundary';
 import { useTranslation } from 'react-i18next';
 import { CustomGroupControl, GroupType } from '@storysdk/react';
-import { StoriesTemplateBase } from '@features/storyTemplates/types';
+import { StoriesTemplateBase, Templates } from '@features/storyTemplates/types';
 import { IconPlay } from '@components';
 import { FreshCheckbox } from '@components/_fresh';
 import './StoryChoosePreview.scss';
@@ -65,7 +65,12 @@ export const StoryChoosePreview: React.FC<StoryChoosePreviewProps> = ({
           onChange={onChoose}
         />
         <ErrorBoundary FallbackComponent={StoryRenderingFallback}>
-          <StoryPreview scaleIndex={cardWidth / STORY_WIDTH} story={story} />
+          <StoryPreview
+            isOnboarding={template?.category === Templates.Category.ONBOARDING}
+            scaleIndex={cardWidth / STORY_WIDTH}
+            story={story}
+            templateVariant
+          />
         </ErrorBoundary>
 
         {isWithActions && (
@@ -94,7 +99,10 @@ export const StoryChoosePreview: React.FC<StoryChoosePreviewProps> = ({
             id: template.id,
             imageUrl: `${process.env.REACT_APP_SITE_URL}/images/group-default.jpg`,
             title: template.title,
-            type: GroupType.GROUP,
+            type:
+              template?.category === Templates.Category.STORIES
+                ? GroupType.GROUP
+                : GroupType.ONBOARDING,
             settings: {},
             stories: stories
               .sort((storyA, storyB) => storyA.position - storyB.position)

@@ -173,7 +173,7 @@ class StoryWidgetFactory {
   protected static [WidgetsTypes.TEXT] = (font?: string): TextWidgetParamsType => ({
     text: i18n.t('editor.widgets.yourText'),
     fontFamily: font ?? 'Roboto',
-    fontSize: 21,
+    fontSize: 16,
     lineHeight: 100,
     fontParams: { style: 'normal', weight: 400 },
     align: 'left',
