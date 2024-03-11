@@ -22,7 +22,7 @@
     "not op_mini all"
   ],
   "dependencies": {
-    "@giphy/js-fetch-api": "^4.0.3",
+  "@giphy/js-fetch-api": "^4.0.3",
     "@giphy/js-types": "^4.0.1",
     "@giphy/react-components": "^4.0.1",
     "@react-hook/resize-observer": "^1.2.6",

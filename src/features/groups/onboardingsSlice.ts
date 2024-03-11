@@ -149,8 +149,9 @@ export const fetchChangeOnboardingPublishStatus = createAsyncThunk(
   'onboardings/fetchChangeOnboardingPublishStatus',
   async (params: { groupId: string; appId: string; active: boolean }, { dispatch, getState }) => {
     const state = getState() as RootState;
+
     const currentLocale = state.appManager.currentLocale;
-    const currentGroup = state.groups.groups.find(
+    const currentGroup = state.onboardings.onboardings.find(
       (item: StoriesGroup) => item.id === params.groupId
     );
 
@@ -177,6 +178,7 @@ export const fetchChangeOnboardingPublishStatus = createAsyncThunk(
             endDate: data.data.end_time,
             active: data.data.active,
             type: data.data.type,
+            settings: data.data.settings,
             groupData: {
               title: data.data.title,
               image: data.data.image_url

@@ -2,6 +2,7 @@ import { StoryStatus } from '@features/stories';
 import { RootState, useAppDispatch } from '@store';
 import { useEffect } from 'react';
 import { useSelector } from 'react-redux';
+import { fetchChangeOnboardingPublishStatus } from '@features';
 import { getStoriesFlattenedArr } from '@utils';
 import { fetchChangeGroupPublishStatus } from '../groupsSlice';
 import { GroupsType } from '../types';
@@ -10,7 +11,8 @@ import { useGroup } from './useGroup';
 export const useGroupPublish = (
   appId?: string,
   groupId?: string,
-  type: GroupsType = GroupsType.GROUP
+  type: GroupsType = GroupsType.GROUP,
+  isStoriesLoaded?: boolean
 ) => {
   const group = useGroup(groupId ?? '', type);
 
@@ -18,11 +20,10 @@ export const useGroupPublish = (
   const dispatch = useAppDispatch();
 
   useEffect(() => {
-    if (!appId || !groupId) return;
+    if (!appId || !groupId || !group || !isStoriesLoaded) return;
 
     let isGroupShouldBePublished = false;
     const storiesArray = getStoriesFlattenedArr(stories);
-
     storiesArray.forEach((storyItem) => {
       const storyDataArray = Object.values(storyItem.storyData);
       if (
@@ -32,10 +33,14 @@ export const useGroupPublish = (
       }
     });
 
-    if (group && isGroupShouldBePublished && !group?.active) {
-      dispatch(fetchChangeGroupPublishStatus({ groupId, appId, active: true }));
-    } else if (group && !isGroupShouldBePublished && group?.active) {
-      dispatch(fetchChangeGroupPublishStatus({ groupId, appId, active: false }));
+    if (isGroupShouldBePublished === group?.active) return;
+
+    if (type === GroupsType.ONBOARDING) {
+      dispatch(
+        fetchChangeOnboardingPublishStatus({ groupId, appId, active: isGroupShouldBePublished })
+      );
+    } else if (type === GroupsType.GROUP) {
+      dispatch(fetchChangeGroupPublishStatus({ groupId, appId, active: isGroupShouldBePublished }));
     }
   }, [stories]);
 };
