@@ -64,7 +64,7 @@ class StoryWidgetFactory {
   ): ClickMeWidgetParamsType => ({
     text: i18n.t('editor.widgets.clickMe'),
     fontFamily: font ?? 'Roboto',
-    fontSize: 21,
+    fontSize: 17,
     iconSize: 21,
     color: { type: BackgroundColorType.COLOR, value: '#ffffff' },
     fontParams: { style: 'normal', weight: 400 },
