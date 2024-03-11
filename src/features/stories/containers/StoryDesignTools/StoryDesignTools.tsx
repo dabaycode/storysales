@@ -87,6 +87,8 @@ export const StoryDesignTools: React.FC = () => {
   const creatingStoryStatus = useSelector(
     (store: RootState) => store[currentStoriesType].creatingStatus
   );
+  const storiesLoadingStatus = useSelector((store: RootState) => store[currentStoriesType].status);
+
   const selectedStoryId = selectedLayerGroup.activeLayerId;
   const selectedStory = storyEditorState?.story;
 
@@ -119,7 +121,7 @@ export const StoryDesignTools: React.FC = () => {
 
   const { t } = useTranslation();
 
-  useGroupPublish(appId, groupId);
+  useGroupPublish(appId, groupId, type, storiesLoadingStatus === 'loaded');
   const onActionClick = useGetActionByAccess();
   const onActionClickCollaborator = useGetActionByCollaboratorRole();
 

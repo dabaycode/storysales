@@ -55,8 +55,6 @@ type PropsType = {
 export const DashboardStories: React.FC<PropsType> = ({ isLoading, type }) => {
   const { appId, groupId } = useParams<{ appId: string; groupId: string }>();
 
-  useGroupPublish(appId, groupId, type);
-
   const dispatch = useAppDispatch();
   const app = useSelector((store: RootState) => store.appManager);
   const stories = useSelector((store: RootState) => store.stories.stories);
@@ -77,6 +75,8 @@ export const DashboardStories: React.FC<PropsType> = ({ isLoading, type }) => {
   } | null>(null);
 
   const history = useHistory();
+
+  useGroupPublish(appId, groupId, type, storiesStatus === 'loaded');
 
   const [previewStory, setPreviewStory] = useState<Story | null>(null);
 
