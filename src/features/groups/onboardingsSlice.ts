@@ -150,14 +150,10 @@ export const fetchChangeOnboardingPublishStatus = createAsyncThunk(
   async (params: { groupId: string; appId: string; active: boolean }, { dispatch, getState }) => {
     const state = getState() as RootState;
 
-    console.log('active', params.active);
-
     const currentLocale = state.appManager.currentLocale;
     const currentGroup = state.onboardings.onboardings.find(
       (item: StoriesGroup) => item.id === params.groupId
     );
-
-    console.log(currentGroup);
 
     if (currentGroup) {
       const reqParams = { ...currentGroup, active: params.active } as any;
