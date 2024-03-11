@@ -116,7 +116,7 @@ export const OnboardingSettingsTab: React.FC = () => {
         setDeleteOpen(false);
 
         if (app.current) {
-          history.push(`/dashboard/${app.current.id}/stories`);
+          history.push(`/dashboard/${app.current.id}/onboarding`);
         }
       });
     }

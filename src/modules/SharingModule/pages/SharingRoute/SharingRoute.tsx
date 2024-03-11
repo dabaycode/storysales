@@ -26,9 +26,7 @@ export const SharingRoute: React.FC = () => {
 
         const story = new Story(appToken, {
           devMode:
-            process.env.REACT_APP_SITE_URL !== 'https://app.storysdk.com'
-              ? 'development'
-              : undefined,
+            process.env.REACT_APP_SITE_URL !== 'https://app.storysdk.com' ? 'staging' : undefined,
           autoplay: true,
           forbidClose: true,
           groupId,
