@@ -461,10 +461,19 @@ export const storiesSlice = createSlice({
     },
     setBackground(
       state,
-      action: PayloadAction<{ id: string; layersGroupId: string; background: BackgroundType }>
+      action: PayloadAction<{
+        id: string;
+        layersGroupId: string;
+        background: BackgroundType;
+        currentLocale: string;
+      }>
     ) {
       state.stories[action.payload.layersGroupId].layers[action.payload.id].background =
         action.payload.background;
+
+      state.stories[action.payload.layersGroupId].layers[action.payload.id].storyData[
+        action.payload.currentLocale
+      ].background = action.payload.background;
 
       state.editor.changedObjects = [
         ...state.editor.changedObjects,
@@ -796,8 +805,12 @@ export const fetchUpdateStoryBackground = createAsyncThunk(
       modalProgressId?: string;
       onUploadProgress: (value: number, modalProgressId?: string) => void;
     },
-    { dispatch }
+    { dispatch, getState }
   ) => {
+    const { appManager } = getState() as RootState;
+
+    const currentLocale = appManager.currentLocale || appManager.current?.appLocalization.default;
+
     let storageData;
 
     if (params.background) {
@@ -814,6 +827,7 @@ export const fetchUpdateStoryBackground = createAsyncThunk(
           storiesSlice.actions.setBackground({
             id: params.storyId,
             layersGroupId: params.layersGroupId,
+            currentLocale,
             background: {
               type: params.background.type,
               value: storageData.data.data.file_url,

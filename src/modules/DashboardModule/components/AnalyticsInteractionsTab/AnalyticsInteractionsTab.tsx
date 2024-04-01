@@ -24,9 +24,6 @@ export const AnalyticsInteractionsTab = () => {
 
   const groupData = useSelector((store: RootState) => store.storiesAnalyticsGroup.data);
   const loadStatus = useSelector((store: RootState) => store.storiesAnalyticsGroup.status);
-  const storyLoadStatus = useSelector(
-    (store: RootState) => store.storiesAnalyticsGroup.storyStatus
-  );
 
   const { t } = useTranslation();
 
