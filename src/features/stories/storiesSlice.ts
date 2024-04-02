@@ -468,12 +468,19 @@ export const storiesSlice = createSlice({
         currentLocale: string;
       }>
     ) {
-      state.stories[action.payload.layersGroupId].layers[action.payload.id].background =
-        action.payload.background;
+      state.stories[action.payload.layersGroupId].layers[action.payload.id].background = {
+        ...state.stories[action.payload.layersGroupId].layers[action.payload.id].background,
+        ...action.payload.background
+      };
 
       state.stories[action.payload.layersGroupId].layers[action.payload.id].storyData[
         action.payload.currentLocale
-      ].background = action.payload.background;
+      ].background = {
+        ...state.stories[action.payload.layersGroupId].layers[action.payload.id].storyData[
+          action.payload.currentLocale
+        ].background,
+        ...action.payload.background
+      };
 
       state.editor.changedObjects = [
         ...state.editor.changedObjects,

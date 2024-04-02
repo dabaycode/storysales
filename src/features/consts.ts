@@ -2,7 +2,7 @@ import { SizePresets } from './groups';
 
 export const KB_IN_MB = 1024;
 export const MAX_FILE_SIZE_MB = 15;
-export const MAX_VIDEO_DURATION_SEC = 15;
+export const MAX_VIDEO_DURATION_SEC = 30;
 export const MAX_GROUP_AVATAR_SIZE_MB = 5;
 export const MAX_GROUP_AVATAR_SIZE_KB = MAX_GROUP_AVATAR_SIZE_MB * KB_IN_MB;
 export const MAX_ANSWER_IMAGE_SIZE_MB = 2;

@@ -56,7 +56,11 @@ export const GroupsLine: React.FC<GroupsLineProps> = ({
   const [hoveringGroup, setHoveringGroup] = useState<string | null>(null);
 
   useEffect(() => {
-    if (appState.appManager.current?.id && currentLocale && appState.appManager.status === 'loaded') {
+    if (
+      appState.appManager.current?.id &&
+      currentLocale &&
+      appState.appManager.status === 'loaded'
+    ) {
       onLoad(appState.appManager.current.id);
     }
   }, [dispatch, currentLocale, appState.appManager]);
