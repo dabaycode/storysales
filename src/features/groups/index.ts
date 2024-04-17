@@ -7,3 +7,4 @@ export * from './components/CreateGroupContainer';
 export * from './components/GroupItem';
 export * from './components/CreateGroupModal';
 export * from './components/CreateOnboardingModal';
+export * from './components/CreateOnboardingContainer';

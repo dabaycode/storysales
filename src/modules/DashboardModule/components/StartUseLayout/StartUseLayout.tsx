@@ -19,6 +19,7 @@ export const StartUseLayout: React.FC = () => {
   const { appId } = useParams<{ appId: string }>();
   const appsState = useSelector((store: RootState) => store.appManager);
   const currentGroupId = useSelector((store: RootState) => store.groups.current);
+  const currentOnboardingId = useSelector((store: RootState) => store.onboardings.current);
   const [currentTemplateId, setCurrentTemplateId] = useState<string>();
   const [completedSteps, setCompletedSteps] = useState<StartStep[]>([]);
 
@@ -29,15 +30,18 @@ export const StartUseLayout: React.FC = () => {
   const [currentGroup, setCurrentGroup] = useState<StoriesGroup>();
 
   const groups = useSelector((store: RootState) => store.groups);
+  const onboardings = useSelector((store: RootState) => store.onboardings);
 
   useEffect(() => {
     if (currentGroupId) {
       setCurrentGroup(groups.groups.find((group) => group.id === currentGroupId));
+    } else if (currentOnboardingId) {
+      setCurrentGroup(onboardings.onboardings.find((group) => group.id === currentOnboardingId));
     }
-  }, [currentGroupId]);
+  }, [currentGroupId, currentOnboardingId]);
 
   useEffect(() => {
-    if (appsState.current && !currentGroupId) {
+    if (appsState.current && (!currentGroupId || !currentOnboardingId)) {
       setCompletedSteps([StartStep.APP]);
       setStep(StartStep.GROUP);
     }

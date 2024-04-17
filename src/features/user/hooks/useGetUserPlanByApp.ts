@@ -18,12 +18,10 @@ export const useGetUserPlanByApp = (app?: App): AppPlan => {
   } else if (!app || app.ownerId === userSubcription.userId) {
     plan = userSubcription.plan;
 
-    if (plan === 'Startup') {
+    if (plan === 'Startup' || plan === 'Business') {
       plan = AppPlan.STARTUP;
     } else if (plan === 'Indie') {
       plan = AppPlan.INDIE;
-    } else if (plan === 'Business') {
-      plan = AppPlan.BUSINESS;
     }
   }
 

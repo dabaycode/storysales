@@ -41,7 +41,21 @@ export const useGetUserSubscription = () => {
       setUserSubcription({
         userId: user.id,
         subscriptionId: currentApp?.subscriptionId || '',
-        plan: AppPlan.BUSINESS,
+        plan: AppPlan.STARTUP,
+        trialLeft: 0,
+        subscriptionLeft: 0,
+        isTrialing: false,
+        isSubscribed: true,
+        isUnpaid: false,
+        isLoaded: true,
+        isAppOwner: currentApp?.ownerId === user.id,
+        subscriptionStatus: UserSubscriptionStatus.ACTIVE
+      });
+    } else if (user.id && currentApp?.plan === AppPlan.FREE) {
+      setUserSubcription({
+        userId: user.id,
+        subscriptionId: currentApp?.subscriptionId || '',
+        plan: AppPlan.FREE,
         trialLeft: 0,
         subscriptionLeft: 0,
         isTrialing: false,
@@ -89,10 +103,8 @@ export const useGetUserSubscription = () => {
         subscriptionLeft,
         isUnpaid,
         isSubscribed:
-          currentApp.plan !== AppPlan.FREE &&
-          !currentApp.isStartTrial &&
-          (currentApp.subscriptionStatus === UserSubscriptionStatus.TRIALING ||
-            currentApp.subscriptionStatus === UserSubscriptionStatus.ACTIVE),
+          currentApp.subscriptionStatus === UserSubscriptionStatus.TRIALING ||
+          currentApp.subscriptionStatus === UserSubscriptionStatus.ACTIVE,
         isLoaded: true,
         isAppOwner: currentApp.ownerId === user.id,
         subscriptionStatus: currentApp.subscriptionStatus

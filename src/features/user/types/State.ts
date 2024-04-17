@@ -10,9 +10,8 @@ export enum UserRole {
 
 export enum AppPlan {
   FREE = 'Free',
-  INDIE = 'Indie',
-  STARTUP = 'All-in',
-  BUSINESS = 'Ecommerce'
+  INDIE = 'Pro',
+  STARTUP = 'All-in'
 }
 
 export enum UserSubscriptionStatus {

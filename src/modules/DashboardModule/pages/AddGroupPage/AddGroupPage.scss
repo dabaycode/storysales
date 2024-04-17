@@ -1,14 +1,69 @@
+@import 'src/variables.scss';
+
 .AddGroupPage {
   display: flex;
   width: 100%;
   height: 100%;
   justify-content: center;
   align-items: center;
+  flex-direction: column;
+  gap: 24px;
 
   &__container {
     width: 440px;
     background: #FFFFFF;
     border-radius: 24px;
     padding: 40px;
+  }
+
+  &__tabs {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 440px;
+  }
+
+  &__tab {
+    flex-grow: 1;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 16px;
+    border-radius: 16px;
+    background: #FFFFFF;
+    border: 1px solid transparent;
+    transition: .225s ease all;
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 600;
+    line-height: 20px;
+    color: #A49BA4;
+
+    &_active {
+      border-color: #FD19CC;
+      color: #FD19CC;
+    }
+  }
+
+  &__icon {
+
+    width: 24px;
+    height: 24px;
+
+    &_filled {
+      fill: map-get($fresh-theme-colors, 'grey');
+
+      &.AddGroupPage__icon_active {
+        fill: #FD19CC;
+      }
+    }
+
+    &_stroked {
+      stroke: map-get($fresh-theme-colors, 'grey');
+
+      &.AddGroupPage__icon_active {
+        stroke: #FD19CC;
+      }
+    }
   }
 }

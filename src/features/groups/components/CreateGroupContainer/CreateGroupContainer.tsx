@@ -26,6 +26,7 @@ interface CreateGroupContainerProps {
   currentImage: CropProps;
   clearCurrentImage(): void;
   onImageLoaded(params: CropProps): void;
+  defaultName?: string;
 }
 
 interface State {
@@ -34,7 +35,7 @@ interface State {
 }
 
 const initialState: State = {
-  name: 'First group',
+  name: '',
   image: null
 };
 
@@ -43,6 +44,7 @@ export const CreateGroupContainer: React.FC<CreateGroupContainerProps> = (props)
     currentAppId,
     currentImage,
     className,
+    defaultName,
     onClose,
     onImageLoaded,
     clearCurrentImage
@@ -56,6 +58,12 @@ export const CreateGroupContainer: React.FC<CreateGroupContainerProps> = (props)
   const [isInvalid, setInvalid] = useState(false);
   const [buttonDisabled, setButtonDisabled] = useState(true);
   const [groupForm, setGroupForm] = useState(initialState);
+
+  useEffect(() => {
+    if (defaultName) {
+      setGroupForm({ ...groupForm, name: defaultName });
+    }
+  }, []);
 
   useEffect(() => {
     if (groupForm.name.trim().length !== 0) {

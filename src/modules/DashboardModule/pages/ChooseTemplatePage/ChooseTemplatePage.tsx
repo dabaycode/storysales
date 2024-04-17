@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect } from 'react';
 import {
   GroupItem,
+  GroupsType,
   StoriesGroup,
   StoriesTemplateBase,
   StoriesTemplatesContainer,
@@ -64,8 +65,11 @@ export const ChooseTemplatePage: React.FC<ChooseTemplatePageProps> = ({
   const history = useHistory();
 
   const handleGoToDashboard = useCallback(() => {
-    history.push(`/dashboard/${currentAppId}/stories/${currentGroupId}`);
-  }, [currentAppId, currentGroupId, history]);
+    history.push(
+      `/dashboard/${currentAppId}/${currentGroup.type === GroupsType.GROUP ? 'stories' : 'onboarding'
+      }/${currentGroupId}`
+    );
+  }, [currentAppId, currentGroupId, history, currentGroup]);
 
   const chooseTemplate = useCallback(
     (templateID, stories) => {
