@@ -5,7 +5,6 @@ import { useTranslation } from 'react-i18next';
 import { App } from '@features/appsManagerSlice';
 import { useGetUserSubscription } from '@hooks';
 import { AccesibleFeaturesByPlan, AppFeatures } from '../consts';
-import { AppPlan } from '../types';
 import { useGetUserPlanByApp } from './useGetUserPlanByApp';
 
 export const useRedirectByAccess = ({

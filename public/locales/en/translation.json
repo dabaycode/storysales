@@ -79,7 +79,10 @@
         "start": {
             "addNewApp":"Add new app",
             "addGroup": "Add group",
-            "addStories": "Add stories"
+            "addOnboarding": "Add onboarding",
+            "addStories": "Add stories",
+            "firstGroup": "First group",
+            "firstOnboarding": "First onboarding"
         },
         "team": {
             "title": "Team",

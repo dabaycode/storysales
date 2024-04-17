@@ -13,39 +13,60 @@ export enum AppFeatures {
   DESIGN_EDITOR_MODE = 'DESIGN_EDITOR_MODE',
   LOGIC_EDITOR_MODE = 'LOGIC_EDITOR_MODE',
   TEMPLATES = 'TEMPLATES',
-  COLLABORATORS = 'COLLABORATORS'
+  COLLABORATORS = 'COLLABORATORS',
+  CREATE_APP = 'CREATE_APP'
 }
+
+export enum AppLimits {
+  APPS_COUNT = 'APPS_COUNT',
+  STORIES_COUNT = 'STORIES_COUNT',
+  COLLABORATORS_COUNT = 'COLLABORATORS_COUNT'
+}
+
+export const LimitsByPlan = {
+  [AppPlan.FREE]: {
+    [AppLimits.APPS_COUNT]: 1,
+    [AppLimits.STORIES_COUNT]: 10,
+    [AppLimits.COLLABORATORS_COUNT]: 1
+  },
+  [AppPlan.INDIE]: {
+    [AppLimits.APPS_COUNT]: 1,
+    [AppLimits.COLLABORATORS_COUNT]: 2
+  }
+};
 
 export const AccesibleFeaturesByPlan = {
   [AppPlan.FREE]: {
-    [AppFeatures.CREATE_STORIES]: false,
-    [AppFeatures.CREATE_ONBOARDING]: false,
+    [AppFeatures.CREATE_STORIES]: true,
+    [AppFeatures.CREATE_ONBOARDING]: true,
     [AppFeatures.BASE_ANALITICS]: true,
-    [AppFeatures.PUBLISH_STORIES]: false,
-    [AppFeatures.EXTENDED_ANALITICS]: false,
+    [AppFeatures.PUBLISH_STORIES]: true,
+    [AppFeatures.EXTENDED_ANALITICS]: true,
     [AppFeatures.DEFAULT_LOCALIZATION]: true,
-    [AppFeatures.ALL_LOCALIZATIONS]: false,
-    [AppFeatures.BASE_WIDGETS]: false,
-    [AppFeatures.INTERACTIVE_WIDGETS]: false,
-    [AppFeatures.DESIGN_EDITOR_MODE]: false,
-    [AppFeatures.LOGIC_EDITOR_MODE]: false,
-    [AppFeatures.TEMPLATES]: false,
-    [AppFeatures.COLLABORATORS]: false
+    [AppFeatures.ALL_LOCALIZATIONS]: true,
+    [AppFeatures.BASE_WIDGETS]: true,
+    [AppFeatures.INTERACTIVE_WIDGETS]: true,
+    [AppFeatures.DESIGN_EDITOR_MODE]: true,
+    [AppFeatures.LOGIC_EDITOR_MODE]: true,
+    [AppFeatures.TEMPLATES]: true,
+    [AppFeatures.COLLABORATORS]: false,
+    [AppFeatures.CREATE_APP]: false
   },
   [AppPlan.INDIE]: {
     [AppFeatures.CREATE_STORIES]: true,
-    [AppFeatures.CREATE_ONBOARDING]: false,
+    [AppFeatures.CREATE_ONBOARDING]: true,
     [AppFeatures.BASE_ANALITICS]: true,
     [AppFeatures.PUBLISH_STORIES]: true,
-    [AppFeatures.EXTENDED_ANALITICS]: false,
+    [AppFeatures.EXTENDED_ANALITICS]: true,
     [AppFeatures.DEFAULT_LOCALIZATION]: true,
-    [AppFeatures.ALL_LOCALIZATIONS]: false,
+    [AppFeatures.ALL_LOCALIZATIONS]: true,
     [AppFeatures.BASE_WIDGETS]: true,
-    [AppFeatures.INTERACTIVE_WIDGETS]: false,
+    [AppFeatures.INTERACTIVE_WIDGETS]: true,
     [AppFeatures.DESIGN_EDITOR_MODE]: true,
-    [AppFeatures.LOGIC_EDITOR_MODE]: false,
+    [AppFeatures.LOGIC_EDITOR_MODE]: true,
     [AppFeatures.TEMPLATES]: true,
-    [AppFeatures.COLLABORATORS]: false
+    [AppFeatures.COLLABORATORS]: true,
+    [AppFeatures.CREATE_APP]: false
   },
   [AppPlan.STARTUP]: {
     [AppFeatures.CREATE_STORIES]: true,
@@ -60,21 +81,7 @@ export const AccesibleFeaturesByPlan = {
     [AppFeatures.DESIGN_EDITOR_MODE]: true,
     [AppFeatures.LOGIC_EDITOR_MODE]: true,
     [AppFeatures.TEMPLATES]: true,
-    [AppFeatures.COLLABORATORS]: true
-  },
-  [AppPlan.BUSINESS]: {
-    [AppFeatures.CREATE_STORIES]: true,
-    [AppFeatures.CREATE_ONBOARDING]: true,
-    [AppFeatures.BASE_ANALITICS]: true,
-    [AppFeatures.PUBLISH_STORIES]: true,
-    [AppFeatures.EXTENDED_ANALITICS]: true,
-    [AppFeatures.DEFAULT_LOCALIZATION]: true,
-    [AppFeatures.ALL_LOCALIZATIONS]: true,
-    [AppFeatures.BASE_WIDGETS]: true,
-    [AppFeatures.INTERACTIVE_WIDGETS]: true,
-    [AppFeatures.DESIGN_EDITOR_MODE]: true,
-    [AppFeatures.LOGIC_EDITOR_MODE]: true,
-    [AppFeatures.TEMPLATES]: true,
-    [AppFeatures.COLLABORATORS]: true
+    [AppFeatures.COLLABORATORS]: true,
+    [AppFeatures.CREATE_APP]: true
   }
 };

@@ -7,12 +7,10 @@ export const useGetAccessByFeature = ({ feature }: { feature: AppFeatures }) => 
 
   let plan = subscription.plan;
 
-  if (plan === 'Startup') {
+  if (plan === 'Startup' || plan === 'Business') {
     plan = AppPlan.STARTUP;
   } else if (plan === 'Indie') {
     plan = AppPlan.INDIE;
-  } else if (plan === 'Business') {
-    plan = AppPlan.BUSINESS;
   }
 
   if (AccesibleFeaturesByPlan[plan as AppPlan][feature]) {

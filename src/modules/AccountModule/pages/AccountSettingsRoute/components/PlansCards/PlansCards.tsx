@@ -52,8 +52,8 @@ export const PlansCards: React.FC<PlansCardsProps> = ({ showMode }) => {
   const getSubscriptionAbilities = (product: Product) => {
     if (userSubcription.isSubscribed) {
       return {
-        isDowngradable: userSubcription.plan !== AppPlan.INDIE,
-        isUpgradable: userSubcription.plan !== AppPlan.BUSINESS && product.name !== AppPlan.INDIE
+        isDowngradable: userSubcription.plan !== AppPlan.STARTUP,
+        isUpgradable: product.name !== AppPlan.FREE
       };
     }
 
@@ -163,6 +163,8 @@ export const PlansCards: React.FC<PlansCardsProps> = ({ showMode }) => {
           subscriptionItemId: currentSubscription.subscriptionItemId
         })
       );
+    } else {
+      handleBuyClick(priceId);
     }
 
     setPlanUngrading(undefined);

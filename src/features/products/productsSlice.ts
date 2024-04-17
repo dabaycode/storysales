@@ -54,12 +54,28 @@ export const fetchInitProducts = createAsyncThunk(
         id: product.id,
         name: product.name,
         description: product.description,
-        prices: product.prices.map((price: any) => ({
-          id: price.id,
-          unitAmount: price.unit_amount,
-          currency: price.currency,
-          interval: price.recurring.interval
-        })),
+        prices:
+          product.name === 'Free' && product.prices.length
+            ? [
+              {
+                id: product.prices[0].id,
+                unitAmount: 0,
+                currency: 'usd',
+                interval: 'month'
+              },
+              {
+                id: product.prices[0].id,
+                unitAmount: 0,
+                currency: 'usd',
+                interval: 'year'
+              }
+            ]
+            : product.prices.map((price: any) => ({
+              id: price.id,
+              unitAmount: price.unit_amount,
+              currency: price.currency,
+              interval: price.recurring?.interval
+            })),
         features: product.features,
         isDisabledForSoon: product.metadata.isDisabledForSoon === 'true'
       }));

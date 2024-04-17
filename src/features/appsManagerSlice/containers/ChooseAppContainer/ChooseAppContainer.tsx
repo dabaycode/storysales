@@ -5,7 +5,7 @@ import Skeleton from 'react-loading-skeleton';
 import { useSelector } from 'react-redux';
 import { useHistory } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { CreateAppModal } from '@features';
+import { AppFeatures, CreateAppModal, useGetActionByAccess } from '@features';
 import { Select } from '@custom';
 import { IconAddPlus } from '@components';
 import { RootState } from '../../../../store';
@@ -21,6 +21,8 @@ export const ChooseAppContainer: React.FC = () => {
   const [modalIsOpen, toggleModal] = useState(
     state.status === 'loaded' && state.appsList.length === 0
   );
+
+  const onActionClick = useGetActionByAccess();
 
   const handleOpenAppModal = () => toggleModal(true);
   const handleCloseAppModal = () => toggleModal(false);
@@ -64,8 +66,8 @@ export const ChooseAppContainer: React.FC = () => {
                 className={b('control')}
                 role="button"
                 tabIndex={0}
-                onClick={handleOpenAppModal}
-                onKeyDown={handleOpenAppModal}
+                onClick={() => onActionClick(AppFeatures.CREATE_APP, handleOpenAppModal)}
+                onKeyDown={() => onActionClick(AppFeatures.CREATE_APP, handleOpenAppModal)}
               >
                 <span className={b('addIconWrapper')}>
                   <IconAddPlus className={b('addIcon').toString()} />

@@ -117,7 +117,11 @@ export const fetchCreateOnboarding = createAsyncThunk(
           }
         })
       );
+
+      return data.data.id;
     }
+
+    return null;
   }
 );
 
