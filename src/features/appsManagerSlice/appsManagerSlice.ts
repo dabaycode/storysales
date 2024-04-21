@@ -303,7 +303,9 @@ export const fetchGetApp = createAsyncThunk(
           trialEnd: data.data.subscription_trial_finish,
           subscriptionStart: data.data.subscription_start,
           subscriptionEnd: data.data.subscription_finish,
-          isStartTrial: data.data.price_id === process.env.REACT_APP_STRIPE_DEFAULT_PRICE_ID
+          isStartTrial: data.data.price_id === process.env.REACT_APP_STRIPE_DEFAULT_PRICE_ID,
+          storiesCount: data.data.stories_count,
+          collaboratorsCount: data.data.collaborators_count
         })
       );
     }

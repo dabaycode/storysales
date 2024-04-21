@@ -79,6 +79,37 @@ export const fetchInitSubscriptions = createAsyncThunk(
   }
 );
 
+export const fetchCreateSubscription = createAsyncThunk(
+  'subscriptions/fetchCreateSubscription',
+  async (params: { appId: string; priceId: string }, { dispatch }) => {
+    const { data } = await API.subscription.createSubscription({
+      appId: params.appId,
+      priceId: params.priceId
+    });
+
+    dispatch(
+      subscriptionsSlice.actions.setCurrentSubscription({
+        id: data.data.id,
+        currency: data.data.currency,
+        currentPeriodEnd: data.data.current_period_end,
+        currentPeriodStart: data.data.current_period_start,
+        status: data.data.status,
+        cancelAtPeriodEnd: data.data.cancel_at_period_end,
+        canceledAt: data.data.canceled_at,
+        billingCycleAnchor: data.data.billing_cycle_anchor,
+        appTitle: data.data.metadata.app_title,
+        appId: data.data.metadata.app_id,
+        plan: {
+          id: data.data.items.data[0].plan.id,
+          amount: data.data.items.data[0].plan.amount,
+          interval: data.data.items.data[0].plan.interval,
+          currency: data.data.items.data[0].plan.currency
+        }
+      })
+    );
+  }
+);
+
 export const fetchUpdateSubscriptionItem = createAsyncThunk(
   'subscriptions/fetchUpdateSubscriptionItem',
   async (

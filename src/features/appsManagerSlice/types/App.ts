@@ -29,4 +29,6 @@ export interface App extends AppBase {
   subscriptionStart?: number;
   subscriptionEnd?: number;
   isStartTrial?: boolean;
+  storiesCount?: number;
+  collaboratorsCount?: number;
 }

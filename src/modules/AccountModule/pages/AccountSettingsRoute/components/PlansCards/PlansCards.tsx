@@ -5,6 +5,7 @@ import {
   ProductFeature,
   ProductPrice,
   fetchCancelSubscription,
+  fetchCreateSubscription,
   fetchUpdateSubscriptionItem,
   useFetchProducts
 } from '@features';
@@ -52,8 +53,10 @@ export const PlansCards: React.FC<PlansCardsProps> = ({ showMode }) => {
   const getSubscriptionAbilities = (product: Product) => {
     if (userSubcription.isSubscribed) {
       return {
-        isDowngradable: userSubcription.plan !== AppPlan.STARTUP,
-        isUpgradable: product.name !== AppPlan.FREE
+        isDowngradable:
+          (product.name === AppPlan.FREE && userSubcription.plan !== AppPlan.FREE) ||
+          (product.name === AppPlan.INDIE && userSubcription.plan !== AppPlan.INDIE),
+        isUpgradable: userSubcription.plan !== AppPlan.STARTUP && product.name !== AppPlan.FREE
       };
     }
 
@@ -63,7 +66,7 @@ export const PlansCards: React.FC<PlansCardsProps> = ({ showMode }) => {
     };
   };
 
-  const productsAdopted = products
+  const productsAdapted = products
     .map((product: Product) => ({
       ...product,
       features: product.features.map((feature: ProductFeature) => feature.name),
@@ -87,13 +90,22 @@ export const PlansCards: React.FC<PlansCardsProps> = ({ showMode }) => {
     }))
     .sort((a: any, b: any) => a.prices[showMode].amount - b.prices[showMode].amount);
 
-  const handleBuyClick = async (priceId: string) => {
+  const handleBuyClick = async (priceId: string, plan?: AppPlan) => {
     if (!currentApp) return;
 
-    const { data } = await API.subscription.checkoutSession({ appId: currentApp.id, priceId });
+    if (plan === AppPlan.FREE) {
+      await dispatch(
+        fetchCreateSubscription({
+          priceId,
+          appId: currentApp.id
+        })
+      );
+    } else {
+      const { data } = await API.subscription.checkoutSession({ appId: currentApp.id, priceId });
 
-    if (data?.data.url && !data.error) {
-      window.open(data.data.url, '_self');
+      if (data?.data.url && !data.error) {
+        window.open(data.data.url, '_self');
+      }
     }
   };
 
@@ -164,7 +176,7 @@ export const PlansCards: React.FC<PlansCardsProps> = ({ showMode }) => {
         })
       );
     } else {
-      handleBuyClick(priceId);
+      handleBuyClick(priceId, plan);
     }
 
     setPlanUngrading(undefined);
@@ -180,7 +192,7 @@ export const PlansCards: React.FC<PlansCardsProps> = ({ showMode }) => {
             <PlansCard isLoading />
           </>
         )}
-        {productsAdopted.map((product: any) => (
+        {productsAdapted.map((product: any) => (
           <PlansCard
             key={`plan-${product.id}`}
             {...product}
