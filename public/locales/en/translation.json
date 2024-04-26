@@ -533,6 +533,7 @@
         "image": "Image",
         "fillBackground": "Fill background",
         "syncDesing": "Sync design",
+        "designChange": "Sync design change",
         "safeZoneTooltipText": "Safe zone for large size",
         "clickMePlaceholder": "Click me URL",
         "swipeUpPlaceholder": "Swipe up URL",

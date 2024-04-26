@@ -126,6 +126,8 @@ export const StoryEditor: React.FC<StoryEditorProps> = ({
     (store: RootState) => store[currentStoriesType].editor.isPickerOpen
   );
 
+  const currentLocale = useSelector((store: RootState) => store.appManager.currentLocale);
+
   const dispatch = useAppDispatch();
 
   const isInteractiveWidgetsAvailable = useGetAccessByFeature({
@@ -190,6 +192,7 @@ export const StoryEditor: React.FC<StoryEditorProps> = ({
         if (prevWidget && !_.isEqual(widget, prevWidget)) {
           let updatedWidget = { ...widget };
           let stopSaveImage = false;
+          let syncToLocales = false;
 
           if (realWidth && realHeight) {
             updatedWidget = {
@@ -212,10 +215,18 @@ export const StoryEditor: React.FC<StoryEditorProps> = ({
             delete updatedWidget.stopSaveImage;
           }
 
+          // @ts-ignore
+          if (updatedWidget.syncToLocales) {
+            syncToLocales = true;
+            // @ts-ignore
+            delete updatedWidget.syncToLocales;
+          }
+
           dispatch(
             currentStoriesSlice.actions.updateStoryWidget({
               widgetId: widget.id,
               widget: updatedWidget,
+              syncToLocales,
               needToSaveImage:
                 WidgetsToImage.includes(widget.content.type) &&
                 checkWidgetChanged(prevWidget, widget, presetWidth, presetHeight) &&

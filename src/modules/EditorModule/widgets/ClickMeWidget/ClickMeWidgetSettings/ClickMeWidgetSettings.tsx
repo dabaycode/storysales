@@ -36,7 +36,7 @@ export interface ClickMeWidgetSettingsProps {
   position: WidgetPositionType;
   positionLimits: WidgetPositionLimitsType;
   onChangePosition(params: WidgetPositionType, stopSaveImage?: boolean): void;
-  onChange(params: ClickMeWidgetParamsType, stopSaveImage?: boolean): void;
+  onChange(params: ClickMeWidgetParamsType, stopSaveImage?: boolean, syncToLocales?: boolean): void;
   onChangeAlign(alignParams: SettingAlignOnChangeType): void;
 }
 
@@ -54,15 +54,15 @@ export const ClickMeWidgetSettings = React.memo((props: ClickMeWidgetSettingsPro
   }, [params, onChange]);
 
   const handleChangeLink = (value: string) => {
-    onChange({ ...params, actionType: 'link', url: value }, true);
+    onChange({ ...params, actionType: 'link', url: value }, true, true);
   };
 
   const handleChangeStoryId = (value: string) => {
-    onChange({ ...params, actionType: 'story', storyId: value }, true);
+    onChange({ ...params, actionType: 'story', storyId: value }, true, true);
   };
 
   const handleChangeCustomFields = (value: { [key: string]: string }) => {
-    onChange({ ...params, actionType: 'custom', customFields: value }, true);
+    onChange({ ...params, actionType: 'custom', customFields: value }, true, true);
   };
 
   const handleChange = (field: string) => (value: any) => {

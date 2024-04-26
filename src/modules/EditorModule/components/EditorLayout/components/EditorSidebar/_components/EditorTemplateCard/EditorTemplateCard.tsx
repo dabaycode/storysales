@@ -39,7 +39,9 @@ export const EditorTemplateCard: React.FC<EditorTemplateCardProps> = ({
     () =>
       storiesFromTemplate?.concat(
         Array.from({ length: PREVIEW_STORIES_COUNT - storiesFromTemplate.length }).map(() =>
-          getInitStoryParams(undefined, undefined, true)
+          getInitStoryParams({
+            isGreyBackground: true
+          })
         )
       ),
     [storiesFromTemplate]

@@ -92,7 +92,7 @@ export const StoryDesignTools: React.FC = () => {
   const selectedStoryId = selectedLayerGroup.activeLayerId;
   const selectedStory = storyEditorState?.story;
 
-  const onDefaultLocale = useIsDefaultLanguageChoosen();
+  const isOnDefaultLocale = useIsDefaultLanguageChoosen();
   const app = useSelector((store: RootState) => store.appManager);
   const isActive = app.currentLocale && !selectedStory?.storyData[app.currentLocale].is_hidden;
   const isPublished =
@@ -202,6 +202,22 @@ export const StoryDesignTools: React.FC = () => {
             layerData: {
               ...storyEditorState.story.layerData,
               isWidgetsSizeSyncActive: isSynced
+            }
+          }
+        });
+    },
+    [storyEditorDispatch, storyEditorState?.story]
+  );
+
+  const handleChangeLocalesSync = useCallback(
+    (isSynced: boolean) => {
+      storyEditorState?.story &&
+        storyEditorDispatch?.({
+          type: StoryEditorAction.UPDATE_STORY,
+          payload: {
+            layerData: {
+              ...storyEditorState.story.layerData,
+              isLocalesDesignSyncActive: isSynced
             }
           }
         });
@@ -368,12 +384,15 @@ export const StoryDesignTools: React.FC = () => {
         dispatch(
           fetchCreateTemplateStory({
             templateId,
-            story: getInitStoryParams(stories[selectedLayersGroupId].position, {
-              ...stories[selectedLayersGroupId].layers[selectedStoryId].layerData,
-              positionInGroup: lastLayerInGroupPosition + 1,
-              isActiveLayerInEditor: true,
-              isDefaultLayer: false,
-              isWidgetsSizeSyncActive: true
+            story: getInitStoryParams({
+              position: stories[selectedLayersGroupId].position,
+              layerData: {
+                ...stories[selectedLayersGroupId].layers[selectedStoryId].layerData,
+                positionInGroup: lastLayerInGroupPosition + 1,
+                isActiveLayerInEditor: true,
+                isDefaultLayer: false,
+                isWidgetsSizeSyncActive: true
+              }
             })
           })
         );
@@ -382,12 +401,15 @@ export const StoryDesignTools: React.FC = () => {
           fetchCreateStory({
             appId,
             groupId,
-            story: getInitStoryParams(stories[selectedLayersGroupId].position, {
-              ...stories[selectedLayersGroupId].layers[selectedStoryId].layerData,
-              positionInGroup: lastLayerInGroupPosition + 1,
-              isActiveLayerInEditor: true,
-              isDefaultLayer: false,
-              isWidgetsSizeSyncActive: true
+            story: getInitStoryParams({
+              position: stories[selectedLayersGroupId].position,
+              layerData: {
+                ...stories[selectedLayersGroupId].layers[selectedStoryId].layerData,
+                positionInGroup: lastLayerInGroupPosition + 1,
+                isActiveLayerInEditor: true,
+                isDefaultLayer: false,
+                isWidgetsSizeSyncActive: true
+              }
             })
           })
         );
@@ -464,6 +486,19 @@ export const StoryDesignTools: React.FC = () => {
           onRemoveLayer={handleRemoveLayer}
         />
       </SettingsBox.Group>
+      {/* {!isOnDefaultLocale &&
+        (currentGroup?.type === GroupsType.GROUP ||
+          (type === GroupsType.TEMPLATE && category === Templates.Category.STORIES)) && (
+          <SettingsBox.Group>
+            <SwitchGroup
+              isChecked={!!selectedStory?.storyData.isLocalesDesignSyncActive}
+              label={t('editor.designChange')}
+              onToggle={() =>
+                handleChangeLocalesSync(!selectedStory?.layerData.isLocalesDesignSyncActive)
+              }
+            />
+          </SettingsBox.Group>
+        )} */}
       <SettingsBox.Group title={t('editor.storyPosition')}>
         <SettingsSelect
           options={positionsValues}
@@ -536,7 +571,7 @@ export const StoryDesignTools: React.FC = () => {
           </SettingsBox.Field>
         )}
 
-        {onDefaultLocale && (
+        {isOnDefaultLocale && (
           <SettingsBox.Field>
             <SettingsButton icon={<Icon name="copy" />} onClick={handleCopyLayersGroup}>
               {t('editor.duplicate')}
@@ -545,7 +580,7 @@ export const StoryDesignTools: React.FC = () => {
         )}
 
         <SettingsBox.Field>
-          {onDefaultLocale ? (
+          {isOnDefaultLocale ? (
             <>
               {isDeleteAvailable && (
                 <SettingsButton icon={<Icon name="delete" />} onClick={handleRemoveLayersGroup}>

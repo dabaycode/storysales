@@ -1,7 +1,8 @@
 import axios from 'axios';
 import { nanoid } from 'nanoid';
-import { GroupsType, LayerData, Story, Templates } from '@features';
+import { GroupsType, LayerData, SYNC_TO_LOCALES_WIDGETS, Story, Templates } from '@features';
 import { DateTime } from 'luxon';
+import { WidgetObjectType } from '@storysdk/react';
 import { Auth } from '@utils';
 
 export const API = {
@@ -294,17 +295,15 @@ export const API = {
     get(params: { appId: string; groupId: string; reqStatistic?: boolean }) {
       return axios({
         method: 'get',
-        url: `/apps/${params.appId}/groups/${params.groupId}?statistic=${
-          params.reqStatistic || false
-        }`
+        url: `/apps/${params.appId}/groups/${params.groupId}?statistic=${params.reqStatistic || false
+          }`
       });
     },
     getList(params: { appId: string; dateFrom?: string; dateTo?: string; reqStatistic?: boolean }) {
       return axios({
         method: 'get',
-        url: `/apps/${params.appId}/groups${params.reqStatistic ? '?statistic=true' : ''}${
-          params.reqStatistic && params.dateFrom ? `&date_from=${params.dateFrom}` : ''
-        }${params.reqStatistic && params.dateFrom ? `&date_to=${params.dateTo}` : ''}`
+        url: `/apps/${params.appId}/groups${params.reqStatistic ? '?statistic=true' : ''}${params.reqStatistic && params.dateFrom ? `&date_from=${params.dateFrom}` : ''
+          }${params.reqStatistic && params.dateFrom ? `&date_to=${params.dateTo}` : ''}`
       });
     }
   },
@@ -483,19 +482,16 @@ export const API = {
     }) {
       return axios({
         method: 'get',
-        url: `/apps/${params.appId}/groups/${params.groupId}/stories${
-          params.reqStatistic ? '?statistic=true' : ''
-        }${params.reqStatistic && params.dateFrom ? `&date_from=${params.dateFrom}` : ''}${
-          params.reqStatistic && params.dateFrom ? `&date_to=${params.dateTo}` : ''
-        }`
+        url: `/apps/${params.appId}/groups/${params.groupId}/stories${params.reqStatistic ? '?statistic=true' : ''
+          }${params.reqStatistic && params.dateFrom ? `&date_from=${params.dateFrom}` : ''}${params.reqStatistic && params.dateFrom ? `&date_to=${params.dateTo}` : ''
+          }`
       });
     },
     getStory(params: { appId: string; groupId: string; storyId: string; reqStatistic?: boolean }) {
       return axios({
         method: 'get',
-        url: `/apps/${params.appId}/groups/${params.groupId}/stories/${params.storyId}?statistic=${
-          params.reqStatistic || false
-        }`
+        url: `/apps/${params.appId}/groups/${params.groupId}/stories/${params.storyId}?statistic=${params.reqStatistic || false
+          }`
       });
     },
     remove(params: { appId: string; groupId: string; storyId: string }) {
@@ -508,10 +504,11 @@ export const API = {
       appId: string;
       groupId: string;
       story: Story;
-      currentLocale?: string;
-      locales?: string[];
+      currentLocale: string;
+      syncToLocales?: boolean;
+      locales: string[];
     }) {
-      const { appId, groupId, story, currentLocale, locales } = params;
+      const { appId, groupId, story, currentLocale, locales, syncToLocales } = params;
 
       const data = {
         background: 'null',
@@ -524,29 +521,66 @@ export const API = {
       data.story_data = { ...story.storyData };
       data.layer_data = { ...story.layerData };
 
-      if (currentLocale) {
-        if (story.type === 'new' && locales) {
-          locales.forEach((locale: string) => {
-            data.story_data[locale] = {
-              ...story.storyData[locale],
-              widgets: story.widgets.map((widget: any) => ({
+      const widgetsIds = story.widgets.reduce(
+        (acc: { [id: string]: number }, widget: WidgetObjectType) => {
+          acc[widget.id] = (acc[widget.id] || 0) + 1;
+          return acc;
+        },
+        {}
+      );
+
+      locales.forEach((locale: string) => {
+        if (locale === currentLocale || story.type === 'new' || syncToLocales) {
+          data.story_data[locale] = {
+            ...story.storyData[locale],
+            widgets: story.widgets.map((widget: WidgetObjectType) => {
+              if (widgetsIds[widget.id] === 1) {
+                return widget;
+              }
+
+              return {
                 ...widget,
                 id: `W${nanoid()}`
-              })),
-              background: story.background
-            };
-          });
+              };
+            }),
+            background: story.background
+          };
         }
+      });
 
-        data.story_data[currentLocale] = {
-          ...story.storyData[currentLocale],
-          widgets: story.widgets.map((widget: any) => ({
-            ...widget,
-            id: `W${nanoid()}`
-          })),
-          background: story.background
-        };
-      }
+      // if (currentLocale) {
+      //   if ((story.type === 'new' || syncToLocales) && locales) {
+      //     locales.forEach((locale: string) => {
+      //       data.story_data[locale] = {
+      //         ...story.storyData[locale],
+      //         widgets: story.widgets.map((widget: WidgetObjectType) => {
+      //           if (widgetsIds[widget.id] === 1) {
+      //             return widget;
+      //           }
+
+      //           return {
+      //             ...widget,
+      //             id: `W${nanoid()}`
+      //           };
+      //         }),
+      //         background: story.background
+      //       };
+      //     });
+      //   } else {
+      //     data.story_data[currentLocale] = {
+      //       ...story.storyData[currentLocale],
+      //       widgets: story.widgets.map((widget: WidgetObjectType) =>
+      //         widgetsIds[widget.id] === 1
+      //           ? widget
+      //           : {
+      //             ...widget,
+      //             id: `W${nanoid()}`
+      //           }
+      //       ),
+      //       background: story.background
+      //     };
+      //   }
+      // }
 
       return axios({
         method: 'put',

@@ -27,7 +27,8 @@ import { WidgetsTypes } from '@storysdk/react';
 import {
   useCurrentStoriesSlice,
   useCurrentStoriesType,
-  useGetCurrentGroup
+  useGetCurrentGroup,
+  useIsDefaultLanguageChoosen
 } from '@features/stories/hooks';
 import { getInitStoryParams } from '@utils';
 import { StoryLogicEmptyMessage } from './_components/StoryLogicEmptyMessage';
@@ -53,6 +54,8 @@ export const StoryLogicTools: React.FC = () => {
 
   const storiesType = useCurrentStoriesType(type);
   const currentStoriesSlice = useCurrentStoriesSlice(type);
+
+  const isOnDefaultLocale = useIsDefaultLanguageChoosen();
 
   const stories = useSelector((store: RootState) => store[storiesType].stories);
   const storiesArr = Object.values(stories).sort((storyA, storyB) =>
@@ -81,7 +84,7 @@ export const StoryLogicTools: React.FC = () => {
       dispatch(
         fetchCreateTemplateStory({
           templateId,
-          story: getInitStoryParams()
+          story: getInitStoryParams({})
         })
       );
     } else if (appId && groupId) {
@@ -89,7 +92,7 @@ export const StoryLogicTools: React.FC = () => {
         fetchCreateStory({
           appId,
           groupId,
-          story: getInitStoryParams()
+          story: getInitStoryParams({})
         })
       );
     }

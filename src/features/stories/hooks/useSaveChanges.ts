@@ -39,10 +39,20 @@ export const useSaveChanges = ({
     const notSavedStoryObjects = changedObjectsDebounced
       .filter((item) => item.saveStatus === SaveStatus.NOT_SAVED)
       .reduce(
-        (acc: { [storyId: string]: { widgetId: string | null; layersGroupId: string } }, item) => {
+        (
+          acc: {
+            [storyId: string]: {
+              widgetId: string | null;
+              layersGroupId: string;
+              syncToLocales?: boolean;
+            };
+          },
+          item
+        ) => {
           acc[item.storyId] = {
             widgetId: item.widgetId ?? null,
-            layersGroupId: item.layersGroupId
+            layersGroupId: item.layersGroupId,
+            syncToLocales: item.syncToLocales
           };
 
           return acc;
@@ -65,6 +75,8 @@ export const useSaveChanges = ({
     }
 
     dispatch(currentStoriesSlice.actions.setSavingStatus('saving'));
+
+    console.log(notSavedStoryObjects);
 
     for (const storyId in notSavedStoryObjects) {
       if (Object.prototype.hasOwnProperty.call(notSavedStoryObjects, storyId)) {

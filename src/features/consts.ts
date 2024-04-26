@@ -1,3 +1,4 @@
+import { WidgetsTypes } from '@storysdk/react';
 import { SizePresets } from './groups';
 
 export const KB_IN_MB = 1024;
@@ -58,5 +59,18 @@ export const SIZE_PRESETS: SizePresets = {
     title: SizePresetKeys.IphoneSmall,
     width: STORY_WIDTH,
     height: STORY_HEIGHT
+  }
+};
+
+export const SYNC_TO_LOCALES_WIDGETS = {
+  [WidgetsTypes.CLICK_ME]: {
+    content: {
+      params: {
+        actionType: true,
+        customFields: true,
+        storyId: true,
+        url: true
+      }
+    }
   }
 };

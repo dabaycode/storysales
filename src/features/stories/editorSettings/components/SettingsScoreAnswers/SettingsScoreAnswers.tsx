@@ -3,8 +3,9 @@ import block from 'bem-cn';
 import { Emoji } from 'emoji-mart';
 import { GroupsType, LayerWidgetObjectType, ScoreType, SettingsAnswersType } from '@features';
 import { useTranslation } from 'react-i18next';
-import { useAppDispatch } from '@store';
+import { RootState, useAppDispatch } from '@store';
 import { useCurrentStoriesSlice } from '@features/stories/hooks';
+import { useSelector } from 'react-redux';
 import { Icon } from '@components';
 import './SettingsScoreAnswers.scss';
 
@@ -33,6 +34,7 @@ export const SettingsScoreAnswers: React.FC<SettingsAnswersPropsType> = ({
   const dispatch = useAppDispatch();
 
   const currentStorySlice = useCurrentStoriesSlice(groupType);
+  const currentLocale = useSelector((store: RootState) => store.appManager.currentLocale);
 
   const handleChangeScore = (id: string) => (event: any) => {
     const value = event.target.value;
@@ -51,6 +53,8 @@ export const SettingsScoreAnswers: React.FC<SettingsAnswersPropsType> = ({
         widgetId: widget.id,
         storyId: widget.storyId,
         layersGroupId: widget.layersGroupId,
+        syncToLocales: true,
+        currentLocale,
         widget: {
           ...widget,
           content: {
