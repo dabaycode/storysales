@@ -6,6 +6,7 @@ import {
   ProductPrice,
   fetchCancelSubscription,
   fetchCreateSubscription,
+  fetchSetFreeSubscription,
   fetchUpdateSubscriptionItem,
   useFetchProducts
 } from '@features';
@@ -152,13 +153,21 @@ export const PlansCards: React.FC<PlansCardsProps> = ({ showMode }) => {
 
       setPlanUngrading(downgradablePlan.plan);
 
-      await dispatch(
-        fetchUpdateSubscriptionItem({
-          priceId: planData.priceId,
-          subscriptionId: userSubcription.subscriptionId,
-          subscriptionItemId: currentSubscription.subscriptionItemId
-        })
-      );
+      if (downgradablePlan.plan === AppPlan.FREE && currentApp) {
+        await dispatch(
+          fetchSetFreeSubscription({
+            appId: currentApp.id
+          })
+        );
+      } else {
+        await dispatch(
+          fetchUpdateSubscriptionItem({
+            priceId: planData.priceId,
+            subscriptionId: userSubcription.subscriptionId,
+            subscriptionItemId: currentSubscription.subscriptionItemId
+          })
+        );
+      }
 
       setPlanUngrading(undefined);
     }

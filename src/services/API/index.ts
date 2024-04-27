@@ -695,6 +695,15 @@ export const API = {
         url: '/stripe/subscriptions'
       });
     },
+    setFreeSubscription(params: { appId: string }) {
+      return axios({
+        method: 'post',
+        url: '/stripe/set_free_subscription',
+        data: {
+          app_id: params.appId
+        }
+      });
+    },
     prices(params: { productId: string }) {
       return axios({
         method: 'get',
