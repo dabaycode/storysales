@@ -8,7 +8,7 @@ import {
   convertStoryFromRaw,
   templateStoriesSlice,
   MessageTypes,
-  SYNC_TO_LOCALES_WIDGETS
+  appsManagerSlice
 } from '@features';
 import {
   BackgroundType,
@@ -672,38 +672,6 @@ export const storiesSlice = createSlice({
           return widget;
         });
 
-        // for (const locale in state.stories[selectedLayersGroupId].layers[selectedStoryId]
-        //   .storyData) {
-        //   if (
-        //     Object.prototype.hasOwnProperty.call(
-        //       state.stories[selectedLayersGroupId].layers[selectedStoryId].storyData,
-        //       locale
-        //     )
-        //   ) {
-        //     state.stories[selectedLayersGroupId].layers[selectedStoryId].storyData[
-        //       locale
-        //     ].widgets = state.stories[selectedLayersGroupId].layers[selectedStoryId].storyData[
-        //       locale
-        //     ].widgets.map((widget: WidgetObjectType) => {
-        //       if (
-        //         widget.id === action.payload.widgetId &&
-        //         (action.payload.currentLocale === locale ||
-        //           action.payload.syncToAllLocales ||
-        //           SYNC_TO_LOCALES_WIDGETS[
-        //           action.payload.widget.content.type as keyof typeof SYNC_TO_LOCALES_WIDGETS
-        //           ])
-        //       ) {
-        //         return {
-        //           ...widget,
-        //           ...action.payload.widget
-        //         };
-        //       }
-
-        //       return widget;
-        //     });
-        //   }
-        // }
-
         state.editor.changedObjects = [
           ...state.editor.changedObjects,
           {
@@ -1083,6 +1051,7 @@ export const fetchCreateStory = createAsyncThunk(
 
     const state = getState() as RootState;
     const appLangs = state.appManager.current?.appLocalization.languages;
+    const storiesCount = state.appManager.current?.storiesCount ?? 0;
     const currentLocale =
       state.appManager.currentLocale || state.appManager.current?.appLocalization.default;
     const locales = state.appManager.current?.appLocalization.languages.map(
@@ -1130,6 +1099,7 @@ export const fetchCreateStory = createAsyncThunk(
       });
 
       dispatch(storiesSlice.actions.addStory(storyData));
+      dispatch(appsManagerSlice.actions.updateStoriesCount(storiesCount + 1));
 
       if (params.isEditor) {
         dispatch(storiesSlice.actions.setSelectedLayersGroupId(story.layerData.layersGroupId));
@@ -1216,6 +1186,7 @@ export const fetchRemoveLayersGroup = createAsyncThunk(
     const layers = Object.values(state.stories.stories[params.layersGroupId].layers) as Story[];
     const removedStories = layers.map((layer) => layer.id);
     let isRemoved = false;
+    const storiesCount = state.appManager.current?.storiesCount ?? 0;
 
     removedStories.forEach((storyId) => {
       dispatch(
@@ -1259,6 +1230,7 @@ export const fetchRemoveLayersGroup = createAsyncThunk(
     });
 
     if (isRemoved) {
+      dispatch(appsManagerSlice.actions.updateStoriesCount(storiesCount - removedStories.length));
       dispatch(
         informSlice.actions.addMessage({
           type: MessageTypes.SUCCESS,

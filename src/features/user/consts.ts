@@ -31,7 +31,13 @@ export const LimitsByPlan = {
   },
   [AppPlan.INDIE]: {
     [AppLimits.APPS_COUNT]: 1,
-    [AppLimits.COLLABORATORS_COUNT]: 2
+    [AppLimits.COLLABORATORS_COUNT]: 1,
+    [AppLimits.STORIES_COUNT]: 0
+  },
+  [AppPlan.STARTUP]: {
+    [AppLimits.APPS_COUNT]: 0,
+    [AppLimits.COLLABORATORS_COUNT]: 0,
+    [AppLimits.STORIES_COUNT]: 0
   }
 };
 

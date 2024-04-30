@@ -3,6 +3,7 @@ import { API } from '@services';
 import { fetchCancelSubscription, groupsSlice, informSlice, MessageTypes } from '@features';
 import { AppPlan, UserSubscriptionStatus } from '@features/user/types';
 import { RootState } from '@store';
+import { update } from 'lodash';
 import i18n from '../../i18n/i18n';
 import { App, FormState, AppsState, LocaleType, AppSettings, SavingStatus, AppBase } from './types';
 
@@ -117,6 +118,16 @@ export const appsManagerSlice = createSlice({
 
       state.savingStatus = 'saved';
     },
+    updateStoriesCount: (state, action: PayloadAction<number>) => {
+      if (state.current) {
+        state.current.storiesCount = action.payload;
+      }
+    },
+    updateCollaboratorsCount: (state, action: PayloadAction<number>) => {
+      if (state.current) {
+        state.current.collaboratorsCount = action.payload;
+      }
+    },
     updateSubscriptionStatus: (state, action: PayloadAction<UserSubscriptionStatus>) => {
       if (state.current) {
         state.current.subscriptionStatus = action.payload;
@@ -167,7 +178,9 @@ export const fetchCreateApp = createAsyncThunk(
           trialEnd: appData.data.subscription_trial_finish,
           subscriptionStart: appData.data.subscription_start,
           subscriptionEnd: appData.data.subscription_finish,
-          isStartTrial: appData.data.price_id === process.env.REACT_APP_STRIPE_DEFAULT_PRICE_ID
+          isStartTrial: appData.data.price_id === process.env.REACT_APP_STRIPE_DEFAULT_PRICE_ID,
+          storiesCount: 0,
+          collaboratorsCount: 0
         };
 
         dispatch(appsManagerSlice.actions.createApp(payload));

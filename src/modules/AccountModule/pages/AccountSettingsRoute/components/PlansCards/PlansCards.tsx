@@ -32,6 +32,7 @@ export const PlansCards: React.FC<PlansCardsProps> = ({ showMode }) => {
   const userSubcription = useGetUserSubscription();
   const dispatch = useAppDispatch();
   const currentApp = useGetCurrentApp();
+  const plansModalType = useSelector((store: RootState) => store.products.plansModalType);
 
   useFetchProducts();
 
@@ -68,6 +69,9 @@ export const PlansCards: React.FC<PlansCardsProps> = ({ showMode }) => {
   };
 
   const productsAdapted = products
+    .filter((product: Product) =>
+      plansModalType === 'create' ? product.name !== AppPlan.FREE : true
+    )
     .map((product: Product) => ({
       ...product,
       features: product.features.map((feature: ProductFeature) => feature.name),
@@ -96,8 +100,7 @@ export const PlansCards: React.FC<PlansCardsProps> = ({ showMode }) => {
 
     if (plan === AppPlan.FREE) {
       await dispatch(
-        fetchCreateSubscription({
-          priceId,
+        fetchSetFreeSubscription({
           appId: currentApp.id
         })
       );
