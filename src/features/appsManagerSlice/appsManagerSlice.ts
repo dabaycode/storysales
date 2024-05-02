@@ -3,7 +3,6 @@ import { API } from '@services';
 import { fetchCancelSubscription, groupsSlice, informSlice, MessageTypes } from '@features';
 import { AppPlan, UserSubscriptionStatus } from '@features/user/types';
 import { RootState } from '@store';
-import { update } from 'lodash';
 import i18n from '../../i18n/i18n';
 import { App, FormState, AppsState, LocaleType, AppSettings, SavingStatus, AppBase } from './types';
 

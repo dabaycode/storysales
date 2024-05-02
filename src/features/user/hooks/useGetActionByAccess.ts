@@ -28,7 +28,7 @@ export const useGetActionByAccess = () => {
 
       if (
         AccesibleFeaturesByPlan[plan as AppPlan][feature] &&
-        feature === AppFeatures.CREATE_STORIES &&
+        (feature === AppFeatures.CREATE_STORIES || feature === AppFeatures.CREATE_ONBOARDING) &&
         (LimitsByPlan[plan as AppPlan][AppLimits.STORIES_COUNT] === 0 ||
           LimitsByPlan[plan as AppPlan][AppLimits.STORIES_COUNT] > userSubcription.storiesCount)
       ) {
@@ -43,6 +43,7 @@ export const useGetActionByAccess = () => {
         isAccessible = true;
       } else if (
         feature !== AppFeatures.CREATE_STORIES &&
+        feature !== AppFeatures.CREATE_ONBOARDING &&
         feature !== AppFeatures.COLLABORATORS &&
         AccesibleFeaturesByPlan[plan as AppPlan][feature]
       ) {
