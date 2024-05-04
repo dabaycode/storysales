@@ -417,6 +417,19 @@ export const storiesSlice = createSlice({
         action.payload.currentLocale
       ].is_hidden = action.payload.isHidden;
     },
+    setIsSyncDesignActive(
+      state,
+      action: PayloadAction<{
+        id: string;
+        layersGroupId: string;
+        isActive: boolean;
+        currentLocale: string;
+      }>
+    ) {
+      state.stories[action.payload.layersGroupId].layers[action.payload.id].storyData[
+        action.payload.currentLocale
+      ].is_sync_design_active = action.payload.isActive;
+    },
     setLayerData(
       state,
       action: PayloadAction<{
@@ -833,6 +846,55 @@ export const fetchUpdateStoryBackground = createAsyncThunk(
   }
 );
 
+export const fetchUpdateStorySyncDesignActive = createAsyncThunk<
+  void,
+  { appId: string; groupId: string; storyId: string; layersGroupId: string; isActive: boolean },
+  { state: RootState }
+>('stories/fetchUpdateStorySyncDesignActive', async (params, { dispatch, getState }) => {
+  const { stories, appManager } = getState();
+
+  const currentLocale = appManager.currentLocale || appManager.current?.appLocalization.default;
+  const locales = appManager.current?.appLocalization.languages.map((lang: any) => lang.shortName);
+
+  const story = stories.stories[params.layersGroupId].layers[params.storyId];
+
+  const storyData = {
+    ...story,
+    storyData: {
+      ...story.storyData,
+      [currentLocale]: {
+        ...story.storyData[currentLocale],
+        is_sync_design_active: params.isActive
+      }
+    }
+  };
+
+  const { data } = await API.stories.update({
+    ...params,
+    story: storyData,
+    currentLocale,
+    locales
+  });
+
+  if (data.data && !data.error) {
+    dispatch(
+      storiesSlice.actions.setIsSyncDesignActive({
+        id: params.storyId,
+        layersGroupId: params.layersGroupId,
+        isActive: params.isActive,
+        currentLocale
+      })
+    );
+  } else {
+    dispatch(
+      informSlice.actions.addMessage({
+        type: MessageTypes.ERROR,
+        text: i18n.t('notification.stories.updateError')
+      })
+    );
+  }
+});
+
 export const fetchChangeStoriesLayerVisibility = createAsyncThunk<
   void,
   { appId: string; groupId: string; layersGroupId: string; isHidden: boolean },
@@ -1054,6 +1116,7 @@ export const fetchCreateStory = createAsyncThunk(
     const storiesCount = state.appManager.current?.storiesCount ?? 0;
     const currentLocale =
       state.appManager.currentLocale || state.appManager.current?.appLocalization.default;
+    const defaultLocale = state.appManager.current?.appLocalization.default;
     const locales = state.appManager.current?.appLocalization.languages.map(
       (lang: any) => lang.shortName
     );
@@ -1065,7 +1128,8 @@ export const fetchCreateStory = createAsyncThunk(
     const { data, error } = await (
       await API.stories.create(
         params,
-        appLangs.map((item: any) => item.shortName)
+        appLangs.map((item: any) => item.shortName),
+        defaultLocale
       )
     ).data;
 

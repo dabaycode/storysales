@@ -34,7 +34,8 @@ import {
   fetchUpdateLayersGroupStatus,
   fetchRemoveStory,
   fetchChangeStoriesLayerVisibility,
-  storiesSlice
+  storiesSlice,
+  fetchUpdateStorySyncDesignActive
 } from '@features/stories/storiesSlice';
 import { nanoid } from 'nanoid';
 import { BackgroundBlob, StoryStatus } from '@features/stories/types';
@@ -193,38 +194,6 @@ export const StoryDesignTools: React.FC = () => {
       });
   };
 
-  const handleChangeSyncDesign = useCallback(
-    (isSynced: boolean) => {
-      storyEditorState?.story &&
-        storyEditorDispatch?.({
-          type: StoryEditorAction.UPDATE_STORY,
-          payload: {
-            layerData: {
-              ...storyEditorState.story.layerData,
-              isWidgetsSizeSyncActive: isSynced
-            }
-          }
-        });
-    },
-    [storyEditorDispatch, storyEditorState?.story]
-  );
-
-  const handleChangeLocalesSync = useCallback(
-    (isSynced: boolean) => {
-      storyEditorState?.story &&
-        storyEditorDispatch?.({
-          type: StoryEditorAction.UPDATE_STORY,
-          payload: {
-            layerData: {
-              ...storyEditorState.story.layerData,
-              isLocalesDesignSyncActive: isSynced
-            }
-          }
-        });
-    },
-    [storyEditorDispatch, storyEditorState?.story]
-  );
-
   const handleRemoveLayersGroup = () => {
     if (type === GroupsType.TEMPLATE && templateId) {
       dispatch(
@@ -327,6 +296,20 @@ export const StoryDesignTools: React.FC = () => {
           groupId,
           layersGroupId: selectedLayersGroupId,
           isHidden
+        })
+      );
+    }
+  };
+
+  const handleChangeLocalesSync = (isSyncDesignActive: boolean) => {
+    if (appId && groupId && selectedStoryId && selectedLayersGroupId) {
+      dispatch(
+        fetchUpdateStorySyncDesignActive({
+          appId,
+          groupId,
+          storyId: selectedStoryId,
+          layersGroupId: selectedLayersGroupId,
+          isActive: isSyncDesignActive
         })
       );
     }
@@ -486,19 +469,21 @@ export const StoryDesignTools: React.FC = () => {
           onRemoveLayer={handleRemoveLayer}
         />
       </SettingsBox.Group>
-      {/* {!isOnDefaultLocale &&
+      {!isOnDefaultLocale &&
         (currentGroup?.type === GroupsType.GROUP ||
           (type === GroupsType.TEMPLATE && category === Templates.Category.STORIES)) && (
           <SettingsBox.Group>
             <SwitchGroup
-              isChecked={!!selectedStory?.storyData.isLocalesDesignSyncActive}
+              isChecked={!!selectedStory?.storyData[app.currentLocale].is_sync_design_active}
               label={t('editor.designChange')}
               onToggle={() =>
-                handleChangeLocalesSync(!selectedStory?.layerData.isLocalesDesignSyncActive)
+                handleChangeLocalesSync(
+                  !selectedStory?.storyData[app.currentLocale].is_sync_design_active
+                )
               }
             />
           </SettingsBox.Group>
-        )} */}
+        )}
       <SettingsBox.Group title={t('editor.storyPosition')}>
         <SettingsSelect
           options={positionsValues}
@@ -527,7 +512,7 @@ export const StoryDesignTools: React.FC = () => {
             />
           )}
       </SettingsBox.Group>
-
+      {/* 
       {(currentGroup?.type === GroupsType.ONBOARDING ||
         (type === GroupsType.TEMPLATE && category === Templates.Category.ONBOARDING)) && (
           <SettingsBox.Group>
@@ -539,7 +524,7 @@ export const StoryDesignTools: React.FC = () => {
               }
             />
           </SettingsBox.Group>
-        )}
+        )} */}
 
       <SettingsBox.Group>
         <SettingsBox.Field>

@@ -422,7 +422,11 @@ export const API = {
     }
   },
   stories: {
-    create(params: { appId: string; groupId: string; story?: Story }, locales: string[]) {
+    create(
+      params: { appId: string; groupId: string; story?: Story },
+      locales: string[],
+      defaultLocale: string
+    ) {
       const data = {
         position: params.story?.position ?? 1,
         story_data: {},
@@ -463,7 +467,8 @@ export const API = {
           is_hidden: false,
           start_time: DateTime.now().toISO(),
           background,
-          widgets
+          widgets,
+          is_sync_design_active: locale !== defaultLocale
         };
       });
 
@@ -530,7 +535,12 @@ export const API = {
       );
 
       locales.forEach((locale: string) => {
-        if (locale === currentLocale || story.type === 'new' || syncToLocales) {
+        if (
+          locale === currentLocale ||
+          story.type === 'new' ||
+          syncToLocales ||
+          data.story_data[locale].is_sync_design_active
+        ) {
           data.story_data[locale] = {
             ...story.storyData[locale],
             widgets: story.widgets.map((widget: WidgetObjectType) => {
@@ -547,40 +557,6 @@ export const API = {
           };
         }
       });
-
-      // if (currentLocale) {
-      //   if ((story.type === 'new' || syncToLocales) && locales) {
-      //     locales.forEach((locale: string) => {
-      //       data.story_data[locale] = {
-      //         ...story.storyData[locale],
-      //         widgets: story.widgets.map((widget: WidgetObjectType) => {
-      //           if (widgetsIds[widget.id] === 1) {
-      //             return widget;
-      //           }
-
-      //           return {
-      //             ...widget,
-      //             id: `W${nanoid()}`
-      //           };
-      //         }),
-      //         background: story.background
-      //       };
-      //     });
-      //   } else {
-      //     data.story_data[currentLocale] = {
-      //       ...story.storyData[currentLocale],
-      //       widgets: story.widgets.map((widget: WidgetObjectType) =>
-      //         widgetsIds[widget.id] === 1
-      //           ? widget
-      //           : {
-      //             ...widget,
-      //             id: `W${nanoid()}`
-      //           }
-      //       ),
-      //       background: story.background
-      //     };
-      //   }
-      // }
 
       return axios({
         method: 'put',

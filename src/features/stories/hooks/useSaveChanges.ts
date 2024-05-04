@@ -76,8 +76,6 @@ export const useSaveChanges = ({
 
     dispatch(currentStoriesSlice.actions.setSavingStatus('saving'));
 
-    console.log(notSavedStoryObjects);
-
     for (const storyId in notSavedStoryObjects) {
       if (Object.prototype.hasOwnProperty.call(notSavedStoryObjects, storyId)) {
         const story = stories?.[notSavedStoryObjects[storyId].layersGroupId]?.layers?.[storyId];

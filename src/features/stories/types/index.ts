@@ -133,6 +133,7 @@ export interface Story {
   background: BackgroundType;
   position: number;
   statistic?: StoryStatistic;
+  isSyncDesignActive?: boolean;
 }
 
 export interface StoryLayer {
