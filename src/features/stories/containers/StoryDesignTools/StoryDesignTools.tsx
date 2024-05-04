@@ -512,20 +512,6 @@ export const StoryDesignTools: React.FC = () => {
             />
           )}
       </SettingsBox.Group>
-      {/* 
-      {(currentGroup?.type === GroupsType.ONBOARDING ||
-        (type === GroupsType.TEMPLATE && category === Templates.Category.ONBOARDING)) && (
-          <SettingsBox.Group>
-            <SwitchGroup
-              isChecked={!!selectedStory?.layerData.isWidgetsSizeSyncActive}
-              label={t('editor.syncDesing')}
-              onToggle={() =>
-                handleChangeSyncDesign(!selectedStory?.layerData.isWidgetsSizeSyncActive)
-              }
-            />
-          </SettingsBox.Group>
-        )} */}
-
       <SettingsBox.Group>
         <SettingsBox.Field>
           <SettingsButton
