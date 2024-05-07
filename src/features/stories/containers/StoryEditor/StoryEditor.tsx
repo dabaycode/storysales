@@ -126,8 +126,6 @@ export const StoryEditor: React.FC<StoryEditorProps> = ({
     (store: RootState) => store[currentStoriesType].editor.isPickerOpen
   );
 
-  const currentLocale = useSelector((store: RootState) => store.appManager.currentLocale);
-
   const dispatch = useAppDispatch();
 
   const isInteractiveWidgetsAvailable = useGetAccessByFeature({

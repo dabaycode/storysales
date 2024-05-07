@@ -62,15 +62,55 @@ export const SIZE_PRESETS: SizePresets = {
   }
 };
 
-export const SYNC_TO_LOCALES_WIDGETS = {
+export const SYNC_TO_LOCALES_TEXT_WIDGETS_LIMITS = {
+  [WidgetsTypes.TEXT]: {
+    text: true
+  },
+  [WidgetsTypes.SWIPE_UP]: {
+    text: true
+  },
   [WidgetsTypes.CLICK_ME]: {
-    content: {
-      params: {
-        actionType: true,
-        customFields: true,
-        storyId: true,
-        url: true
-      }
+    text: true
+  },
+  [WidgetsTypes.CHOOSE_ANSWER]: {
+    text: true,
+    answers: {
+      title: true
     }
+  },
+  [WidgetsTypes.QUESTION]: {
+    question: true,
+    confirm: true,
+    decline: true
+  },
+  [WidgetsTypes.TIMER]: {
+    text: true
+  },
+  [WidgetsTypes.TALK_ABOUT]: {
+    text: true
+  },
+  [WidgetsTypes.SLIDER]: {
+    text: true
+  },
+  [WidgetsTypes.QUIZ_MULTIPLE_ANSWERS]: {
+    title: true,
+    answers: {
+      title: true
+    }
+  },
+  [WidgetsTypes.QUIZ_ONE_ANSWER]: {
+    title: true
+  },
+  [WidgetsTypes.QUIZ_OPEN_ANSWER]: {
+    title: true
+  },
+  [WidgetsTypes.QUIZ_MULTIPLE_ANSWER_WITH_IMAGE]: {
+    title: true,
+    answers: {
+      title: true
+    }
+  },
+  [WidgetsTypes.QUIZ_RATE]: {
+    title: true
   }
 };
