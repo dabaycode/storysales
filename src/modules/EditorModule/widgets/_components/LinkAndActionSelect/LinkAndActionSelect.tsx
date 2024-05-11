@@ -29,7 +29,6 @@ interface LinkAndActionSelectProps {
   params: any;
   isActionFrist?: boolean;
   isOnlyAction?: boolean;
-
   onChangeLink?: (value: string) => void;
   onChangeStoryId: (value: string) => void;
   onChangeCustomFields?: (value: { [key: string]: string }) => void;
@@ -54,7 +53,7 @@ export const LinkAndActionSelect: React.FC<LinkAndActionSelectProps> = ({
 }) => {
   const dispatch = useAppDispatch();
 
-  const { appId, groupId, templateId, type, category } = useParams<{
+  const { appId, groupId, templateId, type } = useParams<{
     appId?: string;
     groupId?: string;
     templateId?: string;
@@ -90,7 +89,7 @@ export const LinkAndActionSelect: React.FC<LinkAndActionSelectProps> = ({
       dispatch(
         fetchCreateTemplateStory({
           templateId,
-          story: getInitStoryParams()
+          story: getInitStoryParams({})
         })
       );
     } else if (appId && groupId) {
@@ -98,7 +97,7 @@ export const LinkAndActionSelect: React.FC<LinkAndActionSelectProps> = ({
         fetchCreateStory({
           appId,
           groupId,
-          story: getInitStoryParams()
+          story: getInitStoryParams({})
         })
       );
     }

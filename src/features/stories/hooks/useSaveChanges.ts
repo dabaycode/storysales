@@ -27,7 +27,6 @@ export const useSaveChanges = ({
   templateId?: string;
 }) => {
   const changedObjectsDebounced = useDebounce(changedObjects, 100);
-
   const dispatch = useAppDispatch();
   const currentStoriesSlice = useCurrentStoriesSlice(
     templateId ? GroupsType.TEMPLATE : GroupsType.GROUP
@@ -39,10 +38,20 @@ export const useSaveChanges = ({
     const notSavedStoryObjects = changedObjectsDebounced
       .filter((item) => item.saveStatus === SaveStatus.NOT_SAVED)
       .reduce(
-        (acc: { [storyId: string]: { widgetId: string | null; layersGroupId: string } }, item) => {
+        (
+          acc: {
+            [storyId: string]: {
+              widgetId: string | null;
+              layersGroupId: string;
+              syncToLocales?: boolean;
+            };
+          },
+          item
+        ) => {
           acc[item.storyId] = {
             widgetId: item.widgetId ?? null,
-            layersGroupId: item.layersGroupId
+            layersGroupId: item.layersGroupId,
+            syncToLocales: item.syncToLocales
           };
 
           return acc;

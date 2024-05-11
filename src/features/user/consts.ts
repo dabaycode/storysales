@@ -3,6 +3,8 @@ import { AppPlan } from './types';
 export enum AppFeatures {
   CREATE_STORIES = 'CREATE_STORIES',
   CREATE_ONBOARDING = 'CREATE_ONBOARDING',
+  CREATE_STORIES_GROUP = 'CREATE_STORIES_GROUP',
+  CREATE_ONBOARDING_GROUP = 'CREATE_ONBOARDING_GROUP',
   PUBLISH_STORIES = 'PUBLISH_STORIES',
   BASE_ANALITICS = 'BASE_ANALITICS',
   EXTENDED_ANALITICS = 'EXTENDED_ANALITICS',
@@ -31,7 +33,13 @@ export const LimitsByPlan = {
   },
   [AppPlan.INDIE]: {
     [AppLimits.APPS_COUNT]: 1,
-    [AppLimits.COLLABORATORS_COUNT]: 2
+    [AppLimits.COLLABORATORS_COUNT]: 1,
+    [AppLimits.STORIES_COUNT]: 0
+  },
+  [AppPlan.STARTUP]: {
+    [AppLimits.APPS_COUNT]: 0,
+    [AppLimits.COLLABORATORS_COUNT]: 0,
+    [AppLimits.STORIES_COUNT]: 0
   }
 };
 
@@ -42,6 +50,8 @@ export const AccesibleFeaturesByPlan = {
     [AppFeatures.BASE_ANALITICS]: true,
     [AppFeatures.PUBLISH_STORIES]: true,
     [AppFeatures.EXTENDED_ANALITICS]: true,
+    [AppFeatures.CREATE_STORIES_GROUP]: true,
+    [AppFeatures.CREATE_ONBOARDING_GROUP]: true,
     [AppFeatures.DEFAULT_LOCALIZATION]: true,
     [AppFeatures.ALL_LOCALIZATIONS]: true,
     [AppFeatures.BASE_WIDGETS]: true,
@@ -57,6 +67,8 @@ export const AccesibleFeaturesByPlan = {
     [AppFeatures.CREATE_ONBOARDING]: true,
     [AppFeatures.BASE_ANALITICS]: true,
     [AppFeatures.PUBLISH_STORIES]: true,
+    [AppFeatures.CREATE_STORIES_GROUP]: true,
+    [AppFeatures.CREATE_ONBOARDING_GROUP]: true,
     [AppFeatures.EXTENDED_ANALITICS]: true,
     [AppFeatures.DEFAULT_LOCALIZATION]: true,
     [AppFeatures.ALL_LOCALIZATIONS]: true,
@@ -73,6 +85,8 @@ export const AccesibleFeaturesByPlan = {
     [AppFeatures.CREATE_ONBOARDING]: true,
     [AppFeatures.BASE_ANALITICS]: true,
     [AppFeatures.PUBLISH_STORIES]: true,
+    [AppFeatures.CREATE_STORIES_GROUP]: true,
+    [AppFeatures.CREATE_ONBOARDING_GROUP]: true,
     [AppFeatures.EXTENDED_ANALITICS]: true,
     [AppFeatures.DEFAULT_LOCALIZATION]: true,
     [AppFeatures.ALL_LOCALIZATIONS]: true,

@@ -110,8 +110,8 @@ export const GroupsLine: React.FC<GroupsLineProps> = ({
                 () => {
                   onActionClick(
                     type === GroupsType.GROUP
-                      ? AppFeatures.CREATE_STORIES
-                      : AppFeatures.CREATE_ONBOARDING,
+                      ? AppFeatures.CREATE_STORIES_GROUP
+                      : AppFeatures.CREATE_ONBOARDING_GROUP,
                     () => {
                       handleOpenModal();
                     }

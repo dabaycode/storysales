@@ -348,13 +348,14 @@ export const SettingsFactory: React.FC = memo(() => {
     return <StoryDesignTools />;
   }
 
-  const handleChangeParams = (params: any, stopSaveImage?: boolean) => {
+  const handleChangeParams = (params: any, stopSaveImage?: boolean, syncToLocales?: boolean) => {
     storyEditorDispatch?.({
       type: StoryEditorAction.UPDATE_STORY_WIDGET_CONTENT,
       payload: {
         id: selectedStoryWidget.id,
         content: params,
-        stopSaveImage
+        stopSaveImage,
+        syncToLocales
       }
     });
   };
@@ -369,13 +370,6 @@ export const SettingsFactory: React.FC = memo(() => {
         storyHeight: currentSizePreset.height,
         stopSaveImage
       }
-    });
-  };
-
-  const handleKeepRationChange = (isKeeping: boolean) => {
-    storyEditorDispatch?.({
-      type: StoryEditorAction.SET_KEEP_RATIO,
-      payload: isKeeping
     });
   };
 

@@ -6,6 +6,7 @@ import { App, Subscription } from '@features';
 import { productsSlice } from '@features/products/productsSlice';
 import { DateTime } from 'luxon';
 import { useSelector } from 'react-redux';
+import { AppPlan } from '@features/user/types';
 import { FreshActionOutput, FreshButton } from '@components/_fresh';
 import { useGetUserSubscription } from '@hooks';
 import { IconInfoWarning } from '@components';
@@ -33,7 +34,10 @@ export const AppOrderCard: React.FC<AppOrderCardProps> = ({ app, subscription })
     const amount = subscription.plan?.amount ? +subscription.plan.amount : 0;
     const currency = subscription.plan?.currency;
     const totalAmount = amount / 100;
-    const interval = subscription.plan?.interval === 'month' ? t('plans.month') : t('plans.year');
+    const interval =
+      subscription.plan?.interval === 'month' || subscription.plan?.name === AppPlan.FREE
+        ? t('plans.month')
+        : t('plans.year');
 
     if (currency === 'eur') return `${totalAmount} € / ${interval}`;
     if (currency === 'usd') return `$${totalAmount} / ${interval}`;
@@ -42,6 +46,14 @@ export const AppOrderCard: React.FC<AppOrderCardProps> = ({ app, subscription })
   }, [subscription]);
 
   const [isModalOpen, setIsModalOpen] = useState(false);
+
+  const intervalText = useMemo(() => {
+    if (!subscription || subscription?.plan?.name === AppPlan.FREE) return '';
+
+    return subscription?.plan?.interval === 'month'
+      ? t('dashboard.billing.billedMonthly')
+      : t('dashboard.billing.billedAnnually');
+  }, [subscription, t]);
 
   const getSubscriptionStatus = () => {
     if (userSubcription.isTrialing) {
@@ -94,88 +106,86 @@ export const AppOrderCard: React.FC<AppOrderCardProps> = ({ app, subscription })
           }}
           actionText={t('dashboard.billing.change')}
           className={b('actionContainer').toString()}
-          description={
-            subscription?.plan?.interval === 'month'
-              ? t('dashboard.billing.billedMonthly')
-              : t('dashboard.billing.billedAnnually')
-          }
+          description={intervalText}
           theme="transparent"
           value={`${subscription?.plan?.name ?? app.plan} (${price})`}
         />
 
-        <div className={b('info')}>
-          {!userSubcription.isTrialing && (
-            <p className={b('infoItem')}>
-              {t('dashboard.billing.nextPaymentIs')}{' '}
-              <span className={b('infoItemValue')}>
-                {DateTime.fromSeconds(subscription.billingCycleAnchor).toLocaleString({
-                  month: 'long',
-                  day: 'numeric',
-                  year: 'numeric'
-                })}
-              </span>
-            </p>
-          )}
+        {subscription?.plan?.name !== AppPlan.FREE && (
+          <div className={b('info')}>
+            {!userSubcription.isTrialing && (
+              <p className={b('infoItem')}>
+                {t('dashboard.billing.nextPaymentIs')}{' '}
+                <span className={b('infoItemValue')}>
+                  {DateTime.fromSeconds(subscription.billingCycleAnchor).toLocaleString({
+                    month: 'long',
+                    day: 'numeric',
+                    year: 'numeric'
+                  })}
+                </span>
+              </p>
+            )}
 
-          {subscription.defaultPaymentMethod && (
-            <p className={b('infoItem')}>
-              {t('dashboard.billing.paymentMethod')}{' '}
-              <span className={b('infoItemValue')}>
-                {subscription.defaultPaymentMethod?.type === 'card'
-                  ? t('dashboard.billing.creditCard')
-                  : subscription.defaultPaymentMethod?.type}
-              </span>
-              <a
-                className={b('infoItemLink')}
-                href={`${process.env.REACT_APP_STRIPE_BILLING_LINK}?prefilled_email=${userEmail}`}
-                rel="noreferrer"
-                target="_blank"
-              >
-                {t('dashboard.billing.change')}
-              </a>
-            </p>
-          )}
-
-          <p className={b('infoItem')}>
-            {t('dashboard.billing.statusSubscription')}{' '}
-            <span className={b('infoItemValue')}>{getSubscriptionStatus()}</span>
-            {(subscription.status === 'active' ||
-              subscription.status === 'paused' ||
-              (subscription.status === 'trialing' && !userSubcription.isTrialing)) && (
+            {subscription.defaultPaymentMethod && (
+              <p className={b('infoItem')}>
+                {t('dashboard.billing.paymentMethod')}{' '}
+                <span className={b('infoItemValue')}>
+                  {subscription.defaultPaymentMethod?.type === 'card'
+                    ? t('dashboard.billing.creditCard')
+                    : subscription.defaultPaymentMethod?.type}
+                </span>
                 <a
                   className={b('infoItemLink')}
-                  onClick={() => {
-                    setIsModalOpen(true);
-                  }}
+                  href={`${process.env.REACT_APP_STRIPE_BILLING_LINK}?prefilled_email=${userEmail}`}
+                  rel="noreferrer"
+                  target="_blank"
                 >
                   {t('dashboard.billing.change')}
                 </a>
-              )}
-          </p>
-
-          {userSubcription.isUnpaid && (
-            <div className={b('infoItemContainer')}>
-              <IconInfoWarning className={b('icon').toString()} />
-              <p className={b('infoItem')}>
-                {t('dashboard.billing.additional')}{' '}
-                <span className={b('infoItemValue')}>{t('dashboard.billing.billingIssue')}</span>
               </p>
-            </div>
-          )}
+            )}
 
-          {userSubcription.isTrialing && subscription.trialEnd && (
             <p className={b('infoItem')}>
-              {t('dashboard.billing.trialEndDay')}{' '}
-              <span className={b('infoItemValue')}>
-                {DateTime.fromSeconds(subscription.trialEnd).toLocaleString({
-                  month: 'long',
-                  day: 'numeric',
-                  year: 'numeric'
-                })}
-              </span>
+              {t('dashboard.billing.statusSubscription')}{' '}
+              <span className={b('infoItemValue')}>{getSubscriptionStatus()}</span>
+              {(subscription.status === 'active' ||
+                subscription.status === 'paused' ||
+                (subscription.status === 'trialing' && !userSubcription.isTrialing)) && (
+                  <a
+                    className={b('infoItemLink')}
+                    onClick={() => {
+                      setIsModalOpen(true);
+                    }}
+                  >
+                    {t('dashboard.billing.change')}
+                  </a>
+                )}
             </p>
-          )}
-        </div>
+
+            {userSubcription.isUnpaid && (
+              <div className={b('infoItemContainer')}>
+                <IconInfoWarning className={b('icon').toString()} />
+                <p className={b('infoItem')}>
+                  {t('dashboard.billing.additional')}{' '}
+                  <span className={b('infoItemValue')}>{t('dashboard.billing.billingIssue')}</span>
+                </p>
+              </div>
+            )}
+
+            {userSubcription.isTrialing && subscription.trialEnd && (
+              <p className={b('infoItem')}>
+                {t('dashboard.billing.trialEndDay')}{' '}
+                <span className={b('infoItemValue')}>
+                  {DateTime.fromSeconds(subscription.trialEnd).toLocaleString({
+                    month: 'long',
+                    day: 'numeric',
+                    year: 'numeric'
+                  })}
+                </span>
+              </p>
+            )}
+          </div>
+        )}
 
         <div className={b('buttonContainer')}>
           {(userSubcription.isTrialing || userSubcription.isUnpaid) && (

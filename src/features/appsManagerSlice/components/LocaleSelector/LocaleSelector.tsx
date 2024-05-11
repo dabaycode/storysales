@@ -6,6 +6,7 @@ import { RootState, useAppDispatch } from '@store';
 import { useParams, Link } from 'react-router-dom';
 import { appsManagerSlice } from '@features';
 import { useTranslation } from 'react-i18next';
+import { StoryEditorAction, useStoryEditorDispatch } from '@modules';
 import { Drop } from '@custom';
 import { Icon, IconExtLink, IconCheckDown } from '@components';
 
@@ -20,10 +21,16 @@ export const LocaleSelector: React.FC<Props> = memo(({ theme = 'dark', isRight }
   const dispatch = useAppDispatch();
   const { appId } = useParams<{ groupId: string; appId: string }>();
   const app = useSelector((store: RootState) => store.appManager);
+  const storyEditorDispatch = useStoryEditorDispatch();
 
   const { t } = useTranslation();
 
   const handleChange = (shortName: string) => {
+    storyEditorDispatch?.({
+      type: StoryEditorAction.SET_SELECTED_WIDGETS_IDS,
+      payload: []
+    });
+
     dispatch(appsManagerSlice.actions.setCurrentLocale(shortName));
   };
 

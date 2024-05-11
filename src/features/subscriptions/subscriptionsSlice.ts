@@ -2,6 +2,7 @@ import { createAsyncThunk, createSlice, PayloadAction } from '@reduxjs/toolkit';
 import { API } from '@services';
 import { appsManagerSlice } from '@features/appsManagerSlice';
 import { RootState } from '@store';
+import { AppPlan } from '@features/user/types';
 import { Subscription, SubscriptionsState } from './types';
 
 const initialState: SubscriptionsState = {
@@ -9,6 +10,34 @@ const initialState: SubscriptionsState = {
   currentSubscription: null,
   status: 'idle',
   currentSubscriptionStatus: 'idle'
+};
+
+export const DEFAULT_APP_PLAN: Subscription = {
+  id: '',
+  trialEnd: undefined,
+  status: 'active',
+  subscriptionItemId: undefined,
+  cancelAtPeriodEnd: false,
+  canceledAt: 0,
+  appId: '',
+  appTitle: '',
+  billingCycleAnchor: 0,
+  currency: 'usd',
+  currentPeriodEnd: 0,
+  currentPeriodStart: 0,
+  defaultPaymentMethod: {
+    type: '',
+    brand: undefined,
+    last4: undefined
+  },
+  plan: {
+    id: '',
+    amount: 0,
+    interval: 'year',
+    currency: 'usd',
+    name: AppPlan.FREE,
+    description: 'Perfect for small teams or for using stories widget for site or mobile apps'
+  }
 };
 
 export const subscriptionsSlice = createSlice({
@@ -79,10 +108,68 @@ export const fetchInitSubscriptions = createAsyncThunk(
   }
 );
 
+export const fetchCreateSubscription = createAsyncThunk(
+  'subscriptions/fetchCreateSubscription',
+  async (params: { appId: string; priceId: string }, { dispatch }) => {
+    const { data } = await API.subscription.createSubscription({
+      appId: params.appId,
+      priceId: params.priceId
+    });
+
+    dispatch(
+      subscriptionsSlice.actions.setCurrentSubscription({
+        id: data.data.id,
+        currency: data.data.currency,
+        currentPeriodEnd: data.data.current_period_end,
+        currentPeriodStart: data.data.current_period_start,
+        status: data.data.status,
+        cancelAtPeriodEnd: data.data.cancel_at_period_end,
+        canceledAt: data.data.canceled_at,
+        billingCycleAnchor: data.data.billing_cycle_anchor,
+        appTitle: data.data.metadata.app_title,
+        appId: data.data.metadata.app_id,
+        plan: {
+          id: data.data.items.data[0].plan.id,
+          amount: data.data.items.data[0].plan.amount,
+          interval: data.data.items.data[0].plan.interval,
+          currency: data.data.items.data[0].plan.currency
+        }
+      })
+    );
+  }
+);
+
+export const fetchSetFreeSubscription = createAsyncThunk(
+  'subscriptions/fetchSetFreeSubscription',
+  async (params: { appId: string }, { dispatch, getState }) => {
+    const { data } = await API.subscription.setFreeSubscription({
+      appId: params.appId
+    });
+
+    const state = getState() as RootState;
+
+    if (data.data && !data.error) {
+      const currentApp = state.appManager.current;
+
+      if (currentApp) {
+        dispatch(
+          appsManagerSlice.actions.updateApp({
+            ...currentApp,
+            plan: AppPlan.FREE,
+            subscriptionId: ''
+          })
+        );
+      }
+
+      dispatch(subscriptionsSlice.actions.updateCurrentSubscription(DEFAULT_APP_PLAN));
+    }
+  }
+);
+
 export const fetchUpdateSubscriptionItem = createAsyncThunk(
   'subscriptions/fetchUpdateSubscriptionItem',
   async (
-    params: { subscriptionId: string; priceId: string; subscriptionItemId: string },
+    params: { appId: string; subscriptionId: string; priceId: string; subscriptionItemId: string },
     { dispatch, getState }
   ) => {
     const { data } = await API.subscription.updateSubscriptionItem({
@@ -95,7 +182,7 @@ export const fetchUpdateSubscriptionItem = createAsyncThunk(
 
     const currentApp = state.appManager.current;
 
-    if (currentApp) {
+    if (currentApp && currentApp.id === params.appId) {
       dispatch(
         appsManagerSlice.actions.updateApp({
           ...currentApp,

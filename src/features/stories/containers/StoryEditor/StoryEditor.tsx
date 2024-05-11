@@ -132,7 +132,7 @@ export const StoryEditor: React.FC<StoryEditorProps> = ({
     feature: AppFeatures.INTERACTIVE_WIDGETS
   });
 
-  const subsription = useGetUserSubscription();
+  const subscription = useGetUserSubscription();
 
   const storyEditorState = useStoryEditor();
   const story = storyEditorState?.story ?? storyPreview;
@@ -190,6 +190,7 @@ export const StoryEditor: React.FC<StoryEditorProps> = ({
         if (prevWidget && !_.isEqual(widget, prevWidget)) {
           let updatedWidget = { ...widget };
           let stopSaveImage = false;
+          let syncToLocales = false;
 
           if (realWidth && realHeight) {
             updatedWidget = {
@@ -212,10 +213,18 @@ export const StoryEditor: React.FC<StoryEditorProps> = ({
             delete updatedWidget.stopSaveImage;
           }
 
+          // @ts-ignore
+          if (updatedWidget.syncToLocales) {
+            syncToLocales = true;
+            // @ts-ignore
+            delete updatedWidget.syncToLocales;
+          }
+
           dispatch(
             currentStoriesSlice.actions.updateStoryWidget({
               widgetId: widget.id,
               widget: updatedWidget,
+              syncToLocales,
               needToSaveImage:
                 WidgetsToImage.includes(widget.content.type) &&
                 checkWidgetChanged(prevWidget, widget, presetWidth, presetHeight) &&
@@ -302,7 +311,7 @@ export const StoryEditor: React.FC<StoryEditorProps> = ({
           {(groupType === GroupsType.GROUP || groupType === GroupsType.ONBOARDING) &&
             !isInteractiveWidgetsAvailable &&
             interactiveWidgetIds.length > 0 &&
-            subsription.plan !== AppPlan.FREE ? (
+            subscription.plan !== AppPlan.FREE ? (
             <StoryLimitedWidgets
               appId={appId}
               borderRadius={hiddenBorderRadius}
@@ -380,7 +389,7 @@ export const StoryEditor: React.FC<StoryEditorProps> = ({
           (groupType === GroupsType.GROUP || groupType === GroupsType.ONBOARDING) &&
           !isInteractiveWidgetsAvailable &&
           interactiveWidgetIds.length > 0 &&
-          subsription.plan !== AppPlan.FREE
+          subscription.plan !== AppPlan.FREE
         ) &&
         !isLayerMoving &&
         !isReadOnly &&

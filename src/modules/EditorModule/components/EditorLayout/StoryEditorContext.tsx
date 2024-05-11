@@ -170,7 +170,8 @@ const storyEditorReducer = (state: StoryEditorStateType, action: StoryActionType
                     ...action.payload.content
                   }
                 },
-                stopSaveImage: action.payload.stopSaveImage
+                stopSaveImage: action.payload.stopSaveImage,
+                syncToLocales: action.payload.syncToLocales
               };
             }
 

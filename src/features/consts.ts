@@ -1,3 +1,4 @@
+import { WidgetsTypes } from '@storysdk/react';
 import { SizePresets } from './groups';
 
 export const KB_IN_MB = 1024;
@@ -58,5 +59,58 @@ export const SIZE_PRESETS: SizePresets = {
     title: SizePresetKeys.IphoneSmall,
     width: STORY_WIDTH,
     height: STORY_HEIGHT
+  }
+};
+
+export const SYNC_TO_LOCALES_TEXT_WIDGETS_LIMITS = {
+  [WidgetsTypes.TEXT]: {
+    text: true
+  },
+  [WidgetsTypes.SWIPE_UP]: {
+    text: true
+  },
+  [WidgetsTypes.CLICK_ME]: {
+    text: true
+  },
+  [WidgetsTypes.CHOOSE_ANSWER]: {
+    text: true,
+    answers: {
+      title: true
+    }
+  },
+  [WidgetsTypes.QUESTION]: {
+    question: true,
+    confirm: true,
+    decline: true
+  },
+  [WidgetsTypes.TIMER]: {
+    text: true
+  },
+  [WidgetsTypes.TALK_ABOUT]: {
+    text: true
+  },
+  [WidgetsTypes.SLIDER]: {
+    text: true
+  },
+  [WidgetsTypes.QUIZ_MULTIPLE_ANSWERS]: {
+    title: true,
+    answers: {
+      title: true
+    }
+  },
+  [WidgetsTypes.QUIZ_ONE_ANSWER]: {
+    title: true
+  },
+  [WidgetsTypes.QUIZ_OPEN_ANSWER]: {
+    title: true
+  },
+  [WidgetsTypes.QUIZ_MULTIPLE_ANSWER_WITH_IMAGE]: {
+    title: true,
+    answers: {
+      title: true
+    }
+  },
+  [WidgetsTypes.QUIZ_RATE]: {
+    title: true
   }
 };

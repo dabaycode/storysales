@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { useAppDispatch } from '@store';
 import { useCallback } from 'react';
 import { useGetUserSubscription } from '@hooks';
-import { AccesibleFeaturesByPlan, AppFeatures } from '../consts';
+import { AccesibleFeaturesByPlan, AppFeatures, AppLimits, LimitsByPlan } from '../consts';
 import { AppPlan } from '../types';
 
 export const useGetActionByAccess = () => {
@@ -24,7 +24,33 @@ export const useGetActionByAccess = () => {
 
   return useCallback(
     (feature: AppFeatures, action: (params?: any) => void) => {
-      if (AccesibleFeaturesByPlan[plan as AppPlan][feature]) {
+      let isAccessible = false;
+
+      if (
+        AccesibleFeaturesByPlan[plan as AppPlan][feature] &&
+        (feature === AppFeatures.CREATE_STORIES || feature === AppFeatures.CREATE_ONBOARDING) &&
+        (LimitsByPlan[plan as AppPlan][AppLimits.STORIES_COUNT] === 0 ||
+          LimitsByPlan[plan as AppPlan][AppLimits.STORIES_COUNT] > userSubcription.storiesCount)
+      ) {
+        isAccessible = true;
+      } else if (
+        AccesibleFeaturesByPlan[plan as AppPlan][feature] &&
+        feature === AppFeatures.COLLABORATORS &&
+        (LimitsByPlan[plan as AppPlan][AppLimits.COLLABORATORS_COUNT] === 0 ||
+          LimitsByPlan[plan as AppPlan][AppLimits.COLLABORATORS_COUNT] >
+          userSubcription.collaboratorsCount)
+      ) {
+        isAccessible = true;
+      } else if (
+        feature !== AppFeatures.CREATE_STORIES &&
+        feature !== AppFeatures.CREATE_ONBOARDING &&
+        feature !== AppFeatures.COLLABORATORS &&
+        AccesibleFeaturesByPlan[plan as AppPlan][feature]
+      ) {
+        isAccessible = true;
+      }
+
+      if (isAccessible) {
         action();
       } else if (userSubcription.isTrialing && userSubcription.trialLeft <= 0) {
         dispatch(

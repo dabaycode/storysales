@@ -2,6 +2,7 @@ import { createAsyncThunk, createSlice, PayloadAction } from '@reduxjs/toolkit';
 import { API } from '@services';
 import { informSlice, MessageTypes } from '@features/inform';
 import { RootState } from '@store';
+import { appsManagerSlice } from '@features/appsManagerSlice';
 import i18n from '../../i18n/i18n';
 import { CollabaratorRole, CollabaratorStatus } from './types';
 
@@ -87,6 +88,7 @@ export const fetchCreateCollaborator = createAsyncThunk(
     { dispatch, getState }
   ) => {
     const state = getState() as RootState;
+    const collaboratorsCount = state.appManager.current?.collaboratorsCount ?? 0;
 
     const isExist = state.collaborators.list.find(
       (collaborator: Collabarator) => collaborator.email === params.email
@@ -118,6 +120,8 @@ export const fetchCreateCollaborator = createAsyncThunk(
           updatedAt: ''
         })
       );
+
+      dispatch(appsManagerSlice.actions.updateCollaboratorsCount(collaboratorsCount + 1));
 
       dispatch(
         informSlice.actions.addMessage({
@@ -175,11 +179,18 @@ export const fetchUpdateCollaborator = createAsyncThunk(
 
 export const fetchRemoveCollaborator = createAsyncThunk(
   'collaborators/fetchRemoveCollaborator',
-  async (params: { appId: string; collaboratorId: string }, { dispatch }) => {
+  async (params: { appId: string; collaboratorId: string }, { dispatch, getState }) => {
     const { data } = await API.collabolators.remove(params);
+    const state = getState() as RootState;
+
+    const collaboratorsCount = state.appManager.current?.collaboratorsCount ?? 0;
 
     if (data.data && !data.error) {
       dispatch(collaboratorsSlice.actions.remove(params.collaboratorId));
+
+      if (collaboratorsCount > 0) {
+        dispatch(appsManagerSlice.actions.updateCollaboratorsCount(collaboratorsCount - 1));
+      }
 
       dispatch(
         informSlice.actions.addMessage({

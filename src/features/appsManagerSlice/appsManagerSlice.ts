@@ -117,6 +117,16 @@ export const appsManagerSlice = createSlice({
 
       state.savingStatus = 'saved';
     },
+    updateStoriesCount: (state, action: PayloadAction<number>) => {
+      if (state.current) {
+        state.current.storiesCount = action.payload;
+      }
+    },
+    updateCollaboratorsCount: (state, action: PayloadAction<number>) => {
+      if (state.current) {
+        state.current.collaboratorsCount = action.payload;
+      }
+    },
     updateSubscriptionStatus: (state, action: PayloadAction<UserSubscriptionStatus>) => {
       if (state.current) {
         state.current.subscriptionStatus = action.payload;
@@ -167,7 +177,9 @@ export const fetchCreateApp = createAsyncThunk(
           trialEnd: appData.data.subscription_trial_finish,
           subscriptionStart: appData.data.subscription_start,
           subscriptionEnd: appData.data.subscription_finish,
-          isStartTrial: appData.data.price_id === process.env.REACT_APP_STRIPE_DEFAULT_PRICE_ID
+          isStartTrial: appData.data.price_id === process.env.REACT_APP_STRIPE_DEFAULT_PRICE_ID,
+          storiesCount: 0,
+          collaboratorsCount: 0
         };
 
         dispatch(appsManagerSlice.actions.createApp(payload));
@@ -303,7 +315,9 @@ export const fetchGetApp = createAsyncThunk(
           trialEnd: data.data.subscription_trial_finish,
           subscriptionStart: data.data.subscription_start,
           subscriptionEnd: data.data.subscription_finish,
-          isStartTrial: data.data.price_id === process.env.REACT_APP_STRIPE_DEFAULT_PRICE_ID
+          isStartTrial: data.data.price_id === process.env.REACT_APP_STRIPE_DEFAULT_PRICE_ID,
+          storiesCount: data.data.stories_count,
+          collaboratorsCount: data.data.collaborators_count
         })
       );
     }
@@ -320,6 +334,7 @@ export const fetchGetApps = createAsyncThunk(
       const apps: AppBase[] = data.data.map((app: any) => ({
         id: app.id,
         title: app.title,
+        storiesCount: app.stories_count,
         ownerId: app.user_id
       }));
 
@@ -332,6 +347,29 @@ export const fetchGetApps = createAsyncThunk(
     return '';
   }
 );
+
+// export const fetchGetAppsWithStoriresCount = createAsyncThunk(
+//   'appsManager/fetchGetApps',
+//   async (params, { dispatch, getState }) => {
+//     dispatch(appsManagerSlice.actions.setStatus('pending'));
+//     const { data } = await API.apps.getAppsWithStoriesCount();
+
+//     if (data.data && !data.error) {
+//       const apps: AppBase[] = data.data.map((app: any) => ({
+//         id: app.app_id,
+//         title: app.title,
+//         storiesCount: app.stories_count
+//       }));
+
+//       dispatch(appsManagerSlice.actions.initApps(apps));
+
+//       if (apps.length) {
+//         return apps[0].id;
+//       }
+//     }
+//     return '';
+//   }
+// );
 
 export const fetchRemoveApp = createAsyncThunk(
   'appsManager/fetchRemoveApp',

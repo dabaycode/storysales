@@ -41,14 +41,14 @@ export const FreshModal: React.FC<FreshModalProps> = (props) => {
         isOpen &&
         !isProhibitedOutsideClick &&
         modalRef.current &&
-        !modalRef.current.contains(target) &&
+        !modalRef.current?.contains(target) &&
         target.id !== 'downloadLink' &&
         onClose
       ) {
         onClose();
       }
     },
-    [onClose]
+    [onClose, isOpen, isProhibitedOutsideClick]
   );
 
   useEffect(() => {
@@ -57,7 +57,7 @@ export const FreshModal: React.FC<FreshModalProps> = (props) => {
     return () => {
       document.removeEventListener('click', handleOutsideClick);
     };
-  });
+  }, []);
 
   return (
     <div className={b({ isOpen })}>

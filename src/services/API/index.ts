@@ -1,7 +1,14 @@
 import axios from 'axios';
 import { nanoid } from 'nanoid';
-import { GroupsType, LayerData, Story, Templates } from '@features';
+import {
+  GroupsType,
+  LayerData,
+  SYNC_TO_LOCALES_TEXT_WIDGETS_LIMITS,
+  Story,
+  Templates
+} from '@features';
 import { DateTime } from 'luxon';
+import { WidgetObjectType } from '@storysdk/react';
 import { Auth } from '@utils';
 
 export const API = {
@@ -101,6 +108,12 @@ export const API = {
       return axios({
         method: 'get',
         url: '/apps'
+      });
+    },
+    getAppsWithStoriesCount() {
+      return axios({
+        method: 'get',
+        url: '/apps/stories_count'
       });
     },
     get(params: { appId: string }) {
@@ -421,7 +434,11 @@ export const API = {
     }
   },
   stories: {
-    create(params: { appId: string; groupId: string; story?: Story }, locales: string[]) {
+    create(
+      params: { appId: string; groupId: string; story?: Story },
+      locales: string[],
+      defaultLocale: string
+    ) {
       const data = {
         position: params.story?.position ?? 1,
         story_data: {},
@@ -462,7 +479,8 @@ export const API = {
           is_hidden: false,
           start_time: DateTime.now().toISO(),
           background,
-          widgets
+          widgets,
+          is_sync_design_active: locale !== defaultLocale
         };
       });
 
@@ -503,10 +521,11 @@ export const API = {
       appId: string;
       groupId: string;
       story: Story;
-      currentLocale?: string;
-      locales?: string[];
+      currentLocale: string;
+      syncToLocales?: boolean;
+      locales: string[];
     }) {
-      const { appId, groupId, story, currentLocale, locales } = params;
+      const { appId, groupId, story, currentLocale, locales, syncToLocales } = params;
 
       const data = {
         background: 'null',
@@ -519,29 +538,84 @@ export const API = {
       data.story_data = { ...story.storyData };
       data.layer_data = { ...story.layerData };
 
-      if (currentLocale) {
-        if (story.type === 'new' && locales) {
-          locales.forEach((locale: string) => {
-            data.story_data[locale] = {
-              ...story.storyData[locale],
-              widgets: story.widgets.map((widget: any) => ({
-                ...widget,
-                id: `W${nanoid()}`
-              })),
-              background: story.background
-            };
-          });
-        }
+      const widgetsIds = story.widgets.reduce(
+        (acc: { [id: string]: number }, widget: WidgetObjectType) => {
+          acc[widget.id] = (acc[widget.id] || 0) + 1;
+          return acc;
+        },
+        {}
+      );
 
-        data.story_data[currentLocale] = {
-          ...story.storyData[currentLocale],
-          widgets: story.widgets.map((widget: any) => ({
-            ...widget,
-            id: `W${nanoid()}`
-          })),
-          background: story.background
-        };
-      }
+      // Story design sync
+
+      locales.forEach((locale: string) => {
+        if (
+          locale === currentLocale ||
+          story.type === 'new' ||
+          syncToLocales ||
+          data.story_data[locale].is_sync_design_active
+        ) {
+          data.story_data[locale] = {
+            ...story.storyData[locale],
+            widgets: story.widgets.map((widget: WidgetObjectType) => {
+              let newWidget = { ...widget } as WidgetObjectType;
+
+              const textSyncLimits =
+                SYNC_TO_LOCALES_TEXT_WIDGETS_LIMITS[
+                newWidget.content.type as keyof typeof SYNC_TO_LOCALES_TEXT_WIDGETS_LIMITS
+                ];
+
+              if (textSyncLimits) {
+                const localeWidget = story.storyData[locale].widgets.find(
+                  (w: WidgetObjectType) => w.id === widget.id
+                );
+
+                if (localeWidget) {
+                  for (const key in textSyncLimits) {
+                    if (Object.prototype.hasOwnProperty.call(textSyncLimits, key)) {
+                      if (
+                        textSyncLimits[key as keyof typeof textSyncLimits] &&
+                        ((typeof textSyncLimits[key as keyof typeof textSyncLimits] !== 'object' &&
+                          widget.content.params[key as keyof typeof widget.content.params] !==
+                          localeWidget.content.params[
+                          key as keyof typeof localeWidget.content.params
+                          ]) ||
+                          typeof textSyncLimits[key as keyof typeof textSyncLimits] === 'object') &&
+                        locale !== currentLocale
+                      ) {
+                        newWidget = {
+                          ...newWidget,
+                          // @ts-ignore
+                          content: {
+                            ...newWidget.content,
+                            params: {
+                              ...newWidget.content.params,
+                              [key as keyof typeof newWidget.content.params]: localeWidget.content
+                                .params[key as keyof typeof localeWidget.content.params]
+                            }
+                          }
+                        };
+                      }
+                    }
+                  }
+                }
+              }
+
+              if (widgetsIds[newWidget.id] === 1) {
+                return newWidget;
+              }
+
+              return {
+                ...newWidget,
+                id: `W${nanoid()}`
+              };
+            }),
+            background: story.background
+          };
+        }
+      });
+
+      // Story design sync end
 
       return axios({
         method: 'put',
@@ -656,6 +730,15 @@ export const API = {
         url: '/stripe/subscriptions'
       });
     },
+    setFreeSubscription(params: { appId: string }) {
+      return axios({
+        method: 'post',
+        url: '/stripe/set_free_subscription',
+        data: {
+          app_id: params.appId
+        }
+      });
+    },
     prices(params: { productId: string }) {
       return axios({
         method: 'get',
@@ -671,7 +754,7 @@ export const API = {
     createSubscription(params: { appId: string; priceId: string }) {
       return axios({
         method: 'post',
-        url: '/stripe/subscription',
+        url: '/stripe/subscriptions',
         data: {
           app_id: params.appId,
           price_id: params.priceId

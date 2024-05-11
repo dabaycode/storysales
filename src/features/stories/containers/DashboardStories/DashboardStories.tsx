@@ -6,7 +6,7 @@ import { Link, useHistory, useParams } from 'react-router-dom';
 import { RootState, useAppDispatch } from '@store';
 import { DateTime } from 'luxon';
 import Skeleton from 'react-loading-skeleton';
-import { ScheduleTimeType, Story, StoryStatus } from '@features/stories/types';
+import { ScheduleTimeType, Story, StoryLayer, StoryStatus } from '@features/stories/types';
 import { useTranslation } from 'react-i18next';
 import {
   useGetCurrentGroup,
@@ -84,7 +84,7 @@ export const DashboardStories: React.FC<PropsType> = ({ isLoading, type }) => {
 
   const onActionClick = useGetActionByAccess();
   const onActionClickCollaborator = useGetActionByCollaboratorRole();
-  const subsription = useGetUserSubscription();
+  const subscription = useGetUserSubscription();
 
   const isInteractiveWidgetsAvailable = useGetAccessByFeature({
     feature: AppFeatures.INTERACTIVE_WIDGETS
@@ -99,16 +99,16 @@ export const DashboardStories: React.FC<PropsType> = ({ isLoading, type }) => {
       (storiesStatus === 'loaded' || !groupId) &&
       !isFirstStoriesLoad &&
       !storiesArr.length &&
-      subsription.plan !== AppPlan.INDIE &&
-      subsription.plan !== AppPlan.FREE &&
+      subscription.plan !== AppPlan.INDIE &&
+      subscription.plan !== AppPlan.FREE &&
       onboardings.length
     ) {
       dispatch(storiesSlice.actions.setIsFirstLoad(true));
       history.push(`/dashboard/${appId}/onboarding`);
     }
-  }, [storiesStatus, subsription.plan, groupId]);
+  }, [storiesStatus, subscription.plan, groupId]);
 
-  Object.values(stories).forEach((story) => {
+  Object.values(stories).forEach((story: StoryLayer) => {
     if (story.position > lastLayersGroupPosition) {
       lastLayersGroupPosition = story.position;
     }
@@ -291,7 +291,7 @@ export const DashboardStories: React.FC<PropsType> = ({ isLoading, type }) => {
                   <div className={b('overlay')}>
                     {!isInteractiveWidgetsAvailable &&
                       interactiveWidgetIds.length > 0 &&
-                      subsription.plan !== AppPlan.FREE ? (
+                      subscription.plan !== AppPlan.FREE ? (
                       <StoryLimitedWidgets
                         appId={appId}
                         groupId={groupId}

@@ -3,8 +3,14 @@ import block from 'bem-cn';
 import { useTranslation } from 'react-i18next';
 import { useSelector } from 'react-redux';
 import { RootState, useAppDispatch } from '@store';
-import { fetchInitSubscription, fetchInitSubscriptions, subscriptionsSlice } from '@features';
+import {
+  DEFAULT_APP_PLAN,
+  fetchInitSubscription,
+  fetchInitSubscriptions,
+  subscriptionsSlice
+} from '@features';
 import Skeleton from 'react-loading-skeleton';
+import { AppPlan } from '@features/user/types';
 import { AppOrderCard } from './components';
 import './OrderSummaryTab.scss';
 import { SubscriptionCancelledCard } from './components/SubscriptionCancelledCard';
@@ -33,7 +39,12 @@ export const OrderSummaryTab: React.FC<OrderSummaryTabProps> = () => {
     if (!currentApp) return;
 
     if (!currentApp.subscriptionId) {
-      dispatch(subscriptionsSlice.actions.setCurrentSubscription(null));
+      if (currentApp.plan === AppPlan.FREE) {
+        dispatch(subscriptionsSlice.actions.setCurrentSubscription(DEFAULT_APP_PLAN));
+      } else {
+        dispatch(subscriptionsSlice.actions.setCurrentSubscription(null));
+      }
+
       dispatch(subscriptionsSlice.actions.setCurrentSubscriptionStatus('loaded'));
       return;
     }

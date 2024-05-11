@@ -63,7 +63,9 @@ const AddStory: React.FC<AddStoryProps> = ({ isEditorMode, type }) => {
       dispatch(
         fetchCreateTemplateStory({
           templateId,
-          story: getInitStoryParams(lastLayersGroupPosition + 1),
+          story: getInitStoryParams({
+            position: lastLayersGroupPosition + 1
+          }),
           isEditor: isEditorMode
         })
       );
@@ -72,7 +74,9 @@ const AddStory: React.FC<AddStoryProps> = ({ isEditorMode, type }) => {
         fetchCreateStory({
           appId,
           groupId,
-          story: getInitStoryParams(lastLayersGroupPosition + 1),
+          story: getInitStoryParams({
+            position: lastLayersGroupPosition + 1
+          }),
           isEditor: isEditorMode
         })
       );
