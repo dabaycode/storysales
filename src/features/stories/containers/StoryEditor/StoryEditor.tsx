@@ -132,7 +132,7 @@ export const StoryEditor: React.FC<StoryEditorProps> = ({
     feature: AppFeatures.INTERACTIVE_WIDGETS
   });
 
-  const subsription = useGetUserSubscription();
+  const subscription = useGetUserSubscription();
 
   const storyEditorState = useStoryEditor();
   const story = storyEditorState?.story ?? storyPreview;
@@ -311,7 +311,7 @@ export const StoryEditor: React.FC<StoryEditorProps> = ({
           {(groupType === GroupsType.GROUP || groupType === GroupsType.ONBOARDING) &&
             !isInteractiveWidgetsAvailable &&
             interactiveWidgetIds.length > 0 &&
-            subsription.plan !== AppPlan.FREE ? (
+            subscription.plan !== AppPlan.FREE ? (
             <StoryLimitedWidgets
               appId={appId}
               borderRadius={hiddenBorderRadius}
@@ -389,7 +389,7 @@ export const StoryEditor: React.FC<StoryEditorProps> = ({
           (groupType === GroupsType.GROUP || groupType === GroupsType.ONBOARDING) &&
           !isInteractiveWidgetsAvailable &&
           interactiveWidgetIds.length > 0 &&
-          subsription.plan !== AppPlan.FREE
+          subscription.plan !== AppPlan.FREE
         ) &&
         !isLayerMoving &&
         !isReadOnly &&

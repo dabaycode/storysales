@@ -5,6 +5,7 @@ import { AppSettings } from './AppState';
 export interface AppBase {
   id: string;
   title: string;
+  storiesCount?: number;
   ownerId: string;
 }
 
@@ -29,6 +30,5 @@ export interface App extends AppBase {
   subscriptionStart?: number;
   subscriptionEnd?: number;
   isStartTrial?: boolean;
-  storiesCount?: number;
   collaboratorsCount?: number;
 }

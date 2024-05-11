@@ -24,6 +24,9 @@ export const productsSlice = createSlice({
     },
     setPlansModalType: (state, action: PayloadAction<ProductsState['plansModalType']>) => {
       state.plansModalType = action.payload;
+    },
+    setDowngradablePlan: (state, action: PayloadAction<ProductsState['downgradablePlan']>) => {
+      state.downgradablePlan = action.payload;
     }
   }
 });

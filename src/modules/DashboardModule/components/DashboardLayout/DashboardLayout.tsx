@@ -3,7 +3,7 @@ import block from 'bem-cn';
 import { useParams } from 'react-router-dom';
 import { useSelector } from 'react-redux';
 import { ConfirmEmailModal } from '@modules/AuthModule/_components';
-import { AddAppPage, PlansModal } from '@modules';
+import { AddAppPage, DowngradeModal, PlansModal } from '@modules';
 import {
   useFetchApps,
   useSelectApp,
@@ -33,6 +33,7 @@ export const DashboardLayout: React.FC<DashboardLayoutProps> = (props) => {
   const userState = useSelector((store: RootState) => store.user);
   const app = useSelector((store: RootState) => store.appManager);
   const plansModalType = useSelector((store: RootState) => store.products.plansModalType);
+  const downgradablePlan = useSelector((store: RootState) => store.products.downgradablePlan);
   const [isShowedNotification, setIsShowedNotification] = useState(false);
   const { t } = useTranslation();
   const dispatch = useAppDispatch();
@@ -105,6 +106,11 @@ export const DashboardLayout: React.FC<DashboardLayoutProps> = (props) => {
         onClose={() => {
           dispatch(productsSlice.actions.setPlansModalType(undefined));
         }}
+      />
+      <DowngradeModal
+        isOpen={!!downgradablePlan}
+        plan={downgradablePlan}
+        onClose={() => dispatch(productsSlice.actions.setDowngradablePlan(undefined))}
       />
     </div>
   );

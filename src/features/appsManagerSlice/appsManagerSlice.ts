@@ -334,6 +334,7 @@ export const fetchGetApps = createAsyncThunk(
       const apps: AppBase[] = data.data.map((app: any) => ({
         id: app.id,
         title: app.title,
+        storiesCount: app.stories_count,
         ownerId: app.user_id
       }));
 
@@ -346,6 +347,29 @@ export const fetchGetApps = createAsyncThunk(
     return '';
   }
 );
+
+// export const fetchGetAppsWithStoriresCount = createAsyncThunk(
+//   'appsManager/fetchGetApps',
+//   async (params, { dispatch, getState }) => {
+//     dispatch(appsManagerSlice.actions.setStatus('pending'));
+//     const { data } = await API.apps.getAppsWithStoriesCount();
+
+//     if (data.data && !data.error) {
+//       const apps: AppBase[] = data.data.map((app: any) => ({
+//         id: app.app_id,
+//         title: app.title,
+//         storiesCount: app.stories_count
+//       }));
+
+//       dispatch(appsManagerSlice.actions.initApps(apps));
+
+//       if (apps.length) {
+//         return apps[0].id;
+//       }
+//     }
+//     return '';
+//   }
+// );
 
 export const fetchRemoveApp = createAsyncThunk(
   'appsManager/fetchRemoveApp',

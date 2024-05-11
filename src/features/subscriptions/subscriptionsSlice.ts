@@ -169,7 +169,7 @@ export const fetchSetFreeSubscription = createAsyncThunk(
 export const fetchUpdateSubscriptionItem = createAsyncThunk(
   'subscriptions/fetchUpdateSubscriptionItem',
   async (
-    params: { subscriptionId: string; priceId: string; subscriptionItemId: string },
+    params: { appId: string; subscriptionId: string; priceId: string; subscriptionItemId: string },
     { dispatch, getState }
   ) => {
     const { data } = await API.subscription.updateSubscriptionItem({
@@ -182,7 +182,7 @@ export const fetchUpdateSubscriptionItem = createAsyncThunk(
 
     const currentApp = state.appManager.current;
 
-    if (currentApp) {
+    if (currentApp && currentApp.id === params.appId) {
       dispatch(
         appsManagerSlice.actions.updateApp({
           ...currentApp,

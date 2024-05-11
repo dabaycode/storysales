@@ -5,7 +5,6 @@ import {
   ProductFeature,
   ProductPrice,
   fetchCancelSubscription,
-  fetchCreateSubscription,
   fetchSetFreeSubscription,
   fetchUpdateSubscriptionItem,
   useFetchProducts
@@ -15,6 +14,7 @@ import { API } from '@services';
 import { RootState, useAppDispatch } from '@store';
 import { AppPlan } from '@features/user/types';
 import { useGetCurrentApp } from '@features/stories/hooks';
+import { productsSlice } from '@features/products/productsSlice';
 import { useGetUserSubscription } from '@hooks';
 import { PlansCard } from './_components/PlansCard';
 import { PlanCancelModal } from './_components/PlanCancelModal';
@@ -120,10 +120,9 @@ export const PlansCards: React.FC<PlansCardsProps> = ({ showMode }) => {
   };
 
   const handleDowngradeClick = (priceId: string, plan?: AppPlan) => {
-    setDowngradablePlan({
-      priceId,
-      plan: plan ?? AppPlan.FREE
-    });
+    const currentDowngradablePlan = plan ?? AppPlan.FREE;
+    dispatch(productsSlice.actions.setPlansModalType(undefined));
+    dispatch(productsSlice.actions.setDowngradablePlan({ priceId, plan: currentDowngradablePlan }));
   };
 
   const handleCancelPlan = async () => {
@@ -162,12 +161,13 @@ export const PlansCards: React.FC<PlansCardsProps> = ({ showMode }) => {
             appId: currentApp.id
           })
         );
-      } else {
+      } else if (currentApp) {
         await dispatch(
           fetchUpdateSubscriptionItem({
             priceId: planData.priceId,
             subscriptionId: userSubcription.subscriptionId,
-            subscriptionItemId: currentSubscription.subscriptionItemId
+            subscriptionItemId: currentSubscription.subscriptionItemId,
+            appId: currentApp.id
           })
         );
       }
@@ -179,12 +179,13 @@ export const PlansCards: React.FC<PlansCardsProps> = ({ showMode }) => {
   const handleUpdateClick = async (priceId: string, plan?: AppPlan) => {
     setPlanUngrading(plan);
 
-    if (currentSubscription?.subscriptionItemId) {
+    if (currentSubscription?.subscriptionItemId && currentApp) {
       await dispatch(
         fetchUpdateSubscriptionItem({
           priceId,
           subscriptionId: userSubcription.subscriptionId,
-          subscriptionItemId: currentSubscription.subscriptionItemId
+          subscriptionItemId: currentSubscription.subscriptionItemId,
+          appId: currentApp.id
         })
       );
     } else {

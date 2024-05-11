@@ -110,6 +110,12 @@ export const API = {
         url: '/apps'
       });
     },
+    getAppsWithStoriesCount() {
+      return axios({
+        method: 'get',
+        url: '/apps/stories_count'
+      });
+    },
     get(params: { appId: string }) {
       return axios({
         method: 'get',

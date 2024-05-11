@@ -1,3 +1,5 @@
+import { AppPlan } from '@features/user/types';
+
 export type ProductPrice = {
   id: string;
   unitAmount: number;
@@ -22,4 +24,8 @@ export interface ProductsState {
   products: Product[];
   plansModalType?: 'create' | 'update';
   status: 'idle' | 'loading' | 'loaded';
+  downgradablePlan?: {
+    plan: AppPlan;
+    priceId: string;
+  };
 }

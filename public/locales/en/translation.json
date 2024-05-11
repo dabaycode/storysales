@@ -201,6 +201,17 @@
             "plans": {
                 "title": "Upgrade your plan",
                 "desc": "Explore all the features of the platform. The price is for one application. With an annual plan you will receive significant savings"
+            },
+            "downgrade": {
+                "title": "🥲 Setup your downgrade",
+                "desc1": "Choose one active project.",
+                "desc2": "The rest of projects and stories in them will be converted to draft.",
+                "desc3": "You won't be able to edit stories and onboardings.",
+                "stories": "stories",
+                "storiesToDraft": "stories to draft",
+                "toDraft": "to Draft",
+                "downgradeNow": "Downgrade now",
+                "downgrading": "Downgrading..."
             }
         },
         "stories": {
