@@ -7,6 +7,7 @@ import { useSelector } from 'react-redux';
 import { RootState, useAppDispatch } from '@store';
 import { useGetCurrentApp } from '@features/stories/hooks';
 import { API } from '@services';
+import SimpleBar from 'simplebar-react';
 import Skeleton from 'react-loading-skeleton';
 import { FreshButton, FreshModal } from '@components/_fresh';
 import { DowngradeAppsItem } from './_components';
@@ -121,7 +122,7 @@ export const DowngradeModal: React.FC<DowngradeModalProps> = ({ isOpen, plan, on
           </div>
           <div className={b('apps')}>
             {apps.length > 0 ? (
-              <>
+              <SimpleBar style={{ maxHeight: 320 }}>
                 {apps.map((app) => (
                   <DowngradeAppsItem
                     app={app}
@@ -131,7 +132,7 @@ export const DowngradeModal: React.FC<DowngradeModalProps> = ({ isOpen, plan, on
                     onSelect={setSelectedApp}
                   />
                 ))}
-              </>
+              </SimpleBar>
             ) : (
               <>
                 {Array.from({ length: 3 }).map((_) => (
