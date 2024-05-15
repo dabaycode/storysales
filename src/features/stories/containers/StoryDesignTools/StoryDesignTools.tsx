@@ -1,4 +1,4 @@
-import React, { useCallback, useMemo } from 'react';
+import React, { useMemo } from 'react';
 import { useParams } from 'react-router-dom';
 import { useSelector } from 'react-redux';
 import {
@@ -34,9 +34,7 @@ import {
   fetchUpdateLayersGroupStatus,
   fetchRemoveStory,
   fetchChangeStoriesLayerVisibility,
-  storiesSlice,
-  fetchUpdateStorySyncDesignActive,
-  fetchSaveStory
+  storiesSlice
 } from '@features/stories/storiesSlice';
 import { nanoid } from 'nanoid';
 import { BackgroundBlob, StoryStatus } from '@features/stories/types';
@@ -253,16 +251,28 @@ export const StoryDesignTools: React.FC = () => {
             })
           );
         } else if (appId && groupId) {
+          const newWidgets = stories[selectedLayersGroupId].layers[layerId].widgets.map(
+            (widget) => ({
+              ...widget,
+              id: `W${nanoid()}`
+            })
+          );
+
           dispatch(
             fetchCreateStory({
               appId,
               groupId,
               story: {
                 ...stories[selectedLayersGroupId].layers[layerId],
-                widgets: stories[selectedLayersGroupId].layers[layerId].widgets.map((widget) => ({
-                  ...widget,
-                  id: `W${nanoid()}`
-                })),
+                widgets: newWidgets,
+                storyData: {
+                  ...stories[selectedLayersGroupId].layers[layerId].storyData,
+                  [app.currentLocale]: {
+                    ...stories[selectedLayersGroupId].layers[layerId].storyData[app.currentLocale],
+                    widgets: newWidgets,
+                    background: stories[selectedLayersGroupId].layers[layerId].background
+                  }
+                },
                 layerData: {
                   ...layerData,
                   isDefaultLayer:
