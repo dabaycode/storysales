@@ -35,7 +35,8 @@ import {
   fetchRemoveStory,
   fetchChangeStoriesLayerVisibility,
   storiesSlice,
-  fetchUpdateStorySyncDesignActive
+  fetchUpdateStorySyncDesignActive,
+  fetchSaveStory
 } from '@features/stories/storiesSlice';
 import { nanoid } from 'nanoid';
 import { BackgroundBlob, StoryStatus } from '@features/stories/types';
@@ -303,15 +304,39 @@ export const StoryDesignTools: React.FC = () => {
 
   const handleChangeLocalesSync = (isSyncDesignActive: boolean) => {
     if (appId && groupId && selectedStoryId && selectedLayersGroupId) {
-      dispatch(
-        fetchUpdateStorySyncDesignActive({
-          appId,
-          groupId,
-          storyId: selectedStoryId,
-          layersGroupId: selectedLayersGroupId,
-          isActive: isSyncDesignActive
-        })
-      );
+      if (storyEditorState?.story && app.current) {
+        if (isSyncDesignActive) {
+          storyEditorDispatch?.({
+            type: StoryEditorAction.UPDATE_STORY,
+            payload: {
+              widgets:
+                storyEditorState.story.storyData[app.current.appLocalization.default].widgets,
+              background:
+                storyEditorState.story.storyData[app.current.appLocalization.default].background,
+              storyData: {
+                ...storyEditorState.story.storyData,
+                [app.currentLocale]: {
+                  ...storyEditorState.story.storyData[app.currentLocale],
+                  is_sync_design_active: isSyncDesignActive
+                }
+              }
+            }
+          });
+        } else {
+          storyEditorDispatch?.({
+            type: StoryEditorAction.UPDATE_STORY,
+            payload: {
+              storyData: {
+                ...storyEditorState.story.storyData,
+                [app.currentLocale]: {
+                  ...storyEditorState.story.storyData[app.currentLocale],
+                  is_sync_design_active: isSyncDesignActive
+                }
+              }
+            }
+          });
+        }
+      }
     }
   };
 

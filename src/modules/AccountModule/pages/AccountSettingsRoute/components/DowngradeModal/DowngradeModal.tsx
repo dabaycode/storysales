@@ -79,16 +79,17 @@ export const DowngradeModal: React.FC<DowngradeModalProps> = ({ isOpen, plan, on
     ) {
       setIsDowngrading(true);
 
-      if (plan.plan === AppPlan.FREE && currentApp) {
+      if (plan.plan === AppPlan.FREE) {
         await dispatch(
           fetchSetFreeSubscription({
-            appId: currentApp.id
+            appId: selectedApp
           })
         );
-      } else if (plan.plan === AppPlan.INDIE && currentApp) {
+      } else if (plan.plan === AppPlan.INDIE) {
         await dispatch(
           fetchSetFreeSubscription({
-            appId: currentApp.id
+            appId: selectedApp,
+            nextUpgrade: true
           })
         );
 

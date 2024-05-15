@@ -141,9 +141,10 @@ export const fetchCreateSubscription = createAsyncThunk(
 
 export const fetchSetFreeSubscription = createAsyncThunk(
   'subscriptions/fetchSetFreeSubscription',
-  async (params: { appId: string }, { dispatch, getState }) => {
+  async (params: { appId: string; nextUpgrade?: boolean }, { dispatch, getState }) => {
     const { data } = await API.subscription.setFreeSubscription({
-      appId: params.appId
+      appId: params.appId,
+      nextUpgrade: params.nextUpgrade
     });
 
     const state = getState() as RootState;
