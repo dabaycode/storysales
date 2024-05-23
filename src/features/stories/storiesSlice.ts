@@ -1702,8 +1702,6 @@ export const fetchSaveWidgetImage = createAsyncThunk(
   ) => {
     const currentStoriesSlice = params.templateId ? templateStoriesSlice : storiesSlice;
 
-    console.log('widget', params.widget);
-
     dispatch(
       currentStoriesSlice.actions.setChangedObjectSavingStatusByLayersGroupId({
         layersGroupId: params.story.layerData.layersGroupId,
@@ -1719,8 +1717,6 @@ export const fetchSaveWidgetImage = createAsyncThunk(
 
     const imageParts = getWidgetImageParts(params.widget.content.type);
 
-    console.log('imageParts', imageParts);
-
     if (imageParts.widget) {
       const widgetLayoutData = getHtmlWidgetLayout(
         params.widget.content.type,
@@ -1728,8 +1724,6 @@ export const fetchSaveWidgetImage = createAsyncThunk(
         params.widget.content.params,
         state.fonts.fonts
       );
-
-      console.log('widgetLayoutData', widgetLayoutData);
 
       if (widgetLayoutData) {
         try {
@@ -1865,11 +1859,7 @@ export const fetchSaveWidgetImage = createAsyncThunk(
       (lang: any) => lang.shortName
     );
 
-    console.log(params);
-
     if (params.appId && params.groupId) {
-      console.log('update');
-
       await API.stories.update({
         ...params,
         appId: params.appId,

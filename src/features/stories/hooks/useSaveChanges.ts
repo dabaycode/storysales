@@ -32,8 +32,6 @@ export const useSaveChanges = ({
     templateId ? GroupsType.TEMPLATE : GroupsType.GROUP
   );
 
-  console.log('changedObjectsDebounced', changedObjectsDebounced);
-
   const getValue = (value: number) => getScalableValue(value, REDUCE_INDEX);
 
   useEffect(() => {
@@ -76,8 +74,6 @@ export const useSaveChanges = ({
     }
 
     dispatch(currentStoriesSlice.actions.setSavingStatus('saving'));
-
-    console.log('notSavedStoryObjects', notSavedStoryObjects);
 
     for (const storyId in notSavedStoryObjects) {
       if (Object.prototype.hasOwnProperty.call(notSavedStoryObjects, storyId)) {
