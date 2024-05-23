@@ -8,3 +8,5 @@ export * from './components/GroupItem';
 export * from './components/CreateGroupModal';
 export * from './components/CreateOnboardingModal';
 export * from './components/CreateOnboardingContainer';
+export * from './components/EditGroupModal';
+export * from './components/EditGroupContainer';

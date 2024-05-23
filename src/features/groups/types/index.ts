@@ -35,6 +35,7 @@ export interface StoriesGroupSettings {
   lastStoryPosition?: number;
   shortDataId?: string;
   sizePreset?: SizePresetKeys;
+  position?: number;
 }
 
 export interface StoriesGroup extends StoriesGroupBase {

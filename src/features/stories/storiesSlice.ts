@@ -1702,6 +1702,8 @@ export const fetchSaveWidgetImage = createAsyncThunk(
   ) => {
     const currentStoriesSlice = params.templateId ? templateStoriesSlice : storiesSlice;
 
+    console.log('widget', params.widget);
+
     dispatch(
       currentStoriesSlice.actions.setChangedObjectSavingStatusByLayersGroupId({
         layersGroupId: params.story.layerData.layersGroupId,
@@ -1717,6 +1719,8 @@ export const fetchSaveWidgetImage = createAsyncThunk(
 
     const imageParts = getWidgetImageParts(params.widget.content.type);
 
+    console.log('imageParts', imageParts);
+
     if (imageParts.widget) {
       const widgetLayoutData = getHtmlWidgetLayout(
         params.widget.content.type,
@@ -1725,30 +1729,30 @@ export const fetchSaveWidgetImage = createAsyncThunk(
         state.fonts.fonts
       );
 
-      if (!widgetLayoutData) {
-        return;
-      }
+      console.log('widgetLayoutData', widgetLayoutData);
 
-      try {
-        const { data } = await API.stories.html2img({ js: '', ...widgetLayoutData });
+      if (widgetLayoutData) {
+        try {
+          const { data } = await API.stories.html2img({ js: '', ...widgetLayoutData });
 
-        if (data && !data.error) {
-          newStory.widgets = newStory.widgets.map((widget) => {
-            if (widget.id === params.widget.id) {
-              return {
-                ...widget,
-                content: {
-                  ...widget.content,
-                  widgetImage: data.data
-                }
-              };
-            }
+          if (data && !data.error) {
+            newStory.widgets = newStory.widgets.map((widget) => {
+              if (widget.id === params.widget.id) {
+                return {
+                  ...widget,
+                  content: {
+                    ...widget.content,
+                    widgetImage: data.data
+                  }
+                };
+              }
 
-            return widget;
-          });
+              return widget;
+            });
+          }
+        } catch (e) {
+          console.error(e);
         }
-      } catch (e) {
-        console.error(e);
       }
     }
 
@@ -1861,7 +1865,11 @@ export const fetchSaveWidgetImage = createAsyncThunk(
       (lang: any) => lang.shortName
     );
 
+    console.log(params);
+
     if (params.appId && params.groupId) {
+      console.log('update');
+
       await API.stories.update({
         ...params,
         appId: params.appId,

@@ -9,7 +9,9 @@ import {
   useSelectApp,
   ChooseAppContainer,
   informSlice,
-  MessageTypes
+  MessageTypes,
+  groupsSlice,
+  EditGroupModal
 } from '@features';
 import { useTranslation } from 'react-i18next';
 import { useSetBodyOverflow } from '@features/stories/hooks';
@@ -38,6 +40,8 @@ export const DashboardLayout: React.FC<DashboardLayoutProps> = (props) => {
   const { t } = useTranslation();
   const dispatch = useAppDispatch();
   const [isConfirmOpen, setIsConfrimOpen] = useState(false);
+
+  const editGroup = useSelector((store: RootState) => store.groups.editGroup);
 
   useEffect(() => {
     if (
@@ -111,6 +115,11 @@ export const DashboardLayout: React.FC<DashboardLayoutProps> = (props) => {
         isOpen={!!downgradablePlan}
         plan={downgradablePlan}
         onClose={() => dispatch(productsSlice.actions.setDowngradablePlan(undefined))}
+      />
+      <EditGroupModal
+        group={editGroup}
+        isOpen={!!editGroup}
+        onClose={() => dispatch(groupsSlice.actions.setEditGroup(undefined))}
       />
     </div>
   );

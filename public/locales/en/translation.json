@@ -147,6 +147,13 @@
                 "groupNamePlaceholder": "Enter group name",
                 "addBtn": "Add group"
             },
+            "editGroup": {
+                "title": "Edit group",
+                "groupName": "Group name",
+                "groupNamePlaceholder": "Enter group name",
+                "saveBtn": "Save",
+                "order": "Order"
+            },
             "addNewOnboarding": {
                 "title": "Add new onboarding",
                 "onboardingName": "Onboarding name",

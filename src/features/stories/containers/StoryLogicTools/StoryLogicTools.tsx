@@ -170,8 +170,8 @@ export const StoryLogicTools: React.FC = () => {
       }
 
       const params = {
-        appId,
-        groupId,
+        appId: appId ?? '',
+        groupId: currentGroup.id,
         active: currentGroup.active,
         title: currentGroup.title,
         description: currentGroup.description,
@@ -187,7 +187,7 @@ export const StoryLogicTools: React.FC = () => {
 
       if (type === GroupsType.ONBOARDING) {
         dispatch(fetchUpdateOnboarding(params));
-      } else if (type === GroupsType.GROUP) {
+      } else if (type === GroupsType.GROUP && params.appId) {
         dispatch(fetchUpdateGroup(params));
       }
     }

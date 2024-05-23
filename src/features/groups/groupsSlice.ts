@@ -2,6 +2,7 @@ import { createAsyncThunk, createSlice, PayloadAction } from '@reduxjs/toolkit';
 import { API } from '@services';
 import { GroupsType, informSlice, MessageTypes, StoriesGroup } from '@features';
 import { RootState } from '@store';
+import { asyncForEach } from '@utils';
 import i18n from '../../i18n/i18n';
 
 interface State {
@@ -9,6 +10,7 @@ interface State {
   current: StoriesGroup['id'] | null;
   status: string;
   appId: string | null;
+  editGroup?: StoriesGroup;
 }
 
 const initialState: State = {
@@ -39,6 +41,9 @@ export const groupsSlice = createSlice({
     setStatus: (state, action: PayloadAction<string>) => {
       state.status = action.payload;
     },
+    setEditGroup: (state, action: PayloadAction<StoriesGroup | undefined>) => {
+      state.editGroup = action.payload;
+    },
     create: (state, action: PayloadAction<StoriesGroup>) => {
       state.groups.push(action.payload);
 
@@ -64,7 +69,13 @@ export const groupsSlice = createSlice({
 export const fetchCreateGroup = createAsyncThunk(
   'groups/fetchCreateGroup',
   async (
-    params: { name: string; image: Blob | null; appId: string; startTime: string },
+    params: {
+      name: string;
+      image: Blob | null;
+      appId: string;
+      startTime: string;
+      position?: number;
+    },
     { dispatch, getState }
   ) => {
     const state = getState() as RootState;
@@ -90,7 +101,12 @@ export const fetchCreateGroup = createAsyncThunk(
       fileId,
       name: params.name,
       startTime: params.startTime,
-      languages: languages?.map((item: any) => item.shortName)
+      languages: languages?.map((item: any) => item.shortName),
+      settings: params.position
+        ? {
+          position: params.position
+        }
+        : undefined
     });
 
     if (data.data && !data.error) {
@@ -222,12 +238,24 @@ export const fetchChangeGroupPublishStatus = createAsyncThunk(
 
 export const fetchUpdateGroup = createAsyncThunk(
   'groups/fetchUpdateGroup',
-  async (params: any, { dispatch, getState }) => {
+  async (
+    params: {
+      appId: string;
+      groupId: string;
+      title: string;
+      active?: boolean;
+      image?: Blob | null;
+      position?: number;
+      noNotification?: boolean;
+      startTime?: number | string | null;
+      endTime?: number | string | null;
+    },
+    { dispatch, getState }
+  ) => {
     const state = getState() as RootState;
     const currentLocale = state.appManager.currentLocale;
-    const currentGroup = state.groups.groups.find(
-      (item: StoriesGroup) => item.id === params.groupId
-    );
+    const groups = state.groups.groups;
+    const currentGroup = groups.find((item: StoriesGroup) => item.id === params.groupId);
 
     let storageData;
 
@@ -243,6 +271,46 @@ export const fetchUpdateGroup = createAsyncThunk(
       let image = null;
 
       reqParams.title = { ...currentGroup.groupData?.title, [currentLocale]: params.title };
+
+      if (params.position) {
+        const duplicatedPositionGroups = groups.filter(
+          (group) => group.settings?.position === params.position && group.id !== params.groupId
+        );
+
+        if (duplicatedPositionGroups.length) {
+          await asyncForEach(duplicatedPositionGroups, async (group: StoriesGroup) => {
+            const newSettings = { ...group.settings, position: currentGroup.settings?.position };
+            const groupTitle = group.groupData?.title;
+            const groupImage = group.groupData?.image;
+
+            const { data } = await API.groups.update({
+              appId: params.appId,
+              groupId: group.id,
+              ...group,
+              title: groupTitle,
+              image: groupImage
+            });
+
+            if (data.data && !data.error) {
+              dispatch(
+                groupsSlice.actions.update({
+                  id: group.id,
+                  title: group.title,
+                  image: group.image,
+                  startDate: group.startDate,
+                  endDate: group.endDate,
+                  active: group.active,
+                  type: group.type,
+                  settings: newSettings,
+                  groupData: group.groupData
+                })
+              );
+            }
+          });
+        }
+
+        reqParams.settings = { ...currentGroup.settings, position: params.position };
+      }
 
       if (storageData && storageData.data) {
         image = storageData.data.data.file_url;

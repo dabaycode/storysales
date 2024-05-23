@@ -51,7 +51,7 @@ export const useSaveLastPosition = ({ appId, currentGroup, type }: SaveLastPosit
       }
 
       const params = {
-        appId,
+        appId: appId ?? '',
         groupId: currentGroup.id,
         active: currentGroup.active,
         title: currentGroup.title,
@@ -68,7 +68,7 @@ export const useSaveLastPosition = ({ appId, currentGroup, type }: SaveLastPosit
 
       if (currentGroup.type === GroupsType.ONBOARDING) {
         dispatch(fetchUpdateOnboarding(params));
-      } else if (currentGroup.type === GroupsType.GROUP) {
+      } else if (currentGroup.type === GroupsType.GROUP && params.appId) {
         dispatch(fetchUpdateGroup(params));
       }
     }

@@ -546,6 +546,8 @@ export const API = {
         {}
       );
 
+      console.log('newStory', story);
+
       // Story design sync
 
       locales.forEach((locale: string) => {
@@ -560,15 +562,21 @@ export const API = {
             widgets: story.widgets.map((widget: WidgetObjectType) => {
               let newWidget = { ...widget } as WidgetObjectType;
 
+              console.log('newWidget', newWidget);
+
               const textSyncLimits =
                 SYNC_TO_LOCALES_TEXT_WIDGETS_LIMITS[
                 newWidget.content.type as keyof typeof SYNC_TO_LOCALES_TEXT_WIDGETS_LIMITS
                 ];
 
+              console.log(textSyncLimits);
+
               if (textSyncLimits) {
                 const localeWidget = story.storyData[locale].widgets.find(
                   (w: WidgetObjectType) => w.id === widget.id
                 );
+
+                console.log('localeWidget', localeWidget);
 
                 if (localeWidget) {
                   for (const key in textSyncLimits) {
@@ -583,6 +591,8 @@ export const API = {
                           typeof textSyncLimits[key as keyof typeof textSyncLimits] === 'object') &&
                         locale !== currentLocale
                       ) {
+                        console.log('here');
+
                         newWidget = {
                           ...newWidget,
                           // @ts-ignore

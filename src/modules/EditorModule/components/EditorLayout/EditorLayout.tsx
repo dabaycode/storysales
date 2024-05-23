@@ -1,12 +1,14 @@
 import React from 'react';
 import block from 'bem-cn';
 import { useSelector } from 'react-redux';
-import { RootState } from '@store';
+import { RootState, useAppDispatch } from '@store';
 import SimpleBar from 'simplebar-react';
 import { useParams } from 'react-router-dom';
 import { useFetchApps, useSelectApp, SettingsFactory, GroupsType, Templates } from '@features';
 import { useFetchGroups } from '@features/groups/hooks';
 import { useCurrentStoriesType } from '@features/stories/hooks';
+import { PlansModal } from '@modules';
+import { productsSlice } from '@features/products/productsSlice';
 import { useAuth } from '@hooks';
 import { StoryEditorProvider } from './StoryEditorContext';
 import { EditorHeader, EditorSidebar } from './components';
@@ -22,7 +24,10 @@ export const EditorLayout: React.FC = ({ children }) => {
     category?: Templates.Category;
   }>();
 
+  const dispatch = useAppDispatch();
+
   const currentStoriesType = useCurrentStoriesType(type ?? GroupsType.GROUP);
+  const plansModalType = useSelector((store: RootState) => store.products.plansModalType);
 
   const isPickerOpen = useSelector(
     (store: RootState) => store[currentStoriesType].editor.isPickerOpen
@@ -69,6 +74,12 @@ export const EditorLayout: React.FC = ({ children }) => {
             </SimpleBar>
           )}
         </main>
+        <PlansModal
+          isOpen={!!plansModalType}
+          onClose={() => {
+            dispatch(productsSlice.actions.setPlansModalType(undefined));
+          }}
+        />
       </div>
     </StoryEditorProvider>
   );

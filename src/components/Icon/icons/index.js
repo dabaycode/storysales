@@ -137,6 +137,7 @@ import IconDashboardCard from './icon-dashboard-card';
 import IconResend from './icon-resend';
 import IconUploadArrow from './icon-upload-arrow';
 import IconStartOnboarding from './icon-start-onboarding';
+import IconPencil from './icon-pencil';
 
 export {
   IconElementAlignBottom,
@@ -277,5 +278,6 @@ export {
   IconBilling,
   IconDashboardCard,
   IconResend,
-  IconStartOnboarding
+  IconStartOnboarding,
+  IconPencil
 };
