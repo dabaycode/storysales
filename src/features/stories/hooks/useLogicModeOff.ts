@@ -75,7 +75,7 @@ export const useLogicModeOff = ({
         }
 
         const params = {
-          appId,
+          appId: appId ?? '',
           templateId: currentGroup.id,
           groupId: currentGroup.id,
           active: currentGroup.active,
@@ -93,7 +93,7 @@ export const useLogicModeOff = ({
 
         if (currentGroup.type === GroupsType.ONBOARDING) {
           dispatch(fetchUpdateOnboarding(params));
-        } else if (currentGroup.type === GroupsType.GROUP) {
+        } else if (currentGroup.type === GroupsType.GROUP && params.appId) {
           dispatch(fetchUpdateGroup(params));
         }
       }

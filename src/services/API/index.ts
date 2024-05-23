@@ -730,12 +730,13 @@ export const API = {
         url: '/stripe/subscriptions'
       });
     },
-    setFreeSubscription(params: { appId: string }) {
+    setFreeSubscription(params: { appId: string; nextUpgrade?: boolean }) {
       return axios({
         method: 'post',
         url: '/stripe/set_free_subscription',
         data: {
-          app_id: params.appId
+          app_id: params.appId,
+          next_upgrade: params.nextUpgrade ?? false
         }
       });
     },

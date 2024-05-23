@@ -21,3 +21,4 @@ export * from './downloadSvg';
 export * from './getLastStoryPosition';
 export * from './getFontsLink';
 export * from './getNewWidgetPositions';
+export * from './getLastGroupsPosition';

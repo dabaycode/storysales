@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useMemo } from 'react';
 import block from 'bem-cn';
 import { useParams, useHistory } from 'react-router-dom';
 import { useSelector } from 'react-redux';
@@ -54,6 +54,11 @@ export const GroupsLine: React.FC<GroupsLineProps> = ({
   const [isOpen, setOpen] = useState(false);
 
   const [hoveringGroup, setHoveringGroup] = useState<string | null>(null);
+
+  const sortedGroups = useMemo(
+    () => [...groups].sort((a, b) => (a.settings?.position ?? 0) - (b.settings?.position ?? 0)),
+    [groups]
+  );
 
   useEffect(() => {
     if (
@@ -130,7 +135,7 @@ export const GroupsLine: React.FC<GroupsLineProps> = ({
             </div>
           </button>
           {loadStatus === 'loaded' &&
-            groups.map((group) => (
+            sortedGroups.map((group) => (
               <GroupItem
                 group={group}
                 groupId={groupId}

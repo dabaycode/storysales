@@ -1725,30 +1725,28 @@ export const fetchSaveWidgetImage = createAsyncThunk(
         state.fonts.fonts
       );
 
-      if (!widgetLayoutData) {
-        return;
-      }
+      if (widgetLayoutData) {
+        try {
+          const { data } = await API.stories.html2img({ js: '', ...widgetLayoutData });
 
-      try {
-        const { data } = await API.stories.html2img({ js: '', ...widgetLayoutData });
+          if (data && !data.error) {
+            newStory.widgets = newStory.widgets.map((widget) => {
+              if (widget.id === params.widget.id) {
+                return {
+                  ...widget,
+                  content: {
+                    ...widget.content,
+                    widgetImage: data.data
+                  }
+                };
+              }
 
-        if (data && !data.error) {
-          newStory.widgets = newStory.widgets.map((widget) => {
-            if (widget.id === params.widget.id) {
-              return {
-                ...widget,
-                content: {
-                  ...widget.content,
-                  widgetImage: data.data
-                }
-              };
-            }
-
-            return widget;
-          });
+              return widget;
+            });
+          }
+        } catch (e) {
+          console.error(e);
         }
-      } catch (e) {
-        console.error(e);
       }
     }
 

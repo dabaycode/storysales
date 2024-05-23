@@ -142,7 +142,7 @@ export const GroupSettingsTab: React.FC = () => {
           groupId: storiesGroup.id,
           image: croppedImage.blob ?? null,
           active: formData.isActive,
-          title: formData.name,
+          title: formData.name ?? '',
           startTime: formData.startDate,
           endTime: formData.endDate
         })

@@ -11,6 +11,7 @@ import {
   MessageTypes
 } from '@features';
 import { MAX_GROUP_AVATAR_SIZE_MB } from '@features/consts';
+import { useGetGroupLastPosition } from '@features/groups/hooks';
 import { FormGroup, FormLabel } from '@components';
 import { FreshModalTitle, FreshButton, FreshInput, FreshDropArea } from '@components/_fresh';
 import { fetchCreateGroup } from '../../groupsSlice';
@@ -59,6 +60,8 @@ export const CreateGroupContainer: React.FC<CreateGroupContainerProps> = (props)
   const [buttonDisabled, setButtonDisabled] = useState(true);
   const [groupForm, setGroupForm] = useState(initialState);
 
+  const lastGroupPosition = useGetGroupLastPosition();
+
   useEffect(() => {
     if (defaultName) {
       setGroupForm({ ...groupForm, name: defaultName });
@@ -90,7 +93,8 @@ export const CreateGroupContainer: React.FC<CreateGroupContainerProps> = (props)
           appId: currentAppId || appId,
           name: groupForm.name,
           image: currentImage.blob,
-          startTime: DateTime.now().set({ hour: 0, minute: 0 }).toMillis().toString()
+          startTime: DateTime.now().set({ hour: 0, minute: 0 }).toMillis().toString(),
+          position: lastGroupPosition + 1
         })
       )
         .unwrap()
