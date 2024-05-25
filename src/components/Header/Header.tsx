@@ -13,7 +13,8 @@ import {
   IconProfile,
   IconLogout,
   TrialTimer,
-  HeaderAction
+  HeaderAction,
+  IconInfoSuccess
 } from '@components';
 import { Auth, logout } from '@utils';
 import { Drop } from '@custom';
@@ -93,11 +94,17 @@ export const Header: React.FC<HeaderProps> = (props) => {
     ) {
       return (
         <div className={b('subscription')}>
-          <IconCircleFire />
-          <span className={b('subscriptionText')}>
-            {userSubcription.plan}:{' '}
-            {userSubcription.plan === AppPlan.STARTUP ? t('user.maxEnergy') : t('user.goodChoise')}
-          </span>
+          {userSubcription.plan === AppPlan.STARTUP ? <IconCircleFire /> : <IconInfoSuccess />}
+
+          <div className={b('subscriptionTextContainer')}>
+            <span className={b('subscriptionText')}>{`∞ ${t('user.stories')}`}</span>
+            <span className={b('subscriptionLimits')}>
+              {userSubcription.plan}:{' '}
+              {userSubcription.plan === AppPlan.STARTUP
+                ? `∞ ${t('user.projects')}`
+                : `1 ${t('user.project')}`}
+            </span>
+          </div>
         </div>
       );
     }

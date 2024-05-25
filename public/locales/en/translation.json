@@ -670,6 +670,9 @@
         "updatePaymentMethod": "Update payment method",
         "subscriptionIsCanceled": "Subscription is canceled",
         "maxEnergy": "Max energy",
-        "goodChoise": "Good choise" 
+        "goodChoise": "Good choise",
+        "stories": "stories",
+        "projects": "projects",
+        "project": "project"
     }
 }
