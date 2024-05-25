@@ -3,6 +3,12 @@
 .Header {
   padding-right: 24px;
 
+  &__subscriptionTextContainer {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
   &__separator {
     background: map-get($fresh-theme-colors, 'grey-light');
     height: 10px;
@@ -31,7 +37,15 @@
     font-size: 14px;
     font-style: normal;
     font-weight: 600;
-    line-height: 20px;
+    line-height: 100%;
+  }
+
+  &__subscriptionLimits {
+    font-size: 12px;
+    font-style: normal;
+    font-weight: 600;
+    color: #A49BA4;
+    line-height: 100%;
   }
 
   &__brand {
