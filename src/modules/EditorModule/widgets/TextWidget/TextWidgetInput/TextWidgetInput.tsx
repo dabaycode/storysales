@@ -1,4 +1,4 @@
-import React, { useEffect, useState, useRef } from 'react';
+import React, { useEffect, useState, useRef, useMemo, useCallback } from 'react';
 import './TextWidgetInput.scss';
 import block from 'bem-cn';
 import {
@@ -23,6 +23,7 @@ export const TextWidgetInput: WidgetComponent<PropsType> = React.memo((props: Pr
   const { params, isEditWidgetMode, handleChangheWidgetContent } = props;
 
   const [text, setText] = useState(params.text);
+  const [textareaWidth, setTextareaWidth] = useState(0);
 
   const textareaRef = useRef<HTMLTextAreaElement>(null);
 
@@ -55,12 +56,44 @@ export const TextWidgetInput: WidgetComponent<PropsType> = React.memo((props: Pr
     }
   }, [isEditWidgetMode]);
 
+  const widthDebounced = useDebounce(textareaWidth, 10);
+
   useEffect(() => {
     if (textareaRef.current) {
       textareaRef.current.style.height = 'auto';
       textareaRef.current.style.height = `${textareaRef.current.scrollHeight}px`;
     }
-  }, [params.lineHeight, params.fontSize, text]);
+  }, [params.lineHeight, params.fontSize, text, widthDebounced]);
+
+  const handleResize = useCallback(() => {
+    if (textareaRef.current) {
+      const { current } = textareaRef;
+      const boundingRect = current.getBoundingClientRect();
+      const { width } = boundingRect;
+      const witdthRound = Math.round(width);
+      setTextareaWidth(witdthRound);
+    }
+  }, [textareaRef]);
+
+  useEffect(() => {
+    const observer = new ResizeObserver((entries: ResizeObserverEntry[]) => {
+      window.requestAnimationFrame((): void | undefined => {
+        if (!Array.isArray(entries) || !entries.length) {
+          return;
+        }
+        handleResize();
+      });
+    });
+
+    if (textareaRef.current) {
+      observer.observe(textareaRef.current);
+    }
+    return () => {
+      if (textareaRef.current) {
+        observer.unobserve(textareaRef.current);
+      }
+    };
+  }, [handleResize]);
 
   return (
     <div className={b()}>
