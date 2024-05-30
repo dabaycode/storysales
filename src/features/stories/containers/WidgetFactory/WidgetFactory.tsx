@@ -100,21 +100,25 @@ const WidgetFactory: React.FC<WidgetFactoryProps> = memo((props) => {
     if (!widgetRef.current) {
       return;
     }
-    const resizeObserver = new ResizeObserver(() => {
-      if (!widgetRef.current) return;
+    const resizeObserver = new ResizeObserver((entries) => {
+      window.requestAnimationFrame((): void | undefined => {
+        if (!Array.isArray(entries) || !entries.length || !widgetRef.current) {
+          return;
+        }
 
-      if (
-        widgetRef.current?.offsetWidth &&
-        widgetRef.current?.offsetHeight &&
-        (widgetRef.current?.offsetWidth !== widgetSize.width ||
-          widgetRef.current?.offsetHeight !== widgetSize.height)
-      ) {
-        setWidgetSize((prevState) => ({
-          ...prevState,
-          width: widgetRef.current?.offsetWidth ?? currentPosition.realWidth,
-          height: widgetRef.current?.offsetHeight ?? currentPosition.realHeight
-        }));
-      }
+        if (
+          widgetRef.current?.offsetWidth &&
+          widgetRef.current?.offsetHeight &&
+          (widgetRef.current?.offsetWidth !== widgetSize.width ||
+            widgetRef.current?.offsetHeight !== widgetSize.height)
+        ) {
+          setWidgetSize((prevState) => ({
+            ...prevState,
+            width: widgetRef.current?.offsetWidth ?? currentPosition.realWidth,
+            height: widgetRef.current?.offsetHeight ?? currentPosition.realHeight
+          }));
+        }
+      });
     });
 
     resizeObserver.observe(widgetRef.current);

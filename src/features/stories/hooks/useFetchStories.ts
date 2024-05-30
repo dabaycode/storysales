@@ -11,9 +11,10 @@ export const useFetchStories = (params: {
   appId?: string;
   groupId?: string;
   templateId?: string;
+  selectedLayersGroupId?: string;
   stopFetching?: boolean;
 }) => {
-  const { type, appId, groupId, templateId, stopFetching } = params;
+  const { type, appId, groupId, templateId, stopFetching, selectedLayersGroupId } = params;
 
   const dispatch = useAppDispatch();
   const currentLocale = useSelector((store: RootState) => store.appManager.currentLocale);
@@ -51,7 +52,7 @@ export const useFetchStories = (params: {
       if (type === GroupsType.TEMPLATE && templateId) {
         dispatch(fetchGetTemplateStories({ templateId }));
       } else if (appId && groupId) {
-        dispatch(fetchGetStories({ appId, groupId }));
+        dispatch(fetchGetStories({ appId, groupId, selectedLayersGroupId }));
       }
     }
   }, [
@@ -63,6 +64,7 @@ export const useFetchStories = (params: {
     groupLoadingStatus,
     appLoadingStatus,
     stopFetching,
-    templateId
+    templateId,
+    selectedLayersGroupId
   ]);
 };

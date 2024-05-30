@@ -285,16 +285,20 @@ export const StoryEditorSelect: React.FC<StoryEditorSelectProps> = memo(
         return;
       }
 
-      const resizeObserver = new ResizeObserver(() => {
-        if (!container) return;
+      const resizeObserver = new ResizeObserver((entries) => {
+        window.requestAnimationFrame((): void | undefined => {
+          if (!Array.isArray(entries) || !entries.length || !container) {
+            return;
+          }
 
-        const { left, top, bottom, right } = container.getBoundingClientRect();
+          const { left, top, bottom, right } = container.getBoundingClientRect();
 
-        setContainerPosition({
-          left,
-          top,
-          bottom,
-          right
+          setContainerPosition({
+            left,
+            top,
+            bottom,
+            right
+          });
         });
       });
 

@@ -7,12 +7,13 @@ export const useElementSize = (target: MutableRefObject<HTMLElement | null>) => 
     let resizeObserver: ResizeObserver;
     if (target.current) {
       resizeObserver = new ResizeObserver((entries) => {
-        if (!Array.isArray(entries) || !entries.length) {
-          return;
-        }
-
-        const entry = entries[0];
-        setSize({ width: entry.contentRect.width, height: entry.contentRect.height });
+        window.requestAnimationFrame((): void | undefined => {
+          if (!Array.isArray(entries) || !entries.length) {
+            return;
+          }
+          const entry = entries[0];
+          setSize({ width: entry.contentRect.width, height: entry.contentRect.height });
+        });
       });
       resizeObserver.observe(target.current);
     }
