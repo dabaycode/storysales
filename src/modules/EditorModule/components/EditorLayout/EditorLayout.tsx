@@ -3,7 +3,7 @@ import block from 'bem-cn';
 import { useSelector } from 'react-redux';
 import { RootState, useAppDispatch } from '@store';
 import SimpleBar from 'simplebar-react';
-import { useParams } from 'react-router-dom';
+import { useLocation, useParams } from 'react-router-dom';
 import { useFetchApps, useSelectApp, SettingsFactory, GroupsType, Templates } from '@features';
 import { useFetchGroups } from '@features/groups/hooks';
 import { useCurrentStoriesType } from '@features/stories/hooks';

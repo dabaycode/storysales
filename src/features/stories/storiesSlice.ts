@@ -65,12 +65,23 @@ export const storiesSlice = createSlice({
   initialState,
   reducers: {
     reset: () => initialState,
-    initStories(state, action: PayloadAction<StoryLayers>) {
-      const stories = getStoriesFlattenedArr(action.payload);
-      state.stories = action.payload;
+    initStories(
+      state,
+      action: PayloadAction<{ stories: StoryLayers; selectedLayersGroupId?: string }>
+    ) {
+      let selectedLayersGroupId = null;
+
+      if (action.payload.selectedLayersGroupId) {
+        selectedLayersGroupId = action.payload.selectedLayersGroupId;
+      } else {
+        const stories = getStoriesFlattenedArr(action.payload.stories);
+        selectedLayersGroupId = stories.length ? stories[0].layerData.layersGroupId : null;
+      }
+
+      state.stories = action.payload.stories;
       state.editor = {
         widgetsBuffer: { storyId: null, widgets: [] },
-        selectedLayersGroupId: stories.length ? stories[0].layerData.layersGroupId : null,
+        selectedLayersGroupId,
         selectedWidgetIds: [],
         group: null,
         changedObjects: [],
@@ -775,7 +786,10 @@ export const storiesSlice = createSlice({
 
 export const fetchGetStories = createAsyncThunk(
   'stories/fetchGetStories',
-  async (params: { appId: string; groupId: string }, { dispatch, getState }) => {
+  async (
+    params: { appId: string; groupId: string; selectedLayersGroupId?: string },
+    { dispatch, getState }
+  ) => {
     dispatch(storiesSlice.actions.setLoadingStatus('pending'));
 
     const state = getState() as RootState;
@@ -788,7 +802,12 @@ export const fetchGetStories = createAsyncThunk(
     if (data && !error) {
       const rawStories = data.map((item: any) => convertStoryFromRaw(item, currentLocale, 'exist'));
       const storiesByLayers = getStoriesByLayers(rawStories);
-      dispatch(storiesSlice.actions.initStories(storiesByLayers));
+      dispatch(
+        storiesSlice.actions.initStories({
+          stories: storiesByLayers,
+          selectedLayersGroupId: params.selectedLayersGroupId
+        })
+      );
     }
   }
 );

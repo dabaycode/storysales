@@ -3,7 +3,7 @@ import block from 'bem-cn';
 import Skeleton, { SkeletonTheme } from 'react-loading-skeleton';
 import { useSelector } from 'react-redux';
 import { RootState, useAppDispatch } from '@store';
-import { useParams } from 'react-router-dom';
+import { useLocation, useParams } from 'react-router-dom';
 import SimpleBar from 'simplebar-react';
 import { useTranslation } from 'react-i18next';
 import {
@@ -72,6 +72,8 @@ export const EditorStories: React.FC<EditorStoriesProps> = () => {
     category?: Templates.Category;
     type: GroupsType;
   }>();
+
+  const { state } = useLocation();
 
   const { t } = useTranslation();
 
@@ -166,7 +168,13 @@ export const EditorStories: React.FC<EditorStoriesProps> = () => {
     }
   }, [type, selectedSizePreset, appId, groupId, templateId, dispatch]);
 
-  useFetchStories({ type, appId, groupId, templateId });
+  useFetchStories({
+    type,
+    appId,
+    groupId,
+    templateId,
+    selectedLayersGroupId: (state as { layersGroupId?: string })?.layersGroupId
+  });
 
   useSaveChanges({
     changedObjects,
@@ -191,6 +199,15 @@ export const EditorStories: React.FC<EditorStoriesProps> = () => {
     currentGroup,
     type
   });
+
+  useEffect(() => {
+    if ((state as { layersGroupId?: string })?.layersGroupId) {
+      // @ts-ignore
+      const newState = { ...state };
+      delete newState.layersGroupId;
+      window.history.replaceState(newState, '');
+    }
+  }, [state]);
 
   const activeLayer = useMemo(() => {
     if (selectedLayersGroupId && selectedStoryId) {
@@ -537,7 +554,7 @@ export const EditorStories: React.FC<EditorStoriesProps> = () => {
 
   const storiesCount = useMemo(() => layerGroupsArr.length, [layerGroupsArr.length]);
 
-  if (storiesCount === 0 && (status === 'pending' || status === 'idle')) {
+  if (status === 'pending' || status === 'idle') {
     return (
       <SkeletonTheme baseColor="#18182E" highlightColor="#0e0e2a">
         <section className={b({ skeleton: true })}>
@@ -604,9 +621,7 @@ export const EditorStories: React.FC<EditorStoriesProps> = () => {
           <SimpleBar
             className={b('storiesContainer', { noTitle: !isShowTitle })}
             scrollableNodeProps={{
-              className: b('stories-carousel', {
-                pending: stories && status === 'pending'
-              })
+              className: b('stories-carousel')
             }}
           >
             {layerGroupsArr.map((story) => (

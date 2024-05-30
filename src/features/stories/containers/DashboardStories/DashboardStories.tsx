@@ -306,7 +306,10 @@ export const DashboardStories: React.FC<PropsType> = ({ isLoading, type }) => {
                             className={b('btn')}
                             to={{
                               pathname: `/editor/${appId}/${type}/${groupId}`,
-                              state: { story: story.id }
+                              state: {
+                                storyId: story.id,
+                                layersGroupId: story.layerData.layersGroupId
+                              }
                             }}
                           >
                             <Icon className={b('btn-icon').toString()} name="edit-fresh" />
