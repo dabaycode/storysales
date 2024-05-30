@@ -554,7 +554,7 @@ export const EditorStories: React.FC<EditorStoriesProps> = () => {
 
   const storiesCount = useMemo(() => layerGroupsArr.length, [layerGroupsArr.length]);
 
-  if (storiesCount === 0 || status === 'pending' || status === 'idle') {
+  if (status === 'pending' || status === 'idle') {
     return (
       <SkeletonTheme baseColor="#18182E" highlightColor="#0e0e2a">
         <section className={b({ skeleton: true })}>
