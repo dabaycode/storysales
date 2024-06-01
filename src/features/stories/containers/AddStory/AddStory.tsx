@@ -69,6 +69,12 @@ const AddStory: React.FC<AddStoryProps> = ({ isEditorMode, type }) => {
           isEditor: isEditorMode
         })
       );
+
+      if (!isEditorMode) {
+        history.push({
+          pathname: `/editor/template/${templateId}/${category}`
+        });
+      }
     } else {
       dispatch(
         fetchCreateStory({
@@ -79,19 +85,15 @@ const AddStory: React.FC<AddStoryProps> = ({ isEditorMode, type }) => {
           }),
           isEditor: isEditorMode
         })
-      );
-    }
-
-    if (!isEditorMode) {
-      if (type === GroupsType.TEMPLATE) {
+      ).then((result: any) => {
         history.push({
-          pathname: `/editor/template/${templateId}/${category}`
+          pathname: `/editor/${appId}/${type}/${groupId}`,
+          state: {
+            storyId: result.payload.id,
+            layersGroupId: result.payload.layerData.layersGroupId
+          }
         });
-      } else {
-        history.push({
-          pathname: `/editor/${appId}/${type}/${groupId}`
-        });
-      }
+      });
     }
   };
 

@@ -139,7 +139,7 @@ export const EditorHeader: React.FC = memo(() => {
         >
           {t('editor.header.back')}
         </HeaderButton>
-        <LocaleSelector />\
+        <LocaleSelector />
       </div>
       <div className={b('column')}>
         <GroupSelector currentId={currentId} groups={groupList} onChange={handleSelectGroup} />

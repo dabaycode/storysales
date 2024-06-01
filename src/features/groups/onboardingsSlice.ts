@@ -99,7 +99,7 @@ export const fetchCreateOnboarding = createAsyncThunk(
       }
     });
 
-    if (data.data && !data.error) {
+    if (data.data && !data.error && currentLocale) {
       dispatch(
         onboardingsSlice.actions.create({
           id: data.data.id,
@@ -172,7 +172,7 @@ export const fetchChangeOnboardingPublishStatus = createAsyncThunk(
 
       const { data } = await API.groups.update(reqParams);
 
-      if (data.data && !data.error) {
+      if (data.data && !data.error && currentLocale) {
         dispatch(
           onboardingsSlice.actions.update({
             id: data.data.id,
@@ -206,6 +206,11 @@ export const fetchUpdateOnboarding = createAsyncThunk(
   async (params: any, { dispatch, getState }) => {
     const state = getState() as RootState;
     const currentLocale = state.appManager.currentLocale;
+
+    if (!currentLocale) {
+      return;
+    }
+
     const currentGroup = state.onboardings.onboardings.find(
       (item: StoriesGroup) => item.id === params.groupId
     );
@@ -284,7 +289,7 @@ export const fetchOnboardings = createAsyncThunk(
 
     const { data } = await API.groups.getList(params);
 
-    if (data.data && !data.error) {
+    if (data.data && !data.error && currentLocale) {
       dispatch(
         onboardingsSlice.actions.init({
           appId: params.appId,

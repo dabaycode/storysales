@@ -227,6 +227,7 @@
             "emptyText": "No stories. No data.",
             "openEditor": "Open editor",
             "publish": "Publish",
+            "publishAll": "Publish all stories",
             "remove": "Remove",
             "delete": "Delete",
             "removeToDraft": "Remove to draft",
@@ -633,7 +634,11 @@
             "drafted": "The story has been removed to drafts.",
             "archived": "The story has been archived.",
             "updateError": "An error has occurred. The story has not been updated.",
-            "saved": "Stories has been saved."
+            "saved": "Stories has been saved.",
+            "publishedAll": "All stories have been published.",
+            "archivedAll": "All stories have been archived.",
+            "draftedAll": "All stories have been removed to drafts.",
+            "updatedErrorAll": "An error has occurred. All stories have not been updated."
         },
         "subscription": {
             "updated": "Subscription has updated successfully.",

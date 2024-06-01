@@ -1,5 +1,5 @@
 export * from './ControlGroup/ControlGroup';
-export * from './SettingsButton/SettingsButton';
+export * from './SettingsDropdownButton/SettingsDropdownButton';
 export * from './SettingsInput/SettingsInput';
 export * from './SettingsSelect/SettingsSelect';
 export * from './SettingsTextarea/SettingsTextarea';
@@ -16,3 +16,5 @@ export * from './SettingsScoreAnswers';
 export * from './SettingsOpenSelect';
 export * from './SettingsLayerSelect';
 export * from './SettingsOpenLayerSelect';
+export * from './SettingsButton';
+export * from './SettingsDropdownButton';

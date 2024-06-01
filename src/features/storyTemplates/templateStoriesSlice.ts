@@ -806,7 +806,7 @@ export const fetchGetTemplateStories = createAsyncThunk(
 
     const { data, error } = stories.data;
 
-    if (data && !error) {
+    if (data && !error && currentLocale) {
       const rawStories = data.map((item: any) => convertStoryFromRaw(item, currentLocale, 'exist'));
       const storiesByLayers = getStoriesByLayers(rawStories);
       dispatch(templateStoriesSlice.actions.initStories(storiesByLayers));
@@ -1086,7 +1086,7 @@ export const fetchCreateTemplateStory = createAsyncThunk(
       )
     ).data;
 
-    if (data && !error) {
+    if (data && !error && currentLocale) {
       const story = convertStoryFromRaw(data, currentLocale, 'new');
       dispatch(templateStoriesSlice.actions.addStory(story));
       if (params.isEditor) {
@@ -1470,6 +1470,11 @@ export const fetchSaveTemplateStories = createAsyncThunk(
   ) => {
     const state = getState() as RootState;
     const currentLocale = state.appManager.currentLocale;
+
+    if (!currentLocale) {
+      return;
+    }
+
     const locales = state.appManager.current?.appLocalization.languages.map(
       (lang: any) => lang.shortName
     );
@@ -1507,6 +1512,11 @@ export const fetchSaveTemplateStory = createAsyncThunk(
 
     const state = getState() as RootState;
     const currentLocale = state.appManager.currentLocale;
+
+    if (!currentLocale) {
+      return;
+    }
+
     const locales = state.appManager.current?.appLocalization.languages.map(
       (lang: any) => lang.shortName
     );

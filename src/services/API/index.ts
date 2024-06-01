@@ -5,6 +5,7 @@ import {
   LayerData,
   SYNC_TO_LOCALES_TEXT_WIDGETS_LIMITS,
   Story,
+  StoryStatus,
   Templates
 } from '@features';
 import { DateTime } from 'luxon';
@@ -515,6 +516,16 @@ export const API = {
       return axios({
         method: 'delete',
         url: `/apps/${params.appId}/groups/${params.groupId}/stories/${params.storyId}`
+      });
+    },
+
+    updateStatuses(params: { appId: string; groupId: string; status: StoryStatus }) {
+      return axios({
+        method: 'post',
+        url: `/apps/${params.appId}/groups/${params.groupId}/stories/update-statuses`,
+        data: {
+          status: params.status
+        }
       });
     },
     update(params: {

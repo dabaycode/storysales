@@ -261,15 +261,17 @@ export const DashboardStories: React.FC<PropsType> = ({ isLoading, type }) => {
 
   return (
     <div className={b()}>
-      <div className={b('storyItem')}>
-        <div className={b('story', { add: onDefaultLocale })}>
-          {onDefaultLocale ? (
-            <AddStory type={type} />
-          ) : (
-            <StoryCardMessage text={t('editor.noCreateStories')} theme="light" />
-          )}
+      {type === GroupsType.GROUP && (
+        <div className={b('storyItem')}>
+          <div className={b('story', { add: onDefaultLocale })}>
+            {onDefaultLocale ? (
+              <AddStory type={type} />
+            ) : (
+              <StoryCardMessage text={t('editor.noCreateStories')} theme="light" />
+            )}
+          </div>
         </div>
-      </div>
+      )}
 
       {!!app.currentLocale &&
         getActiveStoriesFlattenedArr(stories)
@@ -438,6 +440,18 @@ export const DashboardStories: React.FC<PropsType> = ({ isLoading, type }) => {
               </div>
             );
           })}
+
+      {type === GroupsType.ONBOARDING && (
+        <div className={b('storyItem')}>
+          <div className={b('story', { add: onDefaultLocale })}>
+            {onDefaultLocale ? (
+              <AddStory type={type} />
+            ) : (
+              <StoryCardMessage text={t('editor.noCreateStories')} theme="light" />
+            )}
+          </div>
+        </div>
+      )}
 
       {!!storyToSchedule && (
         <StoryScheduleModal

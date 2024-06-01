@@ -103,6 +103,7 @@ export const EditorStories: React.FC<EditorStoriesProps> = () => {
   } = useGetStoriesParams(type);
 
   const containerRef = useRef<HTMLDivElement>(null);
+  const scrollRef = useRef(null);
   const currentGroup = useGetCurrentGroup(type, templateId ?? groupId, !!templateId);
 
   const selectedStoryId = selectedLayersGroupId
@@ -620,6 +621,7 @@ export const EditorStories: React.FC<EditorStoriesProps> = () => {
         <div className={b('scrolllContainer', { fullWidth: !isShowTitle })} ref={containerRef}>
           <SimpleBar
             className={b('storiesContainer', { noTitle: !isShowTitle })}
+            ref={scrollRef}
             scrollableNodeProps={{
               className: b('stories-carousel')
             }}

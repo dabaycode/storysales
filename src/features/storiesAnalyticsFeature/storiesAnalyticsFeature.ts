@@ -88,7 +88,7 @@ export const fetchAnalyticsStoriesGroup = createAsyncThunk(
       reqStatistic: true
     });
 
-    if (groupResponse.data.data && storiesResponse.data.data) {
+    if (groupResponse.data.data && storiesResponse.data.data && currentLocale) {
       const group = groupResponse.data.data;
       const stories = storiesResponse.data.data;
 
@@ -119,7 +119,7 @@ export const fetchAnalyticsStory = createAsyncThunk(
 
     const storyResponse = await API.stories.getStory({ ...params, reqStatistic: true });
 
-    if (storyResponse.data.data) {
+    if (storyResponse.data.data && currentLocale) {
       const story = storyResponse.data.data;
 
       dispatch(
@@ -139,7 +139,7 @@ export const fetchAnalyticsStoryById = createAsyncThunk(
 
     const storyResponse = await API.stories.getStory({ ...params, reqStatistic: true });
 
-    if (storyResponse.data.data) {
+    if (storyResponse.data.data && currentLocale) {
       const story = storyResponse.data.data;
 
       dispatch(storiesAnalyticsGroupSlice.actions.setStory(convertFromRaw(story, currentLocale)));
