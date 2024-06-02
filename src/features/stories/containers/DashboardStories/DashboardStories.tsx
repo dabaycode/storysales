@@ -261,15 +261,17 @@ export const DashboardStories: React.FC<PropsType> = ({ isLoading, type }) => {
 
   return (
     <div className={b()}>
-      <div className={b('storyItem')}>
-        <div className={b('story', { add: onDefaultLocale })}>
-          {onDefaultLocale ? (
-            <AddStory type={type} />
-          ) : (
-            <StoryCardMessage text={t('editor.noCreateStories')} theme="light" />
-          )}
+      {type === GroupsType.GROUP && (
+        <div className={b('storyItem')}>
+          <div className={b('story', { add: onDefaultLocale })}>
+            {onDefaultLocale ? (
+              <AddStory type={type} />
+            ) : (
+              <StoryCardMessage text={t('editor.noCreateStories')} theme="light" />
+            )}
+          </div>
         </div>
-      </div>
+      )}
 
       {!!app.currentLocale &&
         getActiveStoriesFlattenedArr(stories)
@@ -392,7 +394,16 @@ export const DashboardStories: React.FC<PropsType> = ({ isLoading, type }) => {
                               {filter === StoryStatus.DRAFT && (
                                 <button
                                   className={b('toolbarBtn')}
-                                  onClick={() => handleCopyLayersGroup(story)}
+                                  onClick={() =>
+                                    onActionClickCollaborator(
+                                      AppCollaborationFeatures.CREATE_STORIES,
+                                      () => {
+                                        onActionClick(AppFeatures.CREATE_STORIES, () =>
+                                          handleCopyLayersGroup(story)
+                                        );
+                                      }
+                                    )
+                                  }
                                 >
                                   <Icon
                                     className={b('toolbarBtnIcon', { white: true }).toString()}
@@ -438,6 +449,18 @@ export const DashboardStories: React.FC<PropsType> = ({ isLoading, type }) => {
               </div>
             );
           })}
+
+      {type === GroupsType.ONBOARDING && (
+        <div className={b('storyItem')}>
+          <div className={b('story', { add: onDefaultLocale })}>
+            {onDefaultLocale ? (
+              <AddStory type={type} />
+            ) : (
+              <StoryCardMessage text={t('editor.noCreateStories')} theme="light" />
+            )}
+          </div>
+        </div>
+      )}
 
       {!!storyToSchedule && (
         <StoryScheduleModal

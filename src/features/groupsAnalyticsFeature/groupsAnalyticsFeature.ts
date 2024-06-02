@@ -51,7 +51,7 @@ export const fetchGroupsAnalytic = createAsyncThunk(
       reqStatistic: true
     });
 
-    if (groupsResponse.data.data) {
+    if (groupsResponse.data.data && currentLocale) {
       const groups = groupsResponse.data.data;
 
       if (!groups.length) {

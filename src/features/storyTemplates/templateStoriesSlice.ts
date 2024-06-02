@@ -435,6 +435,27 @@ export const templateStoriesSlice = createSlice({
         action.payload.currentLocale
       ].is_hidden = action.payload.isHidden;
     },
+    setStatusToAllStories(
+      state,
+      action: PayloadAction<{
+        status: StoryStatus;
+        currentLocale: string;
+      }>
+    ) {
+      const stories = state.stories;
+      const currentLocale = action.payload.currentLocale;
+
+      for (const layersGroupId in stories) {
+        if (Object.prototype.hasOwnProperty.call(stories, layersGroupId)) {
+          for (const storyId in stories[layersGroupId].layers) {
+            if (Object.prototype.hasOwnProperty.call(stories[layersGroupId].layers, storyId)) {
+              state.stories[layersGroupId].layers[storyId].storyData[currentLocale].status =
+                action.payload.status;
+            }
+          }
+        }
+      }
+    },
     setLayerData(
       state,
       action: PayloadAction<{
@@ -806,7 +827,7 @@ export const fetchGetTemplateStories = createAsyncThunk(
 
     const { data, error } = stories.data;
 
-    if (data && !error) {
+    if (data && !error && currentLocale) {
       const rawStories = data.map((item: any) => convertStoryFromRaw(item, currentLocale, 'exist'));
       const storiesByLayers = getStoriesByLayers(rawStories);
       dispatch(templateStoriesSlice.actions.initStories(storiesByLayers));
@@ -1086,7 +1107,7 @@ export const fetchCreateTemplateStory = createAsyncThunk(
       )
     ).data;
 
-    if (data && !error) {
+    if (data && !error && currentLocale) {
       const story = convertStoryFromRaw(data, currentLocale, 'new');
       dispatch(templateStoriesSlice.actions.addStory(story));
       if (params.isEditor) {
@@ -1299,6 +1320,77 @@ export const fetchUpdateTemplateLayersGroupSchedule = createAsyncThunk<
   }
 });
 
+export const fetchUpdateAllGroupTemplateStoriesStatus = createAsyncThunk<
+  void,
+  {
+    templateId: string;
+    status: StoryStatus;
+    noNotification?: boolean;
+  },
+  { state: RootState }
+>('stories/fetchUpdateAllGroupTemplateStoriesStatus', async (params, { dispatch, getState }) => {
+  const { appManager } = getState();
+
+  let isSuccessful = false;
+  const currentLocale = appManager.currentLocale || appManager.current?.appLocalization.default;
+
+  const { data } = await API.templateStories.updateStatuses({
+    ...params
+  });
+
+  if (data.data && !data.error) {
+    isSuccessful = true;
+    dispatch(
+      templateStoriesSlice.actions.setStatusToAllStories({
+        status: params.status,
+        currentLocale
+      })
+    );
+  }
+
+  if (params.noNotification) {
+    return;
+  }
+
+  if (isSuccessful) {
+    switch (params.status) {
+      case StoryStatus.ACTIVE:
+        dispatch(
+          informSlice.actions.addMessage({
+            type: MessageTypes.SUCCESS,
+            text: i18n.t('notification.stories.publishedAll')
+          })
+        );
+
+        break;
+      case StoryStatus.DRAFT:
+        dispatch(
+          informSlice.actions.addMessage({
+            type: MessageTypes.SUCCESS,
+            text: i18n.t('notification.stories.draftedAll')
+          })
+        );
+        break;
+
+      case StoryStatus.INACTIVE:
+        dispatch(
+          informSlice.actions.addMessage({
+            type: MessageTypes.SUCCESS,
+            text: i18n.t('notification.stories.archivedAll')
+          })
+        );
+        break;
+    }
+  } else {
+    dispatch(
+      informSlice.actions.addMessage({
+        type: MessageTypes.ERROR,
+        text: i18n.t('notification.stories.updatedErrorAll')
+      })
+    );
+  }
+});
+
 export const fetchUpdateTemplateLayersGroupStatus = createAsyncThunk<
   void,
   { templateId: string; layersGroupId: string; status: StoryStatus },
@@ -1470,6 +1562,11 @@ export const fetchSaveTemplateStories = createAsyncThunk(
   ) => {
     const state = getState() as RootState;
     const currentLocale = state.appManager.currentLocale;
+
+    if (!currentLocale) {
+      return;
+    }
+
     const locales = state.appManager.current?.appLocalization.languages.map(
       (lang: any) => lang.shortName
     );
@@ -1507,6 +1604,11 @@ export const fetchSaveTemplateStory = createAsyncThunk(
 
     const state = getState() as RootState;
     const currentLocale = state.appManager.currentLocale;
+
+    if (!currentLocale) {
+      return;
+    }
+
     const locales = state.appManager.current?.appLocalization.languages.map(
       (lang: any) => lang.shortName
     );

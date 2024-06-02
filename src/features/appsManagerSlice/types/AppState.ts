@@ -34,7 +34,7 @@ export type SavingStatus = 'not_saved' | 'saving' | 'saved';
 export interface AppsState {
   appsList: AppBase[];
   isFirstUsing?: boolean;
-  currentLocale: string;
+  currentLocale: string | null;
   current: App | null;
   status: string;
   savingStatus: SavingStatus;

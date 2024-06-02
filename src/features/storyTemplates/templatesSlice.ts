@@ -94,7 +94,7 @@ export const fetchCreateTemplate = createAsyncThunk(
 
     const { data } = await API.templates.create(reqParams);
 
-    if (data.data && !data.error) {
+    if (data.data && !data.error && currentLocale) {
       dispatch(
         templatesSlice.actions.create({
           id: data.data.id,
@@ -162,7 +162,7 @@ export const fetchChangeTemplatePublishStatus = createAsyncThunk(
 
       const { data } = await API.templates.update(reqParams);
 
-      if (data.data && !data.error) {
+      if (data.data && !data.error && currentLocale) {
         dispatch(
           templatesSlice.actions.update({
             id: data.data.id,
@@ -300,7 +300,7 @@ export const fetchTemplates = createAsyncThunk(
             templateId: currentTemplate.id
           });
 
-          if (storiesResponse.data.data && !storiesResponse.data.error) {
+          if (storiesResponse.data.data && !storiesResponse.data.error && currentLocale) {
             const rawStories = storiesResponse.data.data.map((item: any) =>
               convertStoryFromRaw(item, currentLocale, 'exist')
             );
@@ -324,7 +324,7 @@ export const fetchTemplates = createAsyncThunk(
             });
           }
         });
-      } else {
+      } else if (currentLocale) {
         templates.forEach((currentTemplate: any) => {
           result.push({
             id: currentTemplate.id,

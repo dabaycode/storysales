@@ -33,7 +33,7 @@ export const Drop = ({
 
   return (
     <Dropdown
-      className={`${CLASS_NAME} ${className ?? null}`}
+      className={`${CLASS_NAME} ${className ?? ''}`}
       isOpen={dropdownOpen}
       toggle={toggleDropdown}
     >

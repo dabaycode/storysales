@@ -5,6 +5,7 @@ import {
   LayerData,
   SYNC_TO_LOCALES_TEXT_WIDGETS_LIMITS,
   Story,
+  StoryStatus,
   Templates
 } from '@features';
 import { DateTime } from 'luxon';
@@ -40,7 +41,7 @@ export const API = {
               react: 'circle',
               web: 'circle'
             },
-            isShowMockup: false,
+            isShowMockup: true,
             fonts: [
               {
                 family: 'Roboto',
@@ -383,6 +384,15 @@ export const API = {
         url: `/group_templates/${params.templateId}/group_template_stories/${params.storyId}`
       });
     },
+    updateStatuses(params: { templateId: string; status: StoryStatus }) {
+      return axios({
+        method: 'post',
+        url: `/group_templates/${params.templateId}/group_template_stories/update-statuses`,
+        data: {
+          status: params.status
+        }
+      });
+    },
     remove(params: { templateId: string; storyId: string }) {
       return axios({
         method: 'delete',
@@ -515,6 +525,15 @@ export const API = {
       return axios({
         method: 'delete',
         url: `/apps/${params.appId}/groups/${params.groupId}/stories/${params.storyId}`
+      });
+    },
+    updateStatuses(params: { appId: string; groupId: string; status: StoryStatus }) {
+      return axios({
+        method: 'post',
+        url: `/apps/${params.appId}/groups/${params.groupId}/stories/update-statuses`,
+        data: {
+          status: params.status
+        }
       });
     },
     update(params: {

@@ -82,6 +82,10 @@ export const fetchCreateGroup = createAsyncThunk(
     const languages = state.appManager.locales;
     const currentLocale = state.appManager.currentLocale;
 
+    if (!currentLocale) {
+      return null;
+    }
+
     let imageUrl = `${process.env.REACT_APP_SITE_URL}/images/group-default.jpg`;
     let fileId;
 
@@ -190,6 +194,11 @@ export const fetchChangeGroupPublishStatus = createAsyncThunk(
   async (params: { groupId: string; appId: string; active: boolean }, { dispatch, getState }) => {
     const state = getState() as RootState;
     const currentLocale = state.appManager.currentLocale;
+
+    if (!currentLocale) {
+      return null;
+    }
+
     const currentGroup = state.groups.groups.find(
       (item: StoriesGroup) => item.id === params.groupId
     );
@@ -233,6 +242,8 @@ export const fetchChangeGroupPublishStatus = createAsyncThunk(
         );
       }
     }
+
+    return null;
   }
 );
 
@@ -256,6 +267,10 @@ export const fetchUpdateGroup = createAsyncThunk(
     const currentLocale = state.appManager.currentLocale;
     const groups = state.groups.groups;
     const currentGroup = groups.find((item: StoriesGroup) => item.id === params.groupId);
+
+    if (!currentLocale) {
+      return;
+    }
 
     let storageData;
 
@@ -370,7 +385,7 @@ export const fetchGroups = createAsyncThunk(
 
     const { data } = await API.groups.getList(params);
 
-    if (data.data && !data.error) {
+    if (data.data && !data.error && currentLocale) {
       const groups = data.data
         .filter((item: any) => item.type === GroupsType.GROUP)
         .map((group: any) => ({

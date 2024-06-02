@@ -15,9 +15,10 @@ export const useFetchGroups = ({ appId, type, templateCategory }: UseFetchGroups
   const dispatch = useAppDispatch();
 
   const appsStatus = useSelector((store: RootState) => store.appManager.status);
+  const currentLocale = useSelector((store: RootState) => store.appManager.currentLocale);
 
   useEffect(() => {
-    if (!type) return;
+    if (!type || !currentLocale) return;
 
     if (appsStatus === 'loaded' && appId) {
       if (type === GroupsType.GROUP) {
@@ -32,5 +33,5 @@ export const useFetchGroups = ({ appId, type, templateCategory }: UseFetchGroups
         })
       );
     }
-  }, [appsStatus, appId, dispatch, type, templateCategory]);
+  }, [appsStatus, appId, dispatch, type, templateCategory, currentLocale]);
 };

@@ -12,7 +12,7 @@ import {
 import { useSelector } from 'react-redux';
 import { API } from '@services';
 import { RootState, useAppDispatch } from '@store';
-import { AppPlan } from '@features/user/types';
+import { AppPlan, UserSubscriptionStatus } from '@features/user/types';
 import { useGetCurrentApp } from '@features/stories/hooks';
 import { productsSlice } from '@features/products/productsSlice';
 import { useGetUserSubscription } from '@hooks';
@@ -33,6 +33,7 @@ export const PlansCards: React.FC<PlansCardsProps> = ({ showMode }) => {
   const dispatch = useAppDispatch();
   const currentApp = useGetCurrentApp();
   const plansModalType = useSelector((store: RootState) => store.products.plansModalType);
+  const apps = useSelector((store: RootState) => store.appManager.appsList);
 
   useFetchProducts();
 
@@ -69,9 +70,19 @@ export const PlansCards: React.FC<PlansCardsProps> = ({ showMode }) => {
   };
 
   const productsAdapted = products
-    .filter((product: Product) =>
-      plansModalType === 'create' ? product.name !== AppPlan.FREE : true
-    )
+    .filter((product: Product) => {
+      if (
+        userSubcription.subscriptionStatus === UserSubscriptionStatus.CANCELED &&
+        apps.length > 1
+      ) {
+        return product.name === AppPlan.STARTUP;
+      }
+      if (plansModalType === 'create') {
+        return product.name !== AppPlan.FREE;
+      }
+
+      return true;
+    })
     .map((product: Product) => ({
       ...product,
       features: product.features.map((feature: ProductFeature) => feature.name),

@@ -7,10 +7,13 @@ import {
   fetchCreateTemplateStory,
   fetchRemoveTemplateLayersGroup,
   fetchRemoveTemplateStory,
+  fetchUpdateAllGroupTemplateStoriesStatus,
   fetchUpdateTemplateLayersGroupStatus,
   fetchUpdateTemplateStoryBackground,
   getInteractiveWidgetIds,
   GroupsType,
+  SettingsButton,
+  SettingsDropdownButton,
   SettingsOpenLayerSelect,
   SIZE_PRESETS,
   SizePresetKeys,
@@ -34,7 +37,8 @@ import {
   fetchUpdateLayersGroupStatus,
   fetchRemoveStory,
   fetchChangeStoriesLayerVisibility,
-  storiesSlice
+  storiesSlice,
+  fetchUpdateAllGroupStoriesStatus
 } from '@features/stories/storiesSlice';
 import { nanoid } from 'nanoid';
 import { BackgroundBlob, StoryStatus } from '@features/stories/types';
@@ -54,7 +58,6 @@ import { BackgroundColorType, BackgroundType, MediaType } from '@storysdk/react'
 import { AppFeatures } from '@features/user/consts';
 import { Icon, SwitchGroup } from '@components';
 import { getActiveStoriesFlattenedArr, getInitStoryParams } from '@utils';
-import { SettingsButton } from '../../editorSettings/components/SettingsButton/SettingsButton';
 import { SettingsSelect } from '../../editorSettings/components/SettingsSelect/SettingsSelect';
 import { ControlGroup } from '../../editorSettings/components/ControlGroup/ControlGroup';
 import { SettingsInput } from '../../editorSettings/components/SettingsInput/SettingsInput';
@@ -100,8 +103,8 @@ export const StoryDesignTools: React.FC = () => {
 
   const currentGroup = useGetCurrentGroup(type, templateId ?? groupId, !!templateId);
   const currentSizePreset = useMemo(
-    () => currentGroup.settings?.sizePreset ?? SizePresetKeys.IphoneLarge,
-    [currentGroup.settings?.sizePreset]
+    () => currentGroup?.settings?.sizePreset ?? SizePresetKeys.IphoneLarge,
+    [currentGroup?.settings?.sizePreset]
   );
 
   const positionsValues = getActiveStoriesFlattenedArr(stories).map((_, index) => ({
@@ -250,7 +253,7 @@ export const StoryDesignTools: React.FC = () => {
               }
             })
           );
-        } else if (appId && groupId) {
+        } else if (appId && groupId && app.currentLocale) {
           const newWidgets = stories[selectedLayersGroupId].layers[layerId].widgets.map(
             (widget) => ({
               ...widget,
@@ -314,7 +317,7 @@ export const StoryDesignTools: React.FC = () => {
 
   const handleChangeLocalesSync = (isSyncDesignActive: boolean) => {
     if (appId && groupId && selectedStoryId && selectedLayersGroupId) {
-      if (storyEditorState?.story && app.current) {
+      if (storyEditorState?.story && app.current && app.currentLocale) {
         if (isSyncDesignActive) {
           storyEditorDispatch?.({
             type: StoryEditorAction.UPDATE_STORY,
@@ -377,6 +380,25 @@ export const StoryDesignTools: React.FC = () => {
 
     if (status === StoryStatus.ACTIVE) {
       dispatch(currentStoriesSlice.actions.setLastPublishedStoryId(selectedStoryId));
+    }
+  };
+
+  const handleChangeSatusToAllStories = (status: StoryStatus) => {
+    if (appId && groupId) {
+      dispatch(
+        fetchUpdateAllGroupStoriesStatus({
+          appId,
+          groupId,
+          status
+        })
+      );
+    } else if (templateId) {
+      dispatch(
+        fetchUpdateAllGroupTemplateStoriesStatus({
+          templateId,
+          status
+        })
+      );
     }
   };
 
@@ -505,6 +527,7 @@ export const StoryDesignTools: React.FC = () => {
         />
       </SettingsBox.Group>
       {!isOnDefaultLocale &&
+        !!app.currentLocale &&
         (currentGroup?.type === GroupsType.GROUP ||
           (type === GroupsType.TEMPLATE && category === Templates.Category.STORIES)) && (
           <SettingsBox.Group>
@@ -512,9 +535,11 @@ export const StoryDesignTools: React.FC = () => {
               isChecked={!!selectedStory?.storyData[app.currentLocale].is_sync_design_active}
               label={t('editor.designChange')}
               onToggle={() =>
-                handleChangeLocalesSync(
-                  !selectedStory?.storyData[app.currentLocale].is_sync_design_active
-                )
+                app.currentLocale
+                  ? handleChangeLocalesSync(
+                    !selectedStory?.storyData[app.currentLocale].is_sync_design_active
+                  )
+                  : undefined
               }
             />
           </SettingsBox.Group>
@@ -549,24 +574,58 @@ export const StoryDesignTools: React.FC = () => {
       </SettingsBox.Group>
       <SettingsBox.Group>
         <SettingsBox.Field>
-          <SettingsButton
-            icon={<Icon name={isPublished ? 'archive' : 'publish'} />}
-            onClick={() =>
-              onActionClickCollaborator(AppCollaborationFeatures.PUBLISH_STORIES, () =>
-                !isPublished
-                  ? onActionClick(AppFeatures.PUBLISH_STORIES, () => {
+          {isPublished ? (
+            <SettingsButton
+              icon={<Icon name="archive" />}
+              onClick={() =>
+                onActionClickCollaborator(AppCollaborationFeatures.PUBLISH_STORIES, () =>
+                  !isPublished
+                    ? onActionClick(AppFeatures.PUBLISH_STORIES, () => {
+                      interactiveWidgetIds.length > 0
+                        ? onActionClick(AppFeatures.INTERACTIVE_WIDGETS, () => {
+                          handleChangeSatus(StoryStatus.ACTIVE);
+                        })
+                        : handleChangeSatus(StoryStatus.ACTIVE);
+                    })
+                    : handleChangeSatus(StoryStatus.DRAFT)
+                )
+              }
+            >
+              {t('dashboard.stories.removeToDraft')}
+            </SettingsButton>
+          ) : (
+            <SettingsDropdownButton
+              icon={<Icon name="publish" />}
+              options={[
+                {
+                  value: StoryStatus.ACTIVE,
+                  title: t('dashboard.stories.publishAll')
+                }
+              ]}
+              onChange={(value: StoryStatus) => {
+                if (value === StoryStatus.ACTIVE) {
+                  onActionClickCollaborator(AppCollaborationFeatures.PUBLISH_STORIES, () =>
+                    onActionClick(AppFeatures.PUBLISH_STORIES, () => {
+                      handleChangeSatusToAllStories(StoryStatus.ACTIVE);
+                    })
+                  );
+                }
+              }}
+              onClick={() =>
+                onActionClickCollaborator(AppCollaborationFeatures.PUBLISH_STORIES, () =>
+                  onActionClick(AppFeatures.PUBLISH_STORIES, () => {
                     interactiveWidgetIds.length > 0
                       ? onActionClick(AppFeatures.INTERACTIVE_WIDGETS, () => {
                         handleChangeSatus(StoryStatus.ACTIVE);
                       })
                       : handleChangeSatus(StoryStatus.ACTIVE);
                   })
-                  : handleChangeSatus(StoryStatus.DRAFT)
-              )
-            }
-          >
-            {isPublished ? t('dashboard.stories.removeToDraft') : t('dashboard.stories.publish')}
-          </SettingsButton>
+                )
+              }
+            >
+              {t('dashboard.stories.publish')}
+            </SettingsDropdownButton>
+          )}
         </SettingsBox.Field>
 
         {type !== GroupsType.TEMPLATE && (
@@ -579,7 +638,14 @@ export const StoryDesignTools: React.FC = () => {
 
         {isOnDefaultLocale && (
           <SettingsBox.Field>
-            <SettingsButton icon={<Icon name="copy" />} onClick={handleCopyLayersGroup}>
+            <SettingsButton
+              icon={<Icon name="copy" />}
+              onClick={() =>
+                onActionClickCollaborator(AppCollaborationFeatures.CREATE_STORIES, () => {
+                  onActionClick(AppFeatures.CREATE_STORIES, handleCopyLayersGroup);
+                })
+              }
+            >
               {t('editor.duplicate')}
             </SettingsButton>
           </SettingsBox.Field>

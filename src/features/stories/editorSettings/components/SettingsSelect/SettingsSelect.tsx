@@ -1,8 +1,8 @@
-import React from 'react';
+import React, { RefObject } from 'react';
 import block from 'bem-cn';
-import './SettingsSelect.scss';
 import { Icon } from '@components';
 import { useVisible } from '@hooks';
+import './SettingsSelect.scss';
 
 const b = block('SettingsSelect');
 
@@ -27,7 +27,7 @@ export const SettingsSelect: React.FC<SettingsSelectProps> = (props) => {
     onChange
   } = props;
 
-  const { ref, isVisible, setIsVisible } = useVisible(false);
+  const { ref, isVisible, additionalRef, setIsVisible } = useVisible(false);
 
   const handleToggle = () => {
     setIsVisible(!isVisible);
@@ -44,7 +44,11 @@ export const SettingsSelect: React.FC<SettingsSelectProps> = (props) => {
 
   return (
     <div className={`${b()} ${className ?? ''}`}>
-      <button className={b('btn')} onClick={handleToggle}>
+      <button
+        className={b('btn')}
+        ref={additionalRef as RefObject<HTMLButtonElement>}
+        onClick={handleToggle}
+      >
         {leftTitleChildren}
         <span className={`${b('title')} ${titleClassName ?? ''}`}>{`${displayValue ?? selectedTitle
           }`}</span>

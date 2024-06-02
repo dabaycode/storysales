@@ -28,7 +28,9 @@ export const useGetActionByAccess = () => {
       if (
         userSubcription.isSubscribed &&
         AccesibleFeaturesByPlan[plan as AppPlan][feature] &&
-        (feature === AppFeatures.CREATE_STORIES || feature === AppFeatures.CREATE_ONBOARDING) &&
+        (feature === AppFeatures.CREATE_STORIES ||
+          feature === AppFeatures.CREATE_ONBOARDING ||
+          feature === AppFeatures.PUBLISH_STORIES) &&
         (LimitsByPlan[plan as AppPlan][AppLimits.STORIES_COUNT] === 0 ||
           LimitsByPlan[plan as AppPlan][AppLimits.STORIES_COUNT] > userSubcription.storiesCount)
       ) {
@@ -39,12 +41,13 @@ export const useGetActionByAccess = () => {
         feature === AppFeatures.COLLABORATORS &&
         (LimitsByPlan[plan as AppPlan][AppLimits.COLLABORATORS_COUNT] === 0 ||
           LimitsByPlan[plan as AppPlan][AppLimits.COLLABORATORS_COUNT] >
-            userSubcription.collaboratorsCount)
+          userSubcription.collaboratorsCount)
       ) {
         isAccessible = true;
       } else if (
         userSubcription.isSubscribed &&
         feature !== AppFeatures.CREATE_STORIES &&
+        feature !== AppFeatures.PUBLISH_STORIES &&
         feature !== AppFeatures.CREATE_ONBOARDING &&
         feature !== AppFeatures.COLLABORATORS &&
         AccesibleFeaturesByPlan[plan as AppPlan][feature]
@@ -61,10 +64,10 @@ export const useGetActionByAccess = () => {
             text: t('notification.subscription.needAction'),
             action: isAppOwner
               ? {
-                  text: t('plans.upgrade'),
-                  link: '/account/plans',
-                  icon: 'upgrade-arrow'
-                }
+                text: t('plans.upgrade'),
+                link: '/account/plans',
+                icon: 'upgrade-arrow'
+              }
               : undefined
           })
         );
@@ -77,10 +80,10 @@ export const useGetActionByAccess = () => {
               : t('notification.subscription.dontHaveAccessCollaborator'),
             action: isAppOwner
               ? {
-                  text: t('plans.upgrade'),
-                  link: '/account/plans',
-                  icon: 'upgrade-arrow'
-                }
+                text: t('plans.upgrade'),
+                link: '/account/plans',
+                icon: 'upgrade-arrow'
+              }
               : undefined
           })
         );

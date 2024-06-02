@@ -7,6 +7,7 @@ import { useSelector } from 'react-redux';
 import { RootState } from '@store';
 import Skeleton from 'react-loading-skeleton';
 import { AppCollaborationFeatures, useGetAccessByCollaboratorRole } from '@features';
+import { UserRole } from '@features/user/types';
 import {
   Logo,
   IconDashboardAnalytics,
@@ -30,6 +31,7 @@ export const AppSideNav: React.FC<AppSideNavProps> = (props) => {
   const { className, isLoading, onlyLogo } = props;
   const location = useLocation();
   const currentAppId = useSelector((store: RootState) => store.appManager.current?.id);
+  const userRole = useSelector((store: RootState) => store.user.user.role);
 
   const module = location.pathname.split('/')[2];
   const tab = location.pathname.split('/')[3];
@@ -147,7 +149,7 @@ export const AppSideNav: React.FC<AppSideNavProps> = (props) => {
                   {t('dashboard.sideMenu.settings')}
                 </Link>
               )}
-              {isAppBillingAvailable && (
+              {isAppBillingAvailable && userRole !== UserRole.ADMIN && (
                 <Link
                   className={b('link', {
                     current: tab === 'billing'

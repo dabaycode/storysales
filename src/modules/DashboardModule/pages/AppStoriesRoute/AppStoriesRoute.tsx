@@ -64,7 +64,7 @@ export const AppStoriesRoute: React.FC = () => {
     <div className={b()}>
       <div className={b('groups')}>
         <GroupsLine
-          currentAppId={groupsList.appId}
+          currentAppId={groupsList.appId ?? undefined}
           groups={groupsList.groups}
           loadStatus={groupsList.status}
           redirectLink={dashboardRiderectLink}

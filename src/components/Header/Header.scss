@@ -71,6 +71,18 @@
     transition: .225s all ease-in-out;
   }
 
+  &__authControlContainer {
+    display: flex;
+    flex-direction: column;
+  }
+
+  &__authControlText {
+    &_small {
+      font-size: 12px;
+      line-height: 15px;
+    }
+  }
+
   &__authControl {
     display: flex;
     align-items: center;
@@ -114,7 +126,6 @@
   }
 
   &__authDropdown {
-
     background: #18182E;
     border: 1px solid map-get($theme-colors, 'black');
     border-radius: 12px;

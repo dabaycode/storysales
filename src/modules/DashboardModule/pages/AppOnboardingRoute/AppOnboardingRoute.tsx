@@ -67,7 +67,7 @@ export const AppOnboardingRoute: React.FC = () => {
     <div className={b()}>
       <div className={b('groups')}>
         <GroupsLine
-          currentAppId={groupsList.appId}
+          currentAppId={groupsList.appId ?? undefined}
           groups={groupsList.onboardings}
           loadStatus={groupsList.status}
           redirectLink={dashboardRiderectLink}

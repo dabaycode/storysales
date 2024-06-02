@@ -43,7 +43,13 @@ export const useFetchStories = (params: {
   const storiesLoadingStatus = type === GroupsType.TEMPLATE ? templateStoriesStatus : storiesStatus;
 
   useEffect(() => {
-    if (groupLoadingStatus !== 'loaded' || appLoadingStatus !== 'loaded' || stopFetching) return;
+    if (
+      groupLoadingStatus !== 'loaded' ||
+      appLoadingStatus !== 'loaded' ||
+      stopFetching ||
+      !currentLocale
+    )
+      return;
 
     if (
       storiesLoadingStatus !== 'pending' ||
@@ -57,14 +63,12 @@ export const useFetchStories = (params: {
     }
   }, [
     groupId,
-    dispatch,
     appId,
     currentLocale,
     prevLocale,
     groupLoadingStatus,
     appLoadingStatus,
     stopFetching,
-    templateId,
-    selectedLayersGroupId
+    templateId
   ]);
 };
