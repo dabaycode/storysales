@@ -41,7 +41,7 @@ export const API = {
               react: 'circle',
               web: 'circle'
             },
-            isShowMockup: false,
+            isShowMockup: true,
             fonts: [
               {
                 family: 'Roboto',
@@ -384,6 +384,15 @@ export const API = {
         url: `/group_templates/${params.templateId}/group_template_stories/${params.storyId}`
       });
     },
+    updateStatuses(params: { templateId: string; status: StoryStatus }) {
+      return axios({
+        method: 'post',
+        url: `/group_templates/${params.templateId}/group_template_stories/update-statuses`,
+        data: {
+          status: params.status
+        }
+      });
+    },
     remove(params: { templateId: string; storyId: string }) {
       return axios({
         method: 'delete',
@@ -518,7 +527,6 @@ export const API = {
         url: `/apps/${params.appId}/groups/${params.groupId}/stories/${params.storyId}`
       });
     },
-
     updateStatuses(params: { appId: string; groupId: string; status: StoryStatus }) {
       return axios({
         method: 'post',

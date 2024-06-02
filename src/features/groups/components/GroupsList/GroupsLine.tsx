@@ -25,7 +25,7 @@ const b = block('GroupsLine');
 interface GroupsLineProps {
   groups: StoriesGroup[];
   loadStatus: string;
-  currentAppId: string | null;
+  currentAppId?: string;
   redirectLink: string;
   type?: GroupsType;
   onLoad(appId: string): void;
@@ -68,7 +68,7 @@ export const GroupsLine: React.FC<GroupsLineProps> = ({
     ) {
       onLoad(appState.appManager.current.id);
     }
-  }, [dispatch, currentLocale, appState.appManager]);
+  }, [dispatch, currentLocale, appState.appManager.current?.id, appState.appManager.status]);
 
   useEffect(() => {
     if (!groupId && groups.length > 0 && appId === currentAppId) {
@@ -77,7 +77,10 @@ export const GroupsLine: React.FC<GroupsLineProps> = ({
   }, [appId, groupId, currentAppId, groups, appState.user.user, history, redirectLink]);
 
   const handleOpenModal = () => setOpen(true);
-  const handleCloseModal = () => setOpen(false);
+  const handleCloseModal = (groupId?: string) => {
+    history.push(`/dashboard/${appId}/stories/${groupId}`);
+    setOpen(false);
+  };
 
   const initialCroppedState = {
     dataUrl: null,
@@ -151,6 +154,7 @@ export const GroupsLine: React.FC<GroupsLineProps> = ({
       {type === GroupsType.GROUP && (
         <CreateGroupModal
           clearCurrentImage={() => setCroppedImage(initialCroppedState)}
+          currentAppId={currentAppId}
           currentImage={croppedImage}
           isOpen={isOpen}
           onClose={handleCloseModal}

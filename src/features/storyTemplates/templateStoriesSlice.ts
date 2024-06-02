@@ -435,6 +435,27 @@ export const templateStoriesSlice = createSlice({
         action.payload.currentLocale
       ].is_hidden = action.payload.isHidden;
     },
+    setStatusToAllStories(
+      state,
+      action: PayloadAction<{
+        status: StoryStatus;
+        currentLocale: string;
+      }>
+    ) {
+      const stories = state.stories;
+      const currentLocale = action.payload.currentLocale;
+
+      for (const layersGroupId in stories) {
+        if (Object.prototype.hasOwnProperty.call(stories, layersGroupId)) {
+          for (const storyId in stories[layersGroupId].layers) {
+            if (Object.prototype.hasOwnProperty.call(stories[layersGroupId].layers, storyId)) {
+              state.stories[layersGroupId].layers[storyId].storyData[currentLocale].status =
+                action.payload.status;
+            }
+          }
+        }
+      }
+    },
     setLayerData(
       state,
       action: PayloadAction<{
@@ -1294,6 +1315,77 @@ export const fetchUpdateTemplateLayersGroupSchedule = createAsyncThunk<
       informSlice.actions.addMessage({
         type: MessageTypes.ERROR,
         text: i18n.t('notification.stories.updateError')
+      })
+    );
+  }
+});
+
+export const fetchUpdateAllGroupTemplateStoriesStatus = createAsyncThunk<
+  void,
+  {
+    templateId: string;
+    status: StoryStatus;
+    noNotification?: boolean;
+  },
+  { state: RootState }
+>('stories/fetchUpdateAllGroupTemplateStoriesStatus', async (params, { dispatch, getState }) => {
+  const { appManager } = getState();
+
+  let isSuccessful = false;
+  const currentLocale = appManager.currentLocale || appManager.current?.appLocalization.default;
+
+  const { data } = await API.templateStories.updateStatuses({
+    ...params
+  });
+
+  if (data.data && !data.error) {
+    isSuccessful = true;
+    dispatch(
+      templateStoriesSlice.actions.setStatusToAllStories({
+        status: params.status,
+        currentLocale
+      })
+    );
+  }
+
+  if (params.noNotification) {
+    return;
+  }
+
+  if (isSuccessful) {
+    switch (params.status) {
+      case StoryStatus.ACTIVE:
+        dispatch(
+          informSlice.actions.addMessage({
+            type: MessageTypes.SUCCESS,
+            text: i18n.t('notification.stories.publishedAll')
+          })
+        );
+
+        break;
+      case StoryStatus.DRAFT:
+        dispatch(
+          informSlice.actions.addMessage({
+            type: MessageTypes.SUCCESS,
+            text: i18n.t('notification.stories.draftedAll')
+          })
+        );
+        break;
+
+      case StoryStatus.INACTIVE:
+        dispatch(
+          informSlice.actions.addMessage({
+            type: MessageTypes.SUCCESS,
+            text: i18n.t('notification.stories.archivedAll')
+          })
+        );
+        break;
+    }
+  } else {
+    dispatch(
+      informSlice.actions.addMessage({
+        type: MessageTypes.ERROR,
+        text: i18n.t('notification.stories.updatedErrorAll')
       })
     );
   }

@@ -394,7 +394,16 @@ export const DashboardStories: React.FC<PropsType> = ({ isLoading, type }) => {
                               {filter === StoryStatus.DRAFT && (
                                 <button
                                   className={b('toolbarBtn')}
-                                  onClick={() => handleCopyLayersGroup(story)}
+                                  onClick={() =>
+                                    onActionClickCollaborator(
+                                      AppCollaborationFeatures.CREATE_STORIES,
+                                      () => {
+                                        onActionClick(AppFeatures.CREATE_STORIES, () =>
+                                          handleCopyLayersGroup(story)
+                                        );
+                                      }
+                                    )
+                                  }
                                 >
                                   <Icon
                                     className={b('toolbarBtnIcon', { white: true }).toString()}

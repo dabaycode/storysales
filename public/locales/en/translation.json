@@ -58,7 +58,8 @@
         "settings": "Settings",
         "account": "Account",
         "billing": "Billing",
-        "logout": "Logout"
+        "logout": "Logout",
+        "administrator": "Administrator"
     },
     "dashboard": {
         "sideMenu": {

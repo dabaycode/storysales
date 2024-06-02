@@ -6,7 +6,7 @@ import { useTranslation } from 'react-i18next';
 import { useSelector } from 'react-redux';
 import { RootState, useAppDispatch } from '@store';
 import { productsSlice } from '@features/products/productsSlice';
-import { AppPlan } from '@features/user/types';
+import { AppPlan, UserRole } from '@features/user/types';
 import {
   Logo,
   IconSelectArrowFresh,
@@ -133,9 +133,17 @@ export const Header: React.FC<HeaderProps> = (props) => {
               <div className={b('authControl')}>
                 <IconProfile className={b('authControlIcon').toString()} />
 
-                <span className={b('authControlText')}>
-                  {Auth.user ? Auth.user.fullName : 'unknown'}
-                </span>
+                <div className={b('authControlContainer')}>
+                  <span className={b('authControlText')}>
+                    {Auth.user ? Auth.user.fullName : 'unknown'}
+                  </span>
+
+                  {user.role === UserRole.ADMIN && (
+                    <span className={b('authControlText', { small: true })}>
+                      {t('nav.administrator')}
+                    </span>
+                  )}
+                </div>
 
                 <IconSelectArrowFresh className={b('authControlArrow').toString()} />
               </div>

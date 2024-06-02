@@ -6,7 +6,7 @@ interface Props {
   isOpen: boolean;
   currentImage: CropProps;
   currentAppId?: string;
-  onClose(): void;
+  onClose(groupId?: string): void;
   clearCurrentImage(): void;
   onImageLoaded(params: CropProps): void;
 }

@@ -21,7 +21,6 @@ import { useCurrentStoriesType, useGetCurrentGroup } from '@features/stories/hoo
 import { getStoriesFlattenedArr } from '@utils';
 import { HeaderButton, IconShare } from '@components';
 import { useCurrentSizePreset } from '@hooks';
-import { PreviewSettings } from './_components/PreviewSettings';
 import './EditorHeader.scss';
 import '@storysdk/react/dist/bundle.css';
 
@@ -47,6 +46,7 @@ export const EditorHeader: React.FC = memo(() => {
   const selectedLayersGroupId = useSelector(
     (store: RootState) => store[currentStoriesType].editor.selectedLayersGroupId
   );
+  const currentApp = useSelector((store: RootState) => store.appManager.current);
 
   const selectedStory = selectedLayersGroupId ? stories[selectedLayersGroupId] : null;
 
@@ -152,70 +152,64 @@ export const EditorHeader: React.FC = memo(() => {
         )}
 
         {Object.values(stories).length > 0 && currentGroup && (
-          <>
-            <CustomGroupControl
-              group={{
-                id: currentGroup?.id,
-                imageUrl: currentGroup?.image,
-                title: currentGroup?.title,
-                type: getCurrentGroupType(),
-                settings: currentGroup.settings,
-                // @ts-ignore
-                stories: getStoriesFlattenedArr(stories)
-                  .filter((item) => currentLocale && !item.storyData[currentLocale].is_hidden)
-                  .sort((storyA, storyB) => (storyA.position < storyB.position ? -1 : 1))
-                  .map((item) => ({
-                    ...item,
-                    storyData: item.widgets.map((widgetItem) => {
-                      let positionByResolutions =
-                        widgetItem.positionByResolutions[`${STORY_WIDTH}x${STORY_HEIGHT}`];
+          <CustomGroupControl
+            group={{
+              id: currentGroup?.id,
+              imageUrl: currentGroup?.image,
+              title: currentGroup?.title,
+              type: getCurrentGroupType(),
+              settings: currentGroup.settings,
+              // @ts-ignore
+              stories: getStoriesFlattenedArr(stories)
+                .filter((item) => currentLocale && !item.storyData[currentLocale].is_hidden)
+                .sort((storyA, storyB) => (storyA.position < storyB.position ? -1 : 1))
+                .map((item) => ({
+                  ...item,
+                  storyData: item.widgets.map((widgetItem) => {
+                    let positionByResolutions =
+                      widgetItem.positionByResolutions[`${STORY_WIDTH}x${STORY_HEIGHT}`];
 
-                      if (
+                    if (
+                      widgetItem.positionByResolutions[
+                      `${currentSizePreset.width}x${currentSizePreset.height}`
+                      ]
+                    ) {
+                      positionByResolutions =
                         widgetItem.positionByResolutions[
                         `${currentSizePreset.width}x${currentSizePreset.height}`
-                        ]
-                      ) {
-                        positionByResolutions =
-                          widgetItem.positionByResolutions[
-                          `${currentSizePreset.width}x${currentSizePreset.height}`
-                          ];
-                      }
+                        ];
+                    }
 
-                      return {
-                        ...widgetItem,
-                        position: positionByResolutions
-                      };
-                    }),
-                    positionIndex: item.position
-                  }))
-              }}
-              handleCloseModal={handleClosePreviewModal}
-              handleNextGroup={() => undefined}
-              handlePrevGroup={() => undefined}
-              isCacheDisabled
-              isEditorMode
-              isFirstGroup
-              isForceCloseAvailable
-              isLastGroup
-              isProgressHidden={
-                type === GroupsType.TEMPLATE && category === Templates.Category.ONBOARDING
-              }
-              isShowMockup={isShowMockup}
-              isShowing={isPreviewOpen}
-              isStatusBarActive
-              startStoryId={selectedStoryId ?? undefined}
-              storyHeight={currentSizePreset.height}
-              storyWidth={currentSizePreset.width}
-            >
-              <HeaderButton color="primary" icon="play" onClick={() => setIsPreviewOpen(true)}>
-                {t('editor.header.preview')}
-              </HeaderButton>
-            </CustomGroupControl>
-            <PreviewSettings
-              isShowMockup={isShowMockup}
-              onToggleMockup={(isShow) => setIsShowMockup(isShow)}
-            />
-          </>
+                    return {
+                      ...widgetItem,
+                      position: positionByResolutions
+                    };
+                  }),
+                  positionIndex: item.position
+                }))
+            }}
+            handleCloseModal={handleClosePreviewModal}
+            handleNextGroup={() => undefined}
+            handlePrevGroup={() => undefined}
+            isCacheDisabled
+            isEditorMode
+            isFirstGroup
+            isForceCloseAvailable
+            isLastGroup
+            isProgressHidden={
+              type === GroupsType.TEMPLATE && category === Templates.Category.ONBOARDING
+            }
+            isShowMockup={currentApp?.settings?.isShowMockup}
+            isShowing={isPreviewOpen}
+            isStatusBarActive
+            startStoryId={selectedStoryId ?? undefined}
+            storyHeight={currentSizePreset.height}
+            storyWidth={currentSizePreset.width}
+          >
+            <HeaderButton color="primary" icon="play" onClick={() => setIsPreviewOpen(true)}>
+              {t('editor.header.preview')}
+            </HeaderButton>
+          </CustomGroupControl>
         )}
       </div>
     </div>

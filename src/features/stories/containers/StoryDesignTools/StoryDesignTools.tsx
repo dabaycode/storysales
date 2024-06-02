@@ -7,6 +7,7 @@ import {
   fetchCreateTemplateStory,
   fetchRemoveTemplateLayersGroup,
   fetchRemoveTemplateStory,
+  fetchUpdateAllGroupTemplateStoriesStatus,
   fetchUpdateTemplateLayersGroupStatus,
   fetchUpdateTemplateStoryBackground,
   getInteractiveWidgetIds,
@@ -102,8 +103,8 @@ export const StoryDesignTools: React.FC = () => {
 
   const currentGroup = useGetCurrentGroup(type, templateId ?? groupId, !!templateId);
   const currentSizePreset = useMemo(
-    () => currentGroup.settings?.sizePreset ?? SizePresetKeys.IphoneLarge,
-    [currentGroup.settings?.sizePreset]
+    () => currentGroup?.settings?.sizePreset ?? SizePresetKeys.IphoneLarge,
+    [currentGroup?.settings?.sizePreset]
   );
 
   const positionsValues = getActiveStoriesFlattenedArr(stories).map((_, index) => ({
@@ -391,6 +392,13 @@ export const StoryDesignTools: React.FC = () => {
           status
         })
       );
+    } else if (templateId) {
+      dispatch(
+        fetchUpdateAllGroupTemplateStoriesStatus({
+          templateId,
+          status
+        })
+      );
     }
   };
 
@@ -630,7 +638,14 @@ export const StoryDesignTools: React.FC = () => {
 
         {isOnDefaultLocale && (
           <SettingsBox.Field>
-            <SettingsButton icon={<Icon name="copy" />} onClick={handleCopyLayersGroup}>
+            <SettingsButton
+              icon={<Icon name="copy" />}
+              onClick={() =>
+                onActionClickCollaborator(AppCollaborationFeatures.CREATE_STORIES, () => {
+                  onActionClick(AppFeatures.CREATE_STORIES, handleCopyLayersGroup);
+                })
+              }
+            >
               {t('editor.duplicate')}
             </SettingsButton>
           </SettingsBox.Field>
