@@ -78,7 +78,9 @@ export const GroupsLine: React.FC<GroupsLineProps> = ({
 
   const handleOpenModal = () => setOpen(true);
   const handleCloseModal = (groupId?: string) => {
-    history.push(`/dashboard/${appId}/stories/${groupId}`);
+    history.push(
+      `/dashboard/${appId}/${type === GroupsType.GROUP ? 'stories' : 'onboarding'}/${groupId}`
+    );
     setOpen(false);
   };
 
