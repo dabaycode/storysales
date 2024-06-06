@@ -1,4 +1,7 @@
 .MessagesContainer {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
   position: absolute;
   top: 64px;
   right: 24px;

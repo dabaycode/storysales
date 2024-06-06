@@ -316,7 +316,8 @@ export const fetchGetApp = createAsyncThunk(
           subscriptionStart: data.data.subscription_start,
           subscriptionEnd: data.data.subscription_finish,
           isStartTrial: data.data.price_id === process.env.REACT_APP_STRIPE_DEFAULT_PRICE_ID,
-          storiesCount: data.data.stories_count,
+          storiesCount: data.data.stories_count.all_stories_count,
+          publishedStoriesCount: data.data.stories_count.active_stories_count,
           collaboratorsCount: data.data.collaborators_count
         })
       );
@@ -334,7 +335,6 @@ export const fetchGetApps = createAsyncThunk(
       const apps: AppBase[] = data.data.map((app: any) => ({
         id: app.id,
         title: app.title,
-        storiesCount: app.stories_count,
         ownerId: app.user_id
       }));
 

@@ -42,7 +42,7 @@ export const DowngradeModal: React.FC<DowngradeModalProps> = ({ isOpen, plan, on
   const currentSubscription = useSelector(
     (store: RootState) => store.subscriptions.currentSubscription
   );
-  const currentApp = useGetCurrentApp();
+
   const dispatch = useAppDispatch();
 
   useEffect(() => {
@@ -56,7 +56,7 @@ export const DowngradeModal: React.FC<DowngradeModalProps> = ({ isOpen, plan, on
       const apps: AppBase[] = data.data.map((app: any) => ({
         id: app.app_id,
         title: app.app_title,
-        storiesCount: app.stories_count
+        storiesCount: app.stories_count.all_stories_count
       }));
 
       setApps(apps);

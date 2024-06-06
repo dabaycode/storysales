@@ -265,6 +265,7 @@ export const StoryDesignTools: React.FC = () => {
             fetchCreateStory({
               appId,
               groupId,
+              type,
               story: {
                 ...stories[selectedLayersGroupId].layers[layerId],
                 widgets: newWidgets,
@@ -441,6 +442,7 @@ export const StoryDesignTools: React.FC = () => {
           fetchCreateStory({
             appId,
             groupId,
+            type,
             story: getInitStoryParams({
               position: stories[selectedLayersGroupId].position,
               layerData: {

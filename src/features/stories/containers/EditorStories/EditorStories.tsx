@@ -38,6 +38,7 @@ import {
 import { EditorMode, EditorStoriesMode, ScheduleTimeType, Story } from '@features/stories/types';
 import { StoryEditorAction, useStoryEditor, useStoryEditorDispatch } from '@modules';
 import { useCardScale, useCardSize, useCurrentSizePreset, useElementSize } from '@hooks';
+import { IconAddPlus } from '@components';
 import { fetchUpdateLayersGroupSchedule, storiesSlice } from '../../storiesSlice';
 import AddStory from '../AddStory/AddStory';
 import { StoryEditor } from '../StoryEditor';
@@ -612,6 +613,11 @@ export const EditorStories: React.FC<EditorStoriesProps> = () => {
         {isShowTitle && (
           <div className={b('titleContainer')}>
             <p className={b('title')}>{currentGroup?.title}</p>
+            {storiesCount > 0 &&
+              onDefaultLocale &&
+              (type === GroupsType.GROUP || type === GroupsType.TEMPLATE) && (
+                <AddStory isEditorMode type={type} view="button" />
+              )}
             <span className={b('counter')}>
               {storiesCount} {t('editor.stories')}
             </span>
@@ -640,10 +646,11 @@ export const EditorStories: React.FC<EditorStoriesProps> = () => {
                   top: cardTop
                 }}
               >
-                {onDefaultLocale || type === GroupsType.TEMPLATE ? (
+                {(onDefaultLocale && (type === GroupsType.ONBOARDING || storiesCount === 0)) ||
+                  type === GroupsType.TEMPLATE ? (
                   <AddStory isEditorMode type={type} />
                 ) : (
-                  <StoryCardMessage text={t('editor.noCreateStories')} />
+                  <>{!onDefaultLocale && <StoryCardMessage text={t('editor.noCreateStories')} />}</>
                 )}
               </div>
             </div>

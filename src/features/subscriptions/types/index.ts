@@ -1,3 +1,5 @@
+import { AppPlan } from '@features/user/types';
+
 export interface Subscription {
   id: string;
   currency: string;
@@ -21,7 +23,7 @@ export interface Subscription {
     amount: number;
     interval: string;
     currency: string;
-    name?: string;
+    name?: AppPlan;
     description?: string;
   };
 }
