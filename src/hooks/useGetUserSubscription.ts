@@ -17,6 +17,7 @@ interface UserSubscription {
   isAppOwner: boolean;
   subscriptionStatus?: UserSubscriptionStatus;
   storiesCount: number;
+  publishedStoriesCount: number;
   collaboratorsCount: number;
 }
 
@@ -31,6 +32,7 @@ export const useGetUserSubscription = () => {
     trialLeft: 0,
     subscriptionLeft: 0,
     storiesCount: 0,
+    publishedStoriesCount: 0,
     collaboratorsCount: 0,
     isTrialing: false,
     isSubscribed: false,
@@ -50,6 +52,7 @@ export const useGetUserSubscription = () => {
         subscriptionLeft: 0,
         collaboratorsCount: currentApp?.collaboratorsCount || 0,
         storiesCount: currentApp?.storiesCount || 0,
+        publishedStoriesCount: currentApp?.publishedStoriesCount || 0,
         isTrialing: false,
         isSubscribed: true,
         isUnpaid: false,
@@ -66,6 +69,7 @@ export const useGetUserSubscription = () => {
         subscriptionLeft: 0,
         collaboratorsCount: currentApp?.collaboratorsCount || 0,
         storiesCount: currentApp?.storiesCount || 0,
+        publishedStoriesCount: currentApp?.publishedStoriesCount || 0,
         isTrialing: false,
         isSubscribed: true,
         isUnpaid: false,
@@ -104,6 +108,7 @@ export const useGetUserSubscription = () => {
         plan: userPlan,
         subscriptionId: currentApp?.subscriptionId || '',
         storiesCount: currentApp?.storiesCount || 0,
+        publishedStoriesCount: currentApp?.publishedStoriesCount || 0,
         collaboratorsCount: currentApp?.collaboratorsCount || 0,
         isTrialing:
           (currentApp.subscriptionStatus === UserSubscriptionStatus.TRIALING &&

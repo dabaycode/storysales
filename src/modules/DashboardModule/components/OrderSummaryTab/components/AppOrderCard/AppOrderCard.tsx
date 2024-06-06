@@ -2,7 +2,7 @@ import React, { useMemo, useState } from 'react';
 import block from 'bem-cn';
 import { useTranslation } from 'react-i18next';
 import { RootState, useAppDispatch } from '@store';
-import { App, Subscription } from '@features';
+import { App, AppLimits, LimitsByPlan, Subscription } from '@features';
 import { productsSlice } from '@features/products/productsSlice';
 import { DateTime } from 'luxon';
 import { useSelector } from 'react-redux';
@@ -47,12 +47,31 @@ export const AppOrderCard: React.FC<AppOrderCardProps> = ({ app, subscription })
 
   const [isModalOpen, setIsModalOpen] = useState(false);
 
-  const intervalText = useMemo(() => {
-    if (!subscription || subscription?.plan?.name === AppPlan.FREE) return '';
+  const getPlanLimits = (plan: AppPlan) =>
+    `${!LimitsByPlan[plan][AppLimits.STORIES_COUNT]
+      ? '∞'
+      : LimitsByPlan[plan][AppLimits.STORIES_COUNT]
+    } ${t('user.stories')} / ${!LimitsByPlan[plan][AppLimits.APPS_COUNT] ? '∞' : LimitsByPlan[plan][AppLimits.APPS_COUNT]
+    } ${t('user.project')} / ${!LimitsByPlan[plan][AppLimits.COLLABORATORS_COUNT]
+      ? '∞'
+      : LimitsByPlan[plan][AppLimits.COLLABORATORS_COUNT]
+    } ${t('user.seats')}`;
 
-    return subscription?.plan?.interval === 'month'
-      ? t('dashboard.billing.billedMonthly')
-      : t('dashboard.billing.billedAnnually');
+  const descriptionEl = useMemo(() => {
+    if (subscription?.plan?.name) {
+      return (
+        <>
+          <span>
+            {subscription?.plan?.interval === 'month'
+              ? t('dashboard.billing.billedMonthly')
+              : t('dashboard.billing.billedAnnually')}
+          </span>
+          <span className={b('limitsText')}>{getPlanLimits(subscription.plan.name)}</span>
+        </>
+      );
+    }
+
+    return null;
   }, [subscription, t]);
 
   const getSubscriptionStatus = () => {
@@ -106,7 +125,7 @@ export const AppOrderCard: React.FC<AppOrderCardProps> = ({ app, subscription })
           }}
           actionText={t('dashboard.billing.change')}
           className={b('actionContainer').toString()}
-          description={intervalText}
+          descriptionEl={descriptionEl}
           theme="transparent"
           value={`${subscription?.plan?.name ?? app.plan} (${price})`}
         />

@@ -164,6 +164,7 @@ export const DashboardStories: React.FC<PropsType> = ({ isLoading, type }) => {
           fetchCreateStory({
             appId,
             groupId,
+            type,
             story: {
               ...stories[story.layerData.layersGroupId].layers[layerId],
               widgets: stories[story.layerData.layersGroupId].layers[layerId].widgets.map(

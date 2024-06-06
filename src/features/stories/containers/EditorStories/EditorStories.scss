@@ -27,7 +27,6 @@
     line-height: 40px;
     color: #ffffff;
     margin: 0;
-    margin-right: 20px;
   }
 
   &__titleContainer {
@@ -35,6 +34,20 @@
     align-items: center;
     padding: 0 24px;
     margin-bottom: 16px;
+    gap: 20px;
+  }
+
+  &__addBtn {
+    display: block;
+    background-color: map-get($theme-colors, 'grey');
+    border-radius: 50%;
+    width: 48px;
+    height: 48px;
+  }
+
+  &__addBtnIcon {
+    width: 14px;
+    height: 14px;
   }
 
   &__counter {

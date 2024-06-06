@@ -6,6 +6,7 @@ export interface AppBase {
   id: string;
   title: string;
   storiesCount?: number;
+  publishedStoriesCount?: number;
   ownerId: string;
 }
 

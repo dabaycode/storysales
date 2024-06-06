@@ -7,7 +7,7 @@ const b = block('FreshActionOutput');
 
 interface Props {
   value: string;
-  description?: string;
+  descriptionEl?: React.ReactNode;
   label?: string;
   theme?: 'light' | 'dark' | 'transparent';
   className?: string;
@@ -19,7 +19,7 @@ export const FreshActionOutput: React.FC<Props> = ({
   value,
   label,
   theme = 'light',
-  description,
+  descriptionEl,
   className,
   actionText,
   action
@@ -34,7 +34,7 @@ export const FreshActionOutput: React.FC<Props> = ({
     <div className={b({ transparent: theme === 'transparent' })}>
       <div className={b('valueContainer')}>
         <p className={b('value')}>{value}</p>
-        {description && <p className={b('description')}>{description}</p>}
+        {descriptionEl && <div className={b('description')}>{descriptionEl}</div>}
       </div>
       {actionText && action && (
         <button className={b('action')} onClick={action}>

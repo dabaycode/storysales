@@ -15,7 +15,7 @@ import { useTranslation } from 'react-i18next';
 import { StoryEditorAction, useStoryEditorDispatch } from '@modules';
 import { useCurrentStoriesType } from '@features/stories/hooks';
 import { AppFeatures } from '@features/user/consts';
-import { Icon } from '@components';
+import { Icon, IconAddPlus } from '@components';
 import { getInitStoryParams } from '@utils';
 import { fetchCreateStory } from '../../storiesSlice';
 import './AddStory.scss';
@@ -25,9 +25,10 @@ const b = block('AddStory');
 interface AddStoryProps {
   type: GroupsType;
   isEditorMode?: boolean;
+  view?: 'card' | 'button';
 }
 
-const AddStory: React.FC<AddStoryProps> = ({ isEditorMode, type }) => {
+const AddStory: React.FC<AddStoryProps> = ({ isEditorMode, type, view = 'card' }) => {
   const history = useHistory();
   const currentStoriesType = useCurrentStoriesType(type);
   const stories = useSelector((store: RootState) => store[currentStoriesType]);
@@ -80,8 +81,9 @@ const AddStory: React.FC<AddStoryProps> = ({ isEditorMode, type }) => {
         fetchCreateStory({
           appId,
           groupId,
+          type,
           story: getInitStoryParams({
-            position: lastLayersGroupPosition + 1
+            position: type === GroupsType.GROUP ? 1 : lastLayersGroupPosition + 1
           }),
           isEditor: isEditorMode
         })
@@ -98,34 +100,59 @@ const AddStory: React.FC<AddStoryProps> = ({ isEditorMode, type }) => {
   };
 
   return (
-    <button
-      className={b({ editorVariant: isEditorMode })}
-      onClick={() =>
-        onActionClickCollaborator(
-          type === GroupsType.ONBOARDING
-            ? AppCollaborationFeatures.CREATE_ONBOARDING
-            : AppCollaborationFeatures.CREATE_STORIES,
-          () => {
-            onActionClick(
+    <>
+      {view === 'card' ? (
+        <button
+          className={b({ editorVariant: isEditorMode })}
+          onClick={() =>
+            onActionClickCollaborator(
               type === GroupsType.ONBOARDING
-                ? AppFeatures.CREATE_ONBOARDING
-                : AppFeatures.CREATE_STORIES,
-              handleCreateStory
-            );
+                ? AppCollaborationFeatures.CREATE_ONBOARDING
+                : AppCollaborationFeatures.CREATE_STORIES,
+              () => {
+                onActionClick(
+                  type === GroupsType.ONBOARDING
+                    ? AppFeatures.CREATE_ONBOARDING
+                    : AppFeatures.CREATE_STORIES,
+                  handleCreateStory
+                );
+              }
+            )
           }
-        )
-      }
-    >
-      <div className={b('circle')}>
-        {isEditorMode ? (
-          <Icon className={b('plus-icon').toString()} name="add" variant="editor" />
-        ) : (
-          <Icon className={b('plus-icon').toString()} name="add-large" variant="editor" />
-        )}
-      </div>
+        >
+          <div className={b('circle')}>
+            {isEditorMode ? (
+              <Icon className={b('plus-icon').toString()} name="add" variant="editor" />
+            ) : (
+              <Icon className={b('plus-icon').toString()} name="add-large" variant="editor" />
+            )}
+          </div>
 
-      <p className={b('text')}>{t('dashboard.stories.add')}</p>
-    </button>
+          <p className={b('text')}>{t('dashboard.stories.add')}</p>
+        </button>
+      ) : (
+        <button
+          className={b('addBtn')}
+          onClick={() =>
+            onActionClickCollaborator(
+              type === GroupsType.ONBOARDING
+                ? AppCollaborationFeatures.CREATE_ONBOARDING
+                : AppCollaborationFeatures.CREATE_STORIES,
+              () => {
+                onActionClick(
+                  type === GroupsType.ONBOARDING
+                    ? AppFeatures.CREATE_ONBOARDING
+                    : AppFeatures.CREATE_STORIES,
+                  handleCreateStory
+                );
+              }
+            )
+          }
+        >
+          <IconAddPlus className={b('addBtnIcon').toString()} />
+        </button>
+      )}
+    </>
   );
 };
 

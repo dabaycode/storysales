@@ -58,4 +58,10 @@
     color: map-get($fresh-theme-colors, 'pink');
     margin: 0;
   }
+
+  &__description {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
 }

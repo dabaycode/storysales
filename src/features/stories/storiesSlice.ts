@@ -8,7 +8,8 @@ import {
   convertStoryFromRaw,
   templateStoriesSlice,
   MessageTypes,
-  appsManagerSlice
+  appsManagerSlice,
+  GroupsType
 } from '@features';
 import {
   BackgroundType,
@@ -195,20 +196,41 @@ export const storiesSlice = createSlice({
     setCreatingStatus(state, action: PayloadAction<StoriesState['creatingStatus']>) {
       state.creatingStatus = action.payload;
     },
-    addStory(state, action: PayloadAction<Story>) {
-      if (!state.stories[action.payload.layerData.layersGroupId]) {
-        state.stories[action.payload.layerData.layersGroupId] = {
-          id: action.payload.layerData.layersGroupId,
-          activeLayerId: action.payload.id,
-          defaultLayerId: action.payload.id,
-          position: action.payload.position,
+    addStory(state, action: PayloadAction<{ story: Story; type?: GroupsType }>) {
+      if (Object.keys(state.stories).length > 0 && action.payload.type === GroupsType.GROUP) {
+        Object.values(state.stories).forEach((layersGroup) => {
+          state.stories[layersGroup.id].position += 1;
+
+          Object.values(state.stories[layersGroup.id].layers).forEach((layer) => {
+            state.stories[layersGroup.id].layers[layer.id].position += 1;
+
+            state.editor.changedObjects = [
+              ...state.editor.changedObjects,
+              {
+                id: nanoid(),
+                layersGroupId: layersGroup.id,
+                storyId: layer.id,
+                saveStatus: SaveStatus.NOT_SAVED
+              }
+            ];
+          });
+        });
+      }
+
+      if (!state.stories[action.payload.story.layerData.layersGroupId]) {
+        state.stories[action.payload.story.layerData.layersGroupId] = {
+          id: action.payload.story.layerData.layersGroupId,
+          activeLayerId: action.payload.story.id,
+          defaultLayerId: action.payload.story.id,
+          position: action.payload.story.position,
           layers: {
-            [action.payload.id]: action.payload
+            [action.payload.story.id]: action.payload.story
           }
         };
       } else {
-        state.stories[action.payload.layerData.layersGroupId].layers[action.payload.id] =
-          action.payload;
+        state.stories[action.payload.story.layerData.layersGroupId].layers[
+          action.payload.story.id
+        ] = action.payload.story;
       }
 
       state.creatingStatus = 'created';
@@ -1146,7 +1168,13 @@ export const fetchUpdateStoryWidgetBackground = createAsyncThunk(
 export const fetchCreateStory = createAsyncThunk(
   'stories/fetchCreateStory',
   async (
-    params: { appId: string; groupId: string; story?: Story; isEditor?: boolean },
+    params: {
+      appId: string;
+      groupId: string;
+      type?: GroupsType;
+      story?: Story;
+      isEditor?: boolean;
+    },
     { dispatch, getState }
   ) => {
     dispatch(storiesSlice.actions.setCreatingStatus('creating'));
@@ -1202,7 +1230,7 @@ export const fetchCreateStory = createAsyncThunk(
         locales
       });
 
-      dispatch(storiesSlice.actions.addStory(storyData));
+      dispatch(storiesSlice.actions.addStory({ story: storyData, type: params.type }));
       dispatch(appsManagerSlice.actions.updateStoriesCount(storiesCount + 1));
 
       if (params.isEditor) {

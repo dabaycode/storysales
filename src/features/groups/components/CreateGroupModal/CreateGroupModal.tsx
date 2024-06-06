@@ -15,7 +15,7 @@ export const CreateGroupModal: React.FC<Props> = (props) => {
   const { isOpen, currentImage, currentAppId, onClose, onImageLoaded, clearCurrentImage } = props;
 
   return (
-    <FreshModal isOpen={isOpen} onClose={onClose}>
+    <FreshModal isOpen={isOpen} onClose={() => onClose()}>
       <CreateGroupContainer
         clearCurrentImage={clearCurrentImage}
         currentAppId={currentAppId}

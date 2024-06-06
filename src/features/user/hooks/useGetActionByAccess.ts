@@ -38,6 +38,15 @@ export const useGetActionByAccess = () => {
       } else if (
         userSubcription.isSubscribed &&
         AccesibleFeaturesByPlan[plan as AppPlan][feature] &&
+        feature === AppFeatures.PUBLISH_STORIES &&
+        (LimitsByPlan[plan as AppPlan][AppLimits.STORIES_COUNT] === 0 ||
+          LimitsByPlan[plan as AppPlan][AppLimits.STORIES_COUNT] >
+          userSubcription.publishedStoriesCount)
+      ) {
+        isAccessible = true;
+      } else if (
+        userSubcription.isSubscribed &&
+        AccesibleFeaturesByPlan[plan as AppPlan][feature] &&
         feature === AppFeatures.COLLABORATORS &&
         (LimitsByPlan[plan as AppPlan][AppLimits.COLLABORATORS_COUNT] === 0 ||
           LimitsByPlan[plan as AppPlan][AppLimits.COLLABORATORS_COUNT] >

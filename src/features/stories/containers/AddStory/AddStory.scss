@@ -44,6 +44,19 @@
     display: flex;
   }
 
+  &__addBtn {
+    display: block;
+    background-color: map-get($theme-colors, 'grey');
+    border-radius: 50%;
+    width: 48px;
+    height: 48px;
+  }
+
+  &__addBtnIcon {
+    width: 14px;
+    height: 14px;
+  }
+
   &__circle {
     display: flex;
     align-items: center;
