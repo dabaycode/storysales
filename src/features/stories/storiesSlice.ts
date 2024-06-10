@@ -75,7 +75,9 @@ export const storiesSlice = createSlice({
       if (action.payload.selectedLayersGroupId) {
         selectedLayersGroupId = action.payload.selectedLayersGroupId;
       } else {
-        const stories = getStoriesFlattenedArr(action.payload.stories);
+        const stories = getStoriesFlattenedArr(action.payload.stories).sort(
+          (a, b) => a.position - b.position
+        );
         selectedLayersGroupId = stories.length ? stories[0].layerData.layersGroupId : null;
       }
 

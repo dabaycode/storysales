@@ -166,24 +166,26 @@ export const EditGroupContainer: React.FC<CreateGroupContainerProps> = (props) =
           control={
             <FreshInput
               isDisabled
-              rightIcon={IconSelectArrowFresh}
+              rightIcon={lastGroupPosition > 1 ? IconSelectArrowFresh : undefined}
               type="text"
               value={`#${groupForm.position}`}
             />
           }
         >
-          <div className={b('drop')}>
-            {Array.from({ length: lastGroupPosition }).map((_, index) => (
-              <div
-                className={b('dropItem')}
-                onClick={() => {
-                  handleChangePosition(index + 1);
-                }}
-              >
-                <span>#{index + 1}</span>
-              </div>
-            ))}
-          </div>
+          {lastGroupPosition > 1 && (
+            <div className={b('drop')}>
+              {Array.from({ length: lastGroupPosition }).map((_, index) => (
+                <div
+                  className={b('dropItem')}
+                  onClick={() => {
+                    handleChangePosition(index + 1);
+                  }}
+                >
+                  <span>#{index + 1}</span>
+                </div>
+              ))}
+            </div>
+          )}
         </FreshDrop>
       </FormGroup>
       <FreshButton

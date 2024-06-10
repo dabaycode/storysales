@@ -48,8 +48,9 @@
     display: block;
     background-color: map-get($theme-colors, 'grey');
     border-radius: 50%;
-    width: 48px;
-    height: 48px;
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
   }
 
   &__addBtnIcon {

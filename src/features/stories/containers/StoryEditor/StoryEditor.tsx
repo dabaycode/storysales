@@ -25,7 +25,11 @@ import {
 } from '@modules';
 import { RootState, useAppDispatch } from '@store';
 import _ from 'lodash';
-import { useCurrentStoriesSlice, useCurrentStoriesType } from '@features/stories/hooks';
+import {
+  useAddStoryChangesToSave,
+  useCurrentStoriesSlice,
+  useCurrentStoriesType
+} from '@features/stories/hooks';
 import { useParams } from 'react-router-dom';
 import { WidgetsToImage } from '@features/stories/consts';
 import { useSelector } from 'react-redux';
@@ -119,14 +123,11 @@ export const StoryEditor: React.FC<StoryEditorProps> = ({
     groupId?: string;
     type: GroupsType;
   }>();
-  const currentStoriesSlice = useCurrentStoriesSlice(type);
   const currentStoriesType = useCurrentStoriesType(type ?? GroupsType.GROUP);
 
   const isPickerOpen = useSelector(
     (store: RootState) => store[currentStoriesType].editor.isPickerOpen
   );
-
-  const dispatch = useAppDispatch();
 
   const isInteractiveWidgetsAvailable = useGetAccessByFeature({
     feature: AppFeatures.INTERACTIVE_WIDGETS
@@ -137,7 +138,6 @@ export const StoryEditor: React.FC<StoryEditorProps> = ({
   const storyEditorState = useStoryEditor();
   const story = storyEditorState?.story ?? storyPreview;
   const selectedWidgetMode = storyEditorState?.selectedWidgetMode;
-  const storyStateChanged = useDebounce(storyEditorState?.story, 100);
   const storyEditorDispatch = useStoryEditorDispatch();
   const isOnboarding =
     groupType === GroupsType.ONBOARDING || templateCategory === Templates.Category.ONBOARDING;
@@ -175,87 +175,12 @@ export const StoryEditor: React.FC<StoryEditorProps> = ({
     });
   }, [storyPreview]);
 
-  useEffect(() => {
-    if (!storyStateChanged || storyStateChanged.id !== storyPreview?.id) {
-      return;
-    }
-
-    if (!storyStateChanged.saveAll) {
-      storyStateChanged.widgets.forEach((widget) => {
-        const prevWidget = storyPreview?.widgets.find((w) => w.id === widget.id);
-        const widgetHTML = document.getElementById(widget.id);
-        const realWidth = widgetHTML?.offsetWidth;
-        const realHeight = widgetHTML?.offsetHeight;
-
-        if (prevWidget && !_.isEqual(widget, prevWidget)) {
-          let updatedWidget = { ...widget };
-          let stopSaveImage = false;
-          let syncToLocales = false;
-
-          if (realWidth && realHeight) {
-            updatedWidget = {
-              ...updatedWidget,
-              positionByResolutions: {
-                ...updatedWidget.positionByResolutions,
-                [`${presetWidth}x${presetHeight}`]: {
-                  ...updatedWidget.positionByResolutions[`${presetWidth}x${presetHeight}`],
-                  realWidth,
-                  realHeight
-                }
-              }
-            };
-          }
-
-          // @ts-ignore
-          if (updatedWidget.stopSaveImage) {
-            stopSaveImage = true;
-            // @ts-ignore
-            delete updatedWidget.stopSaveImage;
-          }
-
-          // @ts-ignore
-          if (updatedWidget.syncToLocales) {
-            syncToLocales = true;
-            // @ts-ignore
-            delete updatedWidget.syncToLocales;
-          }
-
-          dispatch(
-            currentStoriesSlice.actions.updateStoryWidget({
-              widgetId: widget.id,
-              widget: updatedWidget,
-              syncToLocales,
-              needToSaveImage:
-                WidgetsToImage.includes(widget.content.type) &&
-                checkWidgetChanged(prevWidget, widget, presetWidth, presetHeight) &&
-                !stopSaveImage
-            })
-          );
-        } else if (!prevWidget) {
-          let addedWidget = { ...widget };
-
-          if (realWidth && realHeight) {
-            addedWidget = {
-              ...addedWidget,
-              positionByResolutions: {
-                ...addedWidget.positionByResolutions,
-                [`${presetWidth}x${presetHeight}`]: {
-                  ...addedWidget.positionByResolutions[`${presetWidth}x${presetHeight}`],
-                  realWidth,
-                  realHeight
-                }
-              }
-            };
-          }
-          dispatch(currentStoriesSlice.actions.addStoryWidget(addedWidget));
-        }
-      });
-    } else if (storyStateChanged.saveAll) {
-      delete storyStateChanged.saveAll;
-
-      dispatch(currentStoriesSlice.actions.updateStory(storyStateChanged));
-    }
-  }, [storyStateChanged]);
+  useAddStoryChangesToSave({
+    storyPreview,
+    presetWidth,
+    presetHeight,
+    type
+  });
 
   if (!story) return null;
 
