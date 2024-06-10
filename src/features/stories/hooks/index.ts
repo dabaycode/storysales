@@ -10,3 +10,4 @@ export * from './useSaveLastPosition';
 export * from './useGetStory';
 export * from './useSetBodyOverflow';
 export * from './useGetCurrentApp';
+export * from './useAddStoryChangesToSave';

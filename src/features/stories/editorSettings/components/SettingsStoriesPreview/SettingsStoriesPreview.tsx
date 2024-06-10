@@ -1,5 +1,4 @@
 import { StoryPreview, Story, STORY_WIDTH } from '@features';
-import ScrollContainer from 'react-indiana-drag-scroll';
 import React from 'react';
 import block from 'bem-cn';
 import { Icon } from '@components';

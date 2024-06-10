@@ -31,6 +31,11 @@ export const LocaleSelector: React.FC<Props> = memo(({ theme = 'dark', isRight }
       payload: []
     });
 
+    storyEditorDispatch?.({
+      type: StoryEditorAction.SET_STORY,
+      payload: null
+    });
+
     dispatch(appsManagerSlice.actions.setCurrentLocale(shortName));
   };
 
