@@ -227,7 +227,7 @@ export const StoryEditor: React.FC<StoryEditorProps> = ({
           }
           cardTop={!isOnboarding ? cardTop + topBarHeight : cardTop}
           isCentered
-          isFilled={story?.background.isFilled && !isOnboarding}
+          isFilled={story?.background?.isFilled && !isOnboarding}
           isLarge={isOnboarding}
           selectedStory={story}
         />

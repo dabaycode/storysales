@@ -234,7 +234,7 @@ export const EditorSimpleTab = () => {
       newWidget = StoryWidgetFactory.make(WidgetsTypes.RECTANGLE);
     }
 
-    await dispatch(currentStoriesSlice.actions.addStoryWidget(newWidget));
+    dispatch(currentStoriesSlice.actions.addStoryWidget({ widget: newWidget, preventSave: true }));
 
     const params = {
       widgetId: newWidget.id,

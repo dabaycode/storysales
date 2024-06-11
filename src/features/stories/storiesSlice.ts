@@ -632,27 +632,34 @@ export const storiesSlice = createSlice({
         ].layers[selectedStoryId].widgets.concat(newWidgets);
       }
     },
-    addStoryWidget(state, action: PayloadAction<WidgetObjectType>) {
+    addStoryWidget(
+      state,
+      action: PayloadAction<{ widget: WidgetObjectType; preventSave?: boolean }>
+    ) {
       const selectedLayersGroupId = state.editor.selectedLayersGroupId;
       const selectedStoryId = selectedLayersGroupId
         ? state.stories[selectedLayersGroupId].activeLayerId
         : null;
 
       if (selectedLayersGroupId && selectedStoryId) {
-        state.stories[selectedLayersGroupId].layers[selectedStoryId].widgets.push(action.payload);
+        state.stories[selectedLayersGroupId].layers[selectedStoryId].widgets.push(
+          action.payload.widget
+        );
 
-        state.editor.changedObjects = [
-          ...state.editor.changedObjects,
-          {
-            id: nanoid(),
-            storyId: selectedStoryId,
-            layersGroupId: selectedLayersGroupId,
-            widgetId: WidgetsToImage.includes(action.payload.content.type)
-              ? action.payload.id
-              : undefined,
-            saveStatus: SaveStatus.NOT_SAVED
-          }
-        ];
+        if (!action.payload.preventSave) {
+          state.editor.changedObjects = [
+            ...state.editor.changedObjects,
+            {
+              id: nanoid(),
+              storyId: selectedStoryId,
+              layersGroupId: selectedLayersGroupId,
+              widgetId: WidgetsToImage.includes(action.payload.widget.content.type)
+                ? action.payload.widget.id
+                : undefined,
+              saveStatus: SaveStatus.NOT_SAVED
+            }
+          ];
+        }
       }
     },
     addStoryWidgets(state, action: PayloadAction<WidgetObjectType[]>) {
@@ -850,7 +857,10 @@ export const fetchGetStories = createAsyncThunk(
       dispatch(
         storiesSlice.actions.initStories({
           stories: storiesByLayers,
-          selectedLayersGroupId: params.selectedLayersGroupId
+          selectedLayersGroupId:
+            params.selectedLayersGroupId && storiesByLayers[params.selectedLayersGroupId]
+              ? params.selectedLayersGroupId
+              : undefined
         })
       );
     }
