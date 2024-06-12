@@ -111,10 +111,10 @@ const StoryEditorInner: React.FC<StoryEditorProps> = ({
     setGroupState(payload);
   };
 
-  const hoveredWidgets = story?.widgets.filter((widget) => widget.id === hoveredWidgetId);
+  const hoveredWidgets = story?.widgets?.filter((widget) => widget.id === hoveredWidgetId);
   const hoveredWidget = hoveredWidgets?.length ? hoveredWidgets[0] : undefined;
-  const contextWidgets = story?.widgets.filter((widget) => contexWidgetIds.includes(widget.id));
-  const selectedWidgets = story?.widgets.filter((widget) => selectedWidgetIds.includes(widget.id));
+  const contextWidgets = story?.widgets?.filter((widget) => contexWidgetIds.includes(widget.id));
+  const selectedWidgets = story?.widgets?.filter((widget) => selectedWidgetIds.includes(widget.id));
   const groupChanged = useDebounce(groupState, 100);
   const moveableRef = useRef<Moveable>(null);
 
@@ -130,7 +130,9 @@ const StoryEditorInner: React.FC<StoryEditorProps> = ({
 
   // START SET GROUP POSITION
   useEffect(() => {
-    const widgetsInGroup = story?.widgets.filter((widget) => selectedWidgetIds.includes(widget.id));
+    const widgetsInGroup = story?.widgets?.filter((widget) =>
+      selectedWidgetIds.includes(widget.id)
+    );
 
     if (!widgetsInGroup || widgetsInGroup.length < 2) {
       dispatch(currentStoriesSlice.actions.setSelectedGroup(null));

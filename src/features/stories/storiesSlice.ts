@@ -1134,38 +1134,36 @@ export const fetchUpdateStoryWidgetBackground = createAsyncThunk(
     }
 
     if (storageData && storageData.data && !storageData.data.error) {
-      if (storageData && storageData.data) {
-        let updateParams;
+      let updateParams;
 
-        if (params.mediaType === MediaType.IMAGE) {
-          updateParams = {
-            imageUrl: storageData.data.data.file_url,
-            fileId: storageData.data.data.id
-          };
-        } else if (params.mediaType === MediaType.VIDEO) {
-          updateParams = {
-            videoUrl: storageData.data.data.file_url,
-            fileId: storageData.data.data.id
-          };
-        } else {
-          updateParams = {
-            fillColor: {
-              type: params.background.type,
-              value: storageData.data.data.file_url,
-              fileId: storageData.data.data.id,
-              metadata: params.background.metadata
-            }
-          };
-        }
-
-        dispatch(
-          storiesSlice.actions.updateStoryWidgetContentParams({
-            widgetId: params.widgetId,
-            params: updateParams,
-            needToSaveImage: WidgetsToImage.includes(params.widgetType)
-          })
-        );
+      if (params.mediaType === MediaType.IMAGE) {
+        updateParams = {
+          imageUrl: storageData.data.data.file_url,
+          fileId: storageData.data.data.id
+        };
+      } else if (params.mediaType === MediaType.VIDEO) {
+        updateParams = {
+          videoUrl: storageData.data.data.file_url,
+          fileId: storageData.data.data.id
+        };
+      } else {
+        updateParams = {
+          fillColor: {
+            type: params.background.type,
+            value: storageData.data.data.file_url,
+            fileId: storageData.data.data.id,
+            metadata: params.background.metadata
+          }
+        };
       }
+
+      dispatch(
+        storiesSlice.actions.updateStoryWidgetContentParams({
+          widgetId: params.widgetId,
+          params: updateParams,
+          needToSaveImage: WidgetsToImage.includes(params.widgetType)
+        })
+      );
     } else {
       dispatch(
         informSlice.actions.addMessage({

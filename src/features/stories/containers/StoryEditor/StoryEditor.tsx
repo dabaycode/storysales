@@ -187,7 +187,7 @@ export const StoryEditor: React.FC<StoryEditorProps> = ({
   const interactiveWidgetIds = getInteractiveWidgetIds(story.widgets);
 
   const currentBackgroundBorderRadius =
-    type === GroupsType.GROUP && !story.background.isFilled ? 0 : backgroundBorderRadius;
+    type === GroupsType.GROUP && !story?.background?.isFilled ? 0 : backgroundBorderRadius;
 
   return (
     <>
@@ -290,7 +290,7 @@ export const StoryEditor: React.FC<StoryEditorProps> = ({
           cardHeight={cardSize.height}
           cardTop={cardTop}
           isCentered
-          isFilled={story?.background.isFilled && !isOnboarding}
+          isFilled={story?.background?.isFilled && !isOnboarding}
           isOnboarding={isOnboarding}
           isSafeZones={!isOnboarding && !isReadOnly}
           showBounds={showBounds}
