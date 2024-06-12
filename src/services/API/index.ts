@@ -564,7 +564,6 @@ export const API = {
         },
         {}
       );
-
       // Story design sync
 
       locales.forEach((locale: string) => {

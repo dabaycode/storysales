@@ -37,29 +37,29 @@ export const StoryEditorBackground: React.FC<StoryEditorBackgroundProps> = ({
   const [isVideoLoading, setVideoLoading] = useState(false);
 
   useEffect(() => {
-    if (selectedStory.background.type === 'video') {
+    if (selectedStory?.background?.type === 'video') {
       setVideoLoading(true);
     }
-  }, [selectedStory.background.type]);
+  }, [selectedStory?.background?.type]);
 
   return (
     <div
       className={b('background', { centered: isCentered })}
       style={{
-        background: renderBackgroundStyles(selectedStory.background),
+        background: renderBackgroundStyles(selectedStory?.background),
         width: backgroundSize.width,
         height: isFilled ? backgroundSize.height : cardHeight,
         top: isFilled ? backgroundTop : cardTop,
         borderRadius
       }}
     >
-      {selectedStory.background.type === 'video' && (
+      {selectedStory?.background?.type === 'video' && (
         <StoryVideoBackground
           autoplay
           borderRadius={borderRadius}
           isFilled={isFilled || isLarge}
           isLoading={isVideoLoading}
-          src={selectedStory.background.value}
+          src={selectedStory?.background?.value}
           onLoadEnd={() => {
             setVideoLoading(false);
           }}

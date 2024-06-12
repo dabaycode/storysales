@@ -55,8 +55,6 @@ export const OrderSummaryTab: React.FC<OrderSummaryTabProps> = () => {
     }
   }, [currentApp]);
 
-  console.log(subscriptions.currentSubscription);
-
   return (
     <div className={b()}>
       <div className={b('col')}>

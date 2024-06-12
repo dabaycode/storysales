@@ -99,7 +99,7 @@ export const useAddStoryChangesToSave = ({
               }
             };
           }
-          dispatch(currentStoriesSlice.actions.addStoryWidget(addedWidget));
+          dispatch(currentStoriesSlice.actions.addStoryWidget({ widget: addedWidget }));
         }
       });
     } else if (storyStateChanged.saveAll) {
