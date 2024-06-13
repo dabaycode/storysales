@@ -79,8 +79,7 @@ export const fetchInitProducts = createAsyncThunk(
               currency: price.currency,
               interval: price.recurring?.interval
             })),
-        features: product.marketing_features,
-        isDisabledForSoon: product.metadata.isDisabledForSoon === 'true'
+        features: product.marketing_features
       }));
 
       dispatch(productsSlice.actions.setProducts(products));
