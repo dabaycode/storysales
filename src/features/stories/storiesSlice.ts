@@ -1474,7 +1474,8 @@ export const fetchUpdateAllGroupStoriesStatus = createAsyncThunk<
   const currentLocale = appManager.currentLocale || appManager.current?.appLocalization.default;
 
   const { data } = await API.stories.updateStatuses({
-    ...params
+    ...params,
+    locale: currentLocale
   });
 
   if (data.data && !data.error) {

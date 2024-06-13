@@ -384,12 +384,13 @@ export const API = {
         url: `/group_templates/${params.templateId}/group_template_stories/${params.storyId}`
       });
     },
-    updateStatuses(params: { templateId: string; status: StoryStatus }) {
+    updateStatuses(params: { templateId: string; status: StoryStatus; locale: string }) {
       return axios({
         method: 'post',
         url: `/group_templates/${params.templateId}/group_template_stories/update-statuses`,
         data: {
-          status: params.status
+          status: params.status,
+          locale: params.locale
         }
       });
     },
@@ -527,12 +528,18 @@ export const API = {
         url: `/apps/${params.appId}/groups/${params.groupId}/stories/${params.storyId}`
       });
     },
-    updateStatuses(params: { appId: string; groupId: string; status: StoryStatus }) {
+    updateStatuses(params: {
+      appId: string;
+      groupId: string;
+      status: StoryStatus;
+      locale: string;
+    }) {
       return axios({
         method: 'post',
         url: `/apps/${params.appId}/groups/${params.groupId}/stories/update-statuses`,
         data: {
-          status: params.status
+          status: params.status,
+          locale: params.locale
         }
       });
     },
