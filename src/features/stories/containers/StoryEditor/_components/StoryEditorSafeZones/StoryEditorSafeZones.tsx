@@ -22,6 +22,7 @@ interface StoryEditorSafeZonesProps {
   };
   showBounds: BondsType;
   isFilled?: boolean;
+  isShowToolbar?: boolean;
   showTopbar?: boolean;
   isSafeZones?: boolean;
   borderRadius?: number;
@@ -61,6 +62,7 @@ export const StoryEditorSafeZones: React.FC<StoryEditorSafeZonesProps> = ({
   isOnboarding,
   showBounds,
   showTopbar,
+  isShowToolbar,
   isSafeZones,
   borderRadius,
   isCentered,
@@ -169,7 +171,7 @@ export const StoryEditorSafeZones: React.FC<StoryEditorSafeZonesProps> = ({
             </div>
           )}
 
-          {!showBounds.top && (
+          {!showBounds.top && isShowToolbar && (
             <>
               <span
                 className={b('backgroundMockTopTime')}

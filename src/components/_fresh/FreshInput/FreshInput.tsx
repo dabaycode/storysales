@@ -54,7 +54,8 @@ export const FreshInput = ({
       <input
         className={b('input', {
           icon: (!!LeftIcon && 'left') || (!!RightIcon && 'right'),
-          theme
+          theme,
+          pointer: !!onClick
         })}
         disabled={isDisabled}
         placeholder={placeholder}

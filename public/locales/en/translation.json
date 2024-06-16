@@ -639,7 +639,9 @@
             "publishedAll": "All stories have been published.",
             "archivedAll": "All stories have been archived.",
             "draftedAll": "All stories have been removed to drafts.",
-            "updatedErrorAll": "An error has occurred. All stories have not been updated."
+            "updatedErrorAll": "An error has occurred. All stories have not been updated.",
+            "designSyncOff": "Design change sync has been turned off for this story.",
+            "designSyncOn": "Design change sync has been turned on for this story."
         },
         "subscription": {
             "updated": "Subscription has updated successfully.",

@@ -38,7 +38,11 @@ interface StoryEditorMoveableProps {
   positionLimits?: WidgetPositionLimitsType;
   onBoundsChange?(payload: BondsType): void;
   onSnap?(e: OnSnap): void;
-  onChangeWidgetPosition(widgetId: string, payload: Partial<WidgetPositionType>): void;
+  onChangeWidgetPosition(
+    widgetId: string,
+    payload: Partial<WidgetPositionType>,
+    isStopDesignSyncToggle?: boolean
+  ): void;
   onChangeGroup(payload: GroupPositionType): void;
   onMove(isMoving: boolean): void;
 }
@@ -317,16 +321,20 @@ export const StoryEditorMoveable: React.FC<StoryEditorMoveableProps> = memo((pro
       }
 
       if (rect.width > 0 && rect.height > 0) {
-        onChangeWidgetPosition(e.targets[0].id, {
-          realHeight: Math.round(rect.offsetHeight),
-          realWidth: Math.round(rect.offsetWidth),
-          origin: {
-            width: Math.floor(rect.width),
-            height: Math.floor(rect.height),
-            x: Math.floor(rect.left),
-            y: Math.floor(rect.top)
-          }
-        });
+        onChangeWidgetPosition(
+          e.targets[0].id,
+          {
+            realHeight: Math.round(rect.offsetHeight),
+            realWidth: Math.round(rect.offsetWidth),
+            origin: {
+              width: Math.floor(rect.width),
+              height: Math.floor(rect.height),
+              x: Math.floor(rect.left),
+              y: Math.floor(rect.top)
+            }
+          },
+          true
+        );
       }
     }
   };

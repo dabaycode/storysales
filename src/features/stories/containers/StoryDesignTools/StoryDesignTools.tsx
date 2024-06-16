@@ -317,39 +317,44 @@ export const StoryDesignTools: React.FC = () => {
   };
 
   const handleChangeLocalesSync = (isSyncDesignActive: boolean) => {
-    if (appId && groupId && selectedStoryId && selectedLayersGroupId) {
-      if (storyEditorState?.story && app.current && app.currentLocale) {
-        if (isSyncDesignActive) {
-          storyEditorDispatch?.({
-            type: StoryEditorAction.UPDATE_STORY,
-            payload: {
-              widgets:
-                storyEditorState.story.storyData[app.current.appLocalization.default].widgets,
-              background:
-                storyEditorState.story.storyData[app.current.appLocalization.default].background,
-              storyData: {
-                ...storyEditorState.story.storyData,
-                [app.currentLocale]: {
-                  ...storyEditorState.story.storyData[app.currentLocale],
-                  is_sync_design_active: isSyncDesignActive
-                }
+    if (
+      appId &&
+      groupId &&
+      selectedStoryId &&
+      selectedLayersGroupId &&
+      storyEditorState?.story &&
+      app.current &&
+      app.currentLocale
+    ) {
+      if (isSyncDesignActive) {
+        storyEditorDispatch?.({
+          type: StoryEditorAction.UPDATE_STORY,
+          payload: {
+            widgets: storyEditorState.story.storyData[app.current.appLocalization.default].widgets,
+            background:
+              storyEditorState.story.storyData[app.current.appLocalization.default].background,
+            storyData: {
+              ...storyEditorState.story.storyData,
+              [app.currentLocale]: {
+                ...storyEditorState.story.storyData[app.currentLocale],
+                is_sync_design_active: isSyncDesignActive
               }
             }
-          });
-        } else {
-          storyEditorDispatch?.({
-            type: StoryEditorAction.UPDATE_STORY,
-            payload: {
-              storyData: {
-                ...storyEditorState.story.storyData,
-                [app.currentLocale]: {
-                  ...storyEditorState.story.storyData[app.currentLocale],
-                  is_sync_design_active: isSyncDesignActive
-                }
+          }
+        });
+      } else {
+        storyEditorDispatch?.({
+          type: StoryEditorAction.UPDATE_STORY,
+          payload: {
+            storyData: {
+              ...storyEditorState.story.storyData,
+              [app.currentLocale]: {
+                ...storyEditorState.story.storyData[app.currentLocale],
+                is_sync_design_active: isSyncDesignActive
               }
             }
-          });
-        }
+          }
+        });
       }
     }
   };
@@ -498,7 +503,7 @@ export const StoryDesignTools: React.FC = () => {
   };
 
   return (
-    <SettingsBox withToggle>
+    <SettingsBox withToggle={process.env.NODE_ENV !== 'production'}>
       <SettingsBox.Title>{t('editor.storySettings')}</SettingsBox.Title>
       <SettingsBox.Group isGap title={t('editor.storySize')}>
         <ControlGroup isLocked>
@@ -518,34 +523,33 @@ export const StoryDesignTools: React.FC = () => {
           />
         </ControlGroup>
       </SettingsBox.Group>
-      <SettingsBox.Group title={t('editor.layers')} onAction={handleAddLayer}>
-        <SettingsOpenLayerSelect
-          defaultId={selectedLayerGroup.defaultLayerId}
-          options={layers}
-          value={selectedLayerGroup.activeLayerId}
-          onChange={handleChangeLayer}
-          onChangeDefaultId={handleChangeDefaultLayerId}
-          onRemoveLayer={handleRemoveLayer}
-        />
-      </SettingsBox.Group>
-      {!isOnDefaultLocale &&
-        !!app.currentLocale &&
-        (currentGroup?.type === GroupsType.GROUP ||
-          (type === GroupsType.TEMPLATE && category === Templates.Category.STORIES)) && (
-          <SettingsBox.Group>
-            <SwitchGroup
-              isChecked={!!selectedStory?.storyData[app.currentLocale].is_sync_design_active}
-              label={t('editor.designChange')}
-              onToggle={() =>
-                app.currentLocale
-                  ? handleChangeLocalesSync(
-                    !selectedStory?.storyData[app.currentLocale].is_sync_design_active
-                  )
-                  : undefined
-              }
-            />
-          </SettingsBox.Group>
-        )}
+      {process.env.NODE_ENV !== 'production' && (
+        <SettingsBox.Group title={t('editor.layers')} onAction={handleAddLayer}>
+          <SettingsOpenLayerSelect
+            defaultId={selectedLayerGroup.defaultLayerId}
+            options={layers}
+            value={selectedLayerGroup.activeLayerId}
+            onChange={handleChangeLayer}
+            onChangeDefaultId={handleChangeDefaultLayerId}
+            onRemoveLayer={handleRemoveLayer}
+          />
+        </SettingsBox.Group>
+      )}
+      {!isOnDefaultLocale && !!app.currentLocale && (
+        <SettingsBox.Group>
+          <SwitchGroup
+            isChecked={!!selectedStory?.storyData[app.currentLocale].is_sync_design_active}
+            label={t('editor.designChange')}
+            onToggle={() =>
+              app.currentLocale
+                ? handleChangeLocalesSync(
+                  !selectedStory?.storyData[app.currentLocale].is_sync_design_active
+                )
+                : undefined
+            }
+          />
+        </SettingsBox.Group>
+      )}
       <SettingsBox.Group title={t('editor.storyPosition')}>
         <SettingsSelect
           options={positionsValues}

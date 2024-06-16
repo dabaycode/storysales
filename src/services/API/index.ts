@@ -548,10 +548,19 @@ export const API = {
       groupId: string;
       story: Story;
       currentLocale: string;
+      defaultLocale?: string;
       syncToLocales?: boolean;
       locales: string[];
     }) {
-      const { appId, groupId, story, currentLocale, locales, syncToLocales } = params;
+      const {
+        appId,
+        groupId,
+        story,
+        currentLocale,
+        defaultLocale,
+        locales,
+        syncToLocales
+      } = params;
 
       const data = {
         background: 'null',
@@ -571,6 +580,7 @@ export const API = {
         },
         {}
       );
+
       // Story design sync
 
       locales.forEach((locale: string) => {
@@ -578,7 +588,7 @@ export const API = {
           locale === currentLocale ||
           story.type === 'new' ||
           syncToLocales ||
-          data.story_data[locale].is_sync_design_active
+          (data.story_data[locale].is_sync_design_active && currentLocale === defaultLocale)
         ) {
           data.story_data[locale] = {
             ...story.storyData[locale],
