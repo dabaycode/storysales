@@ -5,6 +5,7 @@ import { useTranslation } from 'react-i18next';
 import {
   CropProps,
   fetchUpdateGroup,
+  GroupsType,
   informSlice,
   KB_IN_MB,
   MAX_GROUP_AVATAR_SIZE_KB,
@@ -160,34 +161,36 @@ export const EditGroupContainer: React.FC<CreateGroupContainerProps> = (props) =
           onChange={handleChangeName}
         />
       </FormGroup>
-      <FormGroup>
-        <FormLabel isBlack>{t('dashboard.modals.editGroup.order')}</FormLabel>
-        <FreshDrop
-          control={
-            <FreshInput
-              isDisabled
-              rightIcon={lastGroupPosition > 1 ? IconSelectArrowFresh : undefined}
-              type="text"
-              value={`#${groupForm.position}`}
-            />
-          }
-        >
-          {lastGroupPosition > 1 && (
-            <div className={b('drop')}>
-              {Array.from({ length: lastGroupPosition }).map((_, index) => (
-                <div
-                  className={b('dropItem')}
-                  onClick={() => {
-                    handleChangePosition(index + 1);
-                  }}
-                >
-                  <span>#{index + 1}</span>
-                </div>
-              ))}
-            </div>
-          )}
-        </FreshDrop>
-      </FormGroup>
+      {group?.type === GroupsType.GROUP && (
+        <FormGroup>
+          <FormLabel isBlack>{t('dashboard.modals.editGroup.order')}</FormLabel>
+          <FreshDrop
+            control={
+              <FreshInput
+                isDisabled
+                rightIcon={lastGroupPosition > 1 ? IconSelectArrowFresh : undefined}
+                type="text"
+                value={`#${groupForm.position}`}
+              />
+            }
+          >
+            {lastGroupPosition > 1 && (
+              <div className={b('drop')}>
+                {Array.from({ length: lastGroupPosition }).map((_, index) => (
+                  <div
+                    className={b('dropItem')}
+                    onClick={() => {
+                      handleChangePosition(index + 1);
+                    }}
+                  >
+                    <span>#{index + 1}</span>
+                  </div>
+                ))}
+              </div>
+            )}
+          </FreshDrop>
+        </FormGroup>
+      )}
       <FreshButton
         className={b('btn')}
         disabled={buttonDisabled}

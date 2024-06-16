@@ -8,10 +8,11 @@ import {
 } from '@features/stories/components';
 import {
   CARD_WIDTH_INIT,
-  checkWidgetChanged,
   getInteractiveWidgetIds,
   getReducedValue,
   GroupsType,
+  informSlice,
+  MessageTypes,
   SizePresetKeys,
   Story,
   Templates,
@@ -25,17 +26,13 @@ import {
 } from '@modules';
 import { RootState, useAppDispatch } from '@store';
 import _ from 'lodash';
-import {
-  useAddStoryChangesToSave,
-  useCurrentStoriesSlice,
-  useCurrentStoriesType
-} from '@features/stories/hooks';
+import { useAddStoryChangesToSave, useCurrentStoriesType } from '@features/stories/hooks';
 import { useParams } from 'react-router-dom';
-import { WidgetsToImage } from '@features/stories/consts';
 import { useSelector } from 'react-redux';
 import { AppFeatures } from '@features/user/consts';
 import { AppPlan } from '@features/user/types';
-import { useDebounce, useGetUserSubscription } from '@hooks';
+import { useTranslation } from 'react-i18next';
+import { useGetUserSubscription } from '@hooks';
 import largeIphoneMockup from '@images/iphone-15-mockup.svg';
 import smallIphoneMockup from '@images/iphone-se-mockup.svg';
 import StoryEditorInner from '../StoryEditorInner/StoryEditorInner';
@@ -117,13 +114,19 @@ export const StoryEditor: React.FC<StoryEditorProps> = ({
   onChangeSizePreset
 }) => {
   const storyEditorRef = useRef<HTMLDivElement>(null);
+  const dispatch = useAppDispatch();
 
   const { appId, groupId, type } = useParams<{
     appId?: string;
     groupId?: string;
     type: GroupsType;
   }>();
+
+  const { t } = useTranslation();
+
   const currentStoriesType = useCurrentStoriesType(type ?? GroupsType.GROUP);
+
+  const app = useSelector((store: RootState) => store.appManager);
 
   const isPickerOpen = useSelector(
     (store: RootState) => store[currentStoriesType].editor.isPickerOpen
@@ -165,6 +168,44 @@ export const StoryEditor: React.FC<StoryEditorProps> = ({
   const handleBoundsChange = (bounds: BondsType) => {
     if (bounds.top !== showBounds.top || bounds.bottom !== showBounds.bottom) {
       setShowBounds(bounds);
+    }
+  };
+
+  const handleToogleSyncDesign = (isActive: boolean) => {
+    if (
+      storyEditorState?.story &&
+      app.current &&
+      app.currentLocale &&
+      storyEditorState.story.storyData[app.currentLocale].is_sync_design_active !== isActive
+    ) {
+      storyEditorDispatch?.({
+        type: StoryEditorAction.UPDATE_STORY,
+        payload: {
+          storyData: {
+            ...storyEditorState.story.storyData,
+            [app.currentLocale]: {
+              ...storyEditorState.story.storyData[app.currentLocale],
+              is_sync_design_active: isActive
+            }
+          }
+        }
+      });
+
+      if (!isActive) {
+        dispatch(
+          informSlice.actions.addMessage({
+            type: MessageTypes.INFO,
+            text: t('notification.stories.designSyncOff')
+          })
+        );
+      } else {
+        dispatch(
+          informSlice.actions.addMessage({
+            type: MessageTypes.INFO,
+            text: t('notification.stories.designSyncOn')
+          })
+        );
+      }
     }
   };
 
@@ -278,6 +319,7 @@ export const StoryEditor: React.FC<StoryEditorProps> = ({
               topBarHeight={INIT_BACKGROUND_ELEMENT_STYLES.topBarHeight}
               onBoundsChange={!isOnboarding ? handleBoundsChange : undefined}
               onLayerMoving={setIsLayerMoving}
+              onToogleSyncDesign={handleToogleSyncDesign}
             />
           </ErrorBoundary>
         </div>

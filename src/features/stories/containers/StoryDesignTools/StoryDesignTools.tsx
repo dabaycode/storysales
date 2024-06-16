@@ -317,39 +317,44 @@ export const StoryDesignTools: React.FC = () => {
   };
 
   const handleChangeLocalesSync = (isSyncDesignActive: boolean) => {
-    if (appId && groupId && selectedStoryId && selectedLayersGroupId) {
-      if (storyEditorState?.story && app.current && app.currentLocale) {
-        if (isSyncDesignActive) {
-          storyEditorDispatch?.({
-            type: StoryEditorAction.UPDATE_STORY,
-            payload: {
-              widgets:
-                storyEditorState.story.storyData[app.current.appLocalization.default].widgets,
-              background:
-                storyEditorState.story.storyData[app.current.appLocalization.default].background,
-              storyData: {
-                ...storyEditorState.story.storyData,
-                [app.currentLocale]: {
-                  ...storyEditorState.story.storyData[app.currentLocale],
-                  is_sync_design_active: isSyncDesignActive
-                }
+    if (
+      appId &&
+      groupId &&
+      selectedStoryId &&
+      selectedLayersGroupId &&
+      storyEditorState?.story &&
+      app.current &&
+      app.currentLocale
+    ) {
+      if (isSyncDesignActive) {
+        storyEditorDispatch?.({
+          type: StoryEditorAction.UPDATE_STORY,
+          payload: {
+            widgets: storyEditorState.story.storyData[app.current.appLocalization.default].widgets,
+            background:
+              storyEditorState.story.storyData[app.current.appLocalization.default].background,
+            storyData: {
+              ...storyEditorState.story.storyData,
+              [app.currentLocale]: {
+                ...storyEditorState.story.storyData[app.currentLocale],
+                is_sync_design_active: isSyncDesignActive
               }
             }
-          });
-        } else {
-          storyEditorDispatch?.({
-            type: StoryEditorAction.UPDATE_STORY,
-            payload: {
-              storyData: {
-                ...storyEditorState.story.storyData,
-                [app.currentLocale]: {
-                  ...storyEditorState.story.storyData[app.currentLocale],
-                  is_sync_design_active: isSyncDesignActive
-                }
+          }
+        });
+      } else {
+        storyEditorDispatch?.({
+          type: StoryEditorAction.UPDATE_STORY,
+          payload: {
+            storyData: {
+              ...storyEditorState.story.storyData,
+              [app.currentLocale]: {
+                ...storyEditorState.story.storyData[app.currentLocale],
+                is_sync_design_active: isSyncDesignActive
               }
             }
-          });
-        }
+          }
+        });
       }
     }
   };
@@ -414,8 +419,9 @@ export const StoryDesignTools: React.FC = () => {
 
       return {
         value: layer.id,
-        title: `${t('editor.layer')} #${layer.layerData.positionInGroup} ${layer.layerData.isDefaultLayer ? `(${t('editor.default')})` : ''
-          }`
+        title: `${t('editor.layer')} #${layer.layerData.positionInGroup} ${
+          layer.layerData.isDefaultLayer ? `(${t('editor.default')})` : ''
+        }`
       };
     });
 
@@ -528,24 +534,21 @@ export const StoryDesignTools: React.FC = () => {
           onRemoveLayer={handleRemoveLayer}
         />
       </SettingsBox.Group>
-      {!isOnDefaultLocale &&
-        !!app.currentLocale &&
-        (currentGroup?.type === GroupsType.GROUP ||
-          (type === GroupsType.TEMPLATE && category === Templates.Category.STORIES)) && (
-          <SettingsBox.Group>
-            <SwitchGroup
-              isChecked={!!selectedStory?.storyData[app.currentLocale].is_sync_design_active}
-              label={t('editor.designChange')}
-              onToggle={() =>
-                app.currentLocale
-                  ? handleChangeLocalesSync(
+      {!isOnDefaultLocale && !!app.currentLocale && (
+        <SettingsBox.Group>
+          <SwitchGroup
+            isChecked={!!selectedStory?.storyData[app.currentLocale].is_sync_design_active}
+            label={t('editor.designChange')}
+            onToggle={() =>
+              app.currentLocale
+                ? handleChangeLocalesSync(
                     !selectedStory?.storyData[app.currentLocale].is_sync_design_active
                   )
-                  : undefined
-              }
-            />
-          </SettingsBox.Group>
-        )}
+                : undefined
+            }
+          />
+        </SettingsBox.Group>
+      )}
       <SettingsBox.Group title={t('editor.storyPosition')}>
         <SettingsSelect
           options={positionsValues}
@@ -567,12 +570,12 @@ export const StoryDesignTools: React.FC = () => {
         />
         {(currentGroup?.type === GroupsType.GROUP ||
           (type === GroupsType.TEMPLATE && category === Templates.Category.STORIES)) && (
-            <SwitchGroup
-              isChecked={!!selectedStory?.background.isFilled}
-              label={t('editor.fillBackground')}
-              onToggle={() => handleChangeBackgroundFilled(!selectedStory?.background.isFilled)}
-            />
-          )}
+          <SwitchGroup
+            isChecked={!!selectedStory?.background.isFilled}
+            label={t('editor.fillBackground')}
+            onToggle={() => handleChangeBackgroundFilled(!selectedStory?.background.isFilled)}
+          />
+        )}
       </SettingsBox.Group>
       <SettingsBox.Group>
         <SettingsBox.Field>
@@ -583,12 +586,12 @@ export const StoryDesignTools: React.FC = () => {
                 onActionClickCollaborator(AppCollaborationFeatures.PUBLISH_STORIES, () =>
                   !isPublished
                     ? onActionClick(AppFeatures.PUBLISH_STORIES, () => {
-                      interactiveWidgetIds.length > 0
-                        ? onActionClick(AppFeatures.INTERACTIVE_WIDGETS, () => {
-                          handleChangeSatus(StoryStatus.ACTIVE);
-                        })
-                        : handleChangeSatus(StoryStatus.ACTIVE);
-                    })
+                        interactiveWidgetIds.length > 0
+                          ? onActionClick(AppFeatures.INTERACTIVE_WIDGETS, () => {
+                              handleChangeSatus(StoryStatus.ACTIVE);
+                            })
+                          : handleChangeSatus(StoryStatus.ACTIVE);
+                      })
                     : handleChangeSatus(StoryStatus.DRAFT)
                 )
               }
@@ -618,8 +621,8 @@ export const StoryDesignTools: React.FC = () => {
                   onActionClick(AppFeatures.PUBLISH_STORIES, () => {
                     interactiveWidgetIds.length > 0
                       ? onActionClick(AppFeatures.INTERACTIVE_WIDGETS, () => {
-                        handleChangeSatus(StoryStatus.ACTIVE);
-                      })
+                          handleChangeSatus(StoryStatus.ACTIVE);
+                        })
                       : handleChangeSatus(StoryStatus.ACTIVE);
                   })
                 )

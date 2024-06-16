@@ -927,9 +927,10 @@ export const fetchUpdateStorySyncDesignActive = createAsyncThunk<
 >('stories/fetchUpdateStorySyncDesignActive', async (params, { dispatch, getState }) => {
   const { stories, appManager } = getState();
 
-  const currentLocale = appManager.currentLocale || appManager.current?.appLocalization.default;
-  const locales = appManager.current?.appLocalization.languages.map((lang: any) => lang.shortName);
+  const defaultLocale = appManager.current?.appLocalization.default;
+  const currentLocale = appManager.currentLocale ?? defaultLocale;
 
+  const locales = appManager.current?.appLocalization.languages.map((lang: any) => lang.shortName);
   const story = stories.stories[params.layersGroupId].layers[params.storyId];
 
   const storyData = {
@@ -947,6 +948,7 @@ export const fetchUpdateStorySyncDesignActive = createAsyncThunk<
     ...params,
     story: storyData,
     currentLocale,
+    defaultLocale,
     locales
   });
 
@@ -976,9 +978,10 @@ export const fetchChangeStoriesLayerVisibility = createAsyncThunk<
 >('stories/fetchUpdateLayersGroupStatus', async (params, { dispatch, getState }) => {
   const { stories, appManager } = getState();
 
-  const currentLocale = appManager.currentLocale || appManager.current?.appLocalization.default;
-  const locales = appManager.current?.appLocalization.languages.map((lang: any) => lang.shortName);
+  const defaultLocale = appManager.current?.appLocalization.default;
+  const currentLocale = appManager.currentLocale ?? defaultLocale;
 
+  const locales = appManager.current?.appLocalization.languages.map((lang: any) => lang.shortName);
   const layers = Object.values(stories.stories[params.layersGroupId].layers);
 
   let isSuccessful = false;
@@ -1001,6 +1004,7 @@ export const fetchChangeStoriesLayerVisibility = createAsyncThunk<
       groupId: params.groupId,
       story: storyData,
       currentLocale,
+      defaultLocale,
       locales
     });
 
@@ -1050,9 +1054,10 @@ export const fetchChangeStoryVisibility = createAsyncThunk<
 >('stories/fetchChangeStoryVisibility', async (params, { dispatch, getState }) => {
   const { stories, appManager } = getState();
 
-  const currentLocale = appManager.currentLocale || appManager.current?.appLocalization.default;
-  const locales = appManager.current?.appLocalization.languages.map((lang: any) => lang.shortName);
+  const defaultLocale = appManager.current?.appLocalization.default;
+  const currentLocale = appManager.currentLocale ?? defaultLocale;
 
+  const locales = appManager.current?.appLocalization.languages.map((lang: any) => lang.shortName);
   const story = stories.stories[params.layersGroupId].layers[params.storyId];
 
   const storyData = {
@@ -1072,6 +1077,7 @@ export const fetchChangeStoryVisibility = createAsyncThunk<
     groupId: params.groupId,
     story: storyData,
     currentLocale,
+    defaultLocale,
     locales
   });
 
@@ -1237,6 +1243,7 @@ export const fetchCreateStory = createAsyncThunk(
         appId: params.appId,
         groupId: params.groupId,
         currentLocale,
+        defaultLocale,
         locales
       });
 
@@ -1400,9 +1407,10 @@ export const fetchUpdateLayersGroupSchedule = createAsyncThunk<
 >('stories/fetchUpdateLayersGroupSchedule', async (params, { dispatch, getState }) => {
   const { stories, appManager } = getState();
 
-  const currentLocale = appManager.currentLocale || appManager.current?.appLocalization.default;
-  const locales = appManager.current?.appLocalization.languages.map((lang: any) => lang.shortName);
+  const defaultLocale = appManager.current?.appLocalization.default;
+  const currentLocale = appManager.currentLocale ?? defaultLocale;
 
+  const locales = appManager.current?.appLocalization.languages.map((lang: any) => lang.shortName);
   const layers = Object.values(stories.stories[params.layersGroupId].layers);
 
   let isSuccessful = false;
@@ -1425,6 +1433,7 @@ export const fetchUpdateLayersGroupSchedule = createAsyncThunk<
       ...params,
       story: storyData,
       currentLocale,
+      defaultLocale,
       locales
     });
 
@@ -1544,8 +1553,10 @@ export const fetchUpdateLayersGroupStatus = createAsyncThunk<
 >('stories/fetchUpdateLayersGroupStatus', async (params, { dispatch, getState }) => {
   const { stories, appManager } = getState();
 
-  const currentLocale = appManager.currentLocale || appManager.current?.appLocalization.default;
   const locales = appManager.current?.appLocalization.languages.map((lang: any) => lang.shortName);
+
+  const defaultLocale = appManager.current?.appLocalization.default;
+  const currentLocale = appManager.currentLocale ?? defaultLocale;
 
   const layers = Object.values(stories.stories[params.layersGroupId].layers);
 
@@ -1568,7 +1579,8 @@ export const fetchUpdateLayersGroupStatus = createAsyncThunk<
       ...params,
       story: storyData,
       currentLocale,
-      locales
+      locales,
+      defaultLocale
     });
 
     if (data.data && !data.error) {
@@ -1634,9 +1646,10 @@ export const fetchUpdateStoryStatus = createAsyncThunk<
 >('stories/fetchUpdateStoryStatus', async (params, { dispatch, getState }) => {
   const { stories, appManager } = getState();
 
-  const currentLocale = appManager.currentLocale || appManager.current?.appLocalization.default;
-  const locales = appManager.current?.appLocalization.languages.map((lang: any) => lang.shortName);
+  const defaultLocale = appManager.current?.appLocalization.default;
+  const currentLocale = appManager.currentLocale || defaultLocale;
 
+  const locales = appManager.current?.appLocalization.languages.map((lang: any) => lang.shortName);
   const story = stories.stories[params.layersGroupId].layers[params.storyId];
 
   const storyData = {
@@ -1655,7 +1668,8 @@ export const fetchUpdateStoryStatus = createAsyncThunk<
     ...params,
     story: storyData,
     currentLocale,
-    locales
+    locales,
+    defaultLocale
   });
 
   if (data.data && !data.error) {
@@ -1718,7 +1732,9 @@ export const fetchSaveStories = createAsyncThunk(
     { dispatch, getState }
   ) => {
     const state = getState() as RootState;
-    const currentLocale = state.appManager.currentLocale;
+
+    const defaultLocale = state.appManager.current?.appLocalization.default;
+    const currentLocale = state.appManager.currentLocale ?? defaultLocale;
 
     if (!currentLocale) {
       return;
@@ -1730,7 +1746,7 @@ export const fetchSaveStories = createAsyncThunk(
 
     await Promise.all(
       params.stories.map((story) =>
-        API.stories.update({ ...params, story, currentLocale, locales })
+        API.stories.update({ ...params, story, currentLocale, locales, defaultLocale })
       )
     );
 
@@ -1769,7 +1785,10 @@ export const fetchSaveStory = createAsyncThunk(
     );
 
     const state = getState() as RootState;
-    const currentLocale = state.appManager.currentLocale;
+
+    const defaultLocale = state.appManager.current?.appLocalization.default;
+    const currentLocale = state.appManager.currentLocale ?? defaultLocale;
+
     const locales = state.appManager.current?.appLocalization.languages.map(
       (lang: any) => lang.shortName
     );
@@ -1780,6 +1799,7 @@ export const fetchSaveStory = createAsyncThunk(
         appId: params.appId,
         groupId: params.groupId,
         currentLocale,
+        defaultLocale,
         locales
       });
     } else if (params.templateId && currentLocale) {
@@ -1818,7 +1838,10 @@ export const fetchUpdateStory = createAsyncThunk(
     );
 
     const state = getState() as RootState;
-    const currentLocale = state.appManager.currentLocale;
+
+    const defaultLocale = state.appManager.current?.appLocalization.default;
+    const currentLocale = state.appManager.currentLocale ?? defaultLocale;
+
     const locales = state.appManager.current?.appLocalization.languages.map(
       (lang: any) => lang.shortName
     );
@@ -1831,7 +1854,8 @@ export const fetchUpdateStory = createAsyncThunk(
         appId: params.appId,
         groupId: params.groupId,
         currentLocale,
-        locales
+        locales,
+        defaultLocale
       });
     }
 
@@ -2013,7 +2037,8 @@ export const fetchSaveWidgetImage = createAsyncThunk(
       });
     }
 
-    const currentLocale = state.appManager.currentLocale;
+    const defaultLocale = state.appManager.current?.appLocalization.default;
+    const currentLocale = state.appManager.currentLocale ?? defaultLocale;
     const locales = state.appManager.current?.appLocalization.languages.map(
       (lang: any) => lang.shortName
     );
@@ -2025,6 +2050,7 @@ export const fetchSaveWidgetImage = createAsyncThunk(
         groupId: params.groupId,
         story: newStory,
         currentLocale,
+        defaultLocale,
         locales
       });
     } else if (params.templateId && currentLocale) {

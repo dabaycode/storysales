@@ -47,6 +47,7 @@ interface StoryEditorProps {
   presetHeight: number;
   onBoundsChange?: (bounds: BondsType) => void;
   onLayerMoving: (isMoving: boolean) => void;
+  onToogleSyncDesign?: (isActive: boolean) => void;
 }
 
 export const LARGE_DEFAULT_WINDOW_HEIGHT = 3205;
@@ -66,7 +67,8 @@ const StoryEditorInner: React.FC<StoryEditorProps> = ({
   bottomBarHeight,
   presetHeight,
   onBoundsChange,
-  onLayerMoving
+  onLayerMoving,
+  onToogleSyncDesign
 }) => {
   const dispatch = useAppDispatch();
 
@@ -286,7 +288,7 @@ const StoryEditorInner: React.FC<StoryEditorProps> = ({
       return;
     }
 
-    const newWidgets = [...story.widgets];
+    const newWidgets = story.widgets ? [...story.widgets] : [];
 
     story.widgets.forEach((widget, index) => {
       if (widgetIds.includes(widget.id)) {
@@ -311,7 +313,7 @@ const StoryEditorInner: React.FC<StoryEditorProps> = ({
       return;
     }
 
-    const newWidgets = [...story.widgets];
+    const newWidgets = story.widgets ? [...story.widgets] : [];
 
     story.widgets.forEach((widget, index) => {
       if (widgetIds.includes(widget.id)) {
@@ -338,7 +340,7 @@ const StoryEditorInner: React.FC<StoryEditorProps> = ({
     () =>
       story
         ? sortByString(
-          story.widgets.map((widget) => widget.id).slice(0, contexWidgetIds.length)
+          story.widgets?.map((widget) => widget.id).slice(0, contexWidgetIds.length)
         ).join(',')
         : '',
     [contexWidgetIds, story]
@@ -347,7 +349,7 @@ const StoryEditorInner: React.FC<StoryEditorProps> = ({
     () =>
       story
         ? sortByString(
-          story.widgets.map((widget) => widget.id).slice(-contexWidgetIds.length)
+          story.widgets?.map((widget) => widget.id).slice(-contexWidgetIds.length)
         ).join(',')
         : '',
     [contexWidgetIds, story]
@@ -367,7 +369,15 @@ const StoryEditorInner: React.FC<StoryEditorProps> = ({
     setIsVerticalGuidlineVisible(isVertical);
   };
 
-  const handleChangeWidgetPosition = (widgetId: string, payload: Partial<WidgetPositionType>) => {
+  const handleChangeWidgetPosition = (
+    widgetId: string,
+    payload: Partial<WidgetPositionType>,
+    isStopDesignSyncToggle?: boolean
+  ) => {
+    if (!isStopDesignSyncToggle && onToogleSyncDesign) {
+      onToogleSyncDesign(false);
+    }
+
     storyEditorDispatch?.({
       type: StoryEditorAction.UPDATE_STORY_WIDGET_POSITION,
       payload: {
@@ -430,6 +440,10 @@ const StoryEditorInner: React.FC<StoryEditorProps> = ({
             };
           }
 
+          if (onToogleSyncDesign) {
+            onToogleSyncDesign(false);
+          }
+
           storyEditorDispatch?.({
             type: StoryEditorAction.UPDATE_STORY_WIDGET_POSITION,
             payload: {
@@ -442,7 +456,7 @@ const StoryEditorInner: React.FC<StoryEditorProps> = ({
         });
       }
     },
-    [isShiftPressed, onLayerMoving, selectedWidgets, storyEditorDispatch]
+    [isShiftPressed, onLayerMoving, selectedWidgets, storyEditorDispatch, onToogleSyncDesign]
   );
 
   const handleKeyUp = useCallback(
