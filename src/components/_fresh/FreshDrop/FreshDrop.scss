@@ -1,6 +1,12 @@
 .FreshDrop {
     box-shadow: none;
 
+    .FreshInput__input {
+        cursor: pointer;
+        user-select: none;
+        pointer-events: none;
+    }
+
     &__toggle {
         width: 100%;
         outline: none;

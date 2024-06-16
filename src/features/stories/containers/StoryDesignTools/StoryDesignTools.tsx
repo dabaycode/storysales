@@ -419,9 +419,8 @@ export const StoryDesignTools: React.FC = () => {
 
       return {
         value: layer.id,
-        title: `${t('editor.layer')} #${layer.layerData.positionInGroup} ${
-          layer.layerData.isDefaultLayer ? `(${t('editor.default')})` : ''
-        }`
+        title: `${t('editor.layer')} #${layer.layerData.positionInGroup} ${layer.layerData.isDefaultLayer ? `(${t('editor.default')})` : ''
+          }`
       };
     });
 
@@ -504,7 +503,7 @@ export const StoryDesignTools: React.FC = () => {
   };
 
   return (
-    <SettingsBox withToggle>
+    <SettingsBox withToggle={process.env.NODE_ENV !== 'production'}>
       <SettingsBox.Title>{t('editor.storySettings')}</SettingsBox.Title>
       <SettingsBox.Group isGap title={t('editor.storySize')}>
         <ControlGroup isLocked>
@@ -524,16 +523,18 @@ export const StoryDesignTools: React.FC = () => {
           />
         </ControlGroup>
       </SettingsBox.Group>
-      <SettingsBox.Group title={t('editor.layers')} onAction={handleAddLayer}>
-        <SettingsOpenLayerSelect
-          defaultId={selectedLayerGroup.defaultLayerId}
-          options={layers}
-          value={selectedLayerGroup.activeLayerId}
-          onChange={handleChangeLayer}
-          onChangeDefaultId={handleChangeDefaultLayerId}
-          onRemoveLayer={handleRemoveLayer}
-        />
-      </SettingsBox.Group>
+      {process.env.NODE_ENV !== 'production' && (
+        <SettingsBox.Group title={t('editor.layers')} onAction={handleAddLayer}>
+          <SettingsOpenLayerSelect
+            defaultId={selectedLayerGroup.defaultLayerId}
+            options={layers}
+            value={selectedLayerGroup.activeLayerId}
+            onChange={handleChangeLayer}
+            onChangeDefaultId={handleChangeDefaultLayerId}
+            onRemoveLayer={handleRemoveLayer}
+          />
+        </SettingsBox.Group>
+      )}
       {!isOnDefaultLocale && !!app.currentLocale && (
         <SettingsBox.Group>
           <SwitchGroup
@@ -542,8 +543,8 @@ export const StoryDesignTools: React.FC = () => {
             onToggle={() =>
               app.currentLocale
                 ? handleChangeLocalesSync(
-                    !selectedStory?.storyData[app.currentLocale].is_sync_design_active
-                  )
+                  !selectedStory?.storyData[app.currentLocale].is_sync_design_active
+                )
                 : undefined
             }
           />
@@ -570,12 +571,12 @@ export const StoryDesignTools: React.FC = () => {
         />
         {(currentGroup?.type === GroupsType.GROUP ||
           (type === GroupsType.TEMPLATE && category === Templates.Category.STORIES)) && (
-          <SwitchGroup
-            isChecked={!!selectedStory?.background.isFilled}
-            label={t('editor.fillBackground')}
-            onToggle={() => handleChangeBackgroundFilled(!selectedStory?.background.isFilled)}
-          />
-        )}
+            <SwitchGroup
+              isChecked={!!selectedStory?.background.isFilled}
+              label={t('editor.fillBackground')}
+              onToggle={() => handleChangeBackgroundFilled(!selectedStory?.background.isFilled)}
+            />
+          )}
       </SettingsBox.Group>
       <SettingsBox.Group>
         <SettingsBox.Field>
@@ -586,12 +587,12 @@ export const StoryDesignTools: React.FC = () => {
                 onActionClickCollaborator(AppCollaborationFeatures.PUBLISH_STORIES, () =>
                   !isPublished
                     ? onActionClick(AppFeatures.PUBLISH_STORIES, () => {
-                        interactiveWidgetIds.length > 0
-                          ? onActionClick(AppFeatures.INTERACTIVE_WIDGETS, () => {
-                              handleChangeSatus(StoryStatus.ACTIVE);
-                            })
-                          : handleChangeSatus(StoryStatus.ACTIVE);
-                      })
+                      interactiveWidgetIds.length > 0
+                        ? onActionClick(AppFeatures.INTERACTIVE_WIDGETS, () => {
+                          handleChangeSatus(StoryStatus.ACTIVE);
+                        })
+                        : handleChangeSatus(StoryStatus.ACTIVE);
+                    })
                     : handleChangeSatus(StoryStatus.DRAFT)
                 )
               }
@@ -621,8 +622,8 @@ export const StoryDesignTools: React.FC = () => {
                   onActionClick(AppFeatures.PUBLISH_STORIES, () => {
                     interactiveWidgetIds.length > 0
                       ? onActionClick(AppFeatures.INTERACTIVE_WIDGETS, () => {
-                          handleChangeSatus(StoryStatus.ACTIVE);
-                        })
+                        handleChangeSatus(StoryStatus.ACTIVE);
+                      })
                       : handleChangeSatus(StoryStatus.ACTIVE);
                   })
                 )
