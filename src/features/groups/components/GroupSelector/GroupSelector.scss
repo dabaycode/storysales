@@ -12,8 +12,7 @@
     border-radius: 8px;
     background-color: map-get($theme-colors, 'black');
     border: none;
-    width: 200px;
-    max-width: 300px;
+    width: 300px;
   }
 
   &__title {
@@ -40,6 +39,7 @@
     word-break: keep-all;
     text-overflow: ellipsis;
     overflow-x: hidden;
+    white-space: nowrap;
   }
 
   &__chevron {
@@ -48,7 +48,7 @@
   }
 
   &__menu {
-    width: 200px;
+    width: 300px;
     display: flex;
     flex-direction: column;
     padding: 10px 0;
@@ -66,8 +66,14 @@
     line-height: 18px;
     text-align: left;
     color: white;
+    word-break: keep-all;
+    text-overflow: ellipsis;
+    overflow-x: hidden;
+    white-space: nowrap;
+    width: 100%;
 
-    &:hover, &_current {
+    &:hover,
+    &_current {
       background: #05051d;
     }
   }

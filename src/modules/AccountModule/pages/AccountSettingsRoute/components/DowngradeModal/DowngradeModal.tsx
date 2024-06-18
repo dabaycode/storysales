@@ -5,7 +5,6 @@ import { AppBase, AppLimits, LimitsByPlan, fetchSetFreeSubscription } from '@fea
 import { AppPlan } from '@features/user/types';
 import { useSelector } from 'react-redux';
 import { RootState, useAppDispatch } from '@store';
-import { useGetCurrentApp } from '@features/stories/hooks';
 import { API } from '@services';
 import SimpleBar from 'simplebar-react';
 import Skeleton from 'react-loading-skeleton';

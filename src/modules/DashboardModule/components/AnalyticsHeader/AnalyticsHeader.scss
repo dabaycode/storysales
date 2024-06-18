@@ -3,7 +3,6 @@
 .AnalyticsHeader {
   &__header {
     display: flex;
-    justify-content: space-between;
     align-items: center;
     margin-bottom: 40px;
   }
@@ -12,11 +11,14 @@
   &__headerContainer {
     display: flex;
     align-items: center;
+    width: 100%;
+    gap: 20px;
   }
 
   &__nav {
     display: flex;
     align-items: center;
+    flex-shrink: 0;
   }
 
   &__navItem {
@@ -50,7 +52,18 @@
     line-height: 40px;
     color: map-get($fresh-theme-colors, 'black');
     margin: 0;
-    margin-right: 20px;
+    word-break: keep-all;
+    text-overflow: ellipsis;
+    overflow-x: hidden;
+    white-space: nowrap;
+  }
+
+  &__headerRightContainer {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    margin-left: auto;
+    flex-shrink: 0;
   }
 
   &__headerContent {

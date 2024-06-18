@@ -127,7 +127,7 @@ export const StoriesTemplatesCatalogContainer: React.FC<StoriesTemplatesCatalogC
                 active: category === Templates.Category.STORIES,
                 disabled: templatesStatus === 'pending'
               })}
-              to="/dashboard/templates/stories"
+              to={`/dashboard/${currentAppId}/templates/stories`}
             >
               <IconDashboardStories className={b('navItemIcon').toString()} />
               {t('dashboard.sideMenu.stories')}
@@ -137,7 +137,7 @@ export const StoriesTemplatesCatalogContainer: React.FC<StoriesTemplatesCatalogC
                 active: category === Templates.Category.ONBOARDING,
                 disabled: templatesStatus === 'pending'
               })}
-              to="/dashboard/templates/onboarding"
+              to={`/dashboard/${currentAppId}/templates/onboarding`}
             >
               <IconDashboardOnboarding
                 className={b('navItemIcon', {
