@@ -32,8 +32,6 @@ export const AppSideNav: React.FC<AppSideNavProps> = (props) => {
   const location = useLocation();
   const currentAppId = useSelector((store: RootState) => store.appManager.current?.id);
   const userRole = useSelector((store: RootState) => store.user.user.role);
-
-  const module = location.pathname.split('/')[2];
   const tab = location.pathname.split('/')[3];
 
   const { t } = useTranslation();
@@ -96,7 +94,7 @@ export const AppSideNav: React.FC<AppSideNavProps> = (props) => {
             <div className={b('linkContainer')}>
               <Link
                 className={b('link', {
-                  current: module !== 'templates' && tab === 'stories'
+                  current: tab === 'stories'
                 })}
                 to={`/dashboard/${currentAppId}/stories`}
               >
@@ -105,7 +103,7 @@ export const AppSideNav: React.FC<AppSideNavProps> = (props) => {
               </Link>
               <Link
                 className={b('link', {
-                  current: module !== 'templates' && tab === 'onboarding'
+                  current: tab === 'onboarding'
                 })}
                 to={`/dashboard/${currentAppId}/onboarding`}
               >
@@ -118,9 +116,9 @@ export const AppSideNav: React.FC<AppSideNavProps> = (props) => {
               </Link>
               <Link
                 className={b('link', {
-                  current: module === 'templates'
+                  current: tab === 'templates'
                 })}
-                to="/dashboard/templates/stories"
+                to={`/dashboard/${currentAppId}/templates/stories`}
               >
                 <IconDashboardTemplates
                   className={b('icon', {

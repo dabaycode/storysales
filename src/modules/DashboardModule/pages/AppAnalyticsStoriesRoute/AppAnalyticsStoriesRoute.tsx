@@ -7,11 +7,12 @@ import {
 } from '@modules/DashboardModule/components';
 import { useSelector } from 'react-redux';
 import { RootState, useAppDispatch } from '@store';
-import { useParams } from 'react-router-dom';
+import { useHistory, useParams } from 'react-router-dom';
 import { fetchAnalyticsStoriesGroup, useRedirectByAccess } from '@features';
 import './AppAnalyticsStoriesRoute.scss';
 import { AppFeatures } from '@features/user/consts';
 import { useGetCurrentApp } from '@features/stories/hooks';
+import { usePrevious } from '@hooks';
 
 const b = block('AppAnalyticsStoriesRoute');
 
@@ -21,6 +22,8 @@ export const AppAnalyticsStoriesRoute: React.FC = () => {
     groupId?: string;
     tab: 'stories' | 'logics';
   }>();
+
+  const history = useHistory();
 
   const dispatch = useAppDispatch();
   const groupData = useSelector((store: RootState) => store.storiesAnalyticsGroup.data);
@@ -50,6 +53,14 @@ export const AppAnalyticsStoriesRoute: React.FC = () => {
       dispatch(fetchAnalyticsStoriesGroup({ appId, groupId, range }));
     }
   }, [appId, groupId, range, currentLocale]);
+
+  const prevAppId = usePrevious(appId);
+
+  useEffect(() => {
+    if (appId && prevAppId && appId !== prevAppId) {
+      history.push(`/dashboard/${appId}/analytics`);
+    }
+  }, [appId]);
 
   return (
     <div className={b()}>

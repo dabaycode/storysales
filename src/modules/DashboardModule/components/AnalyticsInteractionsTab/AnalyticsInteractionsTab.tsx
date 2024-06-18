@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import block from 'bem-cn';
 import { useParams } from 'react-router-dom';
 import { RootState, useAppDispatch } from '@store';

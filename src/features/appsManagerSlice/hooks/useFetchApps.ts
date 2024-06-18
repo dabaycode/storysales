@@ -32,7 +32,7 @@ export const useFetchApps = (redirectToDashboard?: boolean) => {
       });
     } else if (appsState.status === 'loaded' && appsState.current?.id && redirectToDashboard) {
       history.push(`/dashboard/${appsState.current.id}/stories`);
-    } else if (appsState.status === 'loaded' && !appsState.current) {
+    } else if (appsState.status === 'loaded' && !appsState.current && !appsState.appsList.length) {
       dispatch(appsManagerSlice.actions.setIsFirstUsing(true));
     }
   }, [dispatch, appsState.status, history, redirectToDashboard]);

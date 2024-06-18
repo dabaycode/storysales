@@ -25,7 +25,7 @@ export const AnalyticsStoryGroupsTab = () => {
   const onGroupClick = useGetActionByAccess();
 
   useEffect(() => {
-    if (appId && range.from && range.to && appsState.status === 'loaded') {
+    if (appId && appsState.status === 'loaded') {
       dispatch(fetchGroupsAnalytic({ appId, range }));
     }
   }, [appId, range, dispatch, appsState]);
@@ -37,19 +37,17 @@ export const AnalyticsStoryGroupsTab = () => {
 
     return {
       title: (
-        <>
-          <div
-            className={b('tableCol', { first: true, link: true })}
-            onClick={() =>
-              onGroupClick(AppFeatures.EXTENDED_ANALITICS, () => {
-                history.push(`/dashboard/${appId}/analytics/${item.id}/stories`);
-              })
-            }
-          >
-            <img className={b('tableGroupImg')} src={item.image} />
-            <p className={b('tableText')}>{item.title}</p>
-          </div>
-        </>
+        <div
+          className={b('tableCol', { first: true, link: true })}
+          onClick={() =>
+            onGroupClick(AppFeatures.EXTENDED_ANALITICS, () => {
+              history.push(`/dashboard/${appId}/analytics/${item.id}/stories`);
+            })
+          }
+        >
+          <img className={b('tableGroupImg')} src={item.image} />
+          <p className={b('tableText')}>{item.title}</p>
+        </div>
       ),
       open: item.statistic?.open || 0,
       impression: item.statistic?.impression || 0,

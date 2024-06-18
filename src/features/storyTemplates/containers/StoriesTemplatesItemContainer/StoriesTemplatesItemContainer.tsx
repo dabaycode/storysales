@@ -45,6 +45,7 @@ export const StoriesTemplatesItemContainer: React.FC<StoriesTemplatesItemContain
 
   const templates = useSelector((state: RootState) => state.templates);
   const templateStories = useSelector((state: RootState) => state.templateStories);
+  const currentAppId = useSelector((state: RootState) => state.appManager.current?.id);
   const appStatus = useSelector((state: RootState) => state.appManager.status);
   const templateStatus = useSelector((state: RootState) => state.templates.status);
 
@@ -63,8 +64,10 @@ export const StoriesTemplatesItemContainer: React.FC<StoriesTemplatesItemContain
       return;
     }
 
-    history.push(`/dashboard/templates/${category}`);
-  }, [category, history, onBack]);
+    if (currentAppId) {
+      history.push(`/dashboard/${currentAppId}/templates/${category}`);
+    }
+  }, [category, history, currentAppId, onBack]);
 
   const isLoading = useMemo(
     () =>

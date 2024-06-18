@@ -13,6 +13,7 @@
     align-items: center;
     justify-content: space-between;
     margin-bottom: 40px;
+    gap: 20px;
   }
 
   &__formHeaderContent {
@@ -31,6 +32,10 @@
     line-height: 40px;
     color: map-get($fresh-theme-colors, 'black');
     margin: 0;
+    word-break: keep-all;
+    text-overflow: ellipsis;
+    overflow-x: hidden;
+    white-space: nowrap;
   }
 
   &__subTitle {

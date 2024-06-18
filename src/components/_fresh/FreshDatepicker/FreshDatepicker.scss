@@ -2,6 +2,7 @@
 
 .FreshDatepicker {
   position: relative;
+  flex-shrink: 0;
 
   &__dropdown {
     position: absolute;
