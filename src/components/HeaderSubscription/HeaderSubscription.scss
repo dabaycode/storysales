@@ -1,0 +1,29 @@
+@import 'src/variables.scss';
+
+.HeaderSubscription {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: map-get($theme-colors, 'black');
+
+  &__subscriptionTextContainer {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  &__subscriptionText {
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 600;
+    line-height: 100%;
+  }
+
+  &__subscriptionLimits {
+    font-size: 12px;
+    font-style: normal;
+    font-weight: 600;
+    color: #A49BA4;
+    line-height: 100%;
+  }
+}
