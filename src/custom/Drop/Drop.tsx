@@ -45,7 +45,7 @@ export const Drop = ({
         flip
         right={isRight}
         onClick={
-          isPreventClose
+          !isPreventClose
             ? (e) => {
               e.stopPropagation();
               setDropdownOpen(false);
