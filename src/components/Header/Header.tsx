@@ -6,7 +6,7 @@ import { useTranslation } from 'react-i18next';
 import { useSelector } from 'react-redux';
 import { RootState, useAppDispatch } from '@store';
 import { productsSlice } from '@features/products/productsSlice';
-import { AppPlan, UserRole } from '@features/user/types';
+import { UserRole } from '@features/user/types';
 import {
   Logo,
   IconSelectArrowFresh,
@@ -14,14 +14,12 @@ import {
   IconLogout,
   TrialTimer,
   HeaderAction,
-  IconInfoSuccess,
   HeaderSubscription
 } from '@components';
 import { Auth, logout } from '@utils';
 import { Drop } from '@custom';
 import { useGetUserSubscription } from '@hooks';
 import './Header.scss';
-import IconCircleFire from '@components/Icon/icons/icon-circle-fire';
 
 type HeaderProps = {
   leftNav?: React.ReactElement;
