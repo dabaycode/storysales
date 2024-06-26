@@ -5,6 +5,7 @@ import { getNewWidgetPositions } from '@utils';
 
 type StoryStateType = Story & {
   saveAll?: boolean;
+  saveOnlyBackground?: boolean;
 };
 
 export type StoryActionType = {
@@ -51,7 +52,8 @@ export enum StoryEditorAction {
   ADD_STORY_WIDGET = 'ADD_STORY_WIDGET',
   ADD_STORY_WIDGETS = 'ADD_STORY_WIDGETS',
   REMOVE_SELECTED_STORY_WIDGETS = 'REMOVE_SELECTED_STORY_WIDGETS',
-  SET_SELECTED_WIDGET_MODE = 'SET_SELECTED_WIDGET_MODE'
+  SET_SELECTED_WIDGET_MODE = 'SET_SELECTED_WIDGET_MODE',
+  UPDATE_STORY_BACKGROUND = 'UPDATE_STORY_BACKGROUND'
 }
 
 const storyEditorReducer = (state: StoryEditorStateType, action: StoryActionType) => {
@@ -62,7 +64,18 @@ const storyEditorReducer = (state: StoryEditorStateType, action: StoryActionType
     case StoryEditorAction.UPDATE_STORY: {
       return {
         ...state,
-        story: { ...state.story, ...action.payload, saveAll: true }
+        story: { ...state.story, ...action.payload, isHasUnpublishedChanges: true, saveAll: true }
+      };
+    }
+    case StoryEditorAction.UPDATE_STORY_BACKGROUND: {
+      return {
+        ...state,
+        story: {
+          ...state.story,
+          isHasUnpublishedChanges: true,
+          saveOnlyBackground: true,
+          background: { ...state.story?.background, ...action.payload.background }
+        }
       };
     }
     case StoryEditorAction.SET_GROUP: {
@@ -82,6 +95,9 @@ const storyEditorReducer = (state: StoryEditorStateType, action: StoryActionType
         ...state,
         story: {
           ...state.story,
+          isHasUnpublishedChanges: action.payload.ignoreForPublish
+            ? state.story?.isHasUnpublishedChanges
+            : true,
           widgets: state.story?.widgets?.map((widget: WidgetObjectType) => {
             if (widget.id === action.payload.widget.id) {
               const newPositions = getNewWidgetPositions(
@@ -114,6 +130,7 @@ const storyEditorReducer = (state: StoryEditorStateType, action: StoryActionType
         ...state,
         story: {
           ...state.story,
+          isHasUnpublishedChanges: true,
           widgets: newWidgets
         }
       };
@@ -127,6 +144,7 @@ const storyEditorReducer = (state: StoryEditorStateType, action: StoryActionType
         ...state,
         story: {
           ...state.story,
+          isHasUnpublishedChanges: true,
           widgets: newWidgets
         }
       };
@@ -149,6 +167,7 @@ const storyEditorReducer = (state: StoryEditorStateType, action: StoryActionType
         ...state,
         story: {
           ...state.story,
+          isHasUnpublishedChanges: true,
           widgets: action.payload.widgets,
           saveAll: action.payload.saveAll ?? false
         }
@@ -159,6 +178,9 @@ const storyEditorReducer = (state: StoryEditorStateType, action: StoryActionType
         ...state,
         story: {
           ...state.story,
+          isHasUnpublishedChanges: action.payload.ignoreForPublish
+            ? state.story?.isHasUnpublishedChanges
+            : true,
           widgets: state.story?.widgets.map((widget: WidgetObjectType) => {
             if (widget.id === action.payload.id) {
               return {
@@ -185,6 +207,7 @@ const storyEditorReducer = (state: StoryEditorStateType, action: StoryActionType
         ...state,
         story: {
           ...state.story,
+          isHasUnpublishedChanges: true,
           widgets: state.story?.widgets.map((widget: WidgetObjectType) => {
             if (widget.id === action.payload.id) {
               const newPositions = getNewWidgetPositions(
@@ -211,6 +234,9 @@ const storyEditorReducer = (state: StoryEditorStateType, action: StoryActionType
         ...state,
         story: {
           ...state.story,
+          isHasUnpublishedChanges: action.payload.ignoreForPublish
+            ? state.story?.isHasUnpublishedChanges
+            : true,
           widgets: state.story?.widgets.map((widget: WidgetObjectType) => {
             if (widget.id === action.payload.id) {
               const newPositions = getNewWidgetPositions(

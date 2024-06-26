@@ -21,6 +21,7 @@ import {
 import { RootState } from '@store';
 import { nanoid } from 'nanoid';
 import { MediaType, WidgetObjectType, WidgetsTypes } from '@storysdk/react';
+import { DateTime } from 'luxon';
 import { asyncForEach, getStoriesByLayers, getStoriesFlattenedArr } from '@utils';
 import i18n from '../../i18n/i18n';
 import {
@@ -118,8 +119,10 @@ export const storiesSlice = createSlice({
     },
     updateStory(state, action: PayloadAction<Story>) {
       if (action.payload.layerData?.layersGroupId) {
-        state.stories[action.payload.layerData.layersGroupId].layers[action.payload.id] =
-          action.payload;
+        state.stories[action.payload.layerData.layersGroupId].layers[action.payload.id] = {
+          ...action.payload,
+          isHasUnpublishedChanges: true
+        };
       }
 
       state.editor.changedObjects = [
@@ -131,6 +134,30 @@ export const storiesSlice = createSlice({
           saveStatus: SaveStatus.NOT_SAVED
         }
       ];
+    },
+    updateStoryBackground(
+      state,
+      action: PayloadAction<{ background: BackgroundType; currentLocale?: string }>
+    ) {
+      const selectedLayersGroupId = state.editor.selectedLayersGroupId;
+      const selectedStoryId = selectedLayersGroupId
+        ? state.stories[selectedLayersGroupId].activeLayerId
+        : null;
+
+      if (selectedLayersGroupId && selectedStoryId) {
+        state.stories[selectedLayersGroupId].layers[selectedStoryId].background =
+          action.payload.background;
+
+        state.editor.changedObjects = [
+          ...state.editor.changedObjects,
+          {
+            id: nanoid(),
+            layersGroupId: selectedLayersGroupId,
+            storyId: selectedStoryId,
+            saveStatus: SaveStatus.NOT_SAVED
+          }
+        ];
+      }
     },
     setChangedObjects(state, action: PayloadAction<ChangedObjectsType[]>) {
       state.editor.changedObjects = action.payload;
@@ -488,6 +515,22 @@ export const storiesSlice = createSlice({
       state.stories[action.payload.layersGroupId].layers[action.payload.id].storyData[
         action.payload.currentLocale
       ].status = action.payload.status;
+
+      if (action.payload.status === StoryStatus.ACTIVE) {
+        state.stories[action.payload.layersGroupId].layers[
+          action.payload.id
+        ].isHasUnpublishedChanges = false;
+
+        state.stories[action.payload.layersGroupId].layers[action.payload.id].storyData[
+          action.payload.currentLocale
+        ].history = {
+          ...state.stories[action.payload.layersGroupId].layers[action.payload.id].storyData[
+            action.payload.currentLocale
+          ].history,
+          story_data: null,
+          publish_at: DateTime.now().toISO()
+        };
+      }
     },
     setStatusToAllStories(
       state,
@@ -532,35 +575,72 @@ export const storiesSlice = createSlice({
     setBackground(
       state,
       action: PayloadAction<{
-        id: string;
-        layersGroupId: string;
+        storyId?: string;
+        layersGroupId?: string;
         background: BackgroundType;
-        currentLocale: string;
+        currentLocale: string | null;
       }>
     ) {
-      state.stories[action.payload.layersGroupId].layers[action.payload.id].background = {
-        ...state.stories[action.payload.layersGroupId].layers[action.payload.id].background,
-        ...action.payload.background
-      };
+      const selectedLayersGroupId =
+        action.payload.layersGroupId ?? state.editor.selectedLayersGroupId;
 
-      state.stories[action.payload.layersGroupId].layers[action.payload.id].storyData[
-        action.payload.currentLocale
-      ].background = {
-        ...state.stories[action.payload.layersGroupId].layers[action.payload.id].storyData[
-          action.payload.currentLocale
-        ].background,
-        ...action.payload.background
-      };
+      if (selectedLayersGroupId) {
+        const selectedStoryId =
+          action.payload.storyId ?? state.stories[selectedLayersGroupId].activeLayerId;
 
-      state.editor.changedObjects = [
-        ...state.editor.changedObjects,
-        {
-          id: nanoid(),
-          layersGroupId: action.payload.layersGroupId,
-          storyId: action.payload.id,
-          saveStatus: SaveStatus.NOT_SAVED
+        state.stories[selectedLayersGroupId].layers[selectedStoryId].background = {
+          ...state.stories[selectedLayersGroupId].layers[selectedStoryId].background,
+          ...action.payload.background
+        };
+
+        state.stories[selectedLayersGroupId].layers[selectedStoryId].isHasUnpublishedChanges = true;
+
+        if (action.payload.currentLocale) {
+          const history =
+            state.stories[selectedLayersGroupId].layers[selectedStoryId].storyData[
+              action.payload.currentLocale
+            ].history;
+
+          if (history?.story_data) {
+            state.stories[selectedLayersGroupId].layers[selectedStoryId].storyData[
+              action.payload.currentLocale
+            ].history = {
+              ...history,
+              story_data: {
+                ...history.story_data,
+                background: { ...history.story_data.background, ...action.payload.background }
+              }
+            };
+          } else if (history && !history.story_data) {
+            state.stories[selectedLayersGroupId].layers[selectedStoryId].storyData[
+              action.payload.currentLocale
+            ].history = {
+              ...history,
+              story_data: {
+                background: action.payload.background
+              }
+            };
+          } else {
+            state.stories[selectedLayersGroupId].layers[selectedStoryId].storyData[
+              action.payload.currentLocale
+            ].history = {
+              story_data: {
+                background: action.payload.background
+              }
+            };
+          }
         }
-      ];
+
+        state.editor.changedObjects = [
+          ...state.editor.changedObjects,
+          {
+            id: nanoid(),
+            layersGroupId: selectedLayersGroupId,
+            storyId: selectedStoryId,
+            saveStatus: SaveStatus.NOT_SAVED
+          }
+        ];
+      }
     },
     setBackgroundFilled(
       state,
@@ -634,7 +714,11 @@ export const storiesSlice = createSlice({
     },
     addStoryWidget(
       state,
-      action: PayloadAction<{ widget: WidgetObjectType; preventSave?: boolean }>
+      action: PayloadAction<{
+        currentLocale?: string | null;
+        widget: WidgetObjectType;
+        preventSave?: boolean;
+      }>
     ) {
       const selectedLayersGroupId = state.editor.selectedLayersGroupId;
       const selectedStoryId = selectedLayersGroupId
@@ -642,9 +726,30 @@ export const storiesSlice = createSlice({
         : null;
 
       if (selectedLayersGroupId && selectedStoryId) {
-        state.stories[selectedLayersGroupId].layers[selectedStoryId].widgets.push(
+        state.stories[selectedLayersGroupId].layers[selectedStoryId].isHasUnpublishedChanges = true;
+        state.stories[selectedLayersGroupId].layers[selectedStoryId].widgets?.push(
           action.payload.widget
         );
+
+        if (action.payload.currentLocale) {
+          const historyStoryData =
+            state.stories[selectedLayersGroupId].layers[selectedStoryId].storyData[
+              action.payload.currentLocale
+            ].history?.story_data;
+
+          if (historyStoryData.widgets) {
+            historyStoryData.widgets.push(action.payload.widget);
+          } else if (historyStoryData) {
+            state.stories[selectedLayersGroupId].layers[selectedStoryId].storyData[
+              action.payload.currentLocale
+            ].history = {
+              story_data: {
+                ...historyStoryData,
+                widgets: [action.payload.widget]
+              }
+            };
+          }
+        }
 
         if (!action.payload.preventSave) {
           state.editor.changedObjects = [
@@ -722,6 +827,7 @@ export const storiesSlice = createSlice({
         needToSaveImage?: boolean;
         storyId?: string;
         layersGroupId?: string;
+        isHasUnpublishedChanges?: boolean;
       }>
     ) {
       const selectedLayersGroupId =
@@ -735,6 +841,8 @@ export const storiesSlice = createSlice({
       }
 
       if (selectedLayersGroupId && selectedStoryId) {
+        state.stories[selectedLayersGroupId].layers[selectedStoryId].isHasUnpublishedChanges =
+          action.payload.isHasUnpublishedChanges;
         state.stories[selectedLayersGroupId].layers[selectedStoryId].widgets = state.stories[
           selectedLayersGroupId
         ].layers[selectedStoryId].widgets.map((widget) => {
@@ -763,7 +871,12 @@ export const storiesSlice = createSlice({
     },
     updateStoryWidgetContentParams(
       state,
-      action: PayloadAction<{ widgetId: string; params: any; needToSaveImage?: boolean }>
+      action: PayloadAction<{
+        widgetId: string;
+        params: any;
+        needToSaveImage?: boolean;
+        isHasUnpublishedChanges?: boolean;
+      }>
     ) {
       const selectedLayersGroupId = state.editor.selectedLayersGroupId;
       const selectedStoryId = selectedLayersGroupId
@@ -771,6 +884,9 @@ export const storiesSlice = createSlice({
         : null;
 
       if (selectedLayersGroupId && selectedStoryId) {
+        state.stories[selectedLayersGroupId].layers[selectedStoryId].isHasUnpublishedChanges =
+          action.payload.isHasUnpublishedChanges;
+
         state.stories[selectedLayersGroupId].layers[selectedStoryId].widgets = state.stories[
           selectedLayersGroupId
         ].layers[selectedStoryId].widgets.map((widget) => {
@@ -854,6 +970,7 @@ export const fetchGetStories = createAsyncThunk(
     if (data && !error && currentLocale) {
       const rawStories = data.map((item: any) => convertStoryFromRaw(item, currentLocale, 'exist'));
       const storiesByLayers = getStoriesByLayers(rawStories);
+
       dispatch(
         storiesSlice.actions.initStories({
           stories: storiesByLayers,
@@ -897,7 +1014,7 @@ export const fetchUpdateStoryBackground = createAsyncThunk(
       if (storageData && storageData.data) {
         dispatch(
           storiesSlice.actions.setBackground({
-            id: params.storyId,
+            storyId: params.storyId,
             layersGroupId: params.layersGroupId,
             currentLocale,
             background: {
@@ -1569,7 +1686,6 @@ export const fetchUpdateLayersGroupStatus = createAsyncThunk<
         ...story.storyData,
         [currentLocale]: {
           ...story.storyData[currentLocale],
-          widgets: story.widgets,
           status: params.status
         }
       }
@@ -1580,7 +1696,8 @@ export const fetchUpdateLayersGroupStatus = createAsyncThunk<
       story: storyData,
       currentLocale,
       locales,
-      defaultLocale
+      defaultLocale,
+      isStatusUpdate: true
     });
 
     if (data.data && !data.error) {

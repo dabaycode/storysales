@@ -262,7 +262,7 @@ export const StoryEditor: React.FC<StoryEditorProps> = ({
         <StoryEditorBackground
           backgroundSize={backgroundSize}
           backgroundTop={backgroundTop}
-          borderRadius={isReadOnly ? PREVIEW_BORDER_RADIUS : currentBackgroundBorderRadius}
+          borderRadius={currentBackgroundBorderRadius}
           cardHeight={
             !isOnboarding ? cardSize.height - topBarHeight - bottomBarHeight : cardSize.height
           }

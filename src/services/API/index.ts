@@ -551,6 +551,7 @@ export const API = {
       defaultLocale?: string;
       syncToLocales?: boolean;
       locales: string[];
+      isStatusUpdate?: boolean;
     }) {
       const {
         appId,
@@ -559,7 +560,8 @@ export const API = {
         currentLocale,
         defaultLocale,
         locales,
-        syncToLocales
+        syncToLocales,
+        isStatusUpdate
       } = params;
 
       const data = {
@@ -573,84 +575,111 @@ export const API = {
       data.story_data = { ...story.storyData };
       data.layer_data = { ...story.layerData };
 
-      const widgetsIds = story.widgets.reduce(
-        (acc: { [id: string]: number }, widget: WidgetObjectType) => {
-          acc[widget.id] = (acc[widget.id] || 0) + 1;
-          return acc;
-        },
-        {}
-      );
-
-      // Story design sync
-
-      locales.forEach((locale: string) => {
+      if (isStatusUpdate) {
         if (
-          locale === currentLocale ||
-          story.type === 'new' ||
-          syncToLocales ||
-          (data.story_data[locale].is_sync_design_active && currentLocale === defaultLocale)
+          data.story_data[currentLocale].status === StoryStatus.ACTIVE &&
+          data.story_data[currentLocale].history?.story_data
         ) {
-          data.story_data[locale] = {
-            ...story.storyData[locale],
-            widgets: story.widgets.map((widget: WidgetObjectType) => {
-              let newWidget = { ...widget } as WidgetObjectType;
-
-              const textSyncLimits =
-                SYNC_TO_LOCALES_TEXT_WIDGETS_LIMITS[
-                newWidget.content.type as keyof typeof SYNC_TO_LOCALES_TEXT_WIDGETS_LIMITS
-                ];
-
-              if (textSyncLimits) {
-                const localeWidget = story.storyData[locale].widgets.find(
-                  (w: WidgetObjectType) => w.id === widget.id
-                );
-
-                if (localeWidget) {
-                  for (const key in textSyncLimits) {
-                    if (Object.prototype.hasOwnProperty.call(textSyncLimits, key)) {
-                      if (
-                        textSyncLimits[key as keyof typeof textSyncLimits] &&
-                        ((typeof textSyncLimits[key as keyof typeof textSyncLimits] !== 'object' &&
-                          widget.content.params[key as keyof typeof widget.content.params] !==
-                          localeWidget.content.params[
-                          key as keyof typeof localeWidget.content.params
-                          ]) ||
-                          typeof textSyncLimits[key as keyof typeof textSyncLimits] === 'object') &&
-                        locale !== currentLocale
-                      ) {
-                        newWidget = {
-                          ...newWidget,
-                          // @ts-ignore
-                          content: {
-                            ...newWidget.content,
-                            params: {
-                              ...newWidget.content.params,
-                              [key as keyof typeof newWidget.content.params]: localeWidget.content
-                                .params[key as keyof typeof localeWidget.content.params]
-                            }
-                          }
-                        };
-                      }
-                    }
-                  }
-                }
-              }
-
-              if (widgetsIds[newWidget.id] === 1) {
-                return newWidget;
-              }
-
-              return {
-                ...newWidget,
-                id: `W${nanoid()}`
-              };
-            }),
-            background: story.background
+          data.story_data[currentLocale].widgets =
+            data.story_data[currentLocale].history.story_data.widgets;
+          data.story_data[currentLocale].background =
+            data.story_data[currentLocale].history.story_data.background;
+          data.story_data[currentLocale].history = {
+            ...data.story_data[currentLocale].history,
+            story_data: null,
+            publish_at: DateTime.now().toISO()
           };
         }
-      });
+      } else {
+        const widgetsIds = story.widgets.reduce(
+          (acc: { [id: string]: number }, widget: WidgetObjectType) => {
+            acc[widget.id] = (acc[widget.id] || 0) + 1;
+            return acc;
+          },
+          {}
+        );
 
-      // Story design sync end
+        // Story design sync
+
+        locales.forEach((locale: string) => {
+          if (
+            locale === currentLocale ||
+            story.type === 'new' ||
+            syncToLocales ||
+            (data.story_data[locale].is_sync_design_active && currentLocale === defaultLocale)
+          ) {
+            data.story_data[locale] = {
+              ...story.storyData[locale],
+              history: {
+                ...story.storyData[locale].history,
+                story_data: {
+                  ...story.storyData[locale].history?.story_data,
+                  widgets: story.widgets.map((widget: WidgetObjectType) => {
+                    let newWidget = { ...widget } as WidgetObjectType;
+
+                    const textSyncLimits =
+                      SYNC_TO_LOCALES_TEXT_WIDGETS_LIMITS[
+                      newWidget.content.type as keyof typeof SYNC_TO_LOCALES_TEXT_WIDGETS_LIMITS
+                      ];
+
+                    if (textSyncLimits) {
+                      const localeWidget = story.storyData[locale].widgets.find(
+                        (w: WidgetObjectType) => w.id === widget.id
+                      );
+
+                      if (localeWidget) {
+                        for (const key in textSyncLimits) {
+                          if (Object.prototype.hasOwnProperty.call(textSyncLimits, key)) {
+                            if (
+                              textSyncLimits[key as keyof typeof textSyncLimits] &&
+                              ((typeof textSyncLimits[key as keyof typeof textSyncLimits] !==
+                                'object' &&
+                                widget.content.params[key as keyof typeof widget.content.params] !==
+                                localeWidget.content.params[
+                                key as keyof typeof localeWidget.content.params
+                                ]) ||
+                                typeof textSyncLimits[key as keyof typeof textSyncLimits] ===
+                                'object') &&
+                              locale !== currentLocale
+                            ) {
+                              newWidget = {
+                                ...newWidget,
+                                // @ts-ignore
+                                content: {
+                                  ...newWidget.content,
+                                  params: {
+                                    ...newWidget.content.params,
+                                    [key as keyof typeof newWidget.content.params]: localeWidget
+                                      .content.params[
+                                      key as keyof typeof localeWidget.content.params
+                                    ]
+                                  }
+                                }
+                              };
+                            }
+                          }
+                        }
+                      }
+                    }
+
+                    if (widgetsIds[newWidget.id] === 1) {
+                      return newWidget;
+                    }
+
+                    return {
+                      ...newWidget,
+                      id: `W${nanoid()}`
+                    };
+                  }),
+                  background: story.background
+                }
+              }
+            };
+          }
+        });
+
+        // Story design sync end
+      }
 
       return axios({
         method: 'put',

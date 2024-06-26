@@ -552,6 +552,8 @@
         "linkAndAction": "Link & action",
         "image": "Image",
         "fillBackground": "Fill background",
+        "unpublishChangesText": "You have unpublished changes.",
+        "lastPublishing": "Last publishing:",
         "syncDesing": "Sync design",
         "designChange": "Sync design change",
         "safeZoneTooltipText": "Safe zone for large size",

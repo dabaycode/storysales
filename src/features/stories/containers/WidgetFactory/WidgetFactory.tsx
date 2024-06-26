@@ -190,10 +190,13 @@ const WidgetFactory: React.FC<WidgetFactoryProps> = memo((props) => {
     }
 
     onChangeWidget &&
-      onChangeWidget({
-        ...widget,
-        position: { ...newPosition, elementsSize: elementsSizeDebounce }
-      });
+      onChangeWidget(
+        {
+          ...widget,
+          position: { ...newPosition, elementsSize: elementsSizeDebounce }
+        },
+        true
+      );
   }, [elementsSizeDebounce]);
 
   useEffect(() => {

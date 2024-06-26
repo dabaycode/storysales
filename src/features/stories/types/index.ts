@@ -30,11 +30,6 @@ export enum SaveStatus {
   SAVED = 'SAVED'
 }
 
-// export enum StorySize {
-//   SMALL = 'SMALL',
-//   LARGE = 'LARGE'
-// }
-
 export enum StoryStatus {
   DRAFT = 'draft',
   ACTIVE = 'active',
@@ -134,6 +129,7 @@ export interface Story {
   position: number;
   statistic?: StoryStatistic;
   isSyncDesignActive?: boolean;
+  isHasUnpublishedChanges?: boolean;
 }
 
 export interface StoryLayer {

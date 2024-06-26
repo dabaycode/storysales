@@ -22,7 +22,9 @@ export const SettingsTextarea: React.FC<Props> = ({
   const stateChanged = useDebounce(state);
 
   useEffect(() => {
-    onChange(state);
+    if (state !== stateChanged) {
+      onChange(state);
+    }
   }, [stateChanged]);
 
   useEffect(() => {
