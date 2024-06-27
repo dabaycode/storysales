@@ -5,6 +5,7 @@ import {
   LayerData,
   SYNC_TO_LOCALES_TEXT_WIDGETS_LIMITS,
   Story,
+  StoryData,
   StoryStatus,
   Templates
 } from '@features';
@@ -412,17 +413,18 @@ export const API = {
         background: 'null',
         position: story.position,
         statistic: {},
-        story_data: {} as any,
+        story_data: {} as StoryData,
         layer_data: {} as LayerData
       };
 
       data.story_data = { ...story.storyData };
       data.layer_data = { ...story.layerData };
 
-      if (currentLocale) {
+      if (currentLocale && story.storyData) {
         if (story.type === 'new' && locales) {
           locales.forEach((locale: string) => {
             data.story_data[locale] = {
+              // @ts-ignore
               ...story.storyData[locale],
               widgets: story.widgets,
               background: story.background
@@ -461,7 +463,7 @@ export const API = {
       locales.forEach((locale: string) => {
         let background = '' as any;
 
-        if (params.story?.storyData?.[locale].background) {
+        if (params.story?.storyData?.[locale]?.background) {
           background = params.story?.storyData?.[locale].background;
         } else if (params.story?.background) {
           background = params.story?.background;
@@ -470,7 +472,7 @@ export const API = {
         let widgets = [] as any;
 
         if (
-          params.story?.storyData?.[locale].widgets &&
+          params.story?.storyData?.[locale]?.widgets &&
           params.story?.storyData?.[locale].widgets.length
         ) {
           widgets = params.story?.storyData?.[locale].widgets.map((widget: any) => ({
@@ -491,7 +493,13 @@ export const API = {
           start_time: DateTime.now().toISO(),
           background,
           widgets,
-          is_sync_design_active: locale !== defaultLocale
+          is_sync_design_active: locale !== defaultLocale,
+          history: {
+            story_data: {
+              widgets,
+              background
+            }
+          }
         };
       });
 
@@ -568,7 +576,7 @@ export const API = {
         background: 'null',
         position: story.position,
         statistic: {},
-        story_data: {} as any,
+        story_data: {} as StoryData,
         layer_data: {} as LayerData
       };
 
@@ -576,21 +584,16 @@ export const API = {
       data.layer_data = { ...story.layerData };
 
       if (isStatusUpdate) {
-        if (
-          data.story_data[currentLocale].status === StoryStatus.ACTIVE &&
-          data.story_data[currentLocale].history?.story_data
-        ) {
-          data.story_data[currentLocale].widgets =
-            data.story_data[currentLocale].history.story_data.widgets;
-          data.story_data[currentLocale].background =
-            data.story_data[currentLocale].history.story_data.background;
+        if (data.story_data[currentLocale].status === StoryStatus.ACTIVE) {
+          data.story_data[currentLocale].widgets = story.widgets;
+          data.story_data[currentLocale].background = story.background;
           data.story_data[currentLocale].history = {
             ...data.story_data[currentLocale].history,
             story_data: null,
-            publish_at: DateTime.now().toISO()
+            published_at: DateTime.now().toISO()
           };
         }
-      } else {
+      } else if (story.storyData) {
         const widgetsIds = story.widgets.reduce(
           (acc: { [id: string]: number }, widget: WidgetObjectType) => {
             acc[widget.id] = (acc[widget.id] || 0) + 1;
@@ -609,10 +612,13 @@ export const API = {
             (data.story_data[locale].is_sync_design_active && currentLocale === defaultLocale)
           ) {
             data.story_data[locale] = {
+              // @ts-ignore
               ...story.storyData[locale],
               history: {
+                // @ts-ignore
                 ...story.storyData[locale].history,
                 story_data: {
+                  // @ts-ignore
                   ...story.storyData[locale].history?.story_data,
                   widgets: story.widgets.map((widget: WidgetObjectType) => {
                     let newWidget = { ...widget } as WidgetObjectType;
@@ -623,6 +629,7 @@ export const API = {
                       ];
 
                     if (textSyncLimits) {
+                      // @ts-ignore
                       const localeWidget = story.storyData[locale].widgets.find(
                         (w: WidgetObjectType) => w.id === widget.id
                       );

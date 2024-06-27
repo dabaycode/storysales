@@ -92,6 +92,7 @@ export const StoryDesignTools: React.FC = () => {
     (store: RootState) => store[currentStoriesType].creatingStatus
   );
   const storiesLoadingStatus = useSelector((store: RootState) => store[currentStoriesType].status);
+  const currentLocale = useSelector((store: RootState) => store.appManager.currentLocale);
 
   const selectedStoryId = selectedLayerGroup.activeLayerId;
   const selectedStory = storyEditorState?.story;
@@ -585,11 +586,11 @@ export const StoryDesignTools: React.FC = () => {
         {selectedStory?.isHasUnpublishedChanges && (
           <div className={b('publishTextContainer')}>
             <p className={b('publishText')}>{t('editor.unpublishChangesText')}</p>
-            {app.currentLocale && selectedStory.storyData[app.currentLocale].history?.publish_at && (
+            {app.currentLocale && selectedStory.storyData[app.currentLocale].history?.published_at && (
               <p className={b('publishText', { grey: true })}>
                 {t('editor.lastPublishing')}{' '}
                 {DateTime.fromISO(
-                  selectedStory.storyData[app.currentLocale].history.publish_at
+                  selectedStory.storyData[app.currentLocale].history.published_at ?? ''
                 ).toLocaleString(DateTime.DATETIME_MED)}
               </p>
             )}

@@ -86,6 +86,7 @@ export const useAddStoryChangesToSave = ({
             currentStoriesSlice.actions.updateStoryWidget({
               widgetId: widget.id,
               widget: updatedWidget,
+              currentLocale,
               syncToLocales,
               isHasUnpublishedChanges: storyStateChanged.isHasUnpublishedChanges,
               needToSaveImage:

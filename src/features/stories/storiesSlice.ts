@@ -512,24 +512,30 @@ export const storiesSlice = createSlice({
         layersGroupId: string;
       }>
     ) {
-      state.stories[action.payload.layersGroupId].layers[action.payload.id].storyData[
+      if (
+        state.stories[action.payload.layersGroupId].layers[action.payload.id].storyData?.[
         action.payload.currentLocale
-      ].status = action.payload.status;
-
-      if (action.payload.status === StoryStatus.ACTIVE) {
-        state.stories[action.payload.layersGroupId].layers[
-          action.payload.id
-        ].isHasUnpublishedChanges = false;
-
+        ]
+      ) {
         state.stories[action.payload.layersGroupId].layers[action.payload.id].storyData[
           action.payload.currentLocale
-        ].history = {
-          ...state.stories[action.payload.layersGroupId].layers[action.payload.id].storyData[
+        ].status = action.payload.status;
+
+        if (action.payload.status === StoryStatus.ACTIVE) {
+          state.stories[action.payload.layersGroupId].layers[
+            action.payload.id
+          ].isHasUnpublishedChanges = false;
+
+          state.stories[action.payload.layersGroupId].layers[action.payload.id].storyData[
             action.payload.currentLocale
-          ].history,
-          story_data: null,
-          publish_at: DateTime.now().toISO()
-        };
+          ].history = {
+            ...state.stories[action.payload.layersGroupId].layers[action.payload.id].storyData[
+              action.payload.currentLocale
+            ].history,
+            story_data: null,
+            published_at: DateTime.now().toISO()
+          };
+        }
       }
     },
     setStatusToAllStories(
@@ -562,15 +568,17 @@ export const storiesSlice = createSlice({
         layersGroupId: string;
       }>
     ) {
-      state.stories[action.payload.layersGroupId].layers[action.payload.id].storyData[
-        action.payload.currentLocale
-      ] = {
-        ...state.stories[action.payload.layersGroupId].layers[action.payload.id].storyData[
-        action.payload.currentLocale
-        ],
-        start_time: action.payload.time.startTime,
-        end_time: action.payload.time.endTime
-      };
+      if (state.stories[action.payload.layersGroupId].layers[action.payload.id].storyData) {
+        state.stories[action.payload.layersGroupId].layers[action.payload.id].storyData[
+          action.payload.currentLocale
+        ] = {
+          ...state.stories[action.payload.layersGroupId].layers[action.payload.id].storyData[
+          action.payload.currentLocale
+          ],
+          start_time: action.payload.time.startTime,
+          end_time: action.payload.time.endTime
+        };
+      }
     },
     setBackground(
       state,
@@ -595,41 +603,34 @@ export const storiesSlice = createSlice({
 
         state.stories[selectedLayersGroupId].layers[selectedStoryId].isHasUnpublishedChanges = true;
 
-        if (action.payload.currentLocale) {
-          const history =
-            state.stories[selectedLayersGroupId].layers[selectedStoryId].storyData[
-              action.payload.currentLocale
-            ].history;
+        // if (action.payload.currentLocale) {
+        //   const history =
+        //     state.stories[selectedLayersGroupId].layers[selectedStoryId].storyData[
+        //       action.payload.currentLocale
+        //     ].history;
 
-          if (history?.story_data) {
-            state.stories[selectedLayersGroupId].layers[selectedStoryId].storyData[
-              action.payload.currentLocale
-            ].history = {
-              ...history,
-              story_data: {
-                ...history.story_data,
-                background: { ...history.story_data.background, ...action.payload.background }
-              }
-            };
-          } else if (history && !history.story_data) {
-            state.stories[selectedLayersGroupId].layers[selectedStoryId].storyData[
-              action.payload.currentLocale
-            ].history = {
-              ...history,
-              story_data: {
-                background: action.payload.background
-              }
-            };
-          } else {
-            state.stories[selectedLayersGroupId].layers[selectedStoryId].storyData[
-              action.payload.currentLocale
-            ].history = {
-              story_data: {
-                background: action.payload.background
-              }
-            };
-          }
-        }
+        //   if (history?.story_data) {
+        //     state.stories[selectedLayersGroupId].layers[selectedStoryId].storyData[
+        //       action.payload.currentLocale
+        //     ].history = {
+        //       ...history,
+        //       story_data: {
+        //         ...history.story_data,
+        //         background: { ...history.story_data.background, ...action.payload.background }
+        //       }
+        //     };
+        //   } else {
+        //     state.stories[selectedLayersGroupId].layers[selectedStoryId].storyData[
+        //       action.payload.currentLocale
+        //     ].history = {
+        //       story_data: {
+        //         widgets: state.stories[selectedLayersGroupId].layers[selectedStoryId].widgets,
+        //         background: action.payload.background
+        //       },
+        //       published_at: null
+        //     };
+        //   }
+        // }
 
         state.editor.changedObjects = [
           ...state.editor.changedObjects,
@@ -731,25 +732,34 @@ export const storiesSlice = createSlice({
           action.payload.widget
         );
 
-        if (action.payload.currentLocale) {
-          const historyStoryData =
-            state.stories[selectedLayersGroupId].layers[selectedStoryId].storyData[
-              action.payload.currentLocale
-            ].history?.story_data;
+        // if (action.payload.currentLocale) {
+        //   const history =
+        //     state.stories[selectedLayersGroupId].layers[selectedStoryId].storyData[
+        //       action.payload.currentLocale
+        //     ].history;
 
-          if (historyStoryData.widgets) {
-            historyStoryData.widgets.push(action.payload.widget);
-          } else if (historyStoryData) {
-            state.stories[selectedLayersGroupId].layers[selectedStoryId].storyData[
-              action.payload.currentLocale
-            ].history = {
-              story_data: {
-                ...historyStoryData,
-                widgets: [action.payload.widget]
-              }
-            };
-          }
-        }
+        //   if (history?.story_data) {
+        //     state.stories[selectedLayersGroupId].layers[selectedStoryId].storyData[
+        //       action.payload.currentLocale
+        //     ].history = {
+        //       ...history,
+        //       story_data: {
+        //         ...history.story_data,
+        //         widgets: [...(history.story_data?.widgets ?? []), action.payload.widget]
+        //       }
+        //     };
+        //   } else {
+        //     state.stories[selectedLayersGroupId].layers[selectedStoryId].storyData[
+        //       action.payload.currentLocale
+        //     ].history = {
+        //       published_at: null,
+        //       story_data: {
+        //         background: state.stories[selectedLayersGroupId].layers[selectedStoryId].background,
+        //         widgets: [action.payload.widget]
+        //       }
+        //     };
+        //   }
+        // }
 
         if (!action.payload.preventSave) {
           state.editor.changedObjects = [
@@ -826,6 +836,7 @@ export const storiesSlice = createSlice({
         syncToLocales?: boolean;
         needToSaveImage?: boolean;
         storyId?: string;
+        currentLocale: string | null;
         layersGroupId?: string;
         isHasUnpublishedChanges?: boolean;
       }>
@@ -855,6 +866,26 @@ export const storiesSlice = createSlice({
 
           return widget;
         });
+
+        // if (action.payload.currentLocale) {
+        //   const historyWidgets =
+        //     state.stories[selectedLayersGroupId].layers[selectedStoryId].storyData[
+        //       action.payload.currentLocale
+        //     ].history?.story_data?.widgets;
+
+        //   if (historyWidgets) {
+        //     historyWidgets.map((widget: WidgetObjectType) => {
+        //       if (widget.id === action.payload.widgetId) {
+        //         return {
+        //           ...widget,
+        //           ...action.payload.widget
+        //         };
+        //       }
+
+        //       return widget;
+        //     });
+        //   }
+        // }
 
         state.editor.changedObjects = [
           ...state.editor.changedObjects,
@@ -1055,7 +1086,7 @@ export const fetchUpdateStorySyncDesignActive = createAsyncThunk<
     storyData: {
       ...story.storyData,
       [currentLocale]: {
-        ...story.storyData[currentLocale],
+        ...story.storyData?.[currentLocale],
         is_sync_design_active: params.isActive
       }
     }
@@ -1109,7 +1140,7 @@ export const fetchChangeStoriesLayerVisibility = createAsyncThunk<
       storyData: {
         ...story.storyData,
         [currentLocale]: {
-          ...story.storyData[currentLocale],
+          ...story.storyData?.[currentLocale],
           widgets: story.widgets,
           is_hidden: params.isHidden
         }
@@ -1182,7 +1213,7 @@ export const fetchChangeStoryVisibility = createAsyncThunk<
     storyData: {
       ...story.storyData,
       [currentLocale]: {
-        ...story.storyData[currentLocale],
+        ...story.storyData?.[currentLocale],
         widgets: story.widgets,
         is_hidden: params.isHidden
       }
@@ -1538,7 +1569,7 @@ export const fetchUpdateLayersGroupSchedule = createAsyncThunk<
       storyData: {
         ...story.storyData,
         [currentLocale]: {
-          ...story.storyData[currentLocale],
+          ...story.storyData?.[currentLocale],
           widgets: story.widgets,
           start_time: params.time.startTime,
           end_time: params.time.endTime
@@ -1685,7 +1716,7 @@ export const fetchUpdateLayersGroupStatus = createAsyncThunk<
       storyData: {
         ...story.storyData,
         [currentLocale]: {
-          ...story.storyData[currentLocale],
+          ...story.storyData?.[currentLocale],
           status: params.status
         }
       }
@@ -1774,7 +1805,7 @@ export const fetchUpdateStoryStatus = createAsyncThunk<
     storyData: {
       ...story.storyData,
       [currentLocale]: {
-        ...story.storyData[currentLocale],
+        ...story.storyData?.[currentLocale],
         widgets: story.widgets,
         status: params.status
       }

@@ -522,32 +522,33 @@ export const templateStoriesSlice = createSlice({
 
         state.stories[selectedLayersGroupId].layers[selectedStoryId].isHasUnpublishedChanges = true;
 
-        if (action.payload.currentLocale) {
-          const history =
-            state.stories[selectedLayersGroupId].layers[selectedStoryId].storyData[
-              action.payload.currentLocale
-            ].history;
+        // if (action.payload.currentLocale) {
+        //   const history =
+        //     state.stories[selectedLayersGroupId].layers[selectedStoryId].storyData[
+        //       action.payload.currentLocale
+        //     ].history;
 
-          if (history?.story_data) {
-            state.stories[selectedLayersGroupId].layers[selectedStoryId].storyData[
-              action.payload.currentLocale
-            ].history = {
-              ...history,
-              story_data: {
-                ...history.story_data,
-                background: { ...history.story_data.background, ...action.payload.background }
-              }
-            };
-          } else {
-            state.stories[selectedLayersGroupId].layers[selectedStoryId].storyData[
-              action.payload.currentLocale
-            ].history = {
-              story_data: {
-                background: action.payload.background
-              }
-            };
-          }
-        }
+        //   if (history?.story_data) {
+        //     state.stories[selectedLayersGroupId].layers[selectedStoryId].storyData[
+        //       action.payload.currentLocale
+        //     ].history = {
+        //       ...history,
+        //       story_data: {
+        //         ...history.story_data,
+        //         background: { ...history.story_data.background, ...action.payload.background }
+        //       }
+        //     };
+        //   } else {
+        //     state.stories[selectedLayersGroupId].layers[selectedStoryId].storyData[
+        //       action.payload.currentLocale
+        //     ].history = {
+        //       story_data: {
+        //         widgets: state.stories[selectedLayersGroupId].layers[selectedStoryId].widgets,
+        //         background: action.payload.background
+        //       }
+        //     };
+        //   }
+        // }
 
         state.editor.changedObjects = [
           ...state.editor.changedObjects,
@@ -649,25 +650,33 @@ export const templateStoriesSlice = createSlice({
           action.payload.widget
         );
 
-        if (action.payload.currentLocale) {
-          const historyStoryData =
-            state.stories[selectedLayersGroupId].layers[selectedStoryId].storyData[
-              action.payload.currentLocale
-            ].history?.story_data;
+        // if (action.payload.currentLocale) {
+        //   const history =
+        //     state.stories[selectedLayersGroupId].layers[selectedStoryId].storyData[
+        //       action.payload.currentLocale
+        //     ].history;
 
-          if (historyStoryData.widgets) {
-            historyStoryData.widgets.push(action.payload.widget);
-          } else if (historyStoryData) {
-            state.stories[selectedLayersGroupId].layers[selectedStoryId].storyData[
-              action.payload.currentLocale
-            ].history = {
-              story_data: {
-                ...historyStoryData,
-                widgets: [action.payload.widget]
-              }
-            };
-          }
-        }
+        //   if (history) {
+        //     state.stories[selectedLayersGroupId].layers[selectedStoryId].storyData[
+        //       action.payload.currentLocale
+        //     ].history = {
+        //       ...history,
+        //       story_data: {
+        //         ...history.story_data,
+        //         widgets: [...(history.story_data.widgets ?? []), action.payload.widget]
+        //       }
+        //     };
+        //   } else {
+        //     state.stories[selectedLayersGroupId].layers[selectedStoryId].storyData[
+        //       action.payload.currentLocale
+        //     ].history = {
+        //       story_data: {
+        //         background: state.stories[selectedLayersGroupId].layers[selectedStoryId].background,
+        //         widgets: [action.payload.widget]
+        //       }
+        //     };
+        //   }
+        // }
 
         if (!action.payload.preventSave) {
           state.editor.changedObjects = [

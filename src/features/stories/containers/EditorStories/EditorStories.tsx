@@ -673,7 +673,7 @@ export const EditorStories: React.FC<EditorStoriesProps> = () => {
           handleSaveSchedule={handleSaveSchedule}
           isOpen={!!scheduleLayersGroupId}
           layersGroupId={selectedLayersGroupId}
-          startTime={activeLayer.storyData[currentLocale].start_time}
+          startTime={activeLayer.storyData[currentLocale].start_time ?? ''}
           theme="dark"
           onClose={handleCloseScheduleClick}
         />

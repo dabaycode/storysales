@@ -1,4 +1,4 @@
-import { LayerData, Story } from '@features';
+import { LayerData, Story, StoryStatus } from '@features';
 import { BackgroundType } from '@modules';
 import { DateTime } from 'luxon';
 import { nanoid } from 'nanoid';
@@ -33,6 +33,7 @@ export const getInitStoryParams = (params: GetInitStoryParams): Story => {
       },
       isDefaultLayer: true,
       isWidgetsSizeSyncActive: true
-    }
+    },
+    storyData: {}
   };
 };

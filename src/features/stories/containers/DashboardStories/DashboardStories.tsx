@@ -469,7 +469,7 @@ export const DashboardStories: React.FC<PropsType> = ({ isLoading, type }) => {
           handleSaveSchedule={handleSaveSchedule}
           isOpen
           layersGroupId={storyToSchedule.layerData.layersGroupId}
-          startTime={storyToSchedule.storyData[currentLocale].start_time}
+          startTime={storyToSchedule.storyData[currentLocale].start_time ?? ''}
           onClose={() => setStoryToSchedule(null)}
         />
       )}

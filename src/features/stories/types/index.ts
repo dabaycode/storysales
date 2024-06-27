@@ -118,18 +118,37 @@ export interface LayerData {
   shortDataId?: string;
 }
 
-export interface Story {
+interface StoryDataContent {
+  background: BackgroundType;
+  widgets: WidgetObjectType[];
+}
+
+interface StoryDataInfo extends StoryDataContent {
+  start_time?: string | null;
+  end_time?: string | null;
+  status: StoryStatus;
+  is_hidden: boolean;
+  is_sync_design_active: boolean;
+  history: {
+    story_data: StoryDataContent | null;
+    published_at: string | null;
+  };
+}
+
+export interface StoryData {
+  [key: string]: StoryDataInfo;
+}
+
+export interface Story extends StoryDataContent {
   id: string;
   createdAt: string;
-  storyData?: any;
+  storyData: StoryData;
   layerData: LayerData;
   type: 'new' | 'exist';
-  widgets: WidgetObjectType[];
-  background: BackgroundType;
   position: number;
   statistic?: StoryStatistic;
-  isSyncDesignActive?: boolean;
   isHasUnpublishedChanges?: boolean;
+  isSyncDesignActive?: boolean;
 }
 
 export interface StoryLayer {
