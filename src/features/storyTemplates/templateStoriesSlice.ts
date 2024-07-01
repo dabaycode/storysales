@@ -12,6 +12,7 @@ import { BackgroundType } from '@modules';
 import { RootState } from '@store';
 import { nanoid } from 'nanoid';
 import { MediaType, WidgetObjectType, WidgetsTypes } from '@storysdk/react';
+import { DateTime } from 'luxon';
 import { asyncForEach, getStoriesByLayers, getStoriesFlattenedArr } from '@utils';
 import i18n from '../../i18n/i18n';
 import { WidgetsToImage } from '../stories/consts';
@@ -476,9 +477,31 @@ export const templateStoriesSlice = createSlice({
         layersGroupId: string;
       }>
     ) {
-      state.stories[action.payload.layersGroupId].layers[action.payload.id].storyData[
+      if (
+        state.stories[action.payload.layersGroupId].layers[action.payload.id].storyData?.[
         action.payload.currentLocale
-      ].status = action.payload.status;
+        ]
+      ) {
+        state.stories[action.payload.layersGroupId].layers[action.payload.id].storyData[
+          action.payload.currentLocale
+        ].status = action.payload.status;
+
+        if (action.payload.status === StoryStatus.ACTIVE) {
+          state.stories[action.payload.layersGroupId].layers[
+            action.payload.id
+          ].isHasUnpublishedChanges = false;
+
+          state.stories[action.payload.layersGroupId].layers[action.payload.id].storyData[
+            action.payload.currentLocale
+          ].history = {
+            ...state.stories[action.payload.layersGroupId].layers[action.payload.id].storyData[
+              action.payload.currentLocale
+            ].history,
+            story_data: null,
+            published_at: DateTime.now().toISO()
+          };
+        }
+      }
     },
     setScheduleTime(
       state,
@@ -521,34 +544,6 @@ export const templateStoriesSlice = createSlice({
         };
 
         state.stories[selectedLayersGroupId].layers[selectedStoryId].isHasUnpublishedChanges = true;
-
-        // if (action.payload.currentLocale) {
-        //   const history =
-        //     state.stories[selectedLayersGroupId].layers[selectedStoryId].storyData[
-        //       action.payload.currentLocale
-        //     ].history;
-
-        //   if (history?.story_data) {
-        //     state.stories[selectedLayersGroupId].layers[selectedStoryId].storyData[
-        //       action.payload.currentLocale
-        //     ].history = {
-        //       ...history,
-        //       story_data: {
-        //         ...history.story_data,
-        //         background: { ...history.story_data.background, ...action.payload.background }
-        //       }
-        //     };
-        //   } else {
-        //     state.stories[selectedLayersGroupId].layers[selectedStoryId].storyData[
-        //       action.payload.currentLocale
-        //     ].history = {
-        //       story_data: {
-        //         widgets: state.stories[selectedLayersGroupId].layers[selectedStoryId].widgets,
-        //         background: action.payload.background
-        //       }
-        //     };
-        //   }
-        // }
 
         state.editor.changedObjects = [
           ...state.editor.changedObjects,
@@ -650,34 +645,6 @@ export const templateStoriesSlice = createSlice({
           action.payload.widget
         );
 
-        // if (action.payload.currentLocale) {
-        //   const history =
-        //     state.stories[selectedLayersGroupId].layers[selectedStoryId].storyData[
-        //       action.payload.currentLocale
-        //     ].history;
-
-        //   if (history) {
-        //     state.stories[selectedLayersGroupId].layers[selectedStoryId].storyData[
-        //       action.payload.currentLocale
-        //     ].history = {
-        //       ...history,
-        //       story_data: {
-        //         ...history.story_data,
-        //         widgets: [...(history.story_data.widgets ?? []), action.payload.widget]
-        //       }
-        //     };
-        //   } else {
-        //     state.stories[selectedLayersGroupId].layers[selectedStoryId].storyData[
-        //       action.payload.currentLocale
-        //     ].history = {
-        //       story_data: {
-        //         background: state.stories[selectedLayersGroupId].layers[selectedStoryId].background,
-        //         widgets: [action.payload.widget]
-        //       }
-        //     };
-        //   }
-        // }
-
         if (!action.payload.preventSave) {
           state.editor.changedObjects = [
             ...state.editor.changedObjects,
@@ -753,6 +720,7 @@ export const templateStoriesSlice = createSlice({
         needToSaveImage?: boolean;
         storyId?: string;
         layersGroupId?: string;
+        isHasUnpublishedChanges?: boolean;
       }>
     ) {
       const selectedLayersGroupId =
@@ -766,6 +734,8 @@ export const templateStoriesSlice = createSlice({
       }
 
       if (selectedLayersGroupId && selectedStoryId) {
+        state.stories[selectedLayersGroupId].layers[selectedStoryId].isHasUnpublishedChanges =
+          action.payload.isHasUnpublishedChanges;
         state.stories[selectedLayersGroupId].layers[selectedStoryId].widgets = state.stories[
           selectedLayersGroupId
         ].layers[selectedStoryId].widgets.map((widget) => {
@@ -979,8 +949,10 @@ export const fetchChangeTemplateStoriesLayerVisibility = createAsyncThunk<
 >('templateStories/fetchUpdateLayersGroupStatus', async (params, { dispatch, getState }) => {
   const { stories, appManager } = getState();
 
-  const currentLocale = appManager.currentLocale || appManager.current?.appLocalization.default;
+  const defaultLocale = appManager.current?.appLocalization.default;
+  const currentLocale = appManager.currentLocale ?? defaultLocale;
 
+  const locales = appManager.current?.appLocalization.languages.map((lang: any) => lang.shortName);
   const layers = Object.values(stories.stories[params.layersGroupId].layers);
 
   let isSuccessful = false;
@@ -1000,7 +972,10 @@ export const fetchChangeTemplateStoriesLayerVisibility = createAsyncThunk<
 
     const { data } = await API.templateStories.update({
       templateId: params.templateId,
-      story: storyData
+      story: storyData,
+      currentLocale,
+      defaultLocale,
+      locales
     });
 
     if (data.data && !data.error) {
@@ -1049,8 +1024,10 @@ export const fetchChangeTemplateStoryVisibility = createAsyncThunk<
 >('templateStories/fetchChangeStoryVisibility', async (params, { dispatch, getState }) => {
   const { stories, appManager } = getState();
 
-  const currentLocale = appManager.currentLocale || appManager.current?.appLocalization.default;
+  const defaultLocale = appManager.current?.appLocalization.default;
+  const currentLocale = appManager.currentLocale ?? defaultLocale;
 
+  const locales = appManager.current?.appLocalization.languages.map((lang: any) => lang.shortName);
   const story = stories.stories[params.layersGroupId].layers[params.storyId];
 
   const storyData = {
@@ -1067,7 +1044,10 @@ export const fetchChangeTemplateStoryVisibility = createAsyncThunk<
 
   const { data } = await API.templateStories.update({
     templateId: params.templateId,
-    story: storyData
+    story: storyData,
+    currentLocale,
+    defaultLocale,
+    locales
   });
 
   if (data.data && !data.error) {
@@ -1182,12 +1162,15 @@ export const fetchCreateTemplateStory = createAsyncThunk(
 
     const state = getState() as RootState;
     const appLangs = state.appManager.locales ?? ['en'];
-    const currentLocale = state.appManager.currentLocale;
+
+    const defaultLocale = state.appManager.current?.appLocalization.default;
+    const currentLocale = state.appManager.currentLocale ?? defaultLocale;
 
     const { data, error } = await (
       await API.templateStories.create(
         params,
-        appLangs.map((item: any) => item.shortName)
+        appLangs.map((item: any) => item.shortName),
+        defaultLocale
       )
     ).data;
 
@@ -1349,7 +1332,10 @@ export const fetchUpdateTemplateLayersGroupSchedule = createAsyncThunk<
 >('templateStories/fetchUpdateLayersGroupSchedule', async (params, { dispatch, getState }) => {
   const { stories, appManager } = getState();
 
-  const currentLocale = appManager.currentLocale || appManager.current?.appLocalization.default;
+  const defaultLocale = appManager.current?.appLocalization.default;
+  const currentLocale = appManager.currentLocale ?? defaultLocale;
+
+  const locales = appManager.current?.appLocalization.languages.map((lang: any) => lang.shortName);
 
   const layers = Object.values(stories.stories[params.layersGroupId].layers);
 
@@ -1371,7 +1357,10 @@ export const fetchUpdateTemplateLayersGroupSchedule = createAsyncThunk<
 
     const { data } = await API.templateStories.update({
       ...params,
-      story: storyData
+      story: storyData,
+      currentLocale,
+      defaultLocale,
+      locales
     });
 
     if (data.data && !data.error) {
@@ -1483,9 +1472,12 @@ export const fetchUpdateTemplateLayersGroupStatus = createAsyncThunk<
 >('templateStories/fetchUpdateLayersGroupStatus', async (params, { dispatch, getState }) => {
   const { templateStories, appManager } = getState();
 
-  const currentLocale = appManager.currentLocale || appManager.current?.appLocalization.default;
+  const locales = appManager.current?.appLocalization.languages.map((lang: any) => lang.shortName);
 
   const layers = Object.values(templateStories.stories[params.layersGroupId].layers);
+
+  const defaultLocale = appManager.current?.appLocalization.default;
+  const currentLocale = appManager.currentLocale ?? defaultLocale;
 
   let isSuccessful = false;
 
@@ -1495,8 +1487,7 @@ export const fetchUpdateTemplateLayersGroupStatus = createAsyncThunk<
       storyData: {
         ...story.storyData,
         [currentLocale]: {
-          ...story.storyData[currentLocale],
-          widgets: story.widgets,
+          ...story.storyData?.[currentLocale],
           status: params.status
         }
       }
@@ -1504,7 +1495,11 @@ export const fetchUpdateTemplateLayersGroupStatus = createAsyncThunk<
 
     const { data } = await API.templateStories.update({
       ...params,
-      story: storyData
+      story: storyData,
+      currentLocale,
+      locales,
+      defaultLocale,
+      isStatusUpdate: true
     });
 
     if (data.data && !data.error) {
@@ -1566,8 +1561,10 @@ export const fetchUpdateTemplateStoryStatus = createAsyncThunk<
 >('templateStories/fetchUpdateStoryStatus', async (params, { dispatch, getState }) => {
   const { stories, appManager } = getState();
 
-  const currentLocale = appManager.currentLocale || appManager.current?.appLocalization.default;
+  const defaultLocale = appManager.current?.appLocalization.default;
+  const currentLocale = appManager.currentLocale || defaultLocale;
 
+  const locales = appManager.current?.appLocalization.languages.map((lang: any) => lang.shortName);
   const story = stories.stories[params.layersGroupId].layers[params.storyId];
 
   const storyData = {
@@ -1584,7 +1581,10 @@ export const fetchUpdateTemplateStoryStatus = createAsyncThunk<
 
   const { data } = await API.templateStories.update({
     ...params,
-    story: storyData
+    story: storyData,
+    currentLocale,
+    locales,
+    defaultLocale
   });
 
   if (data.data && !data.error) {

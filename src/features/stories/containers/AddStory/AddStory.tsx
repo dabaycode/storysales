@@ -32,7 +32,6 @@ const AddStory: React.FC<AddStoryProps> = ({ isEditorMode, type, view = 'card' }
   const history = useHistory();
   const currentStoriesType = useCurrentStoriesType(type);
   const stories = useSelector((store: RootState) => store[currentStoriesType]);
-  const currentLocale = useSelector((store: RootState) => store.appManager.currentLocale);
 
   const { appId, groupId, templateId, category } = useParams<{
     appId: string;

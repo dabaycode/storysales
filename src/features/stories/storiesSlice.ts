@@ -603,35 +603,6 @@ export const storiesSlice = createSlice({
 
         state.stories[selectedLayersGroupId].layers[selectedStoryId].isHasUnpublishedChanges = true;
 
-        // if (action.payload.currentLocale) {
-        //   const history =
-        //     state.stories[selectedLayersGroupId].layers[selectedStoryId].storyData[
-        //       action.payload.currentLocale
-        //     ].history;
-
-        //   if (history?.story_data) {
-        //     state.stories[selectedLayersGroupId].layers[selectedStoryId].storyData[
-        //       action.payload.currentLocale
-        //     ].history = {
-        //       ...history,
-        //       story_data: {
-        //         ...history.story_data,
-        //         background: { ...history.story_data.background, ...action.payload.background }
-        //       }
-        //     };
-        //   } else {
-        //     state.stories[selectedLayersGroupId].layers[selectedStoryId].storyData[
-        //       action.payload.currentLocale
-        //     ].history = {
-        //       story_data: {
-        //         widgets: state.stories[selectedLayersGroupId].layers[selectedStoryId].widgets,
-        //         background: action.payload.background
-        //       },
-        //       published_at: null
-        //     };
-        //   }
-        // }
-
         state.editor.changedObjects = [
           ...state.editor.changedObjects,
           {
@@ -731,35 +702,6 @@ export const storiesSlice = createSlice({
         state.stories[selectedLayersGroupId].layers[selectedStoryId].widgets?.push(
           action.payload.widget
         );
-
-        // if (action.payload.currentLocale) {
-        //   const history =
-        //     state.stories[selectedLayersGroupId].layers[selectedStoryId].storyData[
-        //       action.payload.currentLocale
-        //     ].history;
-
-        //   if (history?.story_data) {
-        //     state.stories[selectedLayersGroupId].layers[selectedStoryId].storyData[
-        //       action.payload.currentLocale
-        //     ].history = {
-        //       ...history,
-        //       story_data: {
-        //         ...history.story_data,
-        //         widgets: [...(history.story_data?.widgets ?? []), action.payload.widget]
-        //       }
-        //     };
-        //   } else {
-        //     state.stories[selectedLayersGroupId].layers[selectedStoryId].storyData[
-        //       action.payload.currentLocale
-        //     ].history = {
-        //       published_at: null,
-        //       story_data: {
-        //         background: state.stories[selectedLayersGroupId].layers[selectedStoryId].background,
-        //         widgets: [action.payload.widget]
-        //       }
-        //     };
-        //   }
-        // }
 
         if (!action.payload.preventSave) {
           state.editor.changedObjects = [
@@ -867,25 +809,30 @@ export const storiesSlice = createSlice({
           return widget;
         });
 
-        // if (action.payload.currentLocale) {
-        //   const historyWidgets =
-        //     state.stories[selectedLayersGroupId].layers[selectedStoryId].storyData[
-        //       action.payload.currentLocale
-        //     ].history?.story_data?.widgets;
+        for (const locale in state.stories[selectedLayersGroupId].layers[selectedStoryId]
+          .storyData) {
+          if (
+            Object.prototype.hasOwnProperty.call(
+              state.stories[selectedLayersGroupId].layers[selectedStoryId].storyData,
+              locale
+            )
+          ) {
+            state.stories[selectedLayersGroupId].layers[selectedStoryId].storyData[
+              locale
+            ].widgets = state.stories[selectedLayersGroupId].layers[selectedStoryId].storyData[
+              locale
+            ].widgets.map((widget: WidgetObjectType) => {
+              if (widget.id === action.payload.widgetId) {
+                return {
+                  ...widget,
+                  ...action.payload.widget
+                };
+              }
 
-        //   if (historyWidgets) {
-        //     historyWidgets.map((widget: WidgetObjectType) => {
-        //       if (widget.id === action.payload.widgetId) {
-        //         return {
-        //           ...widget,
-        //           ...action.payload.widget
-        //         };
-        //       }
-
-        //       return widget;
-        //     });
-        //   }
-        // }
+              return widget;
+            });
+          }
+        }
 
         state.editor.changedObjects = [
           ...state.editor.changedObjects,

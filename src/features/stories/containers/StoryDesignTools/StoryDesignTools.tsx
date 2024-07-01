@@ -92,7 +92,6 @@ export const StoryDesignTools: React.FC = () => {
     (store: RootState) => store[currentStoriesType].creatingStatus
   );
   const storiesLoadingStatus = useSelector((store: RootState) => store[currentStoriesType].status);
-  const currentLocale = useSelector((store: RootState) => store.appManager.currentLocale);
 
   const selectedStoryId = selectedLayerGroup.activeLayerId;
   const selectedStory = storyEditorState?.story;

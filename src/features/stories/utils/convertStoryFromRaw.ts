@@ -20,7 +20,7 @@ export const convertStoryFromRaw = (
     raw.story_data[currentLocale]?.history?.story_data?.widgets ??
     raw.story_data[currentLocale]?.widgets;
   let background =
-    raw.story_data[currentLocale].history.story_data?.background ??
+    raw.story_data[currentLocale].history?.story_data?.background ??
     raw.story_data[currentLocale].background;
 
   const storyInitParams = getInitStoryParams({});
