@@ -32,8 +32,7 @@ export enum SaveStatus {
 
 export enum StoryStatus {
   DRAFT = 'draft',
-  ACTIVE = 'active',
-  INACTIVE = 'inactive'
+  ACTIVE = 'active'
 }
 
 export enum ElementHorizontalAlign {

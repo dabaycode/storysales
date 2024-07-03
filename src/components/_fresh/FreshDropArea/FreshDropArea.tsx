@@ -9,21 +9,23 @@ type PropTypes = {
   className?: string;
   currentImage: string | ArrayBuffer | null;
   defaultImage?: string;
+  disabled?: boolean;
   isNoHover?: boolean;
   isNoDefultImage?: boolean;
-  handleFileChange: (params: any) => void;
+  handleFileChange?: (params: any) => void;
 };
 
 export const FreshDropArea: React.FunctionComponent<PropTypes> = ({
   className,
   currentImage,
   isNoHover,
+  disabled,
   defaultImage = '/images/group-default.jpg',
   isNoDefultImage,
   handleFileChange
 }) => {
   const b = block('FreshDropArea');
-  const [isHighligted, setHighligted] = useState<boolean>(false);
+  const [_, setHighligted] = useState<boolean>(false);
   const imageInputRef = useRef<HTMLInputElement | null>(null);
 
   const dropHandler = (e: any) => {
@@ -35,7 +37,7 @@ export const FreshDropArea: React.FunctionComponent<PropTypes> = ({
     const dt = e.dataTransfer;
     const files = dt.files;
 
-    handleFileChange(files);
+    handleFileChange?.(files);
   };
 
   const inputChangeHandler = () => {
@@ -43,7 +45,7 @@ export const FreshDropArea: React.FunctionComponent<PropTypes> = ({
       const files = imageInputRef.current.files;
 
       if (files && files.length) {
-        handleFileChange(files);
+        handleFileChange?.(files);
 
         imageInputRef.current.value = '';
       }
@@ -72,16 +74,20 @@ export const FreshDropArea: React.FunctionComponent<PropTypes> = ({
     <div
       className={cn(
         className?.toString(),
-        `${b({ noHover: isNoHover, noDefultImage: isNoDefultImage && !currentImage })}`
+        `${b({
+          noHover: isNoHover,
+          noDefultImage: isNoDefultImage && !currentImage,
+          disabled
+        })}`
       )}
       role="button"
       tabIndex={0}
-      onClick={onClick}
-      onDragEnter={() => setHighligted(true)}
-      onDragLeave={() => setHighligted(false)}
-      onDragOver={() => setHighligted(true)}
-      onDrop={dropHandler}
-      onKeyDown={onClick}
+      onClick={!disabled ? onClick : undefined}
+      onDragEnter={!disabled ? () => setHighligted(true) : undefined}
+      onDragLeave={!disabled ? () => setHighligted(false) : undefined}
+      onDragOver={!disabled ? () => setHighligted(true) : undefined}
+      onDrop={!disabled ? dropHandler : undefined}
+      onKeyDown={!disabled ? onClick : undefined}
     >
       <input
         accept="image/jpeg,image/png,image/gif,image/webp"

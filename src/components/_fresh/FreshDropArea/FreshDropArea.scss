@@ -11,6 +11,10 @@
   cursor: pointer;
   position: relative;
 
+  &_disabled {
+    cursor: auto !important;
+  }
+
   &::after {
     content: "";
     opacity: 0;

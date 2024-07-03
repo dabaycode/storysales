@@ -31,3 +31,4 @@ export * from './HeaderBackButton';
 export * from './CountdownTimer';
 export * from './TrialTimer';
 export * from './HeaderAction';
+export * from './Tooltip';

@@ -1445,15 +1445,6 @@ export const fetchUpdateAllGroupTemplateStoriesStatus = createAsyncThunk<
           })
         );
         break;
-
-      case StoryStatus.INACTIVE:
-        dispatch(
-          informSlice.actions.addMessage({
-            type: MessageTypes.SUCCESS,
-            text: i18n.t('notification.stories.archivedAll')
-          })
-        );
-        break;
     }
   } else {
     dispatch(
@@ -1534,15 +1525,6 @@ export const fetchUpdateTemplateLayersGroupStatus = createAsyncThunk<
           })
         );
         break;
-
-      case StoryStatus.INACTIVE:
-        dispatch(
-          informSlice.actions.addMessage({
-            type: MessageTypes.SUCCESS,
-            text: i18n.t('notification.stories.archived')
-          })
-        );
-        break;
     }
   } else {
     dispatch(
@@ -1612,15 +1594,6 @@ export const fetchUpdateTemplateStoryStatus = createAsyncThunk<
           informSlice.actions.addMessage({
             type: MessageTypes.SUCCESS,
             text: i18n.t('notification.stories.drafted')
-          })
-        );
-        break;
-
-      case StoryStatus.INACTIVE:
-        dispatch(
-          informSlice.actions.addMessage({
-            type: MessageTypes.SUCCESS,
-            text: i18n.t('notification.stories.archived')
           })
         );
         break;

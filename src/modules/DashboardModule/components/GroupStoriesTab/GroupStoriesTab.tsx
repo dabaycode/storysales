@@ -2,13 +2,20 @@ import React from 'react';
 import block from 'bem-cn';
 import { useParams, Link } from 'react-router-dom';
 import { useSelector } from 'react-redux';
-import { DashboardStories, GroupsType, StoriesFilter } from '@features';
-import { RootState } from '@store';
+import {
+  DashboardStories,
+  GroupsType,
+  StoriesFilter,
+  StoryStatus,
+  fetchUpdateAllGroupStoriesStatus
+} from '@features';
+import { RootState, useAppDispatch } from '@store';
 import Skeleton from 'react-loading-skeleton';
 import { useTranslation } from 'react-i18next';
 import { useFetchStories } from '@features/stories/hooks';
 import { useGroup } from '@features/groups/hooks';
-import { IconEditFresh } from '@components';
+import { Icon, IconEditFresh } from '@components';
+import { FreshButton } from '@components/_fresh';
 import './GroupStoriesTab.scss';
 
 const b = block('GroupStoriesTab');
@@ -26,6 +33,18 @@ export const GroupStoriesTab: React.FC<StoriesTabType> = ({ type }) => {
   const storiesGroup = useGroup(groupId, type);
 
   const { t } = useTranslation();
+
+  const dispatch = useAppDispatch();
+
+  const handleChangeSatusToAllStories = (status: StoryStatus) => {
+    dispatch(
+      fetchUpdateAllGroupStoriesStatus({
+        appId,
+        groupId,
+        status
+      })
+    );
+  };
 
   if (groupsList.status === 'pending' || storiesStatus === 'pending') {
     return (
@@ -75,10 +94,18 @@ export const GroupStoriesTab: React.FC<StoriesTabType> = ({ type }) => {
         </div>
         <div className={b('filters')}>
           <StoriesFilter className={b('filtersStories')} type={type} />
-          <Link className={b('btn')} to={`/editor/${appId}/${type}/${groupId}`}>
-            <IconEditFresh className={b('btnIcon').toString()} />
-            <span>{t('dashboard.stories.openEditor')}</span>
-          </Link>
+          <div className={b('headerBtnContainer')}>
+            <FreshButton
+              className={b('btnMain').toString()}
+              leftIcon={<Icon className={b('btnMainIcon').toString()} name="publish" />}
+              text={t('dashboard.stories.publishedAll')}
+              onClick={() => handleChangeSatusToAllStories(StoryStatus.ACTIVE)}
+            />
+            <Link className={b('btn')} to={`/editor/${appId}/${type}/${groupId}`}>
+              <IconEditFresh className={b('btnIcon').toString()} />
+              <span>{t('dashboard.stories.openEditor')}</span>
+            </Link>
+          </div>
         </div>
       </div>
       <div className={b('carousel')}>

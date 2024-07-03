@@ -6,8 +6,11 @@ const b = block('FilterControlGroup');
 
 export type FilterControlGroupItemType = {
   id: string;
-  title: string;
+  title?: string;
   count?: number;
+  countText?: string;
+  color?: string;
+  icon?: React.ReactElement;
 };
 
 interface Props {
@@ -28,12 +31,14 @@ export const FilterControlGroup: React.FunctionComponent<Props> = (props) => {
     <div className={`${b()} ${className}`}>
       {items.map((btn) => (
         <button
-          className={b('btn', { current: current === btn.id })}
+          className={b('btn', { current: current === btn.id, color: btn.color })}
           key={btn.id}
           onClick={handleClick(btn.id)}
         >
-          {btn.title}
-          {(btn.count || btn.count === 0) && ` (${+btn.count})`}
+          {btn.icon && <span className={b('icon', { color: btn.color })}>{btn.icon}</span>}
+          {btn.title && btn.title}
+          {(btn.count || btn.count === 0) &&
+            ` (${+btn.count}${btn.countText ? ' ' : ''}${btn.countText ?? ''})`}
         </button>
       ))}
     </div>

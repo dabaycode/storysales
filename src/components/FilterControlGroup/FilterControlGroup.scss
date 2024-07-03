@@ -16,16 +16,41 @@
     padding: 0 24px;
     border-right: 1px solid #E9E6E9;
 
+
     &:last-child {
       border-right: none;
     }
 
     &:hover {
       color: map-get($fresh-theme-colors, 'black');
+
+      svg {
+        fill: map-get($fresh-theme-colors, 'black');
+      }
     }
 
     &_current {
       color: map-get($fresh-theme-colors, 'black');
+    }
+
+    &_color {
+      &_pink {
+        color: map-get($fresh-theme-colors, 'pink');
+      }
+    }
+  }
+
+  &__icon {
+    svg {
+      transition: .225s all ease-in-out;
+    }
+
+    &_color {
+      &_pink {
+        svg {
+          fill: map-get($fresh-theme-colors, 'pink');
+        }
+      }
     }
   }
 }

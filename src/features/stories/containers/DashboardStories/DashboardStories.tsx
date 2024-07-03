@@ -80,7 +80,11 @@ export const DashboardStories: React.FC<PropsType> = ({ isLoading, type }) => {
 
   const [previewStory, setPreviewStory] = useState<Story | null>(null);
 
-  const currentLocale = useSelector((store: RootState) => store.appManager.currentLocale) ?? 'en';
+  const defaultLocale = useSelector(
+    (store: RootState) => store.appManager.current?.appLocalization.default
+  );
+  const currentLocale =
+    useSelector((store: RootState) => store.appManager.currentLocale) ?? defaultLocale;
 
   const onActionClick = useGetActionByAccess();
   const onActionClickCollaborator = useGetActionByCollaboratorRole();
@@ -244,6 +248,14 @@ export const DashboardStories: React.FC<PropsType> = ({ isLoading, type }) => {
 
   useSetBodyOverflow(!!previewStory);
 
+  const getStoryStatusLabel = (status: StoryStatus) => {
+    if (status === StoryStatus.ACTIVE) {
+      return t('dashboard.stories.published');
+    }
+
+    return t('dashboard.stories.draft');
+  };
+
   if (isLoading) {
     return (
       <div className={b()}>
@@ -277,8 +289,41 @@ export const DashboardStories: React.FC<PropsType> = ({ isLoading, type }) => {
       {!!app.currentLocale &&
         getActiveStoriesFlattenedArr(stories)
           // @ts-ignore
-          .filter((story) => story.storyData[app.currentLocale].status === filter)
-          .sort((storyA, storyB) => (storyA.position < storyB.position ? -1 : 1))
+          .filter((story) => {
+            if (filter === 'all') {
+              return true;
+            }
+
+            if (filter === 'haveUnpublishedChanges') {
+              return story.isHasUnpublishedChanges;
+            }
+
+            if (app.currentLocale) {
+              return story.storyData[app.currentLocale].status === filter;
+            }
+
+            return false;
+          })
+          .sort((storyA, storyB) => {
+            const statusA = storyA.storyData[currentLocale].status;
+            const statusB = storyB.storyData[currentLocale].status;
+            const positionA = storyA.position;
+            const positionB = storyB.position;
+
+            if (statusA === StoryStatus.ACTIVE && statusB !== StoryStatus.ACTIVE) {
+              return -1;
+            }
+            if (statusA !== StoryStatus.ACTIVE && statusB === StoryStatus.ACTIVE) {
+              return 1;
+            }
+            if (positionA < positionB) {
+              return -1;
+            }
+            if (positionA > positionB) {
+              return 1;
+            }
+            return 0;
+          })
           .map((story) => {
             const interactiveWidgetIds = getInteractiveWidgetIds(story.widgets);
             return (
@@ -291,6 +336,7 @@ export const DashboardStories: React.FC<PropsType> = ({ isLoading, type }) => {
                       story={story}
                     />
                   </ErrorBoundary>
+
                   <div className={b('overlay')}>
                     {!isInteractiveWidgetsAvailable &&
                       interactiveWidgetIds.length > 0 &&
@@ -319,7 +365,7 @@ export const DashboardStories: React.FC<PropsType> = ({ isLoading, type }) => {
                             {t('dashboard.stories.openInEditor')}
                           </Link>
 
-                          {(filter === StoryStatus.DRAFT || filter === StoryStatus.INACTIVE) && (
+                          {story.storyData[currentLocale].status === StoryStatus.DRAFT && (
                             <button
                               className={b('btn')}
                               onClick={() =>
@@ -339,7 +385,7 @@ export const DashboardStories: React.FC<PropsType> = ({ isLoading, type }) => {
                             </button>
                           )}
 
-                          {(filter === StoryStatus.ACTIVE || filter === StoryStatus.INACTIVE) && (
+                          {story.storyData[currentLocale].status === StoryStatus.ACTIVE && (
                             <button
                               className={b('btn')}
                               onClick={() =>
@@ -432,6 +478,17 @@ export const DashboardStories: React.FC<PropsType> = ({ isLoading, type }) => {
                           )}
                         </div>
                       </>
+                    )}
+                  </div>
+
+                  <div className={b('storyHead')}>
+                    <div className={b('storyStatus')}>
+                      {getStoryStatusLabel(story.storyData[currentLocale].status)}
+                    </div>
+                    {story.isHasUnpublishedChanges && (
+                      <div className={b('storyChangesLabel')}>
+                        {t('dashboard.stories.youHaveUnpublishedChanges')}
+                      </div>
                     )}
                   </div>
                 </div>

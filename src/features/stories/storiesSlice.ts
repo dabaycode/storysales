@@ -56,7 +56,7 @@ const initialState: StoriesState = {
     shareStoryId: null,
     lastPublishedStoryId: null
   },
-  filter: 'draft',
+  filter: 'all',
   status: 'idle',
   creatingStatus: 'created',
   savingStatus: 'saved'
@@ -180,7 +180,7 @@ export const storiesSlice = createSlice({
     setSavingStatus(state, action: PayloadAction<StoriesState['savingStatus']>) {
       state.savingStatus = action.payload;
     },
-    setFilter(state, action: PayloadAction<StoryStatus>) {
+    setFilter(state, action: PayloadAction<string>) {
       state.filter = action.payload;
     },
     addChangedObject(state, action: PayloadAction<ChangedObjectsType>) {
@@ -1615,15 +1615,6 @@ export const fetchUpdateAllGroupStoriesStatus = createAsyncThunk<
           })
         );
         break;
-
-      case StoryStatus.INACTIVE:
-        dispatch(
-          informSlice.actions.addMessage({
-            type: MessageTypes.SUCCESS,
-            text: i18n.t('notification.stories.archivedAll')
-          })
-        );
-        break;
     }
   } else {
     dispatch(
@@ -1714,15 +1705,6 @@ export const fetchUpdateLayersGroupStatus = createAsyncThunk<
           })
         );
         break;
-
-      case StoryStatus.INACTIVE:
-        dispatch(
-          informSlice.actions.addMessage({
-            type: MessageTypes.SUCCESS,
-            text: i18n.t('notification.stories.archived')
-          })
-        );
-        break;
     }
   } else {
     dispatch(
@@ -1792,15 +1774,6 @@ export const fetchUpdateStoryStatus = createAsyncThunk<
           informSlice.actions.addMessage({
             type: MessageTypes.SUCCESS,
             text: i18n.t('notification.stories.drafted')
-          })
-        );
-        break;
-
-      case StoryStatus.INACTIVE:
-        dispatch(
-          informSlice.actions.addMessage({
-            type: MessageTypes.SUCCESS,
-            text: i18n.t('notification.stories.archived')
           })
         );
         break;
