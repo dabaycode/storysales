@@ -1,10 +1,9 @@
 import React, { useState } from 'react';
-import './FreshOutput.scss';
 import block from 'bem-cn';
-import cn from 'classnames';
 import { CopyToClipboard } from 'react-copy-to-clipboard';
 import { useTranslation } from 'react-i18next';
 import { FormGroup, FormLabel, IconCopyFresh } from '@components';
+import './FreshOutput.scss';
 
 const b = block('FreshOutput');
 

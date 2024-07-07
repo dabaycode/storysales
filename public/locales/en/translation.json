@@ -89,6 +89,7 @@
     },
     "nav": {
         "settings": "Settings",
+        "setup": "Setup",
         "account": "Account",
         "billing": "Billing",
         "logout": "Logout",
@@ -132,6 +133,41 @@
             "owner": "Owner",
             "appOwner": "App Owner",
             "waitText": "We are waiting for invite to be accepted"
+        },
+        "setup": {
+            "customSolution": "Custom solution",
+            "react": "React",
+            "choosePlatform": "Choose platform",
+            "chooseSolution": "Choose solution",
+            "open": "Open",
+            "documentation": "documentation",
+            "note": "Keep in mind that these injections delivered as-is and we do not validate before nor after the injection.",
+            "solutions": {
+                "web": {
+                    "customSolution": {
+                        "desc": "Paste the code what will be injected into the <head> section of this page. Use data-storysdk-token='SDK_TOKEN' on HTML element attribute to initialize StorySDK."
+                    },
+                    "react": {
+                        "desc": "Install the StorySDK package from npm and use it in your React application."
+                    }
+                },
+                "ios": {
+                    "stories": {
+                        "desc": "Add StorySDK to your iOS project using CocoaPods or Carthage."
+                    },
+                    "onboardings": {
+                        "desc": "Add StorySDK to your iOS project using CocoaPods or Carthage."
+                    }
+                },
+                "android": {
+                    "stories": {
+                        "desc": "Add StorySDK to your Android project using Gradle."
+                    },
+                    "onboardings": {
+                        "desc": "Add StorySDK to your Android project using Gradle."
+                    }
+                }
+            }
         },
         "modals": {
             "schedule": {
@@ -340,6 +376,7 @@
             "copied": "Copied"
         },
         "onboardings": {
+            "onboardings": "Onboardings",
             "identificator": "Identificator",
             "identificatorDesc": "Use this ID to show onboarding",
             "title": "Onboarding Settings",
@@ -370,7 +407,8 @@
                 "settings": "App Settings",
                 "style": "Style",
                 "localization": "Localization",
-                "team": "Team"
+                "team": "Team",
+                "setup": "Setup"
             },
             "appName": "App name",
             "appNamePlaceholder": "Application Name",

@@ -60,6 +60,7 @@
     "prop-types": "15.7.2",
     "query-string": "^7.1.1",
     "react": "17.0.2",
+    "react-code-blocks": "^0.1.6",
     "react-color": "2.19.3",
     "react-copy-to-clipboard": "^5.0.4",
     "react-cropper": "^2.1.8",

@@ -16,7 +16,6 @@
     padding: 0 24px;
     border-right: 1px solid #E9E6E9;
 
-
     &:last-child {
       border-right: none;
     }
@@ -33,9 +32,30 @@
       color: map-get($fresh-theme-colors, 'black');
     }
 
+    &_commonColor {
+      &_pink {
+        &:hover {
+          color: map-get($fresh-theme-colors, 'pink');
+
+          svg {
+            fill: map-get($fresh-theme-colors, 'pink');
+          }
+        }
+      }
+    }
+
     &_color {
       &_pink {
         color: map-get($fresh-theme-colors, 'pink');
+      }
+    }
+
+    &_disabled {
+      cursor: auto !important;
+      color: map-get($fresh-theme-colors, 'grey-light');
+
+      &:hover {
+        color: map-get($fresh-theme-colors, 'grey-light');
       }
     }
   }
@@ -52,5 +72,13 @@
         }
       }
     }
+  }
+}
+
+.FilterControlGroup__btn_commonColor_pink.FilterControlGroup__btn_current {
+  color: map-get($fresh-theme-colors, 'pink');
+
+  svg {
+    fill: map-get($fresh-theme-colors, 'pink');
   }
 }
