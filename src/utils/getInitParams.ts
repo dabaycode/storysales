@@ -1,4 +1,4 @@
-import { LayerData, Story, StoryStatus } from '@features';
+import { LayerData, Story } from '@features';
 import { BackgroundType } from '@modules';
 import { DateTime } from 'luxon';
 import { nanoid } from 'nanoid';

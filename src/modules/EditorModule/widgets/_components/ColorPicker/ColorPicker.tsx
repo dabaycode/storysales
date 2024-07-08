@@ -19,10 +19,16 @@ const b = block('ColorPicker');
 
 type ColorValue = { type: BackgroundColorType.COLOR; value: string };
 type GradientValue = { type: BackgroundColorType.GRADIENT; value: string[] };
+type TransparantValue = { type: BackgroundColorType.TRANSPARENT; value: string };
 type ImageValue = { type: MediaType.IMAGE; value: string; fileId?: string; metadata?: any };
 type VideoValue = { type: MediaType.VIDEO; value: string; fileId?: string; metadata?: any };
 
-export type BackgroundType = GradientValue | ColorValue | ImageValue | VideoValue;
+export type BackgroundType =
+  | GradientValue
+  | ColorValue
+  | ImageValue
+  | VideoValue
+  | TransparantValue;
 
 export type ColorPickerChangeParamsType = {
   value: BackgroundType;

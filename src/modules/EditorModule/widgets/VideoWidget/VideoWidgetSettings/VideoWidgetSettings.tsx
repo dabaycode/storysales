@@ -155,6 +155,13 @@ export const VideoWidgetSettings: React.FC<VideoWidgetProps> = (props) => {
             value={position.rotate ? Math.round(position.rotate) : 0}
             onChange={handleChangePosition('rotate')}
           />
+          <SettingsInput
+            icon={<Icon name="border-radius" />}
+            postfix="px"
+            type="number"
+            value={params.borderRadius ?? 0}
+            onChange={handleChange('borderRadius')}
+          />
         </SettingsBox.Field>
       </SettingsBox.Group>
       <SettingsBox.Group title={t('editor.video')}>
