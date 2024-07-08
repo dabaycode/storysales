@@ -96,22 +96,6 @@ export const DashboardStories: React.FC<PropsType> = ({ isLoading, type }) => {
 
   let lastLayersGroupPosition = 0;
 
-  useEffect(() => {
-    const storiesArr = getStoriesFlattenedArr(stories);
-
-    if (
-      (storiesStatus === 'loaded' || !groupId) &&
-      !isFirstStoriesLoad &&
-      !storiesArr.length &&
-      subscription.plan !== AppPlan.INDIE &&
-      subscription.plan !== AppPlan.FREE &&
-      onboardings.length
-    ) {
-      dispatch(storiesSlice.actions.setIsFirstLoad(true));
-      history.push(`/dashboard/${appId}/onboarding`);
-    }
-  }, [storiesStatus, subscription.plan, groupId]);
-
   Object.values(stories).forEach((story: StoryLayer) => {
     if (story.position > lastLayersGroupPosition) {
       lastLayersGroupPosition = story.position;

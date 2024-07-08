@@ -16,7 +16,7 @@ export const CreateOnboardingModal: React.FC<Props> = (props) => {
   const { isOpen, currentImage, currentAppId, onClose, clearCurrentImage } = props;
 
   return (
-    <FreshModal isOpen={isOpen} onClose={onClose}>
+    <FreshModal isOpen={isOpen} onClose={() => onClose()}>
       <CreateOnboardingContainer
         clearCurrentImage={clearCurrentImage}
         currentAppId={currentAppId}

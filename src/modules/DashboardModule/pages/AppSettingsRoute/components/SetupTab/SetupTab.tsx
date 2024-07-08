@@ -79,12 +79,32 @@ useEffect(() => {
     },
     ios: {
       stories: {
-        code: `import StorySdk`,
+        code: `import StorySDK
+
+let storySdk: StorySDK = {
+    var config = SRConfiguration(sdkId: "YOUR_SDK_ID")
+    config.language = "en"
+
+    return StorySDK(configuration: config)
+}()
+
+let widget = SRStoryWidget()
+addSubview(widget)`,
         desc: t('dashboard.setup.solutions.ios.stories.desc'),
         language: 'swift'
       },
       onboardings: {
-        code: `import OnboardingSdk`,
+        code: `import StorySDK
+
+let storySdk: StorySDK = {
+    var config = SRConfiguration(sdkId: "YOUR_SDK_ID")
+    config.language = "en"
+
+    return StorySDK(configuration: config)
+}()
+
+let widget = SRStoryWidget()
+addSubview(widget)`,
         desc: t('dashboard.setup.solutions.ios.onboardings.desc'),
         language: 'swift'
       }
@@ -127,11 +147,7 @@ useEffect(() => {
         onChange={setPlatform}
       />
 
-      <SetupPlatformSelect
-        options={options}
-        title={platform === 'ios' ? t('dashboard.setup.chooseSolution') : undefined}
-        onChange={setSolution}
-      />
+      {platform === 'web' && <SetupPlatformSelect options={options} onChange={setSolution} />}
 
       {currentConfig && <CodeSample code={currentConfig.code} language={currentConfig.language} />}
 

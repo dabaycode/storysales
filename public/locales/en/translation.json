@@ -153,10 +153,10 @@
                 },
                 "ios": {
                     "stories": {
-                        "desc": "Add StorySDK to your iOS project using CocoaPods or Carthage."
+                        "desc": "When your app is ready to load groups, call widget.load()."
                     },
                     "onboardings": {
-                        "desc": "Add StorySDK to your iOS project using CocoaPods or Carthage."
+                        "desc": "When your app is ready to load groups, call widget.load()."
                     }
                 },
                 "android": {
