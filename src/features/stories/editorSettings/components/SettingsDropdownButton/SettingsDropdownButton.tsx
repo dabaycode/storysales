@@ -9,6 +9,7 @@ const b = block('SettingsDropdownButton');
 interface Props {
   icon: React.ReactNode;
   options: Array<{ value: any; title: string }>;
+  disabled?: boolean;
   onChange(value: any): void;
   onClick(): void;
 }
@@ -16,9 +17,10 @@ interface Props {
 export const SettingsDropdownButton: React.FC<Props> = ({
   children,
   options,
+  disabled,
+  icon,
   onChange,
-  onClick,
-  icon
+  onClick
 }) => {
   const { ref, isVisible, additionalRef, setIsVisible } = useVisible(false);
 
@@ -45,15 +47,18 @@ export const SettingsDropdownButton: React.FC<Props> = ({
         ))}
       </div>
 
-      <div className={b()}>
-        <div className={b('titleContainer')} onClick={onClick}>
+      <div className={b({ disabled })}>
+        <div
+          className={b('titleContainer', { disabled })}
+          onClick={!disabled ? onClick : undefined}
+        >
           <span className={b('icon')}>{icon}</span>
           <span className={b('title')}>{children}</span>
         </div>
         <div
-          className={b('btn')}
+          className={b('btn', { disabled })}
           ref={additionalRef as RefObject<HTMLDivElement>}
-          onClick={handleToggle}
+          onClick={!disabled ? handleToggle : undefined}
         >
           <Icon className={b('chevron').toString()} name="chevron-down-fresh" variant="icons" />
         </div>

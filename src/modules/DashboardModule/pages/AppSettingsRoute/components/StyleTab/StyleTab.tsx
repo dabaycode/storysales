@@ -4,8 +4,9 @@ import { useSelector } from 'react-redux';
 import { useTranslation } from 'react-i18next';
 import { fetchUpdateApp } from '@features';
 import { AppGroupStyle } from '@features/appsManagerSlice/types/AppState';
+import { set } from 'lodash';
 import { IconSaveFresh, FilterControlGroup } from '@components';
-import { FreshButton } from '@components/_fresh';
+import { FreshButton, FreshSwitchControl } from '@components/_fresh';
 import { RootState, useAppDispatch } from '../../../../../../store';
 import { GroupViewContainer, MockupViewContainer } from './_components';
 
@@ -41,6 +42,8 @@ export const StyleTab: React.FC = () => {
 
   const appState = useSelector((state: RootState) => state);
   const app = appState.appManager;
+
+  const [isApplyForAll, setIsApplyForAll] = useState<boolean>(false);
 
   const dispatch = useAppDispatch();
 
@@ -116,19 +119,34 @@ export const StyleTab: React.FC = () => {
         onChange={setSubTab}
       />
 
-      <div className={s('filedSet')}>
-        <div className={s('fieldGroup')}>
-          <div className={b('groupViewContainer')}>
-            {groupViewData.map((item: string) => (
-              <GroupViewContainer
-                handleSelect={() => handleChange({ fieldName: subTab, value: item })}
-                // @ts-ignore
-                isActive={formData[subTab] === item}
-                type={item}
-              />
-            ))}
+      <div className={s('fieldGroup')}>
+        <div className={b('groupViewContainer')}>
+          {groupViewData.map((item: string) => (
+            <GroupViewContainer
+              handleSelect={() => handleChange({ fieldName: subTab, value: item })}
+              // @ts-ignore
+              isActive={formData[subTab] === item}
+              type={item}
+            />
+          ))}
+        </div>
+        <div className={s('formColumn')}>
+          <div className={s('filedSet')}>
+            <div className={s('fieldGroup')}>
+              <div className={b('fieldFlex')}>
+                <p className={s('fieldLabel', { noMargin: true })}>
+                  {t('dashboard.groups.applyForAllSdk')}
+                </p>
+
+                <FreshSwitchControl
+                  className={b('switch')}
+                  isChecked={isApplyForAll}
+                  onToggle={() => setIsApplyForAll(!isApplyForAll)}
+                />
+              </div>
+              <p className={b('note')}>{t('dashboard.apps.styles.desc')}</p>
+            </div>
           </div>
-          <p className={b('note')}>{t('dashboard.apps.styles.desc')}</p>
         </div>
       </div>
 

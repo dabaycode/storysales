@@ -98,7 +98,7 @@ export const GroupStoriesTab: React.FC<StoriesTabType> = ({ type }) => {
             <FreshButton
               className={b('btnMain').toString()}
               leftIcon={<Icon className={b('btnMainIcon').toString()} name="publish" />}
-              text={t('dashboard.stories.publishedAll')}
+              text={t('dashboard.stories.publishAll')}
               onClick={() => handleChangeSatusToAllStories(StoryStatus.ACTIVE)}
             />
             <Link className={b('btn')} to={`/editor/${appId}/${type}/${groupId}`}>

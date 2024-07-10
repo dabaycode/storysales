@@ -297,7 +297,7 @@
             "noGroupText": "Create a group to create stories.",
             "emptyText": "No stories. No data.",
             "openEditor": "Open editor",
-            "publishedAll": "Publish all",
+            "publishAll": "Publish all",
             "publish": "Publish",
             "publishAllStories": "Publish all stories",
             "remove": "Remove",
@@ -314,7 +314,13 @@
             "uploadImage": "Upload image",
             "schedule": "Schedule",
             "youHaveUnpublishedChanges": "You have unpublished changes.",
-            "youHaveUnpublishedChangesText": "You have unpublished changes:"
+            "youHaveUnpublishedChangesText": "You have unpublished changes:",
+            "image": "Image",
+            "video": "Video",
+            "gradient": "Gradient",
+            "transparent": "Transparent",
+            "s": "s",
+            "chooseBackground": "Choose background"
         },
         "billing": {
             "active": "Active",
@@ -369,6 +375,7 @@
             "endDate": "End date",
             "dateDesc": "Your story will be live starting from the Start Date. If you wish to give a due date for your story, you can give an End Date.",
             "publishedGroup": "Published group",
+            "applyForAllSdk": "Apply style for all SDK",
             "shareLink": "Share link (only for published stories)",
             "qrDesc": "Scan QR code to launch your story. You can print and share QR code offline with your customers.",
             "deleteGroup": "Delete group",
@@ -647,6 +654,7 @@
         "searchGiphy": "Search GIPHY",
         "noCreateStories": "Creating new stories availbale only in default language",
         "hiddenStory": "This story was hidden for this language",
+        "openColorPicker": "Open color picker",
         "saveChangesModal": {
             "question": "Do you want to save your changes?"
         },

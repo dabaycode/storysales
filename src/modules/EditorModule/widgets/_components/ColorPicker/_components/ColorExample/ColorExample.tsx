@@ -10,11 +10,12 @@ const b = block('ColorExample');
 interface Props {
   color: string;
   index: number;
+  className?: string;
   onClick: (param: string) => void;
 }
 
 export const ColorExample: React.FunctionComponent<Props> = (props) => {
-  const { color, index, onClick } = props;
+  const { color, index, className, onClick } = props;
 
   const parsed = useMemo(() => parse(color), [color]);
   const hex = useMemo(() => hexOpacity.create(parsed.hex, parsed.rgba[parsed.rgba.length - 1]), [
@@ -25,7 +26,7 @@ export const ColorExample: React.FunctionComponent<Props> = (props) => {
   return (
     <div
       aria-label={color}
-      className={b()}
+      className={`${b()} ${className ?? ''}`}
       role="button"
       tabIndex={index}
       onClick={() => onClick(hex)}

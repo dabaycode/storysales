@@ -617,6 +617,7 @@ export const StoryDesignTools: React.FC = () => {
             </SettingsButton>
           ) : (
             <SettingsDropdownButton
+              disabled={selectedStory?.background.type === BackgroundColorType.TRANSPARENT}
               icon={<Icon name="publish" />}
               options={[
                 {

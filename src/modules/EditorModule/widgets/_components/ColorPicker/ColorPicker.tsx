@@ -1,19 +1,17 @@
-import React, { useState, useEffect, useCallback } from 'react';
+import React, { useEffect, useCallback } from 'react';
 import block from 'bem-cn';
-import { ColorChangeHandler } from 'react-color';
-import hexOpacity from 'hex-opacity';
-import { useAppDispatch } from '@store';
+import { RootState, useAppDispatch } from '@store';
 import { BackgroundBlob } from '@features/stories/types';
 import { useParams } from 'react-router-dom';
 import { GroupsType } from '@features';
-import { useCurrentStoriesSlice } from '@features/stories/hooks';
+import { useCurrentStoriesSlice, useCurrentStoriesType } from '@features/stories/hooks';
 import { BackgroundColorType, BackgroundFillType, MediaType } from '@storysdk/react';
+import { useTranslation } from 'react-i18next';
+import { BackgroundSelector } from '@modules';
+import { useSelector } from 'react-redux';
 import { useVisible } from '@hooks';
 import { renderBackgroundStyles, renderColorFromRgba } from '../../../utils';
-import GradientPicker from './_components/GradientPicker/GradientPicker';
-import { Picker } from './_components/Picker/Picker';
 import './ColorPicker.scss';
-import MediaLoader from './_components/MediaLoader/MediaLoader';
 
 const b = block('ColorPicker');
 
@@ -66,65 +64,48 @@ export const VideoIcon = ({ color }: { color?: string }) => (
 
 export const ColorPicker = ({ onChange, value, availableTypes, light, className }: PropsType) => {
   const dispatch = useAppDispatch();
-  const [currentTab, setTab] = useState(value.type);
-
-  const { ref, isVisible, setIsVisible } = useVisible(false);
+  const { t } = useTranslation();
 
   const { type } = useParams<{
     type: GroupsType;
   }>();
-  const currentStoriesSlice = useCurrentStoriesSlice(type);
 
-  useEffect(() => {
-    setTab(value.type);
-  }, [value.type]);
+  const currentStoriesSlice = useCurrentStoriesSlice(type);
+  const currentStoriesType = useCurrentStoriesType(type);
+
+  const isPickerOpen = useSelector(
+    (store: RootState) => store[currentStoriesType].editor.isPickerOpen
+  );
+  const { ref, isVisible, setIsVisible } = useVisible(isPickerOpen);
 
   const handleToggle = () => {
     setIsVisible(!isVisible);
   };
 
   useEffect(() => {
+    if (isPickerOpen === isVisible) return;
+
+    setIsVisible(isPickerOpen);
+  }, [isPickerOpen]);
+
+  useEffect(() => {
+    if (isVisible === isPickerOpen) return;
+
     dispatch(currentStoriesSlice.actions.setIsPickerOpen(isVisible));
   }, [isVisible, dispatch]);
-
-  const handleChangeColor: ColorChangeHandler = (params) => {
-    onChange({
-      type: BackgroundColorType.COLOR,
-      value: hexOpacity.create(params.hex, params.rgb.a)
-    });
-  };
-
-  const handleChangeGradient = (gradient: GradientValue['value']) => {
-    onChange({ type: BackgroundColorType.GRADIENT, value: gradient });
-  };
-
-  const handleChangeImage = (image: BackgroundBlob['value']) => {
-    onChange({ type: MediaType.IMAGE, value: image });
-  };
-
-  const handleChangeVideo = (video: BackgroundBlob['value'], metadata?: any) => {
-    onChange({ type: MediaType.VIDEO, value: video, metadata });
-  };
-
-  const handleChangeFile = (fileType: MediaType, file: any, metadata?: any) => {
-    switch (fileType) {
-      case MediaType.IMAGE:
-        handleChangeImage(file);
-        break;
-      case MediaType.VIDEO:
-        handleChangeVideo(file, metadata);
-        break;
-    }
-  };
 
   const renderBackgroundMiniature = useCallback(() => {
     switch (value.type) {
       case MediaType.IMAGE:
-        return 'Image';
+        return t('dashboard.stories.image');
       case BackgroundColorType.GRADIENT:
-        return 'Gradient';
+        return t('dashboard.stories.gradient');
+      case BackgroundColorType.TRANSPARENT:
+        return t('dashboard.stories.transparent');
       case MediaType.VIDEO:
-        return `Video ${value.metadata?.duration ? `(${Math.round(value.metadata?.duration)}s)` : ''
+        return `${t('dashboard.stories.video')} ${value.metadata?.duration
+            ? `(${Math.round(value.metadata?.duration)}${t('dashboard.stories.s')})`
+            : ''
           }`;
       default:
         return renderColorFromRgba(value.value as string).toUpperCase();
@@ -145,102 +126,14 @@ export const ColorPicker = ({ onChange, value, availableTypes, light, className 
         {renderBackgroundMiniature()}
       </button>
       <div className={b('dropdown', { open: isVisible })} ref={ref}>
-        <div className={b('header')}>
-          {availableTypes.includes(BackgroundColorType.COLOR) && (
-            <button
-              className={b('tabControl', {
-                current: currentTab === BackgroundColorType.COLOR,
-                type: BackgroundColorType.COLOR
-              })}
-              onClick={() => {
-                setTab(BackgroundColorType.COLOR);
-              }}
-            >
-              .
-            </button>
-          )}
-
-          {availableTypes.includes(BackgroundColorType.GRADIENT) && (
-            <button
-              className={b('tabControl', {
-                current: currentTab === BackgroundColorType.GRADIENT,
-                type: BackgroundColorType.GRADIENT
-              })}
-              onClick={() => setTab(BackgroundColorType.GRADIENT)}
-            >
-              .
-            </button>
-          )}
-
-          {availableTypes.includes(MediaType.IMAGE) && (
-            <button
-              className={b('tabControl', {
-                current: currentTab === MediaType.IMAGE,
-                type: MediaType.IMAGE
-              })}
-              onClick={() => setTab(MediaType.IMAGE)}
-            >
-              <ImageIcon color={currentTab === MediaType.IMAGE ? '#FF00D0' : '#474764'} />
-            </button>
-          )}
-
-          {availableTypes.includes(MediaType.VIDEO) && (
-            <button
-              className={b('tabControl', {
-                current: currentTab === MediaType.VIDEO,
-                type: MediaType.VIDEO
-              })}
-              onClick={() => setTab(MediaType.VIDEO)}
-            >
-              <VideoIcon color={currentTab === MediaType.VIDEO ? '#FF00D0' : '#474764'} />
-            </button>
-          )}
-        </div>
-
-        <div className={b('tabs')}>
-          <div className={b('tab', { current: currentTab === BackgroundColorType.COLOR })}>
-            <Picker
-              color={value.type === BackgroundColorType.COLOR ? (value.value as string) : '#FFFFFF'}
-              type="color"
-              onChange={handleChangeColor}
-            />
-          </div>
-          <div className={b('tab', { current: currentTab === BackgroundColorType.GRADIENT })}>
-            <GradientPicker
-              gradient={
-                value.type === BackgroundColorType.GRADIENT
-                  ? (value.value as string[])
-                  : ['#FFFFFF', '#000000']
-              }
-              isOpen={currentTab === BackgroundColorType.GRADIENT}
-              onChange={handleChangeGradient}
-            />
-          </div>
-
-          <div
-            className={b('tab', {
-              current: currentTab === MediaType.IMAGE
-            })}
-          >
-            <MediaLoader
-              availableTypes={[MediaType.IMAGE]}
-              value={value.type === MediaType.IMAGE ? (value.value as string) : null}
-              onLoad={handleChangeFile}
-            />
-          </div>
-
-          <div
-            className={b('tab', {
-              current: currentTab === MediaType.VIDEO
-            })}
-          >
-            <MediaLoader
-              availableTypes={[MediaType.VIDEO]}
-              value={null}
-              onLoad={handleChangeFile}
-            />
-          </div>
-        </div>
+        <BackgroundSelector
+          availableTypes={availableTypes}
+          initialTab={
+            value.type === BackgroundColorType.TRANSPARENT ? BackgroundColorType.COLOR : undefined
+          }
+          value={value}
+          onChange={onChange}
+        />
       </div>
     </div>
   );

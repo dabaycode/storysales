@@ -29,18 +29,17 @@ import { useGetAccessByFeature, useGetActionByAccess } from '@features/user';
 import { getInteractiveWidgetIds } from '@features/stories/utils';
 import { AppPlan } from '@features/user/types';
 import { MessageTypes, informSlice } from '@features/inform';
-import { StoryModal } from '@storysdk/react';
+import { BackgroundColorType, StoryModal } from '@storysdk/react';
 import { AppCollaborationFeatures, useGetActionByCollaboratorRole } from '@features';
 import { Icon } from '@components';
 import { useGetUserSubscription } from '@hooks';
-import { getActiveStoriesFlattenedArr, getStoriesFlattenedArr } from '@utils';
+import { getActiveStoriesFlattenedArr } from '@utils';
 import AddStory from '../AddStory/AddStory';
 import {
   fetchCreateStory,
   fetchRemoveLayersGroup,
   fetchUpdateLayersGroupSchedule,
-  fetchUpdateLayersGroupStatus,
-  storiesSlice
+  fetchUpdateLayersGroupStatus
 } from '../../storiesSlice';
 import { StoryRenderingFallback } from '../../components/StoryRenderingFallback/StoryRenderingFallback';
 import './DashboardStories.scss';
@@ -58,9 +57,7 @@ export const DashboardStories: React.FC<PropsType> = ({ isLoading, type }) => {
   const dispatch = useAppDispatch();
   const app = useSelector((store: RootState) => store.appManager);
   const stories = useSelector((store: RootState) => store.stories.stories);
-  const onboardings = useSelector((store: RootState) => store.onboardings.onboardings);
   const storiesStatus = useSelector((store: RootState) => store.stories.status);
-  const isFirstStoriesLoad = useSelector((store: RootState) => store.stories.isFirstLoad);
   const filter = useSelector((state: RootState) => state.stories.filter);
   const currentGroup = useGetCurrentGroup(type, groupId);
   const onDefaultLocale = useIsDefaultLanguageChoosen();
@@ -73,8 +70,6 @@ export const DashboardStories: React.FC<PropsType> = ({ isLoading, type }) => {
     storyId: string;
     layerId: string;
   } | null>(null);
-
-  const history = useHistory();
 
   useGroupPublish(appId, groupId, type, storiesStatus === 'loaded');
 
@@ -349,25 +344,26 @@ export const DashboardStories: React.FC<PropsType> = ({ isLoading, type }) => {
                             {t('dashboard.stories.openInEditor')}
                           </Link>
 
-                          {story.storyData[currentLocale].status === StoryStatus.DRAFT && (
-                            <button
-                              className={b('btn')}
-                              onClick={() =>
-                                onActionClickCollaborator(
-                                  AppCollaborationFeatures.PUBLISH_STORIES,
-                                  () => {
-                                    onActionClick(
-                                      AppFeatures.PUBLISH_STORIES,
-                                      handlePublish(story.layerData.layersGroupId, story)
-                                    );
-                                  }
-                                )
-                              }
-                            >
-                              <Icon className={b('btn-icon').toString()} name="publish" />
-                              {t('dashboard.stories.publish')}
-                            </button>
-                          )}
+                          {story.storyData[currentLocale].status === StoryStatus.DRAFT &&
+                            story.background.type !== BackgroundColorType.TRANSPARENT && (
+                              <button
+                                className={b('btn')}
+                                onClick={() =>
+                                  onActionClickCollaborator(
+                                    AppCollaborationFeatures.PUBLISH_STORIES,
+                                    () => {
+                                      onActionClick(
+                                        AppFeatures.PUBLISH_STORIES,
+                                        handlePublish(story.layerData.layersGroupId, story)
+                                      );
+                                    }
+                                  )
+                                }
+                              >
+                                <Icon className={b('btn-icon').toString()} name="publish" />
+                                {t('dashboard.stories.publish')}
+                              </button>
+                            )}
 
                           {story.storyData[currentLocale].status === StoryStatus.ACTIVE && (
                             <button

@@ -1,3 +1,5 @@
+@import "./src/variables";
+
 .StoryEditor {
   position: relative;
 
@@ -28,6 +30,7 @@
 
     &_allowEvents {
       pointer-events: all;
+      z-index: 3;
     }
   }
 
@@ -47,5 +50,27 @@
     height: 50px;
     position: absolute;
     top: -50px
+  }
+
+  &__noBackground {
+    position: absolute;
+    width: 247px;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+  }
+
+  &__noBackgroundTitile {
+    font-size: 16px;
+    line-height: 24px;
+    color: #FFFFFF;
+    text-align: center;
+    margin-bottom: 12px;
+  }
+
+  &__noBackgroundSelect {
+    padding: 16px;
+    border-radius: 8px;
+    background-color: map-get($theme-colors, 'black');
   }
 }

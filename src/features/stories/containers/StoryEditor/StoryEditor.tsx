@@ -7,18 +7,23 @@ import {
   StoryRenderingFallback
 } from '@features/stories/components';
 import {
+  BackgroundBlob,
   CARD_WIDTH_INIT,
+  fetchUpdateStoryBackground,
+  fetchUpdateTemplateStoryBackground,
   getInteractiveWidgetIds,
   getReducedValue,
   GroupsType,
   informSlice,
   MessageTypes,
+  onUploadProgress,
   SizePresetKeys,
   Story,
   Templates,
   useGetAccessByFeature
 } from '@features';
 import {
+  BackgroundSelector,
   SelectedWidgetMode,
   StoryEditorAction,
   useStoryEditor,
@@ -32,6 +37,8 @@ import { useSelector } from 'react-redux';
 import { AppFeatures } from '@features/user/consts';
 import { AppPlan } from '@features/user/types';
 import { useTranslation } from 'react-i18next';
+import { BackgroundColorType, BackgroundType, MediaType } from '@storysdk/react';
+import { nanoid } from 'nanoid';
 import { useGetUserSubscription } from '@hooks';
 import largeIphoneMockup from '@images/iphone-15-mockup.svg';
 import smallIphoneMockup from '@images/iphone-se-mockup.svg';
@@ -116,9 +123,10 @@ export const StoryEditor: React.FC<StoryEditorProps> = ({
   const storyEditorRef = useRef<HTMLDivElement>(null);
   const dispatch = useAppDispatch();
 
-  const { appId, groupId, type } = useParams<{
+  const { appId, groupId, templateId, type } = useParams<{
     appId?: string;
     groupId?: string;
+    templateId?: string;
     type: GroupsType;
   }>();
 
@@ -209,6 +217,55 @@ export const StoryEditor: React.FC<StoryEditorProps> = ({
     }
   };
 
+  const handleChangeBackground = (background: BackgroundBlob | BackgroundType): void => {
+    if (!story) return;
+
+    if (background.type === 'video' || background.type === 'image') {
+      const newModalId = nanoid(6);
+
+      dispatch(
+        informSlice.actions.addMessage({
+          id: newModalId,
+          type: MessageTypes.PROGRESS,
+          // @ts-ignore
+          text: background.value.name
+        })
+      );
+
+      if (type === GroupsType.TEMPLATE && templateId) {
+        dispatch(
+          fetchUpdateTemplateStoryBackground({
+            storyId: story.id,
+            layersGroupId: story.layerData.layersGroupId,
+            background: background as BackgroundBlob,
+            onUploadProgress: onUploadProgress(dispatch),
+            modalProgressId: newModalId
+          })
+        );
+      } else {
+        dispatch(
+          fetchUpdateStoryBackground({
+            storyId: story.id,
+            layersGroupId: story.layerData.layersGroupId,
+            background: background as BackgroundBlob,
+            onUploadProgress: onUploadProgress(dispatch),
+            modalProgressId: newModalId
+          })
+        );
+      }
+    } else {
+      storyEditorDispatch?.({
+        type: StoryEditorAction.UPDATE_STORY_BACKGROUND,
+        payload: {
+          background: {
+            ...background,
+            isFilled: story?.background.isFilled ?? false
+          }
+        }
+      });
+    }
+  };
+
   useEffect(() => {
     storyEditorDispatch?.({
       type: StoryEditorAction.SET_STORY,
@@ -273,22 +330,54 @@ export const StoryEditor: React.FC<StoryEditorProps> = ({
           selectedStory={story}
         />
 
-        <div className={b('protector')}>
-          {(groupType === GroupsType.GROUP || groupType === GroupsType.ONBOARDING) &&
-            !isInteractiveWidgetsAvailable &&
-            interactiveWidgetIds.length > 0 &&
-            subscription.plan !== AppPlan.FREE ? (
-            <StoryLimitedWidgets
-              appId={appId}
-              borderRadius={hiddenBorderRadius}
-              groupId={groupId}
-              interactiveWidgetIds={interactiveWidgetIds}
-              isEditorMode
-              story={story}
-              type={type}
-            />
+        <div
+          className={b('protector', {
+            allowEvents: story?.background.type === BackgroundColorType.TRANSPARENT && !isHidden
+          })}
+        >
+          {story?.background.type === BackgroundColorType.TRANSPARENT && !isHidden ? (
+            <div
+              className={b('noBackground')}
+              style={{
+                transform: `translate(-50%, -50%) scale(${scale})`
+              }}
+            >
+              <p className={b('noBackgroundTitile')}>{t('dashboard.stories.chooseBackground')}</p>
+              <div className={b('noBackgroundSelect')}>
+                <BackgroundSelector
+                  availableTypes={[
+                    BackgroundColorType.COLOR,
+                    BackgroundColorType.GRADIENT,
+                    MediaType.IMAGE,
+                    MediaType.VIDEO
+                  ]}
+                  initialTab={MediaType.VIDEO}
+                  isGrey
+                  isTemplatesModeOn
+                  value={story?.background}
+                  onChange={handleChangeBackground}
+                />
+              </div>
+            </div>
           ) : (
-            isHidden && <StoryHiddenMessage borderRadius={hiddenBorderRadius} />
+            <>
+              {(groupType === GroupsType.GROUP || groupType === GroupsType.ONBOARDING) &&
+                !isInteractiveWidgetsAvailable &&
+                interactiveWidgetIds.length > 0 &&
+                subscription.plan !== AppPlan.FREE ? (
+                <StoryLimitedWidgets
+                  appId={appId}
+                  borderRadius={hiddenBorderRadius}
+                  groupId={groupId}
+                  interactiveWidgetIds={interactiveWidgetIds}
+                  isEditorMode
+                  story={story}
+                  type={type}
+                />
+              ) : (
+                isHidden && <StoryHiddenMessage borderRadius={hiddenBorderRadius} />
+              )}
+            </>
           )}
         </div>
 
@@ -361,7 +450,8 @@ export const StoryEditor: React.FC<StoryEditorProps> = ({
         !isLayerMoving &&
         !isReadOnly &&
         !isPickerOpen &&
-        storyEditorRef.current && (
+        storyEditorRef.current &&
+        story?.background.type !== BackgroundColorType.TRANSPARENT && (
           <StoryEditorSelect
             container={storyEditorRef.current}
             scale={scale}

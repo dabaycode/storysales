@@ -16,7 +16,7 @@ const b = block('Picker');
 
 const modes = ['hex', 'rgb', 'hsl'];
 
-const colorExamples = [
+export const colorExamples = [
   { type: 'color', value: 'rgba(241, 120, 205, 1)' },
   { type: 'color', value: 'rgba(26, 107, 232, 1)' },
   { type: 'color', value: 'rgba(0, 159, 232, 1)' },
@@ -40,7 +40,7 @@ const colorExamples = [
   { type: 'color', value: 'rgba(138, 138, 138, 1)' }
 ];
 
-const gradientExamples = [
+export const gradientExamples = [
   { type: 'gradient', value: ['rgb(0, 231, 247)', 'rgb(0, 194, 241)'] },
   { type: 'gradient', value: ['rgb(206, 159, 252)', 'rgb(115, 103, 240)'] },
   { type: 'gradient', value: ['rgb(211, 204, 227)', 'rgb(233, 228, 240)'] },
@@ -256,7 +256,6 @@ export const Picker = CustomPicker<Props>((props) => {
                     color={color.value}
                     index={index}
                     key={`color-exp-${index}`}
-                    // @ts-ignore
                     onClick={(value) => handleChange(value)}
                   />
                 ))}
