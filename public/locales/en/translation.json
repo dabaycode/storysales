@@ -320,7 +320,8 @@
             "gradient": "Gradient",
             "transparent": "Transparent",
             "s": "s",
-            "chooseBackground": "Choose background"
+            "chooseBackground": "Choose background",
+            "chooseTemplates": "Choose templates"
         },
         "billing": {
             "active": "Active",

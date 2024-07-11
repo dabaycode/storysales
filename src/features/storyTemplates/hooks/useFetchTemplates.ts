@@ -27,6 +27,7 @@ export const useFetchTemplates = ({
   useEffect(() => {
     if (
       category &&
+      currentLocale &&
       ((templatesStatus !== 'pending' && appStatus === 'loaded' && !stopFetching) ||
         (currentLocale && prevLocale && currentLocale !== prevLocale))
     ) {

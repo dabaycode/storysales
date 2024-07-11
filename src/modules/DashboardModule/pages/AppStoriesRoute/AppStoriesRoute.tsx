@@ -37,7 +37,7 @@ export const AppStoriesRoute: React.FC = () => {
 
     storiesArr.forEach((story) => {
       for (const locale in story.storyData) {
-        if (story.storyData[locale].history.story_data) {
+        if (story.storyData[locale].history?.story_data) {
           count += 1;
           locales.push(locale);
         }

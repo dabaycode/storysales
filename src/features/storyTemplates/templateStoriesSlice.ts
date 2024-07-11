@@ -863,6 +863,9 @@ export const templateStoriesSlice = createSlice({
     setIsPickerOpen(state, action: PayloadAction<boolean>) {
       state.editor.isPickerOpen = action.payload;
     },
+    setOpenTab(state, action: PayloadAction<StoriesState['editor']['openTab']>) {
+      state.editor.openTab = action.payload;
+    },
     setKeepRatio(state, action: PayloadAction<boolean>) {
       state.editor.keepRatio = action.payload;
     }

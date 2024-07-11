@@ -31,7 +31,11 @@ import {
 } from '@modules';
 import { RootState, useAppDispatch } from '@store';
 import _ from 'lodash';
-import { useAddStoryChangesToSave, useCurrentStoriesType } from '@features/stories/hooks';
+import {
+  useAddStoryChangesToSave,
+  useCurrentStoriesSlice,
+  useCurrentStoriesType
+} from '@features/stories/hooks';
 import { useParams } from 'react-router-dom';
 import { useSelector } from 'react-redux';
 import { AppFeatures } from '@features/user/consts';
@@ -42,6 +46,7 @@ import { nanoid } from 'nanoid';
 import { useGetUserSubscription } from '@hooks';
 import largeIphoneMockup from '@images/iphone-15-mockup.svg';
 import smallIphoneMockup from '@images/iphone-se-mockup.svg';
+import { IconTemplates } from '@components';
 import StoryEditorInner from '../StoryEditorInner/StoryEditorInner';
 import { StoryEditorBackground, StoryEditorSafeZones, StoryEditorSelect } from './_components';
 import { StorySizeToogle } from './_components/StorySizeToogle';
@@ -133,12 +138,15 @@ export const StoryEditor: React.FC<StoryEditorProps> = ({
   const { t } = useTranslation();
 
   const currentStoriesType = useCurrentStoriesType(type ?? GroupsType.GROUP);
+  const currentStoriesSlice = useCurrentStoriesSlice(type);
 
   const app = useSelector((store: RootState) => store.appManager);
 
   const isPickerOpen = useSelector(
     (store: RootState) => store[currentStoriesType].editor.isPickerOpen
   );
+
+  const templates = useSelector((store: RootState) => store.templates);
 
   const isInteractiveWidgetsAvailable = useGetAccessByFeature({
     feature: AppFeatures.INTERACTIVE_WIDGETS
@@ -358,6 +366,25 @@ export const StoryEditor: React.FC<StoryEditorProps> = ({
                   onChange={handleChangeBackground}
                 />
               </div>
+
+              {templates.templates?.length > 0 && (
+                <button
+                  className={b('chooseTemplateBtn')}
+                  onClick={() =>
+                    dispatch(
+                      currentStoriesSlice.actions.setOpenTab({
+                        tab: 'templates',
+                        storyId: story.id
+                      })
+                    )
+                  }
+                >
+                  <IconTemplates className={b('chooseTemplateIcon').toString()} />
+                  <span className={b('chooseTemplateText')}>
+                    {t('dashboard.stories.chooseTemplates')}
+                  </span>
+                </button>
+              )}
             </div>
           ) : (
             <>

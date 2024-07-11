@@ -1,8 +1,10 @@
-import React, { memo } from 'react';
+import React, { memo, useEffect } from 'react';
 import block from 'bem-cn';
-import { SizePreset } from '@features';
 import { useSelector } from 'react-redux';
 import { RootState } from '@store';
+import { useCurrentStoriesType } from '@features/stories/hooks';
+import { useParams } from 'react-router-dom';
+import { GroupsType } from '@features';
 import { Icon, IconTemplates } from '@components';
 import {
   EditorEmojiTab,
@@ -18,6 +20,13 @@ export const EditorSidebar: React.FC = memo(() => {
   const [tab, setTab] = React.useState(0);
   const [showMain, setShowMain] = React.useState(true);
 
+  const { type } = useParams<{
+    type: GroupsType;
+  }>();
+
+  const currentStoriesType = useCurrentStoriesType(type);
+  const openTab = useSelector((store: RootState) => store[currentStoriesType].editor.openTab);
+
   const handleSetTab = (newIndex: number) => () => {
     if (newIndex === tab) {
       setShowMain(false);
@@ -29,6 +38,12 @@ export const EditorSidebar: React.FC = memo(() => {
 
     setTab(newIndex);
   };
+
+  useEffect(() => {
+    if (openTab && openTab.tab === 'templates') {
+      setTab(3);
+    }
+  }, [openTab]);
 
   const templates = useSelector((store: RootState) => store.templates);
 

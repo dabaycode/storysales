@@ -36,25 +36,31 @@ const MediaLoader: React.FC<Props> = (props) => {
     setImage(value);
   }, [value]);
 
-  const inputChangeHandler = () => {
+  const inputChangeHandler = (files?: FileList | null) => {
     if (fileInputRef.current) {
-      const files = fileInputRef.current.files;
+      const currentFiles = files ?? fileInputRef.current.files;
 
-      if (files && files.length) {
-        if (files[0] && files[0].size / KB_IN_MB > MAX_FILE_SIZE_KB) {
+      if (currentFiles && currentFiles.length) {
+        if (currentFiles[0] && currentFiles[0].size / KB_IN_MB > MAX_FILE_SIZE_KB) {
           dispatch(
             informSlice.actions.addMessage({
               type: MessageTypes.WARN,
               text: `${t('errors.fileSize')} ${MAX_FILE_SIZE_MB}MB.`
             })
           );
-        } else if (files[0].type.includes('image') && availableTypes?.includes(MediaType.IMAGE)) {
-          onLoad(MediaType.IMAGE, files[0]);
-        } else if (files[0].type.includes('video') && availableTypes?.includes(MediaType.VIDEO)) {
+        } else if (
+          currentFiles[0].type.includes('image') &&
+          availableTypes?.includes(MediaType.IMAGE)
+        ) {
+          onLoad(MediaType.IMAGE, currentFiles[0]);
+        } else if (
+          currentFiles[0].type.includes('video') &&
+          availableTypes?.includes(MediaType.VIDEO)
+        ) {
           if (setImage) {
             setImage(null);
           }
-          const file = files[0];
+          const file = currentFiles[0];
           const fileURL = URL.createObjectURL(file);
           const video = document.createElement('video');
           video.src = fileURL;
@@ -114,7 +120,11 @@ const MediaLoader: React.FC<Props> = (props) => {
           </button>
         </div>
       ) : (
-        <FileDrop className={b('fileDrop').toString()} onTargetClick={onTargetClick}>
+        <FileDrop
+          className={b('fileDrop').toString()}
+          onDrop={inputChangeHandler}
+          onTargetClick={onTargetClick}
+        >
           <div className={b('fileDropTarget')}>
             <IconUploadArrow className={b('icon').toString()} />
             <div className={b('title')}>
@@ -130,7 +140,7 @@ const MediaLoader: React.FC<Props> = (props) => {
         hidden
         ref={fileInputRef}
         type="file"
-        onChange={inputChangeHandler}
+        onChange={() => inputChangeHandler()}
       />
     </div>
   );

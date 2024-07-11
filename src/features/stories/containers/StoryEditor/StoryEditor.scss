@@ -72,5 +72,26 @@
     padding: 16px;
     border-radius: 8px;
     background-color: map-get($theme-colors, 'black');
+    margin-bottom: 12px;
+  }
+
+  &__chooseTemplateBtn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    gap: 12px;
+    border-radius: 8px;
+    background-color: map-get($theme-colors, 'black');
+    padding: 12px;
+    margin: 0 auto;
+  }
+
+  &__chooseTemplateText {
+    color: #FFFFFF;
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 600;
+    line-height: 20px;
   }
 }

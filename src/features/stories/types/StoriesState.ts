@@ -32,6 +32,10 @@ export interface StoriesState {
     selectedWidgetIds: string[];
     group: GroupPositionType | null;
     isPickerOpen: boolean;
+    openTab?: {
+      tab: string;
+      storyId: string;
+    };
     keepRatio: boolean;
     changedObjects: ChangedObjectsType[];
     editorMode: EditorMode;
