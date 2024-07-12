@@ -26,10 +26,15 @@
       svg {
         fill: map-get($fresh-theme-colors, 'black');
       }
+
     }
 
     &_current {
       color: map-get($fresh-theme-colors, 'black');
+
+      svg {
+        fill: map-get($fresh-theme-colors, 'black');
+      }
     }
 
     &_commonColor {

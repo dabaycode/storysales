@@ -15,6 +15,10 @@ import {
   getReducedValue,
   GroupsType,
   informSlice,
+  KB_IN_MB,
+  MAX_FILE_SIZE_KB,
+  MAX_FILE_SIZE_MB,
+  MAX_VIDEO_DURATION_SEC,
   MessageTypes,
   onUploadProgress,
   SizePresetKeys,
@@ -43,7 +47,8 @@ import { AppPlan } from '@features/user/types';
 import { useTranslation } from 'react-i18next';
 import { BackgroundColorType, BackgroundType, MediaType } from '@storysdk/react';
 import { nanoid } from 'nanoid';
-import { useGetUserSubscription } from '@hooks';
+import { FileDrop } from 'react-file-drop';
+import { useCreateMediaWidget, useGetUserSubscription } from '@hooks';
 import largeIphoneMockup from '@images/iphone-15-mockup.svg';
 import smallIphoneMockup from '@images/iphone-se-mockup.svg';
 import { IconTemplates } from '@components';
@@ -187,6 +192,8 @@ export const StoryEditor: React.FC<StoryEditorProps> = ({
     }
   };
 
+  const handleCreateMediaWidget = useCreateMediaWidget();
+
   const handleToogleSyncDesign = (isActive: boolean) => {
     if (
       storyEditorState?.story &&
@@ -295,8 +302,54 @@ export const StoryEditor: React.FC<StoryEditorProps> = ({
   const currentBackgroundBorderRadius =
     type === GroupsType.GROUP && !story?.background?.isFilled ? 0 : backgroundBorderRadius;
 
+  const handleDropFiles = (files: FileList | null) => {
+    if (!files) return;
+
+    if (files && files.length) {
+      if (files[0] && files[0].size / KB_IN_MB > MAX_FILE_SIZE_KB) {
+        dispatch(
+          informSlice.actions.addMessage({
+            type: MessageTypes.WARN,
+            text: `${t('errors.fileSize')} ${MAX_FILE_SIZE_MB}MB.`
+          })
+        );
+      } else if (files[0].type.includes('image')) {
+        handleMediaLoad(MediaType.IMAGE, files[0]);
+      } else if (files[0].type.includes('video')) {
+        const file = files[0];
+        const fileURL = URL.createObjectURL(file);
+        const video = document.createElement('video');
+        video.src = fileURL;
+        video.onloadedmetadata = () => {
+          const duration = video.duration;
+
+          if (duration > MAX_VIDEO_DURATION_SEC) {
+            dispatch(
+              informSlice.actions.addMessage({
+                type: MessageTypes.WARN,
+                text: `${t('errors.videoDuration')} ${MAX_VIDEO_DURATION_SEC} sec.`
+              })
+            );
+          } else {
+            handleMediaLoad(MediaType.VIDEO, file, { duration });
+          }
+
+          video.remove();
+        };
+      }
+    }
+  };
+
+  const handleMediaLoad = (mediaType: MediaType, file: File, metadata?: any) => {
+    if (story?.background.type === BackgroundColorType.TRANSPARENT) {
+      handleChangeBackground({ type: mediaType, value: file, metadata });
+    } else {
+      handleCreateMediaWidget(mediaType, file, metadata);
+    }
+  };
+
   return (
-    <>
+    <FileDrop onDrop={handleDropFiles}>
       <div
         className={b({
           selected: true
@@ -359,7 +412,7 @@ export const StoryEditor: React.FC<StoryEditorProps> = ({
                     MediaType.IMAGE,
                     MediaType.VIDEO
                   ]}
-                  initialTab={MediaType.VIDEO}
+                  initialTab={MediaType.IMAGE}
                   isGrey
                   isTemplatesModeOn
                   value={story?.background}
@@ -487,6 +540,6 @@ export const StoryEditor: React.FC<StoryEditorProps> = ({
             onChange={handleSelectChange}
           />
         )}
-    </>
+    </FileDrop>
   );
 };

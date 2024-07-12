@@ -3,7 +3,7 @@ import { GroupsType, StoriesGroup } from '@features/groups/types';
 import block from 'bem-cn';
 import { getGroupImage } from '@features/stories';
 import { useAppDispatch } from '@store';
-import { groupsSlice } from '@features';
+import { App, groupsSlice } from '@features';
 import { GroupAvatar } from '@components';
 import './GroupItem.scss';
 

@@ -5,8 +5,9 @@ import { useSelector } from 'react-redux';
 import { useTranslation } from 'react-i18next';
 import {
   AppCollaborationFeatures,
+  AppGroupStyle,
   CropProps,
-  GroupItem,
+  GroupListItem,
   GroupsType,
   StoriesGroup,
   useGetActionByAccess,
@@ -28,6 +29,7 @@ interface GroupsLineProps {
   currentAppId?: string;
   redirectLink: string;
   type?: GroupsType;
+  groupView?: AppGroupStyle;
   onLoad(appId: string): void;
   onSelect(id: string): void;
 }
@@ -38,6 +40,7 @@ export const GroupsLine: React.FC<GroupsLineProps> = ({
   redirectLink,
   loadStatus,
   type = GroupsType.GROUP,
+  groupView,
   onLoad,
   onSelect
 }) => {
@@ -144,9 +147,10 @@ export const GroupsLine: React.FC<GroupsLineProps> = ({
           </button>
           {loadStatus === 'loaded' &&
             sortedGroups.map((group) => (
-              <GroupItem
+              <GroupListItem
                 group={group}
                 groupId={groupId}
+                groupView={appState.appManager.current?.settings?.groupView?.web ?? undefined}
                 hoveringGroup={hoveringGroup}
                 isActive={groupId === group.id}
                 key={`group-${group.id}`}

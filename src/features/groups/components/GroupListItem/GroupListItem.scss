@@ -1,0 +1,71 @@
+@import "./src/variables.scss";
+
+.GroupListItem {
+  position: relative;
+
+  &__groupItem {
+    .GroupSdkItem__imgContainer::after {
+      box-sizing: content-box;
+    }
+  }
+
+  &__editIcon {
+    cursor: pointer;
+    position: absolute;
+    width: 26px;
+    height: 26px;
+    right: -4px;
+    top: -4px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 50%;
+    border-style: solid;
+    border-width: 2px;
+    border-color: map-get($fresh-theme-colors, 'grey-light');
+    background-color: #FFFFFF;
+    transition: .2s all ease-in;
+    opacity: 0;
+
+    &_view {
+      &_square {
+        right: -2px;
+        top: -4px;
+      }
+
+      &_circle {
+        right: 0;
+        top: 0;
+      }
+
+      &_bigSquare {
+        right: 4px;
+        top: -4px;
+      }
+
+      &_rectangle {
+        right: 4px;
+        top: -4px;
+      }
+    }
+
+    &_visible {
+      opacity: 1;
+    }
+  }
+}
+
+.GroupSdkItem_chosen .GroupSdkItem__imgContainer::after {
+  border: 2px solid transparent;
+  background: linear-gradient(-45deg, #B90AE0, #FF0198) border-box;
+  -webkit-mask: linear-gradient(#fff 0 0) padding-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+}
+
+.GroupSdkItem_chosen.GroupSdkItem_view_circle,
+.GroupSdkItem_chosen.GroupSdkItem_view_square {
+  .GroupSdkItem__title {
+    color: map-get($fresh-theme-colors, 'pink');
+  }
+}

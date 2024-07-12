@@ -12,7 +12,6 @@ export interface AppBase {
 
 export interface App extends AppBase {
   appLocalization?: any;
-  groupView?: string;
   sdkToken?: string;
   iosAppId?: string;
   settings?: AppSettings;

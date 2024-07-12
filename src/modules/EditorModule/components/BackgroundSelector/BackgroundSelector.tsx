@@ -121,18 +121,6 @@ export const BackgroundSelector: React.FC<BackgroundSelectorProps> = ({
             <ImageIcon color={currentTab === MediaType.IMAGE ? '#FF00D0' : '#474764'} />
           </button>
         )}
-
-        {availableTypes.includes(MediaType.VIDEO) && (
-          <button
-            className={b('tabControl', {
-              current: currentTab === MediaType.VIDEO,
-              type: MediaType.VIDEO
-            })}
-            onClick={() => setTab(MediaType.VIDEO)}
-          >
-            <VideoIcon color={currentTab === MediaType.VIDEO ? '#FF00D0' : '#474764'} />
-          </button>
-        )}
       </div>
 
       <div className={b('tabs', { grey: isGrey })}>
@@ -176,18 +164,10 @@ export const BackgroundSelector: React.FC<BackgroundSelectorProps> = ({
           })}
         >
           <MediaLoader
-            availableTypes={[MediaType.IMAGE]}
+            availableTypes={[MediaType.IMAGE, MediaType.VIDEO]}
             value={value.type === MediaType.IMAGE ? (value.value as string) : null}
             onLoad={handleChangeFile}
           />
-        </div>
-
-        <div
-          className={b('tab', {
-            current: currentTab === MediaType.VIDEO
-          })}
-        >
-          <MediaLoader availableTypes={[MediaType.VIDEO]} value={null} onLoad={handleChangeFile} />
         </div>
       </div>
     </div>

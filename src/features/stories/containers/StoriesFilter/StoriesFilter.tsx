@@ -1,4 +1,3 @@
-import { count } from 'console';
 import React, { useEffect, useState } from 'react';
 import { GroupsType, storiesSlice, StoryStatus } from '@features';
 import { useSelector } from 'react-redux';
@@ -78,8 +77,7 @@ export const StoriesFilter: React.FC<StoriesFilterProps> = ({ className, type })
     {
       id: 'haveUnpublishedChanges',
       icon: <IconWarning />,
-      count: counts.haveUnpublishedChanges,
-      color: counts.haveUnpublishedChanges ? 'pink' : undefined
+      count: counts.haveUnpublishedChanges
     }
   ].filter((item) => {
     if (!counts.haveUnpublishedChanges && item.id === 'haveUnpublishedChanges') {
