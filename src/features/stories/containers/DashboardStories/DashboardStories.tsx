@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import block from 'bem-cn';
 import { ErrorBoundary } from 'react-error-boundary';
 import { useSelector } from 'react-redux';
-import { Link, useHistory, useParams } from 'react-router-dom';
+import { Link, useParams } from 'react-router-dom';
 import { RootState, useAppDispatch } from '@store';
 import { DateTime } from 'luxon';
 import Skeleton from 'react-loading-skeleton';
@@ -344,7 +344,8 @@ export const DashboardStories: React.FC<PropsType> = ({ isLoading, type }) => {
                             {t('dashboard.stories.openInEditor')}
                           </Link>
 
-                          {story.storyData[currentLocale].status === StoryStatus.DRAFT &&
+                          {process.env.NODE_ENV !== 'production' &&
+                            story.storyData[currentLocale].status === StoryStatus.DRAFT &&
                             story.background.type !== BackgroundColorType.TRANSPARENT && (
                               <button
                                 className={b('btn')}

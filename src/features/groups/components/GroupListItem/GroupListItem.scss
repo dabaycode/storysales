@@ -4,6 +4,8 @@
   position: relative;
 
   &__groupItem {
+    height: 100%;
+
     .GroupSdkItem__imgContainer::after {
       box-sizing: content-box;
     }
@@ -68,4 +70,22 @@
   .GroupSdkItem__title {
     color: map-get($fresh-theme-colors, 'pink');
   }
+}
+
+.GroupSdkItem__imgContainer_view_rectangle {
+  height: 90px !important;
+}
+
+.GroupSdkItem__img_view_rectangle {
+  height: 90px !important;
+}
+
+.GroupSdkItem__imgContainer_view_bigSquare {
+  width: 90px !important;
+  height: 90px !important;
+}
+
+.GroupSdkItem__img_view_bigSquare {
+  width: 82px !important;
+  height: 82px !important;
 }

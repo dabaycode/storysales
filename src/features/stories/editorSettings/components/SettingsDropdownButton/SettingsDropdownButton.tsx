@@ -8,7 +8,7 @@ const b = block('SettingsDropdownButton');
 
 interface Props {
   icon: React.ReactNode;
-  options: Array<{ value: any; title: string }>;
+  options?: Array<{ value: any; title: string }>;
   disabled?: boolean;
   onChange(value: any): void;
   onClick(): void;
@@ -36,7 +36,7 @@ export const SettingsDropdownButton: React.FC<Props> = ({
   return (
     <div className={b('container')}>
       <div className={b('menu', { open: isVisible })} ref={ref}>
-        {options.map((option, index) => (
+        {options?.map((option, index) => (
           <button
             className={b('option')}
             key={`${JSON.stringify(option.value)}-${index}`}
@@ -55,13 +55,15 @@ export const SettingsDropdownButton: React.FC<Props> = ({
           <span className={b('icon')}>{icon}</span>
           <span className={b('title')}>{children}</span>
         </div>
-        <div
-          className={b('btn', { disabled })}
-          ref={additionalRef as RefObject<HTMLDivElement>}
-          onClick={!disabled ? handleToggle : undefined}
-        >
-          <Icon className={b('chevron').toString()} name="chevron-down-fresh" variant="icons" />
-        </div>
+        {options?.length && (
+          <div
+            className={b('btn', { disabled })}
+            ref={additionalRef as RefObject<HTMLDivElement>}
+            onClick={!disabled ? handleToggle : undefined}
+          >
+            <Icon className={b('chevron').toString()} name="chevron-down-fresh" variant="icons" />
+          </div>
+        )}
       </div>
     </div>
   );
