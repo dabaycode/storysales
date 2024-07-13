@@ -344,8 +344,7 @@ export const DashboardStories: React.FC<PropsType> = ({ isLoading, type }) => {
                             {t('dashboard.stories.openInEditor')}
                           </Link>
 
-                          {process.env.NODE_ENV !== 'production' &&
-                            story.storyData[currentLocale].status === StoryStatus.DRAFT &&
+                          {story.storyData[currentLocale].status === StoryStatus.DRAFT &&
                             story.background.type !== BackgroundColorType.TRANSPARENT && (
                               <button
                                 className={b('btn')}

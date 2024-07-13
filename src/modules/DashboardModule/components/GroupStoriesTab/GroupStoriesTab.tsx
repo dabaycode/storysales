@@ -95,12 +95,14 @@ export const GroupStoriesTab: React.FC<StoriesTabType> = ({ type }) => {
         <div className={b('filters')}>
           <StoriesFilter className={b('filtersStories')} type={type} />
           <div className={b('headerBtnContainer')}>
-            <FreshButton
-              className={b('btnMain').toString()}
-              leftIcon={<Icon className={b('btnMainIcon').toString()} name="publish" />}
-              text={t('dashboard.stories.publishAll')}
-              onClick={() => handleChangeSatusToAllStories(StoryStatus.ACTIVE)}
-            />
+            {process.env.NODE_ENV !== 'production' && (
+              <FreshButton
+                className={b('btnMain').toString()}
+                leftIcon={<Icon className={b('btnMainIcon').toString()} name="publish" />}
+                text={t('dashboard.stories.publishAll')}
+                onClick={() => handleChangeSatusToAllStories(StoryStatus.ACTIVE)}
+              />
+            )}
             <Link className={b('btn')} to={`/editor/${appId}/${type}/${groupId}`}>
               <IconEditFresh className={b('btnIcon').toString()} />
               <span>{t('dashboard.stories.openEditor')}</span>
