@@ -16,6 +16,7 @@
     padding: 0;
     width: 90px;
 
+
     &_chosen {
       .GroupChooseItems__itemImage_hidden {
         opacity: 0;
@@ -105,6 +106,11 @@
     margin: 0;
     color: map-get($theme-colors, 'grey');
     transition: 0.225s ease all;
+    width: 100%;
+    word-break: keep-all;
+    text-overflow: ellipsis;
+    overflow-x: hidden;
+    white-space: nowrap;
 
     &_grey {
       color: map-get($fresh-theme-colors, 'grey');

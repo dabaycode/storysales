@@ -6,7 +6,7 @@ import { useTranslation } from 'react-i18next';
 import { useSelector } from 'react-redux';
 import { RootState, useAppDispatch } from '@store';
 import { productsSlice } from '@features/products/productsSlice';
-import { AppPlan, UserRole } from '@features/user/types';
+import { UserRole } from '@features/user/types';
 import {
   Logo,
   IconSelectArrowFresh,
@@ -14,13 +14,12 @@ import {
   IconLogout,
   TrialTimer,
   HeaderAction,
-  IconInfoSuccess
+  HeaderSubscription
 } from '@components';
 import { Auth, logout } from '@utils';
 import { Drop } from '@custom';
 import { useGetUserSubscription } from '@hooks';
 import './Header.scss';
-import IconCircleFire from '@components/Icon/icons/icon-circle-fire';
 
 type HeaderProps = {
   leftNav?: React.ReactElement;
@@ -89,24 +88,9 @@ export const Header: React.FC<HeaderProps> = (props) => {
       (userSubcription.subscriptionStatus === 'active' ||
         userSubcription.subscriptionStatus === 'trialing' ||
         userSubcription.isSubscribed) &&
-      userSubcription.plan !== AppPlan.FREE &&
       !noSubscriptionStatus
     ) {
-      return (
-        <div className={b('subscription')}>
-          {userSubcription.plan === AppPlan.STARTUP ? <IconCircleFire /> : <IconInfoSuccess />}
-
-          <div className={b('subscriptionTextContainer')}>
-            <span className={b('subscriptionText')}>{`∞ ${t('user.stories')}`}</span>
-            <span className={b('subscriptionLimits')}>
-              {userSubcription.plan}:{' '}
-              {userSubcription.plan === AppPlan.STARTUP
-                ? `∞ ${t('user.projects')}`
-                : `1 ${t('user.project')}`}
-            </span>
-          </div>
-        </div>
-      );
+      return <HeaderSubscription />;
     }
 
     return null;

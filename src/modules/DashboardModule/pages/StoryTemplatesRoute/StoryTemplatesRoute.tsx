@@ -18,8 +18,9 @@ import './StoryTemplatesRoute.scss';
 const b = block('StoryTemplatesRoute');
 
 export const StoryTemplatesRoute: React.FC = () => {
-  const { category, templateId } = useParams<{
+  const { category, appId, templateId } = useParams<{
     category: Templates.Category;
+    appId?: string;
     templateId?: string;
   }>();
 
@@ -28,10 +29,10 @@ export const StoryTemplatesRoute: React.FC = () => {
   const dispatch = useAppDispatch();
 
   useEffect(() => {
-    if (!category) {
-      history.push(`/dashboard/templates/stories`);
+    if (!category && appId) {
+      history.push(`/dashboard/${appId}/templates/stories`);
     }
-  }, [history, category]);
+  }, [history, category, appId]);
 
   const templateStories = useSelector((store: RootState) => store.templateStories);
   const selectedStoryLayers = templateStories.selectedStoryLayers;

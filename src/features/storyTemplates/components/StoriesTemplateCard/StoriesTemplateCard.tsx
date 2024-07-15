@@ -5,6 +5,8 @@ import { useTranslation } from 'react-i18next';
 import { useHistory } from 'react-router-dom';
 import { CustomGroupControl, GroupType } from '@storysdk/react';
 import Skeleton from 'react-loading-skeleton';
+import { useSelector } from 'react-redux';
+import { RootState } from '@store';
 import { FreshButton, FreshCheckbox } from '@components/_fresh';
 import { IconPlay } from '@components';
 import { getActiveStoriesFlattenedArr, getInitStoryParams } from '@utils';
@@ -43,6 +45,9 @@ export const StoriesTemplateCard: React.FC<StoriesTemplateCardProps> = ({
   const scaleIndex = CARD_WIDTH / STORY_WIDTH;
   const { t } = useTranslation();
 
+  const currentApp = useSelector((state: RootState) => state.appManager.current);
+  const currentAppId = currentApp?.id;
+
   const history = useHistory();
 
   const onClick = useCallback(() => {
@@ -50,13 +55,13 @@ export const StoriesTemplateCard: React.FC<StoriesTemplateCardProps> = ({
 
     if (onSelectTemplate) {
       onSelectTemplate(template.id);
-    } else {
+    } else if (currentAppId) {
       history.push(
-        `/dashboard/templates/${template.category === Templates.Category.STORIES ? 'stories' : 'onboarding'
+        `/dashboard/${currentAppId}/templates/${template.category === Templates.Category.STORIES ? 'stories' : 'onboarding'
         }/${template.id}`
       );
     }
-  }, [history, onSelectTemplate, template?.id, template?.category]);
+  }, [history, onSelectTemplate, template?.id, template?.category, currentAppId]);
 
   const [isPreviewOpen, setIsPreviewOpen] = useState<boolean>(false);
 

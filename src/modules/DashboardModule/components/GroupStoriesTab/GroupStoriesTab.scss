@@ -3,14 +3,16 @@
 .GroupStoriesTab {
   &__header {
     display: flex;
-    justify-content: space-between;
     align-items: center;
     margin-bottom: 40px;
+    gap: 20px;
   }
 
   &__headerContainer {
     display: flex;
     align-items: center;
+    flex-grow: 1;
+    overflow-x: hidden;
   }
 
   &__headerBtnContainer {
@@ -39,7 +41,10 @@
     line-height: 40px;
     color: map-get($fresh-theme-colors, 'black');
     margin: 0;
-    margin-right: 20px;
+    word-break: keep-all;
+    text-overflow: ellipsis;
+    overflow-x: hidden;
+    white-space: nowrap;
   }
 
   &__btn {
@@ -90,6 +95,7 @@
   &__filters {
     display: flex;
     align-items: center;
+    flex-shrink: 0;
   }
 
   &__emptyStory {

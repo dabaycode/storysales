@@ -82,41 +82,40 @@ export const AnalyticsHeader: React.FC<AnalyticsHeaderProps> = ({
           />
         </>
       ) : (
-        <>
-          <div className={b('headerContainer')}>
-            {withBack && appId && <HeaderBackButton link={`/dashboard/${appId}/analytics`} />}
-            <h1 className={b('headerTitle')}>{title || t('dashboard.analytics.title')}</h1>
+        <div className={b('headerContainer')}>
+          {withBack && appId && <HeaderBackButton link={`/dashboard/${appId}/analytics`} />}
+          <h1 className={b('headerTitle')}>{title || t('dashboard.analytics.title')}</h1>
+          <div className={b('headerRightContainer')}>
             <LocaleSelector isRight theme="light" />
+            <FreshDatepicker
+              dropdownPosition="left"
+              id="TimerWidgetSettings"
+              label=""
+              theme="light"
+              type="range"
+              value={range}
+              onChange={handleChangeDate}
+            />
           </div>
-          <div className={b('nav')}>
-            {!!activeTab && appId && groupId && (
-              <>
-                <Link
-                  className={b('navItem', { active: activeTab === 'stories' })}
-                  to={`/dashboard/${appId}/analytics/${groupId}/stories`}
-                >
-                  {t('dashboard.analytics.storiesTitle')}
-                </Link>
-                <Link
-                  className={b('navItem', { active: activeTab === 'logics' })}
-                  to={`/dashboard/${appId}/analytics/${groupId}/logics`}
-                >
-                  {t('dashboard.analytics.logics')}
-                  <span className={b('shield')}>{t('dashboard.analytics.quiz')}</span>
-                </Link>
-              </>
-            )}
-          </div>
-          <FreshDatepicker
-            dropdownPosition="left"
-            id="TimerWidgetSettings"
-            label=""
-            theme="light"
-            type="range"
-            value={range}
-            onChange={handleChangeDate}
-          />
-        </>
+
+          {!!activeTab && appId && groupId && (
+            <div className={b('nav')}>
+              <Link
+                className={b('navItem', { active: activeTab === 'stories' })}
+                to={`/dashboard/${appId}/analytics/${groupId}/stories`}
+              >
+                {t('dashboard.analytics.storiesTitle')}
+              </Link>
+              <Link
+                className={b('navItem', { active: activeTab === 'logics' })}
+                to={`/dashboard/${appId}/analytics/${groupId}/logics`}
+              >
+                {t('dashboard.analytics.logics')}
+                <span className={b('shield')}>{t('dashboard.analytics.quiz')}</span>
+              </Link>
+            </div>
+          )}
+        </div>
       )}
     </div>
   );

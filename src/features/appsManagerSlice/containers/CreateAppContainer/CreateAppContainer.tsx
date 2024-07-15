@@ -7,7 +7,7 @@ import { RootState, useAppDispatch } from '@store';
 import { useSelector } from 'react-redux';
 import { FormGroup, FormLabel } from '@components';
 import { FreshModalTitle, FreshInput, FreshButton } from '@components/_fresh';
-import { fetchCreateApp } from '../../appsManagerSlice';
+import { appsManagerSlice, fetchCreateApp } from '../../appsManagerSlice';
 import { FormState } from '../../types';
 
 const b = block('CreateAppContainer');
@@ -58,6 +58,7 @@ export const CreateAppContainer: React.FC<Props> = (props) => {
       .unwrap()
       .then((appId) => {
         if (isFirstUsing) {
+          dispatch(appsManagerSlice.actions.setIsFirstUsing(false));
           return;
         }
 

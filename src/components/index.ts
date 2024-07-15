@@ -33,3 +33,4 @@ export * from './TrialTimer';
 export * from './HeaderAction';
 export * from './Tooltip';
 export * from './CodeSample';
+export * from './HeaderSubscription';

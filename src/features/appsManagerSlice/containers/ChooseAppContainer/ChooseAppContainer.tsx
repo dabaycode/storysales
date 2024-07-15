@@ -3,7 +3,7 @@ import block from 'bem-cn';
 import './ChooseAppContainer.scss';
 import Skeleton from 'react-loading-skeleton';
 import { useSelector } from 'react-redux';
-import { useHistory } from 'react-router-dom';
+import { useHistory, useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { AppFeatures, CreateAppModal, useGetActionByAccess } from '@features';
 import { Select } from '@custom';
@@ -14,6 +14,8 @@ const b = block('ChooseAppContainer');
 
 export const ChooseAppContainer: React.FC = () => {
   const history = useHistory();
+  const location = useLocation();
+
   const state = useSelector((store: RootState) => store.appManager);
 
   const { t } = useTranslation();
@@ -27,9 +29,15 @@ export const ChooseAppContainer: React.FC = () => {
   const handleOpenAppModal = () => toggleModal(true);
   const handleCloseAppModal = () => toggleModal(false);
 
-  const handleSelect = (params: any) => {
+  const getNavigationPath = (appId: string) => {
+    const path = location.pathname.split('/').filter((item) => item);
+
+    return `/dashboard/${appId}/${path[2]}/${path.slice(3).join('/')}`;
+  };
+
+  const handleSelect = (params: { value: { id: string } }) => {
     if (params.value.id) {
-      history.push(`/dashboard/${params.value.id}/stories`);
+      history.push(getNavigationPath(params.value.id));
     }
   };
 
