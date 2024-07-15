@@ -36,12 +36,12 @@ export const BackgroundColorTemplates: React.FC<BackgroundColorTemplatesProps> =
   const currentStoriesType = useCurrentStoriesType(groupType);
 
   const isPickerOpen = useSelector(
-    (store: RootState) => store[currentStoriesType].editor.isPickerOpen
+    (store: RootState) => store[currentStoriesType].editor.isPickerStoryOpen
   );
 
   const handlePickerOpen = () => {
     if (!isPickerOpen) {
-      dispatch(currentStoriesSlice.actions.setIsPickerOpen(true));
+      dispatch(currentStoriesSlice.actions.setIsPickerStoryOpen(true));
     }
   };
 

@@ -50,6 +50,7 @@ const initialState: StoriesState = {
     group: null,
     changedObjects: [],
     isPickerOpen: false,
+    isPickerStoryOpen: false,
     keepRatio: false,
     editorMode: EditorMode.DESIGN,
     scheduleLayersGroupId: null,
@@ -90,6 +91,7 @@ export const storiesSlice = createSlice({
         group: null,
         changedObjects: [],
         isPickerOpen: false,
+        isPickerStoryOpen: false,
         keepRatio: false,
         editorMode: EditorMode.DESIGN,
         scheduleLayersGroupId: null,
@@ -942,6 +944,9 @@ export const storiesSlice = createSlice({
     },
     setIsPickerOpen(state, action: PayloadAction<boolean>) {
       state.editor.isPickerOpen = action.payload;
+    },
+    setIsPickerStoryOpen(state, action: PayloadAction<boolean>) {
+      state.editor.isPickerStoryOpen = action.payload;
     },
     setOpenTab(state, action: PayloadAction<StoriesState['editor']['openTab']>) {
       state.editor.openTab = action.payload;

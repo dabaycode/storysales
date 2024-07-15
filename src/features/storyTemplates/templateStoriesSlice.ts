@@ -43,6 +43,7 @@ const initialState: TemplateStoriesState = {
     selectedLayersGroupId: null,
     selectedWidgetIds: [],
     group: null,
+    isPickerStoryOpen: false,
     changedObjects: [],
     isPickerOpen: false,
     keepRatio: false,
@@ -70,6 +71,7 @@ export const templateStoriesSlice = createSlice({
         selectedLayersGroupId: stories.length ? stories[0].layerData.layersGroupId : null,
         selectedWidgetIds: [],
         group: null,
+        isPickerStoryOpen: false,
         changedObjects: [],
         isPickerOpen: false,
         keepRatio: false,
@@ -127,6 +129,9 @@ export const templateStoriesSlice = createSlice({
     },
     setSelectedGroupSettings(state, action: PayloadAction<any>) {
       state.selectedGroupSettings = action.payload;
+    },
+    setIsPickerStoryOpen(state, action: PayloadAction<boolean>) {
+      state.editor.isPickerStoryOpen = action.payload;
     },
     addSelectedStory(
       state,

@@ -74,7 +74,7 @@ export const ColorPicker = ({ onChange, value, availableTypes, light, className 
   const currentStoriesType = useCurrentStoriesType(type);
 
   const isPickerOpen = useSelector(
-    (store: RootState) => store[currentStoriesType].editor.isPickerOpen
+    (store: RootState) => store[currentStoriesType].editor.isPickerStoryOpen
   );
   const { ref, isVisible, setIsVisible } = useVisible(isPickerOpen);
 
@@ -89,9 +89,11 @@ export const ColorPicker = ({ onChange, value, availableTypes, light, className 
   }, [isPickerOpen]);
 
   useEffect(() => {
-    if (isVisible === isPickerOpen) return;
-
     dispatch(currentStoriesSlice.actions.setIsPickerOpen(isVisible));
+
+    if (!isVisible) {
+      dispatch(currentStoriesSlice.actions.setIsPickerStoryOpen(false));
+    }
   }, [isVisible, dispatch]);
 
   const renderBackgroundMiniature = useCallback(() => {
