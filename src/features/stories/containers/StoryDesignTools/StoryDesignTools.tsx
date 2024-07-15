@@ -619,16 +619,12 @@ export const StoryDesignTools: React.FC = () => {
             <SettingsDropdownButton
               disabled={selectedStory?.background.type === BackgroundColorType.TRANSPARENT}
               icon={<Icon name="publish" />}
-              options={
-                process.env.NODE_ENV !== 'production'
-                  ? [
-                    {
-                      value: StoryStatus.ACTIVE,
-                      title: t('dashboard.stories.publishAll')
-                    }
-                  ]
-                  : undefined
-              }
+              options={[
+                {
+                  value: StoryStatus.ACTIVE,
+                  title: t('dashboard.stories.publishAll')
+                }
+              ]}
               onChange={(value: StoryStatus) => {
                 if (value === StoryStatus.ACTIVE) {
                   onActionClickCollaborator(AppCollaborationFeatures.PUBLISH_STORIES, () =>

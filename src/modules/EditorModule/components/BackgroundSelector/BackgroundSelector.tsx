@@ -1,4 +1,4 @@
-import { ImageIcon, VideoIcon } from '@modules/EditorModule/widgets';
+import { ImageIcon } from '@modules/EditorModule/widgets';
 import GradientPicker from '@modules/EditorModule/widgets/_components/ColorPicker/_components/GradientPicker/GradientPicker';
 import MediaLoader from '@modules/EditorModule/widgets/_components/ColorPicker/_components/MediaLoader/MediaLoader';
 import { Picker } from '@modules/EditorModule/widgets/_components/ColorPicker/_components/Picker/Picker';
@@ -39,7 +39,9 @@ export const BackgroundSelector: React.FC<BackgroundSelectorProps> = ({
 }) => {
   const b = block('BackgroundSelector');
 
-  const [currentTab, setTab] = useState(initialTab ?? value.type);
+  const [currentTab, setTab] = useState(
+    initialTab ?? value.type === MediaType.VIDEO ? MediaType.IMAGE : value.type
+  );
   const { type } = useParams<{
     type: GroupsType;
   }>();

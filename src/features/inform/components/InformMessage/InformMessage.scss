@@ -77,6 +77,9 @@
   }
 
   &__text {
+    width: 100%;
+    text-overflow: ellipsis;
+    overflow: hidden;
     font-size: 14px;
     line-height: 20px;
     color: map-get($fresh-theme-colors, 'grey');

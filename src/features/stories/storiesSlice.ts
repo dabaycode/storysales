@@ -226,12 +226,17 @@ export const storiesSlice = createSlice({
       state.creatingStatus = action.payload;
     },
     addStory(state, action: PayloadAction<{ story: Story; type?: GroupsType }>) {
-      if (Object.keys(state.stories).length > 0 && action.payload.type === GroupsType.GROUP) {
+      if (
+        Object.keys(state.stories).length > 0 &&
+        action.payload.type === GroupsType.GROUP &&
+        !state.stories[action.payload.story.layerData.layersGroupId]
+      ) {
         Object.values(state.stories).forEach((layersGroup) => {
-          state.stories[layersGroup.id].position += 1;
+          const newPosition = state.stories[layersGroup.id].position + 1;
+          state.stories[layersGroup.id].position = newPosition;
 
           Object.values(state.stories[layersGroup.id].layers).forEach((layer) => {
-            state.stories[layersGroup.id].layers[layer.id].position += 1;
+            state.stories[layersGroup.id].layers[layer.id].position = newPosition;
 
             state.editor.changedObjects = [
               ...state.editor.changedObjects,
@@ -554,6 +559,20 @@ export const storiesSlice = createSlice({
             if (Object.prototype.hasOwnProperty.call(stories[layersGroupId].layers, storyId)) {
               state.stories[layersGroupId].layers[storyId].storyData[currentLocale].status =
                 action.payload.status;
+
+              if (action.payload.status === StoryStatus.ACTIVE) {
+                state.stories[layersGroupId].layers[storyId].isHasUnpublishedChanges = false;
+
+                state.stories[layersGroupId].layers[storyId].storyData[
+                  action.payload.currentLocale
+                ].history = {
+                  ...state.stories[layersGroupId].layers[storyId].storyData[
+                    action.payload.currentLocale
+                  ].history,
+                  story_data: null,
+                  published_at: DateTime.now().toISO()
+                };
+              }
             }
           }
         }
