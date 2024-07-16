@@ -14,6 +14,7 @@ import { nanoid } from 'nanoid';
 import { useParams } from 'react-router-dom';
 import { useCurrentStoriesType } from '@features/stories/hooks';
 import { useSelector } from 'react-redux';
+import { BackgroundColorType } from '@storysdk/react';
 import { asyncForEach } from '@utils';
 
 interface UseCreateStoriesFromTemplateProps {
@@ -45,23 +46,28 @@ export const useCreateStoriesFromTemplate = ({
     useSelector((store: RootState) => store[storiesType].editor.selectedLayersGroupId) ?? '';
 
   const getSelectedStory = useCallback(
-    (storyId: string) => currentStories[selectedLayersGroupId].layers[storyId],
+    (isApplyToStory) => {
+      const storyId = currentStories[selectedLayersGroupId].activeLayerId;
+      const story = currentStories[selectedLayersGroupId].layers[storyId];
+
+      if (isApplyToStory || story.background.type === BackgroundColorType.TRANSPARENT) {
+        return story;
+      }
+
+      return null;
+    },
     [currentStories, selectedLayersGroupId]
   );
 
   const create = useCallback(
-    async (stories: StoryLayer[], selectedStoryId) => {
+    async (stories: StoryLayer[], isApplyToStory?: boolean) => {
       if (!currentAppId || !currentGroup) {
         return;
       }
 
-      let selectedStory: Story | null = null;
+      const selectedStory: Story | null = getSelectedStory(isApplyToStory);
 
       const lastStoryPosition = currentGroup.settings?.lastStoryPosition || 0;
-
-      if (selectedStoryId) {
-        selectedStory = getSelectedStory(selectedStoryId);
-      }
 
       onBeforeCreating && onBeforeCreating();
 
@@ -172,5 +178,5 @@ export const useCreateStoriesFromTemplate = ({
     ]
   );
 
-  return (stories: StoryLayer[], selectedStoryId?: string) => create(stories, selectedStoryId);
+  return (stories: StoryLayer[], isApplyToStory?: boolean) => create(stories, isApplyToStory);
 };

@@ -112,7 +112,7 @@ export const BackgroundSelector: React.FC<BackgroundSelectorProps> = ({
           </button>
         )}
 
-        {availableTypes.includes(MediaType.IMAGE) && (
+        {(availableTypes.includes(MediaType.IMAGE) || availableTypes.includes(MediaType.VIDEO)) && (
           <button
             className={b('tabControl', {
               current: currentTab === MediaType.IMAGE,
@@ -166,7 +166,9 @@ export const BackgroundSelector: React.FC<BackgroundSelectorProps> = ({
           })}
         >
           <MediaLoader
-            availableTypes={[MediaType.IMAGE, MediaType.VIDEO]}
+            availableTypes={[MediaType.IMAGE, MediaType.VIDEO].filter((mediaType) =>
+              availableTypes.includes(mediaType)
+            )}
             value={value.type === MediaType.IMAGE ? (value.value as string) : null}
             onLoad={handleChangeFile}
           />
