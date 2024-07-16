@@ -102,7 +102,8 @@ class StoryWidgetFactory {
 
   protected static [WidgetsTypes.VIDEO] = (): VideoWidgetParamsType => ({
     widgetOpacity: 100,
-    videoUrl: ''
+    videoUrl: '',
+    borderRadius: 0
   });
 
   protected static [WidgetsTypes.EMOJI_REACTION] = (): EmojiReactionWidgetParamsType => ({

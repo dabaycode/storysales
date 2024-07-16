@@ -146,7 +146,9 @@ export const EditGroupContainer: React.FC<CreateGroupContainerProps> = (props) =
       <FreshDropArea
         className={`${b('dropArea')}`}
         currentImage={croppedImage.dataUrl}
-        handleFileChange={handleFileChange}
+        disabled={group?.type !== GroupsType.GROUP}
+        handleFileChange={group?.type === GroupsType.GROUP ? handleFileChange : undefined}
+        isNoHover={group?.type !== GroupsType.GROUP}
       />
       <FormGroup>
         <FormLabel invalid={isInvalid} isBlack>

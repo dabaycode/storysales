@@ -1,5 +1,5 @@
 import { WidgetObjectType } from '@storysdk/react';
-import { GroupPositionType, SaveStatus, StoryLayers } from '.';
+import { GroupPositionType, SaveStatus, StoryLayers, StoryStatus } from '.';
 
 export enum EditorMode {
   DESIGN = 'design',
@@ -32,6 +32,11 @@ export interface StoriesState {
     selectedWidgetIds: string[];
     group: GroupPositionType | null;
     isPickerOpen: boolean;
+    isPickerStoryOpen: boolean;
+    openTab?: {
+      tab: string;
+      storyId: string;
+    };
     keepRatio: boolean;
     changedObjects: ChangedObjectsType[];
     editorMode: EditorMode;
@@ -39,7 +44,7 @@ export interface StoriesState {
     shareStoryId: string | null;
     lastPublishedStoryId: string | null;
   };
-  filter: any;
+  filter: 'all' | 'draft' | 'active' | StoryStatus | string;
   status: 'idle' | 'pending' | 'loaded';
   creatingStatus: 'notcreated' | 'creating' | 'created';
   savingStatus: 'saved' | 'saving' | 'error';

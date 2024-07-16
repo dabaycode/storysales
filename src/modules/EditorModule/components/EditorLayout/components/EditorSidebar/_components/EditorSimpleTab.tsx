@@ -8,16 +8,8 @@ import {
   TextIcon,
   useStoryEditorDispatch
 } from '@modules';
-import { RootState, useAppDispatch } from '@store';
-import {
-  BackgroundBlob,
-  GroupsType,
-  MessageTypes,
-  createObjectWithPosition,
-  fetchUpdateStoryWidgetBackground,
-  fetchUpdateTemplateStoryWidgetBackground,
-  informSlice
-} from '@features';
+import { RootState } from '@store';
+import { GroupsType, createObjectWithPosition } from '@features';
 import { useTranslation } from 'react-i18next';
 import {
   ButtonIcon,
@@ -25,20 +17,12 @@ import {
   SwipeUpCircleIcon,
   VideoIcon
 } from '@modules/EditorModule/widgets';
-import { nanoid } from 'nanoid';
-import { onUploadProgress } from '@features/inform/utils';
 import { useSelector } from 'react-redux';
 import StoryWidgetFactory from '@features/stories/utils/StoryWidgetFactory';
-import {
-  ClickMeState,
-  MediaType,
-  TextState,
-  TextWidgetParamsType,
-  WidgetObjectType,
-  WidgetsTypes
-} from '@storysdk/react';
-import { useCurrentStoriesSlice, useCurrentStoriesType } from '@features/stories/hooks';
+import { ClickMeState, TextState, TextWidgetParamsType, WidgetsTypes } from '@storysdk/react';
+import { useCurrentStoriesType } from '@features/stories/hooks';
 import { useParams } from 'react-router-dom';
+import { useCreateMediaWidget } from '@hooks';
 import { WidgetItem, WidgetList } from './WidgetList/WidgetList';
 import { WIDGET_PARAMS } from './consts';
 
@@ -49,10 +33,7 @@ export const EditorSimpleTab = () => {
 
   const { t } = useTranslation();
 
-  const dispatch = useAppDispatch();
-
   const currentStoriesType = useCurrentStoriesType(type);
-  const currentStoriesSlice = useCurrentStoriesSlice(type);
 
   const storyEditorDispatch = useStoryEditorDispatch();
 
@@ -153,104 +134,7 @@ export const EditorSimpleTab = () => {
     e.currentTarget.blur();
   };
 
-  const handleLoadMedia = async (contentType: MediaType, file: Blob, metadata?: any) => {
-    const newModalId = nanoid(6);
-
-    dispatch(
-      informSlice.actions.addMessage({
-        id: newModalId,
-        type: MessageTypes.PROGRESS,
-        // @ts-ignoresss
-        text: file.name
-      })
-    );
-
-    let newWidget;
-
-    if (contentType === MediaType.IMAGE) {
-      const widget = StoryWidgetFactory.makeWithPosition({
-        type: WidgetsTypes.IMAGE,
-        position: {
-          x: WIDGET_PARAMS[WidgetsTypes.IMAGE].x,
-          y: WIDGET_PARAMS[WidgetsTypes.IMAGE].y,
-          width: WIDGET_PARAMS[WidgetsTypes.IMAGE].width,
-          height: WIDGET_PARAMS[WidgetsTypes.IMAGE].height,
-          realWidth: WIDGET_PARAMS[WidgetsTypes.IMAGE].width,
-          realHeight: WIDGET_PARAMS[WidgetsTypes.IMAGE].height,
-          isHeightLocked: true,
-          rotate: 0,
-          origin: {
-            x: WIDGET_PARAMS[WidgetsTypes.IMAGE].x,
-            y: WIDGET_PARAMS[WidgetsTypes.IMAGE].y,
-            width: WIDGET_PARAMS[WidgetsTypes.IMAGE].width,
-            height: WIDGET_PARAMS[WidgetsTypes.IMAGE].height
-          }
-        }
-      });
-
-      newWidget = {
-        ...widget,
-        content: {
-          ...widget.content,
-          params: {
-            ...widget.content.params,
-            imageUrl: URL.createObjectURL(file)
-          }
-        }
-      } as WidgetObjectType;
-    } else if (contentType === MediaType.VIDEO) {
-      const widget = StoryWidgetFactory.makeWithPosition({
-        type: WidgetsTypes.VIDEO,
-        position: {
-          x: WIDGET_PARAMS[WidgetsTypes.VIDEO].x,
-          y: WIDGET_PARAMS[WidgetsTypes.VIDEO].y,
-          width: WIDGET_PARAMS[WidgetsTypes.VIDEO].width,
-          height: WIDGET_PARAMS[WidgetsTypes.VIDEO].height,
-          realWidth: WIDGET_PARAMS[WidgetsTypes.VIDEO].width,
-          realHeight: WIDGET_PARAMS[WidgetsTypes.VIDEO].height,
-          isHeightLocked: true,
-          rotate: 0,
-          origin: {
-            x: WIDGET_PARAMS[WidgetsTypes.VIDEO].x,
-            y: WIDGET_PARAMS[WidgetsTypes.VIDEO].y,
-            width: WIDGET_PARAMS[WidgetsTypes.VIDEO].width,
-            height: WIDGET_PARAMS[WidgetsTypes.VIDEO].height
-          }
-        }
-      });
-
-      newWidget = {
-        ...widget,
-        content: {
-          ...widget.content,
-          params: {
-            ...widget.content.params,
-            videoUrl: URL.createObjectURL(file),
-            metadata
-          }
-        }
-      } as WidgetObjectType;
-    } else {
-      newWidget = StoryWidgetFactory.make(WidgetsTypes.RECTANGLE);
-    }
-
-    dispatch(currentStoriesSlice.actions.addStoryWidget({ widget: newWidget, preventSave: true }));
-
-    const params = {
-      widgetId: newWidget.id,
-      widgetType: newWidget.content.type,
-      background: { type: contentType, value: file, metadata } as BackgroundBlob,
-      onUploadProgress: onUploadProgress(dispatch),
-      modalProgressId: newModalId,
-      mediaType: contentType
-    };
-
-    if (type === GroupsType.TEMPLATE) {
-      dispatch(fetchUpdateTemplateStoryWidgetBackground(params));
-    } else {
-      dispatch(fetchUpdateStoryWidgetBackground(params));
-    }
-  };
+  const handleCreateMediaWidget = useCreateMediaWidget();
 
   return (
     <WidgetList>
@@ -268,12 +152,12 @@ export const EditorSimpleTab = () => {
         <ReadOnlyWidgetControl icon={EllipseIcon} justifyStart text={t('editor.widgets.ellipse')} />
       </WidgetItem>
       <WidgetItem>
-        <ImageLoaderWrapper onLoad={handleLoadMedia}>
+        <ImageLoaderWrapper onLoad={handleCreateMediaWidget}>
           <ReadOnlyWidgetControl icon={ImageIcon} justifyStart text={t('editor.widgets.image')} />
         </ImageLoaderWrapper>
       </WidgetItem>
       <WidgetItem>
-        <ImageLoaderWrapper onlyVideo onLoad={handleLoadMedia}>
+        <ImageLoaderWrapper onlyVideo onLoad={handleCreateMediaWidget}>
           <ReadOnlyWidgetControl icon={VideoIcon} justifyStart text={t('editor.widgets.video')} />
         </ImageLoaderWrapper>
       </WidgetItem>

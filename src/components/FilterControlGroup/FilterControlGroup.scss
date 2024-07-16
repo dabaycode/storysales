@@ -22,10 +22,68 @@
 
     &:hover {
       color: map-get($fresh-theme-colors, 'black');
+
+      svg {
+        fill: map-get($fresh-theme-colors, 'black');
+      }
+
     }
 
     &_current {
       color: map-get($fresh-theme-colors, 'black');
+
+      svg {
+        fill: map-get($fresh-theme-colors, 'black');
+      }
     }
+
+    &_commonColor {
+      &_pink {
+        &:hover {
+          color: map-get($fresh-theme-colors, 'pink');
+
+          svg {
+            fill: map-get($fresh-theme-colors, 'pink');
+          }
+        }
+      }
+    }
+
+    &_color {
+      &_pink {
+        color: map-get($fresh-theme-colors, 'pink');
+      }
+    }
+
+    &_disabled {
+      cursor: auto !important;
+      color: map-get($fresh-theme-colors, 'grey-light');
+
+      &:hover {
+        color: map-get($fresh-theme-colors, 'grey-light');
+      }
+    }
+  }
+
+  &__icon {
+    svg {
+      transition: .225s all ease-in-out;
+    }
+
+    &_color {
+      &_pink {
+        svg {
+          fill: map-get($fresh-theme-colors, 'pink');
+        }
+      }
+    }
+  }
+}
+
+.FilterControlGroup__btn_commonColor_pink.FilterControlGroup__btn_current {
+  color: map-get($fresh-theme-colors, 'pink');
+
+  svg {
+    fill: map-get($fresh-theme-colors, 'pink');
   }
 }

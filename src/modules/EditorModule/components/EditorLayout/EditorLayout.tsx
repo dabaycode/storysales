@@ -1,15 +1,22 @@
-import React from 'react';
+import React, { useCallback } from 'react';
 import block from 'bem-cn';
 import { useSelector } from 'react-redux';
 import { RootState, useAppDispatch } from '@store';
 import SimpleBar from 'simplebar-react';
 import { useParams } from 'react-router-dom';
-import { useFetchApps, useSelectApp, SettingsFactory, GroupsType, Templates } from '@features';
+import {
+  useFetchApps,
+  useSelectApp,
+  SettingsFactory,
+  GroupsType,
+  Templates,
+  useFetchTemplates
+} from '@features';
 import { useFetchGroups } from '@features/groups/hooks';
 import { useCurrentStoriesType } from '@features/stories/hooks';
 import { PlansModal } from '@modules';
 import { productsSlice } from '@features/products/productsSlice';
-import { useAuth } from '@hooks';
+import { useAuth, useIsAdmin } from '@hooks';
 import { StoryEditorProvider } from './StoryEditorContext';
 import { EditorHeader, EditorSidebar } from './components';
 import 'simplebar-react/dist/simplebar.min.css';
@@ -26,6 +33,8 @@ export const EditorLayout: React.FC = ({ children }) => {
 
   const dispatch = useAppDispatch();
 
+  const isAdmin = useIsAdmin();
+
   const currentStoriesType = useCurrentStoriesType(type ?? GroupsType.GROUP);
   const plansModalType = useSelector((store: RootState) => store.products.plansModalType);
 
@@ -36,6 +45,28 @@ export const EditorLayout: React.FC = ({ children }) => {
   const storyId = useSelector(
     (store: RootState) => store[currentStoriesType].editor.selectedLayersGroupId
   );
+
+  const getTemplatesCategory = useCallback(() => {
+    if (!type) {
+      return undefined;
+    }
+
+    if (type === GroupsType.TEMPLATE && category) {
+      return category;
+    }
+
+    if (type === GroupsType.ONBOARDING) {
+      return Templates.Category.ONBOARDING;
+    }
+
+    return Templates.Category.STORIES;
+  }, [category, type]);
+
+  useFetchTemplates({
+    category: getTemplatesCategory(),
+    isWithStories: true,
+    isOnlyActive: !isAdmin
+  });
 
   useAuth();
   useFetchApps();

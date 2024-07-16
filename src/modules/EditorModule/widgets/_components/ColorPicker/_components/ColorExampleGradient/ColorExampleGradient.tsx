@@ -1,4 +1,4 @@
-import React, { useMemo } from 'react';
+import React from 'react';
 import block from 'bem-cn';
 import hexOpacity from 'hex-opacity';
 import parse from 'parse-color';
@@ -10,11 +10,12 @@ const b = block('ColorExampleGradient');
 interface Props {
   colors: Array<string>;
   index: number;
+  className?: string;
   onClick: (param: Array<string>) => void;
 }
 
 export const ColorExampleGradient: React.FunctionComponent<Props> = (props) => {
-  const { colors, index, onClick } = props;
+  const { colors, index, className, onClick } = props;
 
   const hexColors = colors.map((color: string) => {
     const parsed = parse(color);
@@ -24,7 +25,7 @@ export const ColorExampleGradient: React.FunctionComponent<Props> = (props) => {
   return (
     <div
       aria-label={hexColors[0]}
-      className={b()}
+      className={`${b()} ${className ?? ''}`}
       role="button"
       style={{
         background: `linear-gradient(${hexColors[0]}, ${hexColors[1]})`

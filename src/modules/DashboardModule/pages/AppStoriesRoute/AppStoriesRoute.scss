@@ -9,4 +9,22 @@
   &__tabs {
     padding-right: 24px;
   }
+
+  &__tabsControl {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+  }
+
+  &__unpublishedStoriesIcon {
+    fill: map-get($fresh-theme-colors, 'pink');
+  }
+
+  &__unpublishedStories {
+    user-select: none;
+    font-weight: 600;
+    font-size: 14px;
+    line-height: 20px;
+    color: map-get($fresh-theme-colors, 'pink');
+  }
 }

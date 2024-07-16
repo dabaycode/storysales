@@ -32,6 +32,7 @@ const AddStory: React.FC<AddStoryProps> = ({ isEditorMode, type, view = 'card' }
   const history = useHistory();
   const currentStoriesType = useCurrentStoriesType(type);
   const stories = useSelector((store: RootState) => store[currentStoriesType]);
+
   const { appId, groupId, templateId, category } = useParams<{
     appId: string;
     groupId: string;
@@ -88,6 +89,8 @@ const AddStory: React.FC<AddStoryProps> = ({ isEditorMode, type, view = 'card' }
           isEditor: isEditorMode
         })
       ).then((result: any) => {
+        if (!result.payload) return;
+
         history.push({
           pathname: `/editor/${appId}/${type}/${groupId}`,
           state: {

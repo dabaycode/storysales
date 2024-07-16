@@ -20,5 +20,6 @@ export const StoryMock: Story = {
     value: '#FFFFFF'
   },
   createdAt: '2021-08-10T12:00:00.000Z',
-  position: 1
+  position: 1,
+  storyData: {}
 };

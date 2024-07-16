@@ -15,6 +15,13 @@
     overflow-x: hidden;
   }
 
+  &__headerBtnContainer {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    flex-shrink: 0;
+  }
+
   &__headerCount {
     display: flex;
     align-items: center;
@@ -27,7 +34,6 @@
     background: #F8F7F8;
     border-radius: 12px;
   }
-
 
   &__headerTitle {
     font-weight: 600;
@@ -53,6 +59,7 @@
     border-radius: 12px;
     text-decoration: none;
     transition: .225s all ease-in-out;
+    flex-shrink: 0;
 
     &:hover {
       background: map-get($fresh-theme-colors, 'pink');
@@ -63,13 +70,21 @@
         stroke: #FFFFFF;
       }
     }
-
   }
 
   &__filtersStories {
     margin-right: 24px;
   }
 
+  &__btnMain {
+    border: none;
+  }
+
+  &__btnMainIcon {
+    width: 20px;
+    height: 20px;
+    stroke: #FFFFFF;
+  }
 
   &__btnIcon {
     width: 20px;

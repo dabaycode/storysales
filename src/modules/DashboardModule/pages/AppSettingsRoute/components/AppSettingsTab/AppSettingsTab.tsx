@@ -23,7 +23,7 @@ interface FormProps {
 
 const s = block('GroupSettingsTab');
 
-export const AppSettingsTab = () => {
+export const AppSettingsTab: React.FC = () => {
   const initialFormData = {
     title: null
   };

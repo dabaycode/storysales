@@ -1,5 +1,6 @@
 import { LayerData, Story } from '@features';
 import { BackgroundType } from '@modules';
+import { BackgroundColorType } from '@storysdk/react';
 import { DateTime } from 'luxon';
 import { nanoid } from 'nanoid';
 
@@ -20,8 +21,8 @@ export const getInitStoryParams = (params: GetInitStoryParams): Story => {
     createdAt: DateTime.now().toISO() ?? '',
     position,
     background: {
-      type: isGreyBackground ? 'color' : 'gradient',
-      value: isGreyBackground ? '#ebebebff' : ['#CE9FFCFF', '#7367F0FF'],
+      type: isGreyBackground ? BackgroundColorType.COLOR : BackgroundColorType.TRANSPARENT,
+      value: isGreyBackground ? '#ebebebff' : '',
       isFilled: true
     } as BackgroundType,
     layerData: layerData ?? {
@@ -33,6 +34,7 @@ export const getInitStoryParams = (params: GetInitStoryParams): Story => {
       },
       isDefaultLayer: true,
       isWidgetsSizeSyncActive: true
-    }
+    },
+    storyData: {}
   };
 };

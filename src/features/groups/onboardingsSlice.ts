@@ -100,23 +100,48 @@ export const fetchCreateOnboarding = createAsyncThunk(
     });
 
     if (data.data && !data.error && currentLocale) {
-      dispatch(
-        onboardingsSlice.actions.create({
-          id: data.data.id,
-          title: data.data.title[currentLocale],
-          image: data.data.image_url[currentLocale],
-          fileId: data.data.file_id,
-          startDate: data.data.start_time,
-          endDate: data.data.end_time,
-          type: data.data.type,
-          active: false,
-          settings: data.data.settings,
-          groupData: {
-            title: data.data.title,
-            image: data.data.image
-          }
-        })
-      );
+      const shareData = {
+        appToken: state.appManager.current?.sdkToken,
+        groupId: data.data.id
+      };
+
+      const shortsData = await API.shorts.create({
+        data: shareData
+      });
+
+      let settings = { ...data.data.settings };
+
+      if (shortsData.data.data && !shortsData.data.error) {
+        settings = { ...data.data.settings, shortDataId: shortsData.data.data.id };
+      }
+
+      const groupData = {
+        id: data.data.id,
+        title: data.data.title[currentLocale],
+        image: data.data.image_url[currentLocale],
+        fileId: data.data.file_id,
+        startDate: data.data.start_time,
+        endDate: data.data.end_time,
+        type: data.data.type,
+        settings,
+        active: false,
+        groupData: {
+          title: data.data.title,
+          image: data.data.image
+        }
+      };
+
+      dispatch(onboardingsSlice.actions.create(groupData));
+      const reqParams = { ...groupData } as any;
+
+      reqParams.title = groupData.groupData.title;
+      reqParams.image = groupData.groupData.image;
+      reqParams.groupId = groupData.id;
+      reqParams.startTime = groupData.startDate;
+      reqParams.endTime = groupData.endDate;
+      reqParams.appId = params.appId;
+
+      await API.groups.update(reqParams);
 
       return data.data.id;
     }

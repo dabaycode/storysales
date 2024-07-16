@@ -15,12 +15,15 @@
   line-height: 18px;
   color: $light-grey;
 
+  &_disabled {
+    opacity: 0.3;
+  }
+
   &__icon {
     margin-right: 8px;
 
     & svg>path {
       stroke: #AFAFAF !important;
-
     }
   }
 
@@ -33,12 +36,27 @@
     }
   }
 
+  &_disabled {
+    &:hover {
+      background: #05051D;
+      color: $light-grey;
+
+      & svg>path {
+        stroke: #AFAFAF !important;
+      }
+    }
+  }
+
   &__chevron {
     margin-left: auto;
   }
 
   &__titleContainer {
     cursor: pointer;
+
+    &_disabled {
+      cursor: auto;
+    }
   }
 
   &__title {
@@ -49,6 +67,10 @@
 
   &__btn {
     cursor: pointer;
+
+    &_disabled {
+      cursor: auto;
+    }
   }
 
   &__menu {

@@ -16,21 +16,17 @@ export const convertStoryFromRaw = (
   currentLocale: string,
   type: Story['type']
 ): Story => {
-  let widgets = raw.story_data[currentLocale]?.widgets;
-  let background = raw.story_data[currentLocale]?.background;
+  let widgets =
+    raw.story_data[currentLocale]?.history?.story_data?.widgets ??
+    raw.story_data[currentLocale]?.widgets;
+  let background =
+    raw.story_data[currentLocale].history?.story_data?.background ??
+    raw.story_data[currentLocale].background;
 
   const storyInitParams = getInitStoryParams({});
 
   if (!widgets) {
-    widgets = raw.story_data.en?.widgets;
-  }
-
-  if (!widgets) {
     widgets = [];
-  }
-
-  if (!background) {
-    background = raw.story_data.en?.background;
   }
 
   if (!background) {
@@ -53,6 +49,7 @@ export const convertStoryFromRaw = (
     position: raw.position,
     storyData: raw.story_data,
     layerData: raw.layer_data,
-    isSyncDesignActive: raw.is_sync_design_active
+    isSyncDesignActive: raw.is_sync_design_active,
+    isHasUnpublishedChanges: !!raw.story_data[currentLocale]?.history?.story_data
   };
 };

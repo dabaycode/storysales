@@ -14,9 +14,16 @@
 
   &__note {
     margin: 0;
-    color:  map-get($fresh-theme-colors, 'grey');
+    color: map-get($fresh-theme-colors, 'grey');
     font-weight: 400;
     font-size: 12px;
     line-height: 18px;
+  }
+
+  &__fieldFlex {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 0;
   }
 }

@@ -3,12 +3,12 @@ import block from 'bem-cn';
 import { useParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { useGetAccessByCollaboratorRole, AppCollaborationFeatures } from '@features';
-import { useGetCurrentApp } from '@features/stories/hooks';
 import { Tabs, TabType } from '@components';
 import { AppSettingsTab } from './components/AppSettingsTab/AppSettingsTab';
 import { LocalizationTab } from './components/LocalizationTab/LocalizationTab';
 import { StyleTab } from './components/StyleTab/StyleTab';
 import { TeamTab } from './components/TeamTab';
+import { SetupTab } from './components/SetupTab';
 import './AppSettingsRoute.scss';
 
 const b = block('AppSettingsRoute');
@@ -23,6 +23,11 @@ export const AppSettingsRoute: React.FC = () => {
       id: 'AppSettingsTab',
       title: t('dashboard.apps.nav.settings'),
       component: AppSettingsTab
+    },
+    {
+      id: 'Setup',
+      title: t('dashboard.apps.nav.setup'),
+      component: SetupTab
     },
     {
       id: 'Team',

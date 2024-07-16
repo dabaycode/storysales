@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import block from 'bem-cn';
 import { ErrorBoundary } from 'react-error-boundary';
 import { useSelector } from 'react-redux';
-import { Link, useHistory, useParams } from 'react-router-dom';
+import { Link, useParams } from 'react-router-dom';
 import { RootState, useAppDispatch } from '@store';
 import { DateTime } from 'luxon';
 import Skeleton from 'react-loading-skeleton';
@@ -29,18 +29,17 @@ import { useGetAccessByFeature, useGetActionByAccess } from '@features/user';
 import { getInteractiveWidgetIds } from '@features/stories/utils';
 import { AppPlan } from '@features/user/types';
 import { MessageTypes, informSlice } from '@features/inform';
-import { StoryModal } from '@storysdk/react';
+import { BackgroundColorType, StoryModal } from '@storysdk/react';
 import { AppCollaborationFeatures, useGetActionByCollaboratorRole } from '@features';
 import { Icon } from '@components';
 import { useGetUserSubscription } from '@hooks';
-import { getActiveStoriesFlattenedArr, getStoriesFlattenedArr } from '@utils';
+import { getActiveStoriesFlattenedArr } from '@utils';
 import AddStory from '../AddStory/AddStory';
 import {
   fetchCreateStory,
   fetchRemoveLayersGroup,
   fetchUpdateLayersGroupSchedule,
-  fetchUpdateLayersGroupStatus,
-  storiesSlice
+  fetchUpdateLayersGroupStatus
 } from '../../storiesSlice';
 import { StoryRenderingFallback } from '../../components/StoryRenderingFallback/StoryRenderingFallback';
 import './DashboardStories.scss';
@@ -58,9 +57,7 @@ export const DashboardStories: React.FC<PropsType> = ({ isLoading, type }) => {
   const dispatch = useAppDispatch();
   const app = useSelector((store: RootState) => store.appManager);
   const stories = useSelector((store: RootState) => store.stories.stories);
-  const onboardings = useSelector((store: RootState) => store.onboardings.onboardings);
   const storiesStatus = useSelector((store: RootState) => store.stories.status);
-  const isFirstStoriesLoad = useSelector((store: RootState) => store.stories.isFirstLoad);
   const filter = useSelector((state: RootState) => state.stories.filter);
   const currentGroup = useGetCurrentGroup(type, groupId);
   const onDefaultLocale = useIsDefaultLanguageChoosen();
@@ -74,13 +71,15 @@ export const DashboardStories: React.FC<PropsType> = ({ isLoading, type }) => {
     layerId: string;
   } | null>(null);
 
-  const history = useHistory();
-
   useGroupPublish(appId, groupId, type, storiesStatus === 'loaded');
 
   const [previewStory, setPreviewStory] = useState<Story | null>(null);
 
-  const currentLocale = useSelector((store: RootState) => store.appManager.currentLocale) ?? 'en';
+  const defaultLocale = useSelector(
+    (store: RootState) => store.appManager.current?.appLocalization.default
+  );
+  const currentLocale =
+    useSelector((store: RootState) => store.appManager.currentLocale) ?? defaultLocale;
 
   const onActionClick = useGetActionByAccess();
   const onActionClickCollaborator = useGetActionByCollaboratorRole();
@@ -91,22 +90,6 @@ export const DashboardStories: React.FC<PropsType> = ({ isLoading, type }) => {
   });
 
   let lastLayersGroupPosition = 0;
-
-  useEffect(() => {
-    const storiesArr = getStoriesFlattenedArr(stories);
-
-    if (
-      (storiesStatus === 'loaded' || !groupId) &&
-      !isFirstStoriesLoad &&
-      !storiesArr.length &&
-      subscription.plan !== AppPlan.INDIE &&
-      subscription.plan !== AppPlan.FREE &&
-      onboardings.length
-    ) {
-      dispatch(storiesSlice.actions.setIsFirstLoad(true));
-      history.push(`/dashboard/${appId}/onboarding`);
-    }
-  }, [storiesStatus, subscription.plan, groupId]);
 
   Object.values(stories).forEach((story: StoryLayer) => {
     if (story.position > lastLayersGroupPosition) {
@@ -244,6 +227,14 @@ export const DashboardStories: React.FC<PropsType> = ({ isLoading, type }) => {
 
   useSetBodyOverflow(!!previewStory);
 
+  const getStoryStatusLabel = (status: StoryStatus) => {
+    if (status === StoryStatus.ACTIVE) {
+      return t('dashboard.stories.published');
+    }
+
+    return t('dashboard.stories.draft');
+  };
+
   if (isLoading) {
     return (
       <div className={b()}>
@@ -277,8 +268,41 @@ export const DashboardStories: React.FC<PropsType> = ({ isLoading, type }) => {
       {!!app.currentLocale &&
         getActiveStoriesFlattenedArr(stories)
           // @ts-ignore
-          .filter((story) => story.storyData[app.currentLocale].status === filter)
-          .sort((storyA, storyB) => (storyA.position < storyB.position ? -1 : 1))
+          .filter((story) => {
+            if (filter === 'all') {
+              return true;
+            }
+
+            if (filter === 'haveUnpublishedChanges') {
+              return story.isHasUnpublishedChanges;
+            }
+
+            if (app.currentLocale) {
+              return story.storyData[app.currentLocale].status === filter;
+            }
+
+            return false;
+          })
+          .sort((storyA, storyB) => {
+            const statusA = storyA.storyData[currentLocale].status;
+            const statusB = storyB.storyData[currentLocale].status;
+            const positionA = storyA.position;
+            const positionB = storyB.position;
+
+            if (statusA === StoryStatus.ACTIVE && statusB !== StoryStatus.ACTIVE) {
+              return -1;
+            }
+            if (statusA !== StoryStatus.ACTIVE && statusB === StoryStatus.ACTIVE) {
+              return 1;
+            }
+            if (positionA < positionB) {
+              return -1;
+            }
+            if (positionA > positionB) {
+              return 1;
+            }
+            return 0;
+          })
           .map((story) => {
             const interactiveWidgetIds = getInteractiveWidgetIds(story.widgets);
             return (
@@ -291,6 +315,7 @@ export const DashboardStories: React.FC<PropsType> = ({ isLoading, type }) => {
                       story={story}
                     />
                   </ErrorBoundary>
+
                   <div className={b('overlay')}>
                     {!isInteractiveWidgetsAvailable &&
                       interactiveWidgetIds.length > 0 &&
@@ -319,27 +344,28 @@ export const DashboardStories: React.FC<PropsType> = ({ isLoading, type }) => {
                             {t('dashboard.stories.openInEditor')}
                           </Link>
 
-                          {(filter === StoryStatus.DRAFT || filter === StoryStatus.INACTIVE) && (
-                            <button
-                              className={b('btn')}
-                              onClick={() =>
-                                onActionClickCollaborator(
-                                  AppCollaborationFeatures.PUBLISH_STORIES,
-                                  () => {
-                                    onActionClick(
-                                      AppFeatures.PUBLISH_STORIES,
-                                      handlePublish(story.layerData.layersGroupId, story)
-                                    );
-                                  }
-                                )
-                              }
-                            >
-                              <Icon className={b('btn-icon').toString()} name="publish" />
-                              {t('dashboard.stories.publish')}
-                            </button>
-                          )}
+                          {story.storyData[currentLocale].status === StoryStatus.DRAFT &&
+                            story.background.type !== BackgroundColorType.TRANSPARENT && (
+                              <button
+                                className={b('btn')}
+                                onClick={() =>
+                                  onActionClickCollaborator(
+                                    AppCollaborationFeatures.PUBLISH_STORIES,
+                                    () => {
+                                      onActionClick(
+                                        AppFeatures.PUBLISH_STORIES,
+                                        handlePublish(story.layerData.layersGroupId, story)
+                                      );
+                                    }
+                                  )
+                                }
+                              >
+                                <Icon className={b('btn-icon').toString()} name="publish" />
+                                {t('dashboard.stories.publish')}
+                              </button>
+                            )}
 
-                          {(filter === StoryStatus.ACTIVE || filter === StoryStatus.INACTIVE) && (
+                          {story.storyData[currentLocale].status === StoryStatus.ACTIVE && (
                             <button
                               className={b('btn')}
                               onClick={() =>
@@ -434,6 +460,17 @@ export const DashboardStories: React.FC<PropsType> = ({ isLoading, type }) => {
                       </>
                     )}
                   </div>
+
+                  <div className={b('storyHead')}>
+                    <div className={b('storyStatus')}>
+                      {getStoryStatusLabel(story.storyData[currentLocale].status)}
+                    </div>
+                    {story.isHasUnpublishedChanges && (
+                      <div className={b('storyChangesLabel')}>
+                        {t('dashboard.stories.youHaveUnpublishedChanges')}
+                      </div>
+                    )}
+                  </div>
                 </div>
 
                 <div className={b('storyParams')}>
@@ -469,7 +506,7 @@ export const DashboardStories: React.FC<PropsType> = ({ isLoading, type }) => {
           handleSaveSchedule={handleSaveSchedule}
           isOpen
           layersGroupId={storyToSchedule.layerData.layersGroupId}
-          startTime={storyToSchedule.storyData[currentLocale].start_time}
+          startTime={storyToSchedule.storyData[currentLocale].start_time ?? ''}
           onClose={() => setStoryToSchedule(null)}
         />
       )}

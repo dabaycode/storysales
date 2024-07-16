@@ -1,5 +1,5 @@
 import React, { useCallback } from 'react';
-import { useAppDispatch } from '@store';
+import { RootState, useAppDispatch } from '@store';
 import {
   GroupsType,
   StoriesGroup,
@@ -7,9 +7,13 @@ import {
   StoryLayer,
   fetchCreateStory,
   fetchUpdateGroup,
-  fetchUpdateOnboarding
+  fetchUpdateOnboarding,
+  fetchUpdateStory
 } from '@features';
 import { nanoid } from 'nanoid';
+import { useParams } from 'react-router-dom';
+import { useCurrentStoriesType } from '@features/stories/hooks';
+import { useSelector } from 'react-redux';
 import { asyncForEach } from '@utils';
 
 interface UseCreateStoriesFromTemplateProps {
@@ -30,10 +34,33 @@ export const useCreateStoriesFromTemplate = ({
 }: UseCreateStoriesFromTemplateProps) => {
   const dispatch = useAppDispatch();
 
+  const { type } = useParams<{
+    type: GroupsType;
+  }>();
+
+  const storiesType = useCurrentStoriesType(type);
+  const currentStories = useSelector((store: RootState) => store[storiesType].stories);
+
+  const selectedLayersGroupId =
+    useSelector((store: RootState) => store[storiesType].editor.selectedLayersGroupId) ?? '';
+
+  const getSelectedStory = useCallback(
+    (storyId: string) => currentStories[selectedLayersGroupId].layers[storyId],
+    [currentStories, selectedLayersGroupId]
+  );
+
   const create = useCallback(
-    async (stories: StoryLayer[]) => {
+    async (stories: StoryLayer[], selectedStoryId) => {
       if (!currentAppId || !currentGroup) {
         return;
+      }
+
+      let selectedStory: Story | null = null;
+
+      const lastStoryPosition = currentGroup.settings?.lastStoryPosition || 0;
+
+      if (selectedStoryId) {
+        selectedStory = getSelectedStory(selectedStoryId);
       }
 
       onBeforeCreating && onBeforeCreating();
@@ -41,7 +68,6 @@ export const useCreateStoriesFromTemplate = ({
       let scoreResultLayersGroupId = templateSettings?.scoreResultLayersGroupId;
 
       const newStories = [...stories];
-      const lastStoryPosition = currentGroup.settings?.lastStoryPosition || 0;
 
       const newLayers = newStories.map((story) => {
         const newLayersGroupId = nanoid();
@@ -56,11 +82,11 @@ export const useCreateStoriesFromTemplate = ({
             const layerData = { ...layer.layerData };
 
             if (layerData.layersGroupId === scoreResultLayersGroupId) {
-              scoreResultLayersGroupId = newLayersGroupId;
+              scoreResultLayersGroupId = selectedStory?.layerData.layersGroupId ?? newLayersGroupId;
             }
 
             layer.position = lastStoryPosition + layer.position;
-            layerData.layersGroupId = newLayersGroupId;
+            layerData.layersGroupId = selectedStory?.layerData.layersGroupId ?? newLayersGroupId;
             layer.layerData = layerData;
             layer.widgets.forEach((widget) => {
               const newWidget = { ...widget };
@@ -74,21 +100,42 @@ export const useCreateStoriesFromTemplate = ({
         return storyLayes;
       });
 
-      const currentStories = newLayers.map((layer) => Object.values(layer)).flat();
+      const newCurrentStories = newLayers.map((layer) => Object.values(layer)).flat();
 
-      await asyncForEach(currentStories, async (story: Story) => {
-        dispatch(
-          fetchCreateStory({
-            appId: currentAppId,
-            groupId: currentGroup.id,
-            story
-          })
-        );
+      let index = 0;
+
+      await asyncForEach(newCurrentStories, async (story: Story) => {
+        if (selectedStory && index === 0) {
+          dispatch(
+            fetchUpdateStory({
+              appId: currentAppId,
+              groupId: currentGroup.id,
+              story: {
+                ...story,
+                id: selectedStory.id,
+                position: selectedStory.position,
+                layerData: selectedStory.layerData
+              }
+            })
+          );
+        } else {
+          dispatch(
+            fetchCreateStory({
+              appId: currentAppId,
+              groupId: currentGroup.id,
+              story
+            })
+          );
+        }
+
+        index += 1;
       });
 
       if (
         scoreResultLayersGroupId &&
-        currentStories.some((story) => story.layerData.layersGroupId === scoreResultLayersGroupId)
+        newCurrentStories.some(
+          (story) => story.layerData.layersGroupId === scoreResultLayersGroupId
+        )
       ) {
         const params = {
           appId: currentAppId,
@@ -113,8 +160,17 @@ export const useCreateStoriesFromTemplate = ({
 
       onAfterCreating && onAfterCreating();
     },
-    [currentAppId, currentGroup, onBeforeCreating, templateSettings, onAfterCreating, dispatch]
+    [
+      currentAppId,
+      currentGroup,
+      onBeforeCreating,
+      templateSettings,
+      onAfterCreating,
+      dispatch,
+      selectedLayersGroupId,
+      currentStories
+    ]
   );
 
-  return (stories: StoryLayer[]) => create(stories);
+  return (stories: StoryLayer[], selectedStoryId?: string) => create(stories, selectedStoryId);
 };

@@ -56,6 +56,7 @@ import { COLOR_DEFAULT } from '@modules/EditorModule/widgets/_components/ColorPi
 import block from 'bem-cn';
 import { BackgroundColorType, BackgroundType, MediaType } from '@storysdk/react';
 import { AppFeatures } from '@features/user/consts';
+import { DateTime } from 'luxon';
 import { Icon, SwitchGroup } from '@components';
 import { getActiveStoriesFlattenedArr, getInitStoryParams } from '@utils';
 import { SettingsSelect } from '../../editorSettings/components/SettingsSelect/SettingsSelect';
@@ -99,7 +100,9 @@ export const StoryDesignTools: React.FC = () => {
   const app = useSelector((store: RootState) => store.appManager);
   const isActive = app.currentLocale && !selectedStory?.storyData[app.currentLocale].is_hidden;
   const isPublished =
-    app.currentLocale && selectedStory?.storyData[app.currentLocale].status === StoryStatus.ACTIVE;
+    app.currentLocale &&
+    selectedStory?.storyData[app.currentLocale].status === StoryStatus.ACTIVE &&
+    !selectedStory?.isHasUnpublishedChanges;
 
   const currentGroup = useGetCurrentGroup(type, templateId ?? groupId, !!templateId);
   const currentSizePreset = useMemo(
@@ -172,7 +175,7 @@ export const StoryDesignTools: React.FC = () => {
       }
     } else {
       storyEditorDispatch?.({
-        type: StoryEditorAction.UPDATE_STORY,
+        type: StoryEditorAction.UPDATE_STORY_BACKGROUND,
         payload: {
           background: {
             ...background,
@@ -186,7 +189,7 @@ export const StoryDesignTools: React.FC = () => {
   const handleChangeBackgroundFilled = (isFilled: boolean) => {
     storyEditorState?.story &&
       storyEditorDispatch?.({
-        type: StoryEditorAction.UPDATE_STORY,
+        type: StoryEditorAction.UPDATE_STORY_BACKGROUND,
         payload: {
           background: {
             ...storyEditorState.story.background,
@@ -579,6 +582,19 @@ export const StoryDesignTools: React.FC = () => {
           )}
       </SettingsBox.Group>
       <SettingsBox.Group>
+        {selectedStory?.isHasUnpublishedChanges && (
+          <div className={b('publishTextContainer')}>
+            <p className={b('publishText')}>{t('editor.unpublishChangesText')}</p>
+            {app.currentLocale && selectedStory.storyData[app.currentLocale].history?.published_at && (
+              <p className={b('publishText', { grey: true })}>
+                {t('editor.lastPublishing')}{' '}
+                {DateTime.fromISO(
+                  selectedStory.storyData[app.currentLocale].history.published_at ?? ''
+                ).toLocaleString(DateTime.DATETIME_MED)}
+              </p>
+            )}
+          </div>
+        )}
         <SettingsBox.Field>
           {isPublished ? (
             <SettingsButton
@@ -601,6 +617,7 @@ export const StoryDesignTools: React.FC = () => {
             </SettingsButton>
           ) : (
             <SettingsDropdownButton
+              disabled={selectedStory?.background.type === BackgroundColorType.TRANSPARENT}
               icon={<Icon name="publish" />}
               options={[
                 {

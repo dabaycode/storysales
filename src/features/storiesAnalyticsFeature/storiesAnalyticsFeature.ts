@@ -14,7 +14,8 @@ const convertFromRaw = (raw: any, locale: string): Story => ({
   background: raw.story_data[locale].background || { type: 'color', value: '#ffffff' },
   type: 'exist',
   position: raw.position,
-  layerData: raw.layer_data
+  layerData: raw.layer_data,
+  storyData: raw.story_data
 });
 
 const initialState: AnalitycsStoriesGroupState = {

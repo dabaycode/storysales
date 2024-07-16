@@ -3,7 +3,7 @@ import { GroupsType, storiesSlice, StoryStatus } from '@features';
 import { useSelector } from 'react-redux';
 import { RootState, useAppDispatch } from '@store';
 import { useTranslation } from 'react-i18next';
-import { FilterControlGroup } from '@components';
+import { FilterControlGroup, IconWarning } from '@components';
 import { getActiveStoriesFlattenedArr } from '@utils';
 
 type StoriesFilterProps = {
@@ -19,47 +19,51 @@ export const StoriesFilter: React.FC<StoriesFilterProps> = ({ className, type })
 
   const { t } = useTranslation();
 
-  const [isCalculating, setIsCalculating] = useState(true);
-
   const [counts, setCounts] = useState({
+    all: 0,
     draft: 0,
     active: 0,
-    archive: 0
+    archive: 0,
+    haveUnpublishedChanges: 0
   });
 
   useEffect(() => {
     const currentCount = {
+      all: 0,
       draft: 0,
       active: 0,
-      archive: 0
+      archive: 0,
+      haveUnpublishedChanges: 0
     };
 
     if (app.currentLocale && stories.status === 'loaded') {
       const storiesArray = getActiveStoriesFlattenedArr(stories.stories);
 
       storiesArray.forEach((story) => {
+        if (story.isHasUnpublishedChanges) {
+          currentCount.haveUnpublishedChanges += 1;
+        }
+
         if (app.currentLocale && story.storyData[app.currentLocale]) {
           const currentStatus = story.storyData[app.currentLocale].status;
           // @ts-ignore
           currentCount[currentStatus] += 1;
         }
       });
-      setCounts(currentCount);
-      setIsCalculating(false);
+      setCounts({ ...currentCount, all: storiesArray.length });
     }
   }, [app.currentLocale, stories.status, stories.stories]);
 
-  useEffect(() => {
-    if (!isCalculating && counts.active) {
-      dispatch(storiesSlice.actions.setFilter(StoryStatus.ACTIVE));
-    }
-  }, [isCalculating]);
-
-  const handleSetStatus = (status: StoryStatus) => {
+  const handleSetStatus = (status: string) => {
     dispatch(storiesSlice.actions.setFilter(status));
   };
 
   const tabs = [
+    {
+      id: 'all',
+      title: t('dashboard.stories.all'),
+      count: counts.all
+    },
     {
       id: StoryStatus.DRAFT,
       title: t('dashboard.stories.draft'),
@@ -69,10 +73,15 @@ export const StoriesFilter: React.FC<StoriesFilterProps> = ({ className, type })
       id: StoryStatus.ACTIVE,
       title: t('dashboard.stories.published'),
       count: counts.active
+    },
+    {
+      id: 'haveUnpublishedChanges',
+      icon: <IconWarning />,
+      count: counts.haveUnpublishedChanges
     }
   ].filter((item) => {
-    if (type === GroupsType.ONBOARDING) {
-      return item.id !== StoryStatus.INACTIVE;
+    if (!counts.haveUnpublishedChanges && item.id === 'haveUnpublishedChanges') {
+      return false;
     }
 
     return true;

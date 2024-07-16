@@ -1,8 +1,9 @@
 import { useEffect } from 'react';
 import { useStoryEditor } from '@modules';
-import { useAppDispatch } from '@store';
+import { RootState, useAppDispatch } from '@store';
 import { GroupsType } from '@features/groups';
 import _ from 'lodash';
+import { useSelector } from 'react-redux';
 import { useDebounce } from '@hooks';
 import { Story } from '../types';
 import { WidgetsToImage } from '../consts';
@@ -23,16 +24,25 @@ export const useAddStoryChangesToSave = ({
   const dispatch = useAppDispatch();
 
   const storyEditorState = useStoryEditor();
-
   const storyStateChanged = useDebounce(storyEditorState?.story, 100);
   const currentStoriesSlice = useCurrentStoriesSlice(type);
+  const currentLocale = useSelector((store: RootState) => store.appManager.currentLocale);
 
   useEffect(() => {
     if (!storyStateChanged || storyStateChanged.id !== storyPreview?.id) {
       return;
     }
 
-    if (!storyStateChanged.saveAll) {
+    if (storyStateChanged.saveOnlyBackground) {
+      delete storyStateChanged.saveOnlyBackground;
+
+      dispatch(
+        currentStoriesSlice.actions.setBackground({
+          background: storyStateChanged.background,
+          currentLocale
+        })
+      );
+    } else if (!storyStateChanged.saveAll) {
       storyStateChanged.widgets.forEach((widget) => {
         const prevWidget = storyPreview?.widgets.find((w) => w.id === widget.id);
         const widgetHTML = document.getElementById(widget.id);
@@ -76,7 +86,9 @@ export const useAddStoryChangesToSave = ({
             currentStoriesSlice.actions.updateStoryWidget({
               widgetId: widget.id,
               widget: updatedWidget,
+              currentLocale,
               syncToLocales,
+              isHasUnpublishedChanges: storyStateChanged.isHasUnpublishedChanges,
               needToSaveImage:
                 WidgetsToImage.includes(widget.content.type) &&
                 checkWidgetChanged(prevWidget, widget, presetWidth, presetHeight) &&
@@ -99,7 +111,9 @@ export const useAddStoryChangesToSave = ({
               }
             };
           }
-          dispatch(currentStoriesSlice.actions.addStoryWidget({ widget: addedWidget }));
+          dispatch(
+            currentStoriesSlice.actions.addStoryWidget({ widget: addedWidget, currentLocale })
+          );
         }
       });
     } else if (storyStateChanged.saveAll) {

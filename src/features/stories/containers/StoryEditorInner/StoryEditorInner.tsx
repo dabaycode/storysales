@@ -98,13 +98,14 @@ const StoryEditorInner: React.FC<StoryEditorProps> = ({
     onLayerMoving(isMoving);
   };
 
-  const handleWidgetChange = (payload: WidgetObjectType) => {
+  const handleWidgetChange = (payload: WidgetObjectType, isFirst?: boolean) => {
     storyEditorDispatch?.({
       type: StoryEditorAction.UPDATE_STORY_WIDGET,
       payload: {
         widget: payload,
         storyWidth: presetWidth,
-        storyHeight: presetHeight
+        storyHeight: presetHeight,
+        ignoreForPublish: isFirst
       }
     });
   };
@@ -384,7 +385,8 @@ const StoryEditorInner: React.FC<StoryEditorProps> = ({
         id: widgetId,
         position: payload,
         storyWidth: presetWidth,
-        storyHeight: presetHeight
+        storyHeight: presetHeight,
+        ignoreForPublish: isStopDesignSyncToggle
       }
     });
   };

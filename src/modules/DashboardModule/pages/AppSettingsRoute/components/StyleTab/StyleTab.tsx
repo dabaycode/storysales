@@ -5,14 +5,13 @@ import { useTranslation } from 'react-i18next';
 import { fetchUpdateApp } from '@features';
 import { AppGroupStyle } from '@features/appsManagerSlice/types/AppState';
 import { IconSaveFresh, FilterControlGroup } from '@components';
-import { FreshButton } from '@components/_fresh';
+import { FreshButton, FreshSwitchControl } from '@components/_fresh';
 import { RootState, useAppDispatch } from '../../../../../../store';
 import { GroupViewContainer, MockupViewContainer } from './_components';
 
 import './StyleTab.scss';
 
 type groupViewType = AppGroupStyle | string;
-type platformType = 'ios' | 'android' | 'react' | 'web';
 
 interface FormProps {
   ios: groupViewType;
@@ -31,6 +30,8 @@ const groupViewData = [
   AppGroupStyle.RECTANGLE
 ];
 
+type PlatformType = keyof FormProps;
+
 export const StyleTab: React.FC = () => {
   const initialFormData = {
     ios: AppGroupStyle.CIRCLE,
@@ -42,6 +43,12 @@ export const StyleTab: React.FC = () => {
   const appState = useSelector((state: RootState) => state);
   const app = appState.appManager;
 
+  const [isApplyForAll, setIsApplyForAll] = useState<boolean>(true);
+  const [formData, setFormData] = useState<FormProps>(initialFormData);
+  const [isShowMockup, setIsShowMockup] = useState<boolean>(false);
+
+  const [subTab, setSubTab] = useState<PlatformType>('web');
+
   const dispatch = useAppDispatch();
 
   const { t } = useTranslation();
@@ -50,12 +57,24 @@ export const StyleTab: React.FC = () => {
     e.preventDefault();
 
     if (app.current) {
+      const newGroupView = {
+        ...formData
+      };
+
+      if (isApplyForAll) {
+        const currentValue = formData[subTab];
+
+        Object.keys(newGroupView).forEach((key) => {
+          newGroupView[key as PlatformType] = currentValue;
+        });
+      }
+
       dispatch(
         fetchUpdateApp({
           id: app.current.id,
           settings: {
             ...app.current.settings,
-            groupView: formData,
+            groupView: newGroupView,
             isShowMockup
           }
         })
@@ -66,10 +85,6 @@ export const StyleTab: React.FC = () => {
   const handleChange = ({ fieldName, value }: any) => {
     setFormData((prevState) => ({ ...prevState, [fieldName]: value }));
   };
-
-  const [formData, setFormData] = useState<FormProps>(initialFormData);
-  const [isShowMockup, setIsShowMockup] = useState<boolean>(false);
-  const [subTab, setSubTab] = useState<platformType | string>('ios');
 
   useEffect(() => {
     if (app.current) {
@@ -95,40 +110,56 @@ export const StyleTab: React.FC = () => {
       <FilterControlGroup
         className={b('subtabs')}
         current={subTab}
-        items={[
-          {
-            id: 'ios',
-            title: 'iOS'
-          },
-          {
-            id: 'android',
-            title: 'Android'
-          },
-          // {
-          //   id: 'react',
-          //   title: 'React Native SDK'
-          // },
-          {
-            id: 'web',
-            title: 'Web'
-          }
-        ]}
-        onChange={setSubTab}
+        items={
+          [
+            {
+              id: 'web',
+              title: 'Web SDK'
+            },
+            {
+              id: 'ios',
+              title: 'iOS SDK'
+            },
+            {
+              id: 'android',
+              title: 'Android SDK'
+            }
+          ] as {
+            id: PlatformType;
+            title: string;
+          }[]
+        }
+        onChange={(id: PlatformType) => setSubTab(id)}
       />
 
-      <div className={s('filedSet')}>
-        <div className={s('fieldGroup')}>
-          <div className={b('groupViewContainer')}>
-            {groupViewData.map((item: string) => (
-              <GroupViewContainer
-                handleSelect={() => handleChange({ fieldName: subTab, value: item })}
-                // @ts-ignore
-                isActive={formData[subTab] === item}
-                type={item}
-              />
-            ))}
+      <div className={s('fieldGroup')}>
+        <div className={b('groupViewContainer')}>
+          {groupViewData.map((item: string) => (
+            <GroupViewContainer
+              handleSelect={() => handleChange({ fieldName: subTab, value: item })}
+              // @ts-ignore
+              isActive={formData[subTab] === item}
+              type={item}
+            />
+          ))}
+        </div>
+        <div className={s('formColumn')}>
+          <div className={s('filedSet')}>
+            <div className={s('fieldGroup')}>
+              <div className={b('fieldFlex')}>
+                <p className={s('fieldLabel', { noMargin: true })}>
+                  {t('dashboard.groups.applyForAllSdk')}
+                </p>
+
+                <FreshSwitchControl
+                  className={b('switch')}
+                  isChecked={isApplyForAll}
+                  onToggle={() => setIsApplyForAll(!isApplyForAll)}
+                />
+              </div>
+              <p className={b('note')}>{t('dashboard.apps.styles.desc')}</p>
+            </div>
           </div>
-          <p className={b('note')}>{t('dashboard.apps.styles.desc')}</p>
         </div>
       </div>
 

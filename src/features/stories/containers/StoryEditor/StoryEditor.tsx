@@ -7,18 +7,27 @@ import {
   StoryRenderingFallback
 } from '@features/stories/components';
 import {
+  BackgroundBlob,
   CARD_WIDTH_INIT,
+  fetchUpdateStoryBackground,
+  fetchUpdateTemplateStoryBackground,
   getInteractiveWidgetIds,
   getReducedValue,
   GroupsType,
   informSlice,
+  KB_IN_MB,
+  MAX_FILE_SIZE_KB,
+  MAX_FILE_SIZE_MB,
+  MAX_VIDEO_DURATION_SEC,
   MessageTypes,
+  onUploadProgress,
   SizePresetKeys,
   Story,
   Templates,
   useGetAccessByFeature
 } from '@features';
 import {
+  BackgroundSelector,
   SelectedWidgetMode,
   StoryEditorAction,
   useStoryEditor,
@@ -26,15 +35,23 @@ import {
 } from '@modules';
 import { RootState, useAppDispatch } from '@store';
 import _ from 'lodash';
-import { useAddStoryChangesToSave, useCurrentStoriesType } from '@features/stories/hooks';
+import {
+  useAddStoryChangesToSave,
+  useCurrentStoriesSlice,
+  useCurrentStoriesType
+} from '@features/stories/hooks';
 import { useParams } from 'react-router-dom';
 import { useSelector } from 'react-redux';
 import { AppFeatures } from '@features/user/consts';
 import { AppPlan } from '@features/user/types';
 import { useTranslation } from 'react-i18next';
-import { useGetUserSubscription } from '@hooks';
+import { BackgroundColorType, BackgroundType, MediaType } from '@storysdk/react';
+import { nanoid } from 'nanoid';
+import { FileDrop } from 'react-file-drop';
+import { useCreateMediaWidget, useGetUserSubscription } from '@hooks';
 import largeIphoneMockup from '@images/iphone-15-mockup.svg';
 import smallIphoneMockup from '@images/iphone-se-mockup.svg';
+import { IconTemplates } from '@components';
 import StoryEditorInner from '../StoryEditorInner/StoryEditorInner';
 import { StoryEditorBackground, StoryEditorSafeZones, StoryEditorSelect } from './_components';
 import { StorySizeToogle } from './_components/StorySizeToogle';
@@ -116,21 +133,25 @@ export const StoryEditor: React.FC<StoryEditorProps> = ({
   const storyEditorRef = useRef<HTMLDivElement>(null);
   const dispatch = useAppDispatch();
 
-  const { appId, groupId, type } = useParams<{
+  const { appId, groupId, templateId, type } = useParams<{
     appId?: string;
     groupId?: string;
+    templateId?: string;
     type: GroupsType;
   }>();
 
   const { t } = useTranslation();
 
   const currentStoriesType = useCurrentStoriesType(type ?? GroupsType.GROUP);
+  const currentStoriesSlice = useCurrentStoriesSlice(type);
 
   const app = useSelector((store: RootState) => store.appManager);
 
   const isPickerOpen = useSelector(
     (store: RootState) => store[currentStoriesType].editor.isPickerOpen
   );
+
+  const templates = useSelector((store: RootState) => store.templates);
 
   const isInteractiveWidgetsAvailable = useGetAccessByFeature({
     feature: AppFeatures.INTERACTIVE_WIDGETS
@@ -171,6 +192,8 @@ export const StoryEditor: React.FC<StoryEditorProps> = ({
     }
   };
 
+  const handleCreateMediaWidget = useCreateMediaWidget();
+
   const handleToogleSyncDesign = (isActive: boolean) => {
     if (
       storyEditorState?.story &&
@@ -209,6 +232,55 @@ export const StoryEditor: React.FC<StoryEditorProps> = ({
     }
   };
 
+  const handleChangeBackground = (background: BackgroundBlob | BackgroundType): void => {
+    if (!story) return;
+
+    if (background.type === 'video' || background.type === 'image') {
+      const newModalId = nanoid(6);
+
+      dispatch(
+        informSlice.actions.addMessage({
+          id: newModalId,
+          type: MessageTypes.PROGRESS,
+          // @ts-ignore
+          text: background.value.name
+        })
+      );
+
+      if (type === GroupsType.TEMPLATE && templateId) {
+        dispatch(
+          fetchUpdateTemplateStoryBackground({
+            storyId: story.id,
+            layersGroupId: story.layerData.layersGroupId,
+            background: background as BackgroundBlob,
+            onUploadProgress: onUploadProgress(dispatch),
+            modalProgressId: newModalId
+          })
+        );
+      } else {
+        dispatch(
+          fetchUpdateStoryBackground({
+            storyId: story.id,
+            layersGroupId: story.layerData.layersGroupId,
+            background: background as BackgroundBlob,
+            onUploadProgress: onUploadProgress(dispatch),
+            modalProgressId: newModalId
+          })
+        );
+      }
+    } else {
+      storyEditorDispatch?.({
+        type: StoryEditorAction.UPDATE_STORY_BACKGROUND,
+        payload: {
+          background: {
+            ...background,
+            isFilled: story?.background.isFilled ?? false
+          }
+        }
+      });
+    }
+  };
+
   useEffect(() => {
     storyEditorDispatch?.({
       type: StoryEditorAction.SET_STORY,
@@ -230,8 +302,54 @@ export const StoryEditor: React.FC<StoryEditorProps> = ({
   const currentBackgroundBorderRadius =
     type === GroupsType.GROUP && !story?.background?.isFilled ? 0 : backgroundBorderRadius;
 
+  const handleDropFiles = (files: FileList | null) => {
+    if (!files) return;
+
+    if (files && files.length) {
+      if (files[0] && files[0].size / KB_IN_MB > MAX_FILE_SIZE_KB) {
+        dispatch(
+          informSlice.actions.addMessage({
+            type: MessageTypes.WARN,
+            text: `${t('errors.fileSize')} ${MAX_FILE_SIZE_MB}MB.`
+          })
+        );
+      } else if (files[0].type.includes('image')) {
+        handleMediaLoad(MediaType.IMAGE, files[0]);
+      } else if (files[0].type.includes('video')) {
+        const file = files[0];
+        const fileURL = URL.createObjectURL(file);
+        const video = document.createElement('video');
+        video.src = fileURL;
+        video.onloadedmetadata = () => {
+          const duration = video.duration;
+
+          if (duration > MAX_VIDEO_DURATION_SEC) {
+            dispatch(
+              informSlice.actions.addMessage({
+                type: MessageTypes.WARN,
+                text: `${t('errors.videoDuration')} ${MAX_VIDEO_DURATION_SEC} sec.`
+              })
+            );
+          } else {
+            handleMediaLoad(MediaType.VIDEO, file, { duration });
+          }
+
+          video.remove();
+        };
+      }
+    }
+  };
+
+  const handleMediaLoad = (mediaType: MediaType, file: File, metadata?: any) => {
+    if (story?.background.type === BackgroundColorType.TRANSPARENT) {
+      handleChangeBackground({ type: mediaType, value: file, metadata });
+    } else {
+      handleCreateMediaWidget(mediaType, file, metadata);
+    }
+  };
+
   return (
-    <>
+    <FileDrop onDrop={handleDropFiles}>
       <div
         className={b({
           selected: true
@@ -262,7 +380,7 @@ export const StoryEditor: React.FC<StoryEditorProps> = ({
         <StoryEditorBackground
           backgroundSize={backgroundSize}
           backgroundTop={backgroundTop}
-          borderRadius={isReadOnly ? PREVIEW_BORDER_RADIUS : currentBackgroundBorderRadius}
+          borderRadius={currentBackgroundBorderRadius}
           cardHeight={
             !isOnboarding ? cardSize.height - topBarHeight - bottomBarHeight : cardSize.height
           }
@@ -273,22 +391,73 @@ export const StoryEditor: React.FC<StoryEditorProps> = ({
           selectedStory={story}
         />
 
-        <div className={b('protector')}>
-          {(groupType === GroupsType.GROUP || groupType === GroupsType.ONBOARDING) &&
-            !isInteractiveWidgetsAvailable &&
-            interactiveWidgetIds.length > 0 &&
-            subscription.plan !== AppPlan.FREE ? (
-            <StoryLimitedWidgets
-              appId={appId}
-              borderRadius={hiddenBorderRadius}
-              groupId={groupId}
-              interactiveWidgetIds={interactiveWidgetIds}
-              isEditorMode
-              story={story}
-              type={type}
-            />
+        <div
+          className={b('protector', {
+            allowEvents: story?.background.type === BackgroundColorType.TRANSPARENT && !isHidden
+          })}
+        >
+          {story?.background.type === BackgroundColorType.TRANSPARENT && !isHidden ? (
+            <div
+              className={b('noBackground')}
+              style={{
+                transform: `translate(-50%, -50%) scale(${scale})`
+              }}
+            >
+              <p className={b('noBackgroundTitile')}>{t('dashboard.stories.chooseBackground')}</p>
+              <div className={b('noBackgroundSelect')}>
+                <BackgroundSelector
+                  availableTypes={[
+                    BackgroundColorType.COLOR,
+                    BackgroundColorType.GRADIENT,
+                    MediaType.IMAGE,
+                    MediaType.VIDEO
+                  ]}
+                  initialTab={MediaType.IMAGE}
+                  isGrey
+                  isTemplatesModeOn
+                  value={story?.background}
+                  onChange={handleChangeBackground}
+                />
+              </div>
+
+              {templates.templates?.length > 0 && (
+                <button
+                  className={b('chooseTemplateBtn')}
+                  onClick={() =>
+                    dispatch(
+                      currentStoriesSlice.actions.setOpenTab({
+                        tab: 'templates',
+                        storyId: story.id
+                      })
+                    )
+                  }
+                >
+                  <IconTemplates className={b('chooseTemplateIcon').toString()} />
+                  <span className={b('chooseTemplateText')}>
+                    {t('dashboard.stories.chooseTemplates')}
+                  </span>
+                </button>
+              )}
+            </div>
           ) : (
-            isHidden && <StoryHiddenMessage borderRadius={hiddenBorderRadius} />
+            <>
+              {(groupType === GroupsType.GROUP || groupType === GroupsType.ONBOARDING) &&
+                !isInteractiveWidgetsAvailable &&
+                interactiveWidgetIds.length > 0 &&
+                subscription.plan !== AppPlan.FREE ? (
+                <StoryLimitedWidgets
+                  appId={appId}
+                  borderRadius={hiddenBorderRadius}
+                  groupId={groupId}
+                  interactiveWidgetIds={interactiveWidgetIds}
+                  isEditorMode
+                  story={story}
+                  type={type}
+                />
+              ) : (
+                isHidden && <StoryHiddenMessage borderRadius={hiddenBorderRadius} />
+              )}
+            </>
           )}
         </div>
 
@@ -361,7 +530,8 @@ export const StoryEditor: React.FC<StoryEditorProps> = ({
         !isLayerMoving &&
         !isReadOnly &&
         !isPickerOpen &&
-        storyEditorRef.current && (
+        storyEditorRef.current &&
+        story?.background.type !== BackgroundColorType.TRANSPARENT && (
           <StoryEditorSelect
             container={storyEditorRef.current}
             scale={scale}
@@ -370,6 +540,6 @@ export const StoryEditor: React.FC<StoryEditorProps> = ({
             onChange={handleSelectChange}
           />
         )}
-    </>
+    </FileDrop>
   );
 };

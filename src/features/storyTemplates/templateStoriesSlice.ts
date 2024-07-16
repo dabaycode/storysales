@@ -12,6 +12,7 @@ import { BackgroundType } from '@modules';
 import { RootState } from '@store';
 import { nanoid } from 'nanoid';
 import { MediaType, WidgetObjectType, WidgetsTypes } from '@storysdk/react';
+import { DateTime } from 'luxon';
 import { asyncForEach, getStoriesByLayers, getStoriesFlattenedArr } from '@utils';
 import i18n from '../../i18n/i18n';
 import { WidgetsToImage } from '../stories/consts';
@@ -42,6 +43,7 @@ const initialState: TemplateStoriesState = {
     selectedLayersGroupId: null,
     selectedWidgetIds: [],
     group: null,
+    isPickerStoryOpen: false,
     changedObjects: [],
     isPickerOpen: false,
     keepRatio: false,
@@ -69,6 +71,7 @@ export const templateStoriesSlice = createSlice({
         selectedLayersGroupId: stories.length ? stories[0].layerData.layersGroupId : null,
         selectedWidgetIds: [],
         group: null,
+        isPickerStoryOpen: false,
         changedObjects: [],
         isPickerOpen: false,
         keepRatio: false,
@@ -126,6 +129,9 @@ export const templateStoriesSlice = createSlice({
     },
     setSelectedGroupSettings(state, action: PayloadAction<any>) {
       state.selectedGroupSettings = action.payload;
+    },
+    setIsPickerStoryOpen(state, action: PayloadAction<boolean>) {
+      state.editor.isPickerStoryOpen = action.payload;
     },
     addSelectedStory(
       state,
@@ -476,9 +482,31 @@ export const templateStoriesSlice = createSlice({
         layersGroupId: string;
       }>
     ) {
-      state.stories[action.payload.layersGroupId].layers[action.payload.id].storyData[
+      if (
+        state.stories[action.payload.layersGroupId].layers[action.payload.id].storyData?.[
         action.payload.currentLocale
-      ].status = action.payload.status;
+        ]
+      ) {
+        state.stories[action.payload.layersGroupId].layers[action.payload.id].storyData[
+          action.payload.currentLocale
+        ].status = action.payload.status;
+
+        if (action.payload.status === StoryStatus.ACTIVE) {
+          state.stories[action.payload.layersGroupId].layers[
+            action.payload.id
+          ].isHasUnpublishedChanges = false;
+
+          state.stories[action.payload.layersGroupId].layers[action.payload.id].storyData[
+            action.payload.currentLocale
+          ].history = {
+            ...state.stories[action.payload.layersGroupId].layers[action.payload.id].storyData[
+              action.payload.currentLocale
+            ].history,
+            story_data: null,
+            published_at: DateTime.now().toISO()
+          };
+        }
+      }
     },
     setScheduleTime(
       state,
@@ -502,28 +530,36 @@ export const templateStoriesSlice = createSlice({
     setBackground(
       state,
       action: PayloadAction<{
-        id: string;
-        layersGroupId: string;
+        storyId?: string;
+        layersGroupId?: string;
         background: BackgroundType;
-        currentLocale: string;
+        currentLocale: string | null;
       }>
     ) {
-      state.stories[action.payload.layersGroupId].layers[action.payload.id].background =
-        action.payload.background;
+      const selectedLayersGroupId =
+        action.payload.layersGroupId ?? state.editor.selectedLayersGroupId;
 
-      state.stories[action.payload.layersGroupId].layers[action.payload.id].storyData[
-        action.payload.currentLocale
-      ].background = action.payload.background;
+      if (selectedLayersGroupId) {
+        const selectedStoryId =
+          action.payload.storyId ?? state.stories[selectedLayersGroupId].activeLayerId;
 
-      state.editor.changedObjects = [
-        ...state.editor.changedObjects,
-        {
-          id: nanoid(),
-          layersGroupId: action.payload.layersGroupId,
-          storyId: action.payload.id,
-          saveStatus: SaveStatus.NOT_SAVED
-        }
-      ];
+        state.stories[selectedLayersGroupId].layers[selectedStoryId].background = {
+          ...state.stories[selectedLayersGroupId].layers[selectedStoryId].background,
+          ...action.payload.background
+        };
+
+        state.stories[selectedLayersGroupId].layers[selectedStoryId].isHasUnpublishedChanges = true;
+
+        state.editor.changedObjects = [
+          ...state.editor.changedObjects,
+          {
+            id: nanoid(),
+            layersGroupId: selectedLayersGroupId,
+            storyId: selectedStoryId,
+            saveStatus: SaveStatus.NOT_SAVED
+          }
+        ];
+      }
     },
     setBackgroundFilled(
       state,
@@ -597,7 +633,11 @@ export const templateStoriesSlice = createSlice({
     },
     addStoryWidget(
       state,
-      action: PayloadAction<{ widget: WidgetObjectType; preventSave?: boolean }>
+      action: PayloadAction<{
+        currentLocale?: string | null;
+        widget: WidgetObjectType;
+        preventSave?: boolean;
+      }>
     ) {
       const selectedLayersGroupId = state.editor.selectedLayersGroupId;
       const selectedStoryId = selectedLayersGroupId
@@ -605,7 +645,8 @@ export const templateStoriesSlice = createSlice({
         : null;
 
       if (selectedLayersGroupId && selectedStoryId) {
-        state.stories[selectedLayersGroupId].layers[selectedStoryId].widgets.push(
+        state.stories[selectedLayersGroupId].layers[selectedStoryId].isHasUnpublishedChanges = true;
+        state.stories[selectedLayersGroupId].layers[selectedStoryId].widgets?.push(
           action.payload.widget
         );
 
@@ -684,6 +725,7 @@ export const templateStoriesSlice = createSlice({
         needToSaveImage?: boolean;
         storyId?: string;
         layersGroupId?: string;
+        isHasUnpublishedChanges?: boolean;
       }>
     ) {
       const selectedLayersGroupId =
@@ -697,6 +739,8 @@ export const templateStoriesSlice = createSlice({
       }
 
       if (selectedLayersGroupId && selectedStoryId) {
+        state.stories[selectedLayersGroupId].layers[selectedStoryId].isHasUnpublishedChanges =
+          action.payload.isHasUnpublishedChanges;
         state.stories[selectedLayersGroupId].layers[selectedStoryId].widgets = state.stories[
           selectedLayersGroupId
         ].layers[selectedStoryId].widgets.map((widget) => {
@@ -749,7 +793,12 @@ export const templateStoriesSlice = createSlice({
     },
     updateStoryWidgetContentParams(
       state,
-      action: PayloadAction<{ widgetId: string; params: any; needToSaveImage?: boolean }>
+      action: PayloadAction<{
+        widgetId: string;
+        params: any;
+        isHasUnpublishedChanges?: boolean;
+        needToSaveImage?: boolean;
+      }>
     ) {
       const selectedLayersGroupId = state.editor.selectedLayersGroupId;
       const selectedStoryId = selectedLayersGroupId
@@ -757,6 +806,9 @@ export const templateStoriesSlice = createSlice({
         : null;
 
       if (selectedLayersGroupId && selectedStoryId) {
+        state.stories[selectedLayersGroupId].layers[selectedStoryId].isHasUnpublishedChanges =
+          action.payload.isHasUnpublishedChanges;
+
         state.stories[selectedLayersGroupId].layers[selectedStoryId].widgets = state.stories[
           selectedLayersGroupId
         ].layers[selectedStoryId].widgets.map((widget) => {
@@ -816,6 +868,9 @@ export const templateStoriesSlice = createSlice({
     setIsPickerOpen(state, action: PayloadAction<boolean>) {
       state.editor.isPickerOpen = action.payload;
     },
+    setOpenTab(state, action: PayloadAction<StoriesState['editor']['openTab']>) {
+      state.editor.openTab = action.payload;
+    },
     setKeepRatio(state, action: PayloadAction<boolean>) {
       state.editor.keepRatio = action.payload;
     }
@@ -872,7 +927,7 @@ export const fetchUpdateTemplateStoryBackground = createAsyncThunk(
       if (storageData && storageData.data) {
         dispatch(
           templateStoriesSlice.actions.setBackground({
-            id: params.storyId,
+            storyId: params.storyId,
             layersGroupId: params.layersGroupId,
             currentLocale,
             background: {
@@ -902,8 +957,10 @@ export const fetchChangeTemplateStoriesLayerVisibility = createAsyncThunk<
 >('templateStories/fetchUpdateLayersGroupStatus', async (params, { dispatch, getState }) => {
   const { stories, appManager } = getState();
 
-  const currentLocale = appManager.currentLocale || appManager.current?.appLocalization.default;
+  const defaultLocale = appManager.current?.appLocalization.default;
+  const currentLocale = appManager.currentLocale ?? defaultLocale;
 
+  const locales = appManager.current?.appLocalization.languages.map((lang: any) => lang.shortName);
   const layers = Object.values(stories.stories[params.layersGroupId].layers);
 
   let isSuccessful = false;
@@ -923,7 +980,10 @@ export const fetchChangeTemplateStoriesLayerVisibility = createAsyncThunk<
 
     const { data } = await API.templateStories.update({
       templateId: params.templateId,
-      story: storyData
+      story: storyData,
+      currentLocale,
+      defaultLocale,
+      locales
     });
 
     if (data.data && !data.error) {
@@ -972,8 +1032,10 @@ export const fetchChangeTemplateStoryVisibility = createAsyncThunk<
 >('templateStories/fetchChangeStoryVisibility', async (params, { dispatch, getState }) => {
   const { stories, appManager } = getState();
 
-  const currentLocale = appManager.currentLocale || appManager.current?.appLocalization.default;
+  const defaultLocale = appManager.current?.appLocalization.default;
+  const currentLocale = appManager.currentLocale ?? defaultLocale;
 
+  const locales = appManager.current?.appLocalization.languages.map((lang: any) => lang.shortName);
   const story = stories.stories[params.layersGroupId].layers[params.storyId];
 
   const storyData = {
@@ -990,7 +1052,10 @@ export const fetchChangeTemplateStoryVisibility = createAsyncThunk<
 
   const { data } = await API.templateStories.update({
     templateId: params.templateId,
-    story: storyData
+    story: storyData,
+    currentLocale,
+    defaultLocale,
+    locales
   });
 
   if (data.data && !data.error) {
@@ -1105,12 +1170,15 @@ export const fetchCreateTemplateStory = createAsyncThunk(
 
     const state = getState() as RootState;
     const appLangs = state.appManager.locales ?? ['en'];
-    const currentLocale = state.appManager.currentLocale;
+
+    const defaultLocale = state.appManager.current?.appLocalization.default;
+    const currentLocale = state.appManager.currentLocale ?? defaultLocale;
 
     const { data, error } = await (
       await API.templateStories.create(
         params,
-        appLangs.map((item: any) => item.shortName)
+        appLangs.map((item: any) => item.shortName),
+        defaultLocale
       )
     ).data;
 
@@ -1272,7 +1340,10 @@ export const fetchUpdateTemplateLayersGroupSchedule = createAsyncThunk<
 >('templateStories/fetchUpdateLayersGroupSchedule', async (params, { dispatch, getState }) => {
   const { stories, appManager } = getState();
 
-  const currentLocale = appManager.currentLocale || appManager.current?.appLocalization.default;
+  const defaultLocale = appManager.current?.appLocalization.default;
+  const currentLocale = appManager.currentLocale ?? defaultLocale;
+
+  const locales = appManager.current?.appLocalization.languages.map((lang: any) => lang.shortName);
 
   const layers = Object.values(stories.stories[params.layersGroupId].layers);
 
@@ -1294,7 +1365,10 @@ export const fetchUpdateTemplateLayersGroupSchedule = createAsyncThunk<
 
     const { data } = await API.templateStories.update({
       ...params,
-      story: storyData
+      story: storyData,
+      currentLocale,
+      defaultLocale,
+      locales
     });
 
     if (data.data && !data.error) {
@@ -1379,15 +1453,6 @@ export const fetchUpdateAllGroupTemplateStoriesStatus = createAsyncThunk<
           })
         );
         break;
-
-      case StoryStatus.INACTIVE:
-        dispatch(
-          informSlice.actions.addMessage({
-            type: MessageTypes.SUCCESS,
-            text: i18n.t('notification.stories.archivedAll')
-          })
-        );
-        break;
     }
   } else {
     dispatch(
@@ -1406,9 +1471,12 @@ export const fetchUpdateTemplateLayersGroupStatus = createAsyncThunk<
 >('templateStories/fetchUpdateLayersGroupStatus', async (params, { dispatch, getState }) => {
   const { templateStories, appManager } = getState();
 
-  const currentLocale = appManager.currentLocale || appManager.current?.appLocalization.default;
+  const locales = appManager.current?.appLocalization.languages.map((lang: any) => lang.shortName);
 
   const layers = Object.values(templateStories.stories[params.layersGroupId].layers);
+
+  const defaultLocale = appManager.current?.appLocalization.default;
+  const currentLocale = appManager.currentLocale ?? defaultLocale;
 
   let isSuccessful = false;
 
@@ -1418,8 +1486,7 @@ export const fetchUpdateTemplateLayersGroupStatus = createAsyncThunk<
       storyData: {
         ...story.storyData,
         [currentLocale]: {
-          ...story.storyData[currentLocale],
-          widgets: story.widgets,
+          ...story.storyData?.[currentLocale],
           status: params.status
         }
       }
@@ -1427,7 +1494,11 @@ export const fetchUpdateTemplateLayersGroupStatus = createAsyncThunk<
 
     const { data } = await API.templateStories.update({
       ...params,
-      story: storyData
+      story: storyData,
+      currentLocale,
+      locales,
+      defaultLocale,
+      isStatusUpdate: true
     });
 
     if (data.data && !data.error) {
@@ -1462,15 +1533,6 @@ export const fetchUpdateTemplateLayersGroupStatus = createAsyncThunk<
           })
         );
         break;
-
-      case StoryStatus.INACTIVE:
-        dispatch(
-          informSlice.actions.addMessage({
-            type: MessageTypes.SUCCESS,
-            text: i18n.t('notification.stories.archived')
-          })
-        );
-        break;
     }
   } else {
     dispatch(
@@ -1489,8 +1551,10 @@ export const fetchUpdateTemplateStoryStatus = createAsyncThunk<
 >('templateStories/fetchUpdateStoryStatus', async (params, { dispatch, getState }) => {
   const { stories, appManager } = getState();
 
-  const currentLocale = appManager.currentLocale || appManager.current?.appLocalization.default;
+  const defaultLocale = appManager.current?.appLocalization.default;
+  const currentLocale = appManager.currentLocale || defaultLocale;
 
+  const locales = appManager.current?.appLocalization.languages.map((lang: any) => lang.shortName);
   const story = stories.stories[params.layersGroupId].layers[params.storyId];
 
   const storyData = {
@@ -1507,7 +1571,10 @@ export const fetchUpdateTemplateStoryStatus = createAsyncThunk<
 
   const { data } = await API.templateStories.update({
     ...params,
-    story: storyData
+    story: storyData,
+    currentLocale,
+    locales,
+    defaultLocale
   });
 
   if (data.data && !data.error) {
@@ -1535,15 +1602,6 @@ export const fetchUpdateTemplateStoryStatus = createAsyncThunk<
           informSlice.actions.addMessage({
             type: MessageTypes.SUCCESS,
             text: i18n.t('notification.stories.drafted')
-          })
-        );
-        break;
-
-      case StoryStatus.INACTIVE:
-        dispatch(
-          informSlice.actions.addMessage({
-            type: MessageTypes.SUCCESS,
-            text: i18n.t('notification.stories.archived')
           })
         );
         break;

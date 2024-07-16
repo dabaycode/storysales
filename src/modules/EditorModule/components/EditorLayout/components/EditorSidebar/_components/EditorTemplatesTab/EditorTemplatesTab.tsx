@@ -1,12 +1,13 @@
-import React, { useCallback, useState } from 'react';
+import React, { useState } from 'react';
 import block from 'bem-cn';
-import { GroupsType, Templates, useFetchTemplates } from '@features';
+import { GroupsType, Templates } from '@features';
 import { useParams } from 'react-router-dom';
 import { useSelector } from 'react-redux';
-import { RootState } from '@store';
+import { RootState, useAppDispatch } from '@store';
 import SimpleBar from 'simplebar-react';
 import { useTranslation } from 'react-i18next';
-import { useCreateStoriesFromTemplate, useIsAdmin } from '@hooks';
+import { useCurrentStoriesSlice } from '@features/stories/hooks';
+import { useCreateStoriesFromTemplate } from '@hooks';
 import { EditorTemplateItems } from '../EditorTemplateItems';
 import { EditorTemplateCard } from '../EditorTemplateCard';
 import 'simplebar-react/dist/simplebar.min.css';
@@ -15,22 +16,23 @@ import './EditorTemplatesTab.scss';
 const b = block('EditorTemplatesTab');
 
 export const EditorTemplatesTab: React.FC = () => {
-  const { appId, groupId, type, category } = useParams<{
+  const { appId, groupId, type } = useParams<{
     appId?: string;
     groupId?: string;
     type?: GroupsType;
     category?: Templates.Category;
   }>();
 
+  const dispatch = useAppDispatch();
   const [templateId, setTemplateId] = useState<string | null>(null);
+  const currentStoriesSlice = useCurrentStoriesSlice(type);
 
   const templates = useSelector((store: RootState) => store.templates);
+  const openTab = useSelector((store: RootState) => store.stories.editor.openTab);
   const currentTemplate = templates.templates.find((template) => template.id === templateId);
   const isLoading = templates.status === 'pending';
 
   const { t } = useTranslation();
-
-  const isAdmin = useIsAdmin();
 
   const currentGroup = useSelector((store: RootState) =>
     store.groups.groups.find((group) => group.id === groupId)
@@ -46,28 +48,6 @@ export const EditorTemplatesTab: React.FC = () => {
     templateSettings: currentTemplate?.settings
   });
 
-  const getCategory = useCallback(() => {
-    if (!type) {
-      return undefined;
-    }
-
-    if (type === GroupsType.TEMPLATE && category) {
-      return category;
-    }
-
-    if (type === GroupsType.ONBOARDING) {
-      return Templates.Category.ONBOARDING;
-    }
-
-    return Templates.Category.STORIES;
-  }, [category, type]);
-
-  useFetchTemplates({
-    category: getCategory(),
-    isWithStories: true,
-    isOnlyActive: !isAdmin
-  });
-
   const handleBack = () => {
     setTemplateId(null);
   };
@@ -76,11 +56,16 @@ export const EditorTemplatesTab: React.FC = () => {
     const stories = Object.values(currentTemplate?.stories ?? {});
     createFromTemplate(stories);
   };
+
   const handleChooseStory = (layersGroupId: string) => {
     const story = currentTemplate?.stories[layersGroupId];
 
     if (story) {
-      createFromTemplate([story]);
+      createFromTemplate([story], openTab?.tab === 'templates' ? openTab.storyId : undefined);
+
+      if (openTab?.tab === 'templates') {
+        dispatch(currentStoriesSlice.actions.setOpenTab(undefined));
+      }
     }
   };
 
