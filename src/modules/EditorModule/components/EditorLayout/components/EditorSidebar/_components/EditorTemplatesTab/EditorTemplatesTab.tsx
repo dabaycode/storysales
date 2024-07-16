@@ -61,7 +61,7 @@ export const EditorTemplatesTab: React.FC = () => {
     const story = currentTemplate?.stories[layersGroupId];
 
     if (story) {
-      createFromTemplate([story], openTab?.tab === 'templates' ? openTab.storyId : undefined);
+      createFromTemplate([story], openTab?.tab === 'templates');
 
       if (openTab?.tab === 'templates') {
         dispatch(currentStoriesSlice.actions.setOpenTab(undefined));
