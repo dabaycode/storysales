@@ -40,9 +40,9 @@ export const FontsContainer: React.FC = () => {
 
   useEffect(() => {
     if (appManager.current) {
-      dispatch(fetchGetFonts(appManager.current.id));
+      dispatch(fetchGetFonts());
     }
-  }, [appManager, dispatch]);
+  }, [appManager.current?.id]);
 
   useEffect(() => {
     loadFontsToPage(fonts);

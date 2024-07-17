@@ -8,14 +8,12 @@ interface State {
   fonts: GoogleFont[];
   googleFonts: GoogleFont[];
   status: string;
-  appId: string | null;
   recentFont?: string;
 }
 
 const initialState: State = {
   fonts: [],
   googleFonts: [],
-  appId: null,
   status: 'idle',
   recentFont: undefined
 };
@@ -28,13 +26,10 @@ export const fontsSlice = createSlice({
     setStatus(state, action: PayloadAction<string>) {
       state.status = action.payload;
     },
-    init(
-      state,
-      action: PayloadAction<{ appId: string; fonts: GoogleFont[]; googleFonts: GoogleFont[] }>
-    ) {
+    init(state, action: PayloadAction<{ fonts: GoogleFont[]; googleFonts: GoogleFont[] }>) {
       state.fonts = action.payload.fonts;
       state.googleFonts = action.payload.googleFonts;
-      state.appId = action.payload.appId;
+
       state.status = 'loaded';
     },
     installFont(state, action: PayloadAction<GoogleFont>) {
@@ -46,28 +41,25 @@ export const fontsSlice = createSlice({
   }
 });
 
-export const fetchGetFonts = createAsyncThunk<
-  void,
-  string,
-  {
-    state: RootState;
+export const fetchGetFonts = createAsyncThunk(
+  'fonts/fetchGetFonts',
+  async (params, { dispatch, getState }) => {
+    const state = getState() as RootState;
+    const app = state.appManager.current;
+
+    const response = await fetch(
+      `https://www.googleapis.com/webfonts/v1/webfonts?key=AIzaSyC-9VCGf0XoxtERAHI1iSi81AvzLCSRkDE`
+    );
+
+    const { items } = await response.json();
+
+    if (app?.settings?.fonts) {
+      dispatch(fontsSlice.actions.init({ fonts: app.settings.fonts, googleFonts: items }));
+    } else {
+      dispatch(fontsSlice.actions.init({ fonts: [], googleFonts: items }));
+    }
   }
->('fonts/fetchGetFonts', async (appId: string, { dispatch, getState }) => {
-  const state = getState();
-  const app = state.appManager.current;
-
-  const response = await fetch(
-    `https://www.googleapis.com/webfonts/v1/webfonts?key=AIzaSyC-9VCGf0XoxtERAHI1iSi81AvzLCSRkDE`
-  );
-
-  const { items } = await response.json();
-
-  if (app?.settings?.fonts) {
-    dispatch(fontsSlice.actions.init({ appId, fonts: app.settings.fonts, googleFonts: items }));
-  } else {
-    dispatch(fontsSlice.actions.init({ appId, fonts: [], googleFonts: items }));
-  }
-});
+);
 
 export const fetchInstallFont = createAsyncThunk<
   void,
@@ -78,14 +70,9 @@ export const fetchInstallFont = createAsyncThunk<
 >('fonts/fetchInstallFont', async (font, { dispatch, getState }) => {
   const state = getState();
   dispatch(fontsSlice.actions.installFont(font));
+  const app = state.appManager.current;
 
-  if (state.fonts.appId) {
-    const app = state.appManager.current;
-
-    if (!app) {
-      return;
-    }
-
+  if (app) {
     const { data } = await API.apps.update({
       ...app,
       settings: {
