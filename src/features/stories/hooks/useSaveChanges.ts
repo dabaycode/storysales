@@ -9,16 +9,12 @@ import { useCurrentStoriesSlice } from './useCurrentStoriesSlice';
 export const useSaveChanges = ({
   changedObjects,
   stories,
-  storyWidth,
-  storyHeight,
   appId,
   groupId,
   templateId
 }: {
   changedObjects: ChangedObjectsType[];
   stories: StoryLayers;
-  storyWidth: number;
-  storyHeight: number;
   appId?: string;
   groupId?: string;
   templateId?: string;

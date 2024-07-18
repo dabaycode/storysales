@@ -5,6 +5,7 @@ import { RootState, useAppDispatch } from '@store';
 import { useSelector } from 'react-redux';
 import { WidgetObjectTypeExtended, fetchUpdateApp } from '@features';
 import { WidgetObjectType, WidgetsTypes } from '@storysdk/react';
+import _ from 'lodash';
 import { useCurrentWidgetPosititon, useDebounce, useWidgetElementsSize } from '@hooks';
 import { WidgetElementsSizes, renderWidgetControl } from '../../utils';
 import { WidgetLines } from './_components/WidgetLines';
@@ -107,6 +108,7 @@ const WidgetFactory: React.FC<WidgetFactoryProps> = memo((props) => {
         }
 
         if (
+          !isFirstSizeSetting &&
           widgetRef.current?.offsetWidth &&
           widgetRef.current?.offsetHeight &&
           (widgetRef.current?.offsetWidth !== widgetSize.width ||
@@ -151,8 +153,11 @@ const WidgetFactory: React.FC<WidgetFactoryProps> = memo((props) => {
   };
 
   useEffect(() => {
-    if (!isFirst && widgetRememberTypes.includes(widgetChanged.type)) {
-      if (app?.current) {
+    if (!isFirst && isSelected && widgetRememberTypes.includes(widgetChanged.type)) {
+      if (
+        app?.current &&
+        !_.isEqual(app.current.settings?.defaultWidgetsContent?.[widgetChanged.type], widgetChanged)
+      ) {
         dispatch(
           fetchUpdateApp({
             id: app.current.id,
@@ -218,11 +223,10 @@ const WidgetFactory: React.FC<WidgetFactoryProps> = memo((props) => {
       newPosition.realHeight = widgetSizeDebounce.height;
     }
 
-    onChangeWidget &&
-      onChangeWidget({
-        ...widget,
-        position: newPosition
-      });
+    onChangeWidget?.({
+      ...widget,
+      position: newPosition
+    });
   }, [widgetSizeDebounce]);
 
   if (widget.content.type in WidgetElementsSizes && !elementsSize) return null;
