@@ -181,8 +181,6 @@ export const EditorStories: React.FC<EditorStoriesProps> = () => {
   useSaveChanges({
     changedObjects,
     stories,
-    storyWidth: selectedSizePreset.width,
-    storyHeight: selectedSizePreset.height,
     appId,
     groupId,
     templateId
@@ -224,10 +222,12 @@ export const EditorStories: React.FC<EditorStoriesProps> = () => {
   );
 
   useEffect(() => {
-    storyEditorDispatch?.({
-      type: StoryEditorAction.SET_STORY,
-      payload: activeLayer
-    });
+    if (selectedStoryId !== storyEditorState?.story?.id) {
+      storyEditorDispatch?.({
+        type: StoryEditorAction.SET_STORY,
+        payload: activeLayer
+      });
+    }
   }, [selectedStoryId]);
 
   const currentStoriesSlice = useCurrentStoriesSlice(type);
@@ -250,7 +250,7 @@ export const EditorStories: React.FC<EditorStoriesProps> = () => {
         });
       }
     },
-    [currentStoriesSlice.actions, dispatch, selectedLayersGroupId, stories, storyEditorDispatch]
+    [selectedLayersGroupId]
   );
 
   const isShowTitle = !(

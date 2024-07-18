@@ -6,8 +6,6 @@ import _ from 'lodash';
 import { useSelector } from 'react-redux';
 import { useDebounce } from '@hooks';
 import { Story } from '../types';
-import { WidgetsToImage } from '../consts';
-import { checkWidgetChanged } from '../utils';
 import { useCurrentStoriesSlice } from '.';
 
 export const useAddStoryChangesToSave = ({
@@ -88,11 +86,7 @@ export const useAddStoryChangesToSave = ({
               widget: updatedWidget,
               currentLocale,
               syncToLocales,
-              isHasUnpublishedChanges: storyStateChanged.isHasUnpublishedChanges,
-              needToSaveImage:
-                WidgetsToImage.includes(widget.content.type) &&
-                checkWidgetChanged(prevWidget, widget, presetWidth, presetHeight) &&
-                !stopSaveImage
+              isHasUnpublishedChanges: storyStateChanged.isHasUnpublishedChanges
             })
           );
         } else if (!prevWidget) {
