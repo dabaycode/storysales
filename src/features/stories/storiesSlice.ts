@@ -1,4 +1,4 @@
-import { createAsyncThunk, createSlice, current, PayloadAction } from '@reduxjs/toolkit';
+import { createAsyncThunk, createSlice, PayloadAction } from '@reduxjs/toolkit';
 import { API } from '@services';
 import {
   StoryStatus,
@@ -644,13 +644,6 @@ export const storiesSlice = createSlice({
               }
             };
           }
-
-          // .background = {
-          //   ...state.stories[selectedLayersGroupId].layers[selectedStoryId].storyData[
-          //     action.payload.currentLocale
-          //   ].background,
-          //   ...action.payload.background
-          // };
         }
 
         state.stories[selectedLayersGroupId].layers[selectedStoryId].isHasUnpublishedChanges = true;
@@ -755,12 +748,6 @@ export const storiesSlice = createSlice({
               }
             };
           }
-
-          // state.stories[selectedLayersGroupId].layers[selectedStoryId].storyData[
-          //   action.payload.currentLocale
-          // ].widgets = state.stories[selectedLayersGroupId].layers[selectedStoryId].storyData[
-          //   action.payload.currentLocale
-          // ].widgets.concat(newWidgets);
         }
       }
     },
@@ -784,10 +771,6 @@ export const storiesSlice = createSlice({
         );
 
         if (action.payload.currentLocale) {
-          // state.stories[selectedLayersGroupId].layers[selectedStoryId].storyData[
-          //   action.payload.currentLocale
-          // ].widgets.push(action.payload.widget);
-
           const historyStoryData =
             state.stories[selectedLayersGroupId].layers[selectedStoryId].storyData[
               action.payload.currentLocale
@@ -942,21 +925,6 @@ export const storiesSlice = createSlice({
               }
             };
           }
-
-          // state.stories[selectedLayersGroupId].layers[selectedStoryId].storyData[
-          //   action.payload.currentLocale
-          // ].widgets = state.stories[selectedLayersGroupId].layers[selectedStoryId].storyData[
-          //   action.payload.currentLocale
-          // ].widgets.map((widget: WidgetObjectType) => {
-          //   if (widget.id === action.payload.widgetId) {
-          //     return {
-          //       ...widget,
-          //       ...action.payload.widget
-          //     };
-          //   }
-
-          //   return widget;
-          // });
         }
 
         state.editor.changedObjects = [
