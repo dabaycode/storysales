@@ -548,6 +548,30 @@ export const templateStoriesSlice = createSlice({
           ...action.payload.background
         };
 
+        if (action.payload.currentLocale) {
+          const historyStoryData =
+            state.stories[selectedLayersGroupId].layers[selectedStoryId].storyData[
+              action.payload.currentLocale
+            ].history.story_data;
+
+          if (historyStoryData) {
+            state.stories[selectedLayersGroupId].layers[selectedStoryId].storyData[
+              action.payload.currentLocale
+            ].history = {
+              ...state.stories[selectedLayersGroupId].layers[selectedStoryId].storyData[
+                action.payload.currentLocale
+              ].history,
+              story_data: {
+                ...historyStoryData,
+                background: {
+                  ...historyStoryData.background,
+                  ...action.payload.background
+                }
+              }
+            };
+          }
+        }
+
         state.stories[selectedLayersGroupId].layers[selectedStoryId].isHasUnpublishedChanges = true;
 
         state.editor.changedObjects = [
@@ -608,6 +632,7 @@ export const templateStoriesSlice = createSlice({
         layersGroupId: string;
         storyWidth: number;
         storyHeight: number;
+        currentLocale: string | null;
       }>
     ) {
       const selectedStoryId = action.payload.storyId;
@@ -629,6 +654,27 @@ export const templateStoriesSlice = createSlice({
         state.stories[selectedLayersGroupId].layers[selectedStoryId].widgets = state.stories[
           selectedLayersGroupId
         ].layers[selectedStoryId].widgets.concat(newWidgets);
+
+        if (action.payload.currentLocale) {
+          const historyStoryData =
+            state.stories[selectedLayersGroupId].layers[selectedStoryId].storyData[
+              action.payload.currentLocale
+            ].history.story_data;
+
+          if (historyStoryData) {
+            state.stories[selectedLayersGroupId].layers[selectedStoryId].storyData[
+              action.payload.currentLocale
+            ].history = {
+              ...state.stories[selectedLayersGroupId].layers[selectedStoryId].storyData[
+                action.payload.currentLocale
+              ].history,
+              story_data: {
+                ...historyStoryData,
+                widgets: historyStoryData.widgets.concat(newWidgets)
+              }
+            };
+          }
+        }
       }
     },
     addStoryWidget(
@@ -649,6 +695,27 @@ export const templateStoriesSlice = createSlice({
         state.stories[selectedLayersGroupId].layers[selectedStoryId].widgets?.push(
           action.payload.widget
         );
+
+        if (action.payload.currentLocale) {
+          const historyStoryData =
+            state.stories[selectedLayersGroupId].layers[selectedStoryId].storyData[
+              action.payload.currentLocale
+            ].history.story_data;
+
+          if (historyStoryData) {
+            state.stories[selectedLayersGroupId].layers[selectedStoryId].storyData[
+              action.payload.currentLocale
+            ].history = {
+              ...state.stories[selectedLayersGroupId].layers[selectedStoryId].storyData[
+                action.payload.currentLocale
+              ].history,
+              story_data: {
+                ...historyStoryData,
+                widgets: [...historyStoryData.widgets, action.payload.widget]
+              }
+            };
+          }
+        }
 
         if (!action.payload.preventSave) {
           state.editor.changedObjects = [
@@ -726,6 +793,8 @@ export const templateStoriesSlice = createSlice({
         storyId?: string;
         layersGroupId?: string;
         isHasUnpublishedChanges?: boolean;
+        syncToLocales?: boolean;
+        currentLocale: string | null;
       }>
     ) {
       const selectedLayersGroupId =
@@ -754,29 +823,21 @@ export const templateStoriesSlice = createSlice({
           return widget;
         });
 
-        for (const locale in state.stories[selectedLayersGroupId].layers[selectedStoryId]
-          .storyData) {
-          if (
-            Object.prototype.hasOwnProperty.call(
-              state.stories[selectedLayersGroupId].layers[selectedStoryId].storyData,
-              locale
-            )
-          ) {
-            state.stories[selectedLayersGroupId].layers[selectedStoryId].storyData[
-              locale
-            ].widgets = state.stories[selectedLayersGroupId].layers[selectedStoryId].storyData[
-              locale
-            ].widgets.map((widget: WidgetObjectType) => {
-              if (widget.id === action.payload.widgetId) {
-                return {
-                  ...widget,
-                  ...action.payload.widget
-                };
-              }
+        if (action.payload.currentLocale) {
+          state.stories[selectedLayersGroupId].layers[selectedStoryId].storyData[
+            action.payload.currentLocale
+          ].widgets = state.stories[selectedLayersGroupId].layers[selectedStoryId].storyData[
+            action.payload.currentLocale
+          ].widgets.map((widget: WidgetObjectType) => {
+            if (widget.id === action.payload.widgetId) {
+              return {
+                ...widget,
+                ...action.payload.widget
+              };
+            }
 
-              return widget;
-            });
-          }
+            return widget;
+          });
         }
 
         state.editor.changedObjects = [
@@ -785,6 +846,7 @@ export const templateStoriesSlice = createSlice({
             id: nanoid(),
             storyId: selectedStoryId,
             layersGroupId: selectedLayersGroupId,
+            syncToLocales: action.payload.syncToLocales,
             widgetId: action.payload.needToSaveImage ? action.payload.widgetId : undefined,
             saveStatus: SaveStatus.NOT_SAVED
           }

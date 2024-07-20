@@ -326,7 +326,8 @@ export const EditorStories: React.FC<EditorStoriesProps> = () => {
                   storyId: selectedStoryId,
                   layersGroupId: selectedLayersGroupId,
                   storyWidth: selectedSizePreset.width,
-                  storyHeight: selectedSizePreset.height
+                  storyHeight: selectedSizePreset.height,
+                  currentLocale
                 })
               );
             }
