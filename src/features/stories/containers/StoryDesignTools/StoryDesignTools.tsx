@@ -329,13 +329,15 @@ export const StoryDesignTools: React.FC = () => {
       app.current &&
       app.currentLocale
     ) {
-      if (isSyncDesignActive) {
+      const historyStoryData =
+        storyEditorState.story.storyData[app.current.appLocalization.default].history.story_data;
+
+      if (isSyncDesignActive && historyStoryData) {
         storyEditorDispatch?.({
           type: StoryEditorAction.UPDATE_STORY,
           payload: {
-            widgets: storyEditorState.story.storyData[app.current.appLocalization.default].widgets,
-            background:
-              storyEditorState.story.storyData[app.current.appLocalization.default].background,
+            widgets: historyStoryData.widgets,
+            background: historyStoryData.background,
             storyData: {
               ...storyEditorState.story.storyData,
               [app.currentLocale]: {

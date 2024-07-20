@@ -735,7 +735,7 @@ export const API = {
 
                     if (textSyncLimits) {
                       // @ts-ignore
-                      const localeWidget = story.storyData[locale].widgets.find(
+                      const localeWidget = story.storyData[locale].history.story_data.widgets.find(
                         (w: WidgetObjectType) => w.id === widget.id
                       );
 
