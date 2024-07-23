@@ -37,9 +37,10 @@ export const DashboardLayout: React.FC<DashboardLayoutProps> = (props) => {
   const plansModalType = useSelector((store: RootState) => store.products.plansModalType);
   const downgradablePlan = useSelector((store: RootState) => store.products.downgradablePlan);
   const [isShowedNotification, setIsShowedNotification] = useState(false);
-  const { t } = useTranslation();
   const dispatch = useAppDispatch();
   const [isConfirmOpen, setIsConfrimOpen] = useState(false);
+
+  const { t } = useTranslation();
 
   const editGroup = useSelector((store: RootState) => store.groups.editGroup);
 

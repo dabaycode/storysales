@@ -6,14 +6,22 @@ const CLASS_NAME = 'FreshDrop';
 
 type PropsTypes = {
   control: any;
-  handleOpen?: (isOpen: boolean) => void;
   children: any;
   isRight?: boolean;
+  isPreventClose?: boolean;
+  targetElementForClose?: string;
+  handleOpen?: (isOpen: boolean) => void;
 };
 
-export const FreshDrop = ({ control, children, isRight, handleOpen }: PropsTypes) => {
+export const FreshDrop: React.FC<PropsTypes> = ({
+  control,
+  children,
+  isRight,
+  isPreventClose,
+  targetElementForClose,
+  handleOpen
+}: PropsTypes) => {
   const [dropdownOpen, setDropdownOpen] = useState(false);
-
   const toggleDropdown = useCallback(() => setDropdownOpen(!dropdownOpen), [dropdownOpen]);
 
   useEffect(() => {
@@ -30,10 +38,22 @@ export const FreshDrop = ({ control, children, isRight, handleOpen }: PropsTypes
       <DropdownMenu
         className={`${CLASS_NAME}__dropdown`}
         right={isRight}
-        onClick={(e) => {
-          e.stopPropagation();
-          setDropdownOpen(false);
-        }}
+        onClick={
+          !isPreventClose
+            ? (e) => {
+              e.stopPropagation();
+
+              if (targetElementForClose) {
+                const targetElement = e.target as HTMLElement;
+                if (targetElement.closest(targetElementForClose)) {
+                  setDropdownOpen(false);
+                }
+              } else {
+                setDropdownOpen(false);
+              }
+            }
+            : undefined
+        }
       >
         {children}
       </DropdownMenu>

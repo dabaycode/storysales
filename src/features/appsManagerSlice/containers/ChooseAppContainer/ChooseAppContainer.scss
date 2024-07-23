@@ -67,4 +67,44 @@
       border-right: none;
     }
   }
+
+  &__selectBtn {
+    align-items: center;
+    border: none;
+    display: flex;
+    justify-content: space-between;
+    padding: 0;
+    cursor: pointer;
+    gap: 12px;
+
+    &:hover {
+      .ChooseAppContainer__selectBtnText {
+        color: map-get($fresh-theme-colors, 'pink');
+      }
+
+      .ChooseAppContainer__selectBtnArrow {
+        stroke: map-get($fresh-theme-colors, 'pink');
+      }
+    }
+  }
+
+  &__selectBtnArrow {
+    transition: 0.225s ease all;
+  }
+
+  &__selectBtnText {
+    max-width: 200px;
+    text-overflow: ellipsis;
+    overflow: hidden;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 20px;
+    color: map-get($fresh-theme-colors, 'black');
+    transition: 0.225s ease all;
+  }
+
+  &__selectModal {
+    transform: translate(-15px, 25px);
+  }
+
 }

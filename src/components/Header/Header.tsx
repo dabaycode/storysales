@@ -111,7 +111,6 @@ export const Header: React.FC<HeaderProps> = (props) => {
         <div className={b('col', { right: true })}>
           {getHeaderAction()}
           <div className={b('separator')} />
-
           <Drop
             control={
               <div className={b('authControl')}>

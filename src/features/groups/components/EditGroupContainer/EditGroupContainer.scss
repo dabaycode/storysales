@@ -13,7 +13,12 @@
     margin-top: 40px;
   }
 
+  .FreshDrop__dropdown {
+    width: 100%;
+  }
+
   &__drop {
+    width: 100%;
     display: flex;
     flex-direction: column;
     background: #FFFFFF;

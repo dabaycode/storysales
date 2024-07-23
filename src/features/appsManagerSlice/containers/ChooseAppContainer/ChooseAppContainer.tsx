@@ -1,14 +1,14 @@
 import React, { useState } from 'react';
 import block from 'bem-cn';
-import './ChooseAppContainer.scss';
 import Skeleton from 'react-loading-skeleton';
 import { useSelector } from 'react-redux';
 import { useHistory, useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { AppFeatures, CreateAppModal, useGetActionByAccess } from '@features';
-import { Select } from '@custom';
-import { IconAddPlus } from '@components';
+import { IconAddPlus, IconSelectArrowFresh, SearchSelect } from '@components';
+import { FreshDrop } from '@components/_fresh';
 import { RootState } from '../../../../store';
+import './ChooseAppContainer.scss';
 
 const b = block('ChooseAppContainer');
 
@@ -35,16 +35,14 @@ export const ChooseAppContainer: React.FC = () => {
     return `/dashboard/${appId}/${path[2]}/${path.slice(3).join('/')}`;
   };
 
-  const handleSelect = (params: { value: { id: string } }) => {
-    if (params.value.id) {
-      history.push(getNavigationPath(params.value.id));
-    }
+  const handleSelect = (value: string) => {
+    history.push(getNavigationPath(value));
   };
 
   return (
     <>
       <div className={b()}>
-        {state.status === 'pending' ? (
+        {state.status === 'pending' || !state.current ? (
           <div className={b('item')}>
             <Skeleton height={20} width={152} />
           </div>
@@ -52,20 +50,25 @@ export const ChooseAppContainer: React.FC = () => {
           <>
             {state.appsList.length !== 0 && (
               <div className={b('item')}>
-                <Select
-                  buttonClassName={b('select').toString()}
-                  fieldName="app"
-                  options={state.appsList.map((app) => ({
-                    id: app.id,
-                    label: app.title as string
-                  }))}
-                  selected={{
-                    id: state.current?.id || '',
-                    label: state.current?.title || 'unknown'
-                  }}
-                  withArrow
-                  onChange={handleSelect}
-                />
+                <FreshDrop
+                  control={
+                    <button className={b('selectBtn')}>
+                      <span className={b('selectBtnText')}>{state.current.title}</span>
+                      <IconSelectArrowFresh className={b('selectBtnArrow')} />
+                    </button>
+                  }
+                  targetElementForClose=".SearchSelect__optionsItem"
+                >
+                  <SearchSelect
+                    className={b('selectModal').toString()}
+                    options={state.appsList.map((app) => ({
+                      value: app.id,
+                      label: app.title
+                    }))}
+                    selectedValue={state.current.id}
+                    onChange={handleSelect}
+                  />
+                </FreshDrop>
               </div>
             )}
 

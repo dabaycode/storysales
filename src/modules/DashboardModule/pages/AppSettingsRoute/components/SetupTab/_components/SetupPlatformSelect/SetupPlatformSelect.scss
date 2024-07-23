@@ -25,4 +25,8 @@
       background: map-get($fresh-theme-colors, 'grey-light');
     }
   }
+
+  .FreshDrop__dropdown {
+    width: 100%;
+  }
 }
