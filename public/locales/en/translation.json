@@ -109,7 +109,8 @@
             "addGroup": "Add group", 
             "addOnboarding": "Add Onboarding",
             "manageLocalization": "Manage localization",
-            "backToProjects": "Back to projects"
+            "backToProjects": "Back to projects",
+            "search": "Search"
         },
         "start": {
             "addNewApp":"Add new app",

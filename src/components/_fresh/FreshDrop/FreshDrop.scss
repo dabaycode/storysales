@@ -1,12 +1,6 @@
 .FreshDrop {
     box-shadow: none;
 
-    .FreshInput__input {
-        cursor: pointer;
-        user-select: none;
-        pointer-events: none;
-    }
-
     &__toggle {
         width: 100%;
         outline: none;
@@ -14,10 +8,15 @@
         margin: 0;
         padding: 0 !important;
         height: auto;
+
+        .FreshInput__input {
+            cursor: pointer;
+            user-select: none;
+            pointer-events: none;
+        }
     }
 
     &__dropdown {
-        width: 100%;
         height: auto;
         background-color: transparent;
         outline: none;

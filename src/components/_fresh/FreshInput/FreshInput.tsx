@@ -6,9 +6,9 @@ import './FreshInput.scss';
 type PropsType = {
   theme?: 'dark' | 'light';
   className?: string;
-  invalid?: boolean;
   value: any;
   fieldName?: string;
+  invalid?: boolean;
   type: string;
   iconClassName?: string;
   isDisabled?: boolean;
@@ -27,8 +27,8 @@ export const FreshInput = ({
   type,
   theme = 'light',
   placeholder,
-  fieldName,
   invalid,
+  fieldName,
   isDisabled,
   iconClassName,
   leftIcon: LeftIcon,

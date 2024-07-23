@@ -17,6 +17,15 @@
     border: 1px solid map-get($fresh-theme-colors, 'grey-light');
     box-shadow: 0px 0px 4px rgba(0, 0, 0, 0.05);
 
+
+    &::-webkit-search-cancel-button {
+      position: relative;
+      -webkit-appearance: none;
+      height: 20px;
+      width: 20px;
+      background: url('../../../images/close-icon.svg') no-repeat center;
+    }
+
     &_pointer {
       cursor: pointer;
     }
