@@ -22,11 +22,6 @@ export const useFetchApps = (redirectToDashboard?: boolean) => {
             }
 
             history.push(`/dashboard/${appId}/stories`);
-          } else if (
-            app.payload &&
-            (!appsState.current || appsState.current.id !== (app.payload as string))
-          ) {
-            dispatch(fetchGetApp({ appId: app.payload as string }));
           }
         });
       });
@@ -35,5 +30,5 @@ export const useFetchApps = (redirectToDashboard?: boolean) => {
     } else if (appsState.status === 'loaded' && !appsState.current && !appsState.appsList.length) {
       dispatch(appsManagerSlice.actions.setIsFirstUsing(true));
     }
-  }, [dispatch, appsState.status, history, redirectToDashboard]);
+  }, [appsState.status, history, redirectToDashboard]);
 };

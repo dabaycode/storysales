@@ -23,7 +23,6 @@ export const ChooseAppContainer: React.FC = () => {
   const [modalIsOpen, toggleModal] = useState(
     state.status === 'loaded' && state.appsList.length === 0
   );
-  const [isSelectOpen, toggleSelect] = useState(false);
 
   const onActionClick = useGetActionByAccess();
 
@@ -37,7 +36,6 @@ export const ChooseAppContainer: React.FC = () => {
   };
 
   const handleSelect = (value: string) => {
-    toggleSelect(false);
     history.push(getNavigationPath(value));
   };
 
@@ -59,7 +57,6 @@ export const ChooseAppContainer: React.FC = () => {
                       <IconSelectArrowFresh className={b('selectBtnArrow')} />
                     </button>
                   }
-                  handleOpen={(isOpen) => toggleSelect(isOpen)}
                   targetElementForClose=".SearchSelect__optionsItem"
                 >
                   <SearchSelect
