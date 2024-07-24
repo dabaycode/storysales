@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import block from 'bem-cn';
 import { fetchGroups, GroupsLine, groupsSlice, GroupsType, LocaleSelector } from '@features';
 import { useTranslation } from 'react-i18next';
@@ -80,8 +80,10 @@ export const AppStoriesRoute: React.FC = () => {
     }
   }, [storiesGroup]);
 
-  const dashboardRiderectLink = `/dashboard/${appId}/stories/${groupsList.groups.length ? groupsList.groups[0].id : ''
-    }`;
+  const dashboardRiderectLink = useMemo(
+    () => `/dashboard/${appId}/stories/${groupsList.groups.length ? groupsList.groups[0].id : ''}`,
+    [appId, groupsList.groups]
+  );
 
   const handleGroupsLoad = (id: string) => {
     dispatch(fetchGroups({ appId: id }));

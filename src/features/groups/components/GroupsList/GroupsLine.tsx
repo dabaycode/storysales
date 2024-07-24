@@ -5,7 +5,6 @@ import { useSelector } from 'react-redux';
 import { useTranslation } from 'react-i18next';
 import {
   AppCollaborationFeatures,
-  AppGroupStyle,
   CropProps,
   GroupListItem,
   GroupsType,
@@ -29,7 +28,6 @@ interface GroupsLineProps {
   currentAppId?: string;
   redirectLink: string;
   type?: GroupsType;
-  groupView?: AppGroupStyle;
   onLoad(appId: string): void;
   onSelect(id: string): void;
 }
@@ -40,7 +38,6 @@ export const GroupsLine: React.FC<GroupsLineProps> = ({
   redirectLink,
   loadStatus,
   type = GroupsType.GROUP,
-  groupView,
   onLoad,
   onSelect
 }) => {
@@ -74,10 +71,10 @@ export const GroupsLine: React.FC<GroupsLineProps> = ({
   }, [dispatch, currentLocale, appState.appManager.current?.id, appState.appManager.status]);
 
   useEffect(() => {
-    if (!groupId && groups.length > 0 && appId === currentAppId) {
+    if (groups.length > 0 && appId === currentAppId && groups[0].id !== groupId) {
       history.push(redirectLink);
     }
-  }, [appId, groupId, currentAppId, groups, appState.user.user, history, redirectLink]);
+  }, [redirectLink]);
 
   const handleOpenModal = () => setOpen(true);
   const handleCloseModal = (groupId?: string) => {

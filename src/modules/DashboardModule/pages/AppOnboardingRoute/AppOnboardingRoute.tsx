@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import block from 'bem-cn';
 import { fetchOnboardings, GroupsLine, groupsSlice, GroupsType, LocaleSelector } from '@features';
 import { useTranslation } from 'react-i18next';
@@ -50,8 +50,12 @@ export const AppOnboardingRoute: React.FC = () => {
     }
   }, [storiesGroup]);
 
-  const dashboardRiderectLink = `/dashboard/${appId}/onboarding/${groupsList.onboardings.length ? groupsList.onboardings[0].id : ''
-    }`;
+  const dashboardRiderectLink = useMemo(
+    () =>
+      `/dashboard/${appId}/onboarding/${groupsList.onboardings.length ? groupsList.onboardings[0].id : ''
+      }`,
+    [appId, groupsList.onboardings]
+  );
 
   const handleGroupsLoad = (id: string) => {
     dispatch(fetchOnboardings({ appId: id }));
