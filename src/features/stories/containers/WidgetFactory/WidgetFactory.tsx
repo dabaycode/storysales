@@ -108,7 +108,7 @@ const WidgetFactory: React.FC<WidgetFactoryProps> = memo((props) => {
         }
 
         if (
-          !isFirstSizeSetting &&
+          // !isFirstSizeSetting &&
           widgetRef.current?.offsetWidth &&
           widgetRef.current?.offsetHeight &&
           (widgetRef.current?.offsetWidth !== widgetSize.width ||
