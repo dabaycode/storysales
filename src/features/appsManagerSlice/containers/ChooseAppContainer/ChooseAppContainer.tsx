@@ -32,7 +32,13 @@ export const ChooseAppContainer: React.FC = () => {
   const getNavigationPath = (appId: string) => {
     const path = location.pathname.split('/').filter((item) => item);
 
-    return `/dashboard/${appId}/${path[2]}/${path.slice(3).join('/')}`;
+    const isTemplates = path[2] === 'templates';
+
+    if (isTemplates) {
+      return `/dashboard/${appId}/${path[2]}/${path.slice(3).join('/')}`;
+    }
+
+    return `/dashboard/${appId}/${path[2]}`;
   };
 
   const handleSelect = (value: string) => {

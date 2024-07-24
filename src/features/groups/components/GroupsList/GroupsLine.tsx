@@ -71,7 +71,7 @@ export const GroupsLine: React.FC<GroupsLineProps> = ({
   }, [dispatch, currentLocale, appState.appManager.current?.id, appState.appManager.status]);
 
   useEffect(() => {
-    if (groups.length > 0 && appId === currentAppId && groups[0].id !== groupId) {
+    if (groups.length > 0 && appId === currentAppId && !groupId) {
       history.push(redirectLink);
     }
   }, [redirectLink]);
