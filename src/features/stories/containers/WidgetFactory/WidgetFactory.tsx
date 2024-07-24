@@ -144,11 +144,10 @@ const WidgetFactory: React.FC<WidgetFactoryProps> = memo((props) => {
   };
 
   const handleChangheWidgetContent = (newContent: WidgetObjectType['content']['params']) => {
-    onChangeWidget &&
-      onChangeWidget({
-        ...widget,
-        content: { ...(widget.content as any), params: newContent }
-      });
+    onChangeWidget?.({
+      ...widget,
+      content: { ...(widget.content as any), params: newContent }
+    });
   };
 
   useEffect(() => {
@@ -193,14 +192,13 @@ const WidgetFactory: React.FC<WidgetFactoryProps> = memo((props) => {
       newPosition.realHeight = widgetSize.height;
     }
 
-    onChangeWidget &&
-      onChangeWidget(
-        {
-          ...widget,
-          position: { ...newPosition, elementsSize: elementsSizeDebounce }
-        },
-        true
-      );
+    onChangeWidget?.(
+      {
+        ...widget,
+        position: { ...newPosition, elementsSize: elementsSizeDebounce }
+      },
+      true
+    );
   }, [elementsSizeDebounce]);
 
   useEffect(() => {
@@ -222,10 +220,13 @@ const WidgetFactory: React.FC<WidgetFactoryProps> = memo((props) => {
       newPosition.realHeight = widgetSizeDebounce.height;
     }
 
-    onChangeWidget?.({
-      ...widget,
-      position: newPosition
-    });
+    onChangeWidget?.(
+      {
+        ...widget,
+        position: newPosition
+      },
+      true
+    );
   }, [widgetSizeDebounce]);
 
   if (widget.content.type in WidgetElementsSizes && !elementsSize) return null;
