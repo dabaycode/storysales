@@ -6,7 +6,7 @@ import cn from 'classnames';
 import { changeLanguage } from 'i18next';
 import { useTranslation } from 'react-i18next';
 import { API } from '@services';
-import { userSlice } from '@features';
+import { informSlice, MessageTypes, userSlice } from '@features';
 import { Auth } from '@utils';
 import {
   FreshOutput,
@@ -57,8 +57,14 @@ export const AccountSettingsTab: React.FunctionComponent = () => {
       {
         if (data && !data.error) {
           Auth.updateUser({ full_name: formData.name });
-
           dispatch(userSlice.actions.setName(formData.name));
+
+          dispatch(
+            informSlice.actions.addMessage({
+              type: MessageTypes.SUCCESS,
+              text: t('notification.user.updated')
+            })
+          );
         }
       }
     }
@@ -144,10 +150,6 @@ export const AccountSettingsTab: React.FunctionComponent = () => {
           <div className={s('filedSet', { noBorder: true })}>
             <div className={s('fieldGroup')}>
               <p className={s('fieldLabel')}>{t('form.name')}</p>
-
-              {/* <FreshOutput className={`${b('descGroup')}`} value={formData.name as string} /> */}
-
-              {/* TODO: Uncomment when user info can be changed */}
 
               <FreshInput
                 fieldName="name"

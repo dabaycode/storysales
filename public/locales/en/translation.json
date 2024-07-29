@@ -701,6 +701,9 @@
             "uploaded": "The file has been uploaded.",
             "uploadeError": "An error has occurred. The file has not been uploaded."
         },
+        "user": {
+            "updated":"Account info has been updated."
+        },
         "apps": {
             "updated": "The app has been updated.",
             "updateError": "An error has occurred. The app has not been updated.",
