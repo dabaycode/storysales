@@ -33,4 +33,19 @@
     flex-direction: column;
     gap: 8px;
   }
+
+  &__note {
+    font-size: 12px;
+    line-height: 18px;
+    color: #FFFFFF;
+  }
+
+  &__noteLink {
+    color: #FFFFFF;
+    text-decoration: underline;
+
+    &:hover {
+      color: #FFFFFF;
+    }
+  }
 }

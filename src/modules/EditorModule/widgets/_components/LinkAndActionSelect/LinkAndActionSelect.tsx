@@ -320,6 +320,17 @@ export const LinkAndActionSelect: React.FC<LinkAndActionSelectProps> = ({
             }
             onChange={(fieldName, value) => handleChangeCustom(fieldName)(value)}
           />
+          <span className={b('note')}>
+            {t('editor.customNote')}{' '}
+            <a
+              className={b('noteLink')}
+              href="https://docs.storysdk.com/"
+              rel="noreferrer"
+              target="_blank"
+            >
+              {t('dashboard.setup.documentation')}
+            </a>
+          </span>
           {/* <SettingsInputText
             icon="logo-android"
             name="android"
