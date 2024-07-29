@@ -3,7 +3,7 @@ import block from 'bem-cn';
 import { useSelector } from 'react-redux';
 import { AppSideNav } from '@modules/DashboardModule/components/AppSideNav/AppSideNav';
 import { useTranslation } from 'react-i18next';
-import { useFetchApps } from '@features';
+import { useFetchApps, useSelectApp } from '@features';
 import { Header, NavButton } from '@components';
 import { useAuth } from '@hooks';
 import { RootState } from '../../../../store';
@@ -17,6 +17,7 @@ export const AccountModuleLayout: React.FC = (props) => {
 
   useAuth();
   useFetchApps();
+  useSelectApp();
 
   const { t } = useTranslation();
 

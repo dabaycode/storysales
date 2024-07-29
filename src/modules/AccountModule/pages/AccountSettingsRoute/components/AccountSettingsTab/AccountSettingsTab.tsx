@@ -1,12 +1,20 @@
 import React, { useEffect, useState } from 'react';
 import block from 'bem-cn';
 import { useSelector } from 'react-redux';
-import { RootState } from '@store';
+import { RootState, useAppDispatch } from '@store';
 import cn from 'classnames';
 import { changeLanguage } from 'i18next';
 import { useTranslation } from 'react-i18next';
+import { API } from '@services';
+import { userSlice } from '@features';
 import { Auth } from '@utils';
-import { FreshOutput, FreshDropInput, FreshDrop, FreshButton } from '@components/_fresh';
+import {
+  FreshOutput,
+  FreshDropInput,
+  FreshDrop,
+  FreshButton,
+  FreshInput
+} from '@components/_fresh';
 import { Icon, IconSaveFresh } from '@components';
 import { ChangePasswordModal } from '../ChangePasswordModal/ChangePasswordModal';
 import './AccountSettingsTab.scss';
@@ -29,6 +37,7 @@ export const AccountSettingsTab: React.FunctionComponent = () => {
 
   const appState = useSelector((state: RootState) => state);
   const user = appState.user;
+  const dispatch = useAppDispatch();
 
   const [userLocale, setUserLocale] = useState(user.user.locale);
 
@@ -38,10 +47,21 @@ export const AccountSettingsTab: React.FunctionComponent = () => {
     setUserLocale(user.user.locale);
   }, [user.user.locale]);
 
-  const handleSubmit = (event: any) => {
+  const handleSubmit = async (event: any) => {
     event.preventDefault();
 
     changeLanguage(userLocale);
+
+    if (formData.name) {
+      const { data } = await API.user.changeName(formData.name);
+      {
+        if (data && !data.error) {
+          Auth.updateUser({ full_name: formData.name });
+
+          dispatch(userSlice.actions.setName(formData.name));
+        }
+      }
+    }
   };
 
   const handleChangePasswordClick = () => {
@@ -93,9 +113,13 @@ export const AccountSettingsTab: React.FunctionComponent = () => {
     return null;
   };
 
+  const handleChangeName = (value: string) => {
+    setFormData({ ...formData, name: value });
+  };
+
   return (
     <>
-      <form onSubmit={handleSubmit}>
+      <form className={b()} onSubmit={handleSubmit}>
         <div className={s('formHeader')}>
           <h1 className={s('formHeaderTitle')}>{t('user.accountSettings')}</h1>
 
@@ -121,19 +145,18 @@ export const AccountSettingsTab: React.FunctionComponent = () => {
             <div className={s('fieldGroup')}>
               <p className={s('fieldLabel')}>{t('form.name')}</p>
 
-              <FreshOutput className={`${b('descGroup')}`} value={formData.name as string} />
+              {/* <FreshOutput className={`${b('descGroup')}`} value={formData.name as string} /> */}
 
               {/* TODO: Uncomment when user info can be changed */}
 
-              {/* 
               <FreshInput
                 fieldName="name"
                 invalid={!formData.name}
                 placeholder="Name"
                 type="text"
                 value={formData.name as string}
-                onChange={handleChange}
-            /> */}
+                onChange={(params) => handleChangeName(params.value)}
+              />
             </div>
           </div>
 

@@ -45,6 +45,15 @@ export class Auth {
     localStorage.setItem(AUTH_STORAGE_KEY, JSON.stringify({ ...existData, ...data }) as string);
   }
 
+  static updateUser(data: object) {
+    const existData = JSON.parse(localStorage.getItem(AUTH_STORAGE_KEY) as string);
+
+    localStorage.setItem(
+      AUTH_STORAGE_KEY,
+      JSON.stringify({ ...existData, user: { ...existData.user, ...data } }) as string
+    );
+  }
+
   static setStorage(data: object) {
     localStorage.setItem(AUTH_STORAGE_KEY, JSON.stringify(data) as string);
   }

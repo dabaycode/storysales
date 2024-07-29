@@ -20,6 +20,15 @@ export const API = {
         method: 'get',
         url: '/users/whoami'
       });
+    },
+    changeName(name: string) {
+      return axios({
+        method: 'post',
+        url: '/users/update-full-name',
+        data: {
+          full_name: name
+        }
+      });
     }
   },
   apps: {
