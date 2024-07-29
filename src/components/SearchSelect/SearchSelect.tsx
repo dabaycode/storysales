@@ -8,11 +8,14 @@ import './SearchSelect.scss';
 const b = block('SearchSelect');
 
 interface SearchSelectProps {
-  selectedValue: string;
+  ref?: React.RefObject<HTMLDivElement>;
+  selectedValue?: string;
   className?: string;
+  listCount?: number;
   options: {
     value: string;
     label: string;
+    icon?: string;
   }[];
   onChange: (value: string) => void;
 }
@@ -21,6 +24,8 @@ export const SearchSelect: React.FC<SearchSelectProps> = ({
   selectedValue,
   options,
   className,
+  ref,
+  listCount,
   onChange
 }) => {
   const [searchValue, setSearchValue] = useState('');
@@ -40,7 +45,7 @@ export const SearchSelect: React.FC<SearchSelectProps> = ({
   }, [searchValue, options]);
 
   return (
-    <div className={`${b().toString()} ${className ?? ''}`}>
+    <div className={`${b().toString()} ${className ?? ''}`} ref={ref}>
       <div className={b('searchContainer')}>
         <FreshInput
           className={b('searchInput').toString()}
@@ -50,13 +55,21 @@ export const SearchSelect: React.FC<SearchSelectProps> = ({
           onChange={handleSearch}
         />
       </div>
-      <SimpleBar className={b('options')}>
+      <SimpleBar
+        className={b('options')}
+        style={{
+          minHeight: listCount ? `${listCount * 44}px` : undefined
+        }}
+      >
         {filteredOptions.map((option) => (
           <div
             className={b('optionsItem', { selected: option.value === selectedValue })}
             onClick={() => onChange(option.value)}
           >
-            {option.label}
+            {option.icon && (
+              <div className={b('icon')} dangerouslySetInnerHTML={{ __html: option.icon }} />
+            )}
+            <span>{option.label}</span>
           </div>
         ))}
       </SimpleBar>

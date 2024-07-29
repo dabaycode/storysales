@@ -10,6 +10,9 @@
 
   &__optionsItem {
     width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 16px;
     text-overflow: ellipsis;
     overflow: hidden;
     font-size: 14px;
@@ -27,6 +30,13 @@
 
     &:hover {
       background: map-get($fresh-theme-colors, 'grey-background');
+    }
+  }
+
+  &__icon {
+    &>svg {
+      width: 18px;
+      height: 12px;
     }
   }
 
