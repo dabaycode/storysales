@@ -17,6 +17,7 @@ import {
 } from '@features';
 import { useParams } from 'react-router-dom';
 import { useCurrentStoriesType } from '@features/stories/hooks';
+import { BackgroundColorType } from '@storysdk/react';
 import { useDebounce } from '@hooks';
 import { IconExtLink, IconStory, IconUrl } from '@components';
 import { getActiveStories, getInitStoryParams } from '@utils';
@@ -76,7 +77,8 @@ export const LinkAndActionSelect: React.FC<LinkAndActionSelectProps> = ({
   const currentValueDebounced = useDebounce(currentValue);
 
   const storiesToSelect = Object.values(activeStories).filter(
-    (story) => story.id !== selectedStoryId
+    (story) =>
+      story.id !== selectedStoryId && story.background.type !== BackgroundColorType.TRANSPARENT
   );
   const [selectedStory, setSelectedStory] = useState<Story | null>(
     params.storyId && params.actionType === 'story' ? activeStories[params.storyId] : null
@@ -308,17 +310,6 @@ export const LinkAndActionSelect: React.FC<LinkAndActionSelectProps> = ({
             onChange={(fieldName, value) => handleChangeCustom(fieldName)(value)}
           />
           <SettingsInputText
-            icon="logo-android"
-            name="android"
-            placeholder={t('editor.storeLinks.android')}
-            value={
-              typeof currentValue?.value === 'object' && currentValue?.value.android
-                ? currentValue?.value.android
-                : ''
-            }
-            onChange={(fieldName, value) => handleChangeCustom(fieldName)(value)}
-          />
-          <SettingsInputText
             icon="logo-chrome"
             name="web"
             placeholder={t('editor.storeLinks.web')}
@@ -329,7 +320,18 @@ export const LinkAndActionSelect: React.FC<LinkAndActionSelectProps> = ({
             }
             onChange={(fieldName, value) => handleChangeCustom(fieldName)(value)}
           />
-          <SettingsInputText
+          {/* <SettingsInputText
+            icon="logo-android"
+            name="android"
+            placeholder={t('editor.storeLinks.android')}
+            value={
+              typeof currentValue?.value === 'object' && currentValue?.value.android
+                ? currentValue?.value.android
+                : ''
+            }
+            onChange={(fieldName, value) => handleChangeCustom(fieldName)(value)}
+          /> */}
+          {/* <SettingsInputText
             icon="logo-react"
             name="reactNative"
             placeholder={t('editor.storeLinks.reactNative')}
@@ -339,7 +341,7 @@ export const LinkAndActionSelect: React.FC<LinkAndActionSelectProps> = ({
                 : ''
             }
             onChange={(fieldName, value) => handleChangeCustom(fieldName)(value)}
-          />
+          /> */}
         </div>
       )}
     </>
