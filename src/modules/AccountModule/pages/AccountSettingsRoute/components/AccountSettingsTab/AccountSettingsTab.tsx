@@ -52,7 +52,7 @@ export const AccountSettingsTab: React.FunctionComponent = () => {
 
     changeLanguage(userLocale);
 
-    if (formData.name) {
+    if (formData.name && user.user.name !== formData.name) {
       const { data } = await API.user.changeName(formData.name);
       {
         if (data && !data.error) {
