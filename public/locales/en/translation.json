@@ -605,6 +605,7 @@
         "show": "Show story",
         "openStory": "Open story",
         "customField": "Custom",
+        "customNote": "You can add any custom field. Examples in",
         "hide": "Hide story",
         "storySize": "Story size",
         "sizePreset": "Size preset",
