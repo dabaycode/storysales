@@ -1,6 +1,5 @@
 import React, { memo, useMemo } from 'react';
 import block from 'bem-cn';
-import './LocaleSelector.scss';
 import { useSelector } from 'react-redux';
 import { RootState, useAppDispatch } from '@store';
 import { useParams, Link } from 'react-router-dom';
@@ -9,16 +8,17 @@ import { useTranslation } from 'react-i18next';
 import { StoryEditorAction, useStoryEditorDispatch } from '@modules';
 import { Drop } from '@custom';
 import { Icon, IconExtLink, IconCheckDown, IconWarning } from '@components';
+import './LocaleSelector.scss';
 
 const b = block('LocaleSelector');
 
-interface Props {
+interface LocaleSelectorProps {
   theme?: 'light' | 'dark';
   isRight?: boolean;
   localesWithWarning?: string[];
 }
 
-export const LocaleSelector: React.FC<Props> = memo(
+export const LocaleSelector: React.FC<LocaleSelectorProps> = memo(
   ({ theme = 'dark', localesWithWarning, isRight }) => {
     const dispatch = useAppDispatch();
     const { appId } = useParams<{ groupId: string; appId: string }>();

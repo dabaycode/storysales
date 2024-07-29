@@ -3,7 +3,7 @@ import block from 'bem-cn';
 import { useTranslation } from 'react-i18next';
 import { useGetActionByAccess } from '@features';
 import { AppFeatures } from '@features/user/consts';
-import { IconAddPlus } from '@components';
+import { IconAddPlus, SearchSelect } from '@components';
 import { useVisible } from '@hooks';
 import { LocaleType } from '../LocaleItem/LocaleItem';
 import './LocaleAdd.scss';
@@ -11,17 +11,24 @@ import './LocaleAdd.scss';
 const b = block('LocaleAdd');
 
 interface Props {
+  appLocales: string[];
   locales: LocaleType[];
   onLocaleClick: (locale: LocaleType) => void;
 }
 
-export const LocaleAdd: React.FC<Props> = ({ locales, onLocaleClick }) => {
+export const LocaleAdd: React.FC<Props> = ({ locales, appLocales, onLocaleClick }) => {
   const { ref, isVisible, setIsVisible } = useVisible(false);
 
   const { t } = useTranslation();
 
-  const addLocale = (item: LocaleType) => {
-    onLocaleClick(item);
+  const addLocale = (shortName: string) => {
+    const locale = locales.find((locale) => locale.shortName === shortName);
+
+    if (!locale) {
+      return;
+    }
+
+    onLocaleClick(locale);
     setIsVisible(false);
   };
 
@@ -46,23 +53,18 @@ export const LocaleAdd: React.FC<Props> = ({ locales, onLocaleClick }) => {
       </button>
 
       {isVisible && (
-        <div className={b('localesList')} ref={ref}>
-          {locales.map((item) => (
-            <a
-              className={b('localesListItem')}
-              key={`locale-list-${item.shortName}`}
-              role="button"
-              tabIndex={0}
-              onClick={() => addLocale(item)}
-              onKeyDown={() => addLocale(item)}
-            >
-              <div
-                className={b('localesListItemIcon')}
-                dangerouslySetInnerHTML={{ __html: item.icon }}
-              />
-              <span className={b('localesListItemTitle')}>{item.name}</span>
-            </a>
-          ))}
+        <div ref={ref}>
+          <SearchSelect
+            className={b('selectModal').toString()}
+            options={locales
+              .filter((locale) => !appLocales.includes(locale.shortName))
+              .map((locale) => ({
+                value: locale.shortName,
+                label: locale.name,
+                icon: locale.icon
+              }))}
+            onChange={addLocale}
+          />
         </div>
       )}
     </div>

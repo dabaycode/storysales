@@ -7,7 +7,7 @@ import './LocaleItemGroup.scss';
 
 const b = block('LocaleItemGroup');
 
-interface Props {
+interface LocaleItemGroupProps {
   defaultLang: string;
   isDeleteAvailable: boolean;
   locales: LocaleType[];
@@ -17,7 +17,7 @@ interface Props {
   onMakeDefault: (localeShortName: string) => void;
 }
 
-export const LocaleItemGroup: React.FC<Props> = ({
+export const LocaleItemGroup: React.FC<LocaleItemGroupProps> = ({
   locales,
   appLocales,
   defaultLang,
@@ -37,6 +37,10 @@ export const LocaleItemGroup: React.FC<Props> = ({
       />
     ))}
 
-    <LocaleAdd locales={locales} onLocaleClick={onAddLocale} />
+    <LocaleAdd
+      appLocales={appLocales.map((locale) => locale.shortName)}
+      locales={locales}
+      onLocaleClick={onAddLocale}
+    />
   </div>
 );
