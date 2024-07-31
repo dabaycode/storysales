@@ -386,7 +386,7 @@
         },
         "onboardings": {
             "onboardings": "Onboardings",
-            "identificator": "Identificator",
+            "identificator": "Onboarding ID",
             "identificatorDesc": "Use this ID to show onboarding",
             "title": "Onboarding Settings",
             "groupName": "Onboarding Name",

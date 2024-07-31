@@ -165,15 +165,6 @@ export const OnboardingSettingsTab: React.FC = () => {
               />
             </div>
           </div>
-          <div className={b('filedSet', { flex: 'column' })}>
-            <p className={b('fieldsetLabel')}>{t('dashboard.groups.shareLink')}</p>
-
-            <FreshLinkOutput className={b('field').toString()} value={shareLink} />
-
-            <p className={b('mainDesc')}>{t('dashboard.groups.qrDesc')}</p>
-
-            <QRCode size={172} value={shareLink} />
-          </div>
 
           <div className={b('filedSet')}>
             <div className={b('fieldGroup')}>
@@ -183,6 +174,16 @@ export const OnboardingSettingsTab: React.FC = () => {
 
               <p className={b('desc')}>{t('dashboard.onboardings.identificatorDesc')}</p>
             </div>
+          </div>
+
+          <div className={b('filedSet', { flex: 'column' })}>
+            <p className={b('fieldsetLabel')}>{t('dashboard.groups.shareLink')}</p>
+
+            <FreshLinkOutput className={b('field').toString()} value={shareLink} />
+
+            <p className={b('mainDesc')}>{t('dashboard.groups.qrDesc')}</p>
+
+            <QRCode size={172} value={shareLink} />
           </div>
 
           <div className={b('filedSet', { flex: 'between' })}>
