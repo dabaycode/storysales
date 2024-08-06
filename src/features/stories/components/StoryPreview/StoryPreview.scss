@@ -36,6 +36,10 @@
     left: 50%;
     transform: translate(-50%, -50%) scale(0.65, 0.648);
     transform-origin: center;
+
+    @media (max-width: map-get($grid-breakpoints, lg)) {
+      transform: translate(-50%, -50%) scale(0.5);
+    }
   }
 
   &_templateVariant {

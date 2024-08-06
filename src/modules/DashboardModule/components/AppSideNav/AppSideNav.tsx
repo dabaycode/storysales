@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import block from 'bem-cn';
 import cn from 'classnames';
@@ -34,6 +34,8 @@ export const AppSideNav: React.FC<AppSideNavProps> = (props) => {
   const userRole = useSelector((store: RootState) => store.user.user.role);
   const tab = location.pathname.split('/')[3];
 
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+
   const { t } = useTranslation();
 
   const isAppSettingsAvailable = useGetAccessByCollaboratorRole({
@@ -45,10 +47,22 @@ export const AppSideNav: React.FC<AppSideNavProps> = (props) => {
   });
 
   return (
-    <nav className={cn(b(), className)}>
+    <nav
+      className={cn(
+        b({
+          open: isMenuOpen
+        }).toString(),
+        className
+      )}
+    >
       <Link className={b('brand')} to="/">
         <Logo className={b('logo')} color="black" />
       </Link>
+
+      <button
+        className={b('toogleBtn', { close: isMenuOpen })}
+        onClick={() => setIsMenuOpen(!isMenuOpen)}
+      />
 
       {!onlyLogo && (
         <div>
@@ -97,6 +111,7 @@ export const AppSideNav: React.FC<AppSideNavProps> = (props) => {
                   current: tab === 'stories'
                 })}
                 to={`/dashboard/${currentAppId}/stories`}
+                onClick={() => setIsMenuOpen(false)}
               >
                 <IconDashboardStories className={b('icon').toString()} />
                 {t('dashboard.sideMenu.stories')}
@@ -106,6 +121,7 @@ export const AppSideNav: React.FC<AppSideNavProps> = (props) => {
                   current: tab === 'onboarding'
                 })}
                 to={`/dashboard/${currentAppId}/onboarding`}
+                onClick={() => setIsMenuOpen(false)}
               >
                 <IconDashboardOnboarding
                   className={b('icon', {
@@ -119,6 +135,7 @@ export const AppSideNav: React.FC<AppSideNavProps> = (props) => {
                   current: tab === 'templates'
                 })}
                 to={`/dashboard/${currentAppId}/templates/stories`}
+                onClick={() => setIsMenuOpen(false)}
               >
                 <IconDashboardTemplates
                   className={b('icon', {
@@ -132,6 +149,7 @@ export const AppSideNav: React.FC<AppSideNavProps> = (props) => {
                   current: tab === 'analytics'
                 })}
                 to={`/dashboard/${currentAppId}/analytics`}
+                onClick={() => setIsMenuOpen(false)}
               >
                 <IconDashboardAnalytics className={b('icon').toString()} />
                 {t('dashboard.sideMenu.analytics')}
@@ -142,6 +160,7 @@ export const AppSideNav: React.FC<AppSideNavProps> = (props) => {
                     current: tab === 'settings'
                   })}
                   to={`/dashboard/${currentAppId}/settings`}
+                  onClick={() => setIsMenuOpen(false)}
                 >
                   <IconDashboardSettings className={b('icon').toString()} />
                   {t('dashboard.sideMenu.settings')}
@@ -153,6 +172,7 @@ export const AppSideNav: React.FC<AppSideNavProps> = (props) => {
                     current: tab === 'billing'
                   })}
                   to={`/dashboard/${currentAppId}/billing`}
+                  onClick={() => setIsMenuOpen(false)}
                 >
                   <IconDashboardCard className={b('icon', { filled: true }).toString()} />
                   {t('dashboard.sideMenu.billing')}

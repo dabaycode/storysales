@@ -9,6 +9,13 @@
   left: 50%;
   transform: translateX(-50%);
 
+  @media (max-width: map-get($grid-breakpoints, lg)) {
+    position: static;
+    transform: none;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+
   &__step {
     display: flex;
     align-items: center;
@@ -22,6 +29,10 @@
     color: map-get($fresh-theme-colors, 'grey');
     transition: .225s ease all;
     white-space: nowrap;
+
+    @media (max-width: map-get($grid-breakpoints, lg)) {
+      font-size: 12px;
+    }
 
     &_active {
       color: map-get($theme-colors, 'grey');
@@ -60,6 +71,10 @@
   &__separatorIcon {
     stroke: map-get($fresh-theme-colors, 'grey-light');
     transition: .225s ease all;
+
+    @media (max-width: map-get($grid-breakpoints, lg)) {
+      width: 7px;
+    }
 
     &_filled {
       stroke: map-get($theme-colors, 'grey');

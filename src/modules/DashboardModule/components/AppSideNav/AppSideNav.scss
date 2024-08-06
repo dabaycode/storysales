@@ -7,6 +7,83 @@
   height: 100vh;
   background-color: map-get($fresh-theme-colors, 'grey-background');
   padding-top: 40px;
+  transition: 0.2s ease-in-out all;
+
+  @media (max-width: map-get($grid-breakpoints, lg)) {
+    position: absolute;
+    width: 240px;
+    transform: translateX(-240px);
+    left: 0;
+    z-index: 3;
+    padding-top: 20px;
+
+    &_open {
+      transform: translateX(0);
+      box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25);
+    }
+  }
+
+  &__toogleBtn {
+    display: none;
+    position: absolute;
+    top: 20px;
+    right: -48px;
+    width: 24px;
+    height: 24px;
+    cursor: pointer;
+    padding: 0;
+    border-top: 2px solid map-get($fresh-theme-colors, 'black');
+    background-color: map-get($fresh-theme-colors, 'grey-background');
+
+    &::after,
+    &::before {
+      content: '';
+      position: absolute;
+      width: 24px;
+      height: 2px;
+      background: map-get($fresh-theme-colors, 'black');
+      left: 0;
+    }
+
+    &::before {
+      top: 50%;
+      transform: translateY(-50%);
+      margin-top: -1px;
+    }
+
+    &::after {
+      bottom: 0;
+    }
+
+    &_close {
+      border-top-width: 0;
+      background-color: map-get($fresh-theme-colors, 'grey-background');
+      width: 32px;
+      height: 32px;
+      box-shadow: 0px 2px 2px rgba(0, 0, 0, 0.25);
+      border-radius: 6px;
+
+      &::after,
+      &::before {
+        top: 50%;
+        left: 4px;
+        transform: translate(-50%, -50%);
+      }
+
+      &::after {
+        transform: rotate(45deg);
+      }
+
+      &::before {
+        margin-top: 0;
+        transform: rotate(-45deg);
+      }
+    }
+
+    @media (max-width: map-get($grid-breakpoints, lg)) {
+      display: block;
+    }
+  }
 
   &__link {
     display: flex;

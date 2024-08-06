@@ -47,6 +47,10 @@ export const useCreateStoriesFromTemplate = ({
 
   const getSelectedStory = useCallback(
     (isApplyToStory) => {
+      if (!selectedLayersGroupId) {
+        return null;
+      }
+
       const storyId = currentStories[selectedLayersGroupId].activeLayerId;
       const story = currentStories[selectedLayersGroupId].layers[storyId];
 

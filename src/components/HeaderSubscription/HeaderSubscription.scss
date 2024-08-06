@@ -6,6 +6,13 @@
   gap: 8px;
   color: map-get($theme-colors, 'black');
 
+  svg {
+    @media (max-width: map-get($grid-breakpoints, lg)) {
+      width: 18px;
+      height: 18px;
+    }
+  }
+
   &__subscriptionTextContainer {
     display: flex;
     flex-direction: column;
@@ -17,6 +24,10 @@
     font-style: normal;
     font-weight: 600;
     line-height: 100%;
+
+    @media (max-width: map-get($grid-breakpoints, lg)) {
+      font-size: 10px;
+    }
   }
 
   &__subscriptionLimits {
@@ -25,5 +36,9 @@
     font-weight: 600;
     color: #A49BA4;
     line-height: 100%;
+
+    @media (max-width: map-get($grid-breakpoints, lg)) {
+      font-size: 8px;
+    }
   }
 }

@@ -1,6 +1,6 @@
 @import 'src/variables.scss';
 
-.AuthLayout{
+.AuthLayout {
     position: relative;
     min-height: 100vh;
     display: flex;
@@ -10,9 +10,11 @@
     background: #F8F7F8;
     padding: 20px 0;
 
+    @media (max-width: map-get($grid-breakpoints, lg)) {
+        padding: 0 10px;
+    }
+
     &__header {
-        // position: absolute;
-        // top: 40px;
         display: flex;
         justify-content: center;
         margin: 20px 0;
@@ -34,6 +36,10 @@
         padding: 40px;
         width: 440px;
         color: map-get($fresh-theme-colors, 'black');
+
+        @media (max-width: map-get($grid-breakpoints, lg)) {
+            width: 100%;
+        }
     }
 
     &__google {
@@ -42,26 +48,8 @@
     }
 
     &__footer {
-        // margin-top: auto;
-        // position: absolute;
-        // bottom: 40px;
         margin: 20px 0;
         display: flex;
         justify-content: center;
     }
-
-    // &__links {
-    //     margin-top: 20px;
-    //     color: #05051D;
-
-    //     & a {
-    //         font-size: 16px;
-    //         line-height: 19px;
-    //         color: #05051D;
-
-    //         &:hover {
-    //             color: #05051D;
-    //         }
-    //     }
-    // } 
 }

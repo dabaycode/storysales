@@ -27,6 +27,11 @@
     border-radius: 8px;
     position: relative;
     font-size: 0;
+
+    @media (max-width: map-get($grid-breakpoints, lg)) {
+      width: 89px;
+      height: 158px;
+    }
   }
 
   &__previewCheckbox {

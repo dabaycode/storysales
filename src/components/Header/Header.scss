@@ -3,6 +3,10 @@
 .Header {
   padding-right: 24px;
 
+  @media (max-width: map-get($grid-breakpoints, lg)) {
+    padding-left: 50px;
+  }
+
   &__subscriptionTextContainer {
     display: flex;
     flex-direction: column;
@@ -14,6 +18,10 @@
     height: 10px;
     width: 1px;
     margin: 0 24px;
+
+    @media (max-width: map-get($grid-breakpoints, lg)) {
+      margin: 0 12px;
+    }
   }
 
   &__container {
@@ -24,6 +32,11 @@
     background: #ffffff;
     padding: 0 30px;
     border-radius: 0px 0px 16px 16px;
+
+    @media (max-width: map-get($grid-breakpoints, lg)) {
+      height: auto;
+      padding: 10px 20px;
+    }
   }
 
   &__subscription {
@@ -93,6 +106,10 @@
     line-height: 20px;
     transition: .225s all ease-in-out;
 
+    @media (max-width: map-get($grid-breakpoints, lg)) {
+      font-size: 12px;
+    }
+
     &:hover {
       color: map-get($fresh-theme-colors, 'black');
 
@@ -118,11 +135,19 @@
     width: 20px;
     margin-right: 12px;
     transition: .225s all ease-in-out;
+
+    @media (max-width: map-get($grid-breakpoints, lg)) {
+      width: 14px;
+    }
   }
 
   &__authControlArrow {
     margin-left: 12px;
     transition: .225s all ease-in-out;
+
+    @media (max-width: map-get($grid-breakpoints, lg)) {
+      margin-left: 8px;
+    }
   }
 
   &__authDropdown {
