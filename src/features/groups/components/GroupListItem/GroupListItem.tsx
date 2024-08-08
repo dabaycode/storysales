@@ -7,6 +7,7 @@ import { AppGroupStyle, groupsSlice } from '@features';
 import { GroupItem as GroupSdkItem } from '@storysdk/react';
 import './GroupListItem.scss';
 import { IconPencil } from '@components';
+import { useIsMobile } from '@hooks';
 
 interface GroupListItemProps {
   group: StoriesGroup;
@@ -30,6 +31,7 @@ export const GroupListItem: React.FC<GroupListItemProps> = ({
   setHoveringGroup
 }) => {
   const dispatch = useAppDispatch();
+  const isMobile = useIsMobile();
 
   return (
     <div
@@ -39,7 +41,9 @@ export const GroupListItem: React.FC<GroupListItemProps> = ({
     >
       <GroupSdkItem
         groupClassName={b('groupItem').toString()}
-        groupTitleSize={12}
+        groupImageHeight={isMobile ? 48 : undefined}
+        groupImageWidth={isMobile ? 48 : undefined}
+        groupTitleSize={isMobile ? 10 : 12}
         imageUrl={getGroupImage(
           group,
           group.type,

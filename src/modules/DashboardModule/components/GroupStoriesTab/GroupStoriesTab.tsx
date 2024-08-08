@@ -16,6 +16,7 @@ import { useFetchStories } from '@features/stories/hooks';
 import { useGroup } from '@features/groups/hooks';
 import { Icon, IconEditFresh } from '@components';
 import { FreshButton } from '@components/_fresh';
+import { useIsMobile } from '@hooks';
 import './GroupStoriesTab.scss';
 
 const b = block('GroupStoriesTab');
@@ -35,6 +36,7 @@ export const GroupStoriesTab: React.FC<StoriesTabType> = ({ type }) => {
   const { t } = useTranslation();
 
   const dispatch = useAppDispatch();
+  const isMobile = useIsMobile();
 
   const handleChangeSatusToAllStories = (status: StoryStatus) => {
     dispatch(
@@ -101,10 +103,12 @@ export const GroupStoriesTab: React.FC<StoriesTabType> = ({ type }) => {
               text={t('dashboard.stories.publishAll')}
               onClick={() => handleChangeSatusToAllStories(StoryStatus.ACTIVE)}
             />
-            <Link className={b('btn')} to={`/editor/${appId}/${type}/${groupId}`}>
-              <IconEditFresh className={b('btnIcon').toString()} />
-              <span>{t('dashboard.stories.openEditor')}</span>
-            </Link>
+            {!isMobile && (
+              <Link className={b('btn')} to={`/editor/${appId}/${type}/${groupId}`}>
+                <IconEditFresh className={b('btnIcon').toString()} />
+                <span>{t('dashboard.stories.openEditor')}</span>
+              </Link>
+            )}
           </div>
         </div>
       </div>

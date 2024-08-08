@@ -38,10 +38,10 @@ export const Tabs: React.FC<Props> = (props) => {
   }, [initialTabId, params, tabs]);
 
   return (
-    <>
-      <div className={b()}>
-        {tabs.length > 1 && (
-          <nav className={b('tabsLine')}>
+    <div className={b()}>
+      {tabs.length > 1 && (
+        <nav className={b('tabsLine')}>
+          <div className={b('tabsContainer')}>
             {tabs.map((tab) => (
               <button
                 className={b('tab', { current: tab.id === currentTabId })}
@@ -63,30 +63,31 @@ export const Tabs: React.FC<Props> = (props) => {
                 {tab.title}
               </button>
             ))}
-            {tabsLineControl && <div className={b('tabsLineControl')}>{tabsLineControl}</div>}
-          </nav>
-        )}
+          </div>
 
-        <div className={b('tabContainer')}>
-          {tabs.map((tab, index) => {
-            const Component = tab.component;
+          {tabsLineControl && <div className={b('tabsLineControl')}>{tabsLineControl}</div>}
+        </nav>
+      )}
 
-            return (
-              <div
-                className={b('tabPanel', {
-                  current: tab.id === currentTabId,
-                  index: `${index}`,
-                  onlyOne: tabs.length === 1
-                })}
-                key={tab.id}
-              >
-                {tabHeaderControl}
-                <>{Component && <Component {...tab.props} />}</>
-              </div>
-            );
-          })}
-        </div>
+      <div className={b('tabContainer')}>
+        {tabs.map((tab, index) => {
+          const Component = tab.component;
+
+          return (
+            <div
+              className={b('tabPanel', {
+                current: tab.id === currentTabId,
+                index: `${index}`,
+                onlyOne: tabs.length === 1
+              })}
+              key={tab.id}
+            >
+              {tabHeaderControl}
+              {Component && <Component {...tab.props} />}
+            </div>
+          );
+        })}
       </div>
-    </>
+    </div>
   );
 };

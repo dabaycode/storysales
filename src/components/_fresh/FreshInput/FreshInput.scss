@@ -17,6 +17,11 @@
     border: 1px solid map-get($fresh-theme-colors, 'grey-light');
     box-shadow: 0px 0px 4px rgba(0, 0, 0, 0.05);
 
+    @media (max-width: map-get($grid-breakpoints, lg)) {
+      padding: 10px;
+      font-size: 12px;
+      line-height: 16px;
+    }
 
     &::-webkit-search-cancel-button {
       position: relative;
@@ -41,10 +46,18 @@
     &_icon {
       &_left {
         padding-left: 48px;
+
+        @media (max-width: map-get($grid-breakpoints, lg)) {
+          padding-left: 32px;
+        }
       }
 
       &_right {
         padding-right: 48px;
+
+        @media (max-width: map-get($grid-breakpoints, lg)) {
+          padding-right: 32px;
+        }
       }
     }
 
@@ -73,10 +86,18 @@
     top: 50%;
     transform: translateY(-50%);
 
+    @media (max-width: map-get($grid-breakpoints, lg)) {
+      width: 16px;
+      left: 10px;
+    }
 
     &_right {
       left: auto;
       right: 16px;
+
+      @media (max-width: map-get($grid-breakpoints, lg)) {
+        right: 10px;
+      }
     }
   }
 }

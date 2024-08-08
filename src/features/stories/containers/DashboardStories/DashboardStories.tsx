@@ -32,7 +32,7 @@ import { MessageTypes, informSlice } from '@features/inform';
 import { BackgroundColorType, StoryModal } from '@storysdk/react';
 import { AppCollaborationFeatures, useGetActionByCollaboratorRole } from '@features';
 import { Icon } from '@components';
-import { useGetUserSubscription } from '@hooks';
+import { useGetUserSubscription, useIsMobile } from '@hooks';
 import { getActiveStoriesFlattenedArr } from '@utils';
 import AddStory from '../AddStory/AddStory';
 import {
@@ -125,6 +125,7 @@ export const DashboardStories: React.FC<PropsType> = ({ isLoading, type }) => {
   const onActionClick = useGetActionByAccess();
   const onActionClickCollaborator = useGetActionByCollaboratorRole();
   const subscription = useGetUserSubscription();
+  const isMobile = useIsMobile();
 
   const isInteractiveWidgetsAvailable = useGetAccessByFeature({
     feature: AppFeatures.INTERACTIVE_WIDGETS
@@ -334,20 +335,21 @@ export const DashboardStories: React.FC<PropsType> = ({ isLoading, type }) => {
                   ) : (
                     <>
                       <div className={b('mainButtons')}>
-                        <Link
-                          className={b('btn')}
-                          to={{
-                            pathname: `/editor/${appId}/${type}/${groupId}`,
-                            state: {
-                              storyId: story.id,
-                              layersGroupId: story.layerData.layersGroupId
-                            }
-                          }}
-                        >
-                          <Icon className={b('btn-icon').toString()} name="edit-fresh" />
-                          {t('dashboard.stories.openInEditor')}
-                        </Link>
-
+                        {!isMobile && (
+                          <Link
+                            className={b('btn')}
+                            to={{
+                              pathname: `/editor/${appId}/${type}/${groupId}`,
+                              state: {
+                                storyId: story.id,
+                                layersGroupId: story.layerData.layersGroupId
+                              }
+                            }}
+                          >
+                            <Icon className={b('btn-icon').toString()} name="edit-fresh" />
+                            {t('dashboard.stories.openInEditor')}
+                          </Link>
+                        )}
                         {story.storyData[currentLocale].status === StoryStatus.DRAFT &&
                           story.background.type !== BackgroundColorType.TRANSPARENT && (
                             <button

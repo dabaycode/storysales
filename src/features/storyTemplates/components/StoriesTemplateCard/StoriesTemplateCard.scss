@@ -18,6 +18,11 @@
     display: flex;
     gap: 12px;
     margin-bottom: 12px;
+
+    @media (max-width: map-get($grid-breakpoints, lg)) {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+    }
   }
 
   &__previewItem {
@@ -29,8 +34,8 @@
     font-size: 0;
 
     @media (max-width: map-get($grid-breakpoints, lg)) {
-      width: 89px;
-      height: 158px;
+      width: 83px;
+      height: 150px;
     }
   }
 

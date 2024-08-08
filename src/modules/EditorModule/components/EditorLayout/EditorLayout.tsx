@@ -3,7 +3,7 @@ import block from 'bem-cn';
 import { useSelector } from 'react-redux';
 import { RootState, useAppDispatch } from '@store';
 import SimpleBar from 'simplebar-react';
-import { useParams } from 'react-router-dom';
+import { useHistory, useParams } from 'react-router-dom';
 import {
   useFetchApps,
   useSelectApp,
@@ -16,7 +16,9 @@ import { useFetchGroups } from '@features/groups/hooks';
 import { useCurrentStoriesType } from '@features/stories/hooks';
 import { PlansModal } from '@modules';
 import { productsSlice } from '@features/products/productsSlice';
-import { useAuth, useIsAdmin } from '@hooks';
+import { useTranslation } from 'react-i18next';
+import { useAuth, useIsAdmin, useIsMobile } from '@hooks';
+import { FreshButton } from '@components/_fresh';
 import { StoryEditorProvider } from './StoryEditorContext';
 import { EditorHeader, EditorSidebar } from './components';
 import 'simplebar-react/dist/simplebar.min.css';
@@ -32,8 +34,11 @@ export const EditorLayout: React.FC = ({ children }) => {
   }>();
 
   const dispatch = useAppDispatch();
+  const { t } = useTranslation();
 
   const isAdmin = useIsAdmin();
+  const isMobile = useIsMobile();
+  const history = useHistory();
 
   const currentStoriesType = useCurrentStoriesType(type ?? GroupsType.GROUP);
   const plansModalType = useSelector((store: RootState) => store.products.plansModalType);
@@ -76,6 +81,19 @@ export const EditorLayout: React.FC = ({ children }) => {
     type,
     templateCategory: category
   });
+
+  if (isMobile) {
+    return (
+      <div className={b('mobile')}>
+        <p className={b('mobileText')}>{t('editor.mobileText')}</p>
+        <FreshButton
+          className={b('mobileButton').toString()}
+          text={t('editor.goBackToDashboard')}
+          onClick={() => history.push(`/dashboard`)}
+        />
+      </div>
+    );
+  }
 
   return (
     <StoryEditorProvider>

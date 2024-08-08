@@ -17,3 +17,4 @@ export * from './useCurrentSizePreset';
 export * from './useCurrentWidgetPosititon';
 export * from './useGetUserSubscription';
 export * from './useCreateMediaWidget';
+export * from './useIsMobile';

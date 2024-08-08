@@ -568,6 +568,8 @@
         "addAll": "Add all",
         "design": "Design",
         "logics": "Logics",
+        "mobileText": "Editor is not available for mobile. Please use desktop version.",
+        "goBackToDashboard": "Go to dashboard",
         "logic": {
             "showResult": "Show Result",
             "chooseStory": "Choose story",

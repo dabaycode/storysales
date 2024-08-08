@@ -10,6 +10,11 @@
   height: 48px;
   padding: 14px 16px;
 
+  @media (max-width: map-get($grid-breakpoints, lg)) {
+    width: 100%;
+    padding: 10px;
+  }
+
   &:not(&:last-child) {
     margin-bottom: 12px;
   }
@@ -19,9 +24,18 @@
     align-items: center;
     margin-right: 16px;
 
-    & > svg {
+    @media (max-width: map-get($grid-breakpoints, lg)) {
+      margin-right: 8px;
+    }
+
+    &>svg {
       width: 18px;
       height: 12px;
+
+      @media (max-width: map-get($grid-breakpoints, lg)) {
+        width: 16px;
+        height: 10px;
+      }
     }
   }
 
@@ -31,6 +45,12 @@
     color: map-get($fresh-theme-colors, 'black');
     margin: 0;
     margin-right: 16px;
+
+    @media (max-width: map-get($grid-breakpoints, lg)) {
+      font-size: 12px;
+      line-height: 16px;
+      margin-right: 10px;
+    }
   }
 
   &__defaultLabel {
@@ -46,6 +66,13 @@
     font-size: 14px;
     line-height: 20px;
     color: #A49BA4;
+
+    @media (max-width: map-get($grid-breakpoints, lg)) {
+      border-radius: 10px;
+      padding: 4px 12px;
+      font-size: 12px;
+      line-height: 16px;
+    }
   }
 
   &__actionsBtnWrapper {
@@ -71,22 +98,42 @@
     box-shadow: 0px 12px 24px rgba(42, 30, 42, 0.1);
     border-radius: 12px;
     background: #ffffff;
+
+    @media (max-width: map-get($grid-breakpoints, lg)) {
+      left: auto;
+      right: 0;
+    }
   }
 
   &__acitonsListItem {
     font-size: 14px;
     line-height: 20px;
     cursor: pointer;
-    color: map-get($fresh-theme-colors, 'black'); 
+    color: map-get($fresh-theme-colors, 'black');
 
     &:hover {
       content: "";
       text-decoration: none;
-      color: map-get($fresh-theme-colors, 'pink'); 
+      color: map-get($fresh-theme-colors, 'pink');
     }
 
     &:not(:last-child) {
       margin-bottom: 16px;
+
+      @media (max-width: map-get($grid-breakpoints, lg)) {
+        margin-bottom: 12px;
+      }
     }
+
+    @media (max-width: map-get($grid-breakpoints, lg)) {
+      font-size: 12px;
+      line-height: 14px;
+    }
+  }
+}
+
+.LocaleItemGroup {
+  @media (max-width: map-get($grid-breakpoints, lg)) {
+    width: 100%;
   }
 }

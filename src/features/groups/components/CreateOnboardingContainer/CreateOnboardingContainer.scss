@@ -1,3 +1,5 @@
+@import '/src/variables.scss';
+
 .CreateOnboardingContainer {
   &__dropArea {
     position: relative;
@@ -5,6 +7,11 @@
     height: 96px !important;
     margin: 0 auto;
     margin-bottom: 40px;
+
+    @media (max-width: map-get($grid-breakpoints, lg)) {
+      width: 64px !important;
+      height: 64px !important;
+    }
   }
 
   &__btn {

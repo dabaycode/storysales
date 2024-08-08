@@ -81,6 +81,11 @@
     font-weight: 600;
     font-size: 12px;
     line-height: 18px;
+
+    @media (max-width: map-get($grid-breakpoints, lg)) {
+      font-size: 10px;
+      margin-top: 0;
+    }
   }
 
   &__addGroup {
@@ -94,6 +99,11 @@
     background: #FFFFFF;
     transition: .225s all ease-in-out;
 
+    @media (max-width: map-get($grid-breakpoints, lg)) {
+      width: 48px;
+      height: 48px;
+    }
+
     &_squared {
       border-radius: 12px;
     }
@@ -103,4 +113,9 @@
     }
   }
 
+  &__addGroupIcon {
+    @media (max-width: map-get($grid-breakpoints, lg)) {
+      width: 10px;
+    }
+  }
 }

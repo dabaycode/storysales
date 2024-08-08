@@ -11,6 +11,11 @@
     &>svg {
       width: 18px;
       height: 12px;
+
+      @media (max-width: map-get($grid-breakpoints, lg)) {
+        width: 16px;
+        height: 10px;
+      }
     }
   }
 
@@ -24,12 +29,21 @@
     background-color: map-get($theme-colors, 'black');
     border: none;
 
+    @media (max-width: map-get($grid-breakpoints, lg)) {
+      padding: 0 8px;
+    }
+
     &_theme {
       &_light {
         height: 38px;
         border-radius: 12px;
         border: 1px solid map-get($fresh-theme-colors, 'pink');
         background-color: #ffffff;
+
+        @media (max-width: map-get($grid-breakpoints, lg)) {
+          height: 28px;
+          border-radius: 8px;
+        }
       }
     }
   }
@@ -47,6 +61,11 @@
         font-weight: 400;
         font-size: 14px;
         line-height: 20px;
+
+        @media (max-width: map-get($grid-breakpoints, lg)) {
+          font-size: 12px;
+          line-height: 14px;
+        }
       }
     }
   }
@@ -54,6 +73,13 @@
   &__chevron {
     margin-right: 4px;
     margin-left: 10px;
+
+    @media (max-width: map-get($grid-breakpoints, lg)) {
+      margin-left: 4px;
+      margin-right: 0;
+      width: 16px;
+      height: 16px;
+    }
   }
 
   &__menu {

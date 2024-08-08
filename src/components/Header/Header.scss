@@ -4,7 +4,7 @@
   padding-right: 24px;
 
   @media (max-width: map-get($grid-breakpoints, lg)) {
-    padding-left: 50px;
+    padding-left: 40px;
   }
 
   &__subscriptionTextContainer {
@@ -82,6 +82,11 @@
     width: 20px;
     margin-right: 12px;
     transition: .225s all ease-in-out;
+
+    @media (max-width: map-get($grid-breakpoints, lg)) {
+      width: 15px;
+      margin-right: 8px;
+    }
   }
 
   &__authControlContainer {
@@ -129,6 +134,11 @@
     height: auto !important;
     margin-left: auto !important;
     margin-right: -15px !important;
+
+    @media (max-width: map-get($grid-breakpoints, lg)) {
+      width: 100px !important;
+      margin-top: 0;
+    }
   }
 
   &__authControlIcon {
@@ -138,6 +148,7 @@
 
     @media (max-width: map-get($grid-breakpoints, lg)) {
       width: 14px;
+      margin-right: 8px;
     }
   }
 
@@ -178,6 +189,10 @@
     text-decoration: none;
     transition: .225s all ease-in-out;
 
+    @media (max-width: map-get($grid-breakpoints, lg)) {
+      padding: 8px;
+      font-size: 12px;
+    }
 
     &:first-child {
       border-top-left-radius: 12px;

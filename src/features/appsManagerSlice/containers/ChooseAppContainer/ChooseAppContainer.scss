@@ -73,6 +73,7 @@
     @media (max-width: map-get($grid-breakpoints, lg)) {
       padding: 0 12px;
       margin-right: 12px;
+      border: none;
     }
 
     &:first-child {
@@ -128,6 +129,13 @@
 
   &__selectModal {
     transform: translate(-15px, 25px);
-  }
 
+    @media (max-width: map-get($grid-breakpoints, lg)) {
+      width: 90vw;
+      position: absolute;
+      top: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+  }
 }

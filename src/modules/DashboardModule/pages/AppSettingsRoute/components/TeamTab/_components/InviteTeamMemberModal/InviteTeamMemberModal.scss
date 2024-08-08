@@ -18,6 +18,11 @@
     padding: 0 16px;
     transition: 0.2s ease all;
 
+    @media (max-width: map-get($grid-breakpoints, lg)) {
+      font-size: 12px;
+      line-height: 40px;
+    }
+
     &:hover {
       background: map-get($fresh-theme-colors, 'grey-light');
     }
@@ -41,5 +46,13 @@
 
   &__lastDesc {
     margin-bottom: 40px !important;
+
+    @media (max-width: map-get($grid-breakpoints, lg)) {
+      margin-bottom: 24px !important;
+    }
+  }
+
+  .FreshDrop__dropdown {
+    width: 100%;
   }
 }

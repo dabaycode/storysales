@@ -11,6 +11,7 @@ import { FreshButton, FreshCheckbox } from '@components/_fresh';
 import { IconPlay } from '@components';
 import { getActiveStoriesFlattenedArr, getInitStoryParams } from '@utils';
 import './StoriesTemplateCard.scss';
+import { useIsMobile } from '@hooks';
 
 const b = block('StoriesTemplateCard');
 
@@ -28,6 +29,7 @@ interface StoriesTemplateCardProps {
 }
 
 const CARD_WIDTH = 96;
+const CARD_WIDTH_MOBILE = 83;
 const PREVIEW_STORIES_COUNT = 3;
 
 export const StoriesTemplateCard: React.FC<StoriesTemplateCardProps> = ({
@@ -42,7 +44,9 @@ export const StoriesTemplateCard: React.FC<StoriesTemplateCardProps> = ({
   onUnpublish,
   onRemove
 }) => {
-  const scaleIndex = CARD_WIDTH / STORY_WIDTH;
+  const isMobile = useIsMobile();
+
+  const scaleIndex = (isMobile ? CARD_WIDTH_MOBILE : CARD_WIDTH) / STORY_WIDTH;
   const { t } = useTranslation();
 
   const currentApp = useSelector((state: RootState) => state.appManager.current);

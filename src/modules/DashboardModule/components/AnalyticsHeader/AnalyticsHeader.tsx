@@ -9,6 +9,7 @@ import { Link } from 'react-router-dom';
 import { FreshDatepicker } from '@components/_fresh';
 import { HeaderBackButton } from '@components';
 import './AnalyticsHeader.scss';
+import { useIsMobile } from '@hooks';
 
 const b = block('AnalyticsHeader');
 
@@ -31,6 +32,7 @@ export const AnalyticsHeader: React.FC<AnalyticsHeaderProps> = ({
 }) => {
   const { t } = useTranslation();
   const dispatch = useAppDispatch();
+  const isMobile = useIsMobile();
 
   const [isFromChoosen, setIsFromChoosen] = useState<boolean>(false);
 
@@ -86,7 +88,7 @@ export const AnalyticsHeader: React.FC<AnalyticsHeaderProps> = ({
           {withBack && appId && <HeaderBackButton link={`/dashboard/${appId}/analytics`} />}
           <h1 className={b('headerTitle')}>{title || t('dashboard.analytics.title')}</h1>
           <div className={b('headerRightContainer')}>
-            <LocaleSelector isRight theme="light" />
+            <LocaleSelector isRight={!isMobile} theme="light" />
             <FreshDatepicker
               dropdownPosition="left"
               id="TimerWidgetSettings"

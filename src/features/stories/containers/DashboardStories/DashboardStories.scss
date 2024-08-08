@@ -48,6 +48,13 @@
     font-size: 12px;
     font-weight: 400;
     line-height: 20px;
+
+    @media (max-width: map-get($grid-breakpoints, lg)) {
+      font-size: 10px;
+      line-height: 14px;
+      border-radius: 4px;
+      padding: 2px 6px;
+    }
   }
 
   &__storyChangesLabel {
@@ -58,6 +65,13 @@
     font-size: 12px;
     font-weight: 400;
     line-height: 20px;
+
+    @media (max-width: map-get($grid-breakpoints, lg)) {
+      font-size: 10px;
+      line-height: 14px;
+      border-radius: 4px;
+      padding: 2px 6px;
+    }
   }
 
   &__overlay {
@@ -87,9 +101,19 @@
     width: 20px;
     height: 20px;
 
+    @media (max-width: map-get($grid-breakpoints, lg)) {
+      width: 16px;
+      height: 16px;
+    }
+
     &_large {
       width: 24px;
       height: 24px;
+
+      @media (max-width: map-get($grid-breakpoints, lg)) {
+        width: 20px;
+        height: 20px;
+      }
     }
   }
 
@@ -107,6 +131,13 @@
     border-radius: 12px;
     transition: .225s all ease-in-out;
 
+    @media (max-width: map-get($grid-breakpoints, lg)) {
+      padding: 8px;
+      font-size: 10px;
+      line-height: 14px;
+      border-radius: 10px;
+    }
+
     &:hover {
       text-decoration: none;
       color: #FFFFFF;
@@ -122,6 +153,17 @@
     width: 20px;
     height: 20px;
     transition: .225s all ease-in-out;
+    margin-right: 12px;
+
+    &_single {
+      margin: 0;
+    }
+
+    @media (max-width: map-get($grid-breakpoints, lg)) {
+      width: 16px;
+      height: 16px;
+      margin-right: 8px;
+    }
   }
 
   &__btn:hover &__btn-icon {
@@ -139,6 +181,12 @@
     background: transparent;
     border-radius: 12px;
     transition: .225s all ease-in-out;
+
+    @media (max-width: map-get($grid-breakpoints, lg)) {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+    }
 
     &:hover {
       background: map-get($fresh-theme-colors, 'black');
@@ -159,14 +207,6 @@
     display: flex;
     justify-content: center;
     gap: 3px;
-  }
-
-  &__btn-icon {
-    margin-right: 12px;
-
-    &_single {
-      margin: 0;
-    }
   }
 
   &__storyParamsItem {
