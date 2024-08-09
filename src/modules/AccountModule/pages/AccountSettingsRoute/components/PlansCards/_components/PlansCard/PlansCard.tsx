@@ -104,12 +104,38 @@ export const PlansCard: FC<PlansCardProps> = ({
     return Math.round(prices[showMode].amount / CENTS_IN_DOLLAR);
   };
 
+  const getPrices = () => {
+    if (!prices) {
+      return {
+        monthly: 0,
+        yearly: 0
+      };
+    }
+
+    return {
+      monthly: Math.round(prices.monthly.amount / CENTS_IN_DOLLAR),
+      yearly: Math.round(prices.yearly.amount / CENTS_IN_DOLLAR / MONTHS_IN_YEAR)
+    };
+  };
+
   const getCurrency = () => {
     if (!prices) {
       return '$';
     }
 
     return prices[showMode].currency === 'usd' ? '$' : prices[showMode].currency;
+  };
+
+  const getDesc = () => {
+    if (name === AppPlan.FREE) {
+      return t('plans.oneProject');
+    }
+
+    if (name === AppPlan.INDIE) {
+      return t('plans.forOneProject');
+    }
+
+    return t('plans.unlimitedProjects');
   };
 
   return (
@@ -163,12 +189,27 @@ export const PlansCard: FC<PlansCardProps> = ({
           ) : (
             <>
               <div className={b('priceValue')}>
+                {showMode === 'yearly' && getPrices().monthly !== 0 && (
+                  <>
+                    <span className={b('priceValue', { crossed: true })}>
+                      {getPrices().monthly}
+                      {getCurrency()}
+                    </span>{' '}
+                  </>
+                )}
                 {getPrice()}
                 {getCurrency()} / {t('plans.month')}
               </div>
-              {showMode === 'yearly' && (
-                <p className={b('priceDesc')}>{t('plans.priceForAnnual')}</p>
-              )}
+
+              <p className={b('priceDesc')}>
+                {getDesc()}{' '}
+                {showMode === 'yearly' && getPrice() !== 0 && (
+                  <>
+                    ({getPrices().monthly * 12}
+                    {getCurrency()}/{t('plans.year')})
+                  </>
+                )}
+              </p>
             </>
           )}
         </div>
@@ -228,10 +269,12 @@ export const PlansCard: FC<PlansCardProps> = ({
             </>
           ) : (
             <>
-              {features?.map((feature) => (
+              {features?.map((feature, index) => (
                 <div className={b('feature')} key={feature}>
                   <IconCheckArrow className={b('featureIcon').toString()} />
-                  <p className={b('featureTitle')}>{feature}</p>
+                  <p className={b('featureTitle', { bold: index < 3 && name !== AppPlan.FREE })}>
+                    {feature}
+                  </p>
                 </div>
               ))}
             </>
