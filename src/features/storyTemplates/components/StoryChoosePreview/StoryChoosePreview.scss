@@ -74,6 +74,12 @@
     transition: .225s all ease-in-out;
     width: 103px;
 
+    @media (max-width: map-get($grid-breakpoints, lg)) {
+      padding: 8px;
+      font-size: 12px;
+      border-radius: 10px;
+    }
+
     &:hover {
       text-decoration: none;
       color: #FFFFFF;
@@ -92,6 +98,12 @@
     margin-right: 8px;
     transition: .225s all ease-in-out;
     stroke: map-get($fresh-theme-colors, 'black');
+
+    @media (max-width: map-get($grid-breakpoints, lg)) {
+      width: 16px;
+      height: 16px;
+      margin-right: 6px;
+    }
   }
 
   &__btn:hover &__btnIcon {

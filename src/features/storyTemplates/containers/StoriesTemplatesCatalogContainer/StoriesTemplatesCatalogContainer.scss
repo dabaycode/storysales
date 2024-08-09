@@ -11,6 +11,13 @@
     align-items: center;
     justify-content: space-between;
     margin-bottom: 36px;
+
+    @media (max-width: map-get($grid-breakpoints, lg)) {
+      flex-direction: column;
+      gap: 16px;
+      align-items: flex-start;
+      margin-bottom: 24px;
+    }
   }
 
   &__title {
@@ -19,6 +26,11 @@
     line-height: 32px;
     margin: 0;
     color: map-get($fresh-theme-colors, 'black');
+
+    @media (max-width: map-get($grid-breakpoints, lg)) {
+      font-size: 18px;
+      line-height: 24px;
+    }
   }
 
   &__btnIcon {
@@ -36,6 +48,10 @@
   &__nav {
     display: flex;
     align-items: center;
+
+    @media (max-width: map-get($grid-breakpoints, lg)) {
+      width: 100%;
+    }
   }
 
   &__navItem {
@@ -48,6 +64,11 @@
     color: map-get($fresh-theme-colors, 'grey');
     transition: 0.2s ease all;
     padding: 0 24px;
+
+    @media (max-width: map-get($grid-breakpoints, lg)) {
+      padding: 0 12px;
+      font-size: 12px;
+    }
 
     &_disabled {
       cursor: auto;
@@ -84,6 +105,11 @@
     margin-right: 10px;
     stroke: map-get($fresh-theme-colors, 'grey');
     transition: 0.2s ease all;
+
+    @media (max-width: map-get($grid-breakpoints, lg)) {
+      width: 20px;
+      margin-right: 8px;
+    }
 
     &_filled {
       stroke: none;

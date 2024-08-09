@@ -30,6 +30,11 @@
     color: #A49BA4;
     max-width: 851px;
     margin-bottom: 30px;
+
+    @media (max-width: map-get($grid-breakpoints, lg)) {
+      margin-bottom: 20px;
+      font-size: 10px;
+    }
   }
 
   &__descLink {
@@ -52,5 +57,9 @@
     border-radius: 3px;
     background-color: rgba($color: map-get($fresh-theme-colors, 'pink'), $alpha: 0.1);
     color: map-get($fresh-theme-colors, 'black');
+
+    @media (max-width: map-get($grid-breakpoints, lg)) {
+      font-size: 12px;
+    }
   }
 }

@@ -1,3 +1,5 @@
+@import 'src/variables.scss';
+
 .AddAppPage {
   display: flex;
   width: 100%;
@@ -10,5 +12,9 @@
     background: #FFFFFF;
     border-radius: 24px;
     padding: 40px;
+
+    @media (max-width: map-get($grid-breakpoints, lg)) {
+      width: 100%;
+    }
   }
 }

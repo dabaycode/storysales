@@ -3,6 +3,10 @@
 .Header {
   padding-right: 24px;
 
+  @media (max-width: map-get($grid-breakpoints, lg)) {
+    padding-left: 40px;
+  }
+
   &__subscriptionTextContainer {
     display: flex;
     flex-direction: column;
@@ -14,6 +18,10 @@
     height: 10px;
     width: 1px;
     margin: 0 24px;
+
+    @media (max-width: map-get($grid-breakpoints, lg)) {
+      margin: 0 12px;
+    }
   }
 
   &__container {
@@ -24,6 +32,11 @@
     background: #ffffff;
     padding: 0 30px;
     border-radius: 0px 0px 16px 16px;
+
+    @media (max-width: map-get($grid-breakpoints, lg)) {
+      height: auto;
+      padding: 10px 20px;
+    }
   }
 
   &__subscription {
@@ -69,6 +82,11 @@
     width: 20px;
     margin-right: 12px;
     transition: .225s all ease-in-out;
+
+    @media (max-width: map-get($grid-breakpoints, lg)) {
+      width: 15px;
+      margin-right: 8px;
+    }
   }
 
   &__authControlContainer {
@@ -93,6 +111,10 @@
     line-height: 20px;
     transition: .225s all ease-in-out;
 
+    @media (max-width: map-get($grid-breakpoints, lg)) {
+      font-size: 12px;
+    }
+
     &:hover {
       color: map-get($fresh-theme-colors, 'black');
 
@@ -112,17 +134,31 @@
     height: auto !important;
     margin-left: auto !important;
     margin-right: -15px !important;
+
+    @media (max-width: map-get($grid-breakpoints, lg)) {
+      width: 100px !important;
+      margin-top: 0;
+    }
   }
 
   &__authControlIcon {
     width: 20px;
     margin-right: 12px;
     transition: .225s all ease-in-out;
+
+    @media (max-width: map-get($grid-breakpoints, lg)) {
+      width: 14px;
+      margin-right: 8px;
+    }
   }
 
   &__authControlArrow {
     margin-left: 12px;
     transition: .225s all ease-in-out;
+
+    @media (max-width: map-get($grid-breakpoints, lg)) {
+      margin-left: 8px;
+    }
   }
 
   &__authDropdown {
@@ -153,6 +189,10 @@
     text-decoration: none;
     transition: .225s all ease-in-out;
 
+    @media (max-width: map-get($grid-breakpoints, lg)) {
+      padding: 8px;
+      font-size: 12px;
+    }
 
     &:first-child {
       border-top-left-radius: 12px;

@@ -17,6 +17,13 @@
     line-height: 20px;
     margin-bottom: 4px;
 
+    @media (max-width: map-get($grid-breakpoints, lg)) {
+      width: 100%;
+      padding: 10px;
+      font-size: 12px;
+      line-height: 14px;
+    }
+
     &_active {
       border: 1px solid $pink;
     }
@@ -32,6 +39,11 @@
     height: 18px;
     border-radius: 50px;
     background-color: $pink;
+
+    @media (max-width: map-get($grid-breakpoints, lg)) {
+      width: 14px;
+      height: 14px;
+    }
   }
 
   &__localesListItemIcon {
@@ -40,6 +52,15 @@
     &>svg {
       width: 18px;
       height: 12px;
+    }
+
+    @media (max-width: map-get($grid-breakpoints, lg)) {
+      margin-right: 8px;
+
+      &>svg {
+        width: 16px;
+        height: 10px;
+      }
     }
   }
 
@@ -59,6 +80,16 @@
     line-height: 20px;
     color: map-get($fresh-theme-colors, 'black');
     text-decoration: none;
+
+    @media (max-width: map-get($grid-breakpoints, lg)) {
+      font-size: 12px;
+      line-height: 16px;
+    }
+  }
+
+  &__addIcon {
+    width: 6px;
+    height: 6px;
   }
 
   &__localesList {
@@ -76,6 +107,10 @@
   &__selectModal {
     .SearchSelect__optionsItem {
       font-weight: 400;
+    }
+
+    @media (max-width: map-get($grid-breakpoints, lg)) {
+      width: 100% !important;
     }
   }
 }

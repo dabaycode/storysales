@@ -28,6 +28,10 @@
     color: white;
     overflow: auto;
 
+    @media (max-width: map-get($grid-breakpoints, lg)) {
+      padding: 30px 0;
+    }
+
     &_theme {
       &_dark {
         background: rgba(5, 5, 29, 0.8);
@@ -72,6 +76,11 @@
       }
     }
 
+    @media (max-width: map-get($grid-breakpoints, lg)) {
+      width: 90%;
+      padding: 30px;
+    }
+
     &_template {
       &_light {
         background: #ffffff;
@@ -106,6 +115,12 @@
     &_centered {
       text-align: center;
     }
+
+    @media (max-width: map-get($grid-breakpoints, lg)) {
+      font-size: 18px;
+      line-height: 24px;
+      margin-bottom: 24px;
+    }
   }
 
   &__closeBtnIcon {
@@ -129,6 +144,12 @@
     padding: 0;
     border-radius: 50%;
     transition: 0.2s ease all;
+
+
+    @media (max-width: map-get($grid-breakpoints, lg)) {
+      width: 20px;
+      height: 20px;
+    }
 
     &:hover {
       background: map-get($fresh-theme-colors, 'pink-dark');

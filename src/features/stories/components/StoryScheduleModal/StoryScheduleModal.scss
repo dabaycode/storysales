@@ -6,6 +6,11 @@
     justify-content: space-between;
     gap: 16px;
     margin-bottom: 12px;
+
+    @media (max-width: map-get($grid-breakpoints, lg)) {
+      display: flex;
+      flex-direction: column;
+    }
   }
 
   &__desc {

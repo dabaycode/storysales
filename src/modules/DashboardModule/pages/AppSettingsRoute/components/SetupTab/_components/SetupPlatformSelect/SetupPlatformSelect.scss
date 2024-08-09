@@ -24,6 +24,11 @@
     &:hover {
       background: map-get($fresh-theme-colors, 'grey-light');
     }
+
+    @media (max-width: map-get($grid-breakpoints, lg)) {
+      font-size: 12px;
+      line-height: 40px;
+    }
   }
 
   .FreshDrop__dropdown {

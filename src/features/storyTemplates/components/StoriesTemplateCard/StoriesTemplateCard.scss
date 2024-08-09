@@ -18,6 +18,11 @@
     display: flex;
     gap: 12px;
     margin-bottom: 12px;
+
+    @media (max-width: map-get($grid-breakpoints, lg)) {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+    }
   }
 
   &__previewItem {
@@ -27,6 +32,11 @@
     border-radius: 8px;
     position: relative;
     font-size: 0;
+
+    @media (max-width: map-get($grid-breakpoints, lg)) {
+      width: 83px;
+      height: 150px;
+    }
   }
 
   &__previewCheckbox {

@@ -4,6 +4,10 @@
   display: grid;
   overflow-x: hidden;
 
+  @media (max-width: map-get($grid-breakpoints, lg)) {
+    overflow-x: auto;
+  }
+
   &__tableHeader {
     display: contents;
   }
@@ -20,6 +24,11 @@
     color: map-get($fresh-theme-colors, 'black');
     margin: 0;
 
+    @media (max-width: map-get($grid-breakpoints, lg)) {
+      font-size: 12px;
+      line-height: 14px;
+    }
+
     &_bold {
       font-weight: 600;
     }
@@ -33,6 +42,12 @@
     border-bottom: 1px solid #E9E6E9;
     padding: 22px;
     transition: 0.225s ease all;
+
+    @media (max-width: map-get($grid-breakpoints, lg)) {
+      padding: 12px;
+      font-size: 12px;
+      line-height: 14px;
+    }
 
     &_start {
       justify-content: flex-start;

@@ -11,6 +11,11 @@
   cursor: pointer;
   position: relative;
 
+  @media (max-width: map-get($grid-breakpoints, lg)) {
+    width: 64px;
+    height: 64px;
+  }
+
   &_disabled {
     cursor: auto !important;
   }

@@ -13,6 +13,10 @@
   border-radius: 12px;
   padding: 14px 16px;
 
+  @media (max-width: map-get($grid-breakpoints, lg)) {
+    padding: 14px;
+  }
+
   &_transparent {
     background: transparent;
   }
@@ -33,6 +37,11 @@
     line-height: 20px;
     color: map-get($fresh-theme-colors, 'black');
     margin-bottom: 0;
+
+    @media (max-width: map-get($grid-breakpoints, lg)) {
+      font-size: 12px;
+      line-height: 16px;
+    }
   }
 
   &__valueContainer {
@@ -48,6 +57,11 @@
     font-weight: 400;
     line-height: 20px;
     color: map-get($fresh-theme-colors, 'black');
+
+    @media (max-width: map-get($grid-breakpoints, lg)) {
+      font-size: 10px;
+      line-height: 14px;
+    }
   }
 
   &__action {
@@ -57,6 +71,11 @@
     line-height: 18px;
     color: map-get($fresh-theme-colors, 'pink');
     margin: 0;
+
+    @media (max-width: map-get($grid-breakpoints, lg)) {
+      font-size: 10px;
+      line-height: 16px;
+    }
   }
 
   &__description {

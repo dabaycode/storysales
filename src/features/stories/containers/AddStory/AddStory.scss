@@ -67,6 +67,16 @@
     border-radius: 50px;
     background-color: map-get($fresh-theme-colors, 'grey-background');
     transition: .225s all ease-in-out;
+
+    @media (max-width: map-get($grid-breakpoints, lg)) {
+      width: 40px;
+      height: 40px;
+
+      svg {
+        width: 10px;
+        height: 10px;
+      }
+    }
   }
 
   &__plus-icon {
@@ -116,6 +126,11 @@
     color: map-get($fresh-theme-colors, 'grey');
     margin: 0;
     margin-top: 14px;
+
+    @media (max-width: map-get($grid-breakpoints, lg)) {
+      font-size: 10px;
+      line-height: 14px;
+    }
   }
 
 

@@ -520,6 +520,9 @@
         "business": "Business",
         "businessDesc": "The tariff includes all available functions. Ideal for large developers",
         "priceForAnnual": "price for annual payment",
+        "oneProject": "One project",
+        "unlimitedProjects": "Unlimited projects",
+        "forOneProject": "for one project",
         "startFreeTrial": "Start free trial",
         "trialPeriod": "14 day free trial included",
         "keyFeatures": "Key features",
@@ -568,6 +571,8 @@
         "addAll": "Add all",
         "design": "Design",
         "logics": "Logics",
+        "mobileText": "Editor is not available for mobile. Please use desktop version.",
+        "goBackToDashboard": "Go to dashboard",
         "logic": {
             "showResult": "Show Result",
             "chooseStory": "Choose story",

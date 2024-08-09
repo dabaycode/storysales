@@ -6,6 +6,12 @@
     align-items: center;
     margin-bottom: 40px;
     gap: 20px;
+
+    @media (max-width: map-get($grid-breakpoints, lg)) {
+      gap: 14px;
+      flex-direction: column;
+      align-items: flex-start;
+    }
   }
 
   &__headerContainer {
@@ -45,6 +51,11 @@
     text-overflow: ellipsis;
     overflow-x: hidden;
     white-space: nowrap;
+
+    @media (max-width: map-get($grid-breakpoints, lg)) {
+      font-size: 18px;
+      line-height: 24px;
+    }
   }
 
   &__btn {
@@ -74,6 +85,13 @@
 
   &__filtersStories {
     margin-right: 24px;
+
+    @media (max-width: map-get($grid-breakpoints, lg)) {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      margin-right: 0;
+    }
   }
 
   &__btnMain {
@@ -96,6 +114,12 @@
     display: flex;
     align-items: center;
     flex-shrink: 0;
+
+    @media (max-width: map-get($grid-breakpoints, lg)) {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 14px;
+    }
   }
 
   &__emptyStory {
@@ -110,10 +134,20 @@
 
     overflow: hidden;
     border: 1px dashed #D2CDD1;
+
+    @media (max-width: map-get($grid-breakpoints, lg)) {
+      width: 180px;
+      height: 320px;
+    }
   }
 
   &__emptyStoryTitle {
     text-align: center;
     color: map-get($fresh-theme-colors, 'grey');
+
+    @media (max-width: map-get($grid-breakpoints, lg)) {
+      font-size: 12px;
+      line-height: 16px;
+    }
   }
 }

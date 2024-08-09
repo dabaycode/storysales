@@ -17,6 +17,7 @@ import { useCurrentStoriesType } from '@features/stories/hooks';
 import { AppFeatures } from '@features/user/consts';
 import { Icon, IconAddPlus } from '@components';
 import { getInitStoryParams } from '@utils';
+import { useIsMobile } from '@hooks';
 import { fetchCreateStory } from '../../storiesSlice';
 import './AddStory.scss';
 
@@ -32,6 +33,8 @@ const AddStory: React.FC<AddStoryProps> = ({ isEditorMode, type, view = 'card' }
   const history = useHistory();
   const currentStoriesType = useCurrentStoriesType(type);
   const stories = useSelector((store: RootState) => store[currentStoriesType]);
+
+  const isMobile = useIsMobile();
 
   const { appId, groupId, templateId, category } = useParams<{
     appId: string;
@@ -89,7 +92,7 @@ const AddStory: React.FC<AddStoryProps> = ({ isEditorMode, type, view = 'card' }
           isEditor: isEditorMode
         })
       ).then((result: any) => {
-        if (!result.payload) return;
+        if (!result.payload || isMobile) return;
 
         history.push({
           pathname: `/editor/${appId}/${type}/${groupId}`,

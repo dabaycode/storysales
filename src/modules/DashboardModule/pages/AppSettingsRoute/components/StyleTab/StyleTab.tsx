@@ -166,7 +166,7 @@ export const StyleTab: React.FC = () => {
       <p className={s('subTitle')}>{t('dashboard.apps.styles.previewSettings')}</p>
       <div className={s('filedSet', { noBorder: true })} style={{ marginBottom: 0 }}>
         <div className={s('fieldGroup')}>
-          <div className={b('groupViewContainer')}>
+          <div className={b('groupViewContainer', { mockup: true })}>
             <MockupViewContainer
               handleSelect={() => setIsShowMockup(false)}
               isActive={!isShowMockup}

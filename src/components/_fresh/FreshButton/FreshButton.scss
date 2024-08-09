@@ -18,6 +18,13 @@
   transition: .225s all ease-in-out;
   border: 1px solid transparent;
 
+  @media (max-width: map-get($grid-breakpoints, lg)) {
+    padding: 10px;
+    font-size: 12px;
+    line-height: 16px;
+    border-radius: 10px;
+  }
+
   &:hover {
     background: map-get($fresh-theme-colors, 'pink-dark');
     color: #ffffff;
@@ -107,6 +114,13 @@
   &_size {
     &_md {
       width: auto;
+
+      @media (max-width: map-get($grid-breakpoints, lg)) {
+        svg {
+          width: 16px;
+          height: 16px;
+        }
+      }
     }
 
     &_sm {
@@ -114,6 +128,17 @@
       font-size: 12px;
       line-height: 16px;
       padding: 8px;
+
+      @media (max-width: map-get($grid-breakpoints, lg)) {
+        font-size: 10px;
+        line-height: 14px;
+        padding: 6px;
+
+        svg {
+          width: 12px;
+          height: 12px;
+        }
+      }
     }
   }
 

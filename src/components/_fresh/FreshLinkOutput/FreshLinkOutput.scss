@@ -11,6 +11,11 @@
     height: 24px;
     flex-shrink: 0;
 
+    @media (max-width: map-get($grid-breakpoints, lg)) {
+      width: 20px;
+      height: 20px;
+    }
+
     &_white {
       fill: #FFFFFF;
     }
@@ -30,6 +35,13 @@
     border: 1px solid map-get($fresh-theme-colors, 'grey-light');
     box-shadow: 0px 0px 4px rgba(0, 0, 0, 0.05);
 
+    @media (max-width: map-get($grid-breakpoints, lg)) {
+      font-size: 12px;
+      line-height: 16px;
+      padding: 10px;
+      gap: 12px;
+    }
+
     &_dark {
       background: map-get($theme-colors, 'black');
       border: 1px solid map-get($theme-colors, 'black');
@@ -43,7 +55,12 @@
     overflow: hidden;
     font-size: 14px;
     font-weight: 600;
-    width: 300px;
+    width: 100%;
+
+    @media (max-width: map-get($grid-breakpoints, lg)) {
+      font-size: 12px;
+
+    }
   }
 
   &__btn {

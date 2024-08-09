@@ -111,14 +111,6 @@ export const InformMessage: React.FC<Props> = ({
         <div className={b('shareContainer')}>
           <FreshLinkOutput className={b('link').toString()} value={shareLink} />
 
-          <p className={b('desc')}>{t('dashboard.modals.share.desc')}</p>
-
-          <div className={b('qrContainer')}>
-            <div className={b('qrWrapper')}>
-              <QRCode ref={qrCodeRef} size={172} value={shareLink} />
-            </div>
-          </div>
-
           <FreshButton
             leftIcon={<Icon className={b('btnIcon').toString()} name="play" />}
             text={t('dashboard.modals.share.preview')}

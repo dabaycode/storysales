@@ -22,6 +22,12 @@
     line-height: 40px;
     margin-bottom: 12px;
     color: map-get($fresh-theme-colors, 'black');
+
+    @media (max-width: map-get($grid-breakpoints, lg)) {
+      font-size: 16px;
+      line-height: 22px;
+      margin-bottom: 8px;
+    }
   }
 
   &__desc {
@@ -31,6 +37,10 @@
     line-height: 120%;
     color: map-get($fresh-theme-colors, 'black');
     margin: 0;
+
+    @media (max-width: map-get($grid-breakpoints, lg)) {
+      font-size: 12px;
+    }
   }
 
   &__header {

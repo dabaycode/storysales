@@ -13,6 +13,12 @@
     &_bold {
       font-weight: 600;
     }
+
+    @media (max-width: map-get($grid-breakpoints, lg)) {
+      font-size: 12px;
+      line-height: 14px;
+      white-space: nowrap;
+    }
   }
 
   &__tableCol {
@@ -42,5 +48,11 @@
     margin-right: 16px;
     position: relative;
     z-index: 2;
+
+    @media (max-width: map-get($grid-breakpoints, lg)) {
+      width: 24px;
+      height: 24px;
+      margin-right: 12px;
+    }
   }
 }
