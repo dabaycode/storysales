@@ -8,11 +8,11 @@ type PropsType = {
   text: string;
   isVertical?: boolean;
   justifyStart?: boolean;
-  icon?: any;
+  icon?: React.ReactNode;
 };
 
 export const ReadOnlyWidgetControl = memo(
-  ({ text = '', icon: CustomIcon, isVertical = false, justifyStart }: PropsType) => (
+  ({ text = '', icon, isVertical = false, justifyStart }: PropsType) => (
     <div
       className={cn(CLASS_NAME, {
         [`${CLASS_NAME}--isVertical`]: isVertical,
@@ -24,7 +24,7 @@ export const ReadOnlyWidgetControl = memo(
           [`${CLASS_NAME}__icon-wrapper--isVertical`]: isVertical
         })}
       >
-        <CustomIcon />
+        {icon}
       </div>
       {text}
     </div>

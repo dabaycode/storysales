@@ -23,6 +23,7 @@ import { ClickMeState, TextState, TextWidgetParamsType, WidgetsTypes } from '@st
 import { useCurrentStoriesType } from '@features/stories/hooks';
 import { useParams } from 'react-router-dom';
 import { useCreateMediaWidget } from '@hooks';
+import { LinkIcon } from '@components/MaterialIcon/icons';
 import { WidgetItem, WidgetList } from './WidgetList/WidgetList';
 import { WIDGET_PARAMS } from './consts';
 
@@ -139,26 +140,38 @@ export const EditorSimpleTab = () => {
   return (
     <WidgetList>
       <WidgetItem onClick={createText}>
-        <ReadOnlyWidgetControl icon={TextIcon} justifyStart text={t('editor.widgets.text')} />
+        <ReadOnlyWidgetControl icon={<TextIcon />} justifyStart text={t('editor.widgets.text')} />
       </WidgetItem>
       <WidgetItem onClick={createObject(WidgetsTypes.RECTANGLE)}>
         <ReadOnlyWidgetControl
-          icon={RectangleIcon}
+          icon={<RectangleIcon />}
           justifyStart
           text={t('editor.widgets.rectangle')}
         />
       </WidgetItem>
       <WidgetItem onClick={createObject(WidgetsTypes.ELLIPSE)}>
-        <ReadOnlyWidgetControl icon={EllipseIcon} justifyStart text={t('editor.widgets.ellipse')} />
+        <ReadOnlyWidgetControl
+          icon={<EllipseIcon />}
+          justifyStart
+          text={t('editor.widgets.ellipse')}
+        />
       </WidgetItem>
       <WidgetItem>
         <ImageLoaderWrapper onLoad={handleCreateMediaWidget}>
-          <ReadOnlyWidgetControl icon={ImageIcon} justifyStart text={t('editor.widgets.image')} />
+          <ReadOnlyWidgetControl
+            icon={<ImageIcon />}
+            justifyStart
+            text={t('editor.widgets.image')}
+          />
         </ImageLoaderWrapper>
       </WidgetItem>
       <WidgetItem>
         <ImageLoaderWrapper onlyVideo onLoad={handleCreateMediaWidget}>
-          <ReadOnlyWidgetControl icon={VideoIcon} justifyStart text={t('editor.widgets.video')} />
+          <ReadOnlyWidgetControl
+            icon={<VideoIcon />}
+            justifyStart
+            text={t('editor.widgets.video')}
+          />
         </ImageLoaderWrapper>
       </WidgetItem>
       <WidgetItem
@@ -183,7 +196,38 @@ export const EditorSimpleTab = () => {
           nextStoryId
         })}
       >
-        <ReadOnlyWidgetControl icon={ButtonIcon} justifyStart text={t('editor.widgets.button')} />
+        <ReadOnlyWidgetControl
+          icon={<ButtonIcon />}
+          justifyStart
+          text={t('editor.widgets.button')}
+        />
+      </WidgetItem>
+      <WidgetItem
+        onClick={createObjectWithPosition({
+          dispatch: storyEditorDispatch,
+          type: WidgetsTypes.LINK,
+          position: {
+            x: WIDGET_PARAMS[WidgetsTypes.LINK].x,
+            y: WIDGET_PARAMS[WidgetsTypes.LINK].y,
+            width: WIDGET_PARAMS[WidgetsTypes.LINK].width,
+            height: WIDGET_PARAMS[WidgetsTypes.LINK].height,
+            realWidth: WIDGET_PARAMS[WidgetsTypes.LINK].width,
+            realHeight: WIDGET_PARAMS[WidgetsTypes.LINK].height,
+            isHeightLocked: false
+          },
+          originPosition: {
+            width: WIDGET_PARAMS[WidgetsTypes.LINK].width,
+            height: WIDGET_PARAMS[WidgetsTypes.LINK].height
+          },
+          recentFont,
+          content: getContent(WidgetsTypes.LINK)
+        })}
+      >
+        <ReadOnlyWidgetControl
+          icon={<LinkIcon color="#AFAFAF" />}
+          justifyStart
+          text={t('editor.widgets.link')}
+        />
       </WidgetItem>
       <WidgetItem
         onClick={createObjectWithPosition({
@@ -204,7 +248,7 @@ export const EditorSimpleTab = () => {
         })}
       >
         <ReadOnlyWidgetControl
-          icon={SwipeUpCircleIcon}
+          icon={<SwipeUpCircleIcon />}
           justifyStart
           text={t('editor.widgets.swipeUp')}
         />

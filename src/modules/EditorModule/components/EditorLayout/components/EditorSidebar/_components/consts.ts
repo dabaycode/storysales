@@ -29,6 +29,12 @@ export const WIDGET_PARAMS = {
     x: 30,
     y: 100
   },
+  [WidgetsTypes.LINK]: {
+    width: 128,
+    height: 54,
+    x: 116,
+    y: 100
+  },
   [WidgetsTypes.TALK_ABOUT]: {
     width: 196,
     height: 42,

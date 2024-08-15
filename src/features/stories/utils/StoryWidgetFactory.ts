@@ -10,6 +10,7 @@ import {
   EmojiReactionWidgetParamsType,
   GiphyWidgetParamsType,
   ImageWidgetParamsType,
+  LinkWidgetParamsType,
   QuestionWidgetParamsType,
   QuizMultipleAnswerWidgetParamsType,
   QuizMultipleAnswerWithImageWidgetParamsType,
@@ -82,6 +83,17 @@ class StoryWidgetFactory {
     icon: {
       name: 'ShareLineIcon'
     }
+  });
+
+  protected static [WidgetsTypes.LINK] = (): LinkWidgetParamsType => ({
+    text: i18n.t('editor.widgets.link'),
+    fontFamily: 'Roboto',
+    fontSize: 17,
+    color: { type: BackgroundColorType.COLOR, value: '#ffffff' },
+    fontParams: { style: 'normal', weight: 400 },
+    opacity: 100,
+    backgroundColor: { type: BackgroundColorType.GRADIENT, value: ['#AE13AB', '#890EEA'] },
+    url: ''
   });
 
   protected static [WidgetsTypes.ELLIPSE] = (): EllipseWidgetParamsType => ({
@@ -365,6 +377,11 @@ class StoryWidgetFactory {
         return {
           type: WidgetsTypes.CLICK_ME,
           params: StoryWidgetFactory[WidgetsTypes.CLICK_ME](font, nextStoryId)
+        };
+      case WidgetsTypes.LINK:
+        return {
+          type: WidgetsTypes.LINK,
+          params: StoryWidgetFactory[WidgetsTypes.LINK]()
         };
       case WidgetsTypes.CHOOSE_ANSWER:
         return {

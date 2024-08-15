@@ -24,7 +24,8 @@ import {
   StoryEditorAction,
   useStoryEditor,
   ImageWidgetSettings,
-  VideoWidgetSettings
+  VideoWidgetSettings,
+  LinkWidgetSettings
 } from '@modules';
 import { RootState } from '@store';
 import {
@@ -131,6 +132,19 @@ const renderWidget = (
     case WidgetsTypes.CLICK_ME:
       return (
         <ClickMeWidgetSettings
+          keepRatio={keepRatio}
+          key={id}
+          params={params}
+          position={position}
+          positionLimits={positionLimits}
+          onChange={handleChangeParams}
+          onChangeAlign={handleChangeWidgetAlign}
+          onChangePosition={handleChangePosition}
+        />
+      );
+    case WidgetsTypes.LINK:
+      return (
+        <LinkWidgetSettings
           keepRatio={keepRatio}
           key={id}
           params={params}

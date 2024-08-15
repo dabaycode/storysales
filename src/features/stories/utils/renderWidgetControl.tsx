@@ -21,7 +21,8 @@ import {
   GiphyWidget,
   ImageWidget,
   VideoWidget,
-  WidgetObjectType
+  WidgetObjectType,
+  LinkWidget
 } from '@storysdk/react';
 import { TextWidgetInput } from '@modules';
 
@@ -65,6 +66,8 @@ export const renderWidgetControl = ({
       return <VideoWidget params={content.params} />;
     case WidgetsTypes.CLICK_ME:
       return <ClickMeWidget isReadOnly params={content.params} />;
+    case WidgetsTypes.LINK:
+      return <LinkWidget isReadOnly params={content.params} />;
     case WidgetsTypes.TALK_ABOUT:
       return <TalkAboutWidget elementsSize={elementsSize} isReadOnly params={content.params} />;
     case WidgetsTypes.EMOJI_REACTION:

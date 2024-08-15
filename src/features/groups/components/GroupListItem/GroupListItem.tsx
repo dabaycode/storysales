@@ -5,9 +5,9 @@ import { getGroupImage } from '@features/stories';
 import { useAppDispatch } from '@store';
 import { AppGroupStyle, groupsSlice } from '@features';
 import { GroupItem as GroupSdkItem } from '@storysdk/react';
-import './GroupListItem.scss';
 import { IconPencil } from '@components';
 import { useIsMobile } from '@hooks';
+import './GroupListItem.scss';
 
 interface GroupListItemProps {
   group: StoriesGroup;
@@ -33,6 +33,44 @@ export const GroupListItem: React.FC<GroupListItemProps> = ({
   const dispatch = useAppDispatch();
   const isMobile = useIsMobile();
 
+  const getSize = () => {
+    if (!isMobile) {
+      return {
+        title: 12
+      };
+    }
+
+    if (group.type === GroupsType.ONBOARDING) {
+      return {
+        width: 48,
+        height: 48,
+        title: 10
+      };
+    }
+
+    if (groupView === AppGroupStyle.BIG_SQUARE) {
+      return {
+        width: 66,
+        height: 66,
+        title: 10
+      };
+    }
+
+    if (groupView === AppGroupStyle.RECTANGLE) {
+      return {
+        width: 66,
+        height: 83,
+        title: 8
+      };
+    }
+
+    return {
+      width: 48,
+      height: 48,
+      title: 10
+    };
+  };
+
   return (
     <div
       className={b()}
@@ -41,9 +79,9 @@ export const GroupListItem: React.FC<GroupListItemProps> = ({
     >
       <GroupSdkItem
         groupClassName={b('groupItem').toString()}
-        groupImageHeight={isMobile ? 48 : undefined}
-        groupImageWidth={isMobile ? 48 : undefined}
-        groupTitleSize={isMobile ? 10 : 12}
+        groupImageHeight={getSize()?.height ?? undefined}
+        groupImageWidth={getSize()?.width ?? undefined}
+        groupTitleSize={getSize()?.title ?? undefined}
         imageUrl={getGroupImage(
           group,
           group.type,

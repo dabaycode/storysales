@@ -623,6 +623,7 @@
         "background": "Background",
         "storyAfterAnswer": "Select action",
         "position": "Position",
+        "color": "Color",
         "buttonColor": "Button color",
         "buttonText": "Button text",
         "storeLinks": {
@@ -673,6 +674,7 @@
             "ellipse": "Ellipse",
             "button": "Button",
             "image": "Image",
+            "link": "Link",
             "video": "Video",
             "swipeUp": "Swipe up",
             "howAreYou": "Do you like the app?",

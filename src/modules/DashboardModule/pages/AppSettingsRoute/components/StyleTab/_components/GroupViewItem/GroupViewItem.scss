@@ -10,6 +10,7 @@
   @media (max-width: map-get($grid-breakpoints, lg)) {
     width: 52px;
     height: 52px;
+    margin-right: 10px;
   }
 
   &:last-child {
