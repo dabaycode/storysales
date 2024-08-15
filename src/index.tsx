@@ -7,7 +7,7 @@ import { App } from './App';
 import 'emoji-mart/css/emoji-mart.css';
 import 'react-loading-skeleton/dist/skeleton.css';
 import './i18n/i18n';
-import '@storysdk/core/dist/bundle.esm.css';
+import '@storysdk/core/dist/bundle.css';
 import './index.scss';
 
 axios.defaults.baseURL = process.env.REACT_APP_API_URL;

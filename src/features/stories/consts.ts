@@ -21,6 +21,13 @@ export const getWidgetPositionLimits = (type: WidgetsTypes): WidgetPositionLimit
         isRotatable: true
       };
     }
+    case WidgetsTypes.LINK: {
+      return {
+        isResizableX: true,
+        isResizableY: true,
+        isRotatable: true
+      };
+    }
     case WidgetsTypes.ELLIPSE: {
       return {
         isResizableX: true,
@@ -218,6 +225,10 @@ export const WidgetInitSize = {
   },
   [WidgetsTypes.CLICK_ME]: {
     width: 196,
+    height: 'auto'
+  },
+  [WidgetsTypes.LINK]: {
+    width: 128,
     height: 'auto'
   },
   [WidgetsTypes.ELLIPSE]: {

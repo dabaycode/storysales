@@ -205,7 +205,7 @@ export const PlansCard: FC<PlansCardProps> = ({
                 {getDesc()}{' '}
                 {showMode === 'yearly' && getPrice() !== 0 && (
                   <>
-                    ({getPrices().monthly * 12}
+                    ({getPrices().yearly * 12}
                     {getCurrency()}/{t('plans.year')})
                   </>
                 )}

@@ -1,11 +1,11 @@
 import React, { useEffect, useState, memo, useRef } from 'react';
 import block from 'bem-cn';
+import _ from 'lodash';
 import { getWidgetPositionLimits } from '@features/stories/consts';
 import { RootState, useAppDispatch } from '@store';
 import { useSelector } from 'react-redux';
 import { WidgetObjectTypeExtended, fetchUpdateApp } from '@features';
 import { WidgetObjectType, WidgetsTypes } from '@storysdk/react';
-import _ from 'lodash';
 import { useCurrentWidgetPosititon, useDebounce, useWidgetElementsSize } from '@hooks';
 import { WidgetElementsSizes, renderWidgetControl } from '../../utils';
 import { WidgetLines } from './_components/WidgetLines';
@@ -61,10 +61,8 @@ const WidgetFactory: React.FC<WidgetFactoryProps> = memo((props) => {
   const app = useSelector((state: RootState) => state.appManager);
   const dispatch = useAppDispatch();
   const widgetChanged = useDebounce(widget.content);
-
   const positionLimits = getWidgetPositionLimits(widget.content.type);
   const [isFirst, setIsFirst] = useState(true);
-
   const widgetRef = useRef<HTMLDivElement>(null);
 
   const currentPosition = useCurrentWidgetPosititon(

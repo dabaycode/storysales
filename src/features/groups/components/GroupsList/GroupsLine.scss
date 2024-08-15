@@ -67,7 +67,6 @@
         .GroupsLine__addGroup {
           background: transparent;
         }
-
       }
     }
 
@@ -81,6 +80,7 @@
     font-weight: 600;
     font-size: 12px;
     line-height: 18px;
+    white-space: nowrap;
 
     @media (max-width: map-get($grid-breakpoints, lg)) {
       font-size: 10px;

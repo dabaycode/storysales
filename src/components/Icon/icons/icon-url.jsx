@@ -5,7 +5,7 @@ const IconUrl = ({ className }) => (
   <svg
     className={className}
     height={18}
-    stroke="#FFFFFF"
+    stroke="#A49BA4"
     viewBox="0 0 18 18"
     width={18}
     xmlns="http://www.w3.org/2000/svg"
