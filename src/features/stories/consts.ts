@@ -228,7 +228,7 @@ export const WidgetInitSize = {
     height: 'auto'
   },
   [WidgetsTypes.LINK]: {
-    width: 128,
+    width: 100,
     height: 'auto'
   },
   [WidgetsTypes.ELLIPSE]: {

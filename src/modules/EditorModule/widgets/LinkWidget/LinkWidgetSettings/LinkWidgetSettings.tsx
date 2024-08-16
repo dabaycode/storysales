@@ -146,7 +146,7 @@ export const LinkWidgetSettings = React.memo((props: LinkWidgetSettingsProps) =>
       });
     } else {
       const url = new URL(value);
-      const hostName = url.hostname.split('.')[0];
+      const hostName = url.hostname.split('.').filter((item) => item !== 'www')[0];
 
       if (hostName) {
         onChange({
@@ -287,7 +287,10 @@ export const LinkWidgetSettings = React.memo((props: LinkWidgetSettingsProps) =>
         <Drop
           control={
             <ColorThemesItem
-              color={COLOR_THEMES[0]}
+              color={{
+                background: params.backgroundColor,
+                text: params.color.value
+              }}
               isDark
               selected={{ background: params.backgroundColor, text: params.color.value }}
             />
