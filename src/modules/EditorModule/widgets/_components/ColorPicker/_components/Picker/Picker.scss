@@ -8,7 +8,8 @@
     overflow: hidden;
   }
 
-  &__hue, &__alpha {
+  &__hue,
+  &__alpha {
     width: 214px;
     position: relative;
     height: 12px;
@@ -22,7 +23,7 @@
     height: 10px;
     border: 2px solid #FFFFFF;
     border-radius: 7px;
-    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 1);
 
     &_saturation {
       transform: translate(-5px, -5px);
@@ -72,7 +73,7 @@
     &:last-child {
       border-right: none;
     }
-    
+
   }
 
   &__mode {
@@ -85,7 +86,7 @@
     line-height: 15px;
     color: white;
     border-right: 1px solid #18182E;
-  } 
+  }
 
   &__colors {
     margin-right: -7px;
@@ -116,7 +117,8 @@
       border-radius: 10px;
     }
 
-    .simplebar-content:after, .simplebar-content:before {
+    .simplebar-content:after,
+    .simplebar-content:before {
       display: none;
     }
   }

@@ -1,5 +1,11 @@
-import React, { useMemo } from 'react';
-import { SettingsBox, ColorPicker, DropIcon, FontSizeIcon } from '@modules';
+import React, { useCallback } from 'react';
+import {
+  SettingsBox,
+  FontSizeIcon,
+  ColorThemesItem,
+  ColorThemes,
+  ColorThemesItemColor
+} from '@modules';
 import {
   ControlGroup,
   SettingsInputText,
@@ -11,16 +17,95 @@ import {
   MAX_ANGLE_VALUE
 } from '@features/stories/editorSettings/components';
 import { FONT_STYLES, FONT_SIZE_LIMITS } from '@features/stories/editorSettings/constants';
-import { getChangedOpacityColor, getOpacityFromColor } from '@modules/EditorModule/utils';
 import { SettingsFontSelector } from '@features/stories/editorSettings/components/SettingsFontSelector/SettingsFontSelector';
 import { useTranslation } from 'react-i18next';
 import {
   BackgroundColorType,
+  GradientDirection,
   LinkWidgetParamsType,
   WidgetPositionLimitsType,
   WidgetPositionType
 } from '@storysdk/react';
+import { useCurrentStoriesSlice } from '@features/stories/hooks';
+import { useParams } from 'react-router-dom';
+import { GroupsType } from '@features';
+import { useAppDispatch } from '@store';
 import { Icon } from '@components';
+import { Drop } from '@custom';
+
+const COLOR_THEMES: ColorThemesItemColor[] = [
+  {
+    background: {
+      type: BackgroundColorType.GRADIENT,
+      value: ['#AE13AB', '#890EEA'],
+      direction: GradientDirection.LEFT_TO_RIGHT
+    },
+    text: '#FFFFFF'
+  },
+  {
+    background: {
+      type: BackgroundColorType.COLOR,
+      value: '#FD19CC'
+    },
+    text: '#FFFFFF'
+  },
+  {
+    background: {
+      type: BackgroundColorType.COLOR,
+      value: '#FFA93D'
+    },
+    text: '#FFFFFF'
+  },
+  {
+    background: {
+      type: BackgroundColorType.COLOR,
+      value: '#366EFE'
+    },
+    text: '#FFFFFF'
+  },
+  {
+    background: {
+      type: BackgroundColorType.COLOR,
+      value: '#05051D'
+    },
+    text: '#FFFFFF'
+  },
+  {
+    background: {
+      type: BackgroundColorType.COLOR,
+      value: '#FF4C25'
+    },
+    text: '#FFFFFF'
+  },
+  {
+    background: {
+      type: BackgroundColorType.COLOR,
+      value: '#F3CC00'
+    },
+    text: '#FFFFFF'
+  },
+  {
+    background: {
+      type: BackgroundColorType.COLOR,
+      value: '#00B2FF'
+    },
+    text: '#FFFFFF'
+  },
+  {
+    background: {
+      type: BackgroundColorType.COLOR,
+      value: '#FFFFFF'
+    },
+    text: '#000000'
+  },
+  {
+    background: {
+      type: BackgroundColorType.COLOR,
+      value: '#d4d4d4'
+    },
+    text: '#FFFFFF'
+  }
+];
 
 export interface LinkWidgetSettingsProps {
   keepRatio: boolean;
@@ -35,6 +120,11 @@ export interface LinkWidgetSettingsProps {
 export const LinkWidgetSettings = React.memo((props: LinkWidgetSettingsProps) => {
   const { params, position, positionLimits, onChange, onChangePosition, onChangeAlign } = props;
 
+  const { type } = useParams<{
+    type: GroupsType;
+  }>();
+  const currentStoriesSlice = useCurrentStoriesSlice(type);
+
   const { t } = useTranslation();
 
   const handleChange = (field: string) => (value: any) => {
@@ -44,6 +134,36 @@ export const LinkWidgetSettings = React.memo((props: LinkWidgetSettingsProps) =>
     };
 
     onChange(newParams);
+  };
+
+  const hanldeChangeLink = (value: string) => {
+    const isUrl = value.match(/^(http|https):\/\/[^ "]+$/);
+
+    if (!isUrl) {
+      onChange({
+        ...params,
+        url: value
+      });
+    } else {
+      const url = new URL(value);
+      const hostName = url.hostname.split('.')[0];
+
+      if (hostName) {
+        onChange({
+          ...params,
+          url: value,
+          text: hostName
+        });
+      }
+    }
+  };
+
+  const handleChangeTheme = (color: ColorThemesItemColor) => {
+    onChange({
+      ...params,
+      backgroundColor: color.background,
+      color: { type: BackgroundColorType.COLOR, value: color.text }
+    });
   };
 
   const handleChangePosition = (field: string) => (value: any) => {
@@ -73,30 +193,14 @@ export const LinkWidgetSettings = React.memo((props: LinkWidgetSettingsProps) =>
     }
   };
 
-  const handleChangeOpacity = (fieldName: 'backgroundColor' | 'color') => (value: number) => {
-    if (params[fieldName].type === 'color') {
-      handleChange(fieldName)({
-        type: 'color',
-        value: getChangedOpacityColor(params[fieldName].value as string, value)
-      });
-    }
-  };
+  const dispatch = useAppDispatch();
 
-  const backgroundOpacity = useMemo(() => {
-    if (params.backgroundColor.type === 'color') {
-      return getOpacityFromColor(params.backgroundColor.value);
-    }
-
-    return 100;
-  }, [params.backgroundColor]);
-
-  const colorOpacity = useMemo(() => {
-    if (params.color.type === 'color') {
-      return getOpacityFromColor(params.color.value);
-    }
-
-    return 100;
-  }, [params.color]);
+  const handleDropOpen = useCallback(
+    (isOpen: boolean) => {
+      dispatch(currentStoriesSlice.actions.setIsPickerOpen(isOpen));
+    },
+    [dispatch]
+  );
 
   return (
     <>
@@ -161,30 +265,13 @@ export const LinkWidgetSettings = React.memo((props: LinkWidgetSettingsProps) =>
           />
         </SettingsBox.Field>
       </SettingsBox.Group>
-
-      <SettingsBox.Group title={t('editor.color')}>
-        <ControlGroup sub>
-          <ColorPicker
-            availableTypes={[BackgroundColorType.COLOR, BackgroundColorType.GRADIENT]}
-            value={params.backgroundColor}
-            onChange={handleChange('backgroundColor')}
-          />
-          <SettingsInput
-            icon={<DropIcon />}
-            max={100}
-            type="number"
-            value={backgroundOpacity}
-            onChange={handleChangeOpacity('backgroundColor')}
-          />
-        </ControlGroup>
-      </SettingsBox.Group>
       <SettingsBox.Group title={t('editor.link')}>
         <SettingsInputText
           icon="url"
           name="url"
           placeholder={t('editor.link')}
           value={params.url ?? ''}
-          onChange={(fieldName, value) => handleChange(fieldName)(value)}
+          onChange={(fieldName, value) => hanldeChangeLink(value)}
         />
       </SettingsBox.Group>
 
@@ -194,6 +281,25 @@ export const LinkWidgetSettings = React.memo((props: LinkWidgetSettingsProps) =>
           value={params.text}
           onChange={(fieldName, value) => handleChange(fieldName)(value)}
         />
+      </SettingsBox.Group>
+
+      <SettingsBox.Group title={t('editor.themes')}>
+        <Drop
+          control={
+            <ColorThemesItem
+              color={COLOR_THEMES[0]}
+              isDark
+              selected={{ background: params.backgroundColor, text: params.color.value }}
+            />
+          }
+          handleOpen={handleDropOpen}
+        >
+          <ColorThemes
+            options={COLOR_THEMES}
+            selected={{ background: params.backgroundColor, text: params.color.value }}
+            onChange={handleChangeTheme}
+          />
+        </Drop>
       </SettingsBox.Group>
 
       <SettingsBox.Group title={t('editor.text')}>
@@ -214,22 +320,6 @@ export const LinkWidgetSettings = React.memo((props: LinkWidgetSettingsProps) =>
               type="number"
               value={params.fontSize}
               onChange={handleChange('fontSize')}
-            />
-          </ControlGroup>
-        </SettingsBox.Field>
-        <SettingsBox.Field>
-          <ControlGroup sub>
-            <ColorPicker
-              availableTypes={[BackgroundColorType.COLOR, BackgroundColorType.GRADIENT]}
-              value={params.color}
-              onChange={handleChange('color')}
-            />
-            <SettingsInput
-              icon={<DropIcon />}
-              max={100}
-              type="number"
-              value={colorOpacity}
-              onChange={handleChangeOpacity('color')}
             />
           </ControlGroup>
         </SettingsBox.Field>

@@ -6,6 +6,7 @@ export * from './Input';
 export * from './MaterialIconsPicker';
 export * from './ReadOnlyWidgetControl';
 export * from './WidgetThemes';
+export * from './ColorThemes';
 export * from './ImageLoaderWrapper';
 export * from './LinkAndActionSelect';
 export * from './StoryPreviewIcon';

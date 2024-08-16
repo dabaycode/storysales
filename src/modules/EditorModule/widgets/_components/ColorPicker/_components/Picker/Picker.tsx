@@ -148,7 +148,7 @@ export const Picker = CustomPicker<Props>((props) => {
       case 'hex':
         setColorsState(() => ({
           ...colorsState,
-          hex: value
+          hex: !value.includes('#') ? `#${value}` : value
         }));
         break;
     }
@@ -187,7 +187,7 @@ export const Picker = CustomPicker<Props>((props) => {
           <input
             className={b('inputItem')}
             type="text"
-            value={colorsState.hex?.toUpperCase()}
+            value={colorsState.hex?.toUpperCase().replace('#', '')}
             onBlur={() => applyColor('hex')}
             onChange={(e) => handleChangeEdit(e, 'hex')}
             onKeyDown={(e) => {
