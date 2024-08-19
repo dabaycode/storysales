@@ -7,7 +7,6 @@ import { useTranslation } from 'react-i18next';
 import { AppFeatures, CreateAppModal, useGetActionByAccess } from '@features';
 import { IconAddPlus, IconSelectArrowFresh, SearchSelect } from '@components';
 import { FreshDrop } from '@components/_fresh';
-import { useIsMobile } from '@hooks';
 import { RootState } from '../../../../store';
 import './ChooseAppContainer.scss';
 
@@ -89,7 +88,7 @@ export const ChooseAppContainer: React.FC = () => {
                 <span className={b('addIconWrapper')}>
                   <IconAddPlus className={b('addIcon').toString()} />
                 </span>
-                {t('dashboard.header.addNewApp')}
+                <span className={b('addText')}>{t('dashboard.header.addNewApp')}</span>
               </div>
             </div>
           </>

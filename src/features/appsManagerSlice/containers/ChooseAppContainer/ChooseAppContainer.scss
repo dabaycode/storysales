@@ -73,7 +73,6 @@
     @media (max-width: map-get($grid-breakpoints, lg)) {
       padding: 0 12px;
       margin-right: 12px;
-      border: none;
     }
 
     &:first-child {
@@ -131,11 +130,17 @@
     transform: translate(-15px, 25px);
 
     @media (max-width: map-get($grid-breakpoints, lg)) {
-      width: 90vw;
+      width: 300px !important;
       position: absolute;
       top: 10px;
-      left: 50%;
+      left: 70%;
       transform: translateX(-50%);
+    }
+  }
+
+  &__addText {
+    @media (max-width: map-get($grid-breakpoints, lg)) {
+      display: none;
     }
   }
 }
