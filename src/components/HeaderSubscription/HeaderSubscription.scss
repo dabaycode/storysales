@@ -6,6 +6,11 @@
   gap: 8px;
   color: map-get($theme-colors, 'black');
 
+
+  @media (max-width: map-get($grid-breakpoints, lg)) {
+    display: none;
+  }
+
   svg {
     @media (max-width: map-get($grid-breakpoints, lg)) {
       width: 18px;

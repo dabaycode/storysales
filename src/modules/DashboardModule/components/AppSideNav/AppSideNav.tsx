@@ -67,7 +67,9 @@ export const AppSideNav: React.FC<AppSideNavProps> = (props) => {
       <button
         className={b('toogleBtn', { close: isMenuOpen })}
         onClick={() => setIsMenuOpen(!isMenuOpen)}
-      />
+      >
+        <span className={b('toogleBtnLine')} />
+      </button>
 
       {!onlyLogo && (
         <div>
