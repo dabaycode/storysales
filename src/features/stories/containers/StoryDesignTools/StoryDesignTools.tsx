@@ -232,65 +232,48 @@ export const StoryDesignTools: React.FC = () => {
     };
 
     for (const layerId in stories[selectedLayersGroupId].layers) {
-      if (stories[selectedLayersGroupId].layers[layerId]) {
+      if (stories[selectedLayersGroupId].layers[layerId] && app.currentLocale) {
+        const newWidgets = stories[selectedLayersGroupId].layers[layerId].widgets.map((widget) => ({
+          ...widget,
+          id: `W${nanoid()}`
+        }));
+
+        const storyParams = {
+          ...stories[selectedLayersGroupId].layers[layerId],
+          widgets: newWidgets,
+          storyData: {
+            ...stories[selectedLayersGroupId].layers[layerId].storyData,
+            [app.currentLocale]: {
+              ...stories[selectedLayersGroupId].layers[layerId].storyData[app.currentLocale],
+              widgets: newWidgets,
+              background: stories[selectedLayersGroupId].layers[layerId].background
+            }
+          },
+          layerData: {
+            ...layerData,
+            isDefaultLayer: stories[selectedLayersGroupId].layers[layerId].layerData.isDefaultLayer,
+            positionInGroup:
+              stories[selectedLayersGroupId].layers[layerId].layerData.positionInGroup,
+            isWidgetsSizeSyncActive:
+              stories[selectedLayersGroupId].layers[layerId].layerData.isWidgetsSizeSyncActive
+          },
+          position: lastLayersGroupPosition + 1
+        };
+
         if (type === GroupsType.TEMPLATE && templateId) {
           dispatch(
             fetchCreateTemplateStory({
               templateId,
-              story: {
-                ...stories[selectedLayersGroupId].layers[layerId],
-                widgets: stories[selectedLayersGroupId].layers[layerId].widgets.map((widget) => ({
-                  ...widget,
-                  id: `W${nanoid()}`
-                })),
-                layerData: {
-                  ...layerData,
-                  isDefaultLayer:
-                    stories[selectedLayersGroupId].layers[layerId].layerData.isDefaultLayer,
-                  positionInGroup:
-                    stories[selectedLayersGroupId].layers[layerId].layerData.positionInGroup,
-                  isWidgetsSizeSyncActive:
-                    stories[selectedLayersGroupId].layers[layerId].layerData.isWidgetsSizeSyncActive
-                },
-                position: lastLayersGroupPosition + 1
-              }
+              story: storyParams
             })
           );
-        } else if (appId && groupId && app.currentLocale) {
-          const newWidgets = stories[selectedLayersGroupId].layers[layerId].widgets.map(
-            (widget) => ({
-              ...widget,
-              id: `W${nanoid()}`
-            })
-          );
-
+        } else if (appId && groupId) {
           dispatch(
             fetchCreateStory({
               appId,
               groupId,
               type,
-              story: {
-                ...stories[selectedLayersGroupId].layers[layerId],
-                widgets: newWidgets,
-                storyData: {
-                  ...stories[selectedLayersGroupId].layers[layerId].storyData,
-                  [app.currentLocale]: {
-                    ...stories[selectedLayersGroupId].layers[layerId].storyData[app.currentLocale],
-                    widgets: newWidgets,
-                    background: stories[selectedLayersGroupId].layers[layerId].background
-                  }
-                },
-                layerData: {
-                  ...layerData,
-                  isDefaultLayer:
-                    stories[selectedLayersGroupId].layers[layerId].layerData.isDefaultLayer,
-                  positionInGroup:
-                    stories[selectedLayersGroupId].layers[layerId].layerData.positionInGroup,
-                  isWidgetsSizeSyncActive:
-                    stories[selectedLayersGroupId].layers[layerId].layerData.isWidgetsSizeSyncActive
-                },
-                position: lastLayersGroupPosition + 1
-              }
+              story: storyParams
             })
           );
         }

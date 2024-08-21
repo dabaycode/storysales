@@ -7,6 +7,7 @@ import { RootState, useAppDispatch } from '@store';
 import SimpleBar from 'simplebar-react';
 import { useTranslation } from 'react-i18next';
 import { useCurrentStoriesSlice } from '@features/stories/hooks';
+import { template } from 'lodash';
 import { useCreateStoriesFromTemplate } from '@hooks';
 import { EditorTemplateItems } from '../EditorTemplateItems';
 import { EditorTemplateCard } from '../EditorTemplateCard';
@@ -16,20 +17,23 @@ import './EditorTemplatesTab.scss';
 const b = block('EditorTemplatesTab');
 
 export const EditorTemplatesTab: React.FC = () => {
-  const { appId, groupId, type } = useParams<{
+  const { appId, groupId, templateId, type } = useParams<{
     appId?: string;
     groupId?: string;
+    templateId?: string;
     type?: GroupsType;
     category?: Templates.Category;
   }>();
 
   const dispatch = useAppDispatch();
-  const [templateId, setTemplateId] = useState<string | null>(null);
+  const [selectedTemplateId, setSelectedTemplateId] = useState<string | null>(null);
   const currentStoriesSlice = useCurrentStoriesSlice(type);
 
   const templates = useSelector((store: RootState) => store.templates);
   const openTab = useSelector((store: RootState) => store.stories.editor.openTab);
-  const currentTemplate = templates.templates.find((template) => template.id === templateId);
+  const selectedTemplate = templates.templates.find(
+    (template) => template.id === selectedTemplateId
+  );
   const isLoading = templates.status === 'pending';
 
   const { t } = useTranslation();
@@ -42,23 +46,39 @@ export const EditorTemplatesTab: React.FC = () => {
     store.onboardings.onboardings.find((group) => group.id === groupId)
   );
 
+  const currentTemplate = useSelector((store: RootState) =>
+    store.templates.templates.find((group) => group.id === templateId)
+  );
+
+  const getCurrentGroup = () => {
+    if (type === GroupsType.TEMPLATE) {
+      return currentTemplate;
+    }
+
+    if (type === GroupsType.ONBOARDING) {
+      return currentOnboarding;
+    }
+
+    return currentGroup;
+  };
+
   const createFromTemplate = useCreateStoriesFromTemplate({
-    currentAppId: appId ?? '',
-    currentGroup: type === GroupsType.GROUP ? currentGroup : currentOnboarding,
-    templateSettings: currentTemplate?.settings
+    currentAppId: appId,
+    currentGroup: getCurrentGroup(),
+    templateSettings: selectedTemplate?.settings
   });
 
   const handleBack = () => {
-    setTemplateId(null);
+    setSelectedTemplateId(null);
   };
 
   const handleChooseAll = () => {
-    const stories = Object.values(currentTemplate?.stories ?? {});
+    const stories = Object.values(selectedTemplate?.stories ?? {});
     createFromTemplate(stories);
   };
 
   const handleChooseStory = (layersGroupId: string) => {
-    const story = currentTemplate?.stories[layersGroupId];
+    const story = selectedTemplate?.stories[layersGroupId];
 
     if (story) {
       createFromTemplate([story], openTab?.tab === 'templates');
@@ -71,10 +91,10 @@ export const EditorTemplatesTab: React.FC = () => {
 
   return (
     <>
-      {currentTemplate ? (
+      {selectedTemplate ? (
         <EditorTemplateItems
-          stories={currentTemplate.stories}
-          template={currentTemplate}
+          stories={selectedTemplate.stories}
+          template={selectedTemplate}
           onBack={handleBack}
           onChooseAll={handleChooseAll}
           onChooseStory={handleChooseStory}
@@ -98,7 +118,7 @@ export const EditorTemplatesTab: React.FC = () => {
                       <EditorTemplateCard
                         key={`editor-template-${template.id}`}
                         template={template}
-                        onClick={(id: string) => setTemplateId(id)}
+                        onClick={(id: string) => setSelectedTemplateId(id)}
                       />
                     ))}
                   </>

@@ -8,6 +8,7 @@
   display: flex;
   flex-direction: column;
   transition: .225s ease all;
+  max-width: 346px;
 
   &_choosen {
     border: 1px solid map-get($fresh-theme-colors, 'pink');

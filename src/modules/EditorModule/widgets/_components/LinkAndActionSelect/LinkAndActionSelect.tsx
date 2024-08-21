@@ -147,12 +147,16 @@ export const LinkAndActionSelect: React.FC<LinkAndActionSelectProps> = ({
     }
   }, []);
 
+  useEffect(() => {
+    if (currentValue?.type === 'story' && selectedStory) {
+      setSelectActionType('story');
+    }
+  }, [currentValue]);
+
   const [selectActionType, setSelectActionType] = useState<string | null>(null);
 
   const handleChangeActionType = (option: string) => {
     setSelectActionType(option);
-
-    setSelectedStory(null);
   };
 
   const handleStoryChoose = (storyId: string) => {
@@ -216,6 +220,10 @@ export const LinkAndActionSelect: React.FC<LinkAndActionSelectProps> = ({
   }, [currentValueDebounced]);
 
   const getDisplayValue = () => {
+    if (currentValue?.type === 'story' && selectActionType === 'story') {
+      return `id${currentValue.value}}`;
+    }
+
     if (selectActionType === 'link') {
       return t('editor.linkPlaceholder');
     }
@@ -236,15 +244,11 @@ export const LinkAndActionSelect: React.FC<LinkAndActionSelectProps> = ({
       return params.storyId;
     }
 
-    if (currentValue.type === 'story') {
-      return `id${currentValue.value}}`;
-    }
-
     return currentValue.value;
   };
 
   const getTitleIcon = () => {
-    if (selectedStory) {
+    if (selectedStory && selectActionType === 'story') {
       return <StoryPreviewIcon story={selectedStory} />;
     }
 
@@ -290,6 +294,9 @@ export const LinkAndActionSelect: React.FC<LinkAndActionSelectProps> = ({
 
       {selectActionType === 'story' && (
         <SettingsStoriesPreview
+          currentStoryId={
+            currentValue?.type === 'story' ? (currentValue?.value as string) : undefined
+          }
           stories={storiesToSelect}
           onClick={handleStoryChoose}
           onCreateStory={handleCreateStory}

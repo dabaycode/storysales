@@ -108,6 +108,17 @@ export const StoriesTemplatesCatalogContainer: React.FC<StoriesTemplatesCatalogC
     }
   };
 
+  const openEditModal = (templateId: string) => {
+    const currentTemplate = templates.templates.find(
+      (itemTemplate) => itemTemplate.id === templateId
+    );
+
+    if (currentTemplate) {
+      setTemplate(currentTemplate);
+      setIsCreateTemplateModalOpen(true);
+    }
+  };
+
   const initialCroppedState = {
     dataUrl: null,
     blob: null
@@ -189,6 +200,7 @@ export const StoriesTemplatesCatalogContainer: React.FC<StoriesTemplatesCatalogC
                       key={`story-template-card-${item.id}`}
                       template={item}
                       onChooseTemplate={onChooseTemplate}
+                      onEditClick={openEditModal}
                       onPublish={handlePublishTemplate}
                       onRemove={openRemoveModal}
                       onSelectTemplate={onSelectTemplate}
@@ -207,12 +219,19 @@ export const StoriesTemplatesCatalogContainer: React.FC<StoriesTemplatesCatalogC
         handleDeleteTemplate={() => (template ? handleRemoveTemplate(template.id) : undefined)}
         isOpen={isDeleteModalOpen}
         title={template?.title ?? ''}
-        onClose={() => setIsDeleteModalOpen(false)}
+        onClose={() => {
+          setIsDeleteModalOpen(false);
+          setTemplate(null);
+        }}
       />
 
       <CreateTemplateModal
         isOpen={isCreateTemplateModalOpen}
-        onClose={() => setIsCreateTemplateModalOpen(false)}
+        template={template ?? undefined}
+        onClose={() => {
+          setIsCreateTemplateModalOpen(false);
+          setTemplate(null);
+        }}
       />
 
       <AddTemplatesModal
