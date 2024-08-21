@@ -959,6 +959,52 @@ export const fetchGetTemplateStories = createAsyncThunk(
   }
 );
 
+export const fetchUpdateTemplateStory = createAsyncThunk(
+  'templateStories/fetchUpdateTemplateStory',
+  async (
+    params: {
+      templateId: string;
+      story: Story;
+    },
+    { dispatch, getState }
+  ) => {
+    dispatch(
+      templateStoriesSlice.actions.setChangedObjectSavingStatusByLayersGroupId({
+        layersGroupId: params.story.layerData.layersGroupId,
+        status: SaveStatus.SAVING
+      })
+    );
+
+    const state = getState() as RootState;
+
+    const defaultLocale = state.appManager.current?.appLocalization.default;
+    const currentLocale = state.appManager.currentLocale ?? defaultLocale;
+
+    const locales = state.appManager.current?.appLocalization.languages.map(
+      (lang: any) => lang.shortName
+    );
+
+    dispatch(templateStoriesSlice.actions.updateStoryWithoutSaving(params.story));
+
+    if (params.templateId && currentLocale) {
+      await API.templateStories.update({
+        templateId: params.templateId,
+        story: params.story,
+        currentLocale,
+        defaultLocale,
+        locales
+      });
+    }
+
+    dispatch(
+      templateStoriesSlice.actions.setChangedObjectSavingStatusByLayersGroupId({
+        layersGroupId: params.story.layerData.layersGroupId,
+        status: SaveStatus.SAVED
+      })
+    );
+  }
+);
+
 export const fetchUpdateTemplateStoryBackground = createAsyncThunk(
   'templateStories/fetchUpdateStoryBackground',
   async (

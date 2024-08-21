@@ -350,7 +350,8 @@ export const DashboardStories: React.FC<PropsType> = ({ isLoading, type }) => {
                             {t('dashboard.stories.openInEditor')}
                           </Link>
                         )}
-                        {story.storyData[currentLocale].status === StoryStatus.DRAFT &&
+                        {(story.storyData[currentLocale].status === StoryStatus.DRAFT ||
+                          story.isHasUnpublishedChanges) &&
                           story.background.type !== BackgroundColorType.TRANSPARENT && (
                             <button
                               className={b('btn')}

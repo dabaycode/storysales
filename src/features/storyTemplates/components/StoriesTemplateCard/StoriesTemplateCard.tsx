@@ -21,6 +21,7 @@ interface StoriesTemplateCardProps {
   isChoosen?: boolean;
   isLoading?: boolean;
   isAdmin?: boolean;
+  onEditClick?: (id: string) => void;
   onPublish?: (id: string) => void;
   onUnpublish?: (id: string) => void;
   onRemove?: (id: string) => void;
@@ -42,7 +43,8 @@ export const StoriesTemplateCard: React.FC<StoriesTemplateCardProps> = ({
   onSelectTemplate,
   onPublish,
   onUnpublish,
-  onRemove
+  onRemove,
+  onEditClick
 }) => {
   const isMobile = useIsMobile();
 
@@ -204,6 +206,15 @@ export const StoriesTemplateCard: React.FC<StoriesTemplateCardProps> = ({
               size="sm"
               text={t('dashboard.stories.removeToDraft')}
               onClick={() => onUnpublish(template.id)}
+            />
+          )}
+
+          {onEditClick && (
+            <FreshButton
+              color="transparent-grey"
+              size="sm"
+              text={t('dashboard.stories.edit')}
+              onClick={() => onEditClick(template.id)}
             />
           )}
 

@@ -3,12 +3,16 @@ import { RootState, useAppDispatch } from '@store';
 import {
   GroupsType,
   StoriesGroup,
+  StoriesTemplateBase,
   Story,
   StoryLayer,
   fetchCreateStory,
+  fetchCreateTemplateStory,
   fetchUpdateGroup,
   fetchUpdateOnboarding,
-  fetchUpdateStory
+  fetchUpdateStory,
+  fetchUpdateTemplate,
+  fetchUpdateTemplateStory
 } from '@features';
 import { nanoid } from 'nanoid';
 import { useParams } from 'react-router-dom';
@@ -18,8 +22,8 @@ import { BackgroundColorType } from '@storysdk/react';
 import { asyncForEach } from '@utils';
 
 interface UseCreateStoriesFromTemplateProps {
-  currentAppId: string;
-  currentGroup?: StoriesGroup;
+  currentAppId?: string;
+  currentGroup?: StoriesGroup | StoriesTemplateBase;
   templateSettings?: any;
   lastPosition?: number;
   onBeforeCreating?: () => void;
@@ -65,7 +69,7 @@ export const useCreateStoriesFromTemplate = ({
 
   const create = useCallback(
     async (stories: StoryLayer[], isApplyToStory?: boolean) => {
-      if (!currentAppId || !currentGroup) {
+      if ((!currentAppId && currentGroup?.type !== GroupsType.TEMPLATE) || !currentGroup) {
         return;
       }
 
@@ -115,7 +119,28 @@ export const useCreateStoriesFromTemplate = ({
       let index = 0;
 
       await asyncForEach(newCurrentStories, async (story: Story) => {
-        if (selectedStory && index === 0) {
+        if (currentGroup.type === GroupsType.TEMPLATE) {
+          if (selectedStory && index === 0) {
+            dispatch(
+              fetchUpdateTemplateStory({
+                templateId: currentGroup.id,
+                story: {
+                  ...story,
+                  id: selectedStory.id,
+                  position: selectedStory.position,
+                  layerData: selectedStory.layerData
+                }
+              })
+            );
+          } else {
+            dispatch(
+              fetchCreateTemplateStory({
+                templateId: currentGroup.id,
+                story
+              })
+            );
+          }
+        } else if (selectedStory && index === 0) {
           dispatch(
             fetchUpdateStory({
               appId: currentAppId,
@@ -128,7 +153,7 @@ export const useCreateStoriesFromTemplate = ({
               }
             })
           );
-        } else {
+        } else if (currentAppId) {
           dispatch(
             fetchCreateStory({
               appId: currentAppId,
@@ -150,10 +175,11 @@ export const useCreateStoriesFromTemplate = ({
         const params = {
           appId: currentAppId,
           groupId: currentGroup.id,
+          templateId: currentGroup.id,
           active: currentGroup.active,
           title: currentGroup.title,
-          startTime: currentGroup.startDate,
-          endTime: currentGroup.endDate,
+          startTime: (currentGroup as StoriesGroup).startDate ?? null,
+          endTime: (currentGroup as StoriesGroup).endDate ?? null,
           noNotification: true,
           settings: {
             ...currentGroup.settings,
@@ -165,6 +191,8 @@ export const useCreateStoriesFromTemplate = ({
           dispatch(fetchUpdateGroup(params));
         } else if (currentGroup.type === GroupsType.ONBOARDING) {
           dispatch(fetchUpdateOnboarding(params));
+        } else if (currentGroup.type === GroupsType.TEMPLATE) {
+          dispatch(fetchUpdateTemplate(params));
         }
       }
 
@@ -173,12 +201,11 @@ export const useCreateStoriesFromTemplate = ({
     [
       currentAppId,
       currentGroup,
+      getSelectedStory,
       onBeforeCreating,
-      templateSettings,
+      templateSettings?.scoreResultLayersGroupId,
       onAfterCreating,
-      dispatch,
-      selectedLayersGroupId,
-      currentStories
+      dispatch
     ]
   );
 

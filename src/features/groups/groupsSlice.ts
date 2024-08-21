@@ -251,7 +251,7 @@ export const fetchUpdateGroup = createAsyncThunk(
   'groups/fetchUpdateGroup',
   async (
     params: {
-      appId: string;
+      appId?: string;
       groupId: string;
       title: string;
       active?: boolean;
@@ -268,7 +268,7 @@ export const fetchUpdateGroup = createAsyncThunk(
     const groups = state.groups.groups;
     const currentGroup = groups.find((item: StoriesGroup) => item.id === params.groupId);
 
-    if (!currentLocale) {
+    if (!currentLocale || !params.appId) {
       return;
     }
 

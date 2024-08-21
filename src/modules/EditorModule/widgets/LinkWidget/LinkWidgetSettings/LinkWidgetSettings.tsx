@@ -1,4 +1,4 @@
-import React, { useCallback } from 'react';
+import React, { useCallback, useEffect, useMemo } from 'react';
 import {
   SettingsBox,
   FontSizeIcon,
@@ -32,6 +32,7 @@ import { GroupsType } from '@features';
 import { useAppDispatch } from '@store';
 import { Icon } from '@components';
 import { Drop } from '@custom';
+import { useDebounce } from '@hooks';
 
 const COLOR_THEMES: ColorThemesItemColor[] = [
   {
@@ -201,6 +202,19 @@ export const LinkWidgetSettings = React.memo((props: LinkWidgetSettingsProps) =>
     },
     [dispatch]
   );
+
+  const textDebounce = useDebounce(params.text, 100);
+
+  const textWidth = useMemo(() => Math.round((textDebounce.length * params.fontSize) / 1.25), [
+    textDebounce,
+    params.fontSize
+  ]);
+
+  useEffect(() => {
+    if (textWidth && position.realWidth < textWidth) {
+      handleChangePosition('width')(textWidth);
+    }
+  }, [textWidth]);
 
   return (
     <>

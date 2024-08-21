@@ -251,7 +251,8 @@
                 "templateNamePlaceholder": "Enter template name",
                 "templateDescription": "Template description",
                 "templateDescriptionPlaceholder": "Enter template description",
-                "addBtn": "Add template"
+                "addBtn": "Add template",
+                "updateBtn": "Update template"
             },
             "addTemplate": {
                 "chooseGroup": "Choose group",
@@ -303,6 +304,7 @@
             "publishAllStories": "Publish all stories",
             "remove": "Remove",
             "delete": "Delete",
+            "edit": "Edit",
             "removeToDraft": "Remove to draft",
             "openInEditor": "Open in editor",
             "all": "All",
