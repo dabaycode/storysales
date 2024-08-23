@@ -2,6 +2,8 @@
 
 .LocaleAdd {
   position: relative;
+  display: flex;
+  flex-direction: column;
 
   &__btn {
     width: 320px;
@@ -90,6 +92,14 @@
   &__addIcon {
     width: 6px;
     height: 6px;
+  }
+
+  &__select {
+    &_top {
+      position: absolute;
+      bottom: 56px;
+      left: 0;
+    }
   }
 
   &__localesList {

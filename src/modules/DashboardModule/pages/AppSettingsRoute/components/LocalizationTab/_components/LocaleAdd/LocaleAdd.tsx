@@ -1,8 +1,9 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import block from 'bem-cn';
 import { useTranslation } from 'react-i18next';
 import { useGetActionByAccess } from '@features';
 import { AppFeatures } from '@features/user/consts';
+import { useWindowHeight } from '@react-hook/window-size';
 import { IconAddPlus, SearchSelect } from '@components';
 import { useVisible } from '@hooks';
 import { LocaleType } from '../LocaleItem/LocaleItem';
@@ -18,6 +19,7 @@ interface Props {
 
 export const LocaleAdd: React.FC<Props> = ({ locales, appLocales, onLocaleClick }) => {
   const { ref, isVisible, setIsVisible } = useVisible(false);
+  const [isTop, setIsTop] = React.useState(false);
 
   const { t } = useTranslation();
 
@@ -33,6 +35,16 @@ export const LocaleAdd: React.FC<Props> = ({ locales, appLocales, onLocaleClick 
   };
 
   const onAddButtonClick = useGetActionByAccess();
+
+  const height = useWindowHeight();
+
+  useEffect(() => {
+    if (ref.current && height < ref.current.getBoundingClientRect().bottom) {
+      setIsTop(true);
+    } else {
+      setIsTop(false);
+    }
+  }, [height, ref, isVisible]);
 
   return (
     <div className={b()}>
@@ -53,7 +65,12 @@ export const LocaleAdd: React.FC<Props> = ({ locales, appLocales, onLocaleClick 
       </button>
 
       {isVisible && (
-        <div ref={ref}>
+        <div
+          className={b('select', {
+            top: appLocales.length > 2 && isTop
+          })}
+          ref={ref}
+        >
           <SearchSelect
             className={b('selectModal').toString()}
             options={locales

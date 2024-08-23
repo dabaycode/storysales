@@ -1077,32 +1077,26 @@ export const fetchUpdateStoryBackground = createAsyncThunk(
 
     const currentLocale = appManager.currentLocale || appManager.current?.appLocalization.default;
 
-    let storageData;
+    const storageData = await API.storage.create({
+      file: params.background.value,
+      onUploadProgress: params.onUploadProgress,
+      modalProgressId: params.modalProgressId
+    });
 
-    if (params.background) {
-      storageData = await API.storage.create({
-        file: params.background.value,
-        onUploadProgress: params.onUploadProgress,
-        modalProgressId: params.modalProgressId
-      });
-    }
-
-    if (storageData && storageData.data && !storageData.data.error) {
-      if (storageData && storageData.data) {
-        dispatch(
-          storiesSlice.actions.setBackground({
-            storyId: params.storyId,
-            layersGroupId: params.layersGroupId,
-            currentLocale,
-            background: {
-              type: params.background.type,
-              value: storageData.data.data.file_url,
-              fileId: storageData.data.data.id,
-              metadata: params.background.metadata
-            }
-          })
-        );
-      }
+    if (storageData?.data && !storageData.data.error) {
+      dispatch(
+        storiesSlice.actions.setBackground({
+          storyId: params.storyId,
+          layersGroupId: params.layersGroupId,
+          currentLocale,
+          background: {
+            type: params.background.type,
+            value: storageData.data.data.file_url,
+            fileId: storageData.data.data.id,
+            metadata: params.background.metadata
+          }
+        })
+      );
     } else {
       dispatch(
         informSlice.actions.addMessage({
