@@ -37,7 +37,10 @@ export const ChooseTemplatePage: React.FC<ChooseTemplatePageProps> = ({
   const { t } = useTranslation();
 
   useFetchTemplates({
-    category: Templates.Category.STORIES,
+    category:
+      currentGroup.type === GroupsType.GROUP
+        ? Templates.Category.STORIES
+        : Templates.Category.ONBOARDING,
     isWithStories: true,
     isOnlyActive: true
   });
