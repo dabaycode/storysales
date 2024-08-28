@@ -33,6 +33,7 @@ import { useAppDispatch } from '@store';
 import { Icon } from '@components';
 import { Drop } from '@custom';
 import { useDebounce } from '@hooks';
+import { getUrlFromString } from '@utils';
 
 const COLOR_THEMES: ColorThemesItemColor[] = [
   {
@@ -138,24 +139,22 @@ export const LinkWidgetSettings = React.memo((props: LinkWidgetSettingsProps) =>
   };
 
   const hanldeChangeLink = (value: string) => {
-    const isUrl = value.match(/^(http|https):\/\/[^ "]+$/);
+    const url = getUrlFromString(value);
 
-    if (!isUrl) {
+    if (url) {
+      const protocol = url[1];
+      const hostName = url[4];
+
+      onChange({
+        ...params,
+        url: protocol ? value : `https://${value}`,
+        text: hostName
+      });
+    } else {
       onChange({
         ...params,
         url: value
       });
-    } else {
-      const url = new URL(value);
-      const hostName = url.hostname.split('.').filter((item) => item !== 'www')[0];
-
-      if (hostName) {
-        onChange({
-          ...params,
-          url: value,
-          text: hostName
-        });
-      }
     }
   };
 
@@ -285,7 +284,7 @@ export const LinkWidgetSettings = React.memo((props: LinkWidgetSettingsProps) =>
           name="url"
           placeholder={t('editor.link')}
           value={params.url ?? ''}
-          onChange={(fieldName, value) => hanldeChangeLink(value)}
+          onChange={(_, value) => hanldeChangeLink(value)}
         />
       </SettingsBox.Group>
 
