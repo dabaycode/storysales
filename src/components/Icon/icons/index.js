@@ -139,6 +139,7 @@ import IconUploadArrow from './icon-upload-arrow';
 import IconStartOnboarding from './icon-start-onboarding';
 import IconPencil from './icon-pencil';
 import IconWarning from './icon-warning';
+import IconCloseCircle from './icon-close-circle';
 
 export {
   IconElementAlignBottom,
@@ -281,5 +282,6 @@ export {
   IconResend,
   IconStartOnboarding,
   IconPencil,
-  IconWarning
+  IconWarning,
+  IconCloseCircle
 };

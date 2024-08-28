@@ -1,13 +1,14 @@
 import React from 'react';
 import block from 'bem-cn';
 import { useTranslation } from 'react-i18next';
-import { StoriesTemplateBase, StoriesTemplateCard, StoryLayers } from '@features';
+import { StoriesTemplateBase, StoriesTemplateCard, Story, StoryLayers } from '@features';
 import './StoriesTemplatesContainer.scss';
 
 const b = block('StoriesTemplatesContainer');
 
 interface StoriesTemplatesContainerProps {
   choosenTemplateId?: string;
+  chosenStoryIds?: string[];
   templates: StoriesTemplateBase[];
   isLoading?: boolean;
   onSelectTemplate?: (templateId: string) => void;
@@ -17,6 +18,7 @@ interface StoriesTemplatesContainerProps {
 export const StoriesTemplatesContainer: React.FC<StoriesTemplatesContainerProps> = ({
   choosenTemplateId,
   templates,
+  chosenStoryIds,
   isLoading,
   onSelectTemplate,
   onChooseTemplate
@@ -38,7 +40,8 @@ export const StoriesTemplatesContainer: React.FC<StoriesTemplatesContainerProps>
             {templates.length > 0 ? (
               templates.map((template) => (
                 <StoriesTemplateCard
-                  isChoosen={choosenTemplateId === template.id}
+                  chosenStoryIds={chosenStoryIds}
+                  isChoosen={choosenTemplateId === template.id && !!chosenStoryIds?.length}
                   isPreviewAvailable
                   key={`template-card-${template.id}`}
                   template={template}

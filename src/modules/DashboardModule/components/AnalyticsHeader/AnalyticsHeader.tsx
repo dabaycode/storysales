@@ -8,8 +8,8 @@ import { DateTime } from 'luxon';
 import { Link } from 'react-router-dom';
 import { FreshDatepicker } from '@components/_fresh';
 import { HeaderBackButton } from '@components';
-import './AnalyticsHeader.scss';
 import { useIsMobile } from '@hooks';
+import './AnalyticsHeader.scss';
 
 const b = block('AnalyticsHeader');
 

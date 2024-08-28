@@ -216,7 +216,10 @@
                 "title": "Add new story group",
                 "groupName": "Group name",
                 "groupNamePlaceholder": "Enter group name",
-                "addBtn": "Add group"
+                "addBtn": "Add group",
+                "whatDoYouWantToCreate": "What do you want to create?",
+                "storiesDescription": "Stories widget (like Instagram) with photo and video support. Suitable for mobile apps and websites",
+                "onboardingDescription": "Step-by-step tutorial for mobile apps. Vertical format"
             },
             "editGroup": {
                 "title": "Edit group",
