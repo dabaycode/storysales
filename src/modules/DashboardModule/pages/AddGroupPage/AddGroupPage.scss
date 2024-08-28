@@ -13,6 +13,64 @@
     gap: 12px;
   }
 
+  &__creationTabs {
+    width: 600px;
+    background: #FFFFFF;
+    border-radius: 24px;
+    padding: 40px;
+
+    @media (max-width: map-get($grid-breakpoints, lg)) {
+      width: 100%;
+      padding: 20px;
+    }
+  }
+
+  &__creationTabsContainer {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+
+    @media (max-width: map-get($grid-breakpoints, lg)) {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  &__creationTabItemTitle {
+    display: flex;
+    gap: 16px;
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 600;
+    line-height: 20px;
+    color: map-get($fresh-theme-colors, 'pink');
+    margin-bottom: 10px;
+    align-items: center;
+  }
+
+  &__creationTabItemDescription {
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 20px;
+    color: map-get($fresh-theme-colors, 'grey');
+    margin: 0;
+    text-align: left;
+  }
+
+  &__creationTabItem {
+    cursor: pointer;
+    padding: 16px;
+    border-radius: 16px;
+    border: 1px solid map-get($fresh-theme-colors, 'grey-light');
+    transition: .225s ease all;
+    display: flex;
+    flex-direction: column;
+
+    &:hover {
+      border-color: map-get($fresh-theme-colors, 'pink');
+    }
+  }
+
   &__container {
     width: 440px;
     background: #FFFFFF;
@@ -61,8 +119,8 @@
     }
 
     &_active {
-      border-color: #FD19CC;
-      color: #FD19CC;
+      border-color: map-get($fresh-theme-colors, 'pink');
+      color: map-get($fresh-theme-colors, 'pink');
     }
   }
 
@@ -79,7 +137,7 @@
       fill: map-get($fresh-theme-colors, 'grey');
 
       &.AddGroupPage__icon_active {
-        fill: #FD19CC;
+        fill: map-get($fresh-theme-colors, 'pink');
       }
     }
 
@@ -87,7 +145,7 @@
       stroke: map-get($fresh-theme-colors, 'grey');
 
       &.AddGroupPage__icon_active {
-        stroke: #FD19CC;
+        stroke: map-get($fresh-theme-colors, 'pink');
       }
     }
   }

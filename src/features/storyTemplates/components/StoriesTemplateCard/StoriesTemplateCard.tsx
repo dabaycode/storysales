@@ -1,6 +1,13 @@
 import React, { useCallback, useMemo, useState } from 'react';
 import block from 'bem-cn';
-import { STORY_WIDTH, StoriesTemplateBase, StoryLayers, StoryPreview, Templates } from '@features';
+import {
+  STORY_WIDTH,
+  StoriesTemplateBase,
+  Story,
+  StoryLayers,
+  StoryPreview,
+  Templates
+} from '@features';
 import { useTranslation } from 'react-i18next';
 import { useHistory } from 'react-router-dom';
 import { CustomGroupControl, GroupType } from '@storysdk/react';
@@ -17,6 +24,7 @@ const b = block('StoriesTemplateCard');
 
 interface StoriesTemplateCardProps {
   template?: StoriesTemplateBase;
+  chosenStoryIds?: string[];
   isPreviewAvailable?: boolean;
   isChoosen?: boolean;
   isLoading?: boolean;
@@ -39,6 +47,7 @@ export const StoriesTemplateCard: React.FC<StoriesTemplateCardProps> = ({
   isLoading,
   isAdmin,
   isPreviewAvailable,
+  chosenStoryIds,
   onChooseTemplate,
   onSelectTemplate,
   onPublish,
@@ -117,7 +126,7 @@ export const StoriesTemplateCard: React.FC<StoriesTemplateCardProps> = ({
       <div className={b('preview')}>
         {storiesToRender?.map((story) => (
           <div className={b('previewItem')} key={`story-preveiw-card-${story.id}`}>
-            {isChoosen && (
+            {chosenStoryIds?.includes(story.id) && (
               <FreshCheckbox
                 className={b('previewCheckbox').toString()}
                 name={`choose-checkbox-${story.id}`}

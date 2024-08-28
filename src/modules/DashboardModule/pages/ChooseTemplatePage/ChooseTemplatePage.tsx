@@ -7,8 +7,10 @@ import {
   StoriesTemplatesContainer,
   StoriesTemplatesItemContainer,
   Story,
+  STORY_WIDTH,
   StoryLayer,
   StoryLayers,
+  StoryPreview,
   Templates,
   useFetchTemplates
 } from '@features';
@@ -19,6 +21,8 @@ import { RootState } from '@store';
 import { useSelector } from 'react-redux';
 import { FreshButton } from '@components/_fresh';
 import { useCreateStoriesFromTemplate } from '@hooks';
+import { IconCloseCircle } from '@components';
+
 import './ChooseTemplatePage.scss';
 
 const b = block('ChooseTemplatePage');
@@ -28,6 +32,8 @@ interface ChooseTemplatePageProps {
   templateId?: string;
   onSelectTemplate: (templateId: string) => void;
 }
+
+const CHOSEN_STORY_WIDTH = 38;
 
 export const ChooseTemplatePage: React.FC<ChooseTemplatePageProps> = ({
   currentGroup,
@@ -47,6 +53,7 @@ export const ChooseTemplatePage: React.FC<ChooseTemplatePageProps> = ({
 
   const currentAppId = useSelector((store: RootState) => store.appManager.current?.id) ?? '';
   const currentGroupId = useSelector((store: RootState) => store.groups.current) ?? '';
+  const currentOnboardingId = useSelector((store: RootState) => store.onboardings.current) ?? '';
 
   const [currentTemplate, setCurrentTemplate] = React.useState<StoriesTemplateBase | null>(null);
 
@@ -67,10 +74,10 @@ export const ChooseTemplatePage: React.FC<ChooseTemplatePageProps> = ({
 
   const history = useHistory();
 
-  const handleGoToDashboard = useCallback(() => {
+  const handleGoToEditor = useCallback(() => {
     history.push(
-      `/dashboard/${currentAppId}/${currentGroup.type === GroupsType.GROUP ? 'stories' : 'onboarding'
-      }/${currentGroupId}`
+      `/editor/${currentAppId}/${currentGroup.type === GroupsType.GROUP ? 'group' : 'onboarding'}/${currentGroup.type === GroupsType.GROUP ? currentGroupId : currentOnboardingId
+      }`
     );
   }, [currentAppId, currentGroupId, history, currentGroup]);
 
@@ -94,7 +101,7 @@ export const ChooseTemplatePage: React.FC<ChooseTemplatePageProps> = ({
     currentGroup,
     templateSettings: currentTemplate?.settings,
     onBeforeCreating: () => setIsContinueDisabled(true),
-    onAfterCreating: handleGoToDashboard
+    onAfterCreating: handleGoToEditor
   });
 
   const chooseStory = useCallback(
@@ -128,22 +135,39 @@ export const ChooseTemplatePage: React.FC<ChooseTemplatePageProps> = ({
 
   useEffect(() => {
     if (templates.status === 'loaded' && !templates.templates.length) {
-      handleGoToDashboard();
+      handleGoToEditor();
     }
-  }, [handleGoToDashboard, templates]);
+  }, [handleGoToEditor, templates]);
 
   return (
     <div className={b()}>
       <div className={b('header')}>
-        <GroupItem group={currentGroup} hoveringGroup={null} isActive isDisabled />
+        <div className={b('groupContainer')}>
+          <GroupItem group={currentGroup} hoveringGroup={null} isActive isDisabled />
+          {chosenStories.length > 0 && (
+            <div className={b('chosenStories')}>
+              {chosenStories.map((story) => (
+                <div className={b('chosenStory')} key={story.id}>
+                  <button
+                    className={b('chosenStoryRemoveBtn')}
+                    onClick={() => chooseStory(story.layers[story.activeLayerId])}
+                  >
+                    <IconCloseCircle />
+                  </button>
+                  <div className={b('chosenStoryPreview')}>
+                    <StoryPreview
+                      isOnboarding={currentGroup.type === GroupsType.ONBOARDING}
+                      scaleIndex={CHOSEN_STORY_WIDTH / STORY_WIDTH}
+                      story={story.layers[story.activeLayerId]}
+                      templateVariant
+                    />
+                  </div>
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
         <div className={b('btnsContainer')}>
-          <FreshButton
-            className={b('btn').toString()}
-            color="transparent-grey"
-            size="lg"
-            text={t('dashboard.templates.skipStep')}
-            onClick={handleGoToDashboard}
-          />
           <FreshButton
             className={b('btn').toString()}
             disabled={!chosenStories.length || isContinueDisabled}
@@ -151,12 +175,16 @@ export const ChooseTemplatePage: React.FC<ChooseTemplatePageProps> = ({
             text={`${t('dashboard.templates.continue')} (${chosenStories.length})`}
             onClick={() => createFromTemplate(chosenStories)}
           />
+          <button className={b('altBtn')} onClick={handleGoToEditor}>
+            {t('dashboard.templates.skipStep')}
+          </button>
         </div>
       </div>
       <div className={b('container')}>
         {!templateId ? (
           <StoriesTemplatesContainer
             choosenTemplateId={currentTemplate?.id ?? ''}
+            chosenStoryIds={chosenStories.map((story) => story.layers[story.activeLayerId].id)}
             isLoading={templates.status === 'pending' || templates.status === 'idle'}
             templates={templates.templates}
             onChooseTemplate={(currentTemplateId: string, stories: StoryLayers) => {
