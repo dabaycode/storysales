@@ -725,77 +725,85 @@ export const API = {
             syncToLocales ||
             (data.story_data[locale].is_sync_design_active && currentLocale === defaultLocale)
           ) {
-            data.story_data[locale] = {
-              // @ts-ignore
-              ...story.storyData[locale],
-              history: {
+            try {
+              data.story_data[locale] = {
                 // @ts-ignore
-                ...story.storyData[locale].history,
-                story_data: {
+                ...story.storyData[locale],
+                history: {
                   // @ts-ignore
-                  ...story.storyData[locale].history?.story_data,
-                  widgets: story.widgets.map((widget: WidgetObjectType) => {
-                    let newWidget = { ...widget } as WidgetObjectType;
+                  ...story.storyData[locale].history,
+                  story_data: {
+                    // @ts-ignore
+                    ...story.storyData[locale].history?.story_data,
+                    widgets: story.widgets.map((widget: WidgetObjectType) => {
+                      let newWidget = { ...widget } as WidgetObjectType;
 
-                    const textSyncLimits =
-                      SYNC_TO_LOCALES_TEXT_WIDGETS_LIMITS[
-                      newWidget.content.type as keyof typeof SYNC_TO_LOCALES_TEXT_WIDGETS_LIMITS
-                      ];
+                      const textSyncLimits =
+                        SYNC_TO_LOCALES_TEXT_WIDGETS_LIMITS[
+                        newWidget.content.type as keyof typeof SYNC_TO_LOCALES_TEXT_WIDGETS_LIMITS
+                        ];
 
-                    if (textSyncLimits) {
-                      // @ts-ignore
-                      const localeWidget = story.storyData[locale].history.story_data.widgets.find(
-                        (w: WidgetObjectType) => w.id === widget.id
-                      );
+                      if (textSyncLimits) {
+                        // @ts-ignore
+                        const localeWidget = story.storyData[
+                          locale
+                        ].history.story_data?.widgets.find(
+                          (w: WidgetObjectType) => w.id === widget.id
+                        );
 
-                      if (localeWidget) {
-                        for (const key in textSyncLimits) {
-                          if (Object.prototype.hasOwnProperty.call(textSyncLimits, key)) {
-                            if (
-                              textSyncLimits[key as keyof typeof textSyncLimits] &&
-                              ((typeof textSyncLimits[key as keyof typeof textSyncLimits] !==
-                                'object' &&
-                                widget.content.params[key as keyof typeof widget.content.params] !==
-                                localeWidget.content.params[
-                                key as keyof typeof localeWidget.content.params
-                                ]) ||
-                                typeof textSyncLimits[key as keyof typeof textSyncLimits] ===
-                                'object') &&
-                              locale !== currentLocale
-                            ) {
-                              newWidget = {
-                                ...newWidget,
-                                // @ts-ignore
-                                content: {
-                                  ...newWidget.content,
-                                  params: {
-                                    ...newWidget.content.params,
-                                    [key as keyof typeof newWidget.content.params]: localeWidget
-                                      .content.params[
-                                      key as keyof typeof localeWidget.content.params
-                                    ]
+                        if (localeWidget) {
+                          for (const key in textSyncLimits) {
+                            if (Object.prototype.hasOwnProperty.call(textSyncLimits, key)) {
+                              if (
+                                textSyncLimits[key as keyof typeof textSyncLimits] &&
+                                ((typeof textSyncLimits[key as keyof typeof textSyncLimits] !==
+                                  'object' &&
+                                  widget.content.params[
+                                  key as keyof typeof widget.content.params
+                                  ] !==
+                                  localeWidget.content.params[
+                                  key as keyof typeof localeWidget.content.params
+                                  ]) ||
+                                  typeof textSyncLimits[key as keyof typeof textSyncLimits] ===
+                                  'object') &&
+                                locale !== currentLocale
+                              ) {
+                                newWidget = {
+                                  ...newWidget,
+                                  // @ts-ignore
+                                  content: {
+                                    ...newWidget.content,
+                                    params: {
+                                      ...newWidget.content.params,
+                                      [key as keyof typeof newWidget.content.params]: localeWidget
+                                        .content.params[
+                                        key as keyof typeof localeWidget.content.params
+                                      ]
+                                    }
                                   }
-                                }
-                              };
+                                };
+                              }
                             }
                           }
                         }
                       }
-                    }
 
-                    if (widgetsIds[newWidget.id] === 1) {
-                      return newWidget;
-                    }
+                      if (widgetsIds[newWidget.id] === 1) {
+                        return newWidget;
+                      }
 
-                    return {
-                      ...newWidget,
-                      id: `W${nanoid()}`
-                    };
-                  }),
-                  background: story.background
+                      return {
+                        ...newWidget,
+                        id: `W${nanoid()}`
+                      };
+                    }),
+                    background: story.background
+                  }
                 }
-              }
-            };
+              };
+            } catch (error) {
+              console.warn('error', error);
+            }
           }
         });
 

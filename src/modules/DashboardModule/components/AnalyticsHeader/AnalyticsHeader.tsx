@@ -67,22 +67,13 @@ export const AnalyticsHeader: React.FC<AnalyticsHeaderProps> = ({
   return (
     <div className={b('header')}>
       {isLoading ? (
-        <>
-          <Skeleton
-            height={40}
-            style={{
-              borderRadius: 12
-            }}
-            width={138}
-          />
-          <Skeleton
-            height={40}
-            style={{
-              borderRadius: 12
-            }}
-            width={240}
-          />
-        </>
+        <Skeleton
+          height={40}
+          style={{
+            borderRadius: 12
+          }}
+          width={138}
+        />
       ) : (
         <div className={b('headerContainer')}>
           {withBack && appId && <HeaderBackButton link={`/dashboard/${appId}/analytics`} />}
