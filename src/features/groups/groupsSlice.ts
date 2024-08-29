@@ -106,11 +106,10 @@ export const fetchCreateGroup = createAsyncThunk(
       name: params.name,
       startTime: params.startTime,
       languages: languages?.map((item: any) => item.shortName),
-      settings: params.position
-        ? {
-          position: params.position
-        }
-        : undefined
+      settings: {
+        position: params.position ?? undefined,
+        autoplayVideos: true
+      }
     });
 
     if (data.data && !data.error) {
@@ -257,6 +256,7 @@ export const fetchUpdateGroup = createAsyncThunk(
       active?: boolean;
       image?: Blob | null;
       position?: number;
+      isAutoplayVideos?: boolean;
       noNotification?: boolean;
       startTime?: number | string | null;
       endTime?: number | string | null;
@@ -287,6 +287,10 @@ export const fetchUpdateGroup = createAsyncThunk(
 
       reqParams.title = { ...currentGroup.groupData?.title, [currentLocale]: params.title };
 
+      if (params.isAutoplayVideos !== undefined) {
+        reqParams.settings = { ...currentGroup.settings, autoplayVideos: params.isAutoplayVideos };
+      }
+
       if (params.position) {
         const duplicatedPositionGroups = groups.filter(
           (group) => group.settings?.position === params.position && group.id !== params.groupId
@@ -294,7 +298,11 @@ export const fetchUpdateGroup = createAsyncThunk(
 
         if (duplicatedPositionGroups.length) {
           await asyncForEach(duplicatedPositionGroups, async (group: StoriesGroup) => {
-            const newSettings = { ...group.settings, position: currentGroup.settings?.position };
+            const newSettings = {
+              ...group.settings,
+              position: currentGroup.settings?.position,
+              autoplayVideos: params.isAutoplayVideos ?? group.settings?.autoplayVideos
+            };
             const groupTitle = group.groupData?.title;
             const groupImage = group.groupData?.image;
 

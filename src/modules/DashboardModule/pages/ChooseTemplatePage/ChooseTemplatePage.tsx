@@ -20,7 +20,7 @@ import { useHistory } from 'react-router-dom';
 import { RootState } from '@store';
 import { useSelector } from 'react-redux';
 import { FreshButton } from '@components/_fresh';
-import { useCreateStoriesFromTemplate } from '@hooks';
+import { useCreateStoriesFromTemplate, useIsMobile } from '@hooks';
 import { IconCloseCircle } from '@components';
 
 import './ChooseTemplatePage.scss';
@@ -41,6 +41,7 @@ export const ChooseTemplatePage: React.FC<ChooseTemplatePageProps> = ({
   onSelectTemplate
 }) => {
   const { t } = useTranslation();
+  const isMobile = useIsMobile();
 
   useFetchTemplates({
     category:
@@ -81,6 +82,13 @@ export const ChooseTemplatePage: React.FC<ChooseTemplatePageProps> = ({
     );
   }, [currentAppId, currentGroupId, history, currentGroup]);
 
+  const handleGoToDashboard = useCallback(() => {
+    history.push(
+      `/dashboard/${currentAppId}/${currentGroup.type === GroupsType.GROUP ? 'stories' : 'onboarding'
+      }/${currentGroup.type === GroupsType.GROUP ? currentGroupId : currentOnboardingId}`
+    );
+  }, [currentAppId, currentGroupId, history, currentGroup]);
+
   const chooseTemplate = useCallback(
     (templateID, stories) => {
       if (currentTemplate?.id === templateID) {
@@ -101,7 +109,7 @@ export const ChooseTemplatePage: React.FC<ChooseTemplatePageProps> = ({
     currentGroup,
     templateSettings: currentTemplate?.settings,
     onBeforeCreating: () => setIsContinueDisabled(true),
-    onAfterCreating: handleGoToEditor
+    onAfterCreating: isMobile ? handleGoToDashboard : handleGoToEditor
   });
 
   const chooseStory = useCallback(
@@ -135,9 +143,13 @@ export const ChooseTemplatePage: React.FC<ChooseTemplatePageProps> = ({
 
   useEffect(() => {
     if (templates.status === 'loaded' && !templates.templates.length) {
-      handleGoToEditor();
+      if (isMobile) {
+        handleGoToDashboard();
+      } else {
+        handleGoToEditor();
+      }
     }
-  }, [handleGoToEditor, templates]);
+  }, [handleGoToEditor, handleGoToDashboard, templates]);
 
   return (
     <div className={b()}>
@@ -175,7 +187,10 @@ export const ChooseTemplatePage: React.FC<ChooseTemplatePageProps> = ({
             text={`${t('dashboard.templates.continue')} (${chosenStories.length})`}
             onClick={() => createFromTemplate(chosenStories)}
           />
-          <button className={b('altBtn')} onClick={handleGoToEditor}>
+          <button
+            className={b('altBtn')}
+            onClick={isMobile ? handleGoToDashboard : handleGoToEditor}
+          >
             {t('dashboard.templates.skipStep')}
           </button>
         </div>
