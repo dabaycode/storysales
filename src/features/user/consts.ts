@@ -78,7 +78,7 @@ export const AccesibleFeaturesByPlan = {
     [AppFeatures.LOGIC_EDITOR_MODE]: true,
     [AppFeatures.TEMPLATES]: true,
     [AppFeatures.COLLABORATORS]: true,
-    [AppFeatures.CREATE_APP]: false
+    [AppFeatures.CREATE_APP]: true
   },
   [AppPlan.STARTUP]: {
     [AppFeatures.CREATE_STORIES]: true,

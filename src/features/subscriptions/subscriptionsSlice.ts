@@ -25,6 +25,7 @@ export const DEFAULT_APP_PLAN: Subscription = {
   currency: 'usd',
   currentPeriodEnd: 0,
   currentPeriodStart: 0,
+  lastPaymentTotal: 0,
   defaultPaymentMethod: {
     type: '',
     brand: undefined,
@@ -128,6 +129,7 @@ export const fetchCreateSubscription = createAsyncThunk(
         billingCycleAnchor: data.data.billing_cycle_anchor,
         appTitle: data.data.metadata.app_title,
         appId: data.data.metadata.app_id,
+        lastPaymentTotal: data.data.latest_invoice.total,
         plan: {
           id: data.data.items.data[0].plan.id,
           amount: data.data.items.data[0].plan.amount,
@@ -276,6 +278,15 @@ export const fetchInitSubscription = createAsyncThunk(
           billingCycleAnchor: subscriptionData.data.billing_cycle_anchor,
           trialEnd: subscriptionData.data.trial_end,
           subscriptionItemId,
+          lastPaymentTotal: subscriptionData.data.latest_invoice.total,
+          coupon: subscriptionData.data.latest_invoice.discount.coupon
+            ? {
+              duration: subscriptionData.data.latest_invoice.discount.coupon.duration,
+              valid: subscriptionData.data.latest_invoice.discount.coupon.valid,
+              durationInMonths:
+                subscriptionData.data.latest_invoice.discount.coupon.duration_in_months
+            }
+            : undefined,
           defaultPaymentMethod: subscriptionData.data.default_payment_method
             ? {
               type: subscriptionData.data.default_payment_method.type,

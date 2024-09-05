@@ -17,7 +17,6 @@ interface Props {
   max?: number;
   className?: string;
   inputClassName?: string;
-  valuePostfix?: string;
   grow?: boolean;
 }
 
@@ -38,8 +37,7 @@ export const SettingsInput: React.FC<Props> = memo((props) => {
     min,
     max,
     inputClassName,
-    className,
-    valuePostfix
+    className
   } = props;
 
   const [isFirst, setIsFirst] = useState<boolean>(true);

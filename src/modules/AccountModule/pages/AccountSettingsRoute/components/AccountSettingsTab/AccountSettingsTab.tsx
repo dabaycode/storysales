@@ -161,7 +161,7 @@ export const AccountSettingsTab: React.FunctionComponent = () => {
               />
             </div>
           </div>
-
+          {/* 
           <div className={s('filedSet')}>
             <div className={s('fieldGroup')}>
               <p className={s('fieldLabel')}>{t('user.chooseYourLanguage')}</p>
@@ -199,7 +199,7 @@ export const AccountSettingsTab: React.FunctionComponent = () => {
                 </div>
               </FreshDrop>
             </div>
-          </div>
+          </div> */}
         </div>
 
         <a

@@ -272,7 +272,7 @@ export const PlansCard: FC<PlansCardProps> = ({
               {features?.map((feature, index) => (
                 <div className={b('feature')} key={feature}>
                   <IconCheckArrow className={b('featureIcon').toString()} />
-                  <p className={b('featureTitle', { bold: index < 3 && name !== AppPlan.FREE })}>
+                  <p className={b('featureTitle', { bold: index < 4 && name !== AppPlan.FREE })}>
                     {feature}
                   </p>
                 </div>

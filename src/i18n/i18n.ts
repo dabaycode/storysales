@@ -18,7 +18,8 @@ use(Backend)
   .init({
     fallbackLng: 'en',
     debug: false,
-    supportedLngs: ['en', 'ru', 'es'],
+    supportedLngs: ['en'],
+    // supportedLngs: ['en', 'ru', 'es'],
     detection: {
       order: ['localStorage', 'navigator']
     },

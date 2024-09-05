@@ -22,6 +22,7 @@ import { useParams } from 'react-router-dom';
 import { useCurrentStoriesSlice } from '@features/stories/hooks';
 import { Drop } from '@custom';
 import { Icon } from '@components';
+import { FreshDrop } from '@components/_fresh';
 import './EmojiReactionWidgetSettings.scss';
 
 const b = block('EmojiReactionWidgetSettings');
@@ -168,12 +169,13 @@ export const EmojiReactionWidgetSettings: React.FunctionComponent<Props> = (prop
             <div className={b('item')} key={`emoji-react-${index}`}>
               <div className={b('itemEmoji')}>
                 <span className={b('itemEmojiIconWrapper')}>
-                  <Drop
+                  <FreshDrop
                     control={<Emoji emoji={emoji.name} set="apple" size={18} />}
                     handleOpen={handleDropChangeOpen}
+                    isPreventClose
                   >
                     <EmojiWidget onChange={handleChangeEmoji(index)} />
-                  </Drop>
+                  </FreshDrop>
                 </span>
                 <p className={b('itemEmojiTitle')}>{emoji.name}</p>
               </div>
@@ -186,7 +188,7 @@ export const EmojiReactionWidgetSettings: React.FunctionComponent<Props> = (prop
             </div>
           ))}
           <div className={b('item', { add: true })}>
-            <Drop
+            <FreshDrop
               control={
                 <div className={b('btnContainer')}>
                   <button className={b('btn')}>
@@ -196,9 +198,10 @@ export const EmojiReactionWidgetSettings: React.FunctionComponent<Props> = (prop
                 </div>
               }
               handleOpen={handleDropOpen}
+              isPreventClose
             >
               <EmojiWidget onChange={handleAddEmoji} />
-            </Drop>
+            </FreshDrop>
           </div>
         </div>
       </SettingsBox.Group>
