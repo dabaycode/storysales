@@ -16,15 +16,15 @@ const initialState: State = {
     {
       id: 'en',
       name: 'English'
-    },
-    {
-      id: 'ru',
-      name: 'Russian'
-    },
-    {
-      id: 'es',
-      name: 'Spanish'
     }
+    // {
+    //   id: 'ru',
+    //   name: 'Russian'
+    // },
+    // {
+    //   id: 'es',
+    //   name: 'Spanish'
+    // }
   ],
   status: 'idle'
 };

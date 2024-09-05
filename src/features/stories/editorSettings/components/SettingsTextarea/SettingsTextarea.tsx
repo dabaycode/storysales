@@ -1,7 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import block from 'bem-cn';
 import './SettingsTextarea.scss';
-import { useDebounce } from '@hooks';
 
 const b = block('SettingsTextarea');
 
@@ -19,13 +18,9 @@ export const SettingsTextarea: React.FC<Props> = ({
   onChange
 }) => {
   const [state, setState] = useState(value);
-  const stateChanged = useDebounce(state);
-
   useEffect(() => {
-    if (state !== stateChanged) {
-      onChange(state);
-    }
-  }, [stateChanged]);
+    onChange(state);
+  }, [state]);
 
   useEffect(() => {
     if (state !== value) {

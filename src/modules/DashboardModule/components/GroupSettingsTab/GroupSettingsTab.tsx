@@ -38,6 +38,7 @@ interface FormProps {
   startDate: number | null;
   endDate: number | null;
   isActive: boolean;
+  isAutoplayVideos: boolean;
   image: string | null;
 }
 
@@ -54,6 +55,7 @@ export const GroupSettingsTab: React.FC = () => {
     startDate: null,
     endDate: null,
     isActive: false,
+    isAutoplayVideos: false,
     image: null
   };
 
@@ -92,7 +94,8 @@ export const GroupSettingsTab: React.FC = () => {
         name: storiesGroup.title,
         startDate: +storiesGroup.startDate || DateTime.now().toMillis(),
         endDate: +storiesGroup.endDate || null,
-        isActive: storiesGroup.active
+        isActive: storiesGroup.active,
+        isAutoplayVideos: storiesGroup.settings?.autoplayVideos ?? false
       });
     }
   }, [storiesGroup]);
@@ -132,6 +135,10 @@ export const GroupSettingsTab: React.FC = () => {
     setFormData((prevState) => ({ ...prevState, isActive: !prevState.isActive }));
   };
 
+  const handleAutoplaVideosToggle = () => {
+    setFormData((prevState) => ({ ...prevState, isAutoplayVideos: !prevState.isAutoplayVideos }));
+  };
+
   const handleSubmit = (e: any) => {
     e.preventDefault();
 
@@ -144,7 +151,8 @@ export const GroupSettingsTab: React.FC = () => {
           active: formData.isActive,
           title: formData.name ?? '',
           startTime: formData.startDate,
-          endTime: formData.endDate
+          endTime: formData.endDate,
+          isAutoplayVideos: formData.isAutoplayVideos
         })
       );
     }
@@ -227,6 +235,18 @@ export const GroupSettingsTab: React.FC = () => {
                   handleActiveToggle
                 )
               }
+            />
+          </div>
+
+          <div className={b('filedSet', { flex: 'between' })}>
+            <p className={b('fieldLabel', { noMargin: true })}>
+              {t('dashboard.groups.autoplayVideos')}
+            </p>
+
+            <FreshSwitchControl
+              className={b('switch')}
+              isChecked={formData.isAutoplayVideos}
+              onToggle={handleAutoplaVideosToggle}
             />
           </div>
 

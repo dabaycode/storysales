@@ -7,7 +7,6 @@ const CLASS_NAME = 'EmojiWidget';
 
 type PropsType = {
   selectedEmoji?: string;
-  // selectedEmoji?: EmojiProps;
   onChange: (emoji: EmojiData) => void;
 };
 
@@ -20,7 +19,6 @@ export const EmojiWidget = memo(({ selectedEmoji, onChange }: PropsType) => {
   );
   return (
     <div className={cn(CLASS_NAME)}>
-      <div className={cn(`${CLASS_NAME}__title`)}>Emoji</div>
       <div className={cn(`${CLASS_NAME}__emoji`)}>
         <Picker
           emoji={selectedEmoji}

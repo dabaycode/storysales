@@ -382,6 +382,7 @@
             "endDate": "End date",
             "dateDesc": "Your story will be live starting from the Start Date. If you wish to give a due date for your story, you can give an End Date.",
             "publishedGroup": "Published group",
+            "autoplayVideos": "Autoplay videos",
             "applyForAllSdk": "Apply style for all SDK",
             "shareLink": "Share link (only for published stories)",
             "qrDesc": "Scan QR code to launch your story. You can print and share QR code offline with your customers.",

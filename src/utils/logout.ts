@@ -7,7 +7,11 @@ import {
   informSlice,
   storiesAnalyticsGroupSlice,
   storiesSlice,
-  userSlice
+  userSlice,
+  onboardingsSlice,
+  templateStoriesSlice,
+  subscriptionsSlice,
+  templatesSlice
 } from '@features';
 import { Auth } from '@utils';
 
@@ -15,6 +19,10 @@ export const logout = (dispatch: any) => {
   dispatch(userSlice.actions.reset());
   dispatch(storiesSlice.actions.reset());
   dispatch(groupsSlice.actions.reset());
+  dispatch(templatesSlice.actions.reset());
+  dispatch(subscriptionsSlice.actions.reset());
+  dispatch(onboardingsSlice.actions.reset());
+  dispatch(templateStoriesSlice.actions.reset());
   dispatch(appsManagerSlice.actions.reset());
   dispatch(collaboratorsSlice.actions.reset());
   dispatch(groupsAnalyticsFeature.actions.reset());

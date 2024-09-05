@@ -95,7 +95,8 @@ export const fetchCreateOnboarding = createAsyncThunk(
       settings: {
         isProgressHidden: true,
         isProhibitToClose: true,
-        addToStories: false
+        addToStories: false,
+        autoplayVideos: true
       }
     });
 

@@ -31,7 +31,17 @@ export const AppOrderCard: React.FC<AppOrderCardProps> = ({ app, subscription })
   const price = useMemo(() => {
     if (!subscription) return null;
 
-    const amount = subscription.plan?.amount ? +subscription.plan.amount : 0;
+    const isCouponValid =
+      subscription.coupon?.valid &&
+      (subscription.coupon?.duration === 'forever' ||
+        (subscription?.coupon?.duration === 'repeating' &&
+          subscription.coupon?.durationInMonths > 0));
+
+    const amountWithDiscount = isCouponValid
+      ? subscription.lastPaymentTotal
+      : subscription.plan?.amount;
+
+    const amount = amountWithDiscount ? +amountWithDiscount : 0;
     const currency = subscription.plan?.currency;
     const totalAmount = amount / 100;
     const interval =

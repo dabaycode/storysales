@@ -108,63 +108,57 @@ export const AddTemplatesModal: React.FC<AddTemplatesModalProps> = (props) => {
   };
 
   return (
-    <>
-      <FreshModal
-        isOpen={isOpen}
-        isProhibitedOutsideClick={isProhibitedOutsideClick}
-        size="md"
-        onClose={onClose}
-      >
-        <div className={b()}>
-          <FreshModalTitle>
-            {category === Templates.Category.STORIES
-              ? t('dashboard.modals.addTemplate.chooseGroup')
-              : t('dashboard.modals.addTemplate.chooseOnboarding')}
-          </FreshModalTitle>
+    <FreshModal
+      isOpen={isOpen}
+      isProhibitedOutsideClick={isProhibitedOutsideClick}
+      size="md"
+      onClose={onClose}
+    >
+      <div className={b()}>
+        <FreshModalTitle>
+          {category === Templates.Category.STORIES
+            ? t('dashboard.modals.addTemplate.chooseGroup')
+            : t('dashboard.modals.addTemplate.chooseOnboarding')}
+        </FreshModalTitle>
 
-          <div className={b('fieldSet')}>
-            <p className={b('fieldSetTitle')}>
-              {t('dashboard.modals.addTemplate.chooseTemplatesStep')}
-            </p>
-            <div className={b('container')}>
-              {activeStories.map((story) => (
-                <StoryChoosePreview
-                  cardHeight={170}
-                  cardWidth={96}
-                  handleChoose={handleChooseStory}
-                  isChoosen={chosenStories.includes(story.layerData.layersGroupId)}
-                  key={`choosen-story-preview-${story.id}`}
-                  story={story}
-                />
-              ))}
-            </div>
+        <div className={b('fieldSet')}>
+          <p className={b('fieldSetTitle')}>
+            {t('dashboard.modals.addTemplate.chooseTemplatesStep')}
+          </p>
+          <div className={b('container')}>
+            {activeStories.map((story) => (
+              <StoryChoosePreview
+                cardHeight={170}
+                cardWidth={96}
+                handleChoose={handleChooseStory}
+                isChoosen={chosenStories.includes(story.layerData.layersGroupId)}
+                key={`choosen-story-preview-${story.id}`}
+                story={story}
+              />
+            ))}
           </div>
+        </div>
 
-          <div className={b('fieldSet')}>
-            <p className={b('fieldSetTitle')}>
-              {t('dashboard.modals.addTemplate.chooseGroupStep')}
-            </p>
+        <div className={b('fieldSet')}>
+          <p className={b('fieldSetTitle')}>{t('dashboard.modals.addTemplate.chooseGroupStep')}</p>
 
-            <GroupChooseItems
-              chosenGroupId={chosenGroup}
-              groups={groups}
-              type={
-                category === Templates.Category.ONBOARDING
-                  ? GroupsType.ONBOARDING
-                  : GroupsType.GROUP
-              }
-              onAddModalOpen={handleAddModalOpen}
-              onChoose={handleChooseGroup}
-            />
-          </div>
-
-          <FreshButton
-            disabled={isAddBtnDisabled}
-            text={`${t('dashboard.modals.addTemplate.addTemplates')} (${chosenStories.length})`}
-            onClick={createFromTemplates}
+          <GroupChooseItems
+            chosenGroupId={chosenGroup}
+            groups={groups}
+            type={
+              category === Templates.Category.ONBOARDING ? GroupsType.ONBOARDING : GroupsType.GROUP
+            }
+            onAddModalOpen={handleAddModalOpen}
+            onChoose={handleChooseGroup}
           />
         </div>
-      </FreshModal>
-    </>
+
+        <FreshButton
+          disabled={isAddBtnDisabled}
+          text={`${t('dashboard.modals.addTemplate.addTemplates')} (${chosenStories.length})`}
+          onClick={createFromTemplates}
+        />
+      </div>
+    </FreshModal>
   );
 };

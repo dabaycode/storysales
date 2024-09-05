@@ -26,6 +26,7 @@ interface FormProps {
   isProgressHidden: boolean;
   isProhibitToClose: boolean;
   addToStories: boolean;
+  isAutoplayVideos: boolean;
 }
 
 const b = block('GroupSettingsTab');
@@ -37,7 +38,8 @@ export const OnboardingSettingsTab: React.FC = () => {
     endDate: null,
     isProgressHidden: false,
     isProhibitToClose: false,
-    addToStories: false
+    addToStories: false,
+    isAutoplayVideos: false
   };
 
   const dispatch = useAppDispatch();
@@ -64,7 +66,8 @@ export const OnboardingSettingsTab: React.FC = () => {
         endDate: +storiesGroup.endDate || null,
         isProgressHidden: storiesGroup.settings?.isProgressHidden ?? false,
         isProhibitToClose: storiesGroup.settings?.isProhibitToClose ?? false,
-        addToStories: storiesGroup.settings?.addToStories ?? false
+        addToStories: storiesGroup.settings?.addToStories ?? false,
+        isAutoplayVideos: storiesGroup.settings?.autoplayVideos ?? false
       });
     }
   }, [storiesGroup]);
@@ -95,6 +98,10 @@ export const OnboardingSettingsTab: React.FC = () => {
     }));
   };
 
+  const handleAutoplaVideosToggle = () => {
+    setFormData((prevState) => ({ ...prevState, isAutoplayVideos: !prevState.isAutoplayVideos }));
+  };
+
   const handleSubmit = (e: any) => {
     e.preventDefault();
 
@@ -111,7 +118,8 @@ export const OnboardingSettingsTab: React.FC = () => {
             ...storiesGroup.settings,
             isProhibitToClose: formData.isProhibitToClose,
             isProgressHidden: formData.isProgressHidden,
-            addToStories: formData.addToStories
+            addToStories: formData.addToStories,
+            autoplayVideos: formData.isAutoplayVideos
           }
         })
       );
@@ -222,6 +230,17 @@ export const OnboardingSettingsTab: React.FC = () => {
             />
           </div>
 
+          <div className={b('filedSet', { flex: 'between' })}>
+            <p className={b('fieldLabel', { noMargin: true })}>
+              {t('dashboard.groups.autoplayVideos')}
+            </p>
+
+            <FreshSwitchControl
+              className={b('switch')}
+              isChecked={formData.isAutoplayVideos}
+              onToggle={handleAutoplaVideosToggle}
+            />
+          </div>
           <a
             className={b('link')}
             role="button"

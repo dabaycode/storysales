@@ -13,6 +13,12 @@ export interface Subscription {
   appId: string;
   appTitle: string;
   billingCycleAnchor: number;
+  lastPaymentTotal?: number;
+  coupon?: {
+    duration: string;
+    valid: boolean;
+    durationInMonths: number;
+  };
   defaultPaymentMethod?: {
     type: string;
     brand?: string;

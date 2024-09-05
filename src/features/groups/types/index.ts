@@ -30,6 +30,7 @@ export interface StoriesGroupSettings {
   isProgressHidden?: boolean;
   isProhibitToClose?: boolean;
   addToStories?: boolean;
+  autoplayVideos?: boolean;
   scoreType?: ScoreType;
   scoreResultLayersGroupId?: string;
   lastStoryPosition?: number;

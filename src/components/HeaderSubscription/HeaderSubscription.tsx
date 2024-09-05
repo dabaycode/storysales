@@ -38,7 +38,7 @@ export const HeaderSubscription: React.FC = () => {
           }  ${t('user.stories')}`}</span>
         <span className={b('subscriptionLimits')}>
           {userSubcription.plan}:{' '}
-          {userSubcription.plan === AppPlan.STARTUP
+          {userSubcription.plan === AppPlan.STARTUP || userSubcription.plan === AppPlan.INDIE
             ? `∞ ${t('user.projects')}`
             : `1 ${t('user.project')}`}
         </span>
