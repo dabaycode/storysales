@@ -277,7 +277,7 @@ export const fetchUpdateTemplate = createAsyncThunk(
 export const fetchTemplates = createAsyncThunk(
   'templates/fetchTemplates',
   async (
-    params: { category: Templates.Category; isWithStories?: boolean; isOnlyActive?: boolean },
+    params: { category: Templates.Category; isOnlyActive?: boolean },
     { dispatch, getState }
   ) => {
     dispatch(templatesSlice.actions.setStatus('pending'));
@@ -294,37 +294,38 @@ export const fetchTemplates = createAsyncThunk(
 
       let result: StoriesTemplateBase[] = [];
 
-      if (params.isWithStories) {
-        await asyncForEach(templates, async (currentTemplate: any) => {
-          const storiesResponse = await API.templateStories.getList({
-            templateId: currentTemplate.id
-          });
+      // if (params.isWithStories) {
+      //   await asyncForEach(templates, async (currentTemplate: any) => {
+      //     const storiesResponse = await API.templateStories.getList({
+      //       templateId: currentTemplate.id
+      //     });
 
-          if (storiesResponse.data.data && !storiesResponse.data.error && currentLocale) {
-            const rawStories = storiesResponse.data.data.map((item: any) =>
-              convertStoryFromRaw(item, currentLocale, 'exist')
-            );
-            const storiesByLayers = getStoriesByLayers(rawStories);
+      //     if (storiesResponse.data.data && !storiesResponse.data.error && currentLocale) {
+      //       const rawStories = storiesResponse.data.data.map((item: any) =>
+      //         convertStoryFromRaw(item, currentLocale, 'exist')
+      //       );
+      //       const storiesByLayers = getStoriesByLayers(rawStories);
 
-            result.push({
-              id: currentTemplate.id,
-              title: currentTemplate.title[currentLocale],
-              image: currentTemplate.image_url?.[currentLocale],
-              description: currentTemplate.description?.[currentLocale],
-              active: currentTemplate.active,
-              type: currentTemplate.type,
-              settings: currentTemplate.settings,
-              category: currentTemplate.category,
-              stories: storiesByLayers,
-              templateData: {
-                title: currentTemplate.title,
-                image: currentTemplate.image_url,
-                description: currentTemplate.description
-              }
-            });
-          }
-        });
-      } else if (currentLocale) {
+      //       result.push({
+      //         id: currentTemplate.id,
+      //         title: currentTemplate.title[currentLocale],
+      //         image: currentTemplate.image_url?.[currentLocale],
+      //         description: currentTemplate.description?.[currentLocale],
+      //         active: currentTemplate.active,
+      //         type: currentTemplate.type,
+      //         settings: currentTemplate.settings,
+      //         category: currentTemplate.category,
+      //         stories: storiesByLayers,
+      //         templateData: {
+      //           title: currentTemplate.title,
+      //           image: currentTemplate.image_url,
+      //           description: currentTemplate.description
+      //         }
+      //       });
+      //     }
+      //   });
+      // } else
+      if (currentLocale) {
         templates.forEach((currentTemplate: any) => {
           result.push({
             id: currentTemplate.id,
@@ -335,7 +336,6 @@ export const fetchTemplates = createAsyncThunk(
             type: currentTemplate.type,
             settings: currentTemplate.settings,
             category: currentTemplate.category,
-            stories: {},
             templateData: {
               title: currentTemplate.title,
               image: currentTemplate.image_url,

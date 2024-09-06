@@ -2,7 +2,13 @@ import React, { useCallback, useEffect, useMemo } from 'react';
 import block from 'bem-cn';
 import { useTranslation } from 'react-i18next';
 import { useHistory } from 'react-router-dom';
-import { Story, StoryChoosePreview, Templates, useFetchTemplateStories } from '@features';
+import {
+  Story,
+  StoryChoosePreview,
+  StoryLayers,
+  Templates,
+  useFetchTemplateStories
+} from '@features';
 import { useSelector } from 'react-redux';
 import { RootState } from '@store';
 import Skeleton from 'react-loading-skeleton';
@@ -18,6 +24,7 @@ interface StoriesTemplatesItemContainerProps {
   templateId: string;
   category?: Templates.Category;
   chosenStories: Story[];
+  stories?: StoryLayers;
   onChooseStory: (story: Story) => void;
   onChooseAllStories: () => void;
   onBack?: () => void;
@@ -34,6 +41,7 @@ export const StoriesTemplatesItemContainer: React.FC<StoriesTemplatesItemContain
   templateId,
   chosenStories,
   category,
+  stories,
   onBack,
   onChooseStory,
   onChooseAllStories,
@@ -54,7 +62,10 @@ export const StoriesTemplatesItemContainer: React.FC<StoriesTemplatesItemContain
     [templateId, templates]
   );
 
-  useFetchTemplateStories(templateId);
+  useFetchTemplateStories({
+    templateId,
+    stories
+  });
 
   const isAdmin = useIsAdmin();
 

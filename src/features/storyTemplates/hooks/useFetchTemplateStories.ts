@@ -1,10 +1,19 @@
 import { useEffect } from 'react';
 import { useSelector } from 'react-redux';
 import { RootState, useAppDispatch } from '@store';
+import { StoryLayers } from '@features/stories';
 import { usePrevious } from '@hooks';
-import { fetchGetTemplateStories } from '../templateStoriesSlice';
+import { fetchGetTemplateStories, templateStoriesSlice } from '../templateStoriesSlice';
 
-export const useFetchTemplateStories = (templateId: string, stopFetching?: boolean) => {
+export const useFetchTemplateStories = ({
+  templateId,
+  stories,
+  stopFetching
+}: {
+  templateId: string;
+  stories?: StoryLayers;
+  stopFetching?: boolean;
+}) => {
   const dispatch = useAppDispatch();
   const currentLocale = useSelector((store: RootState) => store.appManager.currentLocale);
   const storiesStatus = useSelector((store: RootState) => store.templateStories.status);
@@ -12,7 +21,9 @@ export const useFetchTemplateStories = (templateId: string, stopFetching?: boole
   const prevLocale = usePrevious(currentLocale);
 
   useEffect(() => {
-    if (
+    if (stories) {
+      dispatch(templateStoriesSlice.actions.initStories(stories));
+    } else if (
       (templatesStatus === 'loaded' && storiesStatus !== 'pending' && !stopFetching) ||
       (currentLocale && prevLocale && currentLocale !== prevLocale)
     ) {

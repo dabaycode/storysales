@@ -3,10 +3,10 @@ import block from 'bem-cn';
 import {
   STORY_WIDTH,
   StoriesTemplateBase,
-  Story,
   StoryLayers,
   StoryPreview,
-  Templates
+  Templates,
+  useGetTemplateStories
 } from '@features';
 import { useTranslation } from 'react-i18next';
 import { useHistory } from 'react-router-dom';
@@ -17,8 +17,8 @@ import { RootState } from '@store';
 import { FreshButton, FreshCheckbox } from '@components/_fresh';
 import { IconPlay } from '@components';
 import { getActiveStoriesFlattenedArr, getInitStoryParams } from '@utils';
-import './StoriesTemplateCard.scss';
 import { useIsMobile } from '@hooks';
+import './StoriesTemplateCard.scss';
 
 const b = block('StoriesTemplateCard');
 
@@ -55,6 +55,8 @@ export const StoriesTemplateCard: React.FC<StoriesTemplateCardProps> = ({
   onRemove,
   onEditClick
 }) => {
+  const templateStories = useGetTemplateStories(template?.id);
+
   const isMobile = useIsMobile();
 
   const scaleIndex = (isMobile ? CARD_WIDTH_MOBILE : CARD_WIDTH) / STORY_WIDTH;
@@ -80,8 +82,8 @@ export const StoriesTemplateCard: React.FC<StoriesTemplateCardProps> = ({
 
   const [isPreviewOpen, setIsPreviewOpen] = useState<boolean>(false);
 
-  const activeStories = useMemo(() => getActiveStoriesFlattenedArr(template?.stories ?? {}), [
-    template?.stories
+  const activeStories = useMemo(() => getActiveStoriesFlattenedArr(templateStories ?? {}), [
+    templateStories
   ]);
 
   const storiesFromTemplate = useMemo(
@@ -104,7 +106,7 @@ export const StoriesTemplateCard: React.FC<StoriesTemplateCardProps> = ({
     [storiesFromTemplate]
   );
 
-  if (isLoading || !template) {
+  if (isLoading || !templateStories || !template) {
     return (
       <div className={b()}>
         <div className={b('preview')}>
@@ -156,7 +158,7 @@ export const StoriesTemplateCard: React.FC<StoriesTemplateCardProps> = ({
             className={b('btn')}
             size="md"
             text={t('dashboard.templates.chooseAll')}
-            onClick={() => onChooseTemplate && onChooseTemplate(template.id, template.stories)}
+            onClick={() => onChooseTemplate && onChooseTemplate(template.id, templateStories)}
           />
           <CustomGroupControl
             group={{
