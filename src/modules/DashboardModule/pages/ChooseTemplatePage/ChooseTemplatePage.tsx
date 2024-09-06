@@ -12,7 +12,8 @@ import {
   StoryLayers,
   StoryPreview,
   Templates,
-  useFetchTemplates
+  useFetchTemplates,
+  useGetTemplateStories
 } from '@features';
 import block from 'bem-cn';
 import { useTranslation } from 'react-i18next';
@@ -57,6 +58,8 @@ export const ChooseTemplatePage: React.FC<ChooseTemplatePageProps> = ({
   const currentOnboardingId = useSelector((store: RootState) => store.onboardings.current) ?? '';
 
   const [currentTemplate, setCurrentTemplate] = React.useState<StoriesTemplateBase | null>(null);
+
+  const currentTemplateStories = useGetTemplateStories(currentTemplate?.id);
 
   const [chosenStories, setChosenStories] = React.useState<StoryLayer[]>([]);
   const [isContinueDisabled, setIsContinueDisabled] = React.useState<boolean>(false);
@@ -118,8 +121,8 @@ export const ChooseTemplatePage: React.FC<ChooseTemplatePageProps> = ({
         setChosenStories((prev) =>
           prev.filter((prevStory) => prevStory.id !== story.layerData.layersGroupId)
         );
-      } else if (currentTemplate) {
-        const storyLayer = Object.values(currentTemplate.stories).find(
+      } else if (currentTemplate && currentTemplateStories) {
+        const storyLayer = Object.values(currentTemplateStories).find(
           (currentLayer) => currentLayer.id === story.layerData.layersGroupId
         );
 
@@ -136,8 +139,8 @@ export const ChooseTemplatePage: React.FC<ChooseTemplatePageProps> = ({
   const chooseAllStories = useCallback(() => {
     if (chosenStories.length) {
       setChosenStories([]);
-    } else if (currentTemplate) {
-      setChosenStories(Object.values(currentTemplate.stories));
+    } else if (currentTemplate && currentTemplateStories) {
+      setChosenStories(Object.values(currentTemplateStories));
     }
   }, [chosenStories.length, currentTemplate]);
 
@@ -210,6 +213,7 @@ export const ChooseTemplatePage: React.FC<ChooseTemplatePageProps> = ({
         ) : (
           <StoriesTemplatesItemContainer
             chosenStories={chosenStories.map((story) => story.layers[story.activeLayerId])}
+            stories={currentTemplateStories ?? undefined}
             templateId={templateId}
             onBack={() => onSelectTemplate('')}
             onChooseAllStories={chooseAllStories}

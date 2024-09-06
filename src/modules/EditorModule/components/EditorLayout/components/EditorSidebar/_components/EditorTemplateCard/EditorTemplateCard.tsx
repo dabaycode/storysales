@@ -1,6 +1,6 @@
 import React, { useMemo } from 'react';
 import block from 'bem-cn';
-import { STORY_WIDTH, StoriesTemplateBase, StoryPreview } from '@features';
+import { STORY_WIDTH, StoriesTemplateBase, StoryPreview, useGetTemplateStories } from '@features';
 import Skeleton, { SkeletonTheme } from 'react-loading-skeleton';
 import { getActiveStoriesFlattenedArr, getInitStoryParams } from '@utils';
 import './EditorTemplateCard.scss';
@@ -23,8 +23,10 @@ export const EditorTemplateCard: React.FC<EditorTemplateCardProps> = ({
 }) => {
   const scaleIndex = CARD_WIDTH / STORY_WIDTH;
 
-  const activeStories = useMemo(() => getActiveStoriesFlattenedArr(template?.stories ?? {}), [
-    template?.stories
+  const templateStories = useGetTemplateStories(template?.id);
+
+  const activeStories = useMemo(() => getActiveStoriesFlattenedArr(templateStories ?? {}), [
+    templateStories
   ]);
 
   const storiesFromTemplate = useMemo(

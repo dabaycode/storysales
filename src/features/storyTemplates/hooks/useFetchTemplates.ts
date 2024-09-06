@@ -31,7 +31,7 @@ export const useFetchTemplates = ({
       ((templatesStatus !== 'pending' && appStatus === 'loaded' && !stopFetching) ||
         (currentLocale && prevLocale && currentLocale !== prevLocale))
     ) {
-      dispatch(fetchTemplates({ category, isWithStories, isOnlyActive }));
+      dispatch(fetchTemplates({ category, isOnlyActive }));
     }
   }, [dispatch, currentLocale, prevLocale, stopFetching, category, appStatus]);
 };

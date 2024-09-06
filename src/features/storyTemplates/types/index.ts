@@ -16,7 +16,7 @@ export interface StoriesTemplateBase {
   image: string;
   fileId?: string;
   description: string;
-  stories: StoryLayers;
+  stories?: StoryLayers;
   category: Templates.Category;
   type: GroupType;
   active: boolean;
