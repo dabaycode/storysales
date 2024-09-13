@@ -10,7 +10,7 @@ import {
 } from '@storysdk/react';
 import { BackgroundBlob } from '@features/stories/types';
 import block from 'bem-cn';
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { ColorChangeHandler } from 'react-color';
 import hexOpacity from 'hex-opacity';
 import './BackgroundSelector.scss';
@@ -45,6 +45,10 @@ export const BackgroundSelector: React.FC<BackgroundSelectorProps> = ({
   const { type } = useParams<{
     type: GroupsType;
   }>();
+
+  useEffect(() => {
+    setTab(initialTab ?? value.type === MediaType.VIDEO ? MediaType.IMAGE : value.type);
+  }, [value.type, initialTab]);
 
   const handleChangeColorHex = (value: string) => {
     onChange({
