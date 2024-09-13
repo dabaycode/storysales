@@ -43,8 +43,6 @@ export const renderWidgetControl = ({
 }) => {
   switch (content.type) {
     case WidgetsTypes.RECTANGLE:
-      console.log('content.params', content.params);
-
       return <RectangleWidget params={content.params} />;
     case WidgetsTypes.ELLIPSE:
       return <EllipseWidget params={content.params} />;
