@@ -52,13 +52,13 @@ export const SIZE_PRESETS: SizePresets = {
   [SizePresetKeys.IphoneLarge]: {
     title: SizePresetKeys.IphoneLarge,
     width: STORY_WIDTH,
-    height: STORY_HEIGHT_LARGE,
-    isDefault: true
+    height: STORY_HEIGHT_LARGE
   },
   [SizePresetKeys.IphoneSmall]: {
     title: SizePresetKeys.IphoneSmall,
     width: STORY_WIDTH,
-    height: STORY_HEIGHT
+    height: STORY_HEIGHT,
+    isDefault: true
   }
 };
 

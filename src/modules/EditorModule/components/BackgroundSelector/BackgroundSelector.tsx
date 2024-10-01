@@ -13,10 +13,10 @@ import block from 'bem-cn';
 import React, { useEffect, useState } from 'react';
 import { ColorChangeHandler } from 'react-color';
 import hexOpacity from 'hex-opacity';
-import './BackgroundSelector.scss';
 import { useParams } from 'react-router-dom';
 import { GroupsType } from '@features';
 import { BackgroundColorTemplates } from './_components';
+import './BackgroundSelector.scss';
 
 interface BackgroundSelectorProps {
   value: BackgroundType;
@@ -39,15 +39,15 @@ export const BackgroundSelector: React.FC<BackgroundSelectorProps> = ({
 }) => {
   const b = block('BackgroundSelector');
 
-  const [currentTab, setTab] = useState(
-    initialTab ?? value.type === MediaType.VIDEO ? MediaType.IMAGE : value.type
-  );
+  const [currentTab, setTab] = useState(initialTab);
   const { type } = useParams<{
     type: GroupsType;
   }>();
 
   useEffect(() => {
-    setTab(initialTab ?? value.type === MediaType.VIDEO ? MediaType.IMAGE : value.type);
+    const tabToOpen = value.type === MediaType.VIDEO ? MediaType.IMAGE : value.type;
+
+    setTab(initialTab || tabToOpen);
   }, [value.type, initialTab]);
 
   const handleChangeColorHex = (value: string) => {
@@ -134,13 +134,13 @@ export const BackgroundSelector: React.FC<BackgroundSelectorProps> = ({
           {isTemplatesModeOn ? (
             <BackgroundColorTemplates
               groupType={type}
-              type="color"
+              type={BackgroundColorType.COLOR}
               onChange={handleChangeColorHex}
             />
           ) : (
             <Picker
               color={value.type === BackgroundColorType.COLOR ? (value.value as string) : '#FFFFFF'}
-              type="color"
+              type={BackgroundColorType.COLOR}
               onChange={handleChangeColor}
             />
           )}
@@ -149,7 +149,7 @@ export const BackgroundSelector: React.FC<BackgroundSelectorProps> = ({
           {isTemplatesModeOn ? (
             <BackgroundColorTemplates
               groupType={type}
-              type="gradient"
+              type={BackgroundColorType.GRADIENT}
               onChange={handleChangeGradient}
             />
           ) : (

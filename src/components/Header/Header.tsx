@@ -6,7 +6,7 @@ import { useTranslation } from 'react-i18next';
 import { useSelector } from 'react-redux';
 import { RootState, useAppDispatch } from '@store';
 import { productsSlice } from '@features/products/productsSlice';
-import { UserRole } from '@features/user/types';
+import { AppPlan, UserRole } from '@features/user/types';
 import {
   Logo,
   IconSelectArrowFresh,
@@ -14,12 +14,14 @@ import {
   IconLogout,
   TrialTimer,
   HeaderAction,
-  HeaderSubscription
+  HeaderSubscription,
+  Icon
 } from '@components';
 import { Auth, logout } from '@utils';
 import { Drop } from '@custom';
 import { useGetUserSubscription } from '@hooks';
 import './Header.scss';
+import { FreshButton } from '@components/_fresh';
 
 type HeaderProps = {
   leftNav?: React.ReactElement;
@@ -90,7 +92,22 @@ export const Header: React.FC<HeaderProps> = (props) => {
         userSubcription.isSubscribed) &&
       !noSubscriptionStatus
     ) {
-      return <HeaderSubscription />;
+      return (
+        <div className={b('subscriptionContainer')}>
+          <HeaderSubscription />
+
+          {userSubcription.plan !== AppPlan.STARTUP && (
+            <FreshButton
+              leftIcon={<Icon name="upgrade-arrow" variant="icons" />}
+              size="sm"
+              text={t('plans.upgrade')}
+              onClick={() => {
+                dispatch(productsSlice.actions.setPlansModalType('update'));
+              }}
+            />
+          )}
+        </div>
+      );
     }
 
     return null;

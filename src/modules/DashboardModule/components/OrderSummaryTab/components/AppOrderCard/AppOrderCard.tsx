@@ -183,7 +183,7 @@ export const AppOrderCard: React.FC<AppOrderCardProps> = ({ app, subscription })
                   <a
                     className={b('infoItemLink')}
                     onClick={() => {
-                      setIsModalOpen(true);
+                      dispatch(productsSlice.actions.setPlansModalType('update'));
                     }}
                   >
                     {t('dashboard.billing.change')}
@@ -228,7 +228,7 @@ export const AppOrderCard: React.FC<AppOrderCardProps> = ({ app, subscription })
             />
           )}
 
-          {userSubcription.isUnpaid && (
+          {(userSubcription.isUnpaid || userSubcription.plan !== AppPlan.FREE) && (
             <FreshButton
               className={b('button')}
               size="md"
@@ -238,6 +238,17 @@ export const AppOrderCard: React.FC<AppOrderCardProps> = ({ app, subscription })
                   `${process.env.REACT_APP_STRIPE_BILLING_LINK}?prefilled_email=${userEmail}`,
                   '_blank'
                 );
+              }}
+            />
+          )}
+
+          {userSubcription.plan === AppPlan.FREE && (
+            <FreshButton
+              className={b('button')}
+              size="md"
+              text={t('plans.upgrade')}
+              onClick={() => {
+                dispatch(productsSlice.actions.setPlansModalType('update'));
               }}
             />
           )}

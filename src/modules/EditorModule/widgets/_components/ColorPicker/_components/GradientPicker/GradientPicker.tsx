@@ -1,10 +1,10 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import block from 'bem-cn';
 import hexOpacity from 'hex-opacity';
-import './GradientPicker.scss';
 import { useSelector } from 'react-redux';
 import { RootState } from '@store';
-import { Picker } from '../Picker/Picker';
+import { ColorState, Picker } from '../Picker/Picker';
+import './GradientPicker.scss';
 
 const b = block('GradientPicker');
 
@@ -14,12 +14,22 @@ interface Props {
   onChange(gradient: string[]): void;
 }
 
+type GradientState = {
+  first: ColorState;
+  second: ColorState;
+  changed: boolean;
+};
+
 const GradientPicker: React.FC<Props> = (props) => {
   const { gradient, isOpen, onChange } = props;
   const [currentColor, setCurrentColor] = useState<'first' | 'second'>('first');
-  const [gradientState, setGradient] = useState({
-    first: gradient[0],
-    second: gradient[1],
+  const [gradientState, setGradient] = useState<GradientState>({
+    first: {
+      hex: gradient[0]
+    },
+    second: {
+      hex: gradient[1]
+    },
     changed: false
   });
   const selectedLayersGroupId = useSelector(
@@ -29,18 +39,25 @@ const GradientPicker: React.FC<Props> = (props) => {
   useEffect(() => {
     if (isOpen) {
       setGradient({
-        first: gradient[0],
-        second: gradient[1],
+        first: {
+          hex: gradient[0]
+        },
+        second: {
+          hex: gradient[1]
+        },
         changed: false
       });
     }
   }, [isOpen, selectedLayersGroupId]);
 
   const handleChangeColor = useCallback(
-    (colorParams) => {
+    (colorParams: ColorState) => {
       setGradient({
         ...gradientState,
-        [currentColor]: hexOpacity.create(colorParams.hex, colorParams.rgb.a),
+        [currentColor]: {
+          ...colorParams,
+          hex: hexOpacity.create(colorParams.hex, colorParams.rgb?.a)
+        },
         changed: true
       });
     },
@@ -49,15 +66,15 @@ const GradientPicker: React.FC<Props> = (props) => {
 
   const handleChangeTwoColors = useCallback((colorParams: Array<string>) => {
     setGradient({
-      first: colorParams[0],
-      second: colorParams[1],
+      first: { ...gradientState.first, hex: colorParams[0] },
+      second: { ...gradientState.second, hex: colorParams[1] },
       changed: true
     });
   }, []);
 
   useEffect(() => {
-    if (gradientState.changed) {
-      onChange([gradientState.first, gradientState.second]);
+    if (gradientState.changed && gradientState.first.hex && gradientState.second.hex) {
+      onChange([gradientState.first.hex, gradientState.second.hex]);
     }
   }, [gradientState]);
 
@@ -66,7 +83,7 @@ const GradientPicker: React.FC<Props> = (props) => {
       <div
         className={b('selector')}
         style={{
-          background: `linear-gradient(90deg, ${gradientState.first} 0%, ${gradientState.second} 100%)`
+          background: `linear-gradient(90deg, ${gradientState.first.hex} 0%, ${gradientState.second.hex} 100%)`
         }}
       >
         <button
@@ -83,10 +100,15 @@ const GradientPicker: React.FC<Props> = (props) => {
         </button>
       </div>
       <Picker
-        color={gradientState[currentColor]}
+        color={gradientState[currentColor].hex}
+        gradientColors={[gradientState.first, gradientState.second]}
         type="gradient"
         onChange={handleChangeColor}
         onChangeGradient={handleChangeTwoColors}
+        onChangeGradientColor={handleChangeColor}
+        onToggleGradientColor={(color: 'first' | 'second') => {
+          setCurrentColor(color);
+        }}
       />
     </div>
   );

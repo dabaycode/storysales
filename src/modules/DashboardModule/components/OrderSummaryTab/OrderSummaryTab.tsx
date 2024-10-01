@@ -59,8 +59,8 @@ export const OrderSummaryTab: React.FC<OrderSummaryTabProps> = () => {
     <div className={b()}>
       <div className={b('col')}>
         <div className={b('header')}>
-          <p className={b('title')}>{t('dashboard.billing.addToBilling')}</p>
-          <p className={b('desc')}>{t('dashboard.billing.addToBillingDesc')}</p>
+          <p className={b('title')}>{t('dashboard.billing.billing')}</p>
+          <p className={b('desc')}>{t('dashboard.billing.billingSubscription')}</p>
         </div>
         <div className={b('cards')}>
           {currentApp &&

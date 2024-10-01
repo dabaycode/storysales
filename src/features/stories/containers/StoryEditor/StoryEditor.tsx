@@ -381,13 +381,15 @@ export const StoryEditor: React.FC<StoryEditorProps> = ({
           backgroundSize={backgroundSize}
           backgroundTop={backgroundTop}
           borderRadius={currentBackgroundBorderRadius}
-          cardHeight={
-            !isOnboarding ? cardSize.height - topBarHeight - bottomBarHeight : cardSize.height
-          }
-          cardTop={!isOnboarding ? cardTop + topBarHeight : cardTop}
+          cardHeight={cardSize.height}
+          cardTop={cardTop}
+          // cardHeight={
+          //   !isOnboarding ? cardSize.height - topBarHeight - bottomBarHeight : cardSize.height
+          // }
+          // cardTop={!isOnboarding ? cardTop + topBarHeight : cardTop}
           isCentered
-          isFilled={story?.background?.isFilled && !isOnboarding}
-          isLarge={isOnboarding}
+          // isFilled={story?.background?.isFilled && !isOnboarding}
+          isLarge={currentSizePreset === SizePresetKeys.IphoneLarge}
           selectedStory={story}
         />
 
@@ -466,10 +468,7 @@ export const StoryEditor: React.FC<StoryEditorProps> = ({
           style={{
             width: cardSize.width,
             height: cardSize.height,
-            borderRadius:
-              isOnboarding && currentSizePreset === SizePresetKeys.IphoneSmall
-                ? 0
-                : innerBorderRadius,
+            borderRadius: currentSizePreset === SizePresetKeys.IphoneSmall ? 0 : innerBorderRadius,
             top: cardTop
           }}
         >
@@ -495,7 +494,7 @@ export const StoryEditor: React.FC<StoryEditorProps> = ({
 
         <StoryEditorSafeZones
           backgroundSize={backgroundSize}
-          backgroundTop={!isOnboarding ? cardTop : backgroundTop}
+          backgroundTop={cardTop}
           borderRadius={isReadOnly ? PREVIEW_BORDER_RADIUS : currentBackgroundBorderRadius}
           bottomBarHeight={bottomBarHeight}
           cardHeight={cardSize.height}
@@ -503,7 +502,7 @@ export const StoryEditor: React.FC<StoryEditorProps> = ({
           isCentered
           isFilled={story?.background?.isFilled && !isOnboarding}
           isOnboarding={isOnboarding}
-          isSafeZones={!isOnboarding && !isReadOnly}
+          // isSafeZones={!isOnboarding && !isReadOnly}
           showBounds={showBounds}
           showTopbar={currentSizePreset === SizePresetKeys.IphoneLarge}
           topBarHeight={topBarHeight}

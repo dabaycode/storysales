@@ -38,7 +38,7 @@
     display: flex;
     align-items: center;
     padding: 0 24px;
-    margin-bottom: 16px;
+    margin-bottom: 10px;
     gap: 20px;
   }
 
@@ -78,7 +78,7 @@
 
   &__scrolllContainer {
     display: flex;
-    height: calc(100% - 56px);
+    height: calc(100% - 53px);
 
     &_fullWidth {
       height: 100%;

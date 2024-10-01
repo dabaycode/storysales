@@ -1,4 +1,4 @@
-import React, { useEffect, useCallback } from 'react';
+import React, { useEffect, useCallback, useState } from 'react';
 import block from 'bem-cn';
 import { RootState, useAppDispatch } from '@store';
 import { BackgroundBlob } from '@features/stories/types';
@@ -62,7 +62,7 @@ export const VideoIcon = ({ color }: { color?: string }) => (
   </svg>
 );
 
-export const ColorPicker = ({ onChange, value, availableTypes, light, className }: PropsType) => {
+export const ColorPicker = ({ value, availableTypes, light, className, onChange }: PropsType) => {
   const dispatch = useAppDispatch();
   const { t } = useTranslation();
 
@@ -73,26 +73,47 @@ export const ColorPicker = ({ onChange, value, availableTypes, light, className 
   const currentStoriesSlice = useCurrentStoriesSlice(type);
   const currentStoriesType = useCurrentStoriesType(type);
 
-  const isPickerOpen = useSelector(
-    (store: RootState) => store[currentStoriesType].editor.isPickerStoryOpen
+  const pickerOpen = useSelector(
+    (store: RootState) => store[currentStoriesType].editor.pickerStoryOpen
   );
-  const { ref, isVisible, setIsVisible } = useVisible(isPickerOpen);
+  const { ref, isVisible, setIsVisible } = useVisible(!!pickerOpen);
+
+  const [colorValue, setColorValue] = useState<string>('');
+
+  useEffect(() => {
+    if (value.type === BackgroundColorType.COLOR && value.value !== colorValue) {
+      setColorValue(value.value.slice(1, 7));
+    }
+  }, [value]);
+
+  const handleChangeColorHex = (value: string) => {
+    const isValidHex = (hex: string) => /^([0-9A-F]{3}|[0-9A-F]{6})$/i.test(hex);
+
+    if (!isValidHex(value)) {
+      return;
+    }
+
+    onChange({
+      type: BackgroundColorType.COLOR,
+      value: `#${value}`
+    });
+  };
 
   const handleToggle = () => {
     setIsVisible(!isVisible);
   };
 
   useEffect(() => {
-    if (isPickerOpen === isVisible) return;
+    if (!!pickerOpen === isVisible) return;
 
-    setIsVisible(isPickerOpen);
-  }, [isPickerOpen]);
+    setIsVisible(!!pickerOpen);
+  }, [pickerOpen]);
 
   useEffect(() => {
     dispatch(currentStoriesSlice.actions.setIsPickerOpen(isVisible));
 
     if (!isVisible) {
-      dispatch(currentStoriesSlice.actions.setIsPickerStoryOpen(false));
+      dispatch(currentStoriesSlice.actions.setPickerStoryOpen(undefined));
     }
   }, [isVisible, dispatch]);
 
@@ -114,24 +135,42 @@ export const ColorPicker = ({ onChange, value, availableTypes, light, className 
     }
   }, [value]);
 
+  console.log('pickerOpen', pickerOpen);
+
   return (
     <div className={`${b().toString()} ${className ?? ''}`}>
-      <button className={b('button', { light })} onClick={handleToggle}>
+      <button
+        className={b('button', { light })}
+        onClick={value.type !== BackgroundColorType.COLOR ? handleToggle : undefined}
+      >
         {value.type !== MediaType.VIDEO && (
           <span
             className={b('color')}
             style={{
               background: renderBackgroundStyles(value)
             }}
+            onClick={value.type === BackgroundColorType.COLOR ? handleToggle : undefined}
           />
         )}
-        {renderBackgroundMiniature()}
+        {value.type === BackgroundColorType.COLOR ? (
+          <input
+            className={b('colorInput')}
+            value={colorValue}
+            onChange={(e) => {
+              handleChangeColorHex(e.target.value);
+            }}
+          />
+        ) : (
+          renderBackgroundMiniature()
+        )}
       </button>
       <div className={b('dropdown', { open: isVisible })} ref={ref}>
         <BackgroundSelector
           availableTypes={availableTypes}
           initialTab={
-            value.type === BackgroundColorType.TRANSPARENT ? BackgroundColorType.COLOR : undefined
+            !pickerOpen && value.type === BackgroundColorType.TRANSPARENT
+              ? BackgroundColorType.COLOR
+              : pickerOpen
           }
           value={value}
           onChange={onChange}

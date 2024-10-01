@@ -27,12 +27,12 @@ export const AppBillingRoute: React.FC = () => {
       id: 'summary',
       title: t('dashboard.billing.orderSummary'),
       component: OrderSummaryTab
-    },
-    {
-      id: 'billing',
-      title: t('user.billing'),
-      link: `${process.env.REACT_APP_STRIPE_BILLING_LINK}?prefilled_email=${userEmail}`
     }
+    // {
+    //   id: 'billing',
+    //   title: t('user.billing'),
+    //   link: `${process.env.REACT_APP_STRIPE_BILLING_LINK}?prefilled_email=${userEmail}`
+    // }
   ];
 
   return (

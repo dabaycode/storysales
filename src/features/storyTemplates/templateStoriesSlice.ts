@@ -11,7 +11,7 @@ import {
 import { BackgroundType } from '@modules';
 import { RootState } from '@store';
 import { nanoid } from 'nanoid';
-import { MediaType, WidgetObjectType, WidgetsTypes } from '@storysdk/react';
+import { BackgroundColorType, MediaType, WidgetObjectType, WidgetsTypes } from '@storysdk/react';
 import { DateTime } from 'luxon';
 import { asyncForEach, getStoriesByLayers, getStoriesFlattenedArr } from '@utils';
 import i18n from '../../i18n/i18n';
@@ -43,7 +43,6 @@ const initialState: TemplateStoriesState = {
     selectedLayersGroupId: null,
     selectedWidgetIds: [],
     group: null,
-    isPickerStoryOpen: false,
     changedObjects: [],
     isPickerOpen: false,
     keepRatio: false,
@@ -71,7 +70,6 @@ export const templateStoriesSlice = createSlice({
         selectedLayersGroupId: stories.length ? stories[0].layerData.layersGroupId : null,
         selectedWidgetIds: [],
         group: null,
-        isPickerStoryOpen: false,
         changedObjects: [],
         isPickerOpen: false,
         keepRatio: false,
@@ -130,8 +128,8 @@ export const templateStoriesSlice = createSlice({
     setSelectedGroupSettings(state, action: PayloadAction<any>) {
       state.selectedGroupSettings = action.payload;
     },
-    setIsPickerStoryOpen(state, action: PayloadAction<boolean>) {
-      state.editor.isPickerStoryOpen = action.payload;
+    setPickerStoryOpen(state, action: PayloadAction<BackgroundColorType | undefined>) {
+      state.editor.pickerStoryOpen = action.payload;
     },
     addSelectedStory(
       state,

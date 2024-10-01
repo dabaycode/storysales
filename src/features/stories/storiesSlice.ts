@@ -20,7 +20,7 @@ import {
 } from '@modules';
 import { RootState } from '@store';
 import { nanoid } from 'nanoid';
-import { MediaType, WidgetObjectType, WidgetsTypes } from '@storysdk/react';
+import { BackgroundColorType, MediaType, WidgetObjectType, WidgetsTypes } from '@storysdk/react';
 import { DateTime } from 'luxon';
 import { asyncForEach, getStoriesByLayers, getStoriesFlattenedArr } from '@utils';
 import i18n from '../../i18n/i18n';
@@ -50,7 +50,6 @@ const initialState: StoriesState = {
     group: null,
     changedObjects: [],
     isPickerOpen: false,
-    isPickerStoryOpen: false,
     keepRatio: false,
     editorMode: EditorMode.DESIGN,
     scheduleLayersGroupId: null,
@@ -91,7 +90,6 @@ export const storiesSlice = createSlice({
         group: null,
         changedObjects: [],
         isPickerOpen: false,
-        isPickerStoryOpen: false,
         keepRatio: false,
         editorMode: EditorMode.DESIGN,
         scheduleLayersGroupId: null,
@@ -1017,8 +1015,8 @@ export const storiesSlice = createSlice({
     setIsPickerOpen(state, action: PayloadAction<boolean>) {
       state.editor.isPickerOpen = action.payload;
     },
-    setIsPickerStoryOpen(state, action: PayloadAction<boolean>) {
-      state.editor.isPickerStoryOpen = action.payload;
+    setPickerStoryOpen(state, action: PayloadAction<BackgroundColorType | undefined>) {
+      state.editor.pickerStoryOpen = action.payload;
     },
     setOpenTab(state, action: PayloadAction<StoriesState['editor']['openTab']>) {
       state.editor.openTab = action.payload;
