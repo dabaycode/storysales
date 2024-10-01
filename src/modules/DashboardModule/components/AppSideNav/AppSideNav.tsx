@@ -173,7 +173,7 @@ export const AppSideNav: React.FC<AppSideNavProps> = (props) => {
                   {t('dashboard.sideMenu.settings')}
                 </Link>
               )}
-              {isAppBillingAvailable && userRole !== UserRole.ADMIN && (
+              {isAppBillingAvailable && (
                 <Link
                   className={b('link', {
                     current: tab === 'billing'

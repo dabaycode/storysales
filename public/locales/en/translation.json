@@ -335,6 +335,7 @@
             "pastDue": "Past due",
             "inactive": "Inactive",
             "addToBilling": "Add to billing",
+            "billingSubscription": "Billing and subscription settings",
             "removeFromBilling": "Switch off project",
             "addToBillingDesc": "Add project to billing for unlock premium features",
             "orderSummary": "Order summary",

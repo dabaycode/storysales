@@ -14,11 +14,12 @@ import { RootState, useAppDispatch } from '@store';
 import { useCurrentStoriesSlice, useCurrentStoriesType } from '@features/stories/hooks';
 import { GroupsType } from '@features';
 import { useSelector } from 'react-redux';
+import { BackgroundColorType } from '@storysdk/react';
 
 const b = block('BackgroundColorTemplates');
 
 interface BackgroundColorTemplatesProps {
-  type: 'color' | 'gradient';
+  type: BackgroundColorType;
   groupType: GroupsType;
   onChange: (value: any) => void;
 }
@@ -35,19 +36,19 @@ export const BackgroundColorTemplates: React.FC<BackgroundColorTemplatesProps> =
   const currentStoriesSlice = useCurrentStoriesSlice(groupType);
   const currentStoriesType = useCurrentStoriesType(groupType);
 
-  const isPickerOpen = useSelector(
-    (store: RootState) => store[currentStoriesType].editor.isPickerStoryOpen
+  const pickerOpen = useSelector(
+    (store: RootState) => store[currentStoriesType].editor.pickerStoryOpen
   );
 
-  const handlePickerOpen = () => {
-    if (!isPickerOpen) {
-      dispatch(currentStoriesSlice.actions.setIsPickerStoryOpen(true));
+  const handlePickerOpen = (type: BackgroundColorType) => {
+    if (!pickerOpen) {
+      dispatch(currentStoriesSlice.actions.setPickerStoryOpen(type));
     }
   };
 
   return (
     <div className={b()}>
-      <button className={b('btn')} onClick={handlePickerOpen}>
+      <button className={b('btn')} onClick={() => handlePickerOpen(type)}>
         <img className={b('icon')} src="/images/color-picker-icon.png" />
         <span className={b('text')}>{t('editor.openColorPicker')}</span>
       </button>

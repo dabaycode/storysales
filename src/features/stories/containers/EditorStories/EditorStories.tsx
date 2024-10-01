@@ -443,11 +443,7 @@ export const EditorStories: React.FC<EditorStoriesProps> = () => {
         return 0;
       }
 
-      if (
-        selectedSizePreset.title === SizePresetKeys.IphoneLarge ||
-        type === GroupsType.GROUP ||
-        (type === GroupsType.TEMPLATE && category === Templates.Category.STORIES)
-      ) {
+      if (selectedSizePreset.title === SizePresetKeys.IphoneLarge) {
         return getReducedValue(
           BACKGROUND_BORDER_RADIUS * cardSize.width,
           SIZE_PRESETS[SizePresetKeys.IphoneLarge].width
@@ -456,7 +452,7 @@ export const EditorStories: React.FC<EditorStoriesProps> = () => {
 
       return 0;
     },
-    [cardSize.width, selectedSizePreset.title, selectedSizePreset.width, type]
+    [cardSize.width, category, selectedSizePreset.title, type]
   );
 
   const cardScale = useCardScale({
@@ -468,12 +464,12 @@ export const EditorStories: React.FC<EditorStoriesProps> = () => {
 
   const hiddenBorderRadius = getReducedValue(
     HIDDEN_BORDER_RADIUS * cardSize.width,
-    SIZE_PRESETS[SizePresetKeys.IphoneLarge].width
+    SIZE_PRESETS[currentSizePreset.title].width
   );
 
   const innerBorderRadius = getReducedValue(
     BACKGROUND_BORDER_RADIUS * cardSize.width,
-    SIZE_PRESETS[SizePresetKeys.IphoneLarge].width
+    SIZE_PRESETS[currentSizePreset.title].width
   );
 
   const renderStory = useCallback(

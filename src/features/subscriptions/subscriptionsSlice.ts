@@ -264,49 +264,48 @@ export const fetchInitSubscription = createAsyncThunk(
         ? subscriptionData.data.items.data[0].id
         : null;
 
-      dispatch(
-        subscriptionsSlice.actions.setCurrentSubscription({
-          id: subscriptionData.data.id,
-          currency: subscriptionData.data.currency,
-          currentPeriodEnd: subscriptionData.data.current_period_end,
-          currentPeriodStart: subscriptionData.data.current_period_start,
-          status: subscriptionData.data.status,
-          cancelAtPeriodEnd: subscriptionData.data.cancel_at_period_end,
-          canceledAt: subscriptionData.data.canceled_at,
-          appTitle: subscriptionData.data.metadata.app_title,
-          appId: subscriptionData.data.metadata.app_id,
-          billingCycleAnchor: subscriptionData.data.billing_cycle_anchor,
-          trialEnd: subscriptionData.data.trial_end,
-          subscriptionItemId,
-          lastPaymentTotal: subscriptionData.data.latest_invoice.total,
-          coupon: subscriptionData.data.latest_invoice.discount.coupon
-            ? {
-              duration: subscriptionData.data.latest_invoice.discount.coupon.duration,
-              valid: subscriptionData.data.latest_invoice.discount.coupon.valid,
-              durationInMonths:
-                subscriptionData.data.latest_invoice.discount.coupon.duration_in_months
-            }
-            : undefined,
-          defaultPaymentMethod: subscriptionData.data.default_payment_method
-            ? {
-              type: subscriptionData.data.default_payment_method.type,
-              brand: subscriptionData.data.default_payment_method.card.brand,
-              last4: subscriptionData.data.default_payment_method.card.last4
-            }
-            : undefined,
-          plan: appPlan
-            ? {
-              id: appPlan.id,
-              amount: appPlan.amount,
-              interval: appPlan.interval,
-              currency: appPlan.currency,
-              name: appPlan.product.name,
-              description: appPlan.product.description
-            }
-            : undefined
-        })
-      );
+      const currentSubscriptionData = {
+        id: subscriptionData.data.id,
+        currency: subscriptionData.data.currency,
+        currentPeriodEnd: subscriptionData.data.current_period_end,
+        currentPeriodStart: subscriptionData.data.current_period_start,
+        status: subscriptionData.data.status,
+        cancelAtPeriodEnd: subscriptionData.data.cancel_at_period_end,
+        canceledAt: subscriptionData.data.canceled_at,
+        appTitle: subscriptionData.data.metadata.app_title,
+        appId: subscriptionData.data.metadata.app_id,
+        billingCycleAnchor: subscriptionData.data.billing_cycle_anchor,
+        trialEnd: subscriptionData.data.trial_end,
+        subscriptionItemId,
+        lastPaymentTotal: subscriptionData.data.latest_invoice.total,
+        coupon: subscriptionData.data.latest_invoice.discount?.coupon
+          ? {
+            duration: subscriptionData.data.latest_invoice.discount.coupon.duration,
+            valid: subscriptionData.data.latest_invoice.discount.coupon.valid,
+            durationInMonths:
+              subscriptionData.data.latest_invoice.discount.coupon.duration_in_months
+          }
+          : undefined,
+        defaultPaymentMethod: subscriptionData.data.default_payment_method
+          ? {
+            type: subscriptionData.data.default_payment_method.type,
+            brand: subscriptionData.data.default_payment_method.card.brand,
+            last4: subscriptionData.data.default_payment_method.card.last4
+          }
+          : undefined,
+        plan: appPlan
+          ? {
+            id: appPlan.id,
+            amount: appPlan.amount,
+            interval: appPlan.interval,
+            currency: appPlan.currency,
+            name: appPlan.product.name,
+            description: appPlan.product.description
+          }
+          : undefined
+      };
 
+      dispatch(subscriptionsSlice.actions.setCurrentSubscription(currentSubscriptionData));
       dispatch(subscriptionsSlice.actions.setCurrentSubscriptionStatus('loaded'));
     } else {
       dispatch(subscriptionsSlice.actions.setCurrentSubscriptionStatus('loaded'));

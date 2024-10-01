@@ -1,4 +1,4 @@
-import { WidgetObjectType } from '@storysdk/react';
+import { BackgroundColorType, WidgetObjectType } from '@storysdk/react';
 import { GroupPositionType, SaveStatus, StoryLayers, StoryStatus } from '.';
 
 export enum EditorMode {
@@ -32,7 +32,7 @@ export interface StoriesState {
     selectedWidgetIds: string[];
     group: GroupPositionType | null;
     isPickerOpen: boolean;
-    isPickerStoryOpen: boolean;
+    pickerStoryOpen?: BackgroundColorType;
     openTab?: {
       tab: string;
       storyId: string;

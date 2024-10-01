@@ -33,6 +33,14 @@
     border: 1px solid #E9E6E9;
   }
 
+  &__colorInput {
+    background: transparent;
+    color: #fff;
+    font-size: 12px;
+    line-height: 18px;
+    border: none;
+  }
+
   &__dropdown {
     position: absolute;
     top: 0;

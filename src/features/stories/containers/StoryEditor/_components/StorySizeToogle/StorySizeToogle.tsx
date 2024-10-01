@@ -1,9 +1,9 @@
 import React from 'react';
 import block from 'bem-cn';
-import './StorySizeToogle.scss';
 import { useTranslation } from 'react-i18next';
 import { SizePresetKeys } from '@features/consts';
 import { IconIphoneLarge, IconIphoneSmall } from '@components';
+import './StorySizeToogle.scss';
 
 const b = block('StorySizeToogle');
 

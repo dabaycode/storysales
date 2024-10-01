@@ -7,13 +7,7 @@ import {
   SettingsAlign,
   SettingsInput
 } from '@features/stories/editorSettings/components';
-import {
-  STORY_HEIGHT,
-  STORY_WIDTH,
-  SizePreset,
-  getAlignHorizontalWidgets,
-  getAlignVerticalWidgets
-} from '@features';
+import { SizePreset, getAlignHorizontalWidgets, getAlignVerticalWidgets } from '@features';
 
 interface StoryGroupToolsProps {
   currentSizePreset: SizePreset;

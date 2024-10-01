@@ -2,13 +2,12 @@ import React, { useEffect, useState } from 'react';
 import block from 'bem-cn';
 import { Alpha, Hue, Saturation } from 'react-color/lib/components/common';
 import { ColorResult, CustomPicker } from 'react-color';
-import { roundToPercent } from '@modules/EditorModule/utils';
 import SimpleBar from 'simplebar-react';
 import _ from 'lodash';
 import { useTranslation } from 'react-i18next';
-import { Icon } from '@components';
 import { ColorExample } from '../ColorExample/ColorExample';
 import { ColorExampleGradient } from '../ColorExampleGradient/ColorExampleGradient';
+import { PickerInput } from './_components/PickerInput';
 import 'simplebar-react/dist/simplebar.min.css';
 import './Picker.scss';
 
@@ -75,12 +74,21 @@ export const gradientExamples = [
   { type: 'gradient', value: ['rgb(11, 163, 96)', 'rgb(60, 186, 146)'] }
 ];
 
+export type ColorState = {
+  hex?: ColorResult['hex'];
+  hsl?: ColorResult['hsl'];
+  rgb?: ColorResult['rgb'];
+};
+
 interface Props {
   type: 'color' | 'gradient';
+  gradientColors?: ColorState[];
   hex?: ColorResult['hex'];
   hsl?: ColorResult['hsl'];
   rgb?: ColorResult['rgb'];
   onChangeGradient?: (params: Array<string>) => void;
+  onChangeGradientColor?: (params: ColorState) => void;
+  onToggleGradientColor?: (color: 'first' | 'second') => void;
 }
 
 interface State {
@@ -115,7 +123,7 @@ export const Picker = CustomPicker<Props>((props) => {
 
   const { t } = useTranslation();
 
-  const [colorsState, setColorsState] = useState({
+  const [colorsState, setColorsState] = useState<ColorState>({
     hsl: props.hsl,
     rgb: props.rgb,
     hex: props.hex
@@ -154,6 +162,16 @@ export const Picker = CustomPicker<Props>((props) => {
     }
   };
 
+  const handleChangeOpacity = (value: number) => {
+    handleChange({
+      ...colorsState,
+      rgb: {
+        ...colorsState.rgb,
+        a: value / 100
+      }
+    });
+  };
+
   const applyColor = (type: ColorType) => {
     if (props.onChange) {
       // @ts-ignore
@@ -178,67 +196,29 @@ export const Picker = CustomPicker<Props>((props) => {
       <div className={b('alpha')}>
         <Alpha {...props} pointer={CustomPointer} styles={alphaStyles} onChange={handleChange} />
       </div>
-      <div className={b('input')}>
-        <button className={b('mode')} onClick={handleToggleMode}>
-          <span className={b('modeVal')}>{state.mode.toUpperCase()}</span>
-          <Icon className={b('modeValIcon').toString()} name="chevron-down" variant="editor" />
-        </button>
-        {state.mode === 'hex' && (
-          <input
-            className={b('inputItem')}
-            type="text"
-            value={colorsState.hex?.toUpperCase().replace('#', '')}
-            onBlur={() => applyColor('hex')}
-            onChange={(e) => handleChangeEdit(e, 'hex')}
-            onKeyDown={(e) => {
-              if (e.key === 'Enter') {
-                applyColor('hex');
-              }
-            }}
-          />
-        )}
-        {state.mode === 'rgb' && (
-          <>
-            <input className={b('inputItem')} readOnly type="text" value={colorsState.rgb?.r} />
-            <input className={b('inputItem')} readOnly type="text" value={colorsState.rgb?.g} />
-            <input className={b('inputItem')} readOnly type="text" value={colorsState.rgb?.b} />
-            <input
-              className={b('inputItem', { wide: true })}
-              readOnly
-              type="text"
-              value={`${roundToPercent(colorsState.rgb?.a)}%`}
+      {/* {props.type === 'gradient' ? (
+        <>
+          {props.gradientColors?.map((color, index) => (
+            <PickerInput
+              applyColor={applyColor}
+              colorsState={color}
+              handleChangeEdit={handleChangeEdit}
+              handleToggleMode={handleToggleMode}
+              key={`picker-input-${index}`}
+              mode={state.mode}
             />
-          </>
-        )}
-        {state.mode === 'hsl' && (
-          <>
-            <input
-              className={b('inputItem')}
-              readOnly
-              type="text"
-              value={props.hsl?.h ? Math.round(props.hsl?.h) : 0}
-            />
-            <input
-              className={b('inputItem')}
-              readOnly
-              type="text"
-              value={roundToPercent(props.hsl?.s)}
-            />
-            <input
-              className={b('inputItem')}
-              readOnly
-              type="text"
-              value={roundToPercent(props.hsl?.l)}
-            />
-            <input
-              className={b('inputItem', { wide: true })}
-              readOnly
-              type="text"
-              value={`${roundToPercent(props.hsl?.a)}%`}
-            />
-          </>
-        )}
-      </div>
+          ))}
+        </>
+      ) : ( */}
+      <PickerInput
+        applyColor={applyColor}
+        colorsState={colorsState}
+        handleChangeEdit={handleChangeEdit}
+        handleChangeOpacity={handleChangeOpacity}
+        handleToggleMode={handleToggleMode}
+        mode={state.mode}
+      />
+      {/* )} */}
 
       <div className={b('colors')}>
         <p className={b('colorsTitle')}> {t('editor.colors')}</p>
@@ -247,7 +227,7 @@ export const Picker = CustomPicker<Props>((props) => {
             classNames={{
               scrollContent: b('colorsContainer')
             }}
-            style={{ maxHeight: 47 }}
+            style={{ maxHeight: 56 }}
           >
             {props.type === 'color' ? (
               <>

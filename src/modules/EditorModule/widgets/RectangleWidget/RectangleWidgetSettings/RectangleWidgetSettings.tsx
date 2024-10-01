@@ -46,8 +46,6 @@ export const RectangleWidgetSettings: React.FC<Props> = (props) => {
   }>();
 
   const handleChange = (field: string) => (value: any) => {
-    console.log(field, value);
-
     const newParams = {
       ...params,
       [field]: value

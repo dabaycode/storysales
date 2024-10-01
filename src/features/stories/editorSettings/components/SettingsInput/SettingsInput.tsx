@@ -11,13 +11,13 @@ interface Props {
   prefix?: string;
   postfix?: string;
   value: string | number;
-  onChange?(value: string | number): void;
   disabled?: boolean;
   min?: number;
   max?: number;
   className?: string;
   inputClassName?: string;
   grow?: boolean;
+  onChange?(value: string | number): void;
 }
 
 const MAX_VALUE = 9999;
