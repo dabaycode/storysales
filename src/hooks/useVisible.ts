@@ -2,7 +2,7 @@ import { useState, useRef, useEffect } from 'react';
 
 export function useVisible(initialIsVisible: boolean) {
   const [isVisible, setIsVisible] = useState<boolean>(initialIsVisible);
-  const ref = useRef<HTMLDivElement>(null);
+  const ref = useRef<HTMLDivElement | HTMLInputElement>(null);
   const additionalRef = useRef<HTMLElement>(null);
 
   const handleClickOutside = (event: any) => {

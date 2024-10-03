@@ -87,7 +87,7 @@ const AddStory: React.FC<AddStoryProps> = ({ isEditorMode, type, view = 'card' }
           groupId,
           type,
           story: getInitStoryParams({
-            position: type === GroupsType.GROUP ? 1 : lastLayersGroupPosition + 1
+            position: lastLayersGroupPosition + 1
           }),
           isEditor: isEditorMode
         })

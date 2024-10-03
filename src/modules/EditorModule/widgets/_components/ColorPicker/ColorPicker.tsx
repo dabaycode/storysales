@@ -10,7 +10,9 @@ import { useTranslation } from 'react-i18next';
 import { BackgroundSelector } from '@modules';
 import { useSelector } from 'react-redux';
 import { useVisible } from '@hooks';
+import { checkIsValidHex } from '@utils';
 import { renderBackgroundStyles, renderColorFromRgba } from '../../../utils';
+
 import './ColorPicker.scss';
 
 const b = block('ColorPicker');
@@ -77,27 +79,28 @@ export const ColorPicker = ({ value, availableTypes, light, className, onChange 
     (store: RootState) => store[currentStoriesType].editor.pickerStoryOpen
   );
   const { ref, isVisible, setIsVisible } = useVisible(!!pickerOpen);
+  const {
+    ref: pickerRef,
+    isVisible: isColorInputEditable,
+    setIsVisible: setIsColorInputEditable
+  } = useVisible(false);
 
   const [colorValue, setColorValue] = useState<string>('');
 
   useEffect(() => {
-    if (value.type === BackgroundColorType.COLOR && value.value !== colorValue) {
+    if (value.type === BackgroundColorType.COLOR && colorValue !== value.value.slice(1, 7)) {
       setColorValue(value.value.slice(1, 7));
     }
   }, [value]);
 
-  const handleChangeColorHex = (value: string) => {
-    const isValidHex = (hex: string) => /^([0-9A-F]{3}|[0-9A-F]{6})$/i.test(hex);
-
-    if (!isValidHex(value)) {
-      return;
+  useEffect(() => {
+    if (checkIsValidHex(colorValue) && colorValue !== value.value.slice(1, 7)) {
+      onChange({
+        type: BackgroundColorType.COLOR,
+        value: `#${colorValue}`
+      });
     }
-
-    onChange({
-      type: BackgroundColorType.COLOR,
-      value: `#${value}`
-    });
-  };
+  }, [colorValue]);
 
   const handleToggle = () => {
     setIsVisible(!isVisible);
@@ -135,8 +138,6 @@ export const ColorPicker = ({ value, availableTypes, light, className, onChange 
     }
   }, [value]);
 
-  console.log('pickerOpen', pickerOpen);
-
   return (
     <div className={`${b().toString()} ${className ?? ''}`}>
       <button
@@ -155,10 +156,10 @@ export const ColorPicker = ({ value, availableTypes, light, className, onChange 
         {value.type === BackgroundColorType.COLOR ? (
           <input
             className={b('colorInput')}
-            value={colorValue}
-            onChange={(e) => {
-              handleChangeColorHex(e.target.value);
-            }}
+            ref={pickerRef as any}
+            value={isColorInputEditable ? colorValue : value.value.slice(1, 7)}
+            onChange={(e) => (isColorInputEditable ? setColorValue(e.target.value) : undefined)}
+            onFocus={() => setIsColorInputEditable(true)}
           />
         ) : (
           renderBackgroundMiniature()

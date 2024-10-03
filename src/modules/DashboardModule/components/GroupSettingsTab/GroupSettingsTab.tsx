@@ -73,7 +73,7 @@ export const GroupSettingsTab: React.FC = () => {
   const { t } = useTranslation();
 
   const isDeleteAvailable = useGetAccessByCollaboratorRole({
-    feature: AppCollaborationFeatures.ARCHIVE_APP
+    feature: AppCollaborationFeatures.DELETE_GROUP
   });
 
   const onActionClickCollaborator = useGetActionByCollaboratorRole();

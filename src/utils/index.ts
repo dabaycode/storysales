@@ -23,3 +23,4 @@ export * from './getFontsLink';
 export * from './getNewWidgetPositions';
 export * from './getLastGroupsPosition';
 export * from './getUrlFromString';
+export * from './checkIsValidHex';

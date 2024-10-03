@@ -31,6 +31,7 @@
     border-radius: 50%;
     margin-right: 8px;
     border: 1px solid #E9E6E9;
+    flex-shrink: 0;
   }
 
   &__colorInput {
@@ -39,6 +40,7 @@
     font-size: 12px;
     line-height: 18px;
     border: none;
+    width: 80px;
   }
 
   &__dropdown {
