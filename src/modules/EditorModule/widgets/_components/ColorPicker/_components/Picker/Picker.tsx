@@ -149,9 +149,7 @@ export const Picker = CustomPicker<Props>((props) => {
     }
   };
 
-  const handleChangeEdit = (e: any, type: string) => {
-    const value = e.target.value;
-
+  const handleChangeEdit = (value: string, type: string) => {
     switch (type) {
       case 'hex':
         setColorsState(() => ({
@@ -196,29 +194,30 @@ export const Picker = CustomPicker<Props>((props) => {
       <div className={b('alpha')}>
         <Alpha {...props} pointer={CustomPointer} styles={alphaStyles} onChange={handleChange} />
       </div>
-      {/* {props.type === 'gradient' ? (
+      {props.type === 'gradient' ? (
         <>
           {props.gradientColors?.map((color, index) => (
             <PickerInput
               applyColor={applyColor}
-              colorsState={color}
+              colorHex={color.hex ?? ''}
               handleChangeEdit={handleChangeEdit}
+              handleChangeOpacity={handleChangeOpacity}
               handleToggleMode={handleToggleMode}
               key={`picker-input-${index}`}
               mode={state.mode}
             />
           ))}
         </>
-      ) : ( */}
-      <PickerInput
-        applyColor={applyColor}
-        colorsState={colorsState}
-        handleChangeEdit={handleChangeEdit}
-        handleChangeOpacity={handleChangeOpacity}
-        handleToggleMode={handleToggleMode}
-        mode={state.mode}
-      />
-      {/* )} */}
+      ) : (
+        <PickerInput
+          applyColor={applyColor}
+          colorHex={colorsState.hex ?? ''}
+          handleChangeEdit={handleChangeEdit}
+          handleChangeOpacity={handleChangeOpacity}
+          handleToggleMode={handleToggleMode}
+          mode={state.mode}
+        />
+      )}
 
       <div className={b('colors')}>
         <p className={b('colorsTitle')}> {t('editor.colors')}</p>
