@@ -3,7 +3,13 @@ import block from 'bem-cn';
 import { useSelector } from 'react-redux';
 import { useHistory, useParams } from 'react-router-dom';
 import { DeleteGroupModal } from '@features/groups/components/DeleteGroupModal/DeleteGroupModal';
-import { GroupsType, fetchDeleteOnboarding, fetchUpdateOnboarding } from '@features';
+import {
+  AppCollaborationFeatures,
+  GroupsType,
+  fetchDeleteOnboarding,
+  fetchUpdateOnboarding,
+  useGetAccessByCollaboratorRole
+} from '@features';
 import { DateTime } from 'luxon';
 import { RootState, useAppDispatch } from '@store';
 import { useTranslation } from 'react-i18next';
@@ -56,6 +62,10 @@ export const OnboardingSettingsTab: React.FC = () => {
   const shareLink = useShareLink({
     groupId: storiesGroup?.id ?? '',
     type: GroupsType.ONBOARDING
+  });
+
+  const isDeleteAvailable = useGetAccessByCollaboratorRole({
+    feature: AppCollaborationFeatures.DELETE_GROUP
   });
 
   useEffect(() => {
@@ -241,15 +251,17 @@ export const OnboardingSettingsTab: React.FC = () => {
               onToggle={handleAutoplaVideosToggle}
             />
           </div>
-          <a
-            className={b('link')}
-            role="button"
-            tabIndex={0}
-            onClick={() => setDeleteOpen(true)}
-            onKeyDown={() => setDeleteOpen(true)}
-          >
-            {t('dashboard.onboardings.deleteGroup')}
-          </a>
+          {isDeleteAvailable && (
+            <a
+              className={b('link')}
+              role="button"
+              tabIndex={0}
+              onClick={() => setDeleteOpen(true)}
+              onKeyDown={() => setDeleteOpen(true)}
+            >
+              {t('dashboard.onboardings.deleteGroup')}
+            </a>
+          )}
         </div>
       </form>
 

@@ -2,8 +2,9 @@ import React, { useCallback, useEffect, useMemo, useRef } from 'react';
 import { FormGroup } from 'reactstrap';
 import Label from 'reactstrap/lib/Label';
 import { Calendar, Input } from '@components';
-import './Datepicker.scss';
 import { useVisible } from '@hooks';
+
+import './Datepicker.scss';
 
 const CLASS_NAME = 'Datepicker';
 

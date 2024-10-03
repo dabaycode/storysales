@@ -42,5 +42,5 @@ export const colorPickerStyles = {
 
 export const COLOR_DEFAULT = {
   type: 'color',
-  value: '#FFFFFF'
+  value: ''
 } as BackgroundType;

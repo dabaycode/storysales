@@ -624,20 +624,6 @@ export const EditorStories: React.FC<EditorStoriesProps> = () => {
               className: b('stories-carousel')
             }}
           >
-            {onDefaultLocale && type === GroupsType.GROUP && (
-              <div className={b('carousel-item')}>
-                <div
-                  className={b('card')}
-                  style={{
-                    width: cardSize.width,
-                    height: cardSize.height,
-                    top: cardTop
-                  }}
-                >
-                  <AddStory isEditorMode type={type} />
-                </div>
-              </div>
-            )}
             {layerGroupsArr.map((story) => (
               <div className={b('carousel-item')} key={story.id}>
                 {renderStory(story.layers[story.activeLayerId])}
@@ -652,8 +638,7 @@ export const EditorStories: React.FC<EditorStoriesProps> = () => {
                   top: cardTop
                 }}
               >
-                {(onDefaultLocale && type === GroupsType.ONBOARDING) ||
-                  type === GroupsType.TEMPLATE ? (
+                {onDefaultLocale ? (
                   <AddStory isEditorMode type={type} />
                 ) : (
                   <>{!onDefaultLocale && <StoryCardMessage text={t('editor.noCreateStories')} />}</>
