@@ -96,8 +96,6 @@ interface State {
   index: number;
 }
 
-type ColorType = 'hex' | 'rgb' | 'hsl';
-
 const hueStyles = {
   slider: {
     border: '1px solid rgba(0, 0, 0, 0.1)',
@@ -149,34 +147,6 @@ export const Picker = CustomPicker<Props>((props) => {
     }
   };
 
-  const handleChangeEdit = (value: string, type: string) => {
-    switch (type) {
-      case 'hex':
-        setColorsState(() => ({
-          ...colorsState,
-          hex: !value.includes('#') ? `#${value}` : value
-        }));
-        break;
-    }
-  };
-
-  const handleChangeOpacity = (value: number) => {
-    handleChange({
-      ...colorsState,
-      rgb: {
-        ...colorsState.rgb,
-        a: value / 100
-      }
-    });
-  };
-
-  const applyColor = (type: ColorType) => {
-    if (props.onChange) {
-      // @ts-ignore
-      props.onChange({ [type]: colorsState[type] });
-    }
-  };
-
   const handleToggleMode = () => {
     const newIndex = modes.length === state.index + 1 ? 0 : state.index + 1;
 
@@ -191,34 +161,39 @@ export const Picker = CustomPicker<Props>((props) => {
       <div className={b('hue')}>
         <Hue {...props} pointer={CustomPointer} styles={hueStyles} onChange={handleChange} />
       </div>
-      <div className={b('alpha')}>
-        <Alpha {...props} pointer={CustomPointer} styles={alphaStyles} onChange={handleChange} />
-      </div>
+      {props.type !== 'gradient' && (
+        <div className={b('alpha')}>
+          <Alpha {...props} pointer={CustomPointer} styles={alphaStyles} onChange={handleChange} />
+        </div>
+      )}
       {props.type === 'gradient' ? (
         <>
           {props.gradientColors?.map((color, index) => (
-            <PickerInput
-              applyColor={applyColor}
-              colorHex={color.hex ?? ''}
-              handleChangeEdit={handleChangeEdit}
-              handleChangeOpacity={handleChangeOpacity}
-              handleToggleMode={handleToggleMode}
-              key={`picker-input-${index}`}
-              mode={state.mode}
-            />
+            <div
+              onClick={() => {
+                if (props.onToggleGradientColor) {
+                  props.onToggleGradientColor(index === 0 ? 'first' : 'second');
+                }
+              }}
+            >
+              <PickerInput
+                colorRGB={color.rgb}
+                handleChange={handleChange}
+                handleToggleMode={handleToggleMode}
+                key={`picker-input-${index}`}
+                mode={state.mode}
+              />
+            </div>
           ))}
         </>
       ) : (
         <PickerInput
-          applyColor={applyColor}
-          colorHex={colorsState.hex ?? ''}
-          handleChangeEdit={handleChangeEdit}
-          handleChangeOpacity={handleChangeOpacity}
+          colorRGB={colorsState.rgb}
+          handleChange={handleChange}
           handleToggleMode={handleToggleMode}
           mode={state.mode}
         />
       )}
-
       <div className={b('colors')}>
         <p className={b('colorsTitle')}> {t('editor.colors')}</p>
         <div className={b('colorsWrapper')}>

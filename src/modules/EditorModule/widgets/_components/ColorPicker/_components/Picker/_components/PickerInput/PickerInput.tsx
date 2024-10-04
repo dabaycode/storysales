@@ -1,11 +1,11 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import { ColorResult } from 'react-color';
 import { SettingsInput } from '@features';
 import block from 'bem-cn';
 import { roundToPercent } from '@modules/EditorModule/utils';
 import { ColorTranslator } from 'colortranslator';
+import { EditableInput } from 'react-color/lib/components/common';
 import { Icon } from '@components';
-import { checkIsValidHex } from '@utils';
 import '../../Picker.scss';
 
 type ColorState = {
@@ -16,28 +16,42 @@ type ColorState = {
 
 interface PickerInputProps {
   mode: string;
-  colorHex: string;
+  colorRGB?: ColorResult['rgb'];
+  handleChange(value: any): void;
   handleToggleMode(): void;
-  handleChangeEdit(value: string, mode: string): void;
-  handleChangeOpacity(value: number): void;
-  applyColor(mode: string): void;
 }
 const b = block('Picker');
 
+const inputStyles = {
+  background: 'transparent',
+  border: 'none',
+  color: '#fff',
+  fontSize: '12px',
+  height: '100%',
+  width: '100%',
+  lineHeight: '15px',
+  backgroundColor: '#05051D',
+  borderRadius: '4px'
+};
+
 export const PickerInput: React.FC<PickerInputProps> = ({
   mode,
-  colorHex,
+  colorRGB,
   handleToggleMode,
-  handleChangeEdit,
-  handleChangeOpacity,
-  applyColor
+  handleChange
 }) => {
-  const [colorsState, setColorsState] = React.useState<ColorState>({});
+  const [colorsState, setColorsState] = useState<ColorState>({});
 
-  const setNewColorState = (hex: string) => {
-    const colorTranslator = new ColorTranslator(hex);
+  const setNewColorState = (color: ColorResult['rgb']) => {
+    const colorTranslator = new ColorTranslator({
+      R: color.r,
+      G: color.g,
+      B: color.b,
+      A: color.a
+    });
+
     setColorsState({
-      hex: colorTranslator.HEXA,
+      hex: colorTranslator.HEX,
       hsl: {
         a: colorTranslator.HSLObject.A,
         h: Math.round(colorTranslator.HSLObject.H),
@@ -45,49 +59,28 @@ export const PickerInput: React.FC<PickerInputProps> = ({
         s: Math.round(colorTranslator.HSLObject.S)
       },
       rgb: {
-        a: colorTranslator.RGBObject.A,
-        b: colorTranslator.RGBObject.B,
-        g: colorTranslator.RGBObject.G,
-        r: colorTranslator.RGBObject.R
+        a: colorTranslator.RGBAObject.A,
+        b: colorTranslator.RGBAObject.B,
+        g: colorTranslator.RGBAObject.G,
+        r: colorTranslator.RGBAObject.R
       }
     });
   };
 
   useEffect(() => {
-    setNewColorState(colorHex);
-  }, [colorHex]);
+    if (colorRGB) {
+      setNewColorState(colorRGB);
+    }
+  }, [colorRGB]);
 
-  // const handleChange = (e: React.ChangeEvent<HTMLInputElement>, type: string) => {
-  //   const value = e.target.value;
-
-  //   // console.log('value', value);
-
-  //   switch (type) {
-  //     case 'hex':
-  //       // if (checkIsValidHex(value) && colorHex !== value.slice(1, 7)) {
-  //       //   handleChangeEdit(e, 'hex');
-  //       // }
-  //       // setColorsState({
-  //       //   ...colorsState,
-  //       //   hex: value
-  //       // });
-
-  //       setHexValue(value);
-  //       break;
-  //   }
-  // };
-
-  // useEffect(() => {
-  //   if (colorsState.hex?.slice(1, 7) !== hexValue) {
-  //     setColorState(hexValue);
-  //   }
-  // }, [hexValue]);
-
-  // useEffect(() => {
-  //   if (colorsState.hex) {
-  //     handleChangeEdit(colorsState.hex, 'hex');
-  //   }
-  // }, [colorsState]);
+  const handleChangeOpacity = (value: number | string) => {
+    handleChange({
+      h: colorsState.hsl?.h ?? 0,
+      s: colorsState.hsl?.s ?? 0,
+      l: colorsState.hsl?.l ?? 0,
+      a: +value / 100
+    });
+  };
 
   return (
     <div className={b('input')}>
@@ -97,60 +90,135 @@ export const PickerInput: React.FC<PickerInputProps> = ({
       </button>
       {mode === 'hex' && (
         <>
-          <input
-            className={b('inputItem')}
-            readOnly
-            type="text"
-            value={colorsState.hex?.slice(1, 7)}
-          // onBlur={() => applyColor('hex')}
-          // onChange={(e) => handleChange(e, 'hex')}
-          // onKeyDown={(e) => {
-          //   if (e.key === 'Enter') {
-          //     applyColor('hex');
-          //   }
-          // }}
+          <EditableInput
+            style={{
+              input: inputStyles,
+              wrap: {
+                width: '100%'
+              }
+            }}
+            value={colorsState.hex?.replace('#', '')}
+            onChange={handleChange}
           />
 
           <SettingsInput
             className={b('inputItemPercent')}
+            max={100}
+            min={0}
             postfix="%"
             type="number"
             value={roundToPercent(colorsState.rgb?.a ?? 1)}
-          // onChange={(value) => handleChangeOpacity(+value)}
+            onChange={handleChangeOpacity}
           />
         </>
       )}
       {mode === 'rgb' && (
         <>
           <div className={b('inputItemContainer')}>
-            <input className={b('inputItem')} readOnly type="text" value={colorsState.rgb?.r} />
-            <input className={b('inputItem')} readOnly type="text" value={colorsState.rgb?.g} />
-            <input className={b('inputItem')} readOnly type="text" value={colorsState.rgb?.b} />
+            <input
+              className={b('inputItem')}
+              type="number"
+              value={colorsState.rgb?.r}
+              onChange={(e) => {
+                handleChange({
+                  r: e.target.value,
+                  g: colorsState.rgb?.g,
+                  b: colorsState.rgb?.b,
+                  a: colorsState.rgb?.a
+                });
+              }}
+            />
+            <input
+              className={b('inputItem')}
+              type="number"
+              value={colorsState.rgb?.g}
+              onChange={(e) => {
+                handleChange({
+                  r: colorsState.rgb?.r,
+                  g: e.target.value,
+                  b: colorsState.rgb?.b,
+                  a: colorsState.rgb?.a
+                });
+              }}
+            />
+            <input
+              className={b('inputItem')}
+              type="number"
+              value={colorsState.rgb?.b}
+              onChange={(e) => {
+                handleChange({
+                  r: colorsState.rgb?.r,
+                  g: colorsState.rgb?.g,
+                  b: e.target.value,
+                  a: colorsState.rgb?.a
+                });
+              }}
+            />
           </div>
 
           <SettingsInput
             className={b('inputItemPercent')}
+            max={100}
+            min={0}
             postfix="%"
             type="number"
             value={roundToPercent(colorsState.rgb?.a ?? 1)}
-          // onChange={(value) => handleChangeOpacity(+value)}
+            onChange={handleChangeOpacity}
           />
         </>
       )}
       {mode === 'hsl' && (
         <>
           <div className={b('inputItemContainer')}>
-            <input className={b('inputItem')} readOnly type="text" value={colorsState.hsl?.h} />
-            <input className={b('inputItem')} readOnly type="text" value={colorsState.hsl?.s} />
-            <input className={b('inputItem')} readOnly type="text" value={colorsState.hsl?.l} />
+            <input
+              className={b('inputItem')}
+              type="number"
+              value={colorsState.hsl?.h}
+              onChange={(e) => {
+                handleChange({
+                  h: e.target.value,
+                  s: colorsState.hsl?.s,
+                  l: colorsState.hsl?.l,
+                  a: colorsState.hsl?.a
+                });
+              }}
+            />
+            <input
+              className={b('inputItem')}
+              type="number"
+              value={colorsState.hsl?.s}
+              onChange={(e) => {
+                handleChange({
+                  h: colorsState.hsl?.h,
+                  s: e.target.value,
+                  l: colorsState.hsl?.l,
+                  a: colorsState.hsl?.a
+                });
+              }}
+            />
+            <input
+              className={b('inputItem')}
+              type="number"
+              value={colorsState.hsl?.l}
+              onChange={(e) => {
+                handleChange({
+                  h: colorsState.hsl?.h,
+                  s: colorsState.hsl?.s,
+                  l: e.target.value,
+                  a: colorsState.hsl?.a
+                });
+              }}
+            />
           </div>
 
           <SettingsInput
             className={b('inputItemPercent')}
+            max={100}
+            min={0}
             postfix="%"
             type="number"
             value={roundToPercent(colorsState.rgb?.a ?? 1)}
-          // onChange={(value) => handleChangeOpacity(+value)}
+            onChange={handleChangeOpacity}
           />
         </>
       )}
