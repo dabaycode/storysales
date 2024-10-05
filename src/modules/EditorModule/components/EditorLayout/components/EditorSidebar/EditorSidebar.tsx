@@ -49,8 +49,6 @@ export const EditorSidebar: React.FC = memo(() => {
   }, [openTab]);
 
   useEffect(() => {
-    console.log(isActiveLayerWithoutBackground);
-
     setShowMain(!isActiveLayerWithoutBackground);
   }, [isActiveLayerWithoutBackground]);
 
