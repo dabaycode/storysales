@@ -82,6 +82,9 @@ export const templateStoriesSlice = createSlice({
       state.creatingStatus = 'created';
       state.savingStatus = 'saved';
     },
+    setIsActiveLayerWithoutBackground(state, action: PayloadAction<boolean>) {
+      state.editor.isActiveLayerWithoutBackground = action.payload;
+    },
     setEditorMode(state, action: PayloadAction<EditorMode>) {
       state.editor.editorMode = action.payload;
     },

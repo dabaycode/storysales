@@ -103,6 +103,9 @@ export const storiesSlice = createSlice({
     setEditorMode(state, action: PayloadAction<EditorMode>) {
       state.editor.editorMode = action.payload;
     },
+    setIsActiveLayerWithoutBackground(state, action: PayloadAction<boolean>) {
+      state.editor.isActiveLayerWithoutBackground = action.payload;
+    },
     updateStories(state, action: PayloadAction<{ layers: Story[]; layersGroupId: string }>) {
       if (state.stories[action.payload.layersGroupId]) {
         state.stories[action.payload.layersGroupId].layers = action.payload.layers.reduce(

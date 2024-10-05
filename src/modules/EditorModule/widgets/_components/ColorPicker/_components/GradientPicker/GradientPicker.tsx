@@ -96,13 +96,13 @@ const GradientPicker: React.FC<Props> = (props) => {
         }}
       >
         <button
-          className={b('color-btn', { current: currentColor === 'first' })}
+          className={b('color-btn', { current: currentColor === 'first', first: true })}
           onClick={() => setCurrentColor('first')}
         >
           first
         </button>
         <button
-          className={b('color-btn', { current: currentColor === 'second' })}
+          className={b('color-btn', { current: currentColor === 'second', second: true })}
           onClick={() => setCurrentColor('second')}
         >
           second
