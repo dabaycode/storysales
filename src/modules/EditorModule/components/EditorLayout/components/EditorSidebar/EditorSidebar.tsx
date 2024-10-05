@@ -26,6 +26,9 @@ export const EditorSidebar: React.FC = memo(() => {
 
   const currentStoriesType = useCurrentStoriesType(type);
   const openTab = useSelector((store: RootState) => store[currentStoriesType].editor.openTab);
+  const isActiveLayerWithoutBackground = useSelector(
+    (store: RootState) => store[currentStoriesType].editor.isActiveLayerWithoutBackground
+  );
 
   const handleSetTab = (newIndex: number) => () => {
     if (newIndex === tab) {
@@ -44,6 +47,10 @@ export const EditorSidebar: React.FC = memo(() => {
       setTab(3);
     }
   }, [openTab]);
+
+  useEffect(() => {
+    setShowMain(!isActiveLayerWithoutBackground);
+  }, [isActiveLayerWithoutBackground]);
 
   const templates = useSelector((store: RootState) => store.templates);
 

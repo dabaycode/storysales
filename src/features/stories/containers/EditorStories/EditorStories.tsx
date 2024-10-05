@@ -37,6 +37,7 @@ import {
 } from '@features';
 import { EditorMode, EditorStoriesMode, ScheduleTimeType, Story } from '@features/stories/types';
 import { StoryEditorAction, useStoryEditor, useStoryEditorDispatch } from '@modules';
+import { BackgroundColorType } from '@storysdk/react';
 import { useCardScale, useCardSize, useCurrentSizePreset, useElementSize } from '@hooks';
 import { fetchUpdateLayersGroupSchedule, storiesSlice } from '../../storiesSlice';
 import AddStory from '../AddStory/AddStory';
@@ -215,7 +216,7 @@ export const EditorStories: React.FC<EditorStoriesProps> = () => {
     }
 
     return null;
-  }, [selectedLayersGroupId, selectedStoryId]);
+  }, [selectedLayersGroupId, selectedStoryId, stories]);
 
   const layerGroupsArr = Object.values(stories).sort((storyA: any, storyB: any) =>
     storyA.position < storyB.position ? -1 : 1
@@ -384,6 +385,14 @@ export const EditorStories: React.FC<EditorStoriesProps> = () => {
     },
     [storyEditorDispatch]
   );
+
+  useEffect(() => {
+    dispatch(
+      currentStoriesSlice.actions.setIsActiveLayerWithoutBackground(
+        activeLayer?.background.type === BackgroundColorType.TRANSPARENT
+      )
+    );
+  }, [activeLayer]);
 
   useEffect(() => {
     const storyId = shareStoryId || '';

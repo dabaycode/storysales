@@ -43,6 +43,7 @@ export interface StoriesState {
     scheduleLayersGroupId: string | null;
     shareStoryId: string | null;
     lastPublishedStoryId: string | null;
+    isActiveLayerWithoutBackground?: boolean;
   };
   filter: 'all' | 'draft' | 'active' | StoryStatus | string;
   status: 'idle' | 'pending' | 'loaded';

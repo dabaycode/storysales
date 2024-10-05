@@ -20,16 +20,25 @@ type GradientState = {
   changed: boolean;
 };
 
+const defaultGradient = {
+  first: {
+    hex: '#000000',
+    rgb: { r: 0, g: 0, b: 0, a: 1 },
+    hsl: { h: 0, s: 0, l: 0, a: 1 }
+  },
+  second: {
+    hex: '#FFFFFF',
+    rgb: { r: 255, g: 255, b: 255, a: 1 },
+    hsl: { h: 0, s: 0, l: 100, a: 1 }
+  }
+};
+
 const GradientPicker: React.FC<Props> = (props) => {
   const { gradient, isOpen, onChange } = props;
   const [currentColor, setCurrentColor] = useState<'first' | 'second'>('first');
   const [gradientState, setGradient] = useState<GradientState>({
-    first: {
-      hex: gradient[0]
-    },
-    second: {
-      hex: gradient[1]
-    },
+    first: defaultGradient.first,
+    second: defaultGradient.second,
     changed: false
   });
   const selectedLayersGroupId = useSelector(
@@ -87,13 +96,13 @@ const GradientPicker: React.FC<Props> = (props) => {
         }}
       >
         <button
-          className={b('color-btn', { current: currentColor === 'first' })}
+          className={b('color-btn', { current: currentColor === 'first', first: true })}
           onClick={() => setCurrentColor('first')}
         >
           first
         </button>
         <button
-          className={b('color-btn', { current: currentColor === 'second' })}
+          className={b('color-btn', { current: currentColor === 'second', second: true })}
           onClick={() => setCurrentColor('second')}
         >
           second
