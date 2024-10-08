@@ -3,12 +3,14 @@ import { SizePresets } from './groups';
 
 export const KB_IN_MB = 1024;
 export const MAX_FILE_SIZE_MB = 15;
+export const MAX_VIDEO_SIZE_MB = 50;
 export const MAX_VIDEO_DURATION_SEC = 30;
 export const MAX_GROUP_AVATAR_SIZE_MB = 5;
 export const MAX_GROUP_AVATAR_SIZE_KB = MAX_GROUP_AVATAR_SIZE_MB * KB_IN_MB;
 export const MAX_ANSWER_IMAGE_SIZE_MB = 2;
 export const MAX_ANSWER_IMAGE_SIZE_KB = MAX_ANSWER_IMAGE_SIZE_MB * KB_IN_MB;
 export const MAX_FILE_SIZE_KB = MAX_FILE_SIZE_MB * KB_IN_MB;
+export const MAX_VIDEO_SIZE_KB = MAX_VIDEO_SIZE_MB * KB_IN_MB;
 export const SCALE_INDEX = 1;
 export const REDUCE_INDEX = 3;
 export const STORY_WIDTH = 360;
