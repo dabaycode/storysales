@@ -19,6 +19,8 @@ import {
   MAX_FILE_SIZE_KB,
   MAX_FILE_SIZE_MB,
   MAX_VIDEO_DURATION_SEC,
+  MAX_VIDEO_SIZE_KB,
+  MAX_VIDEO_SIZE_MB,
   MessageTypes,
   onUploadProgress,
   SizePresetKeys,
@@ -50,7 +52,7 @@ import { nanoid } from 'nanoid';
 import { FileDrop } from 'react-file-drop';
 import { useCreateMediaWidget, useGetUserSubscription } from '@hooks';
 import largeIphoneMockup from '@images/iphone-15-mockup.svg';
-import smallIphoneMockup from '@images/iphone-se-mockup.svg';
+import smallIphoneMockup from '@images/iphone-se-mockup-1.svg';
 import { IconTemplates } from '@components';
 import StoryEditorInner from '../StoryEditorInner/StoryEditorInner';
 import { StoryEditorBackground, StoryEditorSafeZones, StoryEditorSelect } from './_components';
@@ -300,17 +302,22 @@ export const StoryEditor: React.FC<StoryEditorProps> = ({
   const interactiveWidgetIds = getInteractiveWidgetIds(story.widgets);
 
   const currentBackgroundBorderRadius =
-    type === GroupsType.GROUP && !story?.background?.isFilled ? 0 : backgroundBorderRadius;
+    type === GroupsType.GROUP && !story?.background?.isFilled ? 4 : backgroundBorderRadius;
 
   const handleDropFiles = (files: FileList | null) => {
     if (!files) return;
 
     if (files && files.length) {
-      if (files[0] && files[0].size / KB_IN_MB > MAX_FILE_SIZE_KB) {
+      if (
+        files[0] &&
+        files[0].size / KB_IN_MB >
+        (files[0].type.includes('video') ? MAX_VIDEO_SIZE_KB : MAX_FILE_SIZE_KB)
+      ) {
         dispatch(
           informSlice.actions.addMessage({
             type: MessageTypes.WARN,
-            text: `${t('errors.fileSize')} ${MAX_FILE_SIZE_MB}MB.`
+            text: `${t('errors.fileSize')} ${files[0].type.includes('video') ? MAX_VIDEO_SIZE_MB : MAX_FILE_SIZE_MB
+              }MB.`
           })
         );
       } else if (files[0].type.includes('image')) {
@@ -383,12 +390,7 @@ export const StoryEditor: React.FC<StoryEditorProps> = ({
           borderRadius={currentBackgroundBorderRadius}
           cardHeight={cardSize.height}
           cardTop={cardTop}
-          // cardHeight={
-          //   !isOnboarding ? cardSize.height - topBarHeight - bottomBarHeight : cardSize.height
-          // }
-          // cardTop={!isOnboarding ? cardTop + topBarHeight : cardTop}
           isCentered
-          // isFilled={story?.background?.isFilled && !isOnboarding}
           isLarge={currentSizePreset === SizePresetKeys.IphoneLarge}
           selectedStory={story}
         />
@@ -468,7 +470,7 @@ export const StoryEditor: React.FC<StoryEditorProps> = ({
           style={{
             width: cardSize.width,
             height: cardSize.height,
-            borderRadius: currentSizePreset === SizePresetKeys.IphoneSmall ? 0 : innerBorderRadius,
+            borderRadius: currentSizePreset === SizePresetKeys.IphoneSmall ? 4 : innerBorderRadius,
             top: cardTop
           }}
         >
@@ -502,7 +504,6 @@ export const StoryEditor: React.FC<StoryEditorProps> = ({
           isCentered
           isFilled={story?.background?.isFilled && !isOnboarding}
           isOnboarding={isOnboarding}
-          // isSafeZones={!isOnboarding && !isReadOnly}
           showBounds={showBounds}
           showTopbar={currentSizePreset === SizePresetKeys.IphoneLarge}
           topBarHeight={topBarHeight}

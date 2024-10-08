@@ -51,7 +51,7 @@ const CONTROL_KEY_CODE = 17;
 export const CARD_WIDTH_INIT = 360;
 export const LARGE_WIDTH_SIZE_INDEX = 0.338;
 export const BACKGROUND_HEIGHT_SIZE_INDEX = 0.732;
-const TOOGLE_HEIGHT = 53;
+const TOOGLE_HEIGHT = 65;
 export const INIT_CARD_TOP = 64;
 export const INIT_LARGE_CARD_TOP = 17;
 export const INIT_SMALL_CARD_LARGE_TOP = 66;
@@ -262,7 +262,15 @@ export const EditorStories: React.FC<EditorStoriesProps> = () => {
   const currentCardTop =
     selectedSizePreset.title === SizePresetKeys.IphoneLarge ? INIT_LARGE_CARD_TOP : INIT_CARD_TOP;
 
-  const cardTop = getReducedValue(currentCardTop * containerSize.height, selectedSizePreset.height);
+  console.log('currentCardTop', currentCardTop);
+  console.log('containerSize.height', containerSize.height);
+
+  const containerPaddingTop = isShowTitle ? TOOGLE_HEIGHT : 0;
+
+  const cardTop = getReducedValue(
+    currentCardTop * (containerSize.height + containerPaddingTop),
+    selectedSizePreset.height
+  );
 
   const backgroundTopLarge = getReducedValue(
     INIT_LARGE_CARD_TOP * containerSize.height,
@@ -449,7 +457,7 @@ export const EditorStories: React.FC<EditorStoriesProps> = () => {
           (type === GroupsType.TEMPLATE && category === Templates.Category.STORIES)) &&
         !isFilled
       ) {
-        return 0;
+        return 4;
       }
 
       if (selectedSizePreset.title === SizePresetKeys.IphoneLarge) {

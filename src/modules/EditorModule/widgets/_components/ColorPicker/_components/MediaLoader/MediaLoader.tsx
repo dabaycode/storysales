@@ -9,6 +9,8 @@ import {
   MAX_FILE_SIZE_KB,
   MAX_FILE_SIZE_MB,
   MAX_VIDEO_DURATION_SEC,
+  MAX_VIDEO_SIZE_KB,
+  MAX_VIDEO_SIZE_MB,
   MessageTypes
 } from '@features';
 import { BackgroundFillType, MediaType } from '@storysdk/react';
@@ -41,11 +43,16 @@ const MediaLoader: React.FC<Props> = (props) => {
       const currentFiles = files ?? fileInputRef.current.files;
 
       if (currentFiles && currentFiles.length) {
-        if (currentFiles[0] && currentFiles[0].size / KB_IN_MB > MAX_FILE_SIZE_KB) {
+        if (
+          currentFiles[0] &&
+          currentFiles[0].size / KB_IN_MB >
+          (currentFiles[0].type.includes('video') ? MAX_VIDEO_SIZE_KB : MAX_FILE_SIZE_KB)
+        ) {
           dispatch(
             informSlice.actions.addMessage({
               type: MessageTypes.WARN,
-              text: `${t('errors.fileSize')} ${MAX_FILE_SIZE_MB}MB.`
+              text: `${t('errors.fileSize')} ${currentFiles[0].type.includes('video') ? MAX_VIDEO_SIZE_MB : MAX_FILE_SIZE_MB
+                }MB.`
             })
           );
         } else if (
