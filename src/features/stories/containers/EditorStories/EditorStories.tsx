@@ -262,9 +262,6 @@ export const EditorStories: React.FC<EditorStoriesProps> = () => {
   const currentCardTop =
     selectedSizePreset.title === SizePresetKeys.IphoneLarge ? INIT_LARGE_CARD_TOP : INIT_CARD_TOP;
 
-  console.log('currentCardTop', currentCardTop);
-  console.log('containerSize.height', containerSize.height);
-
   const containerPaddingTop = isShowTitle ? TOOGLE_HEIGHT : 0;
 
   const cardTop = getReducedValue(
