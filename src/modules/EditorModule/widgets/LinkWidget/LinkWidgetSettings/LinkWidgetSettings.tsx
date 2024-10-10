@@ -103,7 +103,7 @@ const COLOR_THEMES: ColorThemesItemColor[] = [
   {
     background: {
       type: BackgroundColorType.COLOR,
-      value: '#d4d4d4'
+      value: '#ffffff80'
     },
     text: '#FFFFFF'
   }

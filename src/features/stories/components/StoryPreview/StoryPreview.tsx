@@ -1,6 +1,6 @@
 import React, { useState, useEffect, memo } from 'react';
 import block from 'bem-cn';
-import { STORY_HEIGHT_LARGE, STORY_WIDTH, Story } from '@features';
+import { STORY_HEIGHT, STORY_HEIGHT_LARGE, STORY_WIDTH, Story } from '@features';
 import { renderBackgroundStyles } from '@modules/EditorModule/utils';
 import { StoryVideoBackground } from '@features/stories/components';
 import { getWidgetPositionLimits } from '@features/stories/consts';
@@ -46,8 +46,7 @@ export const StoryPreview: React.FC<StoryPreviewProps> = memo((props) => {
     >
       {story.widgets.map((widget) => {
         const positionLimits = getWidgetPositionLimits(widget.content.type);
-        const currentPosition =
-          widget.positionByResolutions[`${STORY_WIDTH}x${STORY_HEIGHT_LARGE}`];
+        const currentPosition = widget.positionByResolutions[`${STORY_WIDTH}x${STORY_HEIGHT}`];
 
         return (
           <div

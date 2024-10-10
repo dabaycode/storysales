@@ -17,6 +17,7 @@ import { useParams } from 'react-router-dom';
 import { useSelector } from 'react-redux';
 import { AppFeatures } from '@features/user/consts';
 import { nanoid } from 'nanoid';
+import { useGetCurrentApp } from '@features/stories/hooks';
 import { FreshButton, FreshTable, FreshTableDataRow } from '@components/_fresh';
 import { IconDeleteFresh, IconEditFresh, IconResend } from '@components';
 import { InviteTeamMemberModal } from './_components';
@@ -41,6 +42,9 @@ export const TeamTab: React.FC = () => {
 
   const [isInviteModalOpen, setIsInviteModalOpen] = useState(false);
   const [deleteCollaborator, setDeleteCollaborator] = useState<Collabarator>();
+
+  const app = useGetCurrentApp();
+  const isOwner = app?.ownerId === currentUser?.id;
 
   useEffect(() => {
     dispatch(
@@ -158,9 +162,8 @@ export const TeamTab: React.FC = () => {
     updatedAt: ''
   };
 
-  const collaboratorRows = [ownerData, ...rows].map((collaborator) =>
-    getCollaboratorRow(collaborator)
-  );
+  const teamRows = isOwner ? [ownerData, ...rows] : rows;
+  const collaboratorRows = teamRows.map((collaborator) => getCollaboratorRow(collaborator));
 
   const onActionClick = useGetActionByAccess();
   const onActionClickCollaborator = useGetActionByCollaboratorRole();
