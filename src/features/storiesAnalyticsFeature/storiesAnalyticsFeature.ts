@@ -112,13 +112,24 @@ export const fetchAnalyticsStoriesGroup = createAsyncThunk(
 
 export const fetchAnalyticsStory = createAsyncThunk(
   'storiesAnalyticsGroup/fetchStoriesGroup',
-  async (params: { appId: string; groupId: string; storyId: string }, { dispatch, getState }) => {
+  async (
+    params: { appId: string; groupId: string; storyId: string; range: RangeType },
+    { dispatch, getState }
+  ) => {
     dispatch(storiesAnalyticsGroupSlice.actions.setStoryStatus('pending'));
+
+    const dateFrom = params.range.from ? DateTime.fromSeconds(params.range.from).toJSON() : '';
+    const dateTo = params.range.to ? DateTime.fromSeconds(params.range.to).toJSON() : '';
 
     const state = getState() as RootState;
     const currentLocale = state.appManager.currentLocale;
 
-    const storyResponse = await API.stories.getStory({ ...params, reqStatistic: true });
+    const storyResponse = await API.stories.getStory({
+      ...params,
+      dateFrom: dateFrom ?? undefined,
+      dateTo: dateTo ?? undefined,
+      reqStatistic: true
+    });
 
     if (storyResponse.data.data && currentLocale) {
       const story = storyResponse.data.data;

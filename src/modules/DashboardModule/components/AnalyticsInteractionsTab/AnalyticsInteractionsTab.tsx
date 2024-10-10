@@ -24,6 +24,7 @@ export const AnalyticsInteractionsTab = () => {
 
   const groupData = useSelector((store: RootState) => store.storiesAnalyticsGroup.data);
   const loadStatus = useSelector((store: RootState) => store.storiesAnalyticsGroup.status);
+  const range = useSelector((store: RootState) => store.storiesAnalyticsGroup.range);
 
   const { t } = useTranslation();
 
@@ -33,7 +34,7 @@ export const AnalyticsInteractionsTab = () => {
     setMoreOpen(true);
 
     if (groupData && groupData.stories.length && appId && groupId && groupId !== 'all') {
-      dispatch(fetchAnalyticsStory({ appId, groupId, storyId }));
+      dispatch(fetchAnalyticsStory({ appId, groupId, storyId, range }));
     }
   };
 

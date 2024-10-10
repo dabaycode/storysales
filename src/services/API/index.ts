@@ -637,10 +637,18 @@ export const API = {
           }`
       });
     },
-    getStory(params: { appId: string; groupId: string; storyId: string; reqStatistic?: boolean }) {
+    getStory(params: {
+      appId: string;
+      groupId: string;
+      storyId: string;
+      dateFrom?: string;
+      dateTo?: string;
+      reqStatistic?: boolean;
+    }) {
       return axios({
         method: 'get',
         url: `/apps/${params.appId}/groups/${params.groupId}/stories/${params.storyId}?statistic=${params.reqStatistic || false
+          }${params.reqStatistic && params.dateFrom ? `&date_from=${params.dateFrom}` : ''}${params.reqStatistic && params.dateFrom ? `&date_to=${params.dateTo}` : ''
           }`
       });
     },
