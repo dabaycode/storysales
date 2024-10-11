@@ -2,10 +2,11 @@ import React, { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import Skeleton from 'react-loading-skeleton';
 import block from 'bem-cn';
-import { useAppDispatch } from '@store';
+import { RootState, useAppDispatch } from '@store';
 import { LocaleSelector, RangeType, storiesAnalyticsGroupSlice } from '@features';
 import { DateTime } from 'luxon';
 import { Link } from 'react-router-dom';
+import { useSelector } from 'react-redux';
 import { FreshDatepicker } from '@components/_fresh';
 import { HeaderBackButton } from '@components';
 import { useIsMobile } from '@hooks';
@@ -35,10 +36,11 @@ export const AnalyticsHeader: React.FC<AnalyticsHeaderProps> = ({
   const isMobile = useIsMobile();
 
   const [isFromChoosen, setIsFromChoosen] = useState<boolean>(false);
+  const currentRange = useSelector((store: RootState) => store.storiesAnalyticsGroup.range);
 
   const [range, setRange] = useState<RangeType>({
-    from: DateTime.now().startOf('month').toSeconds(),
-    to: DateTime.now().endOf('month').toSeconds()
+    from: currentRange.from ?? DateTime.now().startOf('month').toSeconds(),
+    to: currentRange.to ?? DateTime.now().endOf('month').toSeconds()
   });
 
   useEffect(() => {
