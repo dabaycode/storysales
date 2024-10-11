@@ -129,11 +129,24 @@ export const LinkWidgetSettings = React.memo((props: LinkWidgetSettingsProps) =>
 
   const { t } = useTranslation();
 
+  const getTextWidth = useCallback(
+    (text: string) => Math.round((text.length * params.fontSize) / 1.25),
+    [params.fontSize]
+  );
+
   const handleChange = (field: string) => (value: any) => {
     const newParams = {
       ...params,
       [field]: value
     };
+
+    if (field === 'text') {
+      const textWidth = getTextWidth(value);
+
+      if (textWidth && position.realWidth < textWidth) {
+        handleChangePosition('width')(textWidth);
+      }
+    }
 
     onChange(newParams);
   };
@@ -150,6 +163,12 @@ export const LinkWidgetSettings = React.memo((props: LinkWidgetSettingsProps) =>
         url: protocol ? value : `https://${value}`,
         text: hostName
       });
+
+      const textWidth = getTextWidth(hostName);
+
+      if (textWidth && position.realWidth < textWidth) {
+        handleChangePosition('width')(textWidth);
+      }
     } else {
       onChange({
         ...params,
@@ -201,19 +220,6 @@ export const LinkWidgetSettings = React.memo((props: LinkWidgetSettingsProps) =>
     },
     [dispatch]
   );
-
-  const textDebounce = useDebounce(params.text, 100);
-
-  const textWidth = useMemo(() => Math.round((textDebounce.length * params.fontSize) / 1.25), [
-    textDebounce,
-    params.fontSize
-  ]);
-
-  useEffect(() => {
-    if (textWidth && position.realWidth < textWidth) {
-      handleChangePosition('width')(textWidth);
-    }
-  }, [textWidth]);
 
   return (
     <>

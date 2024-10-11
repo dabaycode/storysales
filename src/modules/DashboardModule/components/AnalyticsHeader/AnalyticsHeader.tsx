@@ -48,18 +48,20 @@ export const AnalyticsHeader: React.FC<AnalyticsHeaderProps> = ({
   const handleChangeDate = (date: any) => {
     const newDate = date.value;
 
+    const newDateDateTime = DateTime.fromSeconds(newDate);
+
     if (isFromChoosen) {
       if (range.from && newDate >= range.from) {
         setRange((prevState) => ({
           ...prevState,
-          to: DateTime.fromSeconds(newDate).endOf('day').toSeconds()
+          to: newDateDateTime.endOf('day').toSeconds()
         }));
         setIsFromChoosen(false);
       } else {
         setRange((prevState) => ({ ...prevState, from: newDate }));
       }
     } else {
-      setRange({ from: newDate, to: newDate });
+      setRange({ from: newDate, to: newDateDateTime.endOf('day').toSeconds() });
       setIsFromChoosen(true);
     }
   };
