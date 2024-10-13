@@ -76,12 +76,17 @@
     display: flex;
     align-items: center;
 
-    &__centered {
+    &_centered {
       justify-content: center;
     }
 
-    &__right {
+    &_right {
       justify-content: flex-end;
+
+
+      @media (max-width: map-get($grid-breakpoints, lg)) {
+        gap: 20px;
+      }
     }
   }
 
