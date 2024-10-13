@@ -162,7 +162,10 @@ export const TeamTab: React.FC = () => {
     updatedAt: ''
   };
 
-  const teamRows = isOwner ? [ownerData, ...rows] : rows;
+  const teamRows =
+    isOwner && !rows.find((collaborator) => collaborator.role === CollabaratorRole.OWNER)
+      ? [ownerData, ...rows]
+      : rows;
   const collaboratorRows = teamRows.map((collaborator) => getCollaboratorRow(collaborator));
 
   const onActionClick = useGetActionByAccess();
