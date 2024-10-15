@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useMemo } from 'react';
 import block from 'bem-cn';
 import { useParams, Link } from 'react-router-dom';
 import { useSelector } from 'react-redux';
@@ -18,6 +18,7 @@ import { Icon, IconEditFresh } from '@components';
 import { FreshButton } from '@components/_fresh';
 import { useIsMobile } from '@hooks';
 import './GroupStoriesTab.scss';
+import { getActiveStoriesFlattenedArr } from '@utils';
 
 const b = block('GroupStoriesTab');
 
@@ -32,6 +33,12 @@ export const GroupStoriesTab: React.FC<StoriesTabType> = ({ type }) => {
   const groupsList = useSelector((store: RootState) => store.groups);
   const storiesStatus = useSelector((store: RootState) => store.stories.status);
   const storiesGroup = useGroup(groupId, type);
+  const stories = useSelector((store: RootState) => store.stories.stories);
+
+  const isChangesExists = useMemo(
+    () => getActiveStoriesFlattenedArr(stories).find((story) => story.isHasUnpublishedChanges),
+    [stories]
+  );
 
   const { t } = useTranslation();
 
@@ -99,6 +106,7 @@ export const GroupStoriesTab: React.FC<StoriesTabType> = ({ type }) => {
           <div className={b('headerBtnContainer')}>
             <FreshButton
               className={b('btnMain').toString()}
+              disabled={!isChangesExists}
               leftIcon={<Icon className={b('btnMainIcon').toString()} name="publish" />}
               text={t('dashboard.stories.publishAll')}
               onClick={() => handleChangeSatusToAllStories(StoryStatus.ACTIVE)}

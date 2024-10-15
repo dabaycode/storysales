@@ -229,31 +229,6 @@ export const storiesSlice = createSlice({
       state.creatingStatus = action.payload;
     },
     addStory(state, action: PayloadAction<{ story: Story; type?: GroupsType }>) {
-      if (
-        Object.keys(state.stories).length > 0 &&
-        action.payload.type === GroupsType.GROUP &&
-        !state.stories[action.payload.story.layerData.layersGroupId]
-      ) {
-        Object.values(state.stories).forEach((layersGroup) => {
-          const newPosition = state.stories[layersGroup.id].position + 1;
-          state.stories[layersGroup.id].position = newPosition;
-
-          Object.values(state.stories[layersGroup.id].layers).forEach((layer) => {
-            state.stories[layersGroup.id].layers[layer.id].position = newPosition;
-
-            state.editor.changedObjects = [
-              ...state.editor.changedObjects,
-              {
-                id: nanoid(),
-                layersGroupId: layersGroup.id,
-                storyId: layer.id,
-                saveStatus: SaveStatus.NOT_SAVED
-              }
-            ];
-          });
-        });
-      }
-
       if (!state.stories[action.payload.story.layerData.layersGroupId]) {
         state.stories[action.payload.story.layerData.layersGroupId] = {
           id: action.payload.story.layerData.layersGroupId,

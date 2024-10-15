@@ -186,18 +186,18 @@ export const StoryDesignTools: React.FC = () => {
     }
   };
 
-  const handleChangeBackgroundFilled = (isFilled: boolean) => {
-    storyEditorState?.story &&
-      storyEditorDispatch?.({
-        type: StoryEditorAction.UPDATE_STORY_BACKGROUND,
-        payload: {
-          background: {
-            ...storyEditorState.story.background,
-            isFilled
-          }
-        }
-      });
-  };
+  // const handleChangeBackgroundFilled = (isFilled: boolean) => {
+  //   storyEditorState?.story &&
+  //     storyEditorDispatch?.({
+  //       type: StoryEditorAction.UPDATE_STORY_BACKGROUND,
+  //       payload: {
+  //         background: {
+  //           ...storyEditorState.story.background,
+  //           isFilled
+  //         }
+  //       }
+  //     });
+  // };
 
   const handleRemoveLayersGroup = () => {
     if (type === GroupsType.TEMPLATE && templateId) {
