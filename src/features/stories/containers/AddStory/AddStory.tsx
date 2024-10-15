@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useMemo } from 'react';
 import block from 'bem-cn';
 import { useSelector } from 'react-redux';
 import { useHistory, useParams } from 'react-router-dom';
@@ -47,13 +47,17 @@ const AddStory: React.FC<AddStoryProps> = ({ isEditorMode, type, view = 'card' }
 
   const { t } = useTranslation();
 
-  let lastLayersGroupPosition = 0;
+  const lastPosition = useMemo(() => {
+    let lastLayersGroupPosition = 0;
 
-  Object.values(stories.stories).forEach((story) => {
-    if (story.position > lastLayersGroupPosition) {
-      lastLayersGroupPosition = story.position;
-    }
-  });
+    Object.values(stories.stories).forEach((story) => {
+      if (story.position > lastLayersGroupPosition) {
+        lastLayersGroupPosition = story.position;
+      }
+    });
+
+    return lastLayersGroupPosition;
+  }, [stories.stories]);
 
   const onActionClick = useGetActionByAccess();
   const onActionClickCollaborator = useGetActionByCollaboratorRole();
@@ -69,7 +73,7 @@ const AddStory: React.FC<AddStoryProps> = ({ isEditorMode, type, view = 'card' }
         fetchCreateTemplateStory({
           templateId,
           story: getInitStoryParams({
-            position: lastLayersGroupPosition + 1
+            position: lastPosition + 1
           }),
           isEditor: isEditorMode
         })
@@ -87,7 +91,7 @@ const AddStory: React.FC<AddStoryProps> = ({ isEditorMode, type, view = 'card' }
           groupId,
           type,
           story: getInitStoryParams({
-            position: lastLayersGroupPosition + 1
+            position: lastPosition + 1
           }),
           isEditor: isEditorMode
         })

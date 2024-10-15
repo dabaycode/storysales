@@ -40,7 +40,9 @@ export const SearchSelect: React.FC<SearchSelectProps> = ({
 
   useEffect(() => {
     setFilteredOptions(
-      options.filter((option) => option.label.toLowerCase().includes(searchValue.toLowerCase()))
+      options
+        .filter((option) => option.label.toLowerCase().includes(searchValue.toLowerCase()))
+        .sort((a, b) => a.label.localeCompare(b.label))
     );
   }, [searchValue, options]);
 

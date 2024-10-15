@@ -6,6 +6,7 @@ import axios from 'axios';
 import { SignInForm } from '@forms';
 import { userSlice, informSlice, MessageTypes } from '@features';
 import { useTranslation } from 'react-i18next';
+import ReactGA from 'react-ga4';
 import { AuthLayout } from '@layouts';
 import { Auth } from '@utils';
 import { useAppDispatch } from '../../../store';
@@ -55,6 +56,12 @@ export const SignInPage: React.FunctionComponent = () => {
           } else {
             history.push('/dashboard');
           }
+
+          ReactGA.event({
+            category: 'User',
+            action: 'login',
+            label: response.user.id
+          });
         } else if (
           response.error === 'mongo: no documents in result' ||
           response.error === 'invalid params'

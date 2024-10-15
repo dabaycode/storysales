@@ -49,7 +49,12 @@ export const EditorSidebar: React.FC = memo(() => {
   }, [openTab]);
 
   useEffect(() => {
-    setShowMain(!isActiveLayerWithoutBackground);
+    if (isActiveLayerWithoutBackground) {
+      setShowMain(true);
+      setTab(3);
+    } else {
+      setTab(0);
+    }
   }, [isActiveLayerWithoutBackground]);
 
   const templates = useSelector((store: RootState) => store.templates);

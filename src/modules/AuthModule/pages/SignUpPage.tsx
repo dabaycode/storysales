@@ -5,6 +5,7 @@ import { useHistory } from 'react-router-dom';
 import { SignUpForm } from '@forms';
 import { userSlice, informSlice, MessageTypes } from '@features';
 import { useTranslation } from 'react-i18next';
+import ReactGA from 'react-ga4';
 import { AuthLayout } from '@layouts';
 import { Auth } from '@utils';
 import { useAppDispatch } from '../../../store';
@@ -40,6 +41,12 @@ export const SignUpPage: React.FunctionComponent = (props) => {
 
           axios.defaults.headers.common = { Authorization: `Bearer ${response.access_token}` };
           history.push('/dashboard');
+
+          ReactGA.event({
+            category: 'User',
+            action: 'sign_up',
+            label: response.user.id
+          });
         } else if (response.error.includes('duplicate key error collection')) {
           dispatch(
             informSlice.actions.addMessage({
