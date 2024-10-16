@@ -34,9 +34,17 @@ export const GroupStoriesTab: React.FC<StoriesTabType> = ({ type }) => {
   const storiesStatus = useSelector((store: RootState) => store.stories.status);
   const storiesGroup = useGroup(groupId, type);
   const stories = useSelector((store: RootState) => store.stories.stories);
+  const currentLocale = useSelector((store: RootState) => store.appManager.currentLocale);
 
   const isChangesExists = useMemo(
-    () => getActiveStoriesFlattenedArr(stories).find((story) => story.isHasUnpublishedChanges),
+    () =>
+      currentLocale
+        ? getActiveStoriesFlattenedArr(stories).find(
+          (story) =>
+            story.isHasUnpublishedChanges ||
+            story.storyData[currentLocale].status === StoryStatus.DRAFT
+        )
+        : false,
     [stories]
   );
 
