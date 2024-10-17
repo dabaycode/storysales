@@ -32,6 +32,7 @@ export const renderWidgetControl = ({
   positionLimits,
   elementsSize,
   isEditWidgetMode,
+  isAutoplayVideo,
   handleChangheWidgetContent
 }: {
   content: WidgetObjectType['content'];
@@ -39,6 +40,7 @@ export const renderWidgetControl = ({
   positionLimits?: WidgetPositionLimitsType;
   elementsSize?: WidgetPositionType['elementsSize'];
   isEditWidgetMode?: boolean;
+  isAutoplayVideo?: boolean;
   handleChangheWidgetContent?: (payload: WidgetObjectType['content']['params']) => void;
 }) => {
   switch (content.type) {
@@ -63,7 +65,15 @@ export const renderWidgetControl = ({
     case WidgetsTypes.IMAGE:
       return <ImageWidget params={content.params} />;
     case WidgetsTypes.VIDEO:
-      return <VideoWidget autoplay isDisplaying params={content.params} />;
+      return (
+        <VideoWidget
+          isAutoplay={isAutoplayVideo}
+          isDisplaying
+          isMuted
+          isVideoPlaying={isAutoplayVideo}
+          params={content.params}
+        />
+      );
     case WidgetsTypes.CLICK_ME:
       return <ClickMeWidget isReadOnly params={content.params} />;
     case WidgetsTypes.LINK:

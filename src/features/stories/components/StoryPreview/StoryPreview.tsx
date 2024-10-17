@@ -1,6 +1,6 @@
 import React, { useState, useEffect, memo } from 'react';
 import block from 'bem-cn';
-import { STORY_HEIGHT, STORY_HEIGHT_LARGE, STORY_WIDTH, Story } from '@features';
+import { STORY_HEIGHT, STORY_WIDTH, Story } from '@features';
 import { renderBackgroundStyles } from '@modules/EditorModule/utils';
 import { StoryVideoBackground } from '@features/stories/components';
 import { getWidgetPositionLimits } from '@features/stories/consts';
@@ -15,12 +15,21 @@ interface StoryPreviewProps {
   scaleIndex?: number;
   isOnboarding?: boolean;
   dashboardVariant?: boolean;
+  isAutoplayVideo?: boolean;
   templateVariant?: boolean;
   className?: string;
 }
 
 export const StoryPreview: React.FC<StoryPreviewProps> = memo((props) => {
-  const { story, isOnboarding, dashboardVariant, templateVariant, className, scaleIndex } = props;
+  const {
+    story,
+    isOnboarding,
+    dashboardVariant,
+    templateVariant,
+    className,
+    scaleIndex,
+    isAutoplayVideo
+  } = props;
   const [isVideoLoading, setVideoLoading] = useState(false);
 
   useEffect(() => {
@@ -64,6 +73,7 @@ export const StoryPreview: React.FC<StoryPreviewProps> = memo((props) => {
               content: widget.content,
               position: currentPosition,
               positionLimits,
+              isAutoplayVideo,
               elementsSize: currentPosition.elementsSize
             })}
           </div>

@@ -17,9 +17,14 @@ export const useCardSize = ({
 }) => {
   const containerSize = useElementSize(containerRef);
 
+  // const [cardSize, setCardSize] = useState({
+  //   width: storyWidth ?? STORY_WIDTH,
+  //   height: storyHeight ?? STORY_HEIGHT
+  // });
+
   const [cardSize, setCardSize] = useState({
-    width: storyWidth ?? STORY_WIDTH,
-    height: storyHeight ?? STORY_HEIGHT
+    width: 0,
+    height: 0
   });
 
   useEffect(() => {

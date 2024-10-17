@@ -19,6 +19,7 @@ interface WidgetFactoryProps {
   hoveredWidget?: WidgetObjectType;
   isSelected: boolean;
   isHovered: boolean;
+  isAutoplayVideo?: boolean;
   isGroupMode?: boolean;
   presetHeight: number;
   presetWidth: number;
@@ -49,6 +50,7 @@ const WidgetFactory: React.FC<WidgetFactoryProps> = memo((props) => {
     presetHeight,
     presetWidth,
     isGroupMode,
+    isAutoplayVideo,
     isEditWidgetMode,
     scale,
     onChangeWidget,
@@ -267,6 +269,7 @@ const WidgetFactory: React.FC<WidgetFactoryProps> = memo((props) => {
           positionLimits,
           elementsSize,
           isEditWidgetMode: isEditWidgetMode && isSelected,
+          isAutoplayVideo,
           handleChangheWidgetContent
         })}
       </div>

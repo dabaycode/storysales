@@ -15,7 +15,11 @@ import {
 import Moveable, { OnSnap } from 'react-moveable';
 import _ from 'lodash';
 import { useParams } from 'react-router-dom';
-import { useCurrentStoriesSlice, useCurrentStoriesType } from '@features/stories/hooks';
+import {
+  useCurrentStoriesSlice,
+  useCurrentStoriesType,
+  useGetCurrentGroup
+} from '@features/stories/hooks';
 import {
   SelectedWidgetMode,
   StoryEditorAction,
@@ -36,6 +40,7 @@ interface StoryEditorProps {
   story: StoryStateType;
   scale: number;
   editorRef: RefObject<HTMLDivElement>;
+  isAutoplayVideo?: boolean;
   isAltPressed?: boolean;
   isShiftPressed?: boolean;
   isLayerMoving?: boolean;
@@ -59,6 +64,7 @@ const StoryEditorInner: React.FC<StoryEditorProps> = ({
   scale,
   isAltPressed,
   isShiftPressed,
+  isAutoplayVideo,
   isLayerMoving,
   isShouldShowBorder,
   isHidden,
@@ -337,6 +343,7 @@ const StoryEditorInner: React.FC<StoryEditorProps> = ({
   const contextWidgetsIdsSorted = useMemo(() => sortByString([...contexWidgetIds]).join(','), [
     contexWidgetIds
   ]);
+
   const firstWidgetsIds = useMemo(
     () =>
       story
@@ -346,6 +353,7 @@ const StoryEditorInner: React.FC<StoryEditorProps> = ({
         : '',
     [contexWidgetIds, story]
   );
+
   const lastWidgetsIds = useMemo(
     () =>
       story
@@ -502,6 +510,7 @@ const StoryEditorInner: React.FC<StoryEditorProps> = ({
         handleWidgetChange={handleWidgetChange}
         hoveredWidget={hoveredWidget}
         isAltPressed={isAltPressed && !isLayerMoving}
+        isAutoplayVideo={isAutoplayVideo}
         isBorderVisible={isShouldShowBorder && isBorderVisible}
         isEditWidgetMode={selectedWidgetMode === SelectedWidgetMode.EDIT}
         presetHeight={presetHeight}

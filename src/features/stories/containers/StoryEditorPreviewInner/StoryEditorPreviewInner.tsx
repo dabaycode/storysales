@@ -15,6 +15,7 @@ interface StoryEditorPreviewProps {
   hoveredWidget?: WidgetObjectType;
   editorRef: RefObject<HTMLDivElement>;
   isAltPressed?: boolean;
+  isAutoplayVideo?: boolean;
   isBorderVisible?: boolean;
   isEditWidgetMode?: boolean;
   handleWidgetChange?(payload: WidgetObjectType, isFirst?: boolean): void;
@@ -38,6 +39,7 @@ export const StoryEditorPreviewInner: React.FC<StoryEditorPreviewProps> = memo(
     presetHeight,
     presetWidth,
     isEditWidgetMode,
+    isAutoplayVideo,
     handleWidgetChange,
     handleHover,
     handleOpenContextMenu,
@@ -72,6 +74,7 @@ export const StoryEditorPreviewInner: React.FC<StoryEditorPreviewProps> = memo(
             hasSelected={hasSelected}
             hoveredWidget={hoveredWidget}
             isAltPressed={isAltPressed}
+            isAutoplayVideo={isAutoplayVideo}
             isEditWidgetMode={isEditWidgetMode}
             isGroupMode={isGroupMode}
             isHovered={isHovered}
