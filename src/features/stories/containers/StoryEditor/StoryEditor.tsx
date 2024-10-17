@@ -69,6 +69,7 @@ interface StoryEditorProps {
   storyPreview?: Story;
   cardTop: number;
   backgroundTop?: number;
+  isAutoplayVideo?: boolean;
   currentSizePreset: SizePresetKeys;
   backgroundBorderRadius: number;
   innerBorderRadius: number;
@@ -124,6 +125,7 @@ export const StoryEditor: React.FC<StoryEditorProps> = ({
   innerBorderRadius,
   templateCategory,
   storyPreview,
+  isAutoplayVideo,
   isNoSelectable,
   presetWidth,
   presetHeight,
@@ -479,6 +481,7 @@ export const StoryEditor: React.FC<StoryEditorProps> = ({
               bottomBarHeight={INIT_BACKGROUND_ELEMENT_STYLES.bottomBarHeight}
               editorRef={storyEditorRef}
               isAltPressed={isAltPressed}
+              isAutoplayVideo={isAutoplayVideo}
               isHidden={isHidden}
               isLayerMoving={isLayerMoving}
               isShiftPressed={isShiftPressed}

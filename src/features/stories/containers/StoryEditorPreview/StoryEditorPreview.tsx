@@ -21,6 +21,7 @@ interface StoryEditorProps {
   currentSizePreset: SizePresetKeys;
   innerClassName?: string;
   backgroundTop: number;
+  isAutoplayVideo?: boolean;
   isHidden: boolean;
   isOnboarding?: boolean;
   isNoSelectable?: boolean;
@@ -38,10 +39,10 @@ export const StoryEditorPreview: React.FC<StoryEditorProps> = memo(
     cardTop,
     story,
     isHidden,
+    isAutoplayVideo,
     scale,
     presetHeight,
     presetWidth,
-    currentSizePreset,
     backgroundSize,
     innerClassName,
     backgroundTop,
@@ -105,6 +106,7 @@ export const StoryEditorPreview: React.FC<StoryEditorProps> = memo(
           <ErrorBoundary FallbackComponent={StoryRenderingFallback}>
             <StoryEditorPreviewInner
               editorRef={storyEditorRef}
+              isAutoplayVideo={isAutoplayVideo}
               presetHeight={presetHeight}
               presetWidth={presetWidth}
               scale={scale}

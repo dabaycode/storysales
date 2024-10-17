@@ -512,6 +512,7 @@ export const EditorStories: React.FC<EditorStoriesProps> = () => {
               selected: isSelected
             })}
             isAltPressed={keyPressed === 'ALT'}
+            isAutoplayVideo={currentGroup?.settings?.autoplayVideos}
             isHidden={story.storyData[currentLocale].is_hidden && !onDefaultLocale}
             isReadOnly={!isSelected || editorMode === EditorMode.LOGIC}
             isShiftPressed={keyPressed === 'SHIFT'}
@@ -539,6 +540,7 @@ export const EditorStories: React.FC<EditorStoriesProps> = () => {
           cardWeight={cardSize.width}
           currentSizePreset={selectedSizePreset.title}
           innerClassName={b('card')}
+          isAutoplayVideo={currentGroup?.settings?.autoplayVideos}
           isHidden={story.storyData[currentLocale].is_hidden && !onDefaultLocale}
           isOnboarding={
             type === GroupsType.ONBOARDING || category === Templates.Category.ONBOARDING
@@ -567,36 +569,6 @@ export const EditorStories: React.FC<EditorStoriesProps> = () => {
 
   const storiesCount = useMemo(() => layerGroupsArr.length, [layerGroupsArr.length]);
 
-  if (status === 'pending' || status === 'idle') {
-    return (
-      <SkeletonTheme baseColor="#18182E" highlightColor="#0e0e2a">
-        <section className={b({ skeleton: true })}>
-          <div className={b('titleContainer')}>
-            <Skeleton height={40} style={{ marginRight: 20, borderRadius: 12 }} width={138} />
-            <Skeleton height={36} style={{ borderRadius: 12 }} width={84} />
-          </div>
-
-          <div className={b('storiesSkeleton')}>
-            {Array.from(Array(4)).map((_, index) => (
-              <div className={b('carousel-item')} key={`cardSkelet-${index}`}>
-                <div
-                  className={b('card', { skeleton: true })}
-                  style={{
-                    minWidth: 300,
-                    width: '20vw',
-                    height: '100%'
-                  }}
-                >
-                  <Skeleton height="100%" width="100%" />
-                </div>
-              </div>
-            ))}
-          </div>
-        </section>
-      </SkeletonTheme>
-    );
-  }
-
   const handleSaveSchedule = (layersGroupId: string, time: ScheduleTimeType) => {
     if (!appId || !groupId) {
       return;
@@ -619,47 +591,77 @@ export const EditorStories: React.FC<EditorStoriesProps> = () => {
   };
 
   return (
-    <>
+    <SkeletonTheme baseColor="#18182E" highlightColor="#0e0e2a">
       <section className={b()} onMouseDown={handleEditorClick}>
         {isShowTitle && (
           <div className={b('titleContainer')}>
-            <p className={b('title')}>{currentGroup?.title}</p>
-            <span className={b('counter')}>
-              {storiesCount} {t('editor.stories')}
-            </span>
+            {status === 'pending' || status === 'idle' || cardSize.width === 0 ? (
+              <>
+                <Skeleton height={40} style={{ marginRight: 20, borderRadius: 12 }} width={138} />
+                <Skeleton height={36} style={{ borderRadius: 12 }} width={84} />
+              </>
+            ) : (
+              <>
+                <p className={b('title')}>{currentGroup?.title}</p>
+                <span className={b('counter')}>
+                  {storiesCount} {t('editor.stories')}
+                </span>
+              </>
+            )}
           </div>
         )}
 
         <div className={b('scrolllContainer', { fullWidth: !isShowTitle })} ref={containerRef}>
-          <SimpleBar
-            className={b('storiesContainer', { noTitle: !isShowTitle })}
-            ref={scrollRef}
-            scrollableNodeProps={{
-              className: b('stories-carousel')
-            }}
-          >
-            {layerGroupsArr.map((story) => (
-              <div className={b('carousel-item')} key={story.id}>
-                {renderStory(story.layers[story.activeLayerId])}
-              </div>
-            ))}
-            <div className={b('carousel-item')}>
-              <div
-                className={b('card')}
-                style={{
-                  width: cardSize.width,
-                  height: cardSize.height,
-                  top: cardTop
-                }}
-              >
-                {onDefaultLocale ? (
-                  <AddStory isEditorMode type={type} />
-                ) : (
-                  <>{!onDefaultLocale && <StoryCardMessage text={t('editor.noCreateStories')} />}</>
-                )}
-              </div>
+          {status === 'pending' || status === 'idle' || cardSize.width === 0 ? (
+            <div className={b('storiesSkeleton')}>
+              {Array.from(Array(4)).map((_, index) => (
+                <div className={b('carousel-item')} key={`cardSkelet-${index}`}>
+                  <div
+                    className={b('card', { skeleton: true })}
+                    style={{
+                      minWidth: 300,
+                      width: '20vw',
+                      height: '100%'
+                    }}
+                  >
+                    <Skeleton height="100%" width="100%" />
+                  </div>
+                </div>
+              ))}
             </div>
-          </SimpleBar>
+          ) : (
+            <SimpleBar
+              className={b('storiesContainer', { noTitle: !isShowTitle })}
+              ref={scrollRef}
+              scrollableNodeProps={{
+                className: b('stories-carousel')
+              }}
+            >
+              {layerGroupsArr.map((story) => (
+                <div className={b('carousel-item')} key={story.id}>
+                  {renderStory(story.layers[story.activeLayerId])}
+                </div>
+              ))}
+              <div className={b('carousel-item')}>
+                <div
+                  className={b('card')}
+                  style={{
+                    width: cardSize.width,
+                    height: cardSize.height,
+                    top: cardTop
+                  }}
+                >
+                  {onDefaultLocale ? (
+                    <AddStory isEditorMode type={type} />
+                  ) : (
+                    <>
+                      {!onDefaultLocale && <StoryCardMessage text={t('editor.noCreateStories')} />}
+                    </>
+                  )}
+                </div>
+              </div>
+            </SimpleBar>
+          )}
         </div>
       </section>
 
@@ -693,7 +695,7 @@ export const EditorStories: React.FC<EditorStoriesProps> = () => {
             }}
           />
         )}
-    </>
+    </SkeletonTheme>
   );
 };
 

@@ -24,7 +24,7 @@ import {
 } from '@features/stories/components';
 import { AppFeatures } from '@features/user/consts';
 import { nanoid } from 'nanoid';
-import { MOCK_STORY_STYLE, STORY_HEIGHT_LARGE, STORY_WIDTH } from '@features/consts';
+import { MOCK_STORY_STYLE, STORY_HEIGHT, STORY_WIDTH } from '@features/consts';
 import { useGetAccessByFeature, useGetActionByAccess } from '@features/user';
 import { getInteractiveWidgetIds } from '@features/stories/utils';
 import { AppPlan } from '@features/user/types';
@@ -555,7 +555,7 @@ export const DashboardStories: React.FC<PropsType> = ({ isLoading, type }) => {
             ...item,
             storyData: item.widgets.map((widgetItem) => {
               const positionByResolutions =
-                widgetItem.positionByResolutions[`${STORY_WIDTH}x${STORY_HEIGHT_LARGE}`];
+                widgetItem.positionByResolutions[`${STORY_WIDTH}x${STORY_HEIGHT}`];
 
               return {
                 ...widgetItem,
@@ -565,7 +565,7 @@ export const DashboardStories: React.FC<PropsType> = ({ isLoading, type }) => {
             position: index,
             positionIndex: index
           }))}
-          storyHeight={STORY_HEIGHT_LARGE}
+          storyHeight={STORY_HEIGHT}
           storyWidth={STORY_WIDTH}
           onClose={handleClosePreviewModal}
           onNextGroup={() => undefined}
