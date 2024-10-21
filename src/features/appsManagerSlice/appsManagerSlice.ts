@@ -92,7 +92,13 @@ export const appsManagerSlice = createSlice({
     selectApp: (state, action: PayloadAction<App>) => {
       state.current = action.payload;
 
-      if (action.payload.appLocalization && !state.currentLocale) {
+      if (
+        action.payload.appLocalization &&
+        (!state.currentLocale ||
+          !action.payload.appLocalization.languages.find(
+            (language: string) => state.currentLocale === language
+          ))
+      ) {
         state.currentLocale = action.payload.appLocalization.default;
       }
     },

@@ -6,7 +6,8 @@ import { useHistory, useParams } from 'react-router-dom';
 import { useGroup } from '@features/groups/hooks';
 import { RootState, useAppDispatch } from '@store';
 import { useSelector } from 'react-redux';
-import { Tabs, TabType } from '@components';
+import { IconWarning, Tabs, TabType, Tooltip } from '@components';
+import { getStoriesFlattenedArr } from '@utils';
 import { GroupStoriesTab, OnboardingSettingsTab } from '../../components';
 
 import './AppOnboardingRoute.scss';
@@ -21,6 +22,37 @@ export const AppOnboardingRoute: React.FC = () => {
   const storiesGroup = useGroup(groupId, GroupsType.ONBOARDING);
   const dispatch = useAppDispatch();
   const history = useHistory();
+  const stories = useSelector((store: RootState) => store.stories);
+
+  const [unpublishedStoriesCount, setUnpublishedStoriesCount] = useState(0);
+  const [unpublishedLocales, setUnpublishedLocales] = useState<
+    {
+      id: string;
+      title: string;
+    }[]
+  >([]);
+
+  useEffect(() => {
+    const storiesArr = getStoriesFlattenedArr(stories.stories);
+    let count = 0;
+    const locales: string[] = [];
+
+    storiesArr.forEach((story) => {
+      for (const locale in story.storyData) {
+        if (story.storyData[locale].history?.story_data) {
+          count += 1;
+          locales.push(locale);
+        }
+      }
+    });
+
+    setUnpublishedLocales(
+      locales
+        .filter((item, index) => locales.indexOf(item) === index)
+        .map((item) => ({ id: item, title: t(`locales.${item}`) }))
+    );
+    setUnpublishedStoriesCount(count);
+  }, [stories]);
 
   const { t } = useTranslation();
 
@@ -81,7 +113,32 @@ export const AppOnboardingRoute: React.FC = () => {
         />
       </div>
       <div className={b('tabs')}>
-        <Tabs tabs={tabs} tabsLineControl={<LocaleSelector isRight theme="light" />} />
+        <Tabs
+          tabs={tabs}
+          tabsLineControl={
+            <div className={b('tabsControl')}>
+              {unpublishedStoriesCount > 0 && (
+                <Tooltip
+                  id="unpublished-stories-tooltip"
+                  text={`${t(
+                    'dashboard.stories.youHaveUnpublishedChangesText'
+                  )} ${unpublishedLocales.map((locale) => locale.title).join(', ')}`}
+                >
+                  <div className={b('unpublishedStories')} id="unpublished-stories-tooltip">
+                    <IconWarning className={b('unpublishedStoriesIcon')} /> (
+                    {unpublishedStoriesCount} {t('dashboard.stories.stories')})
+                  </div>
+                </Tooltip>
+              )}
+
+              <LocaleSelector
+                isRight
+                localesWithWarning={unpublishedLocales.map((locale) => locale.id)}
+                theme="light"
+              />
+            </div>
+          }
+        />
       </div>
     </div>
   );

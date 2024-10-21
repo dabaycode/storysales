@@ -1,4 +1,3 @@
-import { STORY_HEIGHT, STORY_WIDTH } from '@features';
 import { useEffect, useState } from 'react';
 import { useElementSize } from './useElementSize';
 
