@@ -54,6 +54,11 @@ export const AppStoriesRoute: React.FC = () => {
 
   const { t } = useTranslation();
 
+  const dashboardRiderectLink = useMemo(
+    () => `/dashboard/${appId}/stories/${groupsList.groups.length ? groupsList.groups[0].id : ''}`,
+    [appId, groupsList.groups]
+  );
+
   const tabsItems: TabType[] = [
     {
       id: 'stories',
@@ -79,11 +84,6 @@ export const AppStoriesRoute: React.FC = () => {
       setTabs(tabsItems);
     }
   }, [storiesGroup]);
-
-  const dashboardRiderectLink = useMemo(
-    () => `/dashboard/${appId}/stories/${groupsList.groups.length ? groupsList.groups[0].id : ''}`,
-    [appId, groupsList.groups]
-  );
 
   const handleGroupsLoad = (id: string) => {
     dispatch(fetchGroups({ appId: id }));
