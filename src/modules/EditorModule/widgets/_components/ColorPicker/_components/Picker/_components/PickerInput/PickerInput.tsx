@@ -78,7 +78,7 @@ export const PickerInput: React.FC<PickerInputProps> = ({
       h: colorsState.hsl?.h ?? 0,
       s: colorsState.hsl?.s ?? 0,
       l: colorsState.hsl?.l ?? 0,
-      a: +value / 100
+      a: value ? +value / 100 : 0
     });
   };
 
