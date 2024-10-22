@@ -65,15 +65,7 @@ export const renderWidgetControl = ({
     case WidgetsTypes.IMAGE:
       return <ImageWidget params={content.params} />;
     case WidgetsTypes.VIDEO:
-      return (
-        <VideoWidget
-          isAutoplay={isAutoplayVideo}
-          isDisplaying
-          isMuted
-          isVideoPlaying={isAutoplayVideo}
-          params={content.params}
-        />
-      );
+      return <VideoWidget isAutoplay isDisplaying isMuted isVideoPlaying params={content.params} />;
     case WidgetsTypes.CLICK_ME:
       return <ClickMeWidget isReadOnly params={content.params} />;
     case WidgetsTypes.LINK:

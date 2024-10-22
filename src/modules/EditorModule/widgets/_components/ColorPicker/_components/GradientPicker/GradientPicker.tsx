@@ -3,6 +3,7 @@ import block from 'bem-cn';
 import hexOpacity from 'hex-opacity';
 import { useSelector } from 'react-redux';
 import { RootState } from '@store';
+import convert from 'color-convert';
 import { ColorState, Picker } from '../Picker/Picker';
 import './GradientPicker.scss';
 
@@ -47,12 +48,47 @@ const GradientPicker: React.FC<Props> = (props) => {
 
   useEffect(() => {
     if (isOpen) {
+      const rgbaFirstColor = convert.hex.rgb(gradient[0]);
+      const rgbaSecondColor = convert.hex.rgb(gradient[1]);
+
+      const hslFirstColor = convert.hex.hsl(gradient[0]);
+      const hslSecondColor = convert.hex.hsl(gradient[1]);
+
+      const opacityFirstColor =
+        gradient[0].length === 9 ? parseInt(gradient[0].slice(7, 9), 16) / 255 : 1;
+      const opacitySecondColor =
+        gradient[1].length === 9 ? parseInt(gradient[1].slice(7, 9), 16) / 255 : 1;
+
       setGradient({
         first: {
-          hex: gradient[0]
+          hex: gradient[0],
+          rgb: {
+            r: rgbaFirstColor[0],
+            g: rgbaFirstColor[1],
+            b: rgbaFirstColor[2],
+            a: opacityFirstColor
+          },
+          hsl: {
+            h: hslFirstColor[0],
+            s: hslFirstColor[1],
+            l: hslFirstColor[2],
+            a: opacityFirstColor
+          }
         },
         second: {
-          hex: gradient[1]
+          hex: gradient[1],
+          rgb: {
+            r: rgbaSecondColor[0],
+            g: rgbaSecondColor[1],
+            b: rgbaSecondColor[2],
+            a: opacitySecondColor
+          },
+          hsl: {
+            h: hslSecondColor[0],
+            s: hslSecondColor[1],
+            l: hslSecondColor[2],
+            a: opacitySecondColor
+          }
         },
         changed: false
       });
@@ -65,7 +101,10 @@ const GradientPicker: React.FC<Props> = (props) => {
         ...gradientState,
         [currentColor]: {
           ...colorParams,
-          hex: hexOpacity.create(colorParams.hex, colorParams.rgb?.a)
+          hex: hexOpacity.create(
+            colorParams.hex !== 'transparent' ? colorParams.hex : '#FFFFFF',
+            colorParams.rgb?.a
+          )
         },
         changed: true
       });

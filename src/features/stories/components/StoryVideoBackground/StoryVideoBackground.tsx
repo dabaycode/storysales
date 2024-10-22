@@ -31,7 +31,7 @@ export const StoryVideoBackground = ({
   >
     <video
       autoPlay={autoplay}
-      className={b('video', { loading: isLoading, cover: isFilled })}
+      className={b('video', { loading: isLoading, cover: true })}
       loop
       muted
       playsInline
