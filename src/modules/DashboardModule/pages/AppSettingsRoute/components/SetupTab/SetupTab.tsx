@@ -56,7 +56,7 @@ export const SetupTab: React.FC = () => {
   } = {
     web: {
       custom_solution: {
-        code: `<script src="https://cdn.jsdelivr.net/npm/@storysdk/core@latest/dist/bundle.umd.min.js"></script>
+        code: `<script src="https://cdn.jsdelivr.net/npm/@storysdk/core@latest/dist/bundle.umd.js"></script>
 <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/@storysdk/core@latest/dist/bundle.css">`,
         desc: t('dashboard.setup.solutions.web.customSolution.desc'),
         language: 'html'
