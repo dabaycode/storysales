@@ -83,14 +83,14 @@ export const ChooseTemplatePage: React.FC<ChooseTemplatePageProps> = ({
       `/editor/${currentAppId}/${currentGroup.type === GroupsType.GROUP ? 'group' : 'onboarding'}/${currentGroup.type === GroupsType.GROUP ? currentGroupId : currentOnboardingId
       }`
     );
-  }, [currentAppId, currentGroupId, history, currentGroup]);
+  }, [history, currentAppId, currentGroup.type, currentGroupId, currentOnboardingId]);
 
   const handleGoToDashboard = useCallback(() => {
     history.push(
       `/dashboard/${currentAppId}/${currentGroup.type === GroupsType.GROUP ? 'stories' : 'onboarding'
       }/${currentGroup.type === GroupsType.GROUP ? currentGroupId : currentOnboardingId}`
     );
-  }, [currentAppId, currentGroupId, history, currentGroup]);
+  }, [history, currentAppId, currentGroup.type, currentGroupId, currentOnboardingId]);
 
   const chooseTemplate = useCallback(
     (templateID, stories) => {
@@ -133,7 +133,7 @@ export const ChooseTemplatePage: React.FC<ChooseTemplatePageProps> = ({
         setChosenStories((prev) => [...prev, storyLayer]);
       }
     },
-    [chosenStories, currentTemplate]
+    [chosenStories, currentTemplate, currentTemplateStories]
   );
 
   const chooseAllStories = useCallback(() => {
@@ -142,7 +142,7 @@ export const ChooseTemplatePage: React.FC<ChooseTemplatePageProps> = ({
     } else if (currentTemplate && currentTemplateStories) {
       setChosenStories(Object.values(currentTemplateStories));
     }
-  }, [chosenStories.length, currentTemplate]);
+  }, [chosenStories.length, currentTemplate, currentTemplateStories]);
 
   useEffect(() => {
     if (templates.status === 'loaded' && !templates.templates.length) {

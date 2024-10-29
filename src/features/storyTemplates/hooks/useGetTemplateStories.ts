@@ -9,6 +9,7 @@ import { getStoriesByLayers } from '@utils';
 export const useGetTemplateStories = (templateId?: string) => {
   const currentLocale = useSelector((store: RootState) => store.appManager.currentLocale);
   const [templateStories, setTemplateStories] = useState<StoryLayers | null>(null);
+
   useEffect(() => {
     if (!templateId || !currentLocale) return;
 
