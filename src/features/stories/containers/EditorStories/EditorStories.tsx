@@ -216,7 +216,7 @@ export const EditorStories: React.FC<EditorStoriesProps> = () => {
     }
 
     return null;
-  }, [selectedLayersGroupId, selectedStoryId, stories]);
+  }, [selectedLayersGroupId, selectedStoryId, stories, currentLocale]);
 
   const layerGroupsArr = Object.values(stories).sort((storyA: any, storyB: any) =>
     storyA.position < storyB.position ? -1 : 1
