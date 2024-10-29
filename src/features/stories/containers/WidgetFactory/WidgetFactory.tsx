@@ -177,7 +177,7 @@ const WidgetFactory: React.FC<WidgetFactoryProps> = memo((props) => {
 
   const elementsSize = useWidgetElementsSize(widget, widgetSize, currentPosition.elementsSize);
   const elementsSizeDebounce = useDebounce(elementsSize);
-  const widgetSizeDebounce = useDebounce(widgetSize);
+  // const widgetSizeDebounce = useDebounce(widgetSize);
 
   useEffect(() => {
     if (!elementsSizeDebounce) return;
@@ -201,33 +201,33 @@ const WidgetFactory: React.FC<WidgetFactoryProps> = memo((props) => {
     );
   }, [elementsSizeDebounce]);
 
-  useEffect(() => {
-    if (
-      elementsSizeDebounce ||
-      (!widgetSizeDebounce.width && !widgetSizeDebounce.height) ||
-      (widgetSizeDebounce.width === currentPosition.realWidth &&
-        widgetSizeDebounce.height === currentPosition.realHeight)
-    )
-      return;
+  // useEffect(() => {
+  //   if (
+  //     elementsSizeDebounce ||
+  //     (!widgetSizeDebounce.width && !widgetSizeDebounce.height) ||
+  //     (widgetSizeDebounce.width === currentPosition.realWidth &&
+  //       widgetSizeDebounce.height === currentPosition.realHeight)
+  //   )
+  //     return;
 
-    const newPosition = { ...currentPosition };
+  //   const newPosition = { ...currentPosition };
 
-    if (widgetSize.width) {
-      newPosition.realWidth = widgetSizeDebounce.width;
-    }
+  //   if (widgetSize.width) {
+  //     newPosition.realWidth = widgetSizeDebounce.width;
+  //   }
 
-    if (widgetSize.height) {
-      newPosition.realHeight = widgetSizeDebounce.height;
-    }
+  //   if (widgetSize.height) {
+  //     newPosition.realHeight = widgetSizeDebounce.height;
+  //   }
 
-    onChangeWidget?.(
-      {
-        ...widget,
-        position: newPosition
-      },
-      true
-    );
-  }, [widgetSizeDebounce]);
+  //   onChangeWidget?.(
+  //     {
+  //       ...widget,
+  //       position: newPosition
+  //     },
+  //     true
+  //   );
+  // }, [widgetSizeDebounce]);
 
   if (widget.content.type in WidgetElementsSizes && !elementsSize) return null;
 

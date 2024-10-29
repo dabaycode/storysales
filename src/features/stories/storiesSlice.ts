@@ -22,6 +22,7 @@ import { RootState } from '@store';
 import { nanoid } from 'nanoid';
 import { BackgroundColorType, MediaType, WidgetObjectType, WidgetsTypes } from '@storysdk/react';
 import { DateTime } from 'luxon';
+import widgets from '@storysdk/react/dist/widgets';
 import { asyncForEach, getStoriesByLayers, getStoriesFlattenedArr } from '@utils';
 import i18n from '../../i18n/i18n';
 import {
@@ -1008,20 +1009,24 @@ export const storiesSlice = createSlice({
 export const fetchGetStories = createAsyncThunk(
   'stories/fetchGetStories',
   async (
-    params: { appId: string; groupId: string; selectedLayersGroupId?: string },
-    { dispatch, getState }
+    params: {
+      appId: string;
+      groupId: string;
+      selectedLayersGroupId?: string;
+      currentLocale: string;
+    },
+    { dispatch }
   ) => {
     dispatch(storiesSlice.actions.setLoadingStatus('pending'));
-
-    const state = getState() as RootState;
-    const currentLocale = state.appManager.currentLocale;
 
     const stories = await API.stories.getList(params);
 
     const { data, error } = stories.data;
 
-    if (data && !error && currentLocale) {
-      const rawStories = data.map((item: any) => convertStoryFromRaw(item, currentLocale, 'exist'));
+    if (data && !error) {
+      const rawStories = data.map((item: any) =>
+        convertStoryFromRaw(item, params.currentLocale, 'exist')
+      );
       const storiesByLayers = getStoriesByLayers(rawStories);
 
       dispatch(

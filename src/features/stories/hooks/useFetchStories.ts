@@ -56,9 +56,9 @@ export const useFetchStories = (params: {
       (currentLocale && prevLocale && currentLocale !== prevLocale)
     ) {
       if (type === GroupsType.TEMPLATE && templateId) {
-        dispatch(fetchGetTemplateStories({ templateId }));
+        dispatch(fetchGetTemplateStories({ templateId, currentLocale }));
       } else if (appId && groupId) {
-        dispatch(fetchGetStories({ appId, groupId, selectedLayersGroupId }));
+        dispatch(fetchGetStories({ appId, groupId, selectedLayersGroupId, currentLocale }));
       }
     }
   }, [

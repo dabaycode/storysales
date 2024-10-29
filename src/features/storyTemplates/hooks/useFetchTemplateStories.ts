@@ -21,13 +21,24 @@ export const useFetchTemplateStories = ({
   const prevLocale = usePrevious(currentLocale);
 
   useEffect(() => {
+    if (stopFetching || !currentLocale) return;
+
     if (stories) {
       dispatch(templateStoriesSlice.actions.initStories(stories));
     } else if (
-      (templatesStatus === 'loaded' && storiesStatus !== 'pending' && !stopFetching) ||
+      (templatesStatus === 'loaded' && storiesStatus !== 'pending') ||
       (currentLocale && prevLocale && currentLocale !== prevLocale)
     ) {
-      dispatch(fetchGetTemplateStories({ templateId }));
+      dispatch(fetchGetTemplateStories({ templateId, currentLocale }));
     }
-  }, [templateId, dispatch, currentLocale, prevLocale, stopFetching, templatesStatus]);
+  }, [
+    templateId,
+    dispatch,
+    currentLocale,
+    prevLocale,
+    stopFetching,
+    templatesStatus,
+    stories,
+    storiesStatus
+  ]);
 };

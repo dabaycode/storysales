@@ -44,11 +44,6 @@ export const AppSettingsRoute: React.FC = () => {
       title: t('dashboard.apps.nav.localization'),
       component: LocalizationTab
     }
-    // {
-    //   id: 'TestDeviceTab',
-    //   title: 'Test device',
-    //   component: TestDeviceTab
-    // },
   ];
 
   const isTeamAvailable = useGetAccessByCollaboratorRole({

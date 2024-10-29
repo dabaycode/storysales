@@ -47,9 +47,12 @@ export const useAddStoryChangesToSave = ({
         const realWidth = widgetHTML?.offsetWidth;
         const realHeight = widgetHTML?.offsetHeight;
 
-        if (prevWidget && !_.isEqual(widget, prevWidget)) {
+        if (
+          prevWidget &&
+          (!_.isEqual(widget.content, prevWidget.content) ||
+            !_.isEqual(widget.positionByResolutions, prevWidget.positionByResolutions))
+        ) {
           let updatedWidget = { ...widget };
-          let stopSaveImage = false;
           let syncToLocales = false;
 
           if (realWidth && realHeight) {
@@ -68,7 +71,6 @@ export const useAddStoryChangesToSave = ({
 
           // @ts-ignore
           if (updatedWidget.stopSaveImage) {
-            stopSaveImage = true;
             // @ts-ignore
             delete updatedWidget.stopSaveImage;
           }
