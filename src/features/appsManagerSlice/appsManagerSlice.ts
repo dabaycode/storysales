@@ -96,7 +96,7 @@ export const appsManagerSlice = createSlice({
         action.payload.appLocalization &&
         (!state.currentLocale ||
           !action.payload.appLocalization.languages.find(
-            (language: string) => state.currentLocale === language
+            (language: any) => state.currentLocale === language.shortName
           ))
       ) {
         state.currentLocale = action.payload.appLocalization.default;
