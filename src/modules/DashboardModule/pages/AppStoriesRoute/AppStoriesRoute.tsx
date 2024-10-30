@@ -21,7 +21,10 @@ export const AppStoriesRoute: React.FC = () => {
   const dispatch = useAppDispatch();
   const history = useHistory();
   const stories = useSelector((store: RootState) => store.stories);
-
+  const appLocalizations = useSelector(
+    (store: RootState) => store.appManager.current?.appLocalization.languages
+  );
+  const appLocalizationsArr = appLocalizations.map((item: any) => item.shortName);
   const [unpublishedStoriesCount, setUnpublishedStoriesCount] = useState(0);
   const [unpublishedLocales, setUnpublishedLocales] = useState<
     {
@@ -37,7 +40,7 @@ export const AppStoriesRoute: React.FC = () => {
 
     storiesArr.forEach((story) => {
       for (const locale in story.storyData) {
-        if (story.storyData[locale].history?.story_data) {
+        if (story.storyData[locale].history?.story_data && appLocalizationsArr?.includes(locale)) {
           count += 1;
           locales.push(locale);
         }

@@ -11,13 +11,18 @@ interface Props {
   icon?: string;
   iconVariant?: string;
   disabled?: boolean;
+  className?: string;
 }
 
 export const HeaderButton: React.FC<Props> = memo((props) => {
-  const { children, color, onClick, icon, iconVariant, disabled } = props;
+  const { children, color, onClick, icon, iconVariant, disabled, className } = props;
 
   return (
-    <button className={b({ color })} disabled={disabled} onClick={onClick}>
+    <button
+      className={`${b({ color }).toString()} ${className ?? ''}`}
+      disabled={disabled}
+      onClick={onClick}
+    >
       {icon && <Icon className={b('icon').toString()} name={icon} variant={iconVariant} />}
       {children}
     </button>

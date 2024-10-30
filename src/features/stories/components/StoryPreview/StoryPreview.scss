@@ -9,6 +9,8 @@
   background-size: cover;
   transform-origin: top left;
   flex-shrink: 0;
+  user-select: none;
+  pointer-events: none;
 
   &_large {
     height: 780px;
