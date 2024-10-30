@@ -31,14 +31,5 @@ export const useFetchTemplateStories = ({
     ) {
       dispatch(fetchGetTemplateStories({ templateId, currentLocale }));
     }
-  }, [
-    templateId,
-    dispatch,
-    currentLocale,
-    prevLocale,
-    stopFetching,
-    templatesStatus,
-    stories,
-    storiesStatus
-  ]);
+  }, [templateId, dispatch, currentLocale, prevLocale, stopFetching, templatesStatus]);
 };

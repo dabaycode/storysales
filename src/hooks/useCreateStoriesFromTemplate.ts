@@ -99,7 +99,7 @@ export const useCreateStoriesFromTemplate = ({
               scoreResultLayersGroupId = selectedStory?.layerData.layersGroupId ?? newLayersGroupId;
             }
 
-            layer.position = lastStoryPosition + layer.position;
+            layer.position = lastStoryPosition + 1;
             layerData.layersGroupId = selectedStory?.layerData.layersGroupId ?? newLayersGroupId;
             layer.layerData = layerData;
             layer.widgets.forEach((widget) => {

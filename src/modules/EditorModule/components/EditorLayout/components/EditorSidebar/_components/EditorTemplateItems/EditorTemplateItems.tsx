@@ -100,6 +100,7 @@ export const EditorTemplateItems: React.FC<EditorTemplateItemsProps> = ({ templa
     <div className={b()}>
       <div className={b('headerTop')}>
         <HeaderButton
+          className={b('backButton').toString()}
           color="transparent-white"
           icon="back-fresh"
           iconVariant="editor"
