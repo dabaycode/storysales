@@ -25,7 +25,7 @@ interface StoryEditorProps {
   isHidden: boolean;
   isOnboarding?: boolean;
   isNoSelectable?: boolean;
-  onToggleStory?: () => void;
+  onToggleStory?: (e: React.MouseEvent<HTMLDivElement>) => void;
 }
 
 const PREVIEW_BORDER_RADIUS = 8;
@@ -72,7 +72,7 @@ export const StoryEditorPreview: React.FC<StoryEditorProps> = memo(
           height: !isOnboarding && story.background.isFilled ? backgroundSize.height : 'auto',
           cursor: !isNoSelectable ? 'pointer' : undefined
         }}
-        onClick={!isNoSelectable ? onToggleStory : undefined}
+        onClick={(e) => (!isNoSelectable ? onToggleStory?.(e) : undefined)}
       >
         <StoryEditorBackground
           backgroundSize={backgroundSize}

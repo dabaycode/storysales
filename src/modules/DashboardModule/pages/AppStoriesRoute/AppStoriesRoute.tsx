@@ -24,7 +24,7 @@ export const AppStoriesRoute: React.FC = () => {
   const appLocalizations = useSelector(
     (store: RootState) => store.appManager.current?.appLocalization.languages
   );
-  const appLocalizationsArr = appLocalizations.map((item: any) => item.shortName);
+  const appLocalizationsArr = appLocalizations?.map((item: any) => item.shortName);
   const [unpublishedStoriesCount, setUnpublishedStoriesCount] = useState(0);
   const [unpublishedLocales, setUnpublishedLocales] = useState<
     {
