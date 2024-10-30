@@ -235,7 +235,7 @@ export const EditorStories: React.FC<EditorStoriesProps> = () => {
   const containerSize = useElementSize(containerRef);
 
   const handleToggleStory = useCallback(
-    (story: Story) => () => {
+    (e: React.MouseEvent<HTMLDivElement>, story: Story) => () => {
       dispatch(currentStoriesSlice.actions.setSelectedLayersGroupId(story.layerData.layersGroupId));
       dispatch(currentStoriesSlice.actions.setEditorMode(EditorMode.DESIGN));
 
@@ -376,6 +376,10 @@ export const EditorStories: React.FC<EditorStoriesProps> = () => {
 
   const handleEditorClick = useCallback(
     (e: any) => {
+      if (e.nativeEvent?.target?.classList?.contains('WidgetContextMenu__item')) {
+        return;
+      }
+
       if (
         e.nativeEvent?.target?.classList?.contains('StoryEditor') ||
         e.nativeEvent?.target?.classList?.contains('EditorStories') ||
@@ -526,7 +530,7 @@ export const EditorStories: React.FC<EditorStoriesProps> = () => {
               setSelectedSizePreset(SIZE_PRESETS[title]);
               toogleSyncWidgetsSize(isDisableSizeSync);
             }}
-            onToggleStory={handleToggleStory(story)}
+            onToggleStory={(e) => handleToggleStory(e, story)()}
           />
         );
       }
@@ -549,7 +553,7 @@ export const EditorStories: React.FC<EditorStoriesProps> = () => {
           presetWidth={selectedSizePreset.width}
           scale={cardScaleMemo}
           story={story}
-          onToggleStory={handleToggleStory(story)}
+          onToggleStory={(e) => handleToggleStory(e, story)()}
         />
       );
     },

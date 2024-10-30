@@ -95,7 +95,7 @@ interface StoryEditorProps {
     width: number;
     height: number;
   };
-  onToggleStory?: () => void;
+  onToggleStory?: (e: React.MouseEvent<HTMLDivElement>) => void;
   onChangeSizePreset(sizePreset: SizePresetKeys, disableSizeSync?: boolean): void;
 }
 
@@ -162,7 +162,6 @@ export const StoryEditor: React.FC<StoryEditorProps> = ({
   });
 
   const subscription = useGetUserSubscription();
-
   const storyEditorState = useStoryEditor();
   const story = storyEditorState?.story ?? storyPreview;
   const selectedWidgetMode = storyEditorState?.selectedWidgetMode;
@@ -368,7 +367,9 @@ export const StoryEditor: React.FC<StoryEditorProps> = ({
           height: editorSize.height,
           cursor: isReadOnly && !isNoSelectable ? 'pointer' : undefined
         }}
-        onClick={isReadOnly && !isNoSelectable ? onToggleStory : undefined}
+        onClick={(e) =>
+          isReadOnly && !isNoSelectable && onToggleStory ? onToggleStory(e) : undefined
+        }
       >
         {!isReadOnly && isOnboarding && (
           <StorySizeToogle
