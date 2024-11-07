@@ -14,7 +14,8 @@ import {
   IconDashboardSettings,
   IconDashboardOnboarding,
   IconDashboardTemplates,
-  IconDashboardCard
+  IconDashboardCard,
+  IconIntegrations
 } from '@components';
 import './AppSideNav.scss';
 
@@ -159,16 +160,28 @@ export const AppSideNav: React.FC<AppSideNavProps> = (props) => {
                 {t('dashboard.sideMenu.analytics')}
               </Link>
               {isAppSettingsAvailable && (
-                <Link
-                  className={b('link', {
-                    current: tab === 'settings'
-                  })}
-                  to={`/dashboard/${currentAppId}/settings`}
-                  onClick={() => setIsMenuOpen(false)}
-                >
-                  <IconDashboardSettings className={b('icon').toString()} />
-                  {t('dashboard.sideMenu.settings')}
-                </Link>
+                <>
+                  <Link
+                    className={b('link', {
+                      current: tab === 'integrations'
+                    })}
+                    to={`/dashboard/${currentAppId}/integrations`}
+                    onClick={() => setIsMenuOpen(false)}
+                  >
+                    <IconIntegrations className={b('icon').toString()} />
+                    {t('dashboard.sideMenu.integrations')}
+                  </Link>
+                  <Link
+                    className={b('link', {
+                      current: tab === 'settings'
+                    })}
+                    to={`/dashboard/${currentAppId}/settings`}
+                    onClick={() => setIsMenuOpen(false)}
+                  >
+                    <IconDashboardSettings className={b('icon').toString()} />
+                    {t('dashboard.sideMenu.settings')}
+                  </Link>
+                </>
               )}
               {isAppBillingAvailable && (
                 <Link

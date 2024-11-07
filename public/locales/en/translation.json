@@ -85,7 +85,9 @@
         "chekEmailText": "Check your email and enter the code",
         "resentConfirmation": "Resent confirmation",
         "signInWithGoogle": "Sign In with Google",
-        "signUpWithGoogle": "Sign Up with Google"
+        "signInWithMicrosoft": "Sign In with Microsoft",
+        "signUpWithGoogle": "Sign Up with Google",
+        "signUpWithMicrosoft": "Sign Up with Microsoft"
     },
     "nav": {
         "settings": "Settings",
@@ -100,6 +102,7 @@
             "stories": "Stories",
             "templates": "Templates",
             "analytics": "Analytics",
+            "integrations": "Integrations",
             "onboarding": "Onboarding",
             "settings": "Settings",
             "billing": "Billing"
@@ -328,6 +331,9 @@
             "s": "s",
             "chooseBackground": "Choose background",
             "chooseTemplates": "Choose templates"
+        },
+        "integrations": {
+            "title": "Integrations"
         },
         "billing": {
             "active": "Active",
