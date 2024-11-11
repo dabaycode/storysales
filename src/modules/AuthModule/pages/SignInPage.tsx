@@ -12,7 +12,7 @@ import { Auth } from '@utils';
 import { useAppDispatch } from '../../../store';
 import { FooterLinks } from '../_components';
 
-export const SignInPage: React.FunctionComponent = () => {
+export const SignInPage: React.FC = () => {
   const history = useHistory();
   const dispatch = useAppDispatch();
 

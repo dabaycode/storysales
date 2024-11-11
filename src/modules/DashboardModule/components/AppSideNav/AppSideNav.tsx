@@ -161,7 +161,7 @@ export const AppSideNav: React.FC<AppSideNavProps> = (props) => {
               </Link>
               {isAppSettingsAvailable && (
                 <>
-                  <Link
+                  {/* <Link
                     className={b('link', {
                       current: tab === 'integrations'
                     })}
@@ -170,7 +170,7 @@ export const AppSideNav: React.FC<AppSideNavProps> = (props) => {
                   >
                     <IconIntegrations className={b('icon').toString()} />
                     {t('dashboard.sideMenu.integrations')}
-                  </Link>
+                  </Link> */}
                   <Link
                     className={b('link', {
                       current: tab === 'settings'
