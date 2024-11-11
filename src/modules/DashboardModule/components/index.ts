@@ -11,3 +11,4 @@ export * from './GroupGeneralAnalytics';
 export * from './StartUseLayout';
 export * from './StartStepsHeader';
 export * from './OrderSummaryTab';
+export * from './AppIntegrationsTab';

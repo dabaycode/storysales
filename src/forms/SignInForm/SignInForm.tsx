@@ -3,7 +3,7 @@ import { Field, reduxForm } from 'redux-form';
 import block from 'bem-cn';
 import { useTranslation } from 'react-i18next';
 import { validators, renderLightField } from '@utils';
-import { IconGoogle } from '@components';
+import { IconGoogle, IconMicrosoft } from '@components';
 import { FreshButton } from '@components/_fresh';
 import './SignInForm.scss';
 
@@ -38,6 +38,29 @@ export const SignInForm = reduxForm({
       });
   };
 
+  const microsoftLogin = () => {
+    fetch(`${process.env.REACT_APP_API_URL}/auth/microsoft_login`, {
+      method: 'GET',
+      credentials: 'same-origin'
+    })
+      .then((response) => {
+        if (response.ok) {
+          return response.json();
+        }
+        throw new Error('Network response was not ok.');
+      })
+      .then((data) => {
+        if (data.data && !data.error) {
+          window.open(data.data, '_self');
+        } else {
+          console.log(data.error);
+        }
+      })
+      .catch((error) => {
+        console.log(error);
+      });
+  };
+
   return (
     <form className={b()} onSubmit={handleSubmit}>
       <div className={b('socialContainer')}>
@@ -47,6 +70,13 @@ export const SignInForm = reduxForm({
           leftIcon={<IconGoogle className={b('btnIcon').toString()} />}
           text={t('auth.signInWithGoogle')}
           onClick={gLogin}
+        />
+        <FreshButton
+          className={b('btn')}
+          color="transparent-grey-light"
+          leftIcon={<IconMicrosoft className={b('btnIcon').toString()} />}
+          text={t('auth.signInWithMicrosoft')}
+          onClick={microsoftLogin}
         />
       </div>
 

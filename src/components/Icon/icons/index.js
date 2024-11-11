@@ -140,6 +140,8 @@ import IconStartOnboarding from './icon-start-onboarding';
 import IconPencil from './icon-pencil';
 import IconWarning from './icon-warning';
 import IconCloseCircle from './icon-close-circle';
+import IconMicrosoft from './icon-microsoft';
+import IconIntegrations from './icon-dashboard-integrations';
 
 export {
   IconElementAlignBottom,
@@ -283,5 +285,7 @@ export {
   IconStartOnboarding,
   IconPencil,
   IconWarning,
-  IconCloseCircle
+  IconCloseCircle,
+  IconMicrosoft,
+  IconIntegrations
 };
