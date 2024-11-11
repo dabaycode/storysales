@@ -19,13 +19,15 @@ import './AppSettingsTab.scss';
 
 interface FormProps {
   title: string | null;
+  domain: string | null;
 }
 
 const s = block('GroupSettingsTab');
 
 export const AppSettingsTab: React.FC = () => {
   const initialFormData = {
-    title: null
+    title: null,
+    domain: null
   };
 
   const dispatch = useAppDispatch();
@@ -55,7 +57,8 @@ export const AppSettingsTab: React.FC = () => {
   useEffect(() => {
     setFormData((prevState) => ({
       ...prevState,
-      title: app.current?.title ?? ''
+      title: app.current?.title ?? '',
+      domain: app.current?.settings?.domain ?? null
     }));
   }, [app]);
 
@@ -70,7 +73,11 @@ export const AppSettingsTab: React.FC = () => {
       dispatch(
         fetchUpdateApp({
           id: app.current.id,
-          title: formData.title ?? ''
+          title: formData.title ?? '',
+          settings: {
+            ...app.current.settings,
+            domain: formData.domain ?? ''
+          }
         })
       );
     }
@@ -109,7 +116,7 @@ export const AppSettingsTab: React.FC = () => {
 
         <div className={s('formColumn')}>
           {isNameAvailable && (
-            <div className={s('filedSet')}>
+            <div className={s('filedSet', { noBorder: true })}>
               <div className={s('fieldGroup')}>
                 <p className={s('fieldLabel')}>{t('dashboard.apps.appName')}</p>
 
@@ -125,7 +132,7 @@ export const AppSettingsTab: React.FC = () => {
             </div>
           )}
 
-          <div className={s('filedSet')}>
+          <div className={s('filedSet', { noBorder: true })}>
             <div className={s('fieldGroup')}>
               <p className={s('fieldLabel')}>{t('dashboard.apps.sdkToken')}</p>
 
@@ -138,6 +145,23 @@ export const AppSettingsTab: React.FC = () => {
               <p className={s('desc')}>{t('dashboard.apps.sdkTokenDesc')}</p>
             </div>
           </div>
+          {isNameAvailable && (
+            <div className={s('filedSet')}>
+              <div className={s('fieldGroup')}>
+                <p className={s('fieldLabel')}>{t('dashboard.apps.ownDomain')}</p>
+
+                <FreshInput
+                  fieldName="domain"
+                  placeholder={t('dashboard.apps.ownDomainPlaceholder')}
+                  type="text"
+                  value={formData.domain as string}
+                  onChange={handleChange}
+                />
+
+                <p className={s('desc')}>{t('dashboard.apps.ownDomainDesc')}</p>
+              </div>
+            </div>
+          )}
         </div>
 
         {isDeleteAvailable && (
