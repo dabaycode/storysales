@@ -433,7 +433,10 @@
                 "setup": "Setup"
             },
             "appName": "App name",
+            "ownDomain": "Own domain for security",
             "appNamePlaceholder": "Application Name",
+            "ownDomainPlaceholder": "https://",
+            "ownDomainDesc": "This is an additional security step. Your SDK Token will only work on your website.",
             "sdkToken": "SDK token",
             "sdkTokenDesc": "Use this token to setup SDKs.",
             "deleteApp": "Delete app",
