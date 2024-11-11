@@ -14,8 +14,7 @@ import { LogLevel } from '@azure/msal-browser';
 export const msalConfig = {
   auth: {
     clientId: 'd12ec827-dfce-4797-b853-1e2c8543dea4',
-    authority: 'https://login.microsoftonline.com/99bcd54c-935a-4c03-8d65-1c4892661e88',
-    redirectUri: 'http://localhost:3000'
+    authority: 'https://login.microsoftonline.com/99bcd54c-935a-4c03-8d65-1c4892661e88'
   },
   cache: {
     cacheLocation: 'sessionStorage', // This configures where your cache will be stored
