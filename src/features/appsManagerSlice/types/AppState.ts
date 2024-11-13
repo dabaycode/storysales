@@ -22,7 +22,6 @@ export interface AppSettings {
   defaultWidgetsContent?: {
     [key: string]: Partial<WidgetContentType>;
   };
-  domain?: string;
 }
 
 export type LocaleType = {

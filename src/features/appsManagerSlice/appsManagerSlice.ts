@@ -1,3 +1,4 @@
+import { domain } from 'process';
 import { createAsyncThunk, createSlice, PayloadAction } from '@reduxjs/toolkit';
 import { API } from '@services';
 import { fetchCancelSubscription, groupsSlice, informSlice, MessageTypes } from '@features';
@@ -179,6 +180,7 @@ export const fetchCreateApp = createAsyncThunk(
           collaboratorRole: appData.data.collaboration_role,
           subscriptionStatus: appData.data.subscription_status,
           subscriptionId: appData.data.subscription_id,
+          domain: appData.data.domain,
           trialStart: appData.data.subscription_trial_start,
           trialEnd: appData.data.subscription_trial_finish,
           subscriptionStart: appData.data.subscription_start,
@@ -208,6 +210,7 @@ export const fetchUpdateApp = createAsyncThunk(
       appLocalization?: any;
       title?: string;
       sdkToken?: string;
+      domain?: string;
       iosAppId?: string;
       settings?: any;
       androidAppId?: string;
@@ -307,6 +310,7 @@ export const fetchGetApp = createAsyncThunk(
           settingIos: data.data.setting_ios,
           settings: data.data.settings,
           share: data.data.share,
+          domain: data.data.domain,
           appLocalization,
           ownerId: data.data.user_id,
           isActive:
