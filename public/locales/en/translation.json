@@ -333,7 +333,14 @@
             "chooseTemplates": "Choose templates"
         },
         "integrations": {
-            "title": "Integrations"
+            "title": "Integrations",
+            "active": "Active",
+            "inactive": "Inactive",
+            "activate": "Activate",
+            "configure": "Configure",
+            "trackIdPlaceholder": "Enter tracking ID",
+            "save": "Save",
+            "GADescription": "Copy your Google Analytics tracking ID from your Google Analytics account and paste it here."  
         },
         "billing": {
             "active": "Active",
