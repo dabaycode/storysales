@@ -337,6 +337,7 @@
             "active": "Active",
             "inactive": "Inactive",
             "activate": "Activate",
+            "deactivate": "Deactivate",
             "configure": "Configure",
             "trackIdPlaceholder": "Enter tracking ID",
             "save": "Save",

@@ -23,6 +23,11 @@ export interface AppSettings {
     [key: string]: Partial<WidgetContentType>;
   };
   domain?: string;
+  integrations?: {
+    googleAnalytics?: {
+      trackingId: string;
+    };
+  };
 }
 
 export type LocaleType = {

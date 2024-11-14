@@ -38,9 +38,10 @@ export const AppIntegrationsCard: React.FC<AppIntegrationsCardProps> = ({
         </div>
         <FreshButton
           className={b('button')}
+          color={isActive ? 'transparent-grey' : 'pink'}
           size="sm"
           text={
-            isActive ? t('dashboard.integrations.deactivate') : t('dashboard.integrations.activate')
+            isActive ? t('dashboard.integrations.configure') : t('dashboard.integrations.activate')
           }
           onClick={() => (isActive ? onConfigure(type) : onActivate(type))}
         />
