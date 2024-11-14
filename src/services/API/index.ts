@@ -1,3 +1,4 @@
+import { domain } from 'process';
 import axios from 'axios';
 import { nanoid } from 'nanoid';
 import {
@@ -140,6 +141,7 @@ export const API = {
       iosAppId?: string;
       settings?: any;
       androidAppId?: string;
+      domain?: string;
       settingAndroid?: any;
       settingIos?: any;
       share?: boolean;
@@ -152,6 +154,7 @@ export const API = {
           title: params.title,
           settings: params.settings,
           ios_app_id: params.iosAppId,
+          domain: params.domain,
           setting_ios: params.settingIos,
           android_app_id: params.androidAppId,
           setting_android: params.settingAndroid,

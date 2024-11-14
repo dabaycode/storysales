@@ -15,6 +15,7 @@ export interface App extends AppBase {
   sdkToken?: string;
   iosAppId?: string;
   settings?: AppSettings;
+  domain?: string;
   androidAppId?: string;
   settingAndroid?: any;
   settingIos?: any;

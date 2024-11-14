@@ -58,7 +58,7 @@ export const AppSettingsTab: React.FC = () => {
     setFormData((prevState) => ({
       ...prevState,
       title: app.current?.title ?? '',
-      domain: app.current?.settings?.domain ?? null
+      domain: app.current?.domain ?? null
     }));
   }, [app]);
 
@@ -74,9 +74,9 @@ export const AppSettingsTab: React.FC = () => {
         fetchUpdateApp({
           id: app.current.id,
           title: formData.title ?? '',
+          domain: formData.domain ?? '',
           settings: {
-            ...app.current.settings,
-            domain: formData.domain ?? ''
+            ...app.current.settings
           }
         })
       );
