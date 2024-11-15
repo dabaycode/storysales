@@ -341,7 +341,8 @@
             "configure": "Configure",
             "trackIdPlaceholder": "Enter tracking ID",
             "save": "Save",
-            "GADescription": "Copy your Google Analytics tracking ID from your Google Analytics account and paste it here."  
+            "GADescription": "Copy your Google Analytics tracking ID from your Google Analytics account and paste it here.",
+            "seeDocs": "See docs"
         },
         "billing": {
             "active": "Active",

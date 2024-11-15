@@ -41,7 +41,16 @@ export const AppIntegrationModal: React.FC<AppIntegrationModalProps> = ({
           value={value}
           onChange={({ value }) => setValue(value)}
         />
-        <div className={b('description')}>☀ {t('dashboard.integrations.GADescription')}</div>
+        <div className={b('description')}>
+          ☀ {t('dashboard.integrations.GADescription')}{' '}
+          <a
+            href="https://docs.storysdk.com/tutorial/integrations/google-analytics"
+            rel="noreferrer"
+            target="_blank"
+          >
+            {t('dashboard.integrations.seeDocs')}
+          </a>
+        </div>
         <FreshButton
           disabled={!trackId && !value}
           text={t('dashboard.integrations.save')}
