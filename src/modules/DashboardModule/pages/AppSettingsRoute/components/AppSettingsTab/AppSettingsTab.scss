@@ -16,4 +16,11 @@
     flex-wrap: wrap;
     min-height: 110px;
   }
+
+  &__labelContainer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+  }
 }
