@@ -14,8 +14,9 @@ import {
   useRedirectByAccessCollaborator
 } from '@features';
 import { IconSaveFresh } from '@components';
-import { FreshButton, FreshInput, FreshOutput } from '@components/_fresh';
+import { FreshButton, FreshInput, FreshOutput, FreshSwitchControl } from '@components/_fresh';
 import './AppSettingsTab.scss';
+import { getUrlFromString } from '@utils';
 
 interface FormProps {
   title: string | null;
@@ -23,6 +24,7 @@ interface FormProps {
 }
 
 const s = block('GroupSettingsTab');
+const b = block('AppSettingsTab');
 
 export const AppSettingsTab: React.FC = () => {
   const initialFormData = {
@@ -35,6 +37,7 @@ export const AppSettingsTab: React.FC = () => {
 
   const [isDeleteOpen, setDeleteOpen] = useState<boolean>(false);
   const [formData, setFormData] = useState<FormProps>(initialFormData);
+  const [isDomainShow, setDomainShow] = useState<boolean>(false);
 
   const appState = useSelector((state: RootState) => state);
   const app = appState.appManager;
@@ -60,10 +63,23 @@ export const AppSettingsTab: React.FC = () => {
       title: app.current?.title ?? '',
       domain: app.current?.domain ?? null
     }));
-  }, [app]);
+
+    setDomainShow(!!app.current?.domain);
+  }, [app.current]);
 
   const handleChange = ({ fieldName, value }: any) => {
-    setFormData((prevState) => ({ ...prevState, [fieldName]: value }));
+    let newValue = value;
+
+    if (fieldName === 'domain') {
+      const url = getUrlFromString(value);
+
+      if (url) {
+        const hostName = url[2].replace('www.', '');
+        newValue = hostName;
+      }
+    }
+
+    setFormData((prevState) => ({ ...prevState, [fieldName]: newValue }));
   };
 
   const handleSubmit = (e: any) => {
@@ -80,6 +96,10 @@ export const AppSettingsTab: React.FC = () => {
           }
         })
       );
+
+      if (!formData.domain) {
+        setDomainShow(false);
+      }
     }
   };
 
@@ -105,7 +125,15 @@ export const AppSettingsTab: React.FC = () => {
 
           {isNameAvailable && (
             <FreshButton
-              disabled={!formData.title}
+              disabled={
+                !formData.title ||
+                !!(
+                  formData.domain &&
+                  !/^(?!:\/\/)([a-zA-Z0-9-_]+\.)+[a-zA-Z]{2,11}?$/.test(
+                    formData.domain.replace(/^www\./, '')
+                  )
+                )
+              }
               leftIcon={<IconSaveFresh />}
               size="md"
               text={t('form.saveSettings')}
@@ -148,17 +176,45 @@ export const AppSettingsTab: React.FC = () => {
           {isNameAvailable && (
             <div className={s('filedSet')}>
               <div className={s('fieldGroup')}>
-                <p className={s('fieldLabel')}>{t('dashboard.apps.ownDomain')}</p>
+                <div className={b('labelContainer')}>
+                  <p className={s('fieldLabel', { noMargin: true })}>
+                    {t('dashboard.apps.ownDomain')}
+                  </p>
 
-                <FreshInput
-                  fieldName="domain"
-                  placeholder={t('dashboard.apps.ownDomainPlaceholder')}
-                  type="text"
-                  value={formData.domain as string}
-                  onChange={handleChange}
-                />
+                  <FreshSwitchControl
+                    className={b('switch')}
+                    isChecked={isDomainShow}
+                    onToggle={() => {
+                      if (isDomainShow) {
+                        setFormData((prevState) => ({ ...prevState, domain: '' }));
+                      }
 
-                <p className={s('desc')}>{t('dashboard.apps.ownDomainDesc')}</p>
+                      setDomainShow(!isDomainShow);
+                    }}
+                  />
+                </div>
+
+                {isDomainShow && (
+                  <>
+                    <FreshInput
+                      fieldName="domain"
+                      invalid={
+                        !!(
+                          formData.domain &&
+                          !/^(?!:\/\/)([a-zA-Z0-9-_]+\.)+[a-zA-Z]{2,11}?$/.test(
+                            formData.domain.replace(/^www\./, '')
+                          )
+                        )
+                      }
+                      placeholder={t('dashboard.apps.ownDomainPlaceholder')}
+                      type="text"
+                      value={formData.domain as string}
+                      onChange={handleChange}
+                    />
+
+                    <p className={s('desc')}>{t('dashboard.apps.ownDomainDesc')}</p>
+                  </>
+                )}
               </div>
             </div>
           )}
