@@ -83,19 +83,29 @@
   }
 }
 
+.GroupSdkItem {
+  &_view_rectangle {
+    @media (max-width: map-get($grid-breakpoints, lg)) {
+      height: 65px !important;
+    }
+  }
+}
+
 .GroupSdkItem__imgContainer_view_rectangle {
-  height: 90px !important;
+  height: 92px !important;
 
   @media (max-width: map-get($grid-breakpoints, lg)) {
-    height: 83px !important;
+    width: 50px !important;
+    height: 65px !important;
   }
 }
 
 .GroupSdkItem__img_view_rectangle {
-  height: 90px !important;
+  height: 84px !important;
 
   @media (max-width: map-get($grid-breakpoints, lg)) {
-    height: 83px !important;
+    height: 58px !important;
+    width: 44px !important;
   }
 }
 

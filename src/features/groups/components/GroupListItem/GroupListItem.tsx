@@ -57,6 +57,14 @@ export const GroupListItem: React.FC<GroupListItemProps> = ({
     }
 
     if (groupView === AppGroupStyle.RECTANGLE) {
+      if (isMobile) {
+        return {
+          width: 44,
+          height: 100,
+          title: 10
+        };
+      }
+
       return {
         width: 66,
         height: 83,
