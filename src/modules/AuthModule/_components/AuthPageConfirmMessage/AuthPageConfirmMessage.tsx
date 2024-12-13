@@ -57,7 +57,7 @@ export const AuthPageConfirmMessage: React.FunctionComponent<Props> = (props) =>
       <FreshButton
         className={`${AUTH_PAGE_MESSAGE_CLASSNAME}__btn`}
         disabled={leftMillis > 0 || isSending}
-        text={t('auth.resentConfirmation')}
+        text={t('auth.resendConfirmationBtn')}
         type="submit"
         onClick={resendConfirmation}
       />

@@ -18,7 +18,7 @@ import { nanoid } from 'nanoid';
 import { useParams } from 'react-router-dom';
 import { useCurrentStoriesType } from '@features/stories/hooks';
 import { useSelector } from 'react-redux';
-import { BackgroundColorType } from '@storysdk/react';
+import { BackgroundColorType, WidgetsTypes } from '@storysdk/react';
 import { asyncForEach } from '@utils';
 
 interface UseCreateStoriesFromTemplateProps {
@@ -73,7 +73,8 @@ export const useCreateStoriesFromTemplate = ({
         return;
       }
 
-      const selectedStory: Story | null = getSelectedStory(isApplyToStory);
+      const selectedStory: Story | null =
+        stories.length === 1 ? getSelectedStory(isApplyToStory) : null;
 
       const lastStoryPosition = currentGroup.settings?.lastStoryPosition || 0;
 
@@ -85,14 +86,16 @@ export const useCreateStoriesFromTemplate = ({
 
       const newLayers = newStories.map((story) => {
         const newLayersGroupId = nanoid();
-
         const storyLayes = { ...story.layers };
 
         for (const key in storyLayes) {
           if (Object.prototype.hasOwnProperty.call(storyLayes, key)) {
             const layer = { ...storyLayes[key] };
 
-            layer.id = nanoid();
+            const newLayerId = nanoid();
+
+            layer.id = newLayerId;
+
             const layerData = { ...layer.layerData };
 
             if (layerData.layersGroupId === scoreResultLayersGroupId) {
@@ -102,11 +105,21 @@ export const useCreateStoriesFromTemplate = ({
             layer.position = lastStoryPosition + 1;
             layerData.layersGroupId = selectedStory?.layerData.layersGroupId ?? newLayersGroupId;
             layer.layerData = layerData;
-            layer.widgets.forEach((widget) => {
-              const newWidget = { ...widget };
-              newWidget.id = `W${nanoid()}`;
-              widget = newWidget;
+            layer.widgets = [...layer.widgets].map((widget) => {
+              const newWidget = { ...widget, id: `W${nanoid()}` };
+
+              if (
+                newWidget.content.type === WidgetsTypes.CLICK_ME &&
+                newWidget.content.params.actionType === 'story' &&
+                newWidget.content.params.storyId
+              ) {
+                newWidget.content.params.storyId = '';
+                newWidget.content.params.actionType = 'link';
+              }
+
+              return newWidget;
             });
+
             storyLayes[key] = layer;
           }
         }

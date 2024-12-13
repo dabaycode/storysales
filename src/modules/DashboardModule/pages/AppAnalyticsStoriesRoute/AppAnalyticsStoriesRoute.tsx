@@ -8,7 +8,11 @@ import {
 import { useSelector } from 'react-redux';
 import { RootState, useAppDispatch } from '@store';
 import { useHistory, useParams } from 'react-router-dom';
-import { fetchAnalyticsStoriesGroup, useRedirectByAccess } from '@features';
+import {
+  fetchAnalyticsStoriesGroup,
+  useRedirectByAccess,
+  useRedirectIfNotConfirmed
+} from '@features';
 import './AppAnalyticsStoriesRoute.scss';
 import { AppFeatures } from '@features/user/consts';
 import { useGetCurrentApp } from '@features/stories/hooks';
@@ -33,6 +37,8 @@ export const AppAnalyticsStoriesRoute: React.FC = () => {
   const currentLocale = useSelector((store: RootState) => store.appManager.currentLocale);
 
   const currentApp = useGetCurrentApp();
+
+  useRedirectIfNotConfirmed();
 
   useRedirectByAccess({
     feature: AppFeatures.EXTENDED_ANALITICS,

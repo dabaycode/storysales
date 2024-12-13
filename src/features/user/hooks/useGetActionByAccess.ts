@@ -26,6 +26,7 @@ export const useGetActionByAccess = () => {
       let isAccessible = false;
 
       if (
+        userSubcription.isConfirmed &&
         userSubcription.isSubscribed &&
         AccesibleFeaturesByPlan[plan as AppPlan][feature] &&
         (feature === AppFeatures.CREATE_STORIES ||
@@ -45,6 +46,7 @@ export const useGetActionByAccess = () => {
       ) {
         isAccessible = true;
       } else if (
+        userSubcription.isConfirmed &&
         userSubcription.isSubscribed &&
         AccesibleFeaturesByPlan[plan as AppPlan][feature] &&
         feature === AppFeatures.COLLABORATORS &&
@@ -54,6 +56,7 @@ export const useGetActionByAccess = () => {
       ) {
         isAccessible = true;
       } else if (
+        userSubcription.isConfirmed &&
         userSubcription.isSubscribed &&
         feature !== AppFeatures.CREATE_STORIES &&
         feature !== AppFeatures.PUBLISH_STORIES &&
@@ -66,7 +69,11 @@ export const useGetActionByAccess = () => {
 
       if (isAccessible) {
         action();
-      } else if (userSubcription.isTrialing && userSubcription.trialLeft <= 0) {
+      } else if (
+        userSubcription.isTrialing &&
+        userSubcription.trialLeft <= 0 &&
+        userSubcription.isConfirmed
+      ) {
         dispatch(
           informSlice.actions.addMessage({
             type: MessageTypes.NEED_ACTION,
@@ -78,6 +85,18 @@ export const useGetActionByAccess = () => {
                 icon: 'upgrade-arrow'
               }
               : undefined
+          })
+        );
+      } else if (!userSubcription.isConfirmed) {
+        dispatch(
+          informSlice.actions.addMessage({
+            type: MessageTypes.CONFIRM_EMAIL,
+            text: t('notification.user.confirmEmail'),
+            action: {
+              text: t('auth.resendConfirmationBtn'),
+              link: '/resendConfirmation',
+              value: userSubcription.userEmail
+            }
           })
         );
       } else {

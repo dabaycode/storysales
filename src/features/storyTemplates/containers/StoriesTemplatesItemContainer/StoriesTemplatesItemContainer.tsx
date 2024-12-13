@@ -5,6 +5,7 @@ import { useHistory } from 'react-router-dom';
 import {
   Story,
   StoryChoosePreview,
+  StoryLayer,
   StoryLayers,
   Templates,
   useFetchTemplateStories
@@ -12,7 +13,7 @@ import {
 import { useSelector } from 'react-redux';
 import { RootState } from '@store';
 import Skeleton from 'react-loading-skeleton';
-import { HeaderButton, IconEditFresh } from '@components';
+import { HeaderButton, IconCart, IconEditFresh } from '@components';
 import { FreshButton } from '@components/_fresh';
 import { getActiveStoriesFlattenedArr } from '@utils';
 import { useIsAdmin } from '@hooks';
@@ -23,8 +24,9 @@ const b = block('StoriesTemplatesItemContainer');
 interface StoriesTemplatesItemContainerProps {
   templateId: string;
   category?: Templates.Category;
-  chosenStories: Story[];
+  chosenStories: StoryLayer[];
   stories?: StoryLayers;
+  onOpenAddModal?: (isOpen: boolean) => void;
   onChooseStory: (story: Story) => void;
   onChooseAllStories: () => void;
   onBack?: () => void;
@@ -42,6 +44,7 @@ export const StoriesTemplatesItemContainer: React.FC<StoriesTemplatesItemContain
   chosenStories,
   category,
   stories,
+  onOpenAddModal,
   onBack,
   onChooseStory,
   onChooseAllStories,
@@ -50,12 +53,12 @@ export const StoriesTemplatesItemContainer: React.FC<StoriesTemplatesItemContain
   const { t } = useTranslation();
 
   const history = useHistory();
-
   const templates = useSelector((state: RootState) => state.templates);
   const templateStories = useSelector((state: RootState) => state.templateStories);
   const currentAppId = useSelector((state: RootState) => state.appManager.current?.id);
   const appStatus = useSelector((state: RootState) => state.appManager.status);
   const templateStatus = useSelector((state: RootState) => state.templates.status);
+  const activeChosenStories = chosenStories.map((story) => story.layers[story.activeLayerId]);
 
   const currentTemplate = useMemo(
     () => templates.templates.find((template) => template.id === templateId),
@@ -101,18 +104,18 @@ export const StoriesTemplatesItemContainer: React.FC<StoriesTemplatesItemContain
   }, [history, templateId, currentTemplate]);
 
   useEffect(() => {
-    if (chosenStories.length === 0) {
+    if (activeChosenStories.length === 0) {
       return;
     }
 
-    const isAllChoosen = chosenStories.every((story) =>
+    const isAllChoosen = activeChosenStories.every((story) =>
       currentStories.find((currentStory) => currentStory.id === story.id)
     );
 
     if (onAfterChooseAllStories) {
       onAfterChooseAllStories(isAllChoosen);
     }
-  }, [chosenStories, currentStories, onAfterChooseAllStories]);
+  }, [activeChosenStories, currentStories, onAfterChooseAllStories]);
 
   return (
     <div className={b()}>
@@ -153,6 +156,19 @@ export const StoriesTemplatesItemContainer: React.FC<StoriesTemplatesItemContain
                 onClick={onChooseAllStories}
               />
             )}
+
+            {onOpenAddModal && (
+              <FreshButton
+                className={b('btn').toString()}
+                disabled={!activeChosenStories.length}
+                leftIcon={<IconCart className={b('btnIcon').toString()} />}
+                size="md"
+                text={`${t('dashboard.templates.continue')} (${activeChosenStories.length})`}
+                onClick={() => {
+                  onOpenAddModal(true);
+                }}
+              />
+            )}
           </div>
         </div>
       </div>
@@ -176,7 +192,9 @@ export const StoriesTemplatesItemContainer: React.FC<StoriesTemplatesItemContain
               currentStories.map((story) => (
                 <StoryChoosePreview
                   handleChoose={onChooseStory}
-                  isChoosen={!!chosenStories.find((currentStory) => currentStory.id === story.id)}
+                  isChoosen={
+                    !!activeChosenStories.find((currentStory) => currentStory.id === story.id)
+                  }
                   isFilled
                   isWithActions
                   key={`story-card-preview-${story.id}`}

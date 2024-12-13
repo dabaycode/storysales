@@ -2,23 +2,15 @@ import React, { useEffect, useState } from 'react';
 import block from 'bem-cn';
 import { useSelector } from 'react-redux';
 import { RootState, useAppDispatch } from '@store';
-import cn from 'classnames';
 import { changeLanguage } from 'i18next';
 import { useTranslation } from 'react-i18next';
 import { API } from '@services';
 import { informSlice, MessageTypes, userSlice } from '@features';
 import { Auth } from '@utils';
-import {
-  FreshOutput,
-  FreshDropInput,
-  FreshDrop,
-  FreshButton,
-  FreshInput
-} from '@components/_fresh';
-import { Icon, IconSaveFresh } from '@components';
+import { FreshOutput, FreshButton, FreshInput } from '@components/_fresh';
+import { IconSaveFresh } from '@components';
 import { ChangePasswordModal } from '../ChangePasswordModal/ChangePasswordModal';
 import './AccountSettingsTab.scss';
-import '../../../../../DashboardModule/pages/AppSettingsRoute/components/LocalizationTab/_components/LocaleAdd/LocaleAdd.scss';
 
 interface FormProps {
   name: string | null;
@@ -27,7 +19,6 @@ interface FormProps {
 
 const b = block('AccountSettingsTab');
 const s = block('GroupSettingsTab');
-const l = block('LocaleAdd');
 
 export const AccountSettingsTab: React.FunctionComponent = () => {
   const initialFormData = {
@@ -71,9 +62,13 @@ export const AccountSettingsTab: React.FunctionComponent = () => {
   };
 
   const handleChangePasswordClick = () => {
+    if (!user.user.email) {
+      return;
+    }
+
     fetch(`${process.env.REACT_APP_API_URL}/auth/reset-password`, {
       method: 'post',
-      body: JSON.stringify({ email: Auth.user?.email })
+      body: JSON.stringify({ email: user.user.email })
     })
       .then((r) => r.json())
       .then((response) => {
@@ -104,19 +99,24 @@ export const AccountSettingsTab: React.FunctionComponent = () => {
       .then((r) => r.json())
       .then((response) => {
         if (!response.error) {
+          dispatch(
+            informSlice.actions.addMessage({
+              type: MessageTypes.SUCCESS,
+              text: t('notification.user.passwordUpdated')
+            })
+          );
+
           Auth.updateStorage(response);
+          setPasswordOpen(false);
+        } else {
+          dispatch(
+            informSlice.actions.addMessage({
+              type: MessageTypes.ERROR,
+              text: t('errors.somethingWentWrong')
+            })
+          );
         }
       });
-  };
-
-  const renderLocaleTitle = () => {
-    const fullLocale = user.uiLocales.filter((item: any) => item.id === userLocale);
-
-    if (fullLocale.length) {
-      return fullLocale[0].name;
-    }
-
-    return null;
   };
 
   const handleChangeName = (value: string) => {
@@ -128,7 +128,6 @@ export const AccountSettingsTab: React.FunctionComponent = () => {
       <form className={b()} onSubmit={handleSubmit}>
         <div className={s('formHeader')}>
           <h1 className={s('formHeaderTitle')}>{t('user.accountSettings')}</h1>
-
           <FreshButton
             disabled={!formData.name}
             leftIcon={<IconSaveFresh />}
@@ -142,7 +141,6 @@ export const AccountSettingsTab: React.FunctionComponent = () => {
           <div className={s('filedSet', { noBorder: true })}>
             <div className={s('fieldGroup')}>
               <p className={s('fieldLabel')}>{t('form.email')}</p>
-
               <FreshOutput className={`${b('descGroup')}`} value={formData.email as string} />
             </div>
           </div>
@@ -150,7 +148,6 @@ export const AccountSettingsTab: React.FunctionComponent = () => {
           <div className={s('filedSet', { noBorder: true })}>
             <div className={s('fieldGroup')}>
               <p className={s('fieldLabel')}>{t('form.name')}</p>
-
               <FreshInput
                 fieldName="name"
                 invalid={!formData.name}
@@ -161,45 +158,6 @@ export const AccountSettingsTab: React.FunctionComponent = () => {
               />
             </div>
           </div>
-          {/* 
-          <div className={s('filedSet')}>
-            <div className={s('fieldGroup')}>
-              <p className={s('fieldLabel')}>{t('user.chooseYourLanguage')}</p>
-
-              <FreshDrop
-                control={
-                  <FreshDropInput
-                    value={
-                      <div className={b('currentLocale')}>
-                        <div className={l('localesListItemIcon')}>
-                          <Icon name={userLocale} variant="flag" />
-                        </div>
-                        <span className={l('localesListItemTitle')}>{renderLocaleTitle()}</span>
-                      </div>
-                    }
-                  />
-                }
-              >
-                <div className={cn(l('localesList').toString(), b('locales').toString())}>
-                  {user.uiLocales.map((item: any) => (
-                    <a
-                      className={l('localesListItem')}
-                      key={`locale-list-${item.id}`}
-                      role="button"
-                      tabIndex={0}
-                      onClick={() => setUserLocale(item.id)}
-                      onKeyDown={() => setUserLocale(item.id)}
-                    >
-                      <div className={l('localesListItemIcon')}>
-                        <Icon name={item.id} variant="flag" />
-                      </div>
-                      <span className={l('localesListItemTitle')}>{item.name}</span>
-                    </a>
-                  ))}
-                </div>
-              </FreshDrop>
-            </div>
-          </div> */}
         </div>
 
         <a

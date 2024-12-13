@@ -23,7 +23,6 @@ import { useSelector } from 'react-redux';
 import { FreshButton } from '@components/_fresh';
 import { useCreateStoriesFromTemplate, useIsMobile } from '@hooks';
 import { IconCloseCircle } from '@components';
-
 import './ChooseTemplatePage.scss';
 
 const b = block('ChooseTemplatePage');
@@ -56,14 +55,10 @@ export const ChooseTemplatePage: React.FC<ChooseTemplatePageProps> = ({
   const currentAppId = useSelector((store: RootState) => store.appManager.current?.id) ?? '';
   const currentGroupId = useSelector((store: RootState) => store.groups.current) ?? '';
   const currentOnboardingId = useSelector((store: RootState) => store.onboardings.current) ?? '';
-
   const [currentTemplate, setCurrentTemplate] = React.useState<StoriesTemplateBase | null>(null);
-
   const currentTemplateStories = useGetTemplateStories(currentTemplate?.id);
-
   const [chosenStories, setChosenStories] = React.useState<StoryLayer[]>([]);
   const [isContinueDisabled, setIsContinueDisabled] = React.useState<boolean>(false);
-
   const templates = useSelector((store: RootState) => store.templates);
 
   useEffect(() => {
@@ -212,7 +207,7 @@ export const ChooseTemplatePage: React.FC<ChooseTemplatePageProps> = ({
           />
         ) : (
           <StoriesTemplatesItemContainer
-            chosenStories={chosenStories.map((story) => story.layers[story.activeLayerId])}
+            chosenStories={chosenStories}
             stories={currentTemplateStories ?? undefined}
             templateId={templateId}
             onBack={() => onSelectTemplate('')}

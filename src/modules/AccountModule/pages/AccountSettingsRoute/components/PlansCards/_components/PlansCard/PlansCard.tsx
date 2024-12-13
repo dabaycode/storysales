@@ -281,8 +281,6 @@ export const PlansCard: FC<PlansCardProps> = ({
           )}
         </div>
       </div>
-
-      {!isLoading && <a className={b('link')}>{t('plans.viewAllFeatures')}</a>}
     </div>
   );
 };

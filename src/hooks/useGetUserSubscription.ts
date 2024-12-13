@@ -6,6 +6,7 @@ import { useEffect, useState } from 'react';
 
 interface UserSubscription {
   userId: string;
+  userEmail: string;
   subscriptionId: string;
   plan: AppPlan | string;
   trialLeft: number;
@@ -14,6 +15,7 @@ interface UserSubscription {
   isSubscribed: boolean;
   isUnpaid: boolean;
   isLoaded: boolean;
+  isConfirmed: boolean;
   isAppOwner: boolean;
   subscriptionStatus?: UserSubscriptionStatus;
   storiesCount: number;
@@ -27,6 +29,7 @@ export const useGetUserSubscription = () => {
 
   const [userSubcription, setUserSubcription] = useState<UserSubscription>({
     userId: '',
+    userEmail: '',
     subscriptionId: '',
     plan: AppPlan.FREE,
     trialLeft: 0,
@@ -34,6 +37,7 @@ export const useGetUserSubscription = () => {
     storiesCount: 0,
     publishedStoriesCount: 0,
     collaboratorsCount: 0,
+    isConfirmed: false,
     isTrialing: false,
     isSubscribed: false,
     isUnpaid: false,
@@ -46,6 +50,7 @@ export const useGetUserSubscription = () => {
     if (user.id && user.role === UserRole.ADMIN) {
       setUserSubcription({
         userId: user.id,
+        userEmail: user.email ?? '',
         subscriptionId: currentApp?.subscriptionId || '',
         plan: AppPlan.STARTUP,
         trialLeft: 0,
@@ -55,6 +60,7 @@ export const useGetUserSubscription = () => {
         publishedStoriesCount: currentApp?.publishedStoriesCount || 0,
         isTrialing: false,
         isSubscribed: true,
+        isConfirmed: true,
         isUnpaid: false,
         isLoaded: true,
         isAppOwner: currentApp?.ownerId === user.id,
@@ -63,6 +69,8 @@ export const useGetUserSubscription = () => {
     } else if (user.id && currentApp?.plan === AppPlan.FREE) {
       setUserSubcription({
         userId: user.id,
+        userEmail: user.email ?? '',
+        isConfirmed: user.isEmailConfirmed,
         subscriptionId: currentApp?.subscriptionId || '',
         plan: AppPlan.FREE,
         trialLeft: 0,
@@ -105,7 +113,9 @@ export const useGetUserSubscription = () => {
 
       setUserSubcription({
         userId: user.id,
+        userEmail: user.email ?? '',
         plan: userPlan,
+        isConfirmed: user.isEmailConfirmed,
         subscriptionId: currentApp?.subscriptionId || '',
         storiesCount: currentApp?.storiesCount || 0,
         publishedStoriesCount: currentApp?.publishedStoriesCount || 0,

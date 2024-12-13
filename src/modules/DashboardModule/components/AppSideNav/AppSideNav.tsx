@@ -1,12 +1,17 @@
-import React, { useState } from 'react';
+import React, { useCallback, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import block from 'bem-cn';
 import cn from 'classnames';
 import { useTranslation } from 'react-i18next';
 import { useSelector } from 'react-redux';
-import { RootState } from '@store';
+import { RootState, useAppDispatch } from '@store';
 import Skeleton from 'react-loading-skeleton';
-import { AppCollaborationFeatures, useGetAccessByCollaboratorRole } from '@features';
+import {
+  AppCollaborationFeatures,
+  informSlice,
+  MessageTypes,
+  useGetAccessByCollaboratorRole
+} from '@features';
 import {
   Logo,
   IconDashboardAnalytics,
@@ -17,6 +22,7 @@ import {
   IconDashboardCard,
   IconIntegrations
 } from '@components';
+import { useGetUserSubscription } from '@hooks';
 import './AppSideNav.scss';
 
 const b = block('AppSideNav');
@@ -33,6 +39,8 @@ export const AppSideNav: React.FC<AppSideNavProps> = (props) => {
   const currentAppId = useSelector((store: RootState) => store.appManager.current?.id);
   const tab = location.pathname.split('/')[3];
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const userSubcription = useGetUserSubscription();
+  const dispatch = useAppDispatch();
 
   const bodyHeight = document.body.clientHeight;
 
@@ -45,6 +53,20 @@ export const AppSideNav: React.FC<AppSideNavProps> = (props) => {
   const isAppBillingAvailable = useGetAccessByCollaboratorRole({
     feature: AppCollaborationFeatures.BILLING_APP
   });
+
+  const showEmailNotification = useCallback(() => {
+    dispatch(
+      informSlice.actions.addMessage({
+        type: MessageTypes.CONFIRM_EMAIL,
+        text: t('notification.user.confirmEmail'),
+        action: {
+          text: t('auth.resendConfirmationBtn'),
+          link: '/resendConfirmation',
+          value: userSubcription.userEmail
+        }
+      })
+    );
+  }, [dispatch, t, userSubcription.userEmail]);
 
   return (
     <nav
@@ -139,8 +161,18 @@ export const AppSideNav: React.FC<AppSideNavProps> = (props) => {
                 className={b('link', {
                   current: tab === 'templates'
                 })}
-                to={`/dashboard/${currentAppId}/templates/stories`}
-                onClick={() => setIsMenuOpen(false)}
+                to={
+                  userSubcription.isConfirmed
+                    ? `/dashboard/${currentAppId}/templates/stories`
+                    : undefined
+                }
+                onClick={() => {
+                  if (!userSubcription.isConfirmed) {
+                    showEmailNotification();
+                  }
+
+                  setIsMenuOpen(false);
+                }}
               >
                 <IconDashboardTemplates
                   className={b('icon', {
@@ -153,8 +185,16 @@ export const AppSideNav: React.FC<AppSideNavProps> = (props) => {
                 className={b('link', {
                   current: tab === 'analytics'
                 })}
-                to={`/dashboard/${currentAppId}/analytics`}
-                onClick={() => setIsMenuOpen(false)}
+                to={
+                  userSubcription.isConfirmed ? `/dashboard/${currentAppId}/analytics` : undefined
+                }
+                onClick={() => {
+                  if (!userSubcription.isConfirmed) {
+                    showEmailNotification();
+                  }
+
+                  setIsMenuOpen(false);
+                }}
               >
                 <IconDashboardAnalytics className={b('icon').toString()} />
                 {t('dashboard.sideMenu.analytics')}
@@ -165,7 +205,11 @@ export const AppSideNav: React.FC<AppSideNavProps> = (props) => {
                     className={b('link', {
                       current: tab === 'integrations'
                     })}
-                    to={`/dashboard/${currentAppId}/integrations`}
+                    to={
+                      userSubcription.isConfirmed
+                        ? `/dashboard/${currentAppId}/integrations`
+                        : undefined
+                    }
                     onClick={() => setIsMenuOpen(false)}
                   >
                     <IconIntegrations className={b('icon').toString()} />
@@ -175,8 +219,18 @@ export const AppSideNav: React.FC<AppSideNavProps> = (props) => {
                     className={b('link', {
                       current: tab === 'settings'
                     })}
-                    to={`/dashboard/${currentAppId}/settings`}
-                    onClick={() => setIsMenuOpen(false)}
+                    to={
+                      userSubcription.isConfirmed
+                        ? `/dashboard/${currentAppId}/settings`
+                        : undefined
+                    }
+                    onClick={() => {
+                      if (!userSubcription.isConfirmed) {
+                        showEmailNotification();
+                      }
+
+                      setIsMenuOpen(false);
+                    }}
                   >
                     <IconDashboardSettings className={b('icon').toString()} />
                     {t('dashboard.sideMenu.settings')}

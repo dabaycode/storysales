@@ -6,7 +6,8 @@ export enum MessageTypes {
   WARN = 'warn',
   PROGRESS = 'progress',
   NEED_ACTION = 'need-action',
-  DONT_HAVE_ACCESS = 'dont-have-access'
+  DONT_HAVE_ACCESS = 'dont-have-access',
+  CONFIRM_EMAIL = 'confirm-email'
 }
 
 export interface Message {
@@ -20,6 +21,7 @@ export interface Message {
     icon?: string;
     link: string;
     isExternal?: boolean;
+    value?: string;
   };
 }
 

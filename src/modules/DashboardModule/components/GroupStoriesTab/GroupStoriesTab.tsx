@@ -119,12 +119,11 @@ export const GroupStoriesTab: React.FC<StoriesTabType> = ({ type }) => {
               text={t('dashboard.stories.publishAll')}
               onClick={() => handleChangeSatusToAllStories(StoryStatus.ACTIVE)}
             />
-            {!isMobile && (
-              <Link className={b('btn')} to={`/editor/${appId}/${type}/${groupId}`}>
-                <IconEditFresh className={b('btnIcon').toString()} />
-                <span>{t('dashboard.stories.openEditor')}</span>
-              </Link>
-            )}
+
+            <Link className={b('btn')} to={`/editor/${appId}/${type}/${groupId}`}>
+              <IconEditFresh className={b('btnIcon').toString()} />
+              <span>{t('dashboard.stories.openEditor')}</span>
+            </Link>
           </div>
         </div>
       </div>

@@ -1,11 +1,11 @@
-import React, { useCallback, useRef } from 'react';
+import React, { useCallback } from 'react';
 import block from 'bem-cn';
 import { useTranslation } from 'react-i18next';
 import { useHistory } from 'react-router-dom';
 import { Message, MessageTypes } from '@features/inform/types';
-import QRCode from 'react-qr-code';
 import { useAppDispatch } from '@store';
 import { productsSlice } from '@features/products/productsSlice';
+import informSlice from '@features/inform/informSlice';
 import {
   IconClose,
   IconInfoInformation,
@@ -56,6 +56,8 @@ export const InformMessage: React.FC<Props> = ({
         return t('notification.types.needAction');
       case MessageTypes.DONT_HAVE_ACCESS:
         return t('notification.types.dontHaveAccess');
+      case MessageTypes.CONFIRM_EMAIL:
+        return t('notification.types.confirmEmail');
       default:
         return type;
     }
@@ -79,13 +81,12 @@ export const InformMessage: React.FC<Props> = ({
         return <IconInfoWarning className={b('icon').toString()} />;
       case MessageTypes.DONT_HAVE_ACCESS:
         return <IconInfoWarning className={b('icon').toString()} />;
+      case MessageTypes.CONFIRM_EMAIL:
+        return <IconInfoWarning className={b('icon').toString()} />;
       default:
         return type;
     }
   }, [type]);
-
-  const qrCodeRef = useRef(null);
-
   return (
     <article className={b({ type })}>
       <button
@@ -135,6 +136,22 @@ export const InformMessage: React.FC<Props> = ({
           onClick={() => {
             if (action.link === '/account/plans') {
               dispatch(productsSlice.actions.setPlansModalType('update'));
+            } else if (action.link === '/resendConfirmation') {
+              fetch(`${process.env.REACT_APP_API_URL}/auth/resend-confirm-email`, {
+                method: 'post',
+                body: JSON.stringify({ email: action.value })
+              })
+                .then((r) => r.json())
+                .then((response) => {
+                  if (response.error) {
+                    dispatch(
+                      informSlice.actions.addMessage({
+                        type: MessageTypes.ERROR,
+                        text: t('errors.somethingWentWrong')
+                      })
+                    );
+                  }
+                });
             } else if (action.isExternal) {
               window.open(action.link, '_blank');
             } else {

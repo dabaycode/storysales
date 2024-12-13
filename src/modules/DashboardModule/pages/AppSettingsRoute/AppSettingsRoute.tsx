@@ -2,7 +2,11 @@ import React, { useEffect, useState } from 'react';
 import block from 'bem-cn';
 import { useParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { useGetAccessByCollaboratorRole, AppCollaborationFeatures } from '@features';
+import {
+  useGetAccessByCollaboratorRole,
+  AppCollaborationFeatures,
+  useRedirectIfNotConfirmed
+} from '@features';
 import { Tabs, TabType } from '@components';
 import { AppSettingsTab } from './components/AppSettingsTab/AppSettingsTab';
 import { LocalizationTab } from './components/LocalizationTab/LocalizationTab';
@@ -17,6 +21,8 @@ export const AppSettingsRoute: React.FC = () => {
   const { tab } = useParams<{ tab?: string }>();
 
   const { t } = useTranslation();
+
+  useRedirectIfNotConfirmed();
 
   const tabsItems: TabType[] = [
     {

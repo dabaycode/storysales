@@ -27,7 +27,7 @@ export const ResetPasswordPage: React.FC = () => {
           dispatch(
             informSlice.actions.addMessage({
               type: MessageTypes.ERROR,
-              text: t('errors.somethingWentWrong')
+              text: t('errors.invalidEmail')
             })
           );
         }

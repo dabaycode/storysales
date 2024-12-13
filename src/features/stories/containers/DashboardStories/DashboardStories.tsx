@@ -229,10 +229,6 @@ export const DashboardStories: React.FC<PropsType> = ({ isLoading, type }) => {
     setStoryToSchedule(null);
   };
 
-  const openScheduleModal = (story: Story) => {
-    setStoryToSchedule(story);
-  };
-
   const openShareModal = ({ storyId, layerId }: { storyId: string; layerId: string }) => {
     setShareStoryId({
       storyId,
@@ -401,19 +397,21 @@ export const DashboardStories: React.FC<PropsType> = ({ isLoading, type }) => {
                           />
                         </button>
 
-                        <button
-                          className={b('toolbarBtn')}
-                          onClick={() =>
-                            openShareModal({
-                              storyId: story.id,
-                              layerId: story.layerData.layersGroupId
-                            })
-                          }
-                        >
-                          <Icon className={b('toolbarBtnIcon').toString()} name="share" />
-                        </button>
+                        {story?.storyData[currentLocale]?.status === StoryStatus.ACTIVE && (
+                          <button
+                            className={b('toolbarBtn')}
+                            onClick={() =>
+                              openShareModal({
+                                storyId: story.id,
+                                layerId: story.layerData.layersGroupId
+                              })
+                            }
+                          >
+                            <Icon className={b('toolbarBtnIcon').toString()} name="share" />
+                          </button>
+                        )}
 
-                        <button
+                        {/* <button
                           className={b('toolbarBtn')}
                           onClick={() => openScheduleModal(story)}
                         >
@@ -421,7 +419,7 @@ export const DashboardStories: React.FC<PropsType> = ({ isLoading, type }) => {
                             className={b('toolbarBtnIcon', { white: true }).toString()}
                             name="calendar-fresh"
                           />
-                        </button>
+                        </button> */}
 
                         {onDefaultLocale && (
                           <>
