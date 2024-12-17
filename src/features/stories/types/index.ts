@@ -30,12 +30,6 @@ export enum SaveStatus {
   SAVED = 'SAVED'
 }
 
-// export enum ReadySaveStatus {
-//   AWAITING = 'AWAITING',
-//   SAVING = 'READY',
-//   SAVED = 'SAVED'
-// }
-
 export enum StoryStatus {
   DRAFT = 'draft',
   ACTIVE = 'active'

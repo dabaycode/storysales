@@ -959,7 +959,8 @@ export const storiesSlice = createSlice({
             storyId: selectedStoryId,
             layersGroupId: selectedLayersGroupId,
             widgetId: action.payload.needToSaveImage ? action.payload.widgetId : undefined,
-            saveStatus: SaveStatus.NOT_SAVED
+            saveStatus: SaveStatus.NOT_SAVED,
+            readyToSave: true
           }
         ];
       }
