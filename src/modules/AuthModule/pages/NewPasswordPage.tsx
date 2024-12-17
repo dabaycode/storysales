@@ -23,7 +23,7 @@ export const NewPasswordPage: React.FC = () => {
       .then((r) => r.json())
       .then((response) => {
         if (!response.error) {
-          Auth.updateStorage(response.data);
+          Auth.updateStorage(response);
           history.push('/dashboard');
         } else {
           dispatch(

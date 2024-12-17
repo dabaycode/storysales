@@ -30,6 +30,8 @@ const initialState: State = {
   image: null
 };
 
+const NAME_MAX_LENGTH = 20;
+
 export const CreateOnboardingContainer: React.FC<Props> = (props) => {
   const { currentImage, currentAppId, className, defaultName, onClose, clearCurrentImage } = props;
   const dispatch = useAppDispatch();
@@ -48,7 +50,7 @@ export const CreateOnboardingContainer: React.FC<Props> = (props) => {
   }, []);
 
   useEffect(() => {
-    if (groupForm.name.trim().length !== 0) {
+    if (groupForm.name.trim().length !== 0 && groupForm.name.length <= NAME_MAX_LENGTH) {
       setButtonDisabled(false);
     } else {
       setButtonDisabled(true);
@@ -95,12 +97,17 @@ export const CreateOnboardingContainer: React.FC<Props> = (props) => {
         />
       </div>
       <FormGroup>
-        <FormLabel invalid={isInvalid} isBlack>
-          {t('dashboard.modals.addNewOnboarding.onboardingName')}
-        </FormLabel>
+        <div className={b('labelContainer')}>
+          <FormLabel className={b('lableTitle').toString()} isBlack>
+            {t('dashboard.modals.addNewOnboarding.onboardingName')}
+          </FormLabel>
+          <p className={b('labelInfo', { red: groupForm.name.length >= NAME_MAX_LENGTH })}>
+            {t('dashboard.modals.max')} {NAME_MAX_LENGTH}
+          </p>
+        </div>
         <FreshInput
           fieldName="name"
-          invalid={isInvalid}
+          invalid={groupForm.name.length >= NAME_MAX_LENGTH}
           placeholder={t('dashboard.modals.addNewOnboarding.onboardingNamePlaceholder')}
           type="text"
           value={groupForm.name}

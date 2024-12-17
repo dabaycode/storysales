@@ -33,12 +33,6 @@
 
     .FreshButton {
       height: 32px;
-
-      &:hover {
-        .StoriesTemplatesItemContainer__btnIcon {
-          stroke: #FFFFFF;
-        }
-      }
     }
   }
 
@@ -88,4 +82,24 @@
     color: #A49BA4;
     font-size: 14px;
   }
+
+  &__btnIcon {
+    fill: #FFFFFF;
+    width: 18px;
+    height: 18px;
+  }
+
+  &__btn {
+    height: auto !important;
+  }
+
+  //   &__btn {
+  //   width: 240px;
+
+  //   @media (max-width: map-get($grid-breakpoints, lg)) {
+  //     width: 100%;
+  //     padding: 10px;
+  //     font-size: 12px;
+  //   }
+  // }
 }

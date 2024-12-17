@@ -22,7 +22,6 @@ import { RootState } from '@store';
 import { nanoid } from 'nanoid';
 import { BackgroundColorType, MediaType, WidgetObjectType, WidgetsTypes } from '@storysdk/react';
 import { DateTime } from 'luxon';
-import widgets from '@storysdk/react/dist/widgets';
 import { asyncForEach, getStoriesByLayers, getStoriesFlattenedArr } from '@utils';
 import i18n from '../../i18n/i18n';
 import {

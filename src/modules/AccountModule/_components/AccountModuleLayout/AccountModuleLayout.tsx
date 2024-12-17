@@ -22,14 +22,18 @@ export const AccountModuleLayout: React.FC = (props) => {
   const { t } = useTranslation();
 
   return (
-    <div className={b()}>
+    <div
+      className={b({
+        noNav: !app.current
+      })}
+    >
       <Header
         className={`${b('header')}`}
         leftNav={<NavButton link="/dashboard" text={t('dashboard.header.backToProjects')} />}
         withLogo={false}
       />
 
-      <AppSideNav className={`${b('side-nav')}`} isLoading={!app.current} />
+      {app.current && <AppSideNav className={`${b('side-nav')}`} />}
 
       <section className={b('content')}>{children}</section>
     </div>

@@ -1,4 +1,3 @@
-import { domain } from 'process';
 import { createAsyncThunk, createSlice, PayloadAction } from '@reduxjs/toolkit';
 import { API } from '@services';
 import { fetchCancelSubscription, groupsSlice, informSlice, MessageTypes } from '@features';

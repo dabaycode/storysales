@@ -1,7 +1,11 @@
 import React from 'react';
 import block from 'bem-cn';
 import { useTranslation } from 'react-i18next';
-import { AppCollaborationFeatures, useRedirectByAccessCollaborator } from '@features';
+import {
+  AppCollaborationFeatures,
+  useRedirectByAccessCollaborator,
+  useRedirectIfNotConfirmed
+} from '@features';
 import { useGetCurrentApp } from '@features/stories/hooks';
 import { Tabs, TabType } from '@components';
 import { AppIntegrationsTab } from '../../components';
@@ -13,6 +17,7 @@ export const AppIntegrationsRoute: React.FC = () => {
   const { t } = useTranslation();
 
   const currentApp = useGetCurrentApp();
+  useRedirectIfNotConfirmed();
 
   useRedirectByAccessCollaborator({
     feature: AppCollaborationFeatures.CHANGE_APP_SETTINGS,

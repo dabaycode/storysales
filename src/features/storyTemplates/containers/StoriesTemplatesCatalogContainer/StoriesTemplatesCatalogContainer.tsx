@@ -10,13 +10,9 @@ import {
   Templates,
   fetchChangeTemplatePublishStatus,
   fetchDeleteTemplate,
-  AddTemplatesModal,
   fetchGroups,
   fetchOnboardings,
-  templateStoriesSlice,
-  CreateGroupModal,
-  CreateOnboardingModal,
-  CropProps
+  templateStoriesSlice
 } from '@features';
 import { Link } from 'react-router-dom';
 import { RootState, useAppDispatch } from '@store';
@@ -30,6 +26,7 @@ const b = block('StoriesTemplatesCatalogContainer');
 interface StoriesTemplatesCatalogContainerProps {
   category: Templates.Category;
   choosenTemplateId?: string;
+  onOpenAddModal?: (isOpen: boolean) => void;
   onSelectTemplate?: (templateId: string) => void;
   onChooseTemplate?: (templateId: string, stories: StoryLayers) => void;
 }
@@ -37,6 +34,7 @@ interface StoriesTemplatesCatalogContainerProps {
 export const StoriesTemplatesCatalogContainer: React.FC<StoriesTemplatesCatalogContainerProps> = ({
   choosenTemplateId,
   category,
+  onOpenAddModal,
   onSelectTemplate,
   onChooseTemplate
 }) => {
@@ -47,8 +45,6 @@ export const StoriesTemplatesCatalogContainer: React.FC<StoriesTemplatesCatalogC
 
   const [isCreateTemplateModalOpen, setIsCreateTemplateModalOpen] = useState<boolean>(false);
   const [isDeleteModalOpen, setIsDeleteModalOpen] = useState<boolean>(false);
-  const [isAddTemplateOpen, setIsAddTemplateOpen] = useState<boolean>(false);
-  const [createGroupModal, setCreateGroupModal] = useState<Templates.Category | null>(null);
   const [template, setTemplate] = useState<StoriesTemplateBase | null>(null);
 
   const templates = useSelector((state: RootState) => state.templates);
@@ -60,8 +56,6 @@ export const StoriesTemplatesCatalogContainer: React.FC<StoriesTemplatesCatalogC
     (store: RootState) => store.templateStories.selectedStoriesCategory
   );
   const currentApp = useSelector((state: RootState) => state.appManager.current);
-  const groups = useSelector((state: RootState) => state.groups.groups);
-  const onboardings = useSelector((state: RootState) => state.onboardings.onboardings);
   const currentAppId = currentApp?.id;
 
   useEffect(() => {
@@ -119,13 +113,6 @@ export const StoriesTemplatesCatalogContainer: React.FC<StoriesTemplatesCatalogC
     }
   };
 
-  const initialCroppedState = {
-    dataUrl: null,
-    blob: null
-  };
-
-  const [croppedImage, setCroppedImage] = useState<CropProps>(initialCroppedState);
-
   return (
     <>
       <div className={b()}>
@@ -176,7 +163,7 @@ export const StoriesTemplatesCatalogContainer: React.FC<StoriesTemplatesCatalogC
               leftIcon={<IconCart className={b('btnIcon').toString()} />}
               size="md"
               text={`${t('dashboard.templates.continue')} (${selectedStoryLayers.length})`}
-              onClick={() => setIsAddTemplateOpen(true)}
+              onClick={() => onOpenAddModal?.(true)}
             />
           </div>
         </div>
@@ -233,37 +220,6 @@ export const StoriesTemplatesCatalogContainer: React.FC<StoriesTemplatesCatalogC
           setTemplate(null);
         }}
       />
-
-      <AddTemplatesModal
-        appId={currentAppId ?? ''}
-        category={category}
-        groups={category === Templates.Category.STORIES ? groups : onboardings}
-        isOpen={isAddTemplateOpen}
-        isProhibitedOutsideClick={createGroupModal !== null}
-        stories={selectedStoryLayers}
-        onClose={() => setIsAddTemplateOpen(false)}
-        onOpenAddModal={(addCategory: Templates.Category) => setCreateGroupModal(addCategory)}
-      />
-
-      {category === Templates.Category.STORIES && (
-        <CreateGroupModal
-          clearCurrentImage={() => setCroppedImage(initialCroppedState)}
-          currentAppId={currentAppId ?? undefined}
-          currentImage={croppedImage}
-          isOpen={createGroupModal === Templates.Category.STORIES}
-          onClose={() => setCreateGroupModal(null)}
-          onImageLoaded={setCroppedImage}
-        />
-      )}
-      {category === Templates.Category.ONBOARDING && (
-        <CreateOnboardingModal
-          clearCurrentImage={() => setCroppedImage(initialCroppedState)}
-          currentAppId={currentAppId ?? undefined}
-          currentImage={croppedImage}
-          isOpen={createGroupModal === Templates.Category.ONBOARDING}
-          onClose={() => setCreateGroupModal(null)}
-        />
-      )}
     </>
   );
 };

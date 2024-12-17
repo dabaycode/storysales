@@ -11,11 +11,14 @@ import {
   informSlice,
   MessageTypes,
   groupsSlice,
-  EditGroupModal
+  EditGroupModal,
+  GroupsType,
+  Templates
 } from '@features';
 import { useTranslation } from 'react-i18next';
 import { useSetBodyOverflow } from '@features/stories/hooks';
 import { productsSlice } from '@features/products/productsSlice';
+import { useFetchGroups } from '@features/groups/hooks';
 import { Header } from '@components';
 import { useAuth, useGetUserSubscription, usePrevious } from '@hooks';
 import { AppSideNav } from '../AppSideNav/AppSideNav';
@@ -31,7 +34,10 @@ interface DashboardLayoutProps {
 
 export const DashboardLayout: React.FC<DashboardLayoutProps> = (props) => {
   const { children, isNoRedirect } = props;
-  const { appId } = useParams<{ appId: string }>();
+  const { appId, category } = useParams<{
+    appId: string;
+    category?: Templates.Category;
+  }>();
   const userState = useSelector((store: RootState) => store.user);
   const app = useSelector((store: RootState) => store.appManager);
   const plansModalType = useSelector((store: RootState) => store.products.plansModalType);
@@ -43,7 +49,6 @@ export const DashboardLayout: React.FC<DashboardLayoutProps> = (props) => {
   const [isConfirmOpen, setIsConfrimOpen] = useState(false);
   const groups = useSelector((store: RootState) => store.groups);
   const onboardings = useSelector((store: RootState) => store.onboardings);
-  const [isFirstLoad, setIsFirstLoad] = useState(true);
   const [isShouldRedirect, setIsShouldRedirect] = useState(false);
 
   const { t } = useTranslation();
@@ -65,6 +70,10 @@ export const DashboardLayout: React.FC<DashboardLayoutProps> = (props) => {
   useFetchApps(!appId && !isNoRedirect);
   useSelectApp(appId);
   useSetBodyOverflow(!!plansModalType);
+  useFetchGroups({
+    appId,
+    type: category === Templates.Category.ONBOARDING ? GroupsType.ONBOARDING : GroupsType.GROUP
+  });
 
   const userSubcription = useGetUserSubscription();
   const prevAppId = usePrevious(appId);

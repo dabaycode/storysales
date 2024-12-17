@@ -56,6 +56,18 @@ export const AddTemplatesModal: React.FC<AddTemplatesModalProps> = (props) => {
   const [chosenGroup, setChosenGroup] = useState<string>(groups.length ? groups[0].id : '');
   const [isAddBtnDisabled, setIsAddBtnDisabled] = useState<boolean>(true);
 
+  useEffect(() => {
+    setChosenStories(activeStories.map((story) => story.layerData.layersGroupId));
+  }, [activeStories.length]);
+
+  useEffect(() => {
+    if (groups.length) {
+      setChosenGroup(groups[0].id);
+    } else {
+      setChosenGroup('');
+    }
+  }, [groups.length]);
+
   const currentGroup = groups.find((group) => group.id === chosenGroup);
 
   const handleChooseStory = (story: Story) => {

@@ -40,6 +40,8 @@ const initialState: State = {
   image: null
 };
 
+const NAME_MAX_LENGTH = 20;
+
 export const CreateGroupContainer: React.FC<CreateGroupContainerProps> = (props) => {
   const {
     currentAppId,
@@ -55,8 +57,6 @@ export const CreateGroupContainer: React.FC<CreateGroupContainerProps> = (props)
   const { appId } = useParams<{ appId: string }>();
 
   const { t } = useTranslation();
-
-  const [isInvalid, setInvalid] = useState(false);
   const [buttonDisabled, setButtonDisabled] = useState(true);
   const [groupForm, setGroupForm] = useState(initialState);
 
@@ -69,7 +69,7 @@ export const CreateGroupContainer: React.FC<CreateGroupContainerProps> = (props)
   }, []);
 
   useEffect(() => {
-    if (groupForm.name.trim().length !== 0) {
+    if (groupForm.name.trim().length !== 0 && groupForm.name.length <= NAME_MAX_LENGTH) {
       setButtonDisabled(false);
     } else {
       setButtonDisabled(true);
@@ -77,11 +77,6 @@ export const CreateGroupContainer: React.FC<CreateGroupContainerProps> = (props)
   }, [groupForm, currentImage]);
 
   const handleChangeName = ({ value }: { value: string }) => {
-    if (value) {
-      setInvalid(false);
-    } else {
-      setInvalid(true);
-    }
     setGroupForm({ ...groupForm, name: value });
   };
 
@@ -137,12 +132,17 @@ export const CreateGroupContainer: React.FC<CreateGroupContainerProps> = (props)
         handleFileChange={handleFileChange}
       />
       <FormGroup>
-        <FormLabel invalid={isInvalid} isBlack>
-          {t('dashboard.modals.addNewGroup.groupName')}
-        </FormLabel>
+        <div className={b('labelContainer')}>
+          <FormLabel className={b('lableTitle').toString()} isBlack>
+            {t('dashboard.modals.addNewGroup.groupName')}
+          </FormLabel>
+          <p className={b('labelInfo', { red: groupForm.name.length >= NAME_MAX_LENGTH })}>
+            {t('dashboard.modals.max')} {NAME_MAX_LENGTH}
+          </p>
+        </div>
         <FreshInput
           fieldName="name"
-          invalid={isInvalid}
+          invalid={groupForm.name.length >= NAME_MAX_LENGTH}
           placeholder={t('dashboard.modals.addNewGroup.groupNamePlaceholder')}
           type="text"
           value={groupForm.name}

@@ -18,6 +18,8 @@ interface Props {
   setOpenModal?: (param: boolean) => void;
 }
 
+const NAME_MAX_LENGTH = 20;
+
 type InputEvent = { value: string; fieldName: string };
 
 const initFormState: FormState = {
@@ -39,7 +41,7 @@ export const CreateAppContainer: React.FC<Props> = (props) => {
   const { t } = useTranslation();
 
   useEffect(() => {
-    if (String(formState.name).trim().length !== 0) {
+    if (String(formState.name).trim().length !== 0 && formState.name.length <= NAME_MAX_LENGTH) {
       setButtonDisabled(false);
     } else {
       setButtonDisabled(true);
@@ -81,9 +83,17 @@ export const CreateAppContainer: React.FC<Props> = (props) => {
       <FreshModalTitle>{title ?? t('dashboard.modals.addNewApp.title')}</FreshModalTitle>
       <div className={b()}>
         <FormGroup>
-          <FormLabel>{t('dashboard.modals.addNewApp.appName')}</FormLabel>
+          <div className={b('labelContainer')}>
+            <FormLabel className={b('lableTitle').toString()}>
+              {t('dashboard.modals.addNewApp.appName')}
+            </FormLabel>
+            <p className={b('labelInfo', { red: formState.name.length >= NAME_MAX_LENGTH })}>
+              {t('dashboard.modals.max')} {NAME_MAX_LENGTH}
+            </p>
+          </div>
           <FreshInput
             fieldName="name"
+            invalid={formState.name.length >= NAME_MAX_LENGTH}
             placeholder={t('dashboard.modals.addNewApp.appNamePlaceholder')}
             type="text"
             value={formState.name}

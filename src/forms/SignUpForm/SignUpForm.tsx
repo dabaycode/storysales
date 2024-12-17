@@ -2,6 +2,8 @@ import React from 'react';
 import { Field, reduxForm } from 'redux-form';
 import block from 'bem-cn';
 import { useTranslation } from 'react-i18next';
+import { informSlice, MessageTypes } from '@features';
+import { useAppDispatch } from '@store';
 import { validators, renderLightField } from '@utils';
 import { FormGroup, IconGoogle, IconMicrosoft } from '@components';
 import { FreshButton, FreshCheckbox } from '@components/_fresh';
@@ -21,52 +23,6 @@ const signUpValidate = (values: any) => {
 
 const b = block('SignUpForm');
 
-const gLogin = () => {
-  fetch(`${process.env.REACT_APP_API_URL}/auth/google_login`, {
-    method: 'GET',
-    credentials: 'same-origin'
-  })
-    .then((response) => {
-      if (response.ok) {
-        return response.json();
-      }
-      throw new Error('Network response was not ok.');
-    })
-    .then((data) => {
-      if (data.data && !data.error) {
-        window.open(data.data, '_self');
-      } else {
-        console.log(data.error);
-      }
-    })
-    .catch((error) => {
-      console.log(error);
-    });
-};
-
-const microsoftLogin = () => {
-  fetch(`${process.env.REACT_APP_API_URL}/auth/microsoft_login`, {
-    method: 'GET',
-    credentials: 'same-origin'
-  })
-    .then((response) => {
-      if (response.ok) {
-        return response.json();
-      }
-      throw new Error('Network response was not ok.');
-    })
-    .then((data) => {
-      if (data.data && !data.error) {
-        window.open(data.data, '_self');
-      } else {
-        console.log(data.error);
-      }
-    })
-    .catch((error) => {
-      console.log(error);
-    });
-};
-
 export const SignUpForm = reduxForm({
   form: 'signUp',
   validate: signUpValidate
@@ -74,6 +30,73 @@ export const SignUpForm = reduxForm({
   const { handleSubmit, submitting, invalid, pristine } = props;
 
   const { t } = useTranslation();
+  const dispatch = useAppDispatch();
+
+  const gLogin = () => {
+    fetch(`${process.env.REACT_APP_API_URL}/auth/google_login`, {
+      method: 'GET',
+      credentials: 'same-origin'
+    })
+      .then((response) => {
+        if (response.ok) {
+          return response.json();
+        }
+        throw new Error('Network response was not ok.');
+      })
+      .then((data) => {
+        if (data.data && !data.error) {
+          window.open(data.data, '_self');
+        } else {
+          dispatch(
+            informSlice.actions.addMessage({
+              type: MessageTypes.ERROR,
+              text: JSON.stringify(data.error)
+            })
+          );
+        }
+      })
+      .catch((error) => {
+        dispatch(
+          informSlice.actions.addMessage({
+            type: MessageTypes.ERROR,
+            text: JSON.stringify(error)
+          })
+        );
+      });
+  };
+
+  const microsoftLogin = () => {
+    fetch(`${process.env.REACT_APP_API_URL}/auth/microsoft_login`, {
+      method: 'GET',
+      credentials: 'same-origin'
+    })
+      .then((response) => {
+        if (response.ok) {
+          return response.json();
+        }
+        throw new Error('Network response was not ok.');
+      })
+      .then((data) => {
+        if (data.data && !data.error) {
+          window.open(data.data, '_self');
+        } else {
+          dispatch(
+            informSlice.actions.addMessage({
+              type: MessageTypes.ERROR,
+              text: JSON.stringify(data.error)
+            })
+          );
+        }
+      })
+      .catch((error) => {
+        dispatch(
+          informSlice.actions.addMessage({
+            type: MessageTypes.ERROR,
+            text: JSON.stringify(error)
+          })
+        );
+      });
+  };
 
   return (
     <form className={b()} onSubmit={handleSubmit}>
@@ -141,21 +164,21 @@ export const SignUpForm = reduxForm({
               value={input.value}
               onChange={input.onChange}
             />
-            {error &&
-              ((
-                <span
-                  style={{
-                    fontSize: '12px',
-                    lineHeight: '18px',
-                    color: '#EE2E2E',
-                    display: 'block',
-                    marginTop: '12px'
-                  }}
-                >
-                  {t('auth.privacyPolicyAgreement')}
-                </span>
-              ) ||
-                (warning && <span>{warning}</span>))}
+            {error ? (
+              <span
+                style={{
+                  fontSize: '12px',
+                  lineHeight: '18px',
+                  color: '#EE2E2E',
+                  display: 'block',
+                  marginTop: '12px'
+                }}
+              >
+                {t('auth.privacyPolicyAgreement')}
+              </span>
+            ) : (
+              warning && <span>{warning}</span>
+            )}
           </FormGroup>
         )}
         name="privacyPolicy"

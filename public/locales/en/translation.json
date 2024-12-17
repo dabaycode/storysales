@@ -4,7 +4,8 @@
         "invalidEmailOrPassword": "Invalid email or password",
         "fileSize": "File size must not exceed",
         "videoDuration": "Video duration must not exceed",
-        "userExists": "User with this email already exists"
+        "userExists": "User with this email already exists",
+        "invalidEmail": "Invalid email"
     },
     "form": {
         "required": "Required field",
@@ -84,6 +85,7 @@
         "welcomeBack": "Welcome back",
         "chekEmailText": "Check your email and enter the code",
         "resentConfirmation": "Resent confirmation",
+        "resendConfirmationBtn": "Resend confirmation",
         "signInWithGoogle": "Sign In with Google",
         "signInWithMicrosoft": "Sign In with Microsoft",
         "signUpWithGoogle": "Sign Up with Google",
@@ -174,6 +176,7 @@
             }
         },
         "modals": {
+            "max": "Max",
             "schedule": {
                 "title": "Setting publication dates",
                 "startDate": "Start date",
@@ -289,7 +292,7 @@
             },
             "downgrade": {
                 "title": "🥲 Setup your downgrade",
-                "desc1": "Choose one active project.",
+                "desc1": "Choose one active app.",
                 "desc2": "The rest of projects and stories in them will be converted to draft.",
                 "desc3": "You won't be able to edit stories and onboardings.",
                 "stories": "stories",
@@ -362,7 +365,7 @@
             "month": "Month",
             "discount": "Discount",
             "subscriptions": "Subscriptions",
-            "project": "Project",
+            "project": "App",
             "change": "Change",
             "billedMonthly": "Billed monthly",
             "billedAnnually": "Billed annually",
@@ -545,9 +548,9 @@
         "business": "Business",
         "businessDesc": "The tariff includes all available functions. Ideal for large developers",
         "priceForAnnual": "price for annual payment",
-        "oneProject": "One project",
+        "oneProject": "One app",
         "unlimitedProjects": "Unlimited projects",
-        "forOneProject": "for one project",
+        "forOneProject": "for one app",
         "startFreeTrial": "Start free trial",
         "trialPeriod": "14 day free trial included",
         "keyFeatures": "Key features",
@@ -728,14 +731,17 @@
             "warn": "Warning",
             "progressUploading": "File uploading",
             "needAction": "Need action",
-            "dontHaveAccess": "Don’t have access"
+            "dontHaveAccess": "Don’t have access",
+            "confirmEmail": "Confirm your email"
         },
         "files": {
             "uploaded": "The file has been uploaded.",
             "uploadeError": "An error has occurred. The file has not been uploaded."
         },
         "user": {
-            "updated":"Account info has been updated."
+            "updated": "Account info has been updated.",
+            "confirmEmail": "Sorry, you do not have access rights. Please, confirm your email.",
+            "passwordUpdated": "Password has been updated."
         },
         "apps": {
             "updated": "The app has been updated.",
@@ -804,8 +810,8 @@
         "maxEnergy": "Max energy",
         "goodChoise": "Good choise",
         "stories": "stories",
-        "projects": "projects",
-        "project": "project",
+        "projects": "apps",
+        "project": "app",
         "seats": "seats"
     }
 }

@@ -41,17 +41,7 @@ export const FormLabel = ({
   const hasIcon = !!iconName;
   const hasIconClassName = !!iconClassName;
 
-  const labelClasses = cn(
-    b().toString(),
-    // 'form-label mb-0_5 d-flex align-items-center flex-nowrap',
-    // {
-    //   'text-white': valid && color === colors.WHITE,
-    //   'text-black': valid && color === colors.BLACK,
-    // { 'text-opacity-50': !active && !isBlack },
-    //   'text-pink': invalid
-    // },
-    className
-  );
+  const labelClasses = cn(b().toString(), className);
 
   const iconClasses = cn(
     'form-label-icon w-1_125 h-1_125 mr-0_5',

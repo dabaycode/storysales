@@ -637,13 +637,13 @@ export const StoryDesignTools: React.FC = () => {
           )}
         </SettingsBox.Field>
 
-        {type !== GroupsType.TEMPLATE && (
+        {/* {type !== GroupsType.TEMPLATE && (
           <SettingsBox.Field>
             <SettingsButton icon={<Icon name="calendar-fresh" />} onClick={handleScheduleClick}>
               {t('dashboard.stories.schedule')}
             </SettingsButton>
           </SettingsBox.Field>
-        )}
+        )} */}
 
         {isOnDefaultLocale && (
           <SettingsBox.Field>

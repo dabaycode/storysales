@@ -14,11 +14,8 @@
     grid-template-columns: 1fr;
     grid-template-areas: "header"
       "content";
-    padding-left: 24px;
-
-    @media (max-width: map-get($grid-breakpoints, lg)) {
-      grid-template-rows: auto;
-    }
+    padding-left: 0;
+    grid-template-rows: auto;
   }
 
   &_noNav {

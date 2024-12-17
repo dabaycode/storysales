@@ -64,7 +64,6 @@ export const StoriesTemplateCard: React.FC<StoriesTemplateCardProps> = ({
 
   const currentApp = useSelector((state: RootState) => state.appManager.current);
   const currentAppId = currentApp?.id;
-
   const history = useHistory();
 
   const onClick = useCallback(() => {
@@ -125,27 +124,56 @@ export const StoriesTemplateCard: React.FC<StoriesTemplateCardProps> = ({
 
   return (
     <div className={b({ choosen: isChoosen })}>
-      <div className={b('preview')}>
-        {storiesToRender?.map((story) => (
-          <div className={b('previewItem')} key={`story-preveiw-card-${story.id}`}>
-            {chosenStoryIds?.includes(story.id) && (
-              <FreshCheckbox
-                className={b('previewCheckbox').toString()}
-                name={`choose-checkbox-${story.id}`}
-                type="round"
-                value
-              />
-            )}
+      <CustomGroupControl
+        group={{
+          id: template?.id,
+          imageUrl: `${process.env.REACT_APP_SITE_URL}/images/group-default.jpg`,
+          title: template.title,
+          type:
+            template.category === Templates.Category.STORIES
+              ? GroupType.GROUP
+              : GroupType.ONBOARDING,
+          settings: {},
+          stories: [...activeStories]
+            .sort((storyA, storyB) => storyA.position - storyB.position)
+            .map((item) => ({
+              ...item,
+              storyData: item.widgets,
+              positionIndex: item.position
+            }))
+        }}
+        handleCloseModal={() => setIsPreviewOpen(false)}
+        handleNextGroup={() => undefined}
+        handlePrevGroup={() => undefined}
+        isCacheDisabled
+        isFirstGroup
+        isForceCloseAvailable
+        isLastGroup
+        isShowing={isPreviewOpen}
+        startStoryId={undefined}
+      >
+        <div className={b('preview')} onClick={() => setIsPreviewOpen(true)}>
+          {storiesToRender?.map((story) => (
+            <div className={b('previewItem')} key={`story-preveiw-card-${story.id}`}>
+              {chosenStoryIds?.includes(story.id) && (
+                <FreshCheckbox
+                  className={b('previewCheckbox').toString()}
+                  name={`choose-checkbox-${story.id}`}
+                  type="round"
+                  value
+                />
+              )}
 
-            <StoryPreview
-              isOnboarding={template.category === Templates.Category.ONBOARDING}
-              scaleIndex={scaleIndex}
-              story={story}
-              templateVariant
-            />
-          </div>
-        ))}
-      </div>
+              <StoryPreview
+                isOnboarding={template.category === Templates.Category.ONBOARDING}
+                scaleIndex={scaleIndex}
+                story={story}
+                templateVariant
+              />
+            </div>
+          ))}
+        </div>
+      </CustomGroupControl>
 
       <a className={b('title')} onClick={onClick}>
         {template.title}

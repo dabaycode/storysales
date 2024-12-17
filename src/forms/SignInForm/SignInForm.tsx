@@ -2,6 +2,8 @@ import React from 'react';
 import { Field, reduxForm } from 'redux-form';
 import block from 'bem-cn';
 import { useTranslation } from 'react-i18next';
+import { useAppDispatch } from '@store';
+import { informSlice, MessageTypes } from '@features';
 import { validators, renderLightField } from '@utils';
 import { IconGoogle, IconMicrosoft } from '@components';
 import { FreshButton } from '@components/_fresh';
@@ -14,6 +16,7 @@ export const SignInForm = reduxForm({
 })((props) => {
   const { handleSubmit, submitting, invalid, pristine } = props;
   const { t } = useTranslation();
+  const dispatch = useAppDispatch();
 
   const gLogin = () => {
     fetch(`${process.env.REACT_APP_API_URL}/auth/google_login`, {
@@ -30,11 +33,21 @@ export const SignInForm = reduxForm({
         if (data.data && !data.error) {
           window.open(data.data, '_self');
         } else {
-          console.log(data.error);
+          dispatch(
+            informSlice.actions.addMessage({
+              type: MessageTypes.ERROR,
+              text: JSON.stringify(data.error)
+            })
+          );
         }
       })
       .catch((error) => {
-        console.log(error);
+        dispatch(
+          informSlice.actions.addMessage({
+            type: MessageTypes.ERROR,
+            text: JSON.stringify(error)
+          })
+        );
       });
   };
 
@@ -53,11 +66,21 @@ export const SignInForm = reduxForm({
         if (data.data && !data.error) {
           window.open(data.data, '_self');
         } else {
-          console.log(data.error);
+          dispatch(
+            informSlice.actions.addMessage({
+              type: MessageTypes.ERROR,
+              text: JSON.stringify(data.error)
+            })
+          );
         }
       })
       .catch((error) => {
-        console.log(error);
+        dispatch(
+          informSlice.actions.addMessage({
+            type: MessageTypes.ERROR,
+            text: JSON.stringify(error)
+          })
+        );
       });
   };
 

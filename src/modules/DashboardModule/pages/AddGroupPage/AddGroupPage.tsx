@@ -2,10 +2,10 @@ import React, { useEffect, useState } from 'react';
 import { CreateGroupContainer, CreateOnboardingContainer, CropProps } from '@features';
 import block from 'bem-cn';
 import { useTranslation } from 'react-i18next';
-import './AddGroupPage.scss';
 import { GroupType } from '@storysdk/react';
 import { IconStartOnboarding, IconStartStories } from '@components';
 import { FreshModalTitle } from '@components/_fresh';
+import './AddGroupPage.scss';
 
 const b = block('AddGroupPage');
 
