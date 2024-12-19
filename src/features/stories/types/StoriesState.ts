@@ -22,6 +22,7 @@ export type ChangedObjectsType = {
   storyId: string;
   widgetId?: string;
   saveStatus: SaveStatus;
+  readyToSave?: boolean;
   syncToLocales?: boolean;
 };
 export interface StoriesState {

@@ -718,20 +718,19 @@ export const templateStoriesSlice = createSlice({
           }
         }
 
-        if (!action.payload.preventSave) {
-          state.editor.changedObjects = [
-            ...state.editor.changedObjects,
-            {
-              id: nanoid(),
-              storyId: selectedStoryId,
-              layersGroupId: selectedLayersGroupId,
-              widgetId: WidgetsToImage.includes(action.payload.widget.content.type)
-                ? action.payload.widget.id
-                : undefined,
-              saveStatus: SaveStatus.NOT_SAVED
-            }
-          ];
-        }
+        state.editor.changedObjects = [
+          ...state.editor.changedObjects,
+          {
+            id: nanoid(),
+            storyId: selectedStoryId,
+            layersGroupId: selectedLayersGroupId,
+            widgetId: WidgetsToImage.includes(action.payload.widget.content.type)
+              ? action.payload.widget.id
+              : undefined,
+            saveStatus: SaveStatus.NOT_SAVED,
+            readyToSave: action.payload.preventSave ? !action.payload.preventSave : undefined
+          }
+        ];
       }
     },
     addStoryWidgets(state, action: PayloadAction<WidgetObjectType[]>) {

@@ -35,14 +35,20 @@ export const useSaveChanges = ({
               widgetId: string | null;
               layersGroupId: string;
               syncToLocales?: boolean;
+              readyToSave?: boolean;
             };
           },
           item
         ) => {
+          const isReadyToSave =
+            item.readyToSave === true ||
+            changedObjectsDebounced.find((obj) => obj.storyId === item.storyId)?.readyToSave;
+
           acc[item.storyId] = {
             widgetId: item.widgetId ?? null,
             layersGroupId: item.layersGroupId,
-            syncToLocales: item.syncToLocales
+            syncToLocales: item.syncToLocales,
+            readyToSave: isReadyToSave
           };
 
           return acc;
@@ -67,7 +73,10 @@ export const useSaveChanges = ({
     dispatch(currentStoriesSlice.actions.setSavingStatus('saving'));
 
     for (const storyId in notSavedStoryObjects) {
-      if (Object.prototype.hasOwnProperty.call(notSavedStoryObjects, storyId)) {
+      if (
+        Object.prototype.hasOwnProperty.call(notSavedStoryObjects, storyId) &&
+        notSavedStoryObjects[storyId].readyToSave !== false
+      ) {
         const story = stories?.[notSavedStoryObjects[storyId].layersGroupId]?.layers?.[storyId];
 
         dispatch(
