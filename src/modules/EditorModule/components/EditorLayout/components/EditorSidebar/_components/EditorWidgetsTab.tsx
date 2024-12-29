@@ -1,6 +1,6 @@
 import React from 'react';
 import { RootState } from '@store';
-import { getScalableValue, createObjectWithPosition, useGetAccessByFeature } from '@features';
+import { getScalableValue, createObjectWithPosition } from '@features';
 import { useTranslation } from 'react-i18next';
 import { useSelector } from 'react-redux';
 import { nanoid } from 'nanoid';
@@ -18,7 +18,6 @@ import {
   WidgetsTypes
 } from '@storysdk/react';
 import { useStoryEditorDispatch } from '@modules';
-import { AppFeatures } from '@features/user/consts';
 import { useGetCurrentApp } from '@features/stories/hooks';
 import { WIDGET_PARAMS } from './consts';
 import { WidgetItem, WidgetList } from './WidgetList/WidgetList';
@@ -33,9 +32,7 @@ export const EditorWidgetsTab: React.FC = () => {
 
   const currentApp = useGetCurrentApp();
 
-  const isWidgetsAvailable = useGetAccessByFeature({
-    feature: AppFeatures.INTERACTIVE_WIDGETS
-  });
+  const isWidgetsAvailable = true;
 
   const isAppOwner = currentApp && currentApp.ownerId === user.id;
 

@@ -25,8 +25,7 @@ import {
   onUploadProgress,
   SizePresetKeys,
   Story,
-  Templates,
-  useGetAccessByFeature
+  Templates
 } from '@features';
 import {
   BackgroundSelector,
@@ -157,9 +156,7 @@ export const StoryEditor: React.FC<StoryEditorProps> = ({
 
   const templates = useSelector((store: RootState) => store.templates);
 
-  const isInteractiveWidgetsAvailable = useGetAccessByFeature({
-    feature: AppFeatures.INTERACTIVE_WIDGETS
-  });
+  const isInteractiveWidgetsAvailable = true;
 
   const subscription = useGetUserSubscription();
   const storyEditorState = useStoryEditor();

@@ -25,7 +25,7 @@ import {
 import { AppFeatures } from '@features/user/consts';
 import { nanoid } from 'nanoid';
 import { MOCK_STORY_STYLE, STORY_HEIGHT, STORY_WIDTH } from '@features/consts';
-import { useGetAccessByFeature, useGetActionByAccess } from '@features/user';
+import { useGetActionByAccess } from '@features/user';
 import { getInteractiveWidgetIds } from '@features/stories/utils';
 import { AppPlan } from '@features/user/types';
 import { MessageTypes, informSlice } from '@features/inform';
@@ -127,9 +127,7 @@ export const DashboardStories: React.FC<PropsType> = ({ isLoading, type }) => {
   const subscription = useGetUserSubscription();
   const isMobile = useIsMobile();
 
-  const isInteractiveWidgetsAvailable = useGetAccessByFeature({
-    feature: AppFeatures.INTERACTIVE_WIDGETS
-  });
+  const isInteractiveWidgetsAvailable = true;
 
   let lastLayersGroupPosition = 0;
 

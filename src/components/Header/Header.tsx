@@ -94,7 +94,7 @@ export const Header: React.FC<HeaderProps> = (props) => {
     ) {
       return (
         <div className={b('subscriptionContainer')}>
-          <HeaderSubscription />
+          {/* <HeaderSubscription /> */}
 
           {userSubcription.plan !== AppPlan.STARTUP && (
             <FreshButton

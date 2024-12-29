@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { useAppDispatch } from '@store';
 import { useCallback } from 'react';
 import { useGetUserSubscription } from '@hooks';
-import { AccesibleFeaturesByPlan, AppFeatures, AppLimits, LimitsByPlan } from '../consts';
+import { AppFeatures } from '../consts';
 import { AppPlan } from '../types';
 
 export const useGetActionByAccess = () => {
@@ -25,45 +25,7 @@ export const useGetActionByAccess = () => {
     (feature: AppFeatures, action: (params?: any) => void) => {
       let isAccessible = false;
 
-      if (
-        userSubcription.isConfirmed &&
-        userSubcription.isSubscribed &&
-        AccesibleFeaturesByPlan[plan as AppPlan][feature] &&
-        (feature === AppFeatures.CREATE_STORIES ||
-          feature === AppFeatures.CREATE_ONBOARDING ||
-          feature === AppFeatures.PUBLISH_STORIES) &&
-        (LimitsByPlan[plan as AppPlan][AppLimits.STORIES_COUNT] === 0 ||
-          LimitsByPlan[plan as AppPlan][AppLimits.STORIES_COUNT] > userSubcription.storiesCount)
-      ) {
-        isAccessible = true;
-      } else if (
-        userSubcription.isSubscribed &&
-        AccesibleFeaturesByPlan[plan as AppPlan][feature] &&
-        feature === AppFeatures.PUBLISH_STORIES &&
-        (LimitsByPlan[plan as AppPlan][AppLimits.STORIES_COUNT] === 0 ||
-          LimitsByPlan[plan as AppPlan][AppLimits.STORIES_COUNT] >
-          userSubcription.publishedStoriesCount)
-      ) {
-        isAccessible = true;
-      } else if (
-        userSubcription.isConfirmed &&
-        userSubcription.isSubscribed &&
-        AccesibleFeaturesByPlan[plan as AppPlan][feature] &&
-        feature === AppFeatures.COLLABORATORS &&
-        (LimitsByPlan[plan as AppPlan][AppLimits.COLLABORATORS_COUNT] === 0 ||
-          LimitsByPlan[plan as AppPlan][AppLimits.COLLABORATORS_COUNT] >
-          userSubcription.collaboratorsCount)
-      ) {
-        isAccessible = true;
-      } else if (
-        userSubcription.isConfirmed &&
-        userSubcription.isSubscribed &&
-        feature !== AppFeatures.CREATE_STORIES &&
-        feature !== AppFeatures.PUBLISH_STORIES &&
-        feature !== AppFeatures.CREATE_ONBOARDING &&
-        feature !== AppFeatures.COLLABORATORS &&
-        AccesibleFeaturesByPlan[plan as AppPlan][feature]
-      ) {
+      if (userSubcription.isConfirmed && userSubcription.isSubscribed) {
         isAccessible = true;
       }
 
