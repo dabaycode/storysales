@@ -482,6 +482,17 @@
             "quiz": "Quiz",
             "emptyText": "Add interactive widgets in your story",
             "resultLayers": "Result Layers",
+            "storyGroups": "Story groups",
+            "activeUsers": "Active users",
+            "countries": "Countries",
+            "devices": "Devices",
+            "desktop": "Desktop",
+            "mobile": "Mobile",
+            "tablet": "Tablet",
+            "ios": "iOS",
+            "android": "Android",
+            "web": "Web",
+            "os": "OS",
             "stories": {
                 "story": "Story",
                 "views": "Views",
@@ -812,6 +823,7 @@
         "stories": "stories",
         "projects": "apps",
         "project": "app",
-        "seats": "seats"
+        "seats": "seats",
+        "usage": "Usage"
     }
 }

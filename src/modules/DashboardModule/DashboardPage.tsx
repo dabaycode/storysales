@@ -63,7 +63,7 @@ export const DashboardModule: React.FC = () => (
     </Route>
     <Route exact path="/dashboard/:appId/analytics/:groupId/:tab">
       <DashboardLayout>
-        <AppAnalyticsStoriesRoute />
+        <AppAnalyticsRoute />
       </DashboardLayout>
     </Route>
     <Route exact path="/dashboard/:appId/settings/:tab?">

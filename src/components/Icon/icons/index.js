@@ -142,6 +142,12 @@ import IconWarning from './icon-warning';
 import IconCloseCircle from './icon-close-circle';
 import IconMicrosoft from './icon-microsoft';
 import IconIntegrations from './icon-dashboard-integrations';
+import IconStatMobile from './icon-stat-mobile';
+import IconStatTablet from './icon-stat-tablet';
+import IconStatDesktop from './icon-stat-desktop';
+import IconStatIos from './icon-stat-ios';
+import IconStatWeb from './icon-stat-web';
+import IconStatAndroid from './icon-stat-android';
 
 export {
   IconElementAlignBottom,
@@ -287,5 +293,11 @@ export {
   IconWarning,
   IconCloseCircle,
   IconMicrosoft,
-  IconIntegrations
+  IconIntegrations,
+  IconStatMobile,
+  IconStatTablet,
+  IconStatDesktop,
+  IconStatIos,
+  IconStatWeb,
+  IconStatAndroid
 };

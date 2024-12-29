@@ -1,0 +1,65 @@
+@import 'src/variables.scss';
+
+.PieChart {
+  width: 100%;
+  display: flex;
+  gap: 40px;
+  flex-direction: space-between;
+  align-items: center;
+
+  &__legend {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+
+    @media (max-width: map-get($grid-breakpoints, lg)) {
+      gap: 10px;
+    }
+  }
+
+  &__legendItem {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+  }
+
+  &__legendItemContainer {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  &__legendColor {
+    width: 18px;
+    height: 18px;
+    border-radius: 4px;
+
+    @media (max-width: map-get($grid-breakpoints, lg)) {
+      width: 14px;
+      height: 14px;
+    }
+  }
+
+  &__legendLabel {
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 20px;
+
+    @media (max-width: map-get($grid-breakpoints, lg)) {
+      font-size: 12px;
+      line-height: 14px;
+    }
+  }
+
+  &__legendValue {
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 20px;
+
+    @media (max-width: map-get($grid-breakpoints, lg)) {
+      font-size: 12px;
+      line-height: 14px;
+    }
+  }
+}

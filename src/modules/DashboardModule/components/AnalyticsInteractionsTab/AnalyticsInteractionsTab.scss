@@ -4,6 +4,9 @@
   &__controls {
     display: flex;
     overflow-x: auto;
+    margin-bottom: 40px;
+    gap: 12px;
+    @include use-light-scroll;
   }
 
   &__controlItem {
@@ -23,9 +26,9 @@
     transition: .2s border ease-in;
     text-decoration: none;
 
-    &_marginRight {
-      margin-right: 12px;
-    }
+    // &_marginRight {
+    //   margin-right: 12px;
+    // }
 
 
     &:focus {
@@ -35,6 +38,10 @@
     &:hover {
       color: map-get($fresh-theme-colors, 'black');
       text-decoration: none;
+      background: map-get($fresh-theme-colors, 'pink');
+      cursor: pointer;
+      border: 1px solid transparent;
+      color: #fff;
     }
 
     &_background {
@@ -96,7 +103,6 @@
     transform: translateX(-50%);
     overflow: hidden;
     padding: 16px;
-
   }
 
   &__storyStatGeneral {
@@ -141,13 +147,12 @@
   }
 
   &__storyStatButtonContainer {
-
     display: flex;
     justify-content: center;
     align-items: center;
     background-color: transparent;
-
-    display: none;
+    opacity: 0;
+    height: 0;
     margin-top: 16px;
   }
 
@@ -169,11 +174,11 @@
       background: map-get($fresh-theme-colors, 'pink');
       color: #fff;
 
-      .InteractionsTab__storyStatButtonText {
+      .AnalyticsInteractionsTab__storyStatButtonText {
         color: #fff;
       }
 
-      .InteractionsTab__storyStatButtonIcon {
+      .AnalyticsInteractionsTab__storyStatButtonIcon {
         stroke: #fff;
       }
 
@@ -184,7 +189,6 @@
     width: 20px;
     height: 20px;
     margin-right: 12px;
-
     transition: .225s all ease-in-out;
   }
 
@@ -199,9 +203,9 @@
 
   &__storyItem {
     &:hover {
-      .InteractionsTab__storyStatButtonContainer {
-        display: block;
-
+      .AnalyticsInteractionsTab__storyStatButtonContainer {
+        opacity: 1;
+        height: auto;
       }
     }
   }
@@ -215,7 +219,6 @@
     align-items: center;
     justify-content: center;
     padding: 20px;
-
     overflow: hidden;
     border: 1px dashed #D2CDD1;
   }

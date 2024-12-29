@@ -12,3 +12,8 @@ export * from './StartUseLayout';
 export * from './StartStepsHeader';
 export * from './OrderSummaryTab';
 export * from './AppIntegrationsTab';
+export * from './AnalyticsIndicator';
+export * from './AnalyticsPercentageTable';
+export * from './AnalyticsDevicesStat';
+export * from './AnalyticsOsStat';
+export * from './AnalyticsCountriesStat';

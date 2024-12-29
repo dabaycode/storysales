@@ -35,3 +35,5 @@ export * from './Tooltip';
 export * from './CodeSample';
 export * from './HeaderSubscription';
 export * from './SearchSelect';
+export * from './LineChart';
+export * from './PieChart';

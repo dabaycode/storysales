@@ -4,11 +4,6 @@
   &__header {
     display: flex;
     align-items: center;
-    margin-bottom: 40px;
-
-    @media (max-width: map-get($grid-breakpoints, lg)) {
-      margin-bottom: 20px;
-    }
   }
 
   &__headerContainer {

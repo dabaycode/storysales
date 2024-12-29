@@ -2,9 +2,11 @@ import React from 'react';
 import block from 'bem-cn';
 import { useParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
+import { OrderSummaryTab } from '@modules/DashboardModule/components';
 import { Tabs, TabType } from '@components';
 import { AccountSettingsTab } from './components/AccountSettingsTab/AccountSettingsTab';
 import './AccountSettingsRoute.scss';
+import { UsageTab } from './components/UsageTab/UsageTab';
 
 const b = block('AccountSettingsRoute');
 
@@ -18,6 +20,16 @@ export const AccountSettingsRoute: React.FC = () => {
       id: 'settings',
       title: t('user.accountSettings'),
       component: AccountSettingsTab
+    },
+    {
+      id: 'billing',
+      title: t('user.billing'),
+      component: OrderSummaryTab
+    },
+    {
+      id: 'usage',
+      title: t('user.usage'),
+      component: UsageTab
     }
     // {
     //   id: 'plans',

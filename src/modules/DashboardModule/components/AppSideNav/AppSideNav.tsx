@@ -237,7 +237,7 @@ export const AppSideNav: React.FC<AppSideNavProps> = (props) => {
                   </Link>
                 </>
               )}
-              {isAppBillingAvailable && (
+              {/* {isAppBillingAvailable && (
                 <Link
                   className={b('link', {
                     current: tab === 'billing'
@@ -248,7 +248,7 @@ export const AppSideNav: React.FC<AppSideNavProps> = (props) => {
                   <IconDashboardCard className={b('icon', { filled: true }).toString()} />
                   {t('dashboard.sideMenu.billing')}
                 </Link>
-              )}
+              )} */}
             </div>
           )}
         </div>

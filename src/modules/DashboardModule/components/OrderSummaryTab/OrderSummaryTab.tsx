@@ -12,8 +12,8 @@ import {
 import Skeleton from 'react-loading-skeleton';
 import { AppPlan } from '@features/user/types';
 import { AppOrderCard } from './components';
-import './OrderSummaryTab.scss';
 import { SubscriptionCancelledCard } from './components/SubscriptionCancelledCard';
+import './OrderSummaryTab.scss';
 
 const b = block('OrderSummaryTab');
 

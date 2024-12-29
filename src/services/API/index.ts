@@ -1,4 +1,3 @@
-import { domain } from 'process';
 import axios from 'axios';
 import { nanoid } from 'nanoid';
 import {
@@ -29,6 +28,31 @@ export const API = {
         data: {
           full_name: name
         }
+      });
+    }
+  },
+  analytics: {
+    getUsers(params: {
+      appId?: string;
+      dateFrom: string;
+      dateTo: string;
+      interval: 'day' | 'week' | 'month';
+    }) {
+      return axios({
+        method: 'get',
+        url: `/analytics/users?start_date=${params.dateFrom}&end_date=${params.dateTo}&interval=${params.interval
+          }${params.appId ? `&app_id=${params.appId}` : ''}`
+      });
+    },
+    getReport(params: {
+      appId: string;
+      dateFrom: string;
+      dateTo: string;
+      unit: 'locale' | 'country' | 'device' | 'os';
+    }) {
+      return axios({
+        method: 'get',
+        url: `/analytics/report?app_id=${params.appId}&start_date=${params.dateFrom}&end_date=${params.dateTo}&unit=${params.unit}`
       });
     }
   },
