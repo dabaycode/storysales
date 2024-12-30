@@ -31,6 +31,11 @@
   &__indicators {
     display: flex;
     gap: 17px;
+
+    @media (max-width: map-get($grid-breakpoints, lg)) {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+    }
   }
 
   &__title {
@@ -138,12 +143,8 @@
     height: 100%;
 
     @media (max-width: map-get($grid-breakpoints, lg)) {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 16px;
-      grid-area: indicators;
+      flex-direction: column;
       width: 100%;
-      flex-wrap: wrap;
     }
   }
 }

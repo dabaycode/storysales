@@ -6,6 +6,10 @@
   border: 1px solid map-get($fresh-theme-colors, 'grey-light');
   width: 170px;
 
+  @media (max-width: map-get($grid-breakpoints, lg)) {
+    width: 100%;
+  }
+
   &__title {
     font-size: 14px;
     line-height: 20px;

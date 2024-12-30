@@ -347,6 +347,10 @@
             "GADescription": "Copy your Google Analytics tracking ID from your Google Analytics account and paste it here.",
             "seeDocs": "See docs"
         },
+        "usage": {
+            "title": "Usage",
+            "monthlyActiveUsers": "Monthly active users"
+        },
         "billing": {
             "active": "Active",
             "trial": "Trial",
