@@ -46,4 +46,31 @@
       font-size: 8px;
     }
   }
+
+  &__mau {
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 20px;
+    margin: 0;
+    font-feature-settings: 'liga' off, 'clig' off;
+  }
+
+  &__progress {
+    width: 100%;
+    border-radius: 4px;
+    height: 4px;
+    background: map-get($fresh-theme-colors, 'grey-light');
+  }
+
+  &__progressBar {
+    height: 100%;
+    border-radius: 4px;
+    background: map-get($fresh-theme-colors, 'pink');
+  }
+
+  &__container {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
 }
