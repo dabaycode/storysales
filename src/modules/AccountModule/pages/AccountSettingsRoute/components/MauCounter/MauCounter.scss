@@ -14,6 +14,11 @@
     font-weight: 600;
     line-height: 40px;
     margin-bottom: 5px;
+
+    @media (max-width: map-get($grid-breakpoints, lg)) {
+      font-size: 24px;
+      line-height: 32px;
+    }
   }
 
   &__progress {
@@ -22,6 +27,11 @@
     height: 8px;
     background: map-get($fresh-theme-colors, 'grey-light');
     margin-bottom: 12px;
+
+    @media (max-width: map-get($grid-breakpoints, lg)) {
+      height: 6px;
+      margin-bottom: 8px;
+    }
   }
 
   &__progressBar {
@@ -34,5 +44,10 @@
     font-size: 14px;
     font-weight: 400;
     line-height: 120%;
+    margin: 0;
+
+    @media (max-width: map-get($grid-breakpoints, lg)) {
+      font-size: 12px;
+    }
   }
 }
