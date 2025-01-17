@@ -87,8 +87,6 @@
     width: 100%;
     display: flex;
     flex-wrap: wrap;
-    // display: grid;
-    // grid-template-columns: repeat(2, 290px) 1fr;
     gap: 16px;
 
     @media (max-width: map-get($grid-breakpoints, lg)) {

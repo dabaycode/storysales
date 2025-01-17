@@ -3,14 +3,13 @@ import { RootState } from '@store';
 import { AppPlan, UserRole, UserSubscriptionStatus } from '@features/user/types';
 import { useGetCurrentApp } from '@features/stories/hooks';
 import { useEffect, useState } from 'react';
+import { DEFAULT_MAU_LIMIT } from '@features';
 
 interface UserSubscription {
   userId: string;
   userEmail: string;
   subscriptionId: string;
   plan: AppPlan | string;
-  trialLeft: number;
-  subscriptionLeft: number;
   isTrialing: boolean;
   isSubscribed: boolean;
   isUnpaid: boolean;
@@ -18,32 +17,39 @@ interface UserSubscription {
   isConfirmed: boolean;
   isAppOwner: boolean;
   subscriptionStatus?: UserSubscriptionStatus;
-  storiesCount: number;
-  publishedStoriesCount: number;
-  collaboratorsCount: number;
+  mauLimit: number;
+  mauUsage: number;
+  priceId: string;
+  price: number;
+  currency: string;
+  subscriptionStart: number | null;
+  subscriptionFinish: number | null;
 }
 
 export const useGetUserSubscription = () => {
   const user = useSelector((store: RootState) => store.user.user);
+  const products = useSelector((store: RootState) => store.products.products);
   const currentApp = useGetCurrentApp();
 
   const [userSubcription, setUserSubcription] = useState<UserSubscription>({
     userId: '',
     userEmail: '',
     subscriptionId: '',
-    plan: AppPlan.FREE,
-    trialLeft: 0,
-    subscriptionLeft: 0,
-    storiesCount: 0,
-    publishedStoriesCount: 0,
-    collaboratorsCount: 0,
-    isConfirmed: false,
+    plan: AppPlan.MAU,
     isTrialing: false,
+    isConfirmed: false,
     isSubscribed: false,
     isUnpaid: false,
     isLoaded: false,
     isAppOwner: false,
-    subscriptionStatus: UserSubscriptionStatus.INCOMPLETE
+    subscriptionStatus: UserSubscriptionStatus.ACTIVE,
+    mauLimit: DEFAULT_MAU_LIMIT,
+    mauUsage: 0,
+    priceId: '',
+    price: 0,
+    currency: 'usd',
+    subscriptionStart: null,
+    subscriptionFinish: null
   });
 
   useEffect(() => {
@@ -51,88 +57,51 @@ export const useGetUserSubscription = () => {
       setUserSubcription({
         userId: user.id,
         userEmail: user.email ?? '',
-        subscriptionId: currentApp?.subscriptionId || '',
+        subscriptionId: user.subscriptionId || '',
         plan: AppPlan.STARTUP,
-        trialLeft: 0,
-        subscriptionLeft: 0,
-        collaboratorsCount: currentApp?.collaboratorsCount || 0,
-        storiesCount: currentApp?.storiesCount || 0,
-        publishedStoriesCount: currentApp?.publishedStoriesCount || 0,
         isTrialing: false,
         isSubscribed: true,
         isConfirmed: true,
         isUnpaid: false,
         isLoaded: true,
         isAppOwner: currentApp?.ownerId === user.id,
-        subscriptionStatus: UserSubscriptionStatus.ACTIVE
+        subscriptionStatus: UserSubscriptionStatus.ACTIVE,
+        mauLimit: 0,
+        price: 0,
+        currency: 'usd',
+        mauUsage: user.mauUsage,
+        priceId: user.priceId,
+        subscriptionStart: user.subscriptionStart,
+        subscriptionFinish: user.subscriptionFinish
       });
-    } else if (user.id && currentApp?.plan === AppPlan.FREE) {
+    } else if (user.id && products.length) {
+      const isUnpaid =
+        user.subscriptionStatus === UserSubscriptionStatus.INCOMPLETE ||
+        user.subscriptionStatus === UserSubscriptionStatus.UNPAID ||
+        user.subscriptionStatus === UserSubscriptionStatus.INCOMPLETE_EXPIRED ||
+        user.subscriptionStatus === UserSubscriptionStatus.PAST_DUE;
+
       setUserSubcription({
         userId: user.id,
         userEmail: user.email ?? '',
+        plan: AppPlan.MAU,
         isConfirmed: user.isEmailConfirmed,
-        subscriptionId: currentApp?.subscriptionId || '',
-        plan: AppPlan.FREE,
-        trialLeft: 0,
-        subscriptionLeft: 0,
-        collaboratorsCount: currentApp?.collaboratorsCount || 0,
-        storiesCount: currentApp?.storiesCount || 0,
-        publishedStoriesCount: currentApp?.publishedStoriesCount || 0,
-        isTrialing: false,
-        isSubscribed: true,
-        isUnpaid: false,
+        subscriptionId: user?.subscriptionId || '',
+        isUnpaid,
+        mauLimit: user.mauLimit,
+        mauUsage: user.mauUsage,
+        priceId: user.priceId,
+        subscriptionStart: user.subscriptionStart,
+        price: products[0].tiers?.find((tier) => tier.upTo === user.mauLimit)?.flatAmount || 0,
+        currency: 'usd',
+        isSubscribed:
+          user.subscriptionStatus === UserSubscriptionStatus.TRIALING ||
+          user.subscriptionStatus === UserSubscriptionStatus.ACTIVE,
         isLoaded: true,
         isAppOwner: currentApp?.ownerId === user.id,
-        subscriptionStatus: UserSubscriptionStatus.ACTIVE
-      });
-    } else if (user.id && currentApp?.plan) {
-      const trialLeft = currentApp?.trialEnd ? (currentApp.trialEnd * 1000 - Date.now()) / 1000 : 0;
-      const subscriptionLeft = currentApp?.subscriptionEnd
-        ? (currentApp.subscriptionEnd * 1000 - Date.now()) / 1000
-        : 0;
-
-      let userPlan = currentApp.plan;
-
-      const isTrialExpired = trialLeft <= 0;
-      const isSubscriptionExpired = subscriptionLeft <= 0;
-
-      const isUnpaid =
-        currentApp.subscriptionStatus === UserSubscriptionStatus.INCOMPLETE ||
-        currentApp.subscriptionStatus === UserSubscriptionStatus.UNPAID ||
-        currentApp.subscriptionStatus === UserSubscriptionStatus.INCOMPLETE_EXPIRED ||
-        currentApp.subscriptionStatus === UserSubscriptionStatus.PAST_DUE;
-      if (
-        ((currentApp.subscriptionStatus === UserSubscriptionStatus.TRIALING && isTrialExpired) ||
-          (currentApp.subscriptionStatus === UserSubscriptionStatus.ACTIVE &&
-            isSubscriptionExpired) ||
-          isUnpaid) &&
-        user.role === UserRole.MEMBER
-      ) {
-        userPlan = AppPlan.FREE;
-      }
-
-      setUserSubcription({
-        userId: user.id,
-        userEmail: user.email ?? '',
-        plan: userPlan,
-        isConfirmed: user.isEmailConfirmed,
-        subscriptionId: currentApp?.subscriptionId || '',
-        storiesCount: currentApp?.storiesCount || 0,
-        publishedStoriesCount: currentApp?.publishedStoriesCount || 0,
-        collaboratorsCount: currentApp?.collaboratorsCount || 0,
-        isTrialing:
-          (currentApp.subscriptionStatus === UserSubscriptionStatus.TRIALING &&
-            currentApp.isStartTrial) ||
-          false,
-        trialLeft,
-        subscriptionLeft,
-        isUnpaid,
-        isSubscribed:
-          currentApp.subscriptionStatus === UserSubscriptionStatus.TRIALING ||
-          currentApp.subscriptionStatus === UserSubscriptionStatus.ACTIVE,
-        isLoaded: true,
-        isAppOwner: currentApp.ownerId === user.id,
-        subscriptionStatus: currentApp.subscriptionStatus
+        subscriptionStatus: user?.subscriptionStatus,
+        isTrialing: user.subscriptionStatus === UserSubscriptionStatus.TRIALING,
+        subscriptionFinish: user.subscriptionFinish
       });
     }
   }, [user, currentApp]);

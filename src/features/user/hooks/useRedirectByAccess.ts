@@ -32,7 +32,7 @@ export const useRedirectByAccess = ({
       history.goBack();
     }
 
-    if (userSubcription.isTrialing && userSubcription.trialLeft <= 0) {
+    if (userSubcription.isTrialing) {
       dispatch(
         informSlice.actions.addMessage({
           type: MessageTypes.NEED_ACTION,
@@ -41,7 +41,7 @@ export const useRedirectByAccess = ({
             !app || isAppOwner
               ? {
                 text: t('plans.upgrade'),
-                link: '/account/plans',
+                link: '/account/billing',
                 icon: 'upgrade-arrow'
               }
               : undefined
@@ -59,7 +59,7 @@ export const useRedirectByAccess = ({
             !app || isAppOwner
               ? {
                 text: t('plans.upgrade'),
-                link: '/account/plans',
+                link: '/account/billing',
                 icon: 'upgrade-arrow'
               }
               : undefined

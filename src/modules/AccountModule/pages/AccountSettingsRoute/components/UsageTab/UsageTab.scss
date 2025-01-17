@@ -30,6 +30,47 @@
   }
 
   &__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
     margin-bottom: 28px;
+  }
+
+  &__content {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+  }
+
+  &__chartContainer {
+    width: 100%;
+  }
+
+  &__chart {
+    width: 100%;
+    border-radius: 20px;
+    border: 1px solid map-get($fresh-theme-colors, 'grey-light');
+    padding: 40px;
+  }
+
+  &__chartTitle {
+    font-size: 22px;
+    font-weight: 600;
+    line-height: 32px;
+    margin-bottom: 50px;
+  }
+
+  &__pieChart {
+    border-radius: 20px;
+    border: 1px solid map-get($fresh-theme-colors, 'grey-light');
+    padding: 20px;
+    max-width: 520px;
+  }
+
+  &__pieChartTitle {
+    font-size: 22px;
+    font-weight: 600;
+    line-height: 32px;
+    margin-bottom: 24px;
   }
 }

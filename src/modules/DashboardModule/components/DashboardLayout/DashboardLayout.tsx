@@ -3,7 +3,7 @@ import block from 'bem-cn';
 import { useHistory, useLocation, useParams } from 'react-router-dom';
 import { useSelector } from 'react-redux';
 import { ConfirmEmailModal } from '@modules/AuthModule/_components';
-import { AddAppPage, DowngradeModal, PlansModal } from '@modules';
+import { AddAppPage } from '@modules';
 import {
   useFetchApps,
   useSelectApp,
@@ -13,11 +13,10 @@ import {
   groupsSlice,
   EditGroupModal,
   GroupsType,
-  Templates
+  Templates,
+  useFetchProduct
 } from '@features';
 import { useTranslation } from 'react-i18next';
-import { useSetBodyOverflow } from '@features/stories/hooks';
-import { productsSlice } from '@features/products/productsSlice';
 import { useFetchGroups } from '@features/groups/hooks';
 import { Header } from '@components';
 import { useAuth, useGetUserSubscription, usePrevious } from '@hooks';
@@ -40,8 +39,6 @@ export const DashboardLayout: React.FC<DashboardLayoutProps> = (props) => {
   }>();
   const userState = useSelector((store: RootState) => store.user);
   const app = useSelector((store: RootState) => store.appManager);
-  const plansModalType = useSelector((store: RootState) => store.products.plansModalType);
-  const downgradablePlan = useSelector((store: RootState) => store.products.downgradablePlan);
   const [isShowedNotification, setIsShowedNotification] = useState(false);
   const dispatch = useAppDispatch();
   const location = useLocation();
@@ -53,6 +50,8 @@ export const DashboardLayout: React.FC<DashboardLayoutProps> = (props) => {
 
   const { t } = useTranslation();
 
+  useFetchProduct();
+
   const editGroup = useSelector((store: RootState) => store.groups.editGroup);
 
   useEffect(() => {
@@ -60,7 +59,7 @@ export const DashboardLayout: React.FC<DashboardLayoutProps> = (props) => {
       userState.status === 'loaded' &&
       userState.user.email &&
       !userState.user.isEmailConfirmed &&
-      !(userSubcription.trialLeft <= 0 && !isShowedNotification)
+      isShowedNotification
     ) {
       setIsConfrimOpen(true);
     }
@@ -69,7 +68,6 @@ export const DashboardLayout: React.FC<DashboardLayoutProps> = (props) => {
   useAuth();
   useFetchApps(!appId && !isNoRedirect);
   useSelectApp(appId);
-  useSetBodyOverflow(!!plansModalType);
   useFetchGroups({
     appId,
     type: category === Templates.Category.ONBOARDING ? GroupsType.ONBOARDING : GroupsType.GROUP
@@ -123,12 +121,6 @@ export const DashboardLayout: React.FC<DashboardLayoutProps> = (props) => {
       );
 
       setIsShowedNotification(true);
-    } else if (
-      !userSubcription.isSubscribed &&
-      userSubcription.trialLeft <= 0 &&
-      !isShowedNotification
-    ) {
-      dispatch(productsSlice.actions.setPlansModalType('create'));
     }
   }, [userSubcription]);
 
@@ -150,17 +142,6 @@ export const DashboardLayout: React.FC<DashboardLayoutProps> = (props) => {
         )}
       </section>
       <ConfirmEmailModal isOpen={isConfirmOpen} onClose={() => setIsConfrimOpen(false)} />
-      <PlansModal
-        isOpen={!!plansModalType}
-        onClose={() => {
-          dispatch(productsSlice.actions.setPlansModalType(undefined));
-        }}
-      />
-      <DowngradeModal
-        isOpen={!!downgradablePlan}
-        plan={downgradablePlan}
-        onClose={() => dispatch(productsSlice.actions.setDowngradablePlan(undefined))}
-      />
       <EditGroupModal
         group={editGroup}
         isOpen={!!editGroup}

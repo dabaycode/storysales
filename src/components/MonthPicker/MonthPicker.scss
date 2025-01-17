@@ -1,0 +1,32 @@
+@import 'src/variables.scss';
+
+.MonthPicker {
+  display: flex;
+  align-items: center;
+  padding: 14px;
+  gap: 16px;
+  border-radius: 12px;
+  border: 1px solid map-get($fresh-theme-colors, 'grey-light');
+
+  &__arrow {
+    &_prev {
+      transform: rotate(90deg);
+    }
+
+    &_next {
+      transform: rotate(-90deg);
+    }
+  }
+
+  &__month {
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 20px;
+    min-width: 138px;
+    text-align: center;
+  }
+
+  &__button {
+    padding: 0;
+  }
+}

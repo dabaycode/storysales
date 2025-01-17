@@ -3,16 +3,11 @@ import block from 'bem-cn';
 import { useTranslation } from 'react-i18next';
 import { useSelector } from 'react-redux';
 import { RootState, useAppDispatch } from '@store';
-import {
-  DEFAULT_APP_PLAN,
-  fetchInitSubscription,
-  fetchInitSubscriptions,
-  subscriptionsSlice
-} from '@features';
+import { fetchInitSubscriptions } from '@features';
 import Skeleton from 'react-loading-skeleton';
-import { AppPlan } from '@features/user/types';
-import { AppOrderCard } from './components';
-import { SubscriptionCancelledCard } from './components/SubscriptionCancelledCard';
+import { IconCheckArrow } from '@components';
+import { formatNumber } from '@utils';
+import { PriceMauCard, SubscriptionCard } from './components';
 import './OrderSummaryTab.scss';
 
 const b = block('OrderSummaryTab');
@@ -25,35 +20,14 @@ export const OrderSummaryTab: React.FC<OrderSummaryTabProps> = () => {
   const { t } = useTranslation();
 
   const user = useSelector((state: RootState) => state.user.user);
-  const apps = useSelector((state: RootState) => state.appManager);
-  const subscriptions = useSelector((state: RootState) => state.subscriptions);
-  const currentApp = apps.current;
+  const products = useSelector((store: RootState) => store.products.products);
+  const productsStatus = useSelector((store: RootState) => store.products.status);
 
   const dispatch = useAppDispatch();
 
   useEffect(() => {
     dispatch(fetchInitSubscriptions());
   }, []);
-
-  useEffect(() => {
-    if (!currentApp) return;
-
-    if (!currentApp.subscriptionId) {
-      if (currentApp.plan === AppPlan.FREE) {
-        dispatch(subscriptionsSlice.actions.setCurrentSubscription(DEFAULT_APP_PLAN));
-      } else {
-        dispatch(subscriptionsSlice.actions.setCurrentSubscription(null));
-      }
-
-      dispatch(subscriptionsSlice.actions.setCurrentSubscriptionStatus('loaded'));
-      return;
-    }
-
-    if (currentApp.subscriptionId !== subscriptions.currentSubscription?.id) {
-      dispatch(subscriptionsSlice.actions.setCurrentSubscriptionStatus('loading'));
-      dispatch(fetchInitSubscription({ subscriptionId: currentApp.subscriptionId }));
-    }
-  }, [currentApp]);
 
   return (
     <div className={b()}>
@@ -63,29 +37,65 @@ export const OrderSummaryTab: React.FC<OrderSummaryTabProps> = () => {
           <p className={b('desc')}>{t('dashboard.billing.billingSubscription')}</p>
         </div>
         <div className={b('cards')}>
-          {currentApp &&
-            currentApp.ownerId === user.id &&
-            subscriptions.currentSubscriptionStatus === 'loaded' ? (
+          {products.length > 0 && productsStatus === 'loaded' ? (
             <>
-              <AppOrderCard
-                app={currentApp}
-                subscription={subscriptions.currentSubscription ?? undefined}
+              <PriceMauCard
+                currentPlan={{
+                  mauLimit: user.mauLimit,
+                  currency: 'usd'
+                }}
+                priceId={products[0].defaultPrice?.id ?? ''}
+                tiers={
+                  products[0].tiers?.map((tier) => ({
+                    price: tier.flatAmount,
+                    upFrom: tier.upFrom,
+                    upTo: tier.upTo
+                  })) ?? []
+                }
               />
-              {subscriptions.currentSubscription?.status === 'canceled' && (
-                <SubscriptionCancelledCard subscription={subscriptions.currentSubscription} />
-              )}
+              <SubscriptionCard />
             </>
           ) : (
-            <Skeleton
-              height={218}
-              style={{
-                borderRadius: 12
-              }}
-              width="100%"
-            />
+            <>
+              <Skeleton
+                height={218}
+                style={{
+                  borderRadius: 12
+                }}
+                width="100%"
+              />
+
+              <Skeleton
+                height={218}
+                style={{
+                  borderRadius: 12
+                }}
+                width="100%"
+              />
+            </>
           )}
         </div>
-      </div>
+      </div>{' '}
+      {products.length > 0 && productsStatus === 'loaded' && (
+        <div className={b('productFeatures')}>
+          <p className={b('productFeaturesTitle')}>{t('plans.keyFeatures')}</p>
+          <div className={b('featureList')}>
+            <div className={b('feature')}>
+              <IconCheckArrow className={b('featureIcon').toString()} />
+              <p className={b('featureTitle', { bold: true })}>
+                {!user.mauLimit ? '∞' : formatNumber(user.mauLimit)}{' '}
+                {t('dashboard.billing.activeUsers')}
+              </p>
+            </div>
+            {products[0].features?.map((feature, index) => (
+              <div className={b('feature')} key={`feature-${index}`}>
+                <IconCheckArrow className={b('featureIcon').toString()} />
+                <p className={b('featureTitle', { bold: index < 3 })}>{feature.name}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
     </div>
   );
 };

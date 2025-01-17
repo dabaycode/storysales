@@ -6,19 +6,15 @@ import {
   ProductPrice,
   fetchCancelSubscription,
   fetchSetFreeSubscription,
-  fetchUpdateSubscriptionItem,
-  useFetchProducts
+  fetchUpdateSubscriptionItem
 } from '@features';
 import { useSelector } from 'react-redux';
-import { API } from '@services';
 import { RootState, useAppDispatch } from '@store';
 import { AppPlan, UserSubscriptionStatus } from '@features/user/types';
 import { useGetCurrentApp } from '@features/stories/hooks';
 import { productsSlice } from '@features/products/productsSlice';
 import { useGetUserSubscription } from '@hooks';
 import { PlansCard } from './_components/PlansCard';
-import { PlanCancelModal } from './_components/PlanCancelModal';
-import { PlanDowngradeModal } from './_components/PlanDowngradeModal';
 
 import './PlansCards.scss';
 
@@ -34,8 +30,6 @@ export const PlansCards: React.FC<PlansCardsProps> = ({ showMode }) => {
   const currentApp = useGetCurrentApp();
   const plansModalType = useSelector((store: RootState) => store.products.plansModalType);
   const apps = useSelector((store: RootState) => store.appManager.appsList);
-
-  useFetchProducts();
 
   const [planUngrading, setPlanUngrading] = useState<AppPlan | undefined>();
   const [cancelSubscriptionId, setCancelSubscriptionId] = useState<string>();
@@ -116,11 +110,10 @@ export const PlansCards: React.FC<PlansCardsProps> = ({ showMode }) => {
         })
       );
     } else {
-      const { data } = await API.subscription.checkoutSession({ appId: currentApp.id, priceId });
-
-      if (data?.data.url && !data.error) {
-        window.open(data.data.url, '_self');
-      }
+      // const { data } = await API.subscription.checkoutSession({ appId: currentApp.id, priceId });
+      // if (data?.data.url && !data.error) {
+      //   window.open(data.data.url, '_self');
+      // }
     }
   };
 
@@ -134,57 +127,6 @@ export const PlansCards: React.FC<PlansCardsProps> = ({ showMode }) => {
     const currentDowngradablePlan = plan ?? AppPlan.FREE;
     dispatch(productsSlice.actions.setPlansModalType(undefined));
     dispatch(productsSlice.actions.setDowngradablePlan({ priceId, plan: currentDowngradablePlan }));
-  };
-
-  const handleCancelPlan = async () => {
-    if (!cancelSubscriptionId) {
-      return;
-    }
-
-    await dispatch(
-      fetchCancelSubscription({
-        subscriptionId: cancelSubscriptionId
-      })
-    );
-    setCancelSubscriptionId(undefined);
-  };
-
-  const handleDowngradePlan = async () => {
-    if (
-      downgradablePlan.priceId !== '' &&
-      downgradablePlan.plan &&
-      currentSubscription?.subscriptionItemId
-    ) {
-      const planData = {
-        ...downgradablePlan
-      };
-
-      setDowngradablePlan({
-        priceId: '',
-        plan: undefined
-      });
-
-      setPlanUngrading(downgradablePlan.plan);
-
-      if (downgradablePlan.plan === AppPlan.FREE && currentApp) {
-        await dispatch(
-          fetchSetFreeSubscription({
-            appId: currentApp.id
-          })
-        );
-      } else if (currentApp) {
-        await dispatch(
-          fetchUpdateSubscriptionItem({
-            priceId: planData.priceId,
-            subscriptionId: userSubcription.subscriptionId,
-            subscriptionItemId: currentSubscription.subscriptionItemId,
-            appId: currentApp.id
-          })
-        );
-      }
-
-      setPlanUngrading(undefined);
-    }
   };
 
   const handleUpdateClick = async (priceId: string, plan?: AppPlan) => {
@@ -207,47 +149,28 @@ export const PlansCards: React.FC<PlansCardsProps> = ({ showMode }) => {
   };
 
   return (
-    <>
-      <div className={b('cards')}>
-        {productsStatus === 'loading' && (
-          <>
-            <PlansCard isLoading />
-            <PlansCard isLoading />
-            <PlansCard isLoading />
-          </>
-        )}
-        {productsAdapted.map((product: any) => (
-          <PlansCard
-            key={`plan-${product.id}`}
-            {...product}
-            isActive={userSubcription.plan === product.name && userSubcription.isSubscribed}
-            isTrialing={userSubcription.isTrialing}
-            isUpgrading={planUngrading === product.name}
-            showMode={showMode}
-            onBuyClick={handleBuyClick}
-            onCancelClick={handleCancelClick}
-            onDowngradeClick={handleDowngradeClick}
-            onUpgradeClick={handleUpdateClick}
-          />
-        ))}
-      </div>
-
-      <PlanCancelModal
-        handleCancelPlan={handleCancelPlan}
-        isOpen={!!cancelSubscriptionId}
-        onClose={() => setCancelSubscriptionId(undefined)}
-      />
-
-      <PlanDowngradeModal
-        handleDowngradePlan={handleDowngradePlan}
-        isOpen={downgradablePlan.priceId !== ''}
-        onClose={() =>
-          setDowngradablePlan({
-            priceId: '',
-            plan: undefined
-          })
-        }
-      />
-    </>
+    <div className={b('cards')}>
+      {productsStatus === 'loading' && (
+        <>
+          <PlansCard isLoading />
+          <PlansCard isLoading />
+          <PlansCard isLoading />
+        </>
+      )}
+      {productsAdapted.map((product: any) => (
+        <PlansCard
+          key={`plan-${product.id}`}
+          {...product}
+          isActive={userSubcription.plan === product.name && userSubcription.isSubscribed}
+          isTrialing={userSubcription.isTrialing}
+          isUpgrading={planUngrading === product.name}
+          showMode={showMode}
+          onBuyClick={handleBuyClick}
+          onCancelClick={handleCancelClick}
+          onDowngradeClick={handleDowngradeClick}
+          onUpgradeClick={handleUpdateClick}
+        />
+      ))}
+    </div>
   );
 };

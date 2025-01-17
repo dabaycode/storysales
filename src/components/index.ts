@@ -37,3 +37,4 @@ export * from './HeaderSubscription';
 export * from './SearchSelect';
 export * from './LineChart';
 export * from './PieChart';
+export * from './MonthPicker';

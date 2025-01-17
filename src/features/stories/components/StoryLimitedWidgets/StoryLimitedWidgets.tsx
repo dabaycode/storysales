@@ -78,7 +78,7 @@ export const StoryLimitedWidgets: React.FC<StoryLimitedWidgetsProps> = ({
         size="md"
         text={t('plans.upgrade')}
         onClick={() => {
-          history.push('/account/plans');
+          history.push('/account/billing');
         }}
       />
 

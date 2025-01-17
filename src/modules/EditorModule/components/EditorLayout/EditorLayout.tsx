@@ -14,8 +14,6 @@ import {
 } from '@features';
 import { useFetchGroups } from '@features/groups/hooks';
 import { useCurrentStoriesType } from '@features/stories/hooks';
-import { PlansModal } from '@modules';
-import { productsSlice } from '@features/products/productsSlice';
 import { useTranslation } from 'react-i18next';
 import { useAuth, useIsAdmin, useIsMobile } from '@hooks';
 import { FreshButton } from '@components/_fresh';
@@ -33,7 +31,6 @@ export const EditorLayout: React.FC = ({ children }) => {
     category?: Templates.Category;
   }>();
 
-  const dispatch = useAppDispatch();
   const { t } = useTranslation();
 
   const isAdmin = useIsAdmin();
@@ -41,7 +38,6 @@ export const EditorLayout: React.FC = ({ children }) => {
   const history = useHistory();
 
   const currentStoriesType = useCurrentStoriesType(type ?? GroupsType.GROUP);
-  const plansModalType = useSelector((store: RootState) => store.products.plansModalType);
 
   const isPickerOpen = useSelector(
     (store: RootState) => store[currentStoriesType].editor.isPickerOpen
@@ -123,12 +119,6 @@ export const EditorLayout: React.FC = ({ children }) => {
             </SimpleBar>
           )}
         </main>
-        <PlansModal
-          isOpen={!!plansModalType}
-          onClose={() => {
-            dispatch(productsSlice.actions.setPlansModalType(undefined));
-          }}
-        />
       </div>
     </StoryEditorProvider>
   );

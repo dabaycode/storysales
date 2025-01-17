@@ -31,11 +31,7 @@ export const useGetActionByAccess = () => {
 
       if (isAccessible) {
         action();
-      } else if (
-        userSubcription.isTrialing &&
-        userSubcription.trialLeft <= 0 &&
-        userSubcription.isConfirmed
-      ) {
+      } else if (userSubcription.isTrialing && userSubcription.isConfirmed) {
         dispatch(
           informSlice.actions.addMessage({
             type: MessageTypes.NEED_ACTION,
@@ -43,7 +39,7 @@ export const useGetActionByAccess = () => {
             action: isAppOwner
               ? {
                 text: t('plans.upgrade'),
-                link: '/account/plans',
+                link: '/account/billing',
                 icon: 'upgrade-arrow'
               }
               : undefined
@@ -71,7 +67,7 @@ export const useGetActionByAccess = () => {
             action: isAppOwner
               ? {
                 text: t('plans.upgrade'),
-                link: '/account/plans',
+                link: '/account/billing',
                 icon: 'upgrade-arrow'
               }
               : undefined

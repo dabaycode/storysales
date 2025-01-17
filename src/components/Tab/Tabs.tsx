@@ -83,7 +83,7 @@ export const Tabs: React.FC<Props> = (props) => {
               key={tab.id}
             >
               {tabHeaderControl}
-              {Component && <Component {...tab.props} />}
+              {Component && <Component {...tab.props} isActive={tab.id === currentTabId} />}
             </div>
           );
         })}

@@ -17,3 +17,4 @@ export * from './AnalyticsPercentageTable';
 export * from './AnalyticsDevicesStat';
 export * from './AnalyticsOsStat';
 export * from './AnalyticsCountriesStat';
+export * from './AnalyticsAppsStat';

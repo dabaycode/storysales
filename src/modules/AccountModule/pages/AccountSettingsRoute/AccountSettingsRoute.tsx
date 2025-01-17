@@ -11,7 +11,7 @@ import './AccountSettingsRoute.scss';
 const b = block('AccountSettingsRoute');
 
 export const AccountSettingsRoute: React.FC = () => {
-  const { tab } = useParams<{ tab: 'settings' | 'plans' }>();
+  const { tab } = useParams<{ tab: 'settings' | 'usage' | 'billing' }>();
 
   const { t } = useTranslation();
 
@@ -25,22 +25,12 @@ export const AccountSettingsRoute: React.FC = () => {
       id: 'billing',
       title: t('user.billing'),
       component: OrderSummaryTab
+    },
+    {
+      id: 'usage',
+      title: t('user.usage'),
+      component: UsageTab
     }
-    // {
-    //   id: 'usage',
-    //   title: t('user.usage'),
-    //   component: UsageTab
-    // }
-    // {
-    //   id: 'plans',
-    //   title: t('user.plans'),
-    //   component: PlansTab
-    // },
-    // {
-    //   id: 'billing',
-    //   title: t('user.billing'),
-    //   link: `${process.env.REACT_APP_STRIPE_BILLING_LINK}?prefilled_email=${userEmail}`
-    // }
   ];
 
   return (

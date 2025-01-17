@@ -134,8 +134,8 @@ export const InformMessage: React.FC<Props> = ({
           size="md"
           text={action.text}
           onClick={() => {
-            if (action.link === '/account/plans') {
-              dispatch(productsSlice.actions.setPlansModalType('update'));
+            if (action.link === '/account/billing') {
+              history.push('/account/billing');
             } else if (action.link === '/resendConfirmation') {
               fetch(`${process.env.REACT_APP_API_URL}/auth/resend-confirm-email`, {
                 method: 'post',

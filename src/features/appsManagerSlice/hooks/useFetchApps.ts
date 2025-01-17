@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { appsManagerSlice, fetchGetApp, fetchGetApps, fetchGetLocales } from '@features';
+import { appsManagerSlice, fetchGetApps, fetchGetLocales } from '@features';
 import { useSelector } from 'react-redux';
 import { RootState, useAppDispatch } from '@store';
 import { useHistory } from 'react-router-dom';

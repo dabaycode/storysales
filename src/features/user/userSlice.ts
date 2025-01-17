@@ -1,7 +1,8 @@
 import { createAsyncThunk, createSlice, PayloadAction } from '@reduxjs/toolkit';
 import { API } from '@services';
 import { RootState } from '@store';
-import { State, UserRole } from './types';
+import { State, UserRole, UserSubscriptionStatus } from './types';
+import { DEFAULT_MAU_LIMIT } from './consts';
 
 const initialState: State = {
   user: {
@@ -10,21 +11,20 @@ const initialState: State = {
     email: null,
     isEmailConfirmed: false,
     locale: 'en',
-    role: UserRole.MEMBER
+    role: UserRole.MEMBER,
+    mauLimit: DEFAULT_MAU_LIMIT,
+    mauUsage: 0,
+    priceId: '',
+    subscriptionId: '',
+    subscriptionStart: null,
+    subscriptionFinish: null,
+    subscriptionStatus: UserSubscriptionStatus.ACTIVE
   },
   uiLocales: [
     {
       id: 'en',
       name: 'English'
     }
-    // {
-    //   id: 'ru',
-    //   name: 'Russian'
-    // },
-    // {
-    //   id: 'es',
-    //   name: 'Spanish'
-    // }
   ],
   status: 'idle'
 };
@@ -75,7 +75,14 @@ export const fetchInitUser = createAsyncThunk(
         email: data.email,
         isEmailConfirmed: data.confirm,
         locale: state.user?.user?.locale ?? 'en',
-        role: data.role ?? UserRole.MEMBER
+        role: data.role ?? UserRole.MEMBER,
+        mauLimit: data.mau_limit ?? DEFAULT_MAU_LIMIT,
+        mauUsage: data.mau_usage ?? 0,
+        priceId: data.price_id,
+        subscriptionId: data.subscription_id,
+        subscriptionStart: data.subscription_start,
+        subscriptionFinish: data.subscription_finish,
+        subscriptionStatus: data.subscription_status ?? UserSubscriptionStatus.ACTIVE
       };
 
       dispatch(userSlice.actions.setUser(user));

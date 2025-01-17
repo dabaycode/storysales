@@ -5,44 +5,34 @@ import cn from 'classnames';
 import { useTranslation } from 'react-i18next';
 import { useSelector } from 'react-redux';
 import { RootState, useAppDispatch } from '@store';
-import { productsSlice } from '@features/products/productsSlice';
-import { AppPlan, UserRole } from '@features/user/types';
+import { UserRole } from '@features/user/types';
 import {
   Logo,
   IconSelectArrowFresh,
   IconProfile,
   IconLogout,
-  TrialTimer,
   HeaderAction,
-  HeaderSubscription,
-  Icon
+  Icon,
+  HeaderSubscription
 } from '@components';
 import { Auth, logout } from '@utils';
 import { Drop } from '@custom';
 import { useGetUserSubscription } from '@hooks';
-import './Header.scss';
 import { FreshButton } from '@components/_fresh';
+import './Header.scss';
 
 type HeaderProps = {
   leftNav?: React.ReactElement;
   centerNav?: React.ReactElement;
   className?: string;
   withLogo?: boolean;
-  noTrialTimer?: boolean;
   noSubscriptionStatus?: boolean;
 };
 
 const b = block('Header');
 
 export const Header: React.FC<HeaderProps> = (props) => {
-  const {
-    leftNav,
-    centerNav,
-    className,
-    withLogo = true,
-    noTrialTimer,
-    noSubscriptionStatus
-  } = props;
+  const { leftNav, centerNav, className, withLogo = true, noSubscriptionStatus } = props;
 
   const dispatch = useAppDispatch();
   const history = useHistory();
@@ -58,10 +48,6 @@ export const Header: React.FC<HeaderProps> = (props) => {
   const userSubcription = useGetUserSubscription();
 
   const getHeaderAction = () => {
-    if (userSubcription.isTrialing && !noTrialTimer) {
-      return <TrialTimer trialLeftTime={userSubcription.trialLeft} userLocale={user.locale} />;
-    }
-
     if (userSubcription.isUnpaid && !noSubscriptionStatus) {
       return (
         <HeaderAction
@@ -80,7 +66,7 @@ export const Header: React.FC<HeaderProps> = (props) => {
           btnIcon="upgrade-arrow"
           text={t('user.subscriptionIsCanceled')}
           onClick={() => {
-            dispatch(productsSlice.actions.setPlansModalType('update'));
+            history.push('/account/billing');
           }}
         />
       );
@@ -94,15 +80,15 @@ export const Header: React.FC<HeaderProps> = (props) => {
     ) {
       return (
         <div className={b('subscriptionContainer')}>
-          {/* <HeaderSubscription /> */}
+          <HeaderSubscription />
 
-          {userSubcription.plan !== AppPlan.STARTUP && (
+          {userSubcription.mauLimit > 0 && (
             <FreshButton
               leftIcon={<Icon name="upgrade-arrow" variant="icons" />}
               size="sm"
               text={t('plans.upgrade')}
               onClick={() => {
-                dispatch(productsSlice.actions.setPlansModalType('update'));
+                history.push('/account/billing');
               }}
             />
           )}

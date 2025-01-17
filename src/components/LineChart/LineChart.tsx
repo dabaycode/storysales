@@ -158,7 +158,6 @@ export const LineChart = withTooltip<AreaProps, TooltipData>(
                 strokeWidth={1}
                 width={innerWidth}
               />
-
               <AreaClosed<AppleStock>
                 curve={curveMonotoneX}
                 data={data}

@@ -25,13 +25,6 @@ export const DowngradeModal: React.FC<DowngradeModalProps> = ({ isOpen, plan, on
   const b = block('DowngradeModal');
 
   const { t } = useTranslation();
-  const planStoriesCountLimit = useMemo(
-    () =>
-      LimitsByPlan[plan?.plan || (AppPlan.FREE as keyof typeof LimitsByPlan)][
-      AppLimits.STORIES_COUNT
-      ],
-    [plan]
-  );
 
   const [apps, setApps] = useState<AppBase[]>([]);
 
@@ -92,14 +85,14 @@ export const DowngradeModal: React.FC<DowngradeModalProps> = ({ isOpen, plan, on
           })
         );
 
-        const { data } = await API.subscription.checkoutSession({
-          appId: selectedApp,
-          priceId: plan.priceId
-        });
+        // const { data } = await API.subscription.checkoutSession({
+        //   appId: selectedApp,
+        //   priceId: plan.priceId
+        // });
 
-        if (data?.data.url && !data.error) {
-          window.open(data.data.url, '_self');
-        }
+        // if (data?.data.url && !data.error) {
+        //   window.open(data.data.url, '_self');
+        // }
       }
 
       setIsDowngrading(false);
@@ -128,7 +121,7 @@ export const DowngradeModal: React.FC<DowngradeModalProps> = ({ isOpen, plan, on
                     app={app}
                     isSelected={selectedApp === app.id}
                     key={app.id}
-                    storiesLimit={planStoriesCountLimit}
+                    storiesLimit={0}
                     onSelect={setSelectedApp}
                   />
                 ))}

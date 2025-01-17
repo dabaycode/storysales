@@ -74,7 +74,6 @@ export const StartUseLayout: React.FC = () => {
         centerNav={<StartStepsHeader completedSteps={completedSteps} currentStep={step} />}
         className={`${b('header')}`}
         noSubscriptionStatus
-        noTrialTimer
         withLogo={false}
       />
 

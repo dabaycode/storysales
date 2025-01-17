@@ -29,7 +29,7 @@ export const NoWidgetsAccessMessage: React.FC<NoWidgetsAccessMessageProps> = ({ 
           size="md"
           text={t('plans.upgrade')}
           onClick={() => {
-            history.push('/account/plans');
+            history.push('/account/billing');
           }}
         />
       )}

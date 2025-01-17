@@ -53,6 +53,20 @@
         "uk": "Ukrainian",
         "vi": "Vietnamese"
     },
+    "monthes": {
+        "1": "January",
+        "2": "February",
+        "3": "March",
+        "4": "April",
+        "5": "May",
+        "6": "June",
+        "7": "July",
+        "8": "August",
+        "9": "September",
+        "10": "October",
+        "11": "November",
+        "12": "December"
+    },
     "auth": {
         "email": "Email",
         "emailPlaceholder": "Enter your email",
@@ -349,7 +363,9 @@
         },
         "usage": {
             "title": "Usage",
-            "monthlyActiveUsers": "Monthly active users"
+            "monthlyActiveUsers": "Monthly active users",
+            "mau": "MAU",
+            "apps": "Apps"
         },
         "billing": {
             "active": "Active",
@@ -368,12 +384,17 @@
             "pricing": "Pricing",
             "month": "Month",
             "discount": "Discount",
+            "free": "Free",
+            "upTo": "up to",
             "subscriptions": "Subscriptions",
             "project": "App",
             "change": "Change",
             "billedMonthly": "Billed monthly",
             "billedAnnually": "Billed annually",
             "subscription": "Subscription",
+            "subscriptionDetails": "Subscription details",
+            "plan": "Plan",
+            "price": "Price",
             "paymentMethod": "Payment method",
             "creditCard": "Credit card",
             "statusSubscription": "Status subscription is",
@@ -393,7 +414,13 @@
             "billingIssue":"Billing issue",
             "cancelText": "If you cancel your subscription, it will be permanently deleted.",
             "subscriptionEndText": "Your subscription will end:",
-            "expiresIs": "Expires is"
+            "expiresIs": "Expires is",
+            "monthly": "monthly",
+            "yearly": "yearly",
+            "activeUsers": "active users",
+            "currentPlan": "Current plan",
+            "upgrade": "Upgrade",
+            "downgrade": "Downgrade"
         },
         "groups": {
             "identificator": "Identificator",
@@ -483,6 +510,7 @@
             "emptyTitle": "Empty",
             "storiesTitle": "Stories",
             "logics": "Logics",
+            "allApps": "All apps",
             "quiz": "Quiz",
             "emptyText": "Add interactive widgets in your story",
             "resultLayers": "Result Layers",
@@ -551,6 +579,8 @@
         "upgrading": "Upgrading...",
         "downgrading": "Downgrading...",
         "trialExpired": "Trial expired",
+        "monthly": "Monthly",
+        "pricing": "Pricing",
         "left": "left",
         "free": "free",
         "choose": "Choose",

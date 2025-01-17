@@ -45,14 +45,15 @@ export const API = {
       });
     },
     getReport(params: {
-      appId: string;
+      appId?: string;
       dateFrom: string;
       dateTo: string;
-      unit: 'locale' | 'country' | 'device' | 'os';
+      unit: 'locale' | 'country' | 'device' | 'os' | 'app';
     }) {
       return axios({
         method: 'get',
-        url: `/analytics/report?app_id=${params.appId}&start_date=${params.dateFrom}&end_date=${params.dateTo}&unit=${params.unit}`
+        url: `/analytics/report?start_date=${params.dateFrom}&end_date=${params.dateTo}&unit=${params.unit
+          }${params.appId ? `&app_id=${params.appId}` : ''}`
       });
     }
   },
@@ -948,6 +949,12 @@ export const API = {
         url: '/stripe/customer'
       });
     },
+    product() {
+      return axios({
+        method: 'get',
+        url: '/stripe/product'
+      });
+    },
     products() {
       return axios({
         method: 'get',
@@ -1042,12 +1049,12 @@ export const API = {
         }
       });
     },
-    checkoutSession(params: { appId: string; priceId: string }) {
+    checkoutSession(params: { priceId: string; limit: number }) {
       return axios({
         method: 'post',
         url: '/stripe/checkout_session',
         data: {
-          app_id: params.appId,
+          limit: params.limit,
           price_id: params.priceId
         }
       });

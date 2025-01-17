@@ -1,4 +1,7 @@
+import { App } from 'App';
 import { AppPlan } from './types';
+
+export const DEFAULT_MAU_LIMIT = 1000;
 
 export enum AppFeatures {
   CREATE_STORIES = 'CREATE_STORIES',
@@ -37,6 +40,11 @@ export const LimitsByPlan = {
     [AppLimits.STORIES_COUNT]: 0
   },
   [AppPlan.STARTUP]: {
+    [AppLimits.APPS_COUNT]: 0,
+    [AppLimits.COLLABORATORS_COUNT]: 0,
+    [AppLimits.STORIES_COUNT]: 0
+  },
+  [AppPlan.MAU]: {
     [AppLimits.APPS_COUNT]: 0,
     [AppLimits.COLLABORATORS_COUNT]: 0,
     [AppLimits.STORIES_COUNT]: 0
@@ -81,6 +89,24 @@ export const AccesibleFeaturesByPlan = {
     [AppFeatures.CREATE_APP]: true
   },
   [AppPlan.STARTUP]: {
+    [AppFeatures.CREATE_STORIES]: true,
+    [AppFeatures.CREATE_ONBOARDING]: true,
+    [AppFeatures.BASE_ANALITICS]: true,
+    [AppFeatures.PUBLISH_STORIES]: true,
+    [AppFeatures.CREATE_STORIES_GROUP]: true,
+    [AppFeatures.CREATE_ONBOARDING_GROUP]: true,
+    [AppFeatures.EXTENDED_ANALITICS]: true,
+    [AppFeatures.DEFAULT_LOCALIZATION]: true,
+    [AppFeatures.ALL_LOCALIZATIONS]: true,
+    [AppFeatures.BASE_WIDGETS]: true,
+    [AppFeatures.INTERACTIVE_WIDGETS]: true,
+    [AppFeatures.DESIGN_EDITOR_MODE]: true,
+    [AppFeatures.LOGIC_EDITOR_MODE]: true,
+    [AppFeatures.TEMPLATES]: true,
+    [AppFeatures.COLLABORATORS]: true,
+    [AppFeatures.CREATE_APP]: true
+  },
+  [AppPlan.MAU]: {
     [AppFeatures.CREATE_STORIES]: true,
     [AppFeatures.CREATE_ONBOARDING]: true,
     [AppFeatures.BASE_ANALITICS]: true,

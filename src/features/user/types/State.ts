@@ -11,7 +11,8 @@ export enum UserRole {
 export enum AppPlan {
   FREE = 'Free',
   INDIE = 'Pro',
-  STARTUP = 'All-in'
+  STARTUP = 'All-in',
+  MAU = 'MAU'
 }
 
 export enum UserSubscriptionStatus {
@@ -26,6 +27,7 @@ export enum UserSubscriptionStatus {
 
 export interface State {
   uiLocales: uiLocale[];
+  status: 'idle' | 'loading' | 'loaded';
   user: {
     id: string | null;
     name: string | null;
@@ -33,6 +35,12 @@ export interface State {
     isEmailConfirmed: boolean;
     locale: string;
     role: UserRole;
+    mauLimit: number;
+    mauUsage: number;
+    priceId: string;
+    subscriptionId: string;
+    subscriptionStart: number | null;
+    subscriptionFinish: number | null;
+    subscriptionStatus: UserSubscriptionStatus;
   };
-  status: 'idle' | 'loading' | 'loaded';
 }
