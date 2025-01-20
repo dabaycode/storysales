@@ -19,7 +19,6 @@ import {
   IconDashboardSettings,
   IconDashboardOnboarding,
   IconDashboardTemplates,
-  IconDashboardCard,
   IconIntegrations
 } from '@components';
 import { useGetUserSubscription } from '@hooks';
@@ -48,10 +47,6 @@ export const AppSideNav: React.FC<AppSideNavProps> = (props) => {
 
   const isAppSettingsAvailable = useGetAccessByCollaboratorRole({
     feature: AppCollaborationFeatures.CHANGE_APP_SETTINGS
-  });
-
-  const isAppBillingAvailable = useGetAccessByCollaboratorRole({
-    feature: AppCollaborationFeatures.BILLING_APP
   });
 
   const showEmailNotification = useCallback(() => {

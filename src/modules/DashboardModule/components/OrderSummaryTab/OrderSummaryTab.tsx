@@ -22,6 +22,7 @@ export const OrderSummaryTab: React.FC<OrderSummaryTabProps> = () => {
   const user = useSelector((state: RootState) => state.user.user);
   const products = useSelector((store: RootState) => store.products.products);
   const productsStatus = useSelector((store: RootState) => store.products.status);
+  const app = useSelector((store: RootState) => store.appManager);
 
   const dispatch = useAppDispatch();
 
@@ -37,7 +38,9 @@ export const OrderSummaryTab: React.FC<OrderSummaryTabProps> = () => {
           <p className={b('desc')}>{t('dashboard.billing.billingSubscription')}</p>
         </div>
         <div className={b('cards')}>
-          {products.length > 0 && productsStatus === 'loaded' ? (
+          {products.length > 0 &&
+            productsStatus === 'loaded' &&
+            (app.current || (app.status === 'loaded' && !app.appsList.length)) ? (
             <>
               <PriceMauCard
                 currentPlan={{

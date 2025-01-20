@@ -109,7 +109,6 @@ export const PriceMauCard: React.FC<PriceMauCardProps> = ({ priceId, currentPlan
         <ReactSlider
           max={availableValues.length}
           min={0}
-          pearling
           renderThumb={Thumb}
           renderTrack={SliderTrack}
           value={[selectedValue]}

@@ -72,12 +72,7 @@ export const Header: React.FC<HeaderProps> = (props) => {
       );
     }
 
-    if (
-      (userSubcription.subscriptionStatus === 'active' ||
-        userSubcription.subscriptionStatus === 'trialing' ||
-        userSubcription.isSubscribed) &&
-      !noSubscriptionStatus
-    ) {
+    if (!noSubscriptionStatus) {
       return (
         <div className={b('subscriptionContainer')}>
           <HeaderSubscription />
