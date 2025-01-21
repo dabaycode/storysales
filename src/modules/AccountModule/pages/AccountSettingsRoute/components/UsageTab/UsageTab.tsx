@@ -99,7 +99,7 @@ export const UsageTab: React.FC<UsageTabProps> = ({ isActive }) => {
 
       <div className={b('content')}>
         <MauCounter
-          mau={activeUsers.length}
+          mau={activeUsers.reduce((acc, item) => acc + item.close, 0)}
           mauLimit={user.mauLimit}
           month={currentMonth}
           onUpgradeClick={() => history.push('/account/billing')}

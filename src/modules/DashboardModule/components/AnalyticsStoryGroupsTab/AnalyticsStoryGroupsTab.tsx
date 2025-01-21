@@ -94,7 +94,7 @@ export const AnalyticsStoryGroupsTab = () => {
     if (dateFrom && dateTo) {
       fetchUsersData();
     }
-  }, [dateFrom, dateTo]);
+  }, [dateFrom, dateTo, appId]);
 
   const [chartInnerWidth, setChartInnerWidth] = useState(0);
 
@@ -196,7 +196,12 @@ export const AnalyticsStoryGroupsTab = () => {
       <AnalyticsHeader />
       <div className={b('indicators')}>
         {indicatorsData.map((item) => (
-          <AnalyticsIndicator key={item.title} title={item.title} value={item.value} />
+          <AnalyticsIndicator
+            isLoading={isLoading}
+            key={item.title}
+            title={item.title}
+            value={item.value}
+          />
         ))}
       </div>
       <div className={b('chart')}>

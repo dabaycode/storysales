@@ -84,7 +84,7 @@ export const AnalyticsDevicesStat: React.FC<AnalyticsDevicesStatProps> = ({
               title: deviceTranslation[deviceType],
               value: item.total
             };
-          })
+          }) ?? []
         );
       }
 
@@ -97,7 +97,7 @@ export const AnalyticsDevicesStat: React.FC<AnalyticsDevicesStatProps> = ({
   }, [dateFrom, dateTo, appId]);
 
   useEffect(() => {
-    if (!deviceStats && !isLoading) {
+    if (!deviceStats?.length && !isLoading) {
       setDeviceStats([
         {
           icon: <IconStatMobile />,

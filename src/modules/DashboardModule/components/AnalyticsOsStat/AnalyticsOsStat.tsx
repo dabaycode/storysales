@@ -90,7 +90,7 @@ export const AnalyticsOsStat: React.FC<AnalyticsOsStat> = ({ appId, dateFrom, da
                 acc.push(item);
               }
               return acc;
-            }, [])
+            }, []) ?? []
         );
       }
 
@@ -103,7 +103,7 @@ export const AnalyticsOsStat: React.FC<AnalyticsOsStat> = ({ appId, dateFrom, da
   }, [dateFrom, dateTo, appId]);
 
   useEffect(() => {
-    if (!osStats && !isLoading) {
+    if (!osStats?.length && !isLoading) {
       setOstats([
         {
           icon: <IconStatIos />,

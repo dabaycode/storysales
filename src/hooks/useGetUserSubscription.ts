@@ -66,8 +66,10 @@ export const useGetUserSubscription = () => {
         isLoaded: true,
         isAppOwner: currentApp?.ownerId === user.id,
         subscriptionStatus: UserSubscriptionStatus.ACTIVE,
-        mauLimit: 0,
-        price: 0,
+        mauLimit: user.mauLimit,
+        price: products.length
+          ? products[0].tiers?.find((tier) => tier.upTo === user.mauLimit)?.flatAmount || 0
+          : 0,
         currency: 'usd',
         mauUsage: user.mauUsage,
         priceId: user.priceId,
@@ -104,7 +106,7 @@ export const useGetUserSubscription = () => {
         subscriptionFinish: user.subscriptionFinish
       });
     }
-  }, [user, currentApp]);
+  }, [user, currentApp, products]);
 
   return userSubcription;
 };

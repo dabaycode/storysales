@@ -35,7 +35,7 @@ export const AnalyticsCountriesStat: React.FC<AnalyticsCountriesStatProps> = ({
           data.data.items?.map((item: any) => ({
             label: item.value,
             value: item.total
-          }))
+          })) ?? []
         );
       }
 
@@ -48,7 +48,7 @@ export const AnalyticsCountriesStat: React.FC<AnalyticsCountriesStatProps> = ({
   }, [dateFrom, dateTo, appId]);
 
   useEffect(() => {
-    if (!countryStats && !isLoading) {
+    if (!countryStats?.length && !isLoading) {
       setCountryStats([
         {
           label: 'Nowhere',
