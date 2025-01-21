@@ -32,7 +32,7 @@ export const AnalyticsAppsStat: React.FC<AnalyticsAppsStatProps> = ({ dateFrom, 
           data.data.items?.map((item: any) => ({
             label: item.value,
             value: item.total
-          }))
+          })) ?? []
         );
       }
 

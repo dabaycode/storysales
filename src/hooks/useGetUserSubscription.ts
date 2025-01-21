@@ -58,7 +58,7 @@ export const useGetUserSubscription = () => {
         userId: user.id,
         userEmail: user.email ?? '',
         subscriptionId: user.subscriptionId || '',
-        plan: AppPlan.STARTUP,
+        plan: AppPlan.MAU,
         isTrialing: false,
         isSubscribed: true,
         isConfirmed: true,
