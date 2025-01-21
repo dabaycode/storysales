@@ -29,7 +29,7 @@ export const AnalyticsAppsStat: React.FC<AnalyticsAppsStatProps> = ({ dateFrom, 
 
       if (data.data && !data.error) {
         setAppsStats(
-          data.data.items?.map((item: any) => ({
+          data.data?.map((item: any) => ({
             label: item.value,
             value: item.total
           })) ?? []
