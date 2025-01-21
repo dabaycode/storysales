@@ -55,6 +55,9 @@ export const userSlice = createSlice({
     },
     setStatus: (state, action: PayloadAction<State['status']>) => {
       state.status = action.payload;
+    },
+    setUserMauLimit: (state, action: PayloadAction<number>) => {
+      state.user.mauLimit = action.payload;
     }
   }
 });

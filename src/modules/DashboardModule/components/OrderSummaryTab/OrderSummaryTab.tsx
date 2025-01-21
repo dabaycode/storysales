@@ -45,7 +45,8 @@ export const OrderSummaryTab: React.FC<OrderSummaryTabProps> = () => {
               <PriceMauCard
                 currentPlan={{
                   mauLimit: user.mauLimit,
-                  currency: 'usd'
+                  currency: 'usd',
+                  subscriptionId: user.subscriptionId
                 }}
                 priceId={products[0].defaultPrice?.id ?? ''}
                 tiers={

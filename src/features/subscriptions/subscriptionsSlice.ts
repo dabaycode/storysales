@@ -3,6 +3,9 @@ import { API } from '@services';
 import { appsManagerSlice } from '@features/appsManagerSlice';
 import { RootState } from '@store';
 import { AppPlan } from '@features/user/types';
+import { DEFAULT_MAU_LIMIT, userSlice } from '@features/user';
+import { informSlice, MessageTypes } from '@features/inform';
+import i18n from '../../i18n/i18n';
 import { Subscription, SubscriptionsState } from './types';
 
 const initialState: SubscriptionsState = {
@@ -230,8 +233,26 @@ export const fetchCancelSubscription = createAsyncThunk(
       subscriptionId: params.subscriptionId
     });
 
+    if (!data.data || data.error) {
+      dispatch(
+        informSlice.actions.addMessage({
+          type: MessageTypes.ERROR,
+          text: i18n.t('notification.subscription.updateError')
+        })
+      );
+      return;
+    }
+
     dispatch(subscriptionsSlice.actions.updateCurrentSubscription({ status: data.data.status }));
     dispatch(appsManagerSlice.actions.updateSubscriptionStatus(data.data.status));
+    dispatch(userSlice.actions.setUserMauLimit(DEFAULT_MAU_LIMIT));
+
+    dispatch(
+      informSlice.actions.addMessage({
+        type: MessageTypes.SUCCESS,
+        text: i18n.t('notification.subscription.canceled')
+      })
+    );
   }
 );
 

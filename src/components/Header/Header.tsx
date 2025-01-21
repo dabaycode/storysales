@@ -59,19 +59,6 @@ export const Header: React.FC<HeaderProps> = (props) => {
       );
     }
 
-    if (userSubcription.subscriptionStatus === 'canceled' && !noSubscriptionStatus) {
-      return (
-        <HeaderAction
-          actionText={t('plans.upgrade')}
-          btnIcon="upgrade-arrow"
-          text={t('user.subscriptionIsCanceled')}
-          onClick={() => {
-            history.push('/account/billing');
-          }}
-        />
-      );
-    }
-
     if (!noSubscriptionStatus) {
       return (
         <div className={b('subscriptionContainer')}>

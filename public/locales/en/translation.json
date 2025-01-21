@@ -822,6 +822,7 @@
             "updated": "Subscription has updated successfully.",
             "canceled": "Subscription has cancelled successfully.",
             "dontHaveAccess": "Sorry, you do not have access rights. Please upgrade your plan.",
+            "updateError": "An error has occurred. Subscription has not been updated.",
             "dontHaveAccessCollaborator": "Sorry, you do not have access rights. Please ask app owner to upgrade plan.",
             "dontHaveAccessCollaboratorRole": "Sorry, you do not have access rights. Please ask app owner to change your role.",
             "needAction": "Your trial has expired, please choose a new plan to continue using StorySDK. After 10 days, we will return all your stories and onboardings to draft status.",
