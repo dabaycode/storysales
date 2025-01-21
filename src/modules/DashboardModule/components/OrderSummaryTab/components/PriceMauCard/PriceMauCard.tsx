@@ -65,14 +65,14 @@ export const PriceMauCard: React.FC<PriceMauCardProps> = ({ priceId, currentPlan
   }, [selectedValue, tiersSorted]);
 
   const btnInfo = useMemo(() => {
-    if (selectedTier.upTo === currentPlan.mauLimit) {
+    if (selectedTier?.upTo === currentPlan.mauLimit) {
       return {
         isCurrent: true,
         text: t('dashboard.billing.currentPlan')
       };
     }
 
-    if (selectedTier.upTo < currentPlan.mauLimit && !selectedTier.upFrom) {
+    if (selectedTier?.upTo < currentPlan.mauLimit && !selectedTier.upFrom) {
       return {
         isDowngradable: true,
         text: t('dashboard.billing.downgrade')
