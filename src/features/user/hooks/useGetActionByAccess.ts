@@ -25,7 +25,7 @@ export const useGetActionByAccess = () => {
     (feature: AppFeatures, action: (params?: any) => void) => {
       let isAccessible = false;
 
-      if (userSubcription.isConfirmed && userSubcription.isSubscribed) {
+      if (userSubcription.isConfirmed) {
         isAccessible = true;
       }
 
