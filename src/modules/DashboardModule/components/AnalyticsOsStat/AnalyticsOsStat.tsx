@@ -72,7 +72,7 @@ export const AnalyticsOsStat: React.FC<AnalyticsOsStat> = ({ appId, dateFrom, da
 
       if (data.data && !data.error) {
         setOstats(
-          data.data.items
+          data.data
             ?.map((item: any) => {
               const deviceType = getOsType(item.value);
 

@@ -32,7 +32,7 @@ export const AnalyticsCountriesStat: React.FC<AnalyticsCountriesStatProps> = ({
 
       if (data.data && !data.error) {
         setCountryStats(
-          data.data.items?.map((item: any) => ({
+          data.data?.map((item: any) => ({
             label: item.value,
             value: item.total
           })) ?? []

@@ -76,7 +76,7 @@ export const AnalyticsDevicesStat: React.FC<AnalyticsDevicesStatProps> = ({
 
       if (data.data && !data.error) {
         setDeviceStats(
-          data.data.items?.map((item: any) => {
+          data.data?.map((item: any) => {
             const deviceType = getDeviceType(item.value);
 
             return {
