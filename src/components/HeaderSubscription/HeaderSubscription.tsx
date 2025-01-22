@@ -1,17 +1,22 @@
 import React, { useMemo } from 'react';
 import block from 'bem-cn';
 import { useTranslation } from 'react-i18next';
+import { useHistory } from 'react-router-dom';
 import { useGetUserSubscription } from '@hooks';
 import { IconInfoSuccess, IconInfoWarning } from '@components/Icon';
-import IconCircleFire from '@components/Icon/icons/icon-circle-fire';
-import './HeaderSubscription.scss';
 import { shortNumber, shortNumberWithComma } from '@utils';
+import './HeaderSubscription.scss';
 
 const b = block('HeaderSubscription');
 
-export const HeaderSubscription: React.FC = () => {
+interface HeaderSubscriptionProps {
+  isWarning?: boolean;
+}
+
+export const HeaderSubscription: React.FC<HeaderSubscriptionProps> = ({ isWarning }) => {
   const userSubcription = useGetUserSubscription();
   const { t } = useTranslation();
+  const history = useHistory();
 
   const progressPercent = useMemo(() => {
     const value =
@@ -25,7 +30,7 @@ export const HeaderSubscription: React.FC = () => {
   }, [userSubcription.mauLimit, userSubcription.mauUsage]);
 
   const getIcon = () => {
-    if (userSubcription.mauLimit && userSubcription.mauUsage > userSubcription.mauLimit) {
+    if (isWarning) {
       return <IconInfoWarning />;
     }
 
@@ -33,7 +38,12 @@ export const HeaderSubscription: React.FC = () => {
   };
 
   return (
-    <div className={b()}>
+    <div
+      className={b()}
+      onClick={() => {
+        history.push('/account/usage');
+      }}
+    >
       {getIcon()}
 
       <div className={b('container')}>

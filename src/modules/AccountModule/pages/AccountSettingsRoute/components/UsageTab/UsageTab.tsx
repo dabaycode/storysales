@@ -25,6 +25,7 @@ export const UsageTab: React.FC<UsageTabProps> = ({ isActive }) => {
   const isMobile = useIsMobile();
 
   const user = useSelector((state: RootState) => state.user.user);
+  const app = useSelector((store: RootState) => store.appManager);
 
   const [currentMonth, setCurrentMonth] = React.useState<number>(new Date().getMonth() + 1);
   const startOfMonth = useMemo(
@@ -110,7 +111,9 @@ export const UsageTab: React.FC<UsageTabProps> = ({ isActive }) => {
             <LineChart
               data={activeUsers}
               height={isMobile ? 200 : 400}
-              isLoading={isLoading}
+              isLoading={
+                isLoading && !(app.current || (app.status === 'loaded' && !app.appsList.length))
+              }
               width={chartInnerWidth}
             />
           </div>

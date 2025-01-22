@@ -5,6 +5,7 @@
   align-items: center;
   gap: 8px;
   color: map-get($theme-colors, 'black');
+  cursor: pointer;
 
 
   @media (max-width: map-get($grid-breakpoints, lg)) {

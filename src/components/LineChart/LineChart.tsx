@@ -169,6 +169,16 @@ export const LineChart = withTooltip<AreaProps, TooltipData>(
                 y={(d) => stockValueScale(getStockValue(d)) ?? 0}
                 yScale={stockValueScale}
               />
+              {data.length === 1 &&
+                data.map((d, i) => (
+                  <circle
+                    cx={dateScale(getDate(d))}
+                    cy={stockValueScale(getStockValue(d))}
+                    fill={accentColor}
+                    key={`dot-${i}`}
+                    r={3}
+                  />
+                ))}
             </Group>
 
             <Bar

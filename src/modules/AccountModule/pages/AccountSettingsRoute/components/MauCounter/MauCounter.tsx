@@ -1,10 +1,10 @@
 import React, { useMemo } from 'react';
 import block from 'bem-cn';
 import { useTranslation } from 'react-i18next';
-import './MauCounter.scss';
 import { FreshButton } from '@components/_fresh';
 import { Icon } from '@components';
 import { shortNumber } from '@utils';
+import './MauCounter.scss';
 
 const b = block('MauCounter');
 

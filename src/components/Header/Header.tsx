@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useMemo } from 'react';
 import { Link, useHistory } from 'react-router-dom';
 import block from 'bem-cn';
 import cn from 'classnames';
@@ -6,6 +6,7 @@ import { useTranslation } from 'react-i18next';
 import { useSelector } from 'react-redux';
 import { RootState, useAppDispatch } from '@store';
 import { UserRole } from '@features/user/types';
+import { DEFAULT_MAU_LIMIT } from '@features';
 import {
   Logo,
   IconSelectArrowFresh,
@@ -47,6 +48,25 @@ export const Header: React.FC<HeaderProps> = (props) => {
   const user = useSelector((state: RootState) => state.user.user);
   const userSubcription = useGetUserSubscription();
 
+  const isShowUpgrade = useMemo(() => {
+    if (
+      userSubcription.mauLimit &&
+      userSubcription.mauLimit !== DEFAULT_MAU_LIMIT &&
+      userSubcription.mauUsage >= userSubcription.mauLimit - 1000
+    ) {
+      return true;
+    }
+
+    if (
+      userSubcription.mauLimit === DEFAULT_MAU_LIMIT &&
+      userSubcription.mauUsage >= DEFAULT_MAU_LIMIT - 100
+    ) {
+      return true;
+    }
+
+    return false;
+  }, [userSubcription.mauLimit, userSubcription.mauUsage]);
+
   const getHeaderAction = () => {
     if (userSubcription.isUnpaid && !noSubscriptionStatus) {
       return (
@@ -62,9 +82,9 @@ export const Header: React.FC<HeaderProps> = (props) => {
     if (!noSubscriptionStatus && userSubcription.isLoaded) {
       return (
         <div className={b('subscriptionContainer')}>
-          <HeaderSubscription />
+          <HeaderSubscription isWarning={isShowUpgrade} />
 
-          {userSubcription.mauLimit > 0 && (
+          {isShowUpgrade && (
             <FreshButton
               leftIcon={<Icon name="upgrade-arrow" variant="icons" />}
               size="sm"
