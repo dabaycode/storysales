@@ -18,7 +18,6 @@ import { AnalyticsIndicator } from '../AnalyticsIndicator';
 import { AnalyticsDevicesStat } from '../AnalyticsDevicesStat';
 import { AnalyticsOsStat } from '../AnalyticsOsStat';
 import { AnalyticsCountriesStat } from '../AnalyticsCountriesStat';
-
 import './AnalyticsStoryGroupsTab.scss';
 
 const b = block('AnalyticsStoryGroupsTab');
@@ -35,12 +34,40 @@ export const AnalyticsStoryGroupsTab = () => {
   const appsState = useSelector((store: RootState) => store.appManager);
   const onGroupClick = useGetActionByAccess();
   const isMobile = useIsMobile();
+  const [groupRows, setGroupRows] = useState<FreshTableDataRow[] | null>(null);
+
+  const getGroupRow = (item: StoriesGroupBase): FreshTableDataRow => {
+    const watchDuration = item.statistic?.duration
+      ? shortEnglishHumanizer(item.statistic.duration * 1000)
+      : '0s';
+
+    return {
+      title: (
+        <div
+          className={b('tableCol', { first: true, link: true })}
+          onClick={() =>
+            onGroupClick(AppFeatures.EXTENDED_ANALITICS, () => {
+              history.push(`/dashboard/${appId}/analytics/${item.id}/stories`);
+            })
+          }
+        >
+          <img className={b('tableGroupImg')} src={item.image} />
+          <p className={b('tableText')}>{item.title}</p>
+        </div>
+      ),
+      open: item.statistic?.open || 0,
+      impression: item.statistic?.impression || 0,
+      duration: watchDuration,
+      clicks: item.statistic?.click || 0
+    };
+  };
 
   const [activeUsers, setActiveUsers] = useState<AppleStock[]>([]);
   const [isLoading, setIsLoading] = useState(true);
-
   const [dateFrom, setDateFrom] = useState<string>('');
   const [dateTo, setDateTo] = useState<string>('');
+
+  const [indicatorsData, setIndicatorsData] = useState<{ title: string; value: number }[]>([]);
 
   useEffect(() => {
     const getRangeFrom = () => {
@@ -70,6 +97,7 @@ export const AnalyticsStoryGroupsTab = () => {
   useEffect(() => {
     const fetchUsersData = async () => {
       setIsLoading(true);
+
       const { data } = await API.analytics.getUsers({
         appId,
         interval: 'day',
@@ -96,6 +124,14 @@ export const AnalyticsStoryGroupsTab = () => {
     }
   }, [dateFrom, dateTo, appId]);
 
+  useEffect(() => {
+    if (groups && status === 'loaded') {
+      setGroupRows(groups.map((group) => getGroupRow(group)));
+    } else {
+      setGroupRows([]);
+    }
+  }, [groups]);
+
   const [chartInnerWidth, setChartInnerWidth] = useState(0);
 
   const chartInnerRef = React.useRef<HTMLDivElement>(null);
@@ -121,32 +157,6 @@ export const AnalyticsStoryGroupsTab = () => {
     }
   }, [appId, range, dispatch, appsState]);
 
-  const getGroupRow = (item: StoriesGroupBase): FreshTableDataRow => {
-    const watchDuration = item.statistic?.duration
-      ? shortEnglishHumanizer(item.statistic.duration * 1000)
-      : '0s';
-
-    return {
-      title: (
-        <div
-          className={b('tableCol', { first: true, link: true })}
-          onClick={() =>
-            onGroupClick(AppFeatures.EXTENDED_ANALITICS, () => {
-              history.push(`/dashboard/${appId}/analytics/${item.id}/stories`);
-            })
-          }
-        >
-          <img className={b('tableGroupImg')} src={item.image} />
-          <p className={b('tableText')}>{item.title}</p>
-        </div>
-      ),
-      open: item.statistic?.open || 0,
-      impression: item.statistic?.impression || 0,
-      duration: watchDuration,
-      clicks: item.statistic?.click || 0
-    };
-  };
-
   const headerCols = [
     {
       title: t('dashboard.analytics.groups.title'),
@@ -170,26 +180,28 @@ export const AnalyticsStoryGroupsTab = () => {
     }
   ];
 
-  const groupRows = groups?.map((item) => getGroupRow(item));
+  useEffect(() => {
+    const data = [
+      {
+        title: t('dashboard.analytics.activeUsers'),
+        value: activeUsers.reduce((acc, item) => acc + item.close, 0)
+      },
+      {
+        title: t('dashboard.analytics.groups.open'),
+        value: groupRows?.reduce((acc, item) => acc + (Number(item.open) || 0), 0) || 0
+      },
+      {
+        title: t('dashboard.analytics.groups.impression'),
+        value: groupRows?.reduce((acc, item) => acc + (Number(item.impression) || 0), 0) || 0
+      },
+      {
+        title: t('dashboard.analytics.groups.clicks'),
+        value: groupRows?.reduce((acc, item) => acc + (Number(item.clicks) || 0), 0) || 0
+      }
+    ];
 
-  const indicatorsData = [
-    {
-      title: t('dashboard.analytics.activeUsers'),
-      value: activeUsers.reduce((acc, item) => acc + item.close, 0)
-    },
-    {
-      title: t('dashboard.analytics.groups.open'),
-      value: groupRows?.reduce((acc, item) => acc + (Number(item.open) || 0), 0) || 0
-    },
-    {
-      title: t('dashboard.analytics.groups.impression'),
-      value: groupRows?.reduce((acc, item) => acc + (Number(item.impression) || 0), 0) || 0
-    },
-    {
-      title: t('dashboard.analytics.groups.clicks'),
-      value: groupRows?.reduce((acc, item) => acc + (Number(item.clicks) || 0), 0) || 0
-    }
-  ];
+    setIndicatorsData(data);
+  }, [activeUsers, groupRows]);
 
   return (
     <div className={b()}>
@@ -197,7 +209,7 @@ export const AnalyticsStoryGroupsTab = () => {
       <div className={b('indicators')}>
         {indicatorsData.map((item) => (
           <AnalyticsIndicator
-            isLoading={isLoading}
+            isLoading={isLoading || status === 'pending'}
             key={item.title}
             title={item.title}
             value={item.value}
@@ -210,7 +222,7 @@ export const AnalyticsStoryGroupsTab = () => {
           <LineChart
             data={activeUsers}
             height={isMobile ? 200 : 400}
-            isLoading={isLoading}
+            isLoading={isLoading || status === 'pending'}
             width={chartInnerWidth}
           />
         </div>

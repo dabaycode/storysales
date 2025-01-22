@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import Pie from '@visx/shape/lib/shapes/Pie';
 import { Group } from '@visx/group';
 import { scaleOrdinal } from '@visx/scale';
@@ -10,7 +10,7 @@ export type PieChartProps = {
   width: number;
   height: number;
   isLoading?: boolean;
-  data: { label: string; value: number }[];
+  data: { label: string; value: number; id: string }[];
   margin?: { top: number; right: number; bottom: number; left: number };
 };
 
@@ -41,12 +41,14 @@ export const PieChart: React.FC<PieChartProps> = ({
   margin = defaultMargin,
   isLoading
 }) => {
+  const [hoveredValue, setHoveredValue] = useState<string | null>(null);
+
   if (width < 10) return null;
 
   const totalValue = data?.reduce((acc, item) => acc + item.value, 0);
 
   const getItemColor = scaleOrdinal({
-    domain: data?.map((d) => d.label),
+    domain: data?.map((d) => d.id),
     range: COLORS
   });
 
@@ -74,8 +76,12 @@ export const PieChart: React.FC<PieChartProps> = ({
           <>
             {data
               ?.sort((a, b) => b.value - a.value)
+              .filter((item) => item.value > 0)
               .map((item) => (
-                <div className={b('legendItem')} key={item.label}>
+                <div
+                  className={b('legendItem', { hovered: hoveredValue === item.id })}
+                  key={item.label}
+                >
                   <div className={b('legendItemContainer')}>
                     <div
                       className={b('legendColor')}
@@ -85,7 +91,12 @@ export const PieChart: React.FC<PieChartProps> = ({
                   </div>
                   <span className={b('legendValue')}>
                     {' '}
-                    {totalValue === 0 ? '0%' : `${((item.value / totalValue) * 100).toFixed(0)}%`}
+                    {totalValue === 0
+                      ? '0%'
+                      : `${(item.value / totalValue) * 100 > 1
+                        ? ((item.value / totalValue) * 100).toFixed(0)
+                        : '<1'
+                      }%`}
                   </span>
                 </div>
               ))}
@@ -110,7 +121,16 @@ export const PieChart: React.FC<PieChartProps> = ({
                   pie.arcs.map((arc, i) => {
                     const path = pie.path(arc);
                     return (
-                      <g key={`arc-${i}`}>
+                      <g
+                        key={`arc-${i}`}
+                        // transform={
+                        //   hoveredValue === arc.data.id
+                        //     ? `scale(1.1) translate(${centerX * -0.05}, ${centerY * -0.05})`
+                        //     : ''
+                        // }
+                        onMouseEnter={() => setHoveredValue(arc.data.id)}
+                        onMouseLeave={() => setHoveredValue(null)}
+                      >
                         <path d={path ?? ''} fill={getItemColor(arc.data.label)} />
                       </g>
                     );

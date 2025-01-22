@@ -15,7 +15,9 @@ export const AnalyticsCountriesStat: React.FC<AnalyticsCountriesStatProps> = ({
   dateFrom,
   dateTo
 }) => {
-  const [countryStats, setCountryStats] = useState<{ label: string; value: number }[]>([]);
+  const [countryStats, setCountryStats] = useState<{ label: string; value: number; id: string }[]>(
+    []
+  );
   const [isLoading, setIsLoading] = useState(true);
   const isMobile = useIsMobile();
 
@@ -32,9 +34,10 @@ export const AnalyticsCountriesStat: React.FC<AnalyticsCountriesStatProps> = ({
 
       if (data.data && !data.error) {
         setCountryStats(
-          data.data?.map((item: any) => ({
+          data.data?.map((item: any, index: number) => ({
             label: item.value,
-            value: item.total
+            value: item.total,
+            id: `${item.value}-${index}`
           })) ?? []
         );
       }
@@ -52,7 +55,8 @@ export const AnalyticsCountriesStat: React.FC<AnalyticsCountriesStatProps> = ({
       setCountryStats([
         {
           label: 'Nowhere',
-          value: 1
+          value: 1,
+          id: 'nowhere'
         }
       ]);
     }

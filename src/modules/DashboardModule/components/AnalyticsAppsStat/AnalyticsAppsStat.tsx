@@ -14,7 +14,7 @@ interface AnalyticsAppsStatProps {
 }
 
 export const AnalyticsAppsStat: React.FC<AnalyticsAppsStatProps> = ({ dateFrom, dateTo }) => {
-  const [appsStats, setAppsStats] = useState<{ label: string; value: number }[]>([]);
+  const [appsStats, setAppsStats] = useState<{ label: string; value: number; id: string }[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const isMobile = useIsMobile();
   const appManager = useSelector((store: RootState) => store.appManager);
@@ -34,6 +34,7 @@ export const AnalyticsAppsStat: React.FC<AnalyticsAppsStatProps> = ({ dateFrom, 
       if (data.data && !data.error) {
         setAppsStats(
           data.data?.map((item: any) => ({
+            id: item.value,
             label:
               appManager.appsList.find((app) => app.id === item.value)?.title ??
               t('dashboard.analytics.unknownApp'),
@@ -55,7 +56,8 @@ export const AnalyticsAppsStat: React.FC<AnalyticsAppsStatProps> = ({ dateFrom, 
       setAppsStats([
         {
           label: t('dashboard.analytics.allApps'),
-          value: 1
+          value: 1,
+          id: 'all'
         }
       ]);
     }

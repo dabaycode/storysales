@@ -14,12 +14,12 @@
   &__legend {
     display: flex;
     flex-direction: column;
-    gap: 14px;
+    gap: 8px;
     max-width: 50%;
     flex-shrink: 0;
 
     @media (max-width: map-get($grid-breakpoints, lg)) {
-      gap: 10px;
+      gap: 6px;
       max-width: 100%;
     }
   }
@@ -29,6 +29,19 @@
     justify-content: space-between;
     align-items: center;
     gap: 10px;
+    transition: 0.3s ease all;
+    border: 2px solid transparent;
+    padding: 4px;
+    border-radius: 4px;
+
+    &_hovered {
+      border-color: map-get($fresh-theme-colors, 'pink');
+    }
+
+    @media (max-width: map-get($grid-breakpoints, lg)) {
+      border: 1px solid transparent;
+      padding: 2px;
+    }
   }
 
   &__legendItemContainer {

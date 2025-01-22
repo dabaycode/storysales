@@ -34,19 +34,23 @@ export const MauCounter: React.FC<MauCounterProps> = ({ mau, mauLimit, month, on
         <p className={b('mau')}>
           {shortNumber(mau)}/{mauLimit ? shortNumber(mauLimit) : '∞'} {t('dashboard.usage.mau')}
         </p>
-        <div className={b('progress')}>
-          <div
-            className={b('progressBar')}
-            style={{
-              width: `${progressPercent}%`
-            }}
-          />
-        </div>
-        <p className={b('month')}>
-          {t(`monthes.${month}`)} {`${Math.round((mauLimit ? mau / mauLimit : 0) * 100)}%`}
-        </p>
+        {mauLimit > 0 && (
+          <>
+            <div className={b('progress')}>
+              <div
+                className={b('progressBar')}
+                style={{
+                  width: `${progressPercent}%`
+                }}
+              />
+            </div>
+            <p className={b('month')}>
+              {t(`monthes.${month}`)} {`${Math.round((mauLimit ? mau / mauLimit : 0) * 100)}%`}
+            </p>
+          </>
+        )}
       </div>
-      {onUpgradeClick && (
+      {onUpgradeClick && mauLimit > 0 && (
         <FreshButton
           leftIcon={<Icon name="upgrade-arrow" variant="icons" />}
           size="sm"

@@ -44,17 +44,22 @@ export const UsageTab: React.FC<UsageTabProps> = ({ isActive }) => {
   const [chartInnerWidth, setChartInnerWidth] = useState(0);
 
   useEffect(() => {
-    const handleResize = () => {
+    const observer = new ResizeObserver(() => {
       if (chartInnerRef.current) {
         setChartInnerWidth(chartInnerRef.current.offsetWidth);
       }
-    };
+    });
 
-    window.addEventListener('resize', handleResize);
-    handleResize();
+    const currentRef = chartInnerRef.current;
+
+    if (currentRef) {
+      observer.observe(currentRef);
+    }
 
     return () => {
-      window.removeEventListener('resize', handleResize);
+      if (currentRef) {
+        observer.unobserve(currentRef);
+      }
     };
   }, [isActive]);
 
@@ -111,9 +116,7 @@ export const UsageTab: React.FC<UsageTabProps> = ({ isActive }) => {
             <LineChart
               data={activeUsers}
               height={isMobile ? 200 : 400}
-              isLoading={
-                isLoading && !(app.current || (app.status === 'loaded' && !app.appsList.length))
-              }
+              isLoading={isLoading || app.status === 'loading'}
               width={chartInnerWidth}
             />
           </div>
