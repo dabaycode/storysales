@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useMemo } from 'react';
 import block from 'bem-cn';
 import { useTranslation } from 'react-i18next';
 import './MauCounter.scss';
@@ -18,6 +18,16 @@ interface MauCounterProps {
 export const MauCounter: React.FC<MauCounterProps> = ({ mau, mauLimit, month, onUpgradeClick }) => {
   const { t } = useTranslation();
 
+  const progressPercent = useMemo(() => {
+    const value = (mauLimit ? mau / mauLimit : 0) * 100;
+
+    if (value > 100) {
+      return 100;
+    }
+
+    return value;
+  }, [mau, mauLimit]);
+
   return (
     <div className={b()}>
       <div className={b('container')}>
@@ -28,7 +38,7 @@ export const MauCounter: React.FC<MauCounterProps> = ({ mau, mauLimit, month, on
           <div
             className={b('progressBar')}
             style={{
-              width: `${(mauLimit ? mau / mauLimit : 0) * 100}%`
+              width: `${progressPercent}%`
             }}
           />
         </div>

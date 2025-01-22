@@ -511,6 +511,7 @@
             "storiesTitle": "Stories",
             "logics": "Logics",
             "allApps": "All apps",
+            "unknownApp": "Unknown app",
             "quiz": "Quiz",
             "emptyText": "Add interactive widgets in your story",
             "resultLayers": "Result Layers",

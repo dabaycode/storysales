@@ -1,8 +1,11 @@
 import React, { useEffect, useState } from 'react';
 import { API } from '@services';
 import { useTranslation } from 'react-i18next';
+import { useSelector } from 'react-redux';
+import { RootState } from '@store';
 import { PieChart } from '@components';
 import { useIsMobile } from '@hooks';
+
 import './AnalyticsAppsStat.scss';
 
 interface AnalyticsAppsStatProps {
@@ -14,6 +17,7 @@ export const AnalyticsAppsStat: React.FC<AnalyticsAppsStatProps> = ({ dateFrom, 
   const [appsStats, setAppsStats] = useState<{ label: string; value: number }[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const isMobile = useIsMobile();
+  const appManager = useSelector((store: RootState) => store.appManager);
 
   const { t } = useTranslation();
 
@@ -30,7 +34,9 @@ export const AnalyticsAppsStat: React.FC<AnalyticsAppsStatProps> = ({ dateFrom, 
       if (data.data && !data.error) {
         setAppsStats(
           data.data?.map((item: any) => ({
-            label: item.value,
+            label:
+              appManager.appsList.find((app) => app.id === item.value)?.title ??
+              t('dashboard.analytics.unknownApp'),
             value: item.total
           })) ?? []
         );
@@ -39,10 +45,10 @@ export const AnalyticsAppsStat: React.FC<AnalyticsAppsStatProps> = ({ dateFrom, 
       setIsLoading(false);
     };
 
-    if (dateFrom && dateTo) {
+    if (dateFrom && dateTo && appManager.status === 'loaded') {
       fetchData();
     }
-  }, [dateFrom, dateTo]);
+  }, [appManager, dateFrom, dateTo]);
 
   useEffect(() => {
     if (!appsStats.length && !isLoading) {
@@ -58,9 +64,9 @@ export const AnalyticsAppsStat: React.FC<AnalyticsAppsStatProps> = ({ dateFrom, 
   return (
     <PieChart
       data={appsStats}
-      height={isMobile ? 100 : 200}
+      height={isMobile ? 130 : 200}
       isLoading={isLoading}
-      width={isMobile ? 100 : 200}
+      width={isMobile ? 130 : 200}
     />
   );
 };

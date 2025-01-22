@@ -102,22 +102,24 @@ export const PieChart: React.FC<PieChartProps> = ({
           width={width}
         />
       ) : (
-        <svg height={height} width={width}>
-          <Group left={centerX + margin.left} top={centerY + margin.top}>
-            <Pie data={data} innerRadius={0} outerRadius={radius} pieValue={(d) => d.value}>
-              {(pie) =>
-                pie.arcs.map((arc, i) => {
-                  const path = pie.path(arc);
-                  return (
-                    <g key={`arc-${i}`}>
-                      <path d={path ?? ''} fill={getItemColor(arc.data.label)} />
-                    </g>
-                  );
-                })
-              }
-            </Pie>
-          </Group>
-        </svg>
+        <div className={b('chart')}>
+          <svg height={height} width={width}>
+            <Group left={centerX + margin.left} top={centerY + margin.top}>
+              <Pie data={data} innerRadius={0} outerRadius={radius} pieValue={(d) => d.value}>
+                {(pie) =>
+                  pie.arcs.map((arc, i) => {
+                    const path = pie.path(arc);
+                    return (
+                      <g key={`arc-${i}`}>
+                        <path d={path ?? ''} fill={getItemColor(arc.data.label)} />
+                      </g>
+                    );
+                  })
+                }
+              </Pie>
+            </Group>
+          </svg>
+        </div>
       )}
     </div>
   );

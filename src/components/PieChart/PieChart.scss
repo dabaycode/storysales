@@ -7,13 +7,20 @@
   justify-content: space-between;
   align-items: center;
 
+  @media (max-width: map-get($grid-breakpoints, lg)) {
+    flex-wrap: wrap;
+  }
+
   &__legend {
     display: flex;
     flex-direction: column;
     gap: 14px;
+    max-width: 50%;
+    flex-shrink: 0;
 
     @media (max-width: map-get($grid-breakpoints, lg)) {
       gap: 10px;
+      max-width: 100%;
     }
   }
 
@@ -34,6 +41,7 @@
     width: 18px;
     height: 18px;
     border-radius: 4px;
+    flex-shrink: 0;
 
     @media (max-width: map-get($grid-breakpoints, lg)) {
       width: 14px;
@@ -61,5 +69,11 @@
       font-size: 12px;
       line-height: 14px;
     }
+  }
+
+  &__chart {
+    display: flex;
+    justify-content: center;
+    flex-grow: 1;
   }
 }
