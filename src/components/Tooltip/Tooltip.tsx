@@ -18,9 +18,11 @@ export const Tooltip: React.FC<TooltipProps> = ({ id, text, children }) => {
   return (
     <div className={b()}>
       {children}
-      <ReactTooltip isOpen={isOpen} target={id} toggle={toggle}>
-        {text}
-      </ReactTooltip>
+      {text && (
+        <ReactTooltip isOpen={isOpen} target={id} toggle={toggle}>
+          {text}
+        </ReactTooltip>
+      )}
     </div>
   );
 };

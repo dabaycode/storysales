@@ -66,7 +66,9 @@ export const AnalyticsStoryGroupsTab = () => {
   const [dateFrom, setDateFrom] = useState<string>('');
   const [dateTo, setDateTo] = useState<string>('');
 
-  const [indicatorsData, setIndicatorsData] = useState<{ title: string; value: number }[]>([]);
+  const [indicatorsData, setIndicatorsData] = useState<
+    { title: string; value: number; id: string }[]
+  >([]);
 
   useEffect(() => {
     const getRangeFrom = () => {
@@ -182,18 +184,22 @@ export const AnalyticsStoryGroupsTab = () => {
   useEffect(() => {
     const data = [
       {
+        id: 'activeUsers',
         title: t('dashboard.analytics.activeUsers'),
         value: activeUsers.reduce((acc, item) => acc + item.close, 0)
       },
       {
+        id: 'views',
         title: t('dashboard.analytics.groups.views'),
         value: groupRows?.reduce((acc, item) => acc + (Number(item.open) || 0), 0) || 0
       },
       {
+        id: 'impression',
         title: t('dashboard.analytics.groups.impression'),
         value: groupRows?.reduce((acc, item) => acc + (Number(item.impression) || 0), 0) || 0
       },
       {
+        id: 'clicks',
         title: t('dashboard.analytics.groups.clicks'),
         value: groupRows?.reduce((acc, item) => acc + (Number(item.clicks) || 0), 0) || 0
       }
@@ -208,9 +214,13 @@ export const AnalyticsStoryGroupsTab = () => {
       <div className={b('indicators')}>
         {indicatorsData.map((item) => (
           <AnalyticsIndicator
+            id={item.id}
             isLoading={isLoading || status === 'pending'}
             key={item.title}
             title={item.title}
+            tooltipText={
+              item.id === 'impression' ? t('dashboard.analytics.groups.impressionTooltip') : ''
+            }
             value={item.value}
           />
         ))}

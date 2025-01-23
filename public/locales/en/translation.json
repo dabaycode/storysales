@@ -550,6 +550,7 @@
                 "completionRate": "Completion rate",
                 "timeForComplete": "Time for complete",
                 "impression": "Impression",
+                "impressionTooltip": "The number of times users have viewed stories for more than one second.",
                 "duration": "Duration",
                 "clicks": "Clicks",
                 "noData": "No groups. No data."
