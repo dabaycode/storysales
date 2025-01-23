@@ -182,6 +182,10 @@ export const AnalyticsStoryGroupsTab = () => {
   useEffect(() => {
     const data = [
       {
+        title: t('dashboard.analytics.activeUsers'),
+        value: activeUsers.reduce((acc, item) => acc + item.close, 0)
+      },
+      {
         title: t('dashboard.analytics.groups.views'),
         value: groupRows?.reduce((acc, item) => acc + (Number(item.open) || 0), 0) || 0
       },
@@ -196,7 +200,7 @@ export const AnalyticsStoryGroupsTab = () => {
     ];
 
     setIndicatorsData(data);
-  }, [groupRows]);
+  }, [activeUsers, groupRows]);
 
   return (
     <div className={b()}>
