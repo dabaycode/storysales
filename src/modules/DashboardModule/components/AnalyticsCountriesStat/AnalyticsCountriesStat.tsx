@@ -1,8 +1,9 @@
 import React, { useEffect, useState } from 'react';
 import { API } from '@services';
+import iso3311a2 from 'iso-3166-1-alpha-2';
 import { PieChart } from '@components';
-import './AnalyticsCountriesStat.scss';
 import { useIsMobile } from '@hooks';
+import './AnalyticsCountriesStat.scss';
 
 interface AnalyticsCountriesStatProps {
   appId: string;
@@ -24,6 +25,7 @@ export const AnalyticsCountriesStat: React.FC<AnalyticsCountriesStatProps> = ({
   useEffect(() => {
     const fetchData = async () => {
       setIsLoading(true);
+      setCountryStats([]);
 
       const { data } = await API.analytics.getReport({
         appId,
@@ -34,11 +36,21 @@ export const AnalyticsCountriesStat: React.FC<AnalyticsCountriesStatProps> = ({
 
       if (data.data && !data.error) {
         setCountryStats(
-          data.data?.map((item: any, index: number) => ({
-            label: item.value,
-            value: item.total,
-            id: `${item.value}-${index}`
-          })) ?? []
+          data.data
+            ?.map((item: any, index: number) => ({
+              label: item.value.length === 2 ? iso3311a2.getCountry(item.value) : item.value,
+              value: item.total,
+              id: `${item.value}-${index}`
+            }))
+            .reduce((acc: any, item: any) => {
+              const existing = acc.find((i: any) => i.label === item.label);
+              if (existing) {
+                existing.value += item.value;
+              } else {
+                acc.push(item);
+              }
+              return acc;
+            }, []) ?? []
         );
       }
 

@@ -39,7 +39,7 @@ export const AnalyticsDevicesStat: React.FC<AnalyticsDevicesStatProps> = ({
   };
 
   const getDeviceType = (device: string) => {
-    if (device.includes('iphone') || device.includes('android')) {
+    if (device.includes('iphone') || device.includes('android') || device.includes('moble')) {
       return DeviceType.MOBILE;
     }
 
@@ -66,6 +66,7 @@ export const AnalyticsDevicesStat: React.FC<AnalyticsDevicesStatProps> = ({
   useEffect(() => {
     const fetchData = async () => {
       setIsLoading(true);
+      setDeviceStats([]);
 
       const { data } = await API.analytics.getReport({
         appId,
@@ -75,16 +76,21 @@ export const AnalyticsDevicesStat: React.FC<AnalyticsDevicesStatProps> = ({
       });
 
       if (data.data && !data.error) {
-        setDeviceStats(
-          data.data?.map((item: any) => {
-            const deviceType = getDeviceType(item.value);
+        const groupedData = data.data?.reduce((acc: any, item: any) => {
+          const deviceType = getDeviceType(item.value);
+          if (!acc[deviceType]) {
+            acc[deviceType] = { total: 0, type: deviceType };
+          }
+          acc[deviceType].total += item.total;
+          return acc;
+        }, {});
 
-            return {
-              icon: getDeviceIcon(deviceType),
-              title: deviceTranslation[deviceType],
-              value: item.total
-            };
-          }) ?? []
+        setDeviceStats(
+          Object.values(groupedData).map((item: any) => ({
+            icon: getDeviceIcon(item.type) as React.ReactElement,
+            title: deviceTranslation[item.type as DeviceType],
+            value: item.total
+          })) ?? []
         );
       }
 

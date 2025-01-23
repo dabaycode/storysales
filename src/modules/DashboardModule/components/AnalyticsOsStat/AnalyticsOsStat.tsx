@@ -62,6 +62,7 @@ export const AnalyticsOsStat: React.FC<AnalyticsOsStat> = ({ appId, dateFrom, da
   useEffect(() => {
     const fetchData = async () => {
       setIsLoading(true);
+      setOstats([]);
 
       const { data } = await API.analytics.getReport({
         appId,
@@ -71,26 +72,21 @@ export const AnalyticsOsStat: React.FC<AnalyticsOsStat> = ({ appId, dateFrom, da
       });
 
       if (data.data && !data.error) {
-        setOstats(
-          data.data
-            ?.map((item: any) => {
-              const deviceType = getOsType(item.value);
+        const groupedData = data.data?.reduce((acc: any, item: any) => {
+          const osType = getOsType(item.value);
+          if (!acc[osType]) {
+            acc[osType] = { total: 0, type: osType };
+          }
+          acc[osType].total += item.total;
+          return acc;
+        }, {});
 
-              return {
-                icon: getOsIcon(deviceType),
-                title: osTranslation[deviceType],
-                value: item.total
-              };
-            })
-            .reduce((acc: any, item: any) => {
-              const existingItem = acc.find((i: any) => i.title === item.title);
-              if (existingItem) {
-                existingItem.value += item.value;
-              } else {
-                acc.push(item);
-              }
-              return acc;
-            }, []) ?? []
+        setOstats(
+          Object.values(groupedData).map((item: any) => ({
+            icon: getOsIcon(item.type) as React.ReactElement,
+            title: osTranslation[item.type as OsType],
+            value: item.total
+          })) ?? []
         );
       }
 
