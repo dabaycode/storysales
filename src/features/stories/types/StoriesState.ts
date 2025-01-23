@@ -46,7 +46,7 @@ export interface StoriesState {
     lastPublishedStoryId: string | null;
     isActiveLayerWithoutBackground?: boolean;
   };
-  filter: 'all' | 'draft' | 'active' | StoryStatus | string;
+  filter: 'all' | 'draft' | 'active' | 'unpublished' | StoryStatus | string;
   status: 'idle' | 'pending' | 'loaded';
   creatingStatus: 'notcreated' | 'creating' | 'created';
   savingStatus: 'saved' | 'saving' | 'error';

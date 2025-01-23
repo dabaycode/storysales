@@ -333,6 +333,7 @@
             "all": "All",
             "draft": "Draft",
             "published": "Published",
+            "unpublished": "Unpublished",
             "hidden": "Hidden",
             "expired": "Expired",
             "add": "Add new story",

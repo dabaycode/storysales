@@ -24,6 +24,7 @@ export const StoriesFilter: React.FC<StoriesFilterProps> = ({ className, type })
     draft: 0,
     active: 0,
     archive: 0,
+    unpublished: 0,
     haveUnpublishedChanges: 0
   });
 
@@ -33,6 +34,7 @@ export const StoriesFilter: React.FC<StoriesFilterProps> = ({ className, type })
       draft: 0,
       active: 0,
       archive: 0,
+      unpublished: 0,
       haveUnpublishedChanges: 0
     };
 
@@ -73,6 +75,11 @@ export const StoriesFilter: React.FC<StoriesFilterProps> = ({ className, type })
       id: StoryStatus.ACTIVE,
       title: t('dashboard.stories.published'),
       count: counts.active
+    },
+    {
+      id: StoryStatus.UNPUBLISHED,
+      title: t('dashboard.stories.unpublished'),
+      count: counts.unpublished
     },
     {
       id: 'haveUnpublishedChanges',

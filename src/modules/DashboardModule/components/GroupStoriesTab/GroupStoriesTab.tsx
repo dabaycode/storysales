@@ -16,9 +16,9 @@ import { useFetchStories } from '@features/stories/hooks';
 import { useGroup } from '@features/groups/hooks';
 import { Icon, IconEditFresh } from '@components';
 import { FreshButton } from '@components/_fresh';
-import { useIsMobile } from '@hooks';
-import './GroupStoriesTab.scss';
 import { getActiveStoriesFlattenedArr } from '@utils';
+import { useGetUserSubscription } from '@hooks';
+import './GroupStoriesTab.scss';
 
 const b = block('GroupStoriesTab');
 
@@ -35,23 +35,26 @@ export const GroupStoriesTab: React.FC<StoriesTabType> = ({ type }) => {
   const storiesGroup = useGroup(groupId, type);
   const stories = useSelector((store: RootState) => store.stories.stories);
   const currentLocale = useSelector((store: RootState) => store.appManager.currentLocale);
-
+  const subscription = useGetUserSubscription();
   const isChangesExists = useMemo(
     () =>
       currentLocale
         ? getActiveStoriesFlattenedArr(stories).find(
           (story) =>
-            story.isHasUnpublishedChanges ||
-            story.storyData[currentLocale].status === StoryStatus.DRAFT
+            (story.isHasUnpublishedChanges &&
+              (story.storyData[currentLocale].status === StoryStatus.DRAFT ||
+                story.storyData[currentLocale].status === StoryStatus.ACTIVE)) ||
+            story.storyData[currentLocale].status === StoryStatus.DRAFT ||
+            (story.storyData[currentLocale].status === StoryStatus.UNPUBLISHED &&
+              (!subscription.mauLimit ||
+                (subscription.mauLimit && subscription.mauUsage < subscription.mauLimit)))
         )
         : false,
     [stories]
   );
 
   const { t } = useTranslation();
-
   const dispatch = useAppDispatch();
-  const isMobile = useIsMobile();
 
   const handleChangeSatusToAllStories = (status: StoryStatus) => {
     dispatch(

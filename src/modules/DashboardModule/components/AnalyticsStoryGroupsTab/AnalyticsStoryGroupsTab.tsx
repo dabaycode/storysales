@@ -25,7 +25,6 @@ const b = block('AnalyticsStoryGroupsTab');
 export const AnalyticsStoryGroupsTab = () => {
   const dispatch = useAppDispatch();
   const history = useHistory();
-
   const { t } = useTranslation();
   const { appId } = useParams<{ appId: string }>();
   const groups = useSelector((store: RootState) => store.groupsAnalytic.data);
@@ -183,11 +182,7 @@ export const AnalyticsStoryGroupsTab = () => {
   useEffect(() => {
     const data = [
       {
-        title: t('dashboard.analytics.activeUsers'),
-        value: activeUsers.reduce((acc, item) => acc + item.close, 0)
-      },
-      {
-        title: t('dashboard.analytics.groups.open'),
+        title: t('dashboard.analytics.groups.views'),
         value: groupRows?.reduce((acc, item) => acc + (Number(item.open) || 0), 0) || 0
       },
       {
@@ -201,7 +196,7 @@ export const AnalyticsStoryGroupsTab = () => {
     ];
 
     setIndicatorsData(data);
-  }, [activeUsers, groupRows]);
+  }, [groupRows]);
 
   return (
     <div className={b()}>

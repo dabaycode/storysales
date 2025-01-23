@@ -35,6 +35,7 @@ export const AnalyticsInteractionsTab = () => {
   const groups = useSelector((store: RootState) => store.groupsAnalytic.data);
   const groupStatus = useSelector((store: RootState) => store.groups.status);
   const range = useSelector((store: RootState) => store.storiesAnalyticsGroup.range);
+  const appManager = useSelector((store: RootState) => store.appManager);
 
   const [currentGroupId, setCurrentGroupId] = useState<string>('');
 
@@ -72,7 +73,7 @@ export const AnalyticsInteractionsTab = () => {
     ) {
       dispatch(fetchAnalyticsStoriesGroup({ appId, groupId: currentGroupId, range }));
     }
-  }, [appId, dispatch, currentGroupId, range, appsState]);
+  }, [appId, dispatch, currentGroupId, range, appsState, appManager.current]);
 
   return (
     <div className={b()}>

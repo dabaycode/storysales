@@ -72,7 +72,6 @@ export const DashboardStories: React.FC<PropsType> = ({ isLoading, type }) => {
   } | null>(null);
 
   useGroupPublish(appId, groupId, type, storiesStatus === 'loaded');
-
   const [previewStoryId, setPreviewStoryId] = useState<string | null>(null);
 
   const defaultLocale = useSelector(
@@ -268,6 +267,10 @@ export const DashboardStories: React.FC<PropsType> = ({ isLoading, type }) => {
       return t('dashboard.stories.published');
     }
 
+    if (status === StoryStatus.UNPUBLISHED) {
+      return t('dashboard.stories.unpublished');
+    }
+
     return t('dashboard.stories.draft');
   };
 
@@ -345,7 +348,11 @@ export const DashboardStories: React.FC<PropsType> = ({ isLoading, type }) => {
                           </Link>
                         )}
                         {(story.storyData[currentLocale].status === StoryStatus.DRAFT ||
-                          story.isHasUnpublishedChanges) &&
+                          story.isHasUnpublishedChanges ||
+                          (story.storyData[currentLocale].status === StoryStatus.UNPUBLISHED &&
+                            (!subscription.mauLimit ||
+                              (subscription.mauLimit &&
+                                subscription.mauUsage < subscription.mauLimit)))) &&
                           story.background.type !== BackgroundColorType.TRANSPARENT && (
                             <button
                               className={b('btn')}
