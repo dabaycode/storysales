@@ -1014,17 +1014,34 @@ export const fetchGetStories = createAsyncThunk(
       selectedLayersGroupId?: string;
       currentLocale: string;
     },
-    { dispatch }
+    { dispatch, getState }
   ) => {
     dispatch(storiesSlice.actions.setLoadingStatus('pending'));
 
+    const { appManager } = getState() as RootState;
+
     const stories = await API.stories.getList(params);
+    const appLocales = appManager.current?.appLocalization.languages.map(
+      (lang: any) => lang.shortName
+    );
 
     const { data, error } = stories.data;
 
     if (data && !error) {
       const rawStories = data
-        .filter((item: any) => item.story_data && Object.keys(item.story_data).length)
+        .filter((item: any) => {
+          if (appLocales?.length && item.story_data) {
+            const storyLocales = Object.keys(item.story_data);
+
+            if (!storyLocales.length) {
+              return false;
+            }
+
+            return appLocales.every((locale: string) => storyLocales.includes(locale));
+          }
+
+          return false;
+        })
         .map((item: any) => convertStoryFromRaw(item, params.currentLocale, 'exist'));
       const storiesByLayers = getStoriesByLayers(rawStories);
 

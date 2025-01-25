@@ -941,16 +941,32 @@ export const templateStoriesSlice = createSlice({
 
 export const fetchGetTemplateStories = createAsyncThunk(
   'templateStories/fetchGetStories',
-  async (params: { templateId: string; currentLocale: string }, { dispatch }) => {
+  async (params: { templateId: string; currentLocale: string }, { dispatch, getState }) => {
     dispatch(templateStoriesSlice.actions.setLoadingStatus('pending'));
 
-    const stories = await API.templateStories.getList(params);
+    const { appManager } = getState() as RootState;
 
+    const stories = await API.templateStories.getList(params);
+    const appLocales = appManager.current?.appLocalization.languages.map(
+      (lang: any) => lang.shortName
+    );
     const { data, error } = stories.data;
 
     if (data && !error) {
       const rawStories = data
-        .filter((item: any) => item.story_data && Object.keys(item.story_data).length)
+        .filter((item: any) => {
+          if (appLocales?.length && item.story_data) {
+            const storyLocales = Object.keys(item.story_data);
+
+            if (!storyLocales.length) {
+              return false;
+            }
+
+            return appLocales.every((locale: string) => storyLocales.includes(locale));
+          }
+
+          return false;
+        })
         .map((item: any) => convertStoryFromRaw(item, params.currentLocale, 'exist'));
       const storiesByLayers = getStoriesByLayers(rawStories);
       dispatch(templateStoriesSlice.actions.initStories(storiesByLayers));

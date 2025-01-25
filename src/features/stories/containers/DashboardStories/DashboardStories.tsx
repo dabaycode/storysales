@@ -84,6 +84,10 @@ export const DashboardStories: React.FC<PropsType> = ({ isLoading, type }) => {
     () =>
       getActiveStoriesFlattenedArr(stories)
         .filter((story) => {
+          if (!story.storyData[currentLocale]) {
+            return false;
+          }
+
           if (filter === 'all') {
             return true;
           }
