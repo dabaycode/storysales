@@ -1023,9 +1023,9 @@ export const fetchGetStories = createAsyncThunk(
     const { data, error } = stories.data;
 
     if (data && !error) {
-      const rawStories = data.map((item: any) =>
-        convertStoryFromRaw(item, params.currentLocale, 'exist')
-      );
+      const rawStories = data
+        .filter((item: any) => item.story_data && Object.keys(item.story_data).length)
+        .map((item: any) => convertStoryFromRaw(item, params.currentLocale, 'exist'));
       const storiesByLayers = getStoriesByLayers(rawStories);
 
       dispatch(
