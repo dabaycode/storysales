@@ -179,7 +179,8 @@ export const StoryDesignTools: React.FC = () => {
         payload: {
           background: {
             ...background,
-            isFilled: selectedStory?.background.isFilled ?? false
+            isFilled: selectedStory?.background.isFilled ?? false,
+            fileId: ''
           }
         }
       });
