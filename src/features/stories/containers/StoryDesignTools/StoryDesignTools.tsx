@@ -180,7 +180,8 @@ export const StoryDesignTools: React.FC = () => {
           background: {
             ...background,
             isFilled: selectedStory?.background.isFilled ?? false,
-            fileId: ''
+            fileId: '',
+            metadata: null
           }
         }
       });

@@ -15,6 +15,8 @@ interface AuthData {
   expirationTime: string;
 }
 
+const HALF_HOUR_IN_SECONDS = 30000;
+
 export class Auth {
   static get isLoggedIn(): boolean {
     return localStorage.getItem(AUTH_STORAGE_KEY) !== null;
@@ -84,7 +86,7 @@ export class Auth {
   static refreshAccessToken() {
     const jwt = parseJwt(Auth.storage?.accessToken);
 
-    if (Auth.storage && DateTime.now().toSeconds() - 1000 > jwt.exp) {
+    if (Auth.storage && DateTime.now().toSeconds() - HALF_HOUR_IN_SECONDS > jwt.exp) {
       axios({
         method: 'post',
         url: '/auth/refresh',
