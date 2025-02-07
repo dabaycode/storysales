@@ -46,6 +46,7 @@ export const useGetActionByAccess = () => {
           })
         );
       } else if (!userSubcription.isConfirmed) {
+        console.log(userSubcription);
         dispatch(
           informSlice.actions.addMessage({
             type: MessageTypes.CONFIRM_EMAIL,

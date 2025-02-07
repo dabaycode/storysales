@@ -76,7 +76,7 @@ export const useGetUserSubscription = () => {
         subscriptionStart: user.subscriptionStart,
         subscriptionFinish: user.subscriptionFinish
       });
-    } else if (user.id && products.length) {
+    } else if (user.id) {
       const isUnpaid =
         user.subscriptionStatus === UserSubscriptionStatus.INCOMPLETE ||
         user.subscriptionStatus === UserSubscriptionStatus.UNPAID ||
@@ -94,7 +94,9 @@ export const useGetUserSubscription = () => {
         mauUsage: user.mauUsage,
         priceId: user.priceId,
         subscriptionStart: user.subscriptionStart,
-        price: products[0].tiers?.find((tier) => tier.upTo === user.mauLimit)?.flatAmount || 0,
+        price: products.length
+          ? products[0].tiers?.find((tier) => tier.upTo === user.mauLimit)?.flatAmount || 0
+          : 0,
         currency: 'usd',
         isSubscribed:
           user.subscriptionStatus === UserSubscriptionStatus.TRIALING ||
