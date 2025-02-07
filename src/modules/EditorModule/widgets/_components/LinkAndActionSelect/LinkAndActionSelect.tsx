@@ -331,7 +331,7 @@ export const LinkAndActionSelect: React.FC<LinkAndActionSelectProps> = ({
             {t('editor.customNote')}{' '}
             <a
               className={b('noteLink')}
-              href="https://docs.storysdk.com/"
+              href="https://docs.storysdk.com/tutorial/widgets/button#custom-action"
               rel="noreferrer"
               target="_blank"
             >
