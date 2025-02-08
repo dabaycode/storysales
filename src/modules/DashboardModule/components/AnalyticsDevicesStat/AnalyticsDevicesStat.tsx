@@ -39,7 +39,7 @@ export const AnalyticsDevicesStat: React.FC<AnalyticsDevicesStatProps> = ({
   };
 
   const getDeviceType = (device: string) => {
-    if (device.includes('iphone') || device.includes('android') || device.includes('moble')) {
+    if (device.includes('iphone') || device.includes('android') || device.includes('mobile')) {
       return DeviceType.MOBILE;
     }
 
