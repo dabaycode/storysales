@@ -140,7 +140,7 @@ export const PriceMauCard: React.FC<PriceMauCardProps> = ({ priceId, currentPlan
           t('dashboard.billing.free')
         ) : (
           <>
-            {selectedTier.price / 100} {getCurrencySymbol(currentPlan.currency)}
+            {selectedTier.price / 100} {getCurrencySymbol(currentPlan.currency)} /{t('plans.month')}
           </>
         )}{' '}
         {t('dashboard.billing.upTo')} {selectedTier.upFrom ? '∞' : formatNumber(selectedTier.upTo)}{' '}

@@ -57,7 +57,8 @@ export const SubscriptionCard: React.FC = () => {
           <span className={b('infoItemValue')}>
             {userSubcription.price > 0 ? (
               <>
-                {userSubcription.price / 100} {getCurrencySymbol(userSubcription.currency)}
+                {userSubcription.price / 100} {getCurrencySymbol(userSubcription.currency)} /
+                {t('plans.month')}
               </>
             ) : (
               t('dashboard.billing.free')

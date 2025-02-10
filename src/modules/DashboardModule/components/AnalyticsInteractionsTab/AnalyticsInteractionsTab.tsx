@@ -16,7 +16,7 @@ import Skeleton from 'react-loading-skeleton';
 import { DateTime } from 'luxon';
 import cn from 'classnames';
 import { useTranslation } from 'react-i18next';
-import { IconChartFresh } from '@components';
+import { IconChartFresh, IconLoader } from '@components';
 import './AnalyticsInteractionsTab.scss';
 
 const b = block('AnalyticsInteractionsTab');
@@ -30,6 +30,9 @@ export const AnalyticsInteractionsTab = () => {
 
   const groupData = useSelector((store: RootState) => store.storiesAnalyticsGroup.data);
   const loadStatus = useSelector((store: RootState) => store.storiesAnalyticsGroup.status);
+  const storyLoadStatus = useSelector(
+    (store: RootState) => store.storiesAnalyticsGroup.storyStatus
+  );
   const appsState = useSelector((store: RootState) => store.appManager);
   const appLoadStatus = appsState.status;
   const groups = useSelector((store: RootState) => store.groupsAnalytic.data);
@@ -161,12 +164,19 @@ export const AnalyticsInteractionsTab = () => {
                           <div className={b('storyStatButtonContainer')}>
                             <button
                               className={b('storyStatButton')}
+                              disabled={storyLoadStatus === 'pending'}
                               onClick={() => handleMoreOpen(story.id)}
                             >
-                              <IconChartFresh className={b('storyStatButtonIcon')} />
-                              <span className={b('storyStatButtonText')}>
-                                {t('dashboard.analytics.more')}
-                              </span>
+                              {storyLoadStatus === 'pending' ? (
+                                <IconLoader className={b('storyStatLoadIcon').toString()} />
+                              ) : (
+                                <>
+                                  <IconChartFresh className={b('storyStatButtonIcon').toString()} />
+                                  <span className={b('storyStatButtonText')}>
+                                    {t('dashboard.analytics.more')}
+                                  </span>
+                                </>
+                              )}
                             </button>
                           </div>
                         </div>

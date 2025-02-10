@@ -55,6 +55,12 @@ export const API = {
         url: `/analytics/report?start_date=${params.dateFrom}&end_date=${params.dateTo}&unit=${params.unit
           }${params.appId ? `&app_id=${params.appId}` : ''}`
       });
+    },
+    getWidgets(params: { storyId: string; dateFrom: string; dateTo: string }) {
+      return axios({
+        method: 'get',
+        url: `/analytics/widgets/${params.storyId}?start_date=${params.dateFrom}&end_date=${params.dateTo}`
+      });
     }
   },
   apps: {
@@ -578,7 +584,7 @@ export const API = {
           }
         });
 
-        // Story design sync end
+        //  Story design sync end
       }
 
       return axios({
@@ -628,7 +634,7 @@ export const API = {
           }));
         }
 
-        // @ts-ignore
+        //  @ts-ignore
         data.story_data[locale] = {
           status: 'draft',
           is_hidden: false,
@@ -752,7 +758,7 @@ export const API = {
           {}
         );
 
-        // Story design sync
+        //  Story design sync
 
         locales.forEach((locale: string) => {
           if (
@@ -763,13 +769,13 @@ export const API = {
           ) {
             try {
               data.story_data[locale] = {
-                // @ts-ignore
+                //  @ts-ignore
                 ...story.storyData[locale],
                 history: {
-                  // @ts-ignore
+                  //  @ts-ignore
                   ...story.storyData[locale].history,
                   story_data: {
-                    // @ts-ignore
+                    //  @ts-ignore
                     ...story.storyData[locale].history?.story_data,
                     widgets: story.widgets.map((widget: WidgetObjectType) => {
                       let newWidget = { ...widget } as WidgetObjectType;
@@ -780,7 +786,7 @@ export const API = {
                         ];
 
                       if (textSyncLimits) {
-                        // @ts-ignore
+                        //  @ts-ignore
                         const localeWidget =
                           story.storyData[locale].history.story_data?.widgets.find(
                             (w: WidgetObjectType) => w.id === widget.id
@@ -808,7 +814,7 @@ export const API = {
                               ) {
                                 newWidget = {
                                   ...newWidget,
-                                  // @ts-ignore
+                                  //  @ts-ignore
                                   content: {
                                     ...newWidget.content,
                                     params: {
@@ -845,7 +851,7 @@ export const API = {
           }
         });
 
-        // Story design sync end
+        //  Story design sync end
       }
 
       return axios({
@@ -912,9 +918,9 @@ export const API = {
       if (params.file) {
         let ext = 'png';
 
-        // @ts-ignore
+        //  @ts-ignore
         if (params.file.name) {
-          // @ts-ignore
+          //  @ts-ignore
           ext = params.file.name.split('.').pop();
         }
 

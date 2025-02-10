@@ -192,6 +192,23 @@
     transition: .225s all ease-in-out;
   }
 
+  &__storyStatLoadIcon {
+    width: 20px;
+    height: 20px;
+    animation: spin 1s linear infinite;
+  }
+
+  @keyframes spin {
+    0% {
+      transform: rotate(0deg);
+    }
+
+    100% {
+      transform: rotate(360deg);
+    }
+  }
+
+
   &__storyStatButtonText {
     font-weight: 600;
     font-size: 14px;

@@ -148,6 +148,7 @@ import IconStatDesktop from './icon-stat-desktop';
 import IconStatIos from './icon-stat-ios';
 import IconStatWeb from './icon-stat-web';
 import IconStatAndroid from './icon-stat-android';
+import IconLoader from './icon-loader';
 
 export {
   IconElementAlignBottom,
@@ -299,5 +300,6 @@ export {
   IconStatDesktop,
   IconStatIos,
   IconStatWeb,
-  IconStatAndroid
+  IconStatAndroid,
+  IconLoader
 };

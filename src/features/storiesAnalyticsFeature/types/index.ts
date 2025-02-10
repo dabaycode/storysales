@@ -48,6 +48,7 @@ export const STAT_WIDGETS_TYPES = [
   WidgetsTypes.SLIDER,
   WidgetsTypes.QUESTION,
   WidgetsTypes.CLICK_ME,
+  WidgetsTypes.LINK,
   WidgetsTypes.TALK_ABOUT,
   WidgetsTypes.EMOJI_REACTION,
   WidgetsTypes.CHOOSE_ANSWER,
@@ -60,6 +61,7 @@ export const STAT_WIDGETS_TYPES = [
 export const WIDGETS_WITH_BACKGROUND = [
   WidgetsTypes.QUESTION,
   WidgetsTypes.CLICK_ME,
+  WidgetsTypes.LINK,
   WidgetsTypes.QUIZ_MULTIPLE_ANSWERS,
   WidgetsTypes.QUIZ_MULTIPLE_ANSWER_WITH_IMAGE,
   WidgetsTypes.QUIZ_ONE_ANSWER,

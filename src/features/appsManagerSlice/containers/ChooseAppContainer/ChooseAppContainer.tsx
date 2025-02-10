@@ -60,7 +60,7 @@ export const ChooseAppContainer: React.FC = () => {
                   control={
                     <button className={b('selectBtn')}>
                       <span className={b('selectBtnText')}>{state.current.title}</span>
-                      <IconSelectArrowFresh className={b('selectBtnArrow')} />
+                      <IconSelectArrowFresh className={b('selectBtnArrow').toString()} />
                     </button>
                   }
                   targetElementForClose=".SearchSelect__optionsItem"

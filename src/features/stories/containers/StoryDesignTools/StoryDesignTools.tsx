@@ -587,19 +587,7 @@ export const StoryDesignTools: React.FC = () => {
           {isPublished ? (
             <SettingsButton
               icon={<Icon name="archive" />}
-              onClick={() =>
-                onActionClickCollaborator(AppCollaborationFeatures.PUBLISH_STORIES, () =>
-                  !isPublished
-                    ? onActionClick(AppFeatures.PUBLISH_STORIES, () => {
-                      interactiveWidgetIds.length > 0
-                        ? onActionClick(AppFeatures.INTERACTIVE_WIDGETS, () => {
-                          handleChangeSatus(StoryStatus.ACTIVE);
-                        })
-                        : handleChangeSatus(StoryStatus.ACTIVE);
-                    })
-                    : handleChangeSatus(StoryStatus.DRAFT)
-                )
-              }
+              onClick={() => handleChangeSatus(StoryStatus.DRAFT)}
             >
               {t('dashboard.stories.removeToDraft')}
             </SettingsButton>
