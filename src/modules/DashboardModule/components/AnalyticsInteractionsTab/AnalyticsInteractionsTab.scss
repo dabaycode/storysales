@@ -25,11 +25,7 @@
     border: 1px solid #E9E6E9;
     transition: .2s border ease-in;
     text-decoration: none;
-
-    // &_marginRight {
-    //   margin-right: 12px;
-    // }
-
+    flex-shrink: 0;
 
     &:focus {
       color: #fff;

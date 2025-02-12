@@ -119,7 +119,8 @@ export const PriceMauCard: React.FC<PriceMauCardProps> = ({ priceId, currentPlan
     <div className={b()}>
       <div className={b('titleContainer')}>
         <p className={b('title')}>
-          {t('plans.monthly')} {t('plans.pricing')}
+          {getCurrencySymbol(currentPlan.currency)}
+          {selectedTier.price / 100} /{t('plans.month')}
         </p>
         <p className={b('mauLimit')}>
           {selectedTier.upFrom ? '∞' : formatNumber(selectedTier.upTo)} {t('dashboard.usage.mau')}
@@ -140,7 +141,7 @@ export const PriceMauCard: React.FC<PriceMauCardProps> = ({ priceId, currentPlan
           t('dashboard.billing.free')
         ) : (
           <>
-            {selectedTier.price / 100} {getCurrencySymbol(currentPlan.currency)} /{t('plans.month')}
+            {selectedTier.price / 100} {getCurrencySymbol(currentPlan.currency)}
           </>
         )}{' '}
         {t('dashboard.billing.upTo')} {selectedTier.upFrom ? '∞' : formatNumber(selectedTier.upTo)}{' '}

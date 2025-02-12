@@ -372,7 +372,7 @@ export const StoryEditor: React.FC<StoryEditorProps> = ({
           <StorySizeToogle
             size={currentSizePreset}
             onChange={(size: SizePresetKeys) => {
-              onChangeSizePreset(size, story.widgets.length === 0);
+              onChangeSizePreset(size, story.widgets.length > 0);
             }}
           />
         )}

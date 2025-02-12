@@ -46,7 +46,14 @@ export const Header: React.FC<HeaderProps> = (props) => {
   const { t } = useTranslation();
 
   const user = useSelector((state: RootState) => state.user.user);
+  const appManager = useSelector((state: RootState) => state.appManager);
   const userSubcription = useGetUserSubscription();
+
+  const isHaveOwnerApp = useMemo(
+    () =>
+      appManager.appsList.length > 0 && appManager.appsList.find((app) => app.ownerId === user.id),
+    [appManager.appsList, user.id]
+  );
 
   const isShowUpgrade = useMemo(() => {
     if (
@@ -79,7 +86,7 @@ export const Header: React.FC<HeaderProps> = (props) => {
       );
     }
 
-    if (!noSubscriptionStatus && userSubcription.isLoaded) {
+    if (!noSubscriptionStatus && userSubcription.isLoaded && isHaveOwnerApp) {
       return (
         <div className={b('subscriptionContainer')}>
           <HeaderSubscription isWarning={isShowUpgrade} />

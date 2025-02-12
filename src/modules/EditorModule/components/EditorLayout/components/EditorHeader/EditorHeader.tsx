@@ -1,4 +1,4 @@
-import React, { useState, useMemo, memo, useCallback } from 'react';
+import React, { useState, useMemo, memo, useCallback, useEffect } from 'react';
 import { useHistory, useParams } from 'react-router-dom';
 import { useSelector } from 'react-redux';
 import block from 'bem-cn';
@@ -47,6 +47,10 @@ export const EditorHeader: React.FC = memo(() => {
     (store: RootState) => store[currentStoriesType].editor.selectedLayersGroupId
   );
   const currentApp = useSelector((store: RootState) => store.appManager.current);
+  const appLocalizations = useSelector(
+    (store: RootState) => store.appManager.current?.appLocalization.languages
+  );
+  const appLocalizationsArr = appLocalizations?.map((item: any) => item.shortName);
 
   const selectedStory = selectedLayersGroupId ? stories[selectedLayersGroupId] : null;
 
@@ -64,6 +68,32 @@ export const EditorHeader: React.FC = memo(() => {
   const templates = useSelector((store: RootState) => store.templates.templates);
   const currentGroup = useGetCurrentGroup(type, templateId ?? groupId, !!templateId);
   const currentSizePreset = useCurrentSizePreset(currentGroup);
+
+  const [unpublishedLocales, setUnpublishedLocales] = useState<
+    {
+      id: string;
+      title: string;
+    }[]
+  >([]);
+
+  useEffect(() => {
+    const storiesArr = getStoriesFlattenedArr(stories);
+    const locales: string[] = [];
+
+    storiesArr.forEach((story) => {
+      for (const locale in story.storyData) {
+        if (story.storyData[locale].history?.story_data && appLocalizationsArr?.includes(locale)) {
+          locales.push(locale);
+        }
+      }
+    });
+
+    setUnpublishedLocales(
+      locales
+        .filter((item, index) => locales.indexOf(item) === index)
+        .map((item) => ({ id: item, title: t(`locales.${item}`) }))
+    );
+  }, [stories]);
 
   const getGroups = () => {
     switch (type) {
@@ -138,7 +168,7 @@ export const EditorHeader: React.FC = memo(() => {
         >
           {t('editor.header.back')}
         </HeaderButton>
-        <LocaleSelector />
+        <LocaleSelector localesWithWarning={unpublishedLocales.map((locale) => locale.id)} />
       </div>
       <div className={b('column')}>
         <GroupSelector currentId={currentId} groups={groupList} onChange={handleSelectGroup} />

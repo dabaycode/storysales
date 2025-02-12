@@ -25,9 +25,19 @@ export const LocaleSelector: React.FC<LocaleSelectorProps> = memo(
     const app = useSelector((store: RootState) => store.appManager);
     const storyEditorDispatch = useStoryEditorDispatch();
 
+    const currentLocale = useMemo(() => {
+      if (app.locales) {
+        return app.locales.find((item: any) => item.shortName === app.currentLocale);
+      }
+
+      return null;
+    }, [app]);
+
     const { t } = useTranslation();
 
     const handleChange = (shortName: string) => {
+      if (currentLocale?.shortName === shortName) return;
+
       storyEditorDispatch?.({
         type: StoryEditorAction.SET_SELECTED_WIDGETS_IDS,
         payload: []
@@ -40,14 +50,6 @@ export const LocaleSelector: React.FC<LocaleSelectorProps> = memo(
 
       dispatch(appsManagerSlice.actions.setCurrentLocale(shortName));
     };
-
-    const currentLocale = useMemo(() => {
-      if (app.locales) {
-        return app.locales.find((item: any) => item.shortName === app.currentLocale);
-      }
-
-      return null;
-    }, [app]);
 
     const control = (
       <div className={b('btn', { theme })}>

@@ -61,6 +61,7 @@
     border-radius: 4px;
     height: 4px;
     background: map-get($fresh-theme-colors, 'grey-light');
+    overflow: hidden;
   }
 
   &__progressBar {

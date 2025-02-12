@@ -528,7 +528,7 @@ export const EditorStories: React.FC<EditorStoriesProps> = () => {
             templateCategory={category}
             onChangeSizePreset={(title: SizePresetKeys, isDisableSizeSync: boolean) => {
               setSelectedSizePreset(SIZE_PRESETS[title]);
-              toogleSyncWidgetsSize(isDisableSizeSync);
+              toogleSyncWidgetsSize(!isDisableSizeSync);
             }}
             onToggleStory={(e) => handleToggleStory(e, story)()}
           />

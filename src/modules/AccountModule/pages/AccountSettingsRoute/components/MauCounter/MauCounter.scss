@@ -27,6 +27,7 @@
     height: 8px;
     background: map-get($fresh-theme-colors, 'grey-light');
     margin-bottom: 12px;
+    overflow: hidden;
 
     @media (max-width: map-get($grid-breakpoints, lg)) {
       height: 6px;
