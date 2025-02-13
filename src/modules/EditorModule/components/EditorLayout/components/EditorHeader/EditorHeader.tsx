@@ -157,6 +157,8 @@ export const EditorHeader: React.FC = memo(() => {
     return currentGroup.type;
   };
 
+  console.log(currentGroup?.settings);
+
   return (
     <div className={b()}>
       <div className={b('column', { left: true })}>
@@ -183,9 +185,9 @@ export const EditorHeader: React.FC = memo(() => {
         {Object.values(stories).length > 0 && currentGroup && (
           <CustomGroupControl
             group={{
-              id: currentGroup?.id,
-              imageUrl: currentGroup?.image,
-              title: currentGroup?.title,
+              id: currentGroup.id,
+              imageUrl: currentGroup.image,
+              title: currentGroup.title,
               type: getCurrentGroupType(),
               settings: currentGroup.settings,
               // @ts-ignore

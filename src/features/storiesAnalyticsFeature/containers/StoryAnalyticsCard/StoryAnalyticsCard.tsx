@@ -106,6 +106,7 @@ export const StoryAnalyticsCard: React.FC<StoryAnalyticsCardProps> = ({
                     answers={getAnswerVariantsData(
                       widget.content.type,
                       storyData.statistic?.interactions[widget.id]?.variants,
+                      storyData.statistic?.interactions[widget.id]?.reactions,
                       widget.content.params
                     )}
                     isShowNumber={widgetsCount[widget.content.type] > 1}

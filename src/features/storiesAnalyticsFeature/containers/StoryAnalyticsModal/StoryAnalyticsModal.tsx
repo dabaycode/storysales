@@ -162,6 +162,7 @@ export const StoryAnalyticsModal: React.FC<StoryAnalyticsModalProps> = (props) =
                     {getAnswerVariantsData(
                       activeWidget.type,
                       activeWidget.statistic.variants,
+                      activeWidget.statistic.reactions,
                       activeWidget.params
                     ).map((item: OutputAnswerItemType) => {
                       const answerInfo = getAnswer(activeWidget.type, item.answer, t);

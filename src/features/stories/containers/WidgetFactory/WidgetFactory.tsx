@@ -66,6 +66,7 @@ const WidgetFactory: React.FC<WidgetFactoryProps> = memo((props) => {
   const positionLimits = getWidgetPositionLimits(widget.content.type);
   const [isFirst, setIsFirst] = useState(true);
   const widgetRef = useRef<HTMLDivElement>(null);
+  const user = useSelector((state: RootState) => state.user.user);
 
   const currentPosition = useCurrentWidgetPosititon(
     positionByResolutions,
@@ -151,7 +152,12 @@ const WidgetFactory: React.FC<WidgetFactoryProps> = memo((props) => {
   };
 
   useEffect(() => {
-    if (!isFirst && isSelected && widgetRememberTypes.includes(widgetChanged.type)) {
+    if (
+      !isFirst &&
+      isSelected &&
+      widgetRememberTypes.includes(widgetChanged.type) &&
+      user.id === app?.current?.ownerId
+    ) {
       if (
         app?.current &&
         !_.isEqual(app.current.settings?.defaultWidgetsContent?.[widgetChanged.type], widgetChanged)

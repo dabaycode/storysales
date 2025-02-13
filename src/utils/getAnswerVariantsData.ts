@@ -1,12 +1,12 @@
 import { WidgetsTypes } from '@storysdk/react';
 import { getPercent } from './getPercent';
 
-const noDataAnswer = {
-  answer: { title: '—' },
-  count: 0
-};
+const getEmptyAnswers = (type: WidgetsTypes, params?: any, count?: number) => {
+  const noDataAnswer = {
+    answer: { title: '—' },
+    count: count ?? 0
+  };
 
-const getEmptyAnswers = (type: WidgetsTypes, params?: any) => {
   switch (type) {
     case WidgetsTypes.SLIDER:
       return [
@@ -40,8 +40,8 @@ const getEmptyAnswers = (type: WidgetsTypes, params?: any) => {
       return (
         params?.answers?.map((answer: any) => ({
           answer: { title: answer.title, emoji: answer.emoji?.unicode },
-          count: 0,
-          percent: 0
+          count: count ?? 0,
+          percent: count ? 100 : 0
         })) ?? [noDataAnswer]
       );
 
@@ -52,8 +52,8 @@ const getEmptyAnswers = (type: WidgetsTypes, params?: any) => {
             title: answer.name,
             emoji: answer.unicode
           },
-          count: 0,
-          percent: 0
+          count: count ?? 0,
+          percent: count ? 100 : 0
         })) ?? [noDataAnswer]
       );
 
@@ -62,7 +62,12 @@ const getEmptyAnswers = (type: WidgetsTypes, params?: any) => {
   }
 };
 
-export const getAnswerVariantsData = (type: WidgetsTypes, data: any, params?: any) => {
+export const getAnswerVariantsData = (
+  type: WidgetsTypes,
+  data: any,
+  count?: number,
+  params?: any
+) => {
   const input = [];
   let totalCount = 0;
 
@@ -76,7 +81,7 @@ export const getAnswerVariantsData = (type: WidgetsTypes, data: any, params?: an
   }
 
   if (!input.length) {
-    return getEmptyAnswers(type, params);
+    return getEmptyAnswers(type, params, count);
   }
 
   input.sort((a: any, b: any) => b.count - a.count);

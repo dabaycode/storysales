@@ -57,6 +57,10 @@ export const ClickMeWidgetSettings = React.memo((props: ClickMeWidgetSettingsPro
     onChange({ ...params, actionType: 'link', url: value }, true, true);
   };
 
+  const handleChangeActionClose = () => {
+    onChange({ ...params, actionType: 'close' }, true, true);
+  };
+
   const handleChangeStoryId = (value: string) => {
     onChange({ ...params, actionType: 'story', storyId: value }, true, true);
   };
@@ -329,6 +333,7 @@ export const ClickMeWidgetSettings = React.memo((props: ClickMeWidgetSettingsPro
       <SettingsBox.Group title={t('editor.linkAndAction')}>
         <LinkAndActionSelect
           params={params}
+          onChangeActionClose={handleChangeActionClose}
           onChangeCustomFields={handleChangeCustomFields}
           onChangeLink={handleChangeLink}
           onChangeStoryId={handleChangeStoryId}

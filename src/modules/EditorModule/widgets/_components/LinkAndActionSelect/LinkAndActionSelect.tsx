@@ -30,6 +30,7 @@ interface LinkAndActionSelectProps {
   params: any;
   isActionFrist?: boolean;
   isOnlyAction?: boolean;
+  onChangeActionClose?: () => void;
   onChangeLink?: (value: string) => void;
   onChangeStoryId: (value: string) => void;
   onChangeCustomFields?: (value: { [key: string]: string }) => void;
@@ -41,7 +42,7 @@ type ValueType = {
   | {
     [key: string]: string;
   };
-  type: 'link' | 'story' | 'custom';
+  type: 'link' | 'story' | 'custom' | 'close';
 };
 
 export const LinkAndActionSelect: React.FC<LinkAndActionSelectProps> = ({
@@ -49,6 +50,7 @@ export const LinkAndActionSelect: React.FC<LinkAndActionSelectProps> = ({
   isActionFrist,
   isOnlyAction,
   onChangeLink,
+  onChangeActionClose,
   onChangeStoryId,
   onChangeCustomFields
 }) => {
@@ -115,6 +117,10 @@ export const LinkAndActionSelect: React.FC<LinkAndActionSelectProps> = ({
       title: t('editor.openStory')
     },
     {
+      value: 'close',
+      title: t('editor.closeStory')
+    },
+    {
       value: 'custom',
       title: t('editor.customField')
     }
@@ -139,6 +145,13 @@ export const LinkAndActionSelect: React.FC<LinkAndActionSelectProps> = ({
       setCurrentValue({
         value: params.customFields,
         type: 'custom'
+      });
+    } else if (params.actionType === 'close') {
+      setSelectActionType('close');
+
+      setCurrentValue({
+        value: '',
+        type: 'close'
       });
     } else if (isActionFrist || isOnlyAction) {
       setSelectActionType('story');
@@ -215,6 +228,8 @@ export const LinkAndActionSelect: React.FC<LinkAndActionSelectProps> = ({
         onChangeCustomFields
       ) {
         onChangeCustomFields(currentValueDebounced.value);
+      } else if (currentValueDebounced.type === 'close' && onChangeActionClose) {
+        onChangeActionClose();
       }
     }
   }, [currentValueDebounced]);
@@ -234,6 +249,10 @@ export const LinkAndActionSelect: React.FC<LinkAndActionSelectProps> = ({
 
     if (selectActionType === 'custom') {
       return t('editor.customFieldPlaceholder');
+    }
+
+    if (selectActionType === 'close') {
+      return t('editor.closeFieldPlaceholder');
     }
 
     if (!currentValue) {
@@ -266,6 +285,15 @@ export const LinkAndActionSelect: React.FC<LinkAndActionSelectProps> = ({
 
     return null;
   };
+
+  useEffect(() => {
+    if (selectActionType === 'close') {
+      setCurrentValue({
+        value: '',
+        type: 'close'
+      });
+    }
+  }, [selectActionType]);
 
   return (
     <>
