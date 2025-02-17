@@ -16,8 +16,6 @@ const TRACKING_ID = 'G-LY917W3YSL';
 
 export const App: React.FC = () => {
   useEffect(() => {
-    throw new Error('Test error');
-
     Auth.refreshAccessToken();
     if (process.env.NODE_ENV === 'production') {
       ReactGA.initialize(TRACKING_ID);
