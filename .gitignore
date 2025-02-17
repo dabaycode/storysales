@@ -26,3 +26,5 @@ yarn-error.log*
 ..eslintcache
 
 *.log
+# Sentry Config File
+.sentryclirc
