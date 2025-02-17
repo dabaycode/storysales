@@ -38,3 +38,4 @@ export * from './SearchSelect';
 export * from './LineChart';
 export * from './PieChart';
 export * from './MonthPicker';
+export * from './ErrorFallback';

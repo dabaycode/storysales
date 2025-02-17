@@ -1,7 +1,9 @@
 const path = require('path');
 const { override, addWebpackAlias } = require('customize-cra');
+const { sentryWebpackPlugin } = require('@sentry/webpack-plugin');
 
 module.exports = override(
+  // Добавление алиасов
   addWebpackAlias({
     '@components': path.resolve(__dirname, `./src/components`),
     '@hooks': path.resolve(__dirname, `./src/hooks`),
@@ -18,5 +20,22 @@ module.exports = override(
     '@hocs': path.resolve(__dirname, `./src/hocs`),
     '@mocks': path.resolve(__dirname, `./src/mocks`),
     '@images': path.resolve(__dirname, `./src/images`)
-  })
+  }),
+
+  // Включаем sourcemaps для продакшн сборки
+  (config) => {
+    config.devtool = 'source-map'; // Обеспечиваем генерацию sourcemaps
+    // Добавляем плагин Sentry для загрузки sourcemaps
+    config.plugins.push(
+      sentryWebpackPlugin({
+        org: process.env.SENTRY_ORG,
+        project: process.env.SENTRY_PROJECT,
+        authToken: process.env.SENTRY_AUTH_TOKEN,
+        include: './build', // Путь к сборке
+        urlPrefix: '~/static/js' // Префикс для вашего JavaScript
+      })
+    );
+
+    return config;
+  }
 );
