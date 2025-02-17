@@ -5,7 +5,7 @@
   "scripts": {
     "lint": "eslint --fix --ext .js,.jsx,.tsx,.ts,.png,.svg ./src",
     "start": "react-app-rewired start",
-    "build": "react-app-rewired build && npm run sentry:sourcemaps",
+    "build": "react-app-rewired build",
     "test": "react-app-rewired test",
     "eject": "react-scripts eject",
     "sentry:sourcemaps": "sentry-cli sourcemaps inject --org storysdk --project storysdk-dashboard-editor ./build && sentry-cli sourcemaps upload --org storysdk --project storysdk-dashboard-editor ./build"
