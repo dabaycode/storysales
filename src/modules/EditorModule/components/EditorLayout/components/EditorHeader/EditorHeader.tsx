@@ -157,8 +157,6 @@ export const EditorHeader: React.FC = memo(() => {
     return currentGroup.type;
   };
 
-  console.log(currentGroup?.settings);
-
   return (
     <div className={b()}>
       <div className={b('column', { left: true })}>
