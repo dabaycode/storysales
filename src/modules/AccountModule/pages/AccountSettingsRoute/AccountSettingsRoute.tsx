@@ -49,7 +49,7 @@ export const AccountSettingsRoute: React.FC = () => {
   return (
     <div className={b()}>
       <div className={b('tabs')}>
-        <Tabs initialTabId={tab} tabs={tabsItems} />
+        <Tabs initialTabId={tab} isTabLineHidden tabs={tabsItems} />
       </div>
     </div>
   );

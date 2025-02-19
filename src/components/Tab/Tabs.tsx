@@ -11,6 +11,7 @@ export type TabType = {
   props?: any;
   component?: React.ComponentType<any>;
   link?: string;
+
   onClick?: () => void;
 };
 
@@ -19,10 +20,11 @@ interface Props {
   tabHeaderControl?: React.ReactChild;
   tabsLineControl?: React.ReactChild;
   tabs: TabType[];
+  isTabLineHidden?: boolean;
 }
 
 export const Tabs: React.FC<Props> = (props) => {
-  const { tabs, initialTabId, tabHeaderControl, tabsLineControl } = props;
+  const { tabs, initialTabId, tabHeaderControl, tabsLineControl, isTabLineHidden } = props;
   const [currentTabId, setCurrentTabId] = useState(
     initialTabId || (tabs.length ? tabs[0].id : undefined)
   );
@@ -39,7 +41,7 @@ export const Tabs: React.FC<Props> = (props) => {
 
   return (
     <div className={b()}>
-      {tabs.length > 1 && (
+      {tabs.length > 1 && !isTabLineHidden && (
         <nav className={b('tabsLine')}>
           <div className={b('tabsContainer')}>
             {tabs.map((tab) => (

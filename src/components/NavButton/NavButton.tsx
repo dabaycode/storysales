@@ -6,13 +6,14 @@ import { IconBackFresh } from '@components';
 
 interface Props {
   text: string;
-  link: string;
+  link?: string;
+  onClick?(): void;
 }
 
 const b = block('NavButton');
 
-export const NavButton: React.FunctionComponent<Props> = ({ text, link }) => (
-  <Link className={b()} to={link}>
+export const NavButton: React.FunctionComponent<Props> = ({ text, link, onClick }) => (
+  <Link className={b()} to={link} onClick={onClick}>
     <IconBackFresh className={b('icon')} />
     {text}
   </Link>

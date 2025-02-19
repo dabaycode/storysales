@@ -18,3 +18,4 @@ export * from './AnalyticsDevicesStat';
 export * from './AnalyticsOsStat';
 export * from './AnalyticsCountriesStat';
 export * from './AnalyticsAppsStat';
+export * from './AccountSideNav';

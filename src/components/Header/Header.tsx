@@ -14,7 +14,9 @@ import {
   IconLogout,
   HeaderAction,
   Icon,
-  HeaderSubscription
+  HeaderSubscription,
+  IconDashboardCard,
+  IconDashboardStats
 } from '@components';
 import { Auth, logout } from '@utils';
 import { Drop } from '@custom';
@@ -49,7 +51,7 @@ export const Header: React.FC<HeaderProps> = (props) => {
   const appManager = useSelector((state: RootState) => state.appManager);
   const userSubcription = useGetUserSubscription();
 
-  const isHaveOwnerApp = useMemo(
+  const isHasOwnedApp = useMemo(
     () =>
       appManager.appsList.length > 0 && appManager.appsList.find((app) => app.ownerId === user.id),
     [appManager.appsList, user.id]
@@ -86,7 +88,7 @@ export const Header: React.FC<HeaderProps> = (props) => {
       );
     }
 
-    if (!noSubscriptionStatus && userSubcription.isLoaded && isHaveOwnerApp) {
+    if (!noSubscriptionStatus && userSubcription.isLoaded && isHasOwnedApp) {
       return (
         <div className={b('subscriptionContainer')}>
           <HeaderSubscription isWarning={isShowUpgrade} />
@@ -150,6 +152,24 @@ export const Header: React.FC<HeaderProps> = (props) => {
                 <IconProfile className={b('authControlDropdownItemIcon').toString()} />
                 {t('nav.account')}
               </Link>
+              <Link className={b('authControlDropdownItem')} to="/account/billing">
+                <IconDashboardCard
+                  className={b('authControlDropdownItemIcon', {
+                    fill: true
+                  }).toString()}
+                />
+                {t('nav.billing')}
+              </Link>
+              {isHasOwnedApp && (
+                <Link className={b('authControlDropdownItem')} to="/account/usage">
+                  <IconDashboardStats
+                    className={b('authControlDropdownItemIcon', {
+                      fill: true
+                    }).toString()}
+                  />
+                  {t('nav.usage')}
+                </Link>
+              )}
               <div
                 className={b('authControlDropdownItem')}
                 role="button"

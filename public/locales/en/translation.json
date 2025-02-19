@@ -110,6 +110,7 @@
         "setup": "Setup",
         "account": "Account",
         "billing": "Billing",
+        "usage": "Usage",
         "logout": "Logout",
         "administrator": "Administrator"
     },
