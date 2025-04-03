@@ -9,10 +9,11 @@ import './CodeSample.scss';
 
 interface CodeSampleProps {
   code: string;
+  className?: string;
   language: SupportedLanguages;
 }
 
-export const CodeSample: React.FC<CodeSampleProps> = ({ code, language }) => {
+export const CodeSample: React.FC<CodeSampleProps> = ({ code, language, className }) => {
   const b = block('CodeSample');
 
   const [isCopied, setIsCopied] = useState(false);
@@ -32,7 +33,7 @@ export const CodeSample: React.FC<CodeSampleProps> = ({ code, language }) => {
   };
 
   return (
-    <div className={b()}>
+    <div className={`${b()} ${className}`}>
       <div className={b('container')}>
         <CopyBlock
           customStyle={{

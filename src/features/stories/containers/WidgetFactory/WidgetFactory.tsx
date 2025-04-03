@@ -50,7 +50,6 @@ const WidgetFactory: React.FC<WidgetFactoryProps> = memo((props) => {
     presetHeight,
     presetWidth,
     isGroupMode,
-    isAutoplayVideo,
     isEditWidgetMode,
     scale,
     onChangeWidget,
@@ -145,6 +144,11 @@ const WidgetFactory: React.FC<WidgetFactoryProps> = memo((props) => {
   };
 
   const handleChangheWidgetContent = (newContent: WidgetObjectType['content']['params']) => {
+    console.log({
+      ...widget,
+      content: { ...(widget.content as any), params: newContent }
+    });
+
     onChangeWidget?.({
       ...widget,
       content: { ...(widget.content as any), params: newContent }
@@ -183,7 +187,6 @@ const WidgetFactory: React.FC<WidgetFactoryProps> = memo((props) => {
 
   const elementsSize = useWidgetElementsSize(widget, widgetSize, currentPosition.elementsSize);
   const elementsSizeDebounce = useDebounce(elementsSize);
-  // const widgetSizeDebounce = useDebounce(widgetSize);
 
   useEffect(() => {
     if (!elementsSizeDebounce) return;
@@ -206,34 +209,6 @@ const WidgetFactory: React.FC<WidgetFactoryProps> = memo((props) => {
       true
     );
   }, [elementsSizeDebounce]);
-
-  // useEffect(() => {
-  //   if (
-  //     elementsSizeDebounce ||
-  //     (!widgetSizeDebounce.width && !widgetSizeDebounce.height) ||
-  //     (widgetSizeDebounce.width === currentPosition.realWidth &&
-  //       widgetSizeDebounce.height === currentPosition.realHeight)
-  //   )
-  //     return;
-
-  //   const newPosition = { ...currentPosition };
-
-  //   if (widgetSize.width) {
-  //     newPosition.realWidth = widgetSizeDebounce.width;
-  //   }
-
-  //   if (widgetSize.height) {
-  //     newPosition.realHeight = widgetSizeDebounce.height;
-  //   }
-
-  //   onChangeWidget?.(
-  //     {
-  //       ...widget,
-  //       position: newPosition
-  //     },
-  //     true
-  //   );
-  // }, [widgetSizeDebounce]);
 
   if (widget.content.type in WidgetElementsSizes && !elementsSize) return null;
 
@@ -275,7 +250,6 @@ const WidgetFactory: React.FC<WidgetFactoryProps> = memo((props) => {
           positionLimits,
           elementsSize,
           isEditWidgetMode: isEditWidgetMode && isSelected,
-          isAutoplayVideo,
           handleChangheWidgetContent
         })}
       </div>

@@ -32,7 +32,6 @@ export const renderWidgetControl = ({
   positionLimits,
   elementsSize,
   isEditWidgetMode,
-  isAutoplayVideo,
   handleChangheWidgetContent
 }: {
   content: WidgetObjectType['content'];
@@ -40,7 +39,6 @@ export const renderWidgetControl = ({
   positionLimits?: WidgetPositionLimitsType;
   elementsSize?: WidgetPositionType['elementsSize'];
   isEditWidgetMode?: boolean;
-  isAutoplayVideo?: boolean;
   handleChangheWidgetContent?: (payload: WidgetObjectType['content']['params']) => void;
 }) => {
   switch (content.type) {

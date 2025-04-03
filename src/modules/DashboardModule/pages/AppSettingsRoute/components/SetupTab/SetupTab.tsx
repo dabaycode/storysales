@@ -10,9 +10,12 @@ const b = block('SetupTab');
 const s = block('GroupSettingsTab');
 
 interface SolutionConfig {
-  code: string;
   desc: string;
-  language: SupportedLanguages;
+  codeBlocks: {
+    title?: string;
+    code: string;
+    language: SupportedLanguages;
+  }[];
 }
 
 export const SetupTab: React.FC = () => {
@@ -56,13 +59,30 @@ export const SetupTab: React.FC = () => {
   } = {
     web: {
       custom_solution: {
-        code: `<script src="https://cdn.jsdelivr.net/npm/@storysdk/core@latest/dist/bundle.umd.js"></script>
-<link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/@storysdk/core@latest/dist/bundle.css">`,
-        desc: t('dashboard.setup.solutions.web.customSolution.desc'),
-        language: 'html'
+        codeBlocks: [
+          {
+            title: t('dashboard.setup.solutions.web.customSolution.title1'),
+            code: `<!-- First include React -->
+<script src="https://unpkg.com/react@17/umd/react.production.min.js" crossorigin></script>
+<script src="https://unpkg.com/react-dom@17/umd/react-dom.production.min.js" crossorigin></script>
+
+<!-- Then include StorySDK -->
+<script src="https://cdn.jsdelivr.net/npm/@storysdk/core@latest/dist/bundle.min.js"></script>
+<link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/@storysdk/core@latest/dist/bundle.css"/>`,
+            language: 'html'
+          },
+          {
+            title: t('dashboard.setup.solutions.web.customSolution.title2'),
+            code: `  <div data-storysdk-token="<SDK_TOKEN_HERE>" style="min-height: 100px;" id="storysdk"></div>`,
+            language: 'html'
+          }
+        ],
+        desc: t('dashboard.setup.solutions.web.customSolution.desc')
       },
       react: {
-        code: `import { Story } from "@storysdk/core"; 
+        codeBlocks: [
+          {
+            code: `import { Story } from "@storysdk/core"; 
 import "@storysdk/core/dist/bundle.css";
 
 const ref = useRef(null);
@@ -73,40 +93,51 @@ useEffect(() => {
   const element = ref.current;
   story.renderGroups(element);
 }, []);`,
-        desc: t('dashboard.setup.solutions.web.react.desc'),
-        language: 'jsx'
+            language: 'jsx'
+          }
+        ],
+        desc: t('dashboard.setup.solutions.web.react.desc')
       }
     },
     ios: {
       stories: {
-        code: `import StorySDK
+        codeBlocks: [
+          {
+            code: `import StorySDK
 
-let storySdk: StorySDK = {
-    var config = SRConfiguration(sdkId: "YOUR_SDK_ID")
-    config.language = "en"
+          let storySdk: StorySDK = {
+              var config = SRConfiguration(sdkId: "YOUR_SDK_ID")
+              config.language = "en"
+          
+              return StorySDK(configuration: config)
+          }()
+          
+          let widget = SRStoryWidget()
+          addSubview(widget)`,
+            language: 'swift'
+          }
+        ],
 
-    return StorySDK(configuration: config)
-}()
-
-let widget = SRStoryWidget()
-addSubview(widget)`,
-        desc: t('dashboard.setup.solutions.ios.stories.desc'),
-        language: 'swift'
+        desc: t('dashboard.setup.solutions.ios.stories.desc')
       },
       onboardings: {
-        code: `import StorySDK
+        codeBlocks: [
+          {
+            code: `import StorySDK
 
-let storySdk: StorySDK = {
-    var config = SRConfiguration(sdkId: "YOUR_SDK_ID")
-    config.language = "en"
-
-    return StorySDK(configuration: config)
-}()
-
-let widget = SRStoryWidget()
-addSubview(widget)`,
-        desc: t('dashboard.setup.solutions.ios.onboardings.desc'),
-        language: 'swift'
+          let storySdk: StorySDK = {
+              var config = SRConfiguration(sdkId: "YOUR_SDK_ID")
+              config.language = "en"
+          
+              return StorySDK(configuration: config)
+          }()
+          
+          let widget = SRStoryWidget()
+          addSubview(widget)`,
+            language: 'swift'
+          }
+        ],
+        desc: t('dashboard.setup.solutions.ios.onboardings.desc')
       }
     }
   };
@@ -149,7 +180,22 @@ addSubview(widget)`,
 
       {platform === 'web' && <SetupPlatformSelect options={options} onChange={setSolution} />}
 
-      {currentConfig && <CodeSample code={currentConfig.code} language={currentConfig.language} />}
+      {currentConfig && (
+        <>
+          {currentConfig.codeBlocks.map((codeBlock, index) => (
+            <div key={`${currentConfig.desc}-${codeBlock.language}-${index}`}>
+              {codeBlock.title && <p className={b('codeBlockTitle')}>{codeBlock.title}</p>}
+              <CodeSample
+                className={
+                  index !== currentConfig.codeBlocks.length - 1 ? b('codeSample').toString() : ''
+                }
+                code={codeBlock.code}
+                language={codeBlock.language}
+              />
+            </div>
+          ))}
+        </>
+      )}
 
       <p className={b('desc')}>
         {currentConfig?.desc} {t('dashboard.setup.open')}{' '}

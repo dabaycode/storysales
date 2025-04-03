@@ -162,11 +162,13 @@
             "chooseSolution": "Choose solution",
             "open": "Open",
             "documentation": "documentation",
-            "note": "Keep in mind that these injections delivered as-is and we do not validate before nor after the injection.",
+            "note": "Keep in mind that these injections delivered as-is and we do not validate before or after the injection.",
             "solutions": {
                 "web": {
                     "customSolution": {
-                        "desc": "Paste the code what will be injected into the <head> section of this page. Use data-storysdk-token='SDK_TOKEN' on HTML element attribute to initialize StorySDK."
+                        "title1": "1. Copy and paste the following code into the <head> tag of your HTML file:",
+                        "title2": "2. Copy and paste the following code into the <body> tag of your HTML file. Change the <SDK_TOKEN_HERE> to your SDK token:",
+                        "desc": "StorySDK use React.js and ReactDOM.js. You need to include them in the <head> tag of your HTML file. StorySDK will be initialized automatically in the <div> element with data-storysdk-token attribute."
                     },
                     "react": {
                         "desc": "Install the StorySDK package from npm and use it in your React application."

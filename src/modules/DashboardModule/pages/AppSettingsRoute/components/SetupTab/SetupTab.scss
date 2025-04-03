@@ -62,4 +62,17 @@
       font-size: 12px;
     }
   }
+
+  &__codeBlockTitle {
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: normal;
+    color: map-get($fresh-theme-colors, 'black');
+    margin-bottom: 10px;
+  }
+
+  &__codeSample {
+    margin-bottom: 24px;
+  }
 }

@@ -21,15 +21,7 @@ interface StoryPreviewProps {
 }
 
 export const StoryPreview: React.FC<StoryPreviewProps> = memo((props) => {
-  const {
-    story,
-    isOnboarding,
-    dashboardVariant,
-    templateVariant,
-    className,
-    scaleIndex,
-    isAutoplayVideo
-  } = props;
+  const { story, isOnboarding, dashboardVariant, templateVariant, className, scaleIndex } = props;
   const [isVideoLoading, setVideoLoading] = useState(false);
 
   useEffect(() => {
@@ -73,7 +65,6 @@ export const StoryPreview: React.FC<StoryPreviewProps> = memo((props) => {
               content: widget.content,
               position: currentPosition,
               positionLimits,
-              isAutoplayVideo,
               elementsSize: currentPosition.elementsSize
             })}
           </div>

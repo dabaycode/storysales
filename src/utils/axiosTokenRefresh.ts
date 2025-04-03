@@ -52,8 +52,17 @@ export const createAxiosResponseInterceptor = () => {
             return axios(error.response.config);
           })
           .catch((errorRefresh) => {
-            localStorage.removeItem('auth');
-            window.location.href = '/';
+            // Выполняем logout только если это ошибка с refresh токеном (истек срок, невалидный и т.д.)
+            if (
+              errorRefresh.response &&
+              (errorRefresh.response.status === 401 ||
+                (errorRefresh.response.data &&
+                  (errorRefresh.response.data.error === 'invalid_token' ||
+                    errorRefresh.response.data.error === 'expired_token')))
+            ) {
+              localStorage.removeItem('auth');
+              window.location.href = '/';
+            }
             return Promise.reject(errorRefresh);
           })
           .finally(createAxiosResponseInterceptor);
