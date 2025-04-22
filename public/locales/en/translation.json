@@ -172,6 +172,12 @@
                     },
                     "react": {
                         "desc": "Install the StorySDK package from npm and use it in your React application."
+                    },
+                    "react_native": {
+                        "title": "Install the StorySDK package from npm and use it in your React Native application:",
+                        "storyTitle": "Use StoryGroups component to display a list of story groups and StoryModal component to display stories in a modal window:",
+                        "onboardingTitle": "For onboarding flows, use the StoryModal component with an Onboarding ID instead of a regular groupId:",
+                        "desc": "More information about React Native implementation you can find in the React Native documentation."
                     }
                 },
                 "ios": {

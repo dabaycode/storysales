@@ -1,3 +1,4 @@
+// В начале файла SharingRoute.tsx
 import React, { useEffect, useRef } from 'react';
 import block from 'bem-cn';
 import { useParams } from 'react-router-dom';

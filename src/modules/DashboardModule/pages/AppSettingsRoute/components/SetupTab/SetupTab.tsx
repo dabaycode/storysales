@@ -32,6 +32,10 @@ export const SetupTab: React.FC = () => {
     {
       title: 'React',
       value: 'react'
+    },
+    {
+      title: 'React Native',
+      value: 'react_native'
     }
   ];
 
@@ -67,7 +71,7 @@ export const SetupTab: React.FC = () => {
 <script src="https://unpkg.com/react-dom@17/umd/react-dom.production.min.js" crossorigin></script>
 
 <!-- Then include StorySDK -->
-<script src="https://cdn.jsdelivr.net/npm/@storysdk/core@latest/dist/bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@storysdk/core@latest/dist/bundle.umd.js"></script>
 <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/@storysdk/core@latest/dist/bundle.css"/>`,
             language: 'html'
           },
@@ -97,6 +101,58 @@ useEffect(() => {
           }
         ],
         desc: t('dashboard.setup.solutions.web.react.desc')
+      },
+      react_native: {
+        codeBlocks: [
+          {
+            title: t('dashboard.setup.solutions.web.react_native.title'),
+            code: `npm install @storysdk/react-native react-native-webview`,
+            language: 'bash'
+          },
+          {
+            title: t('dashboard.setup.solutions.web.react_native.storyTitle'),
+            code: `import React, { useState } from 'react';
+import { View } from 'react-native';
+import { StoryGroups, StoryModal } from '@storysdk/react-native';
+
+const App = () => {
+  const [selectedGroupId, setSelectedGroupId] = useState(null);
+
+  return (
+    <View style={{ flex: 1 }}>
+      // Component for displaying a list of story groups 
+      <StoryGroups
+        token="YOUR_TOKEN"
+        onGroupClick={setSelectedGroupId}
+      />
+
+      // Component for displaying stories in a modal window
+      <StoryModal
+        token="YOUR_TOKEN"
+        groupId={selectedGroupId}
+        onClose={() => setSelectedGroupId(null)}
+      />
+    </View>
+  );
+};
+
+export default App;`,
+            language: 'jsx'
+          },
+          {
+            title: t('dashboard.setup.solutions.web.react_native.onboardingTitle'),
+            code: `import { StoryModal } from '@storysdk/react-native';
+
+// For onboarding implementation
+<StoryModal
+  token="YOUR_TOKEN"
+  groupId="ONBOARDING_ID" // Use your Onboarding ID here
+  onClose={() => setOnboardingComplete(true)}
+/>`,
+            language: 'jsx'
+          }
+        ],
+        desc: t('dashboard.setup.solutions.web.react_native.desc')
       }
     },
     ios: {
