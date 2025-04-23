@@ -1,8 +1,12 @@
 import { useSelector } from 'react-redux';
 import { RootState } from '@store';
-import { GroupsType } from '@features/groups';
+import { GroupsType, StoriesGroup } from '@features/groups';
 
-export const useGetCurrentGroup = (type: GroupsType, id?: string, isTemplate?: boolean) => {
+export const useGetCurrentGroup = (
+  type: GroupsType,
+  id?: string,
+  isTemplate?: boolean
+): StoriesGroup => {
   const groups = useSelector((store: RootState) => store.groups.groups);
   const onboardings = useSelector((store: RootState) => store.onboardings.onboardings);
   const templates = useSelector((store: RootState) => store.templates.templates);

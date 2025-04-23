@@ -1,5 +1,6 @@
 import { SizePresetKeys } from '@features/consts';
 import { ScoreType } from '@features/stories';
+import { Templates } from '@features/storyTemplates';
 
 export interface StoriesGroupAnalytic {
   click: number;
@@ -20,6 +21,8 @@ export interface StoriesGroupBase {
   startDate?: string;
   endDate?: string;
   statistic?: StoriesGroupAnalytic;
+  description?: string;
+  category?: Templates.Category;
   groupData?: {
     [key: string]: any;
   };

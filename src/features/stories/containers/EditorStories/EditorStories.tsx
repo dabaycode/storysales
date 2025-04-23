@@ -254,10 +254,7 @@ export const EditorStories: React.FC<EditorStoriesProps> = () => {
     [selectedLayersGroupId]
   );
 
-  const isShowTitle = !(
-    selectedStoryId &&
-    (type === GroupsType.ONBOARDING || category === Templates.Category.ONBOARDING)
-  );
+  const isShowTitle = true;
 
   const currentCardTop =
     selectedSizePreset.title === SizePresetKeys.IphoneLarge ? INIT_LARGE_CARD_TOP : INIT_CARD_TOP;

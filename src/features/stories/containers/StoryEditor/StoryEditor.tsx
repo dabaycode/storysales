@@ -43,7 +43,6 @@ import {
 } from '@features/stories/hooks';
 import { useParams } from 'react-router-dom';
 import { useSelector } from 'react-redux';
-import { AppFeatures } from '@features/user/consts';
 import { AppPlan } from '@features/user/types';
 import { useTranslation } from 'react-i18next';
 import { BackgroundColorType, BackgroundType, MediaType } from '@storysdk/react';
@@ -368,14 +367,14 @@ export const StoryEditor: React.FC<StoryEditorProps> = ({
           isReadOnly && !isNoSelectable && onToggleStory ? onToggleStory(e) : undefined
         }
       >
-        {!isReadOnly && isOnboarding && (
+        {/* {!isReadOnly && isOnboarding && (
           <StorySizeToogle
             size={currentSizePreset}
             onChange={(size: SizePresetKeys) => {
               onChangeSizePreset(size, story.widgets.length > 0);
             }}
           />
-        )}
+        )} */}
 
         <div
           className={b('backFilling')}

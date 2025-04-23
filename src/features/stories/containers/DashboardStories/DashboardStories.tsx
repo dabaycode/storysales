@@ -312,7 +312,7 @@ export const DashboardStories: React.FC<PropsType> = ({ isLoading, type }) => {
           const interactiveWidgetIds = getInteractiveWidgetIds(story.widgets);
           return (
             <div className={b('storyItem')} key={story.id}>
-              <div className={b('story')}>
+              <div className={b('story', { large: type === GroupsType.ONBOARDING })}>
                 <ErrorBoundary FallbackComponent={StoryRenderingFallback}>
                   <StoryPreview
                     dashboardVariant
@@ -502,7 +502,9 @@ export const DashboardStories: React.FC<PropsType> = ({ isLoading, type }) => {
 
       {type === GroupsType.ONBOARDING && (
         <div className={b('storyItem')}>
-          <div className={b('story', { add: onDefaultLocale })}>
+          <div
+            className={b('story', { add: onDefaultLocale, large: type === GroupsType.ONBOARDING })}
+          >
             {onDefaultLocale ? (
               <AddStory type={type} />
             ) : (
@@ -543,7 +545,7 @@ export const DashboardStories: React.FC<PropsType> = ({ isLoading, type }) => {
             id: currentGroup.id,
             imageUrl: currentGroup.image,
             title: currentGroup.title,
-            type: currentGroup.type,
+            type: currentGroup.type as any,
             settings: currentGroup.settings,
             stories: []
           }}

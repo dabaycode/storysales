@@ -186,7 +186,7 @@ export const EditorHeader: React.FC = memo(() => {
               id: currentGroup.id,
               imageUrl: currentGroup.image,
               title: currentGroup.title,
-              type: getCurrentGroupType(),
+              type: getCurrentGroupType() as any,
               settings: currentGroup.settings,
               // @ts-ignore
               stories: getStoriesFlattenedArr(stories)
