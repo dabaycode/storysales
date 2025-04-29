@@ -1,6 +1,8 @@
 import { SizePresetKeys } from '@features/consts';
 import { ScoreType } from '@features/stories';
 import { Templates } from '@features/storyTemplates';
+import { BackgroundType } from '@modules';
+import { ColorValue } from '@storysdk/react';
 
 export interface StoriesGroupAnalytic {
   click: number;
@@ -40,6 +42,7 @@ export interface StoriesGroupSettings {
   shortDataId?: string;
   sizePreset?: SizePresetKeys;
   position?: number;
+  background?: ColorValue;
 }
 
 export interface StoriesGroup extends StoriesGroupBase {

@@ -1,10 +1,10 @@
-import axios from 'axios';
+import axios, { AxiosError } from 'axios';
 import { Auth } from '@utils';
 
 export const createAxiosResponseInterceptor = () => {
   const interceptor = axios.interceptors.response.use(
     (response) => response,
-    (error) => {
+    async (error) => {
       // Reject promise if usual error
       if ((error && error.response && error.response.status !== 401) || !error || !error.response) {
         return Promise.reject(error);
@@ -17,58 +17,70 @@ export const createAxiosResponseInterceptor = () => {
        */
       axios.interceptors.response.eject(interceptor);
 
-      if (Auth.storage) {
-        return axios({
+      // Immediately recreate the interceptor for other requests
+      createAxiosResponseInterceptor();
+
+      if (!Auth.storage) {
+        // If no auth storage, redirect to login
+        localStorage.removeItem('auth');
+        window.location.href = '/';
+        return Promise.reject(error);
+      }
+
+      try {
+        const response = await axios({
           method: 'post',
           url: '/auth/refresh',
           data: {
             refresh_token: Auth.storage.refreshToken
           }
-        })
-          .then((response: any) => {
-            if (!response.data.error) {
-              const accessData = {
-                access_token: response.data.data.access_token,
-                expiration_time: response.data.data.expiration_time,
-                refresh_token: response.data.data.refresh_token
-              };
+        });
 
-              if (Auth.storage) {
-                const newAuthData = {
-                  user: {
-                    id: Auth.storage.user.id,
-                    full_name: Auth.storage.user.fullName,
-                    email: Auth.storage.user.email
-                  },
-                  ...accessData
-                };
+        if (!response.data.error) {
+          const accessData = {
+            access_token: response.data.data.access_token,
+            expiration_time: response.data.data.expiration_time,
+            refresh_token: response.data.data.refresh_token
+          };
 
-                Auth.setStorage(newAuthData);
-              }
+          const newAuthData = {
+            user: {
+              id: Auth.storage.user.id,
+              full_name: Auth.storage.user.fullName,
+              email: Auth.storage.user.email
+            },
+            ...accessData
+          };
 
-              error.response.config.headers.Authorization = `Bearer ${response.data.data.access_token}`;
-            }
+          Auth.setStorage(newAuthData);
 
-            return axios(error.response.config);
-          })
-          .catch((errorRefresh) => {
-            // Выполняем logout только если это ошибка с refresh токеном (истек срок, невалидный и т.д.)
-            if (
-              errorRefresh.response &&
-              (errorRefresh.response.status === 401 ||
-                (errorRefresh.response.data &&
-                  (errorRefresh.response.data.error === 'invalid_token' ||
-                    errorRefresh.response.data.error === 'expired_token')))
-            ) {
-              localStorage.removeItem('auth');
-              window.location.href = '/';
-            }
-            return Promise.reject(errorRefresh);
-          })
-          .finally(createAxiosResponseInterceptor);
+          // Update the original request config with new token
+          error.response.config.headers.Authorization = `Bearer ${response.data.data.access_token}`;
+
+          // Make sure axios instance is updated for future requests
+          axios.defaults.headers.common.Authorization = `Bearer ${response.data.data.access_token}`;
+
+          // Clone and execute the original request with new token
+          return axios(error.response.config);
+        }
+        throw new Error('Error refreshing token');
+      } catch (refreshError: unknown) {
+        // Execute logout only for refresh token errors (expired, invalid, etc.)
+        const typedError = refreshError as AxiosError<{ error: string }>;
+        if (
+          typedError.response &&
+          (typedError.response.status === 401 ||
+            (typedError.response.data &&
+              (typedError.response.data.error === 'invalid_token' ||
+                typedError.response.data.error === 'expired_token')))
+        ) {
+          localStorage.removeItem('auth');
+          window.location.href = '/';
+        }
+        return Promise.reject(refreshError);
       }
-
-      return null;
     }
   );
+
+  return interceptor;
 };

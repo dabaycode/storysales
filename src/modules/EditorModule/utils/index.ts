@@ -52,7 +52,9 @@ export const renderBackgroundStyles = (background?: BackgroundType, opacity?: nu
   }
 };
 
-export const renderColorFromRgba = (color: string) => {
+export const renderColorFromRgba = (color?: string) => {
+  if (!color) return '#000000';
+
   if (color.includes('rgba')) {
     return rgb2hex(color).hex;
   }

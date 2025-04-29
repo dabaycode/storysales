@@ -39,6 +39,7 @@ type PropsType = {
   light?: boolean;
   className?: string;
   availableTypes: BackgroundFillType[];
+  position?: 'header' | 'editor';
   onChange(value: BackgroundType | BackgroundBlob): void;
 };
 
@@ -64,7 +65,14 @@ export const VideoIcon = ({ color }: { color?: string }) => (
   </svg>
 );
 
-export const ColorPicker = ({ value, availableTypes, light, className, onChange }: PropsType) => {
+export const ColorPicker = ({
+  value,
+  availableTypes,
+  light,
+  className,
+  position = 'editor',
+  onChange
+}: PropsType) => {
   const dispatch = useAppDispatch();
   const { t } = useTranslation();
 
@@ -113,6 +121,10 @@ export const ColorPicker = ({ value, availableTypes, light, className, onChange 
   }, [pickerOpen]);
 
   useEffect(() => {
+    if (position === 'header') {
+      return;
+    }
+
     dispatch(currentStoriesSlice.actions.setIsPickerOpen(isVisible));
 
     if (!isVisible) {
@@ -165,7 +177,7 @@ export const ColorPicker = ({ value, availableTypes, light, className, onChange 
           renderBackgroundMiniature()
         )}
       </button>
-      <div className={b('dropdown', { open: isVisible })} ref={ref}>
+      <div className={b('dropdown', { open: isVisible, bottom: position === 'header' })} ref={ref}>
         <BackgroundSelector
           availableTypes={availableTypes}
           initialTab={

@@ -273,8 +273,8 @@ export const EditorStories: React.FC<EditorStoriesProps> = () => {
 
   const editorSize = useCardSize({
     containerRef,
-    storyWidth: mockupsInitSize[selectedSizePreset.title].width,
-    storyHeight: mockupsInitSize[selectedSizePreset.title].height,
+    storyWidth: mockupsInitSize[SIZE_PRESETS[SizePresetKeys.IphoneLarge].title].width,
+    storyHeight: mockupsInitSize[SIZE_PRESETS[SizePresetKeys.IphoneLarge].title].height,
     containerPaddingTop: !isShowTitle ? TOOGLE_HEIGHT : 0
   });
 
@@ -495,6 +495,7 @@ export const EditorStories: React.FC<EditorStoriesProps> = () => {
         return (
           <StoryEditor
             backgroundBorderRadius={getBackgroundBorderRadius(story.background.isFilled)}
+            backgroundColor={currentGroup?.settings?.background?.value}
             backgroundSize={backgroundSize}
             backgroundTop={
               type === GroupsType.GROUP ||

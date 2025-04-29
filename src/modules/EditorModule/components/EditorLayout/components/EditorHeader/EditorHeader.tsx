@@ -1,4 +1,4 @@
-import React, { useState, useMemo, memo, useCallback, useEffect } from 'react';
+import React, { useState, useMemo, memo, useCallback, useEffect, useRef } from 'react';
 import { useHistory, useParams } from 'react-router-dom';
 import { useSelector } from 'react-redux';
 import block from 'bem-cn';
@@ -13,14 +13,16 @@ import {
   StoryStatus,
   storiesSlice,
   STORY_WIDTH,
-  STORY_HEIGHT
+  STORY_HEIGHT,
+  fetchUpdateGroup
 } from '@features';
-import { CustomGroupControl } from '@storysdk/react';
+import { BackgroundColorType, ColorValue, CustomGroupControl } from '@storysdk/react';
 import { useTranslation } from 'react-i18next';
 import { useCurrentStoriesType, useGetCurrentGroup } from '@features/stories/hooks';
+import { ColorPicker } from '@modules/EditorModule/widgets';
 import { getStoriesFlattenedArr } from '@utils';
 import { HeaderButton, IconShare } from '@components';
-import { useCurrentSizePreset } from '@hooks';
+import { useCurrentSizePreset, useDebounce } from '@hooks';
 import './EditorHeader.scss';
 import '@storysdk/react/dist/bundle.css';
 
@@ -40,6 +42,8 @@ export const EditorHeader: React.FC = memo(() => {
   const { t } = useTranslation();
 
   const currentStoriesType = useCurrentStoriesType(type);
+  const currentGroup = useGetCurrentGroup(type, templateId ?? groupId, !!templateId);
+  const [storiesBackground, setStoriesBackground] = useState<ColorValue | undefined>();
 
   const stories = useSelector((store: RootState) => store[currentStoriesType].stories);
   const appLocale = useSelector((store: RootState) => store.appManager.currentLocale);
@@ -66,8 +70,10 @@ export const EditorHeader: React.FC = memo(() => {
   const groups = useSelector((store: RootState) => store.groups.groups);
   const onboardings = useSelector((store: RootState) => store.onboardings.onboardings);
   const templates = useSelector((store: RootState) => store.templates.templates);
-  const currentGroup = useGetCurrentGroup(type, templateId ?? groupId, !!templateId);
+
   const currentSizePreset = useCurrentSizePreset(currentGroup);
+
+  const storiesBackgroundDebounced = useDebounce(storiesBackground, 100);
 
   const [unpublishedLocales, setUnpublishedLocales] = useState<
     {
@@ -75,6 +81,28 @@ export const EditorHeader: React.FC = memo(() => {
       title: string;
     }[]
   >([]);
+
+  useEffect(() => {
+    if (currentGroup?.settings?.background && !storiesBackground) {
+      setStoriesBackground(currentGroup.settings.background);
+    }
+  }, [currentGroup?.settings?.background]);
+
+  useEffect(() => {
+    if (
+      storiesBackgroundDebounced &&
+      storiesBackgroundDebounced.value !== currentGroup.settings?.background?.value
+    ) {
+      dispatch(
+        fetchUpdateGroup({
+          appId: currentApp?.id,
+          groupId: currentGroup.id,
+          background: storiesBackgroundDebounced,
+          noNotification: true
+        })
+      );
+    }
+  }, [storiesBackgroundDebounced]);
 
   useEffect(() => {
     const storiesArr = getStoriesFlattenedArr(stories);
@@ -169,6 +197,24 @@ export const EditorHeader: React.FC = memo(() => {
           {t('editor.header.back')}
         </HeaderButton>
         <LocaleSelector localesWithWarning={unpublishedLocales.map((locale) => locale.id)} />
+
+        {currentApp &&
+          (currentGroup?.type === GroupsType.GROUP ||
+            (currentGroup?.type === GroupsType.TEMPLATE &&
+              currentGroup?.category === Templates.Category.STORIES)) &&
+          storiesBackground && (
+            <div className={b('colorPicker')}>
+              <ColorPicker
+                availableTypes={[BackgroundColorType.COLOR]}
+                className={b('colorPicker')}
+                position="header"
+                value={storiesBackground}
+                onChange={(value) => {
+                  setStoriesBackground(value as ColorValue);
+                }}
+              />
+            </div>
+          )}
       </div>
       <div className={b('column')}>
         <GroupSelector currentId={currentId} groups={groupList} onChange={handleSelectGroup} />

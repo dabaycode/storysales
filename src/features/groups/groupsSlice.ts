@@ -2,6 +2,7 @@ import { createAsyncThunk, createSlice, PayloadAction } from '@reduxjs/toolkit';
 import { API } from '@services';
 import { GroupsType, informSlice, MessageTypes, StoriesGroup } from '@features';
 import { RootState } from '@store';
+import { BackgroundColorType, ColorValue } from '@storysdk/react';
 import { asyncForEach } from '@utils';
 import i18n from '../../i18n/i18n';
 
@@ -108,7 +109,11 @@ export const fetchCreateGroup = createAsyncThunk(
       languages: languages?.map((item: any) => item.shortName),
       settings: {
         position: params.position ?? undefined,
-        autoplayVideos: true
+        autoplayVideos: true,
+        background: {
+          type: BackgroundColorType.COLOR,
+          value: '#05051D'
+        }
       }
     });
 
@@ -252,10 +257,11 @@ export const fetchUpdateGroup = createAsyncThunk(
     params: {
       appId?: string;
       groupId: string;
-      title: string;
+      title?: string;
       active?: boolean;
       image?: Blob | null;
       position?: number;
+      background?: ColorValue;
       isAutoplayVideos?: boolean;
       noNotification?: boolean;
       startTime?: number | string | null;
@@ -285,7 +291,15 @@ export const fetchUpdateGroup = createAsyncThunk(
       const reqParams = { ...currentGroup, ...params };
       let image = null;
 
-      reqParams.title = { ...currentGroup.groupData?.title, [currentLocale]: params.title };
+      if (params.title) {
+        reqParams.title = { ...currentGroup.groupData?.title, [currentLocale]: params.title };
+      } else {
+        reqParams.title = currentGroup.groupData?.title;
+      }
+
+      if (params.background) {
+        reqParams.settings = { ...currentGroup.settings, background: params.background };
+      }
 
       if (params.isAutoplayVideos !== undefined) {
         reqParams.settings = { ...currentGroup.settings, autoplayVideos: params.isAutoplayVideos };

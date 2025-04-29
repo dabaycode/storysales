@@ -54,7 +54,6 @@ import smallIphoneMockup from '@images/iphone-se-mockup-1.svg';
 import { IconTemplates } from '@components';
 import StoryEditorInner from '../StoryEditorInner/StoryEditorInner';
 import { StoryEditorBackground, StoryEditorSafeZones, StoryEditorSelect } from './_components';
-import { StorySizeToogle } from './_components/StorySizeToogle';
 import './StoryEditor.scss';
 
 export type BondsType = {
@@ -81,6 +80,7 @@ interface StoryEditorProps {
   templateCategory?: Templates.Category;
   isReadOnly?: boolean;
   isNoSelectable?: boolean;
+  backgroundColor?: string;
   backgroundSize: {
     width: number;
     height: number;
@@ -130,7 +130,8 @@ export const StoryEditor: React.FC<StoryEditorProps> = ({
   backgroundBorderRadius,
   hiddenBorderRadius,
   onToggleStory,
-  onChangeSizePreset
+  onChangeSizePreset,
+  backgroundColor
 }) => {
   const storyEditorRef = useRef<HTMLDivElement>(null);
   const dispatch = useAppDispatch();
@@ -367,19 +368,11 @@ export const StoryEditor: React.FC<StoryEditorProps> = ({
           isReadOnly && !isNoSelectable && onToggleStory ? onToggleStory(e) : undefined
         }
       >
-        {/* {!isReadOnly && isOnboarding && (
-          <StorySizeToogle
-            size={currentSizePreset}
-            onChange={(size: SizePresetKeys) => {
-              onChangeSizePreset(size, story.widgets.length > 0);
-            }}
-          />
-        )} */}
-
         <div
           className={b('backFilling')}
           style={{
-            borderRadius: hiddenBorderRadius
+            borderRadius: hiddenBorderRadius,
+            backgroundColor
           }}
         />
 
@@ -509,13 +502,7 @@ export const StoryEditor: React.FC<StoryEditorProps> = ({
           topBarHeight={topBarHeight}
         />
 
-        <img
-          alt=""
-          className={b('mockup')}
-          src={
-            currentSizePreset === SizePresetKeys.IphoneLarge ? largeIphoneMockup : smallIphoneMockup
-          }
-        />
+        <img alt="" className={b('mockup')} src={largeIphoneMockup} />
       </div>
 
       {!isAltPressed &&
