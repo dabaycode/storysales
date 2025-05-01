@@ -14,7 +14,8 @@ import {
   storiesSlice,
   STORY_WIDTH,
   STORY_HEIGHT,
-  fetchUpdateGroup
+  fetchUpdateGroup,
+  fetchUpdateOnboarding
 } from '@features';
 import { BackgroundColorType, ColorValue, CustomGroupControl } from '@storysdk/react';
 import { useTranslation } from 'react-i18next';
@@ -44,6 +45,8 @@ export const EditorHeader: React.FC = memo(() => {
   const currentStoriesType = useCurrentStoriesType(type);
   const currentGroup = useGetCurrentGroup(type, templateId ?? groupId, !!templateId);
   const [storiesBackground, setStoriesBackground] = useState<ColorValue | undefined>();
+
+  console.log('currentGroup', currentGroup);
 
   const stories = useSelector((store: RootState) => store[currentStoriesType].stories);
   const appLocale = useSelector((store: RootState) => store.appManager.currentLocale);
@@ -83,24 +86,40 @@ export const EditorHeader: React.FC = memo(() => {
   >([]);
 
   useEffect(() => {
-    if (currentGroup?.settings?.background && !storiesBackground) {
-      setStoriesBackground(currentGroup.settings.background);
+    if (!storiesBackground && currentGroup) {
+      setStoriesBackground(
+        currentGroup?.settings?.background ?? {
+          type: BackgroundColorType.COLOR,
+          value: '#05051D'
+        }
+      );
     }
-  }, [currentGroup?.settings?.background]);
+  }, [currentGroup]);
 
   useEffect(() => {
     if (
       storiesBackgroundDebounced &&
       storiesBackgroundDebounced.value !== currentGroup.settings?.background?.value
     ) {
-      dispatch(
-        fetchUpdateGroup({
-          appId: currentApp?.id,
-          groupId: currentGroup.id,
-          background: storiesBackgroundDebounced,
-          noNotification: true
-        })
-      );
+      if (currentGroup.type === GroupsType.GROUP) {
+        dispatch(
+          fetchUpdateGroup({
+            appId: currentApp?.id,
+            groupId: currentGroup.id,
+            background: storiesBackgroundDebounced,
+            noNotification: true
+          })
+        );
+      } else if (currentGroup.type === GroupsType.ONBOARDING) {
+        dispatch(
+          fetchUpdateOnboarding({
+            appId: currentApp?.id,
+            groupId: currentGroup.id,
+            background: storiesBackgroundDebounced,
+            noNotification: true
+          })
+        );
+      }
     }
   }, [storiesBackgroundDebounced]);
 
@@ -198,23 +217,19 @@ export const EditorHeader: React.FC = memo(() => {
         </HeaderButton>
         <LocaleSelector localesWithWarning={unpublishedLocales.map((locale) => locale.id)} />
 
-        {currentApp &&
-          (currentGroup?.type === GroupsType.GROUP ||
-            (currentGroup?.type === GroupsType.TEMPLATE &&
-              currentGroup?.category === Templates.Category.STORIES)) &&
-          storiesBackground && (
-            <div className={b('colorPicker')}>
-              <ColorPicker
-                availableTypes={[BackgroundColorType.COLOR]}
-                className={b('colorPicker')}
-                position="header"
-                value={storiesBackground}
-                onChange={(value) => {
-                  setStoriesBackground(value as ColorValue);
-                }}
-              />
-            </div>
-          )}
+        {currentApp && currentGroup && storiesBackground && (
+          <div className={b('colorPicker')}>
+            <ColorPicker
+              availableTypes={[BackgroundColorType.COLOR]}
+              className={b('colorPicker')}
+              position="header"
+              value={storiesBackground}
+              onChange={(value) => {
+                setStoriesBackground(value as ColorValue);
+              }}
+            />
+          </div>
+        )}
       </div>
       <div className={b('column')}>
         <GroupSelector currentId={currentId} groups={groupList} onChange={handleSelectGroup} />

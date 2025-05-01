@@ -2,6 +2,7 @@ import { createAsyncThunk, createSlice, PayloadAction } from '@reduxjs/toolkit';
 import { API } from '@services';
 import { GroupsType, informSlice, MessageTypes, StoriesGroup } from '@features';
 import { RootState } from '@store';
+import { BackgroundColorType, ColorValue } from '@storysdk/react';
 import i18n from '../../i18n/i18n';
 
 interface State {
@@ -96,7 +97,11 @@ export const fetchCreateOnboarding = createAsyncThunk(
         isProgressHidden: true,
         isProhibitToClose: true,
         addToStories: false,
-        autoplayVideos: true
+        autoplayVideos: true,
+        background: {
+          type: BackgroundColorType.COLOR,
+          value: '#05051D'
+        }
       }
     });
 
@@ -229,7 +234,28 @@ export const fetchChangeOnboardingPublishStatus = createAsyncThunk(
 
 export const fetchUpdateOnboarding = createAsyncThunk(
   'onboardings/fetchUpdateOnboarding',
-  async (params: any, { dispatch, getState }) => {
+  async (
+    params: {
+      appId?: string;
+      groupId?: string;
+      title?: string | null;
+      active?: boolean;
+      image?: Blob | null;
+      position?: number;
+      noNotification?: boolean;
+      startTime?: number | string | null;
+      endTime?: number | string | null;
+      background?: ColorValue;
+      settings?: {
+        isProhibitToClose?: boolean;
+        isProgressHidden?: boolean;
+        addToStories?: boolean;
+        autoplayVideos?: boolean;
+        background?: ColorValue;
+      };
+    },
+    { dispatch, getState }
+  ) => {
     const state = getState() as RootState;
     const currentLocale = state.appManager.currentLocale;
 
@@ -251,10 +277,18 @@ export const fetchUpdateOnboarding = createAsyncThunk(
       ((storageData && storageData.data && !storageData.data.error) || !params.image) &&
       currentGroup
     ) {
-      const reqParams = { ...params };
+      const reqParams = { ...currentGroup, ...params };
       let image = null;
 
-      reqParams.title = { ...currentGroup.groupData?.title, [currentLocale]: params.title };
+      if (params.title) {
+        reqParams.title = { ...currentGroup.groupData?.title, [currentLocale]: params.title };
+      } else {
+        reqParams.title = currentGroup.groupData?.title;
+      }
+
+      if (params?.background) {
+        reqParams.settings = { ...currentGroup.settings, background: params.background };
+      }
 
       if (storageData && storageData.data) {
         image = storageData.data.data.file_url;

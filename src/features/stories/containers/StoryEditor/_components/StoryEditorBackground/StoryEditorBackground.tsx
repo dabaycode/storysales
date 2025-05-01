@@ -47,7 +47,7 @@ export const StoryEditorBackground: React.FC<StoryEditorBackgroundProps> = ({
       className={b('background', { centered: isCentered })}
       style={{
         background: renderBackgroundStyles(selectedStory?.background),
-        width: backgroundSize.width,
+        width: backgroundSize.width + 4,
         height: isFilled ? backgroundSize.height : cardHeight,
         top: isFilled ? backgroundTop : cardTop,
         borderRadius

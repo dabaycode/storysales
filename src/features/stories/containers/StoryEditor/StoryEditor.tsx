@@ -50,7 +50,6 @@ import { nanoid } from 'nanoid';
 import { FileDrop } from 'react-file-drop';
 import { useCreateMediaWidget, useGetUserSubscription } from '@hooks';
 import largeIphoneMockup from '@images/iphone-15-mockup.svg';
-import smallIphoneMockup from '@images/iphone-se-mockup-1.svg';
 import { IconTemplates } from '@components';
 import StoryEditorInner from '../StoryEditorInner/StoryEditorInner';
 import { StoryEditorBackground, StoryEditorSafeZones, StoryEditorSelect } from './_components';
