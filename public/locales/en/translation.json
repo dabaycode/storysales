@@ -178,6 +178,11 @@
                         "storyTitle": "Use StoryGroups component to display a list of story groups and StoryModal component to display stories in a modal window:",
                         "onboardingTitle": "For onboarding flows, use the StoryModal component with an Onboarding ID instead of a regular groupId:",
                         "desc": "More information about React Native implementation you can find in the React Native documentation."
+                    },
+                    "shopify": {
+                        "title1": "1. Add the following code to the <head> tag of your Shopify theme",
+                        "title2": "2. Create a section for StorySDK integration",
+                        "desc": "StorySDK can be easily integrated into your Shopify store using theme sections. First, add the required scripts to your theme's head, then create a section that can be placed anywhere in your store through the theme customizer."
                     }
                 },
                 "ios": {
@@ -266,8 +271,8 @@
             "inviteTeamMember": {
                 "enterEmail": "Enter email",
                 "chooseRole": "Choose role",
-                "membersText": "App members have full access to all StorySDK features. But they can’t delete, transfer this app, invite new users and edit user’s roles.",
-                "adminsText": "App admin have full access to all StorySDK features. But they can’t delete and transfer this app. Only app owner can do this.",
+                "membersText": "App members have full access to all StorySDK features. But they can't delete, transfer this app, invite new users and edit user's roles.",
+                "adminsText": "App admin have full access to all StorySDK features. But they can't delete and transfer this app. Only app owner can do this.",
                 "inviteUser": "Invite user",
                 "editRole": "Edit role"
             },
@@ -667,7 +672,7 @@
             "totalScore": "Total score",
             "answers": "Answers",
             "emptyTitle": "Add interactive widget",
-            "emptyText": "It’s empty. Add one of the interactive widgets to customize the quiz logic",
+            "emptyText": "It's empty. Add one of the interactive widgets to customize the quiz logic",
             "chooseTypeScore": "Choose type score",
             "numbersType": "Numbers (0,1,2,3...)",
             "lettersType": "Letters (A,B,C...)",
@@ -791,7 +796,7 @@
             "warn": "Warning",
             "progressUploading": "File uploading",
             "needAction": "Need action",
-            "dontHaveAccess": "Don’t have access",
+            "dontHaveAccess": "Don't have access",
             "confirmEmail": "Confirm your email"
         },
         "files": {

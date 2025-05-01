@@ -27,26 +27,36 @@ export const SetupTab: React.FC = () => {
   const webSolutions: SelectPlatformOption[] = [
     {
       title: t('dashboard.setup.customSolution'),
-      value: 'custom_solution'
+      value: 'custom_solution',
+      docsLink: 'https://docs.storysdk.com/sdk-integrations/web-sdk#static-html'
     },
     {
       title: 'React',
-      value: 'react'
+      value: 'react',
+      docsLink: 'https://docs.storysdk.com/sdk-integrations/web-sdk#react'
     },
     {
       title: 'React Native',
-      value: 'react_native'
+      value: 'react_native',
+      docsLink: 'https://docs.storysdk.com/sdk-integrations/react-native'
+    },
+    {
+      title: 'Shopify (Liquid)',
+      value: 'shopify',
+      docsLink: 'https://docs.storysdk.com/sdk-integrations/web-sdk#shopify-liquid'
     }
   ];
 
   const iosSolutions: SelectPlatformOption[] = [
     {
       title: t('dashboard.stories.title'),
-      value: 'stories'
+      value: 'stories',
+      docsLink: 'https://docs.storysdk.com/sdk-integrations/ios-sdk#setup-story-witget'
     },
     {
       title: t('dashboard.onboardings.onboardings'),
-      value: 'onboardings'
+      value: 'onboardings',
+      docsLink: 'https://docs.storysdk.com/sdk-integrations/ios-sdk#onboarding'
     }
   ];
 
@@ -153,6 +163,58 @@ export default App;`,
           }
         ],
         desc: t('dashboard.setup.solutions.web.react_native.desc')
+      },
+      shopify: {
+        codeBlocks: [
+          {
+            title: t('dashboard.setup.solutions.web.shopify.title1'),
+            code: `<!-- First include React -->
+<script src="https://unpkg.com/react@17/umd/react.production.min.js" crossorigin></script>
+<script src="https://unpkg.com/react-dom@17/umd/react-dom.production.min.js" crossorigin></script>
+
+<!-- Then include StorySDK -->
+<script src="https://cdn.jsdelivr.net/npm/@storysdk/core@latest/dist/bundle.umd.js"></script>
+<link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/@storysdk/core@latest/dist/bundle.css"/>`,
+            language: 'html'
+          },
+          {
+            title: t('dashboard.setup.solutions.web.shopify.title2'),
+            code: `{% schema %}
+{
+  "name": "StorySDK Stories",
+  "settings": [
+    {
+      "type": "text",
+      "id": "sdk_token",
+      "label": "StorySDK Token",
+      "default": "<SDK_TOKEN_HERE>"
+    },
+    {
+      "type": "number",
+      "id": "container_height",
+      "label": "Container Height (px)",
+      "default": 100
+    }
+  ],
+  "presets": [
+    {
+      "name": "StorySDK Stories",
+      "category": "Interactive"
+    }
+  ]
+}
+{% endschema %}
+
+<!-- StorySDK container -->
+<div 
+  data-storysdk-token="{{ section.settings.sdk_token }}" 
+  style="min-height: {{ section.settings.container_height }}px;" 
+  id="storysdk">
+</div>`,
+            language: 'html'
+          }
+        ],
+        desc: t('dashboard.setup.solutions.web.shopify.desc')
       }
     },
     ios: {
@@ -161,19 +223,18 @@ export default App;`,
           {
             code: `import StorySDK
 
-          let storySdk: StorySDK = {
-              var config = SRConfiguration(sdkId: "YOUR_SDK_ID")
-              config.language = "en"
-          
-              return StorySDK(configuration: config)
-          }()
-          
-          let widget = SRStoryWidget()
-          addSubview(widget)`,
+let storySdk: StorySDK = {
+    var config = SRConfiguration(sdkId: "YOUR_SDK_ID")
+    config.language = "en"
+
+    return StorySDK(configuration: config)
+}()
+
+let widget = SRStoryWidget()
+addSubview(widget)`,
             language: 'swift'
           }
         ],
-
         desc: t('dashboard.setup.solutions.ios.stories.desc')
       },
       onboardings: {
@@ -181,15 +242,15 @@ export default App;`,
           {
             code: `import StorySDK
 
-          let storySdk: StorySDK = {
-              var config = SRConfiguration(sdkId: "YOUR_SDK_ID")
-              config.language = "en"
-          
-              return StorySDK(configuration: config)
-          }()
-          
-          let widget = SRStoryWidget()
-          addSubview(widget)`,
+let storySdk: StorySDK = {
+    var config = SRConfiguration(sdkId: "YOUR_SDK_ID")
+    config.language = "en"
+
+    return StorySDK(configuration: config)
+}()
+
+let widget = SRStoryWidget()
+addSubview(widget)`,
             language: 'swift'
           }
         ],
@@ -257,7 +318,10 @@ export default App;`,
         {currentConfig?.desc} {t('dashboard.setup.open')}{' '}
         <a
           className={b('descLink')}
-          href="https://docs.storysdk.com/"
+          href={
+            options.find((option) => option.value === solution)?.docsLink ||
+            'https://docs.storysdk.com/'
+          }
           rel="noreferrer"
           target="_blank"
         >

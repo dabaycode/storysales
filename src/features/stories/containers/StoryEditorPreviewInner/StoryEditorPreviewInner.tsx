@@ -1,8 +1,10 @@
 import React, { RefObject, memo } from 'react';
 import block from 'bem-cn';
 import { WidgetObjectType } from '@storysdk/react';
+import { GroupsType, StoriesGroup } from '@features/groups';
 import StoryObjectComponent from '../WidgetFactory/WidgetFactory';
 import './StoryEditorPreviewInner.scss';
+import { StoryControls } from '../StoryEditorInner/_components/StoryControls';
 
 const b = block('StoryEditorPreviewInner');
 
@@ -18,6 +20,8 @@ interface StoryEditorPreviewProps {
   isAutoplayVideo?: boolean;
   isBorderVisible?: boolean;
   isEditWidgetMode?: boolean;
+  group?: StoriesGroup;
+  isLayerMoving?: boolean;
   handleWidgetChange?(payload: WidgetObjectType, isFirst?: boolean): void;
   handleOpenContextMenu?(e: React.MouseEvent<HTMLDivElement, MouseEvent>): void;
   handleMouseDown?(e: React.MouseEvent<HTMLDivElement, MouseEvent>): void;
@@ -40,12 +44,14 @@ export const StoryEditorPreviewInner: React.FC<StoryEditorPreviewProps> = memo(
     presetWidth,
     isEditWidgetMode,
     isAutoplayVideo,
+    group,
     handleWidgetChange,
     handleHover,
     handleOpenContextMenu,
     handleMouseDown,
     handleMouseUp,
-    handleDoubleClick
+    handleDoubleClick,
+    isLayerMoving
   }) => (
     <div
       className={b({
@@ -91,6 +97,8 @@ export const StoryEditorPreviewInner: React.FC<StoryEditorPreviewProps> = memo(
       })}
 
       {children}
+
+      {group?.type === GroupsType.GROUP && isLayerMoving && <StoryControls group={group} />}
     </div>
   )
 );

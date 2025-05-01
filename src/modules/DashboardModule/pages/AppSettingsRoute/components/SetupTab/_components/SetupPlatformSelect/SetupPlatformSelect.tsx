@@ -11,6 +11,7 @@ const b = block('SetupPlatformSelect');
 export interface SelectPlatformOption {
   title: string;
   value: string;
+  docsLink?: string;
 }
 
 interface SetupPlatformSelectProps {

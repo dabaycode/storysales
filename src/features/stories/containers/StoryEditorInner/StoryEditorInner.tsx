@@ -32,6 +32,7 @@ import { useDebounce } from '@hooks';
 import { StoryEditorMoveable } from './_components/StoryEditorMoveable';
 import { WidgetContextMenu } from './_components/WidgetContextMenu';
 import './StoryEditorInner.scss';
+import { StoryControls } from './_components/StoryControls';
 
 type StoryStateType = Story & {
   isOrderChanged?: boolean;
@@ -78,11 +79,13 @@ const StoryEditorInner: React.FC<StoryEditorProps> = ({
 }) => {
   const dispatch = useAppDispatch();
 
-  const { type } = useParams<{
+  const { type, groupId } = useParams<{
     type: GroupsType;
+    groupId: string;
   }>();
   const currentStoriesSlice = useCurrentStoriesSlice(type);
   const currentStoriesType = useCurrentStoriesType(type);
+  const currentGroup = useGetCurrentGroup(type, groupId);
 
   const storyEditorDispatch = useStoryEditorDispatch();
 
@@ -502,6 +505,7 @@ const StoryEditorInner: React.FC<StoryEditorProps> = ({
     <>
       <StoryEditorPreviewInner
         editorRef={editorRef}
+        group={currentGroup}
         handleDoubleClick={handleDoubleClick}
         handleHover={!isLayerMoving ? setHoveredWidgetId : undefined}
         handleMouseDown={handleMouseDown}
@@ -513,6 +517,7 @@ const StoryEditorInner: React.FC<StoryEditorProps> = ({
         isAutoplayVideo={isAutoplayVideo}
         isBorderVisible={isShouldShowBorder && isBorderVisible}
         isEditWidgetMode={selectedWidgetMode === SelectedWidgetMode.EDIT}
+        isLayerMoving={isLayerMoving}
         presetHeight={presetHeight}
         presetWidth={presetWidth}
         scale={scale}

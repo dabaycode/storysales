@@ -307,3 +307,6 @@ export {
   IconDashboardStats,
   IconProfileSmall
 };
+
+export * from './IconStoryPause';
+export * from './IconStoryClose';
