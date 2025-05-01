@@ -48,8 +48,8 @@ export const StoryEditorBackground: React.FC<StoryEditorBackgroundProps> = ({
       style={{
         background: renderBackgroundStyles(selectedStory?.background),
         width: backgroundSize.width + 4,
-        height: isFilled ? backgroundSize.height : cardHeight,
-        top: isFilled ? backgroundTop : cardTop,
+        height: isFilled ? backgroundSize.height : cardHeight + 4,
+        top: isFilled ? backgroundTop : cardTop - 1,
         borderRadius
       }}
     >
