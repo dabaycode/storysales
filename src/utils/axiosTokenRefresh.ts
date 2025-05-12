@@ -70,6 +70,7 @@ export const createAxiosResponseInterceptor = () => {
         if (
           typedError.response &&
           (typedError.response.status === 401 ||
+            typedError.response.status === 400 ||
             (typedError.response.data &&
               (typedError.response.data.error === 'invalid_token' ||
                 typedError.response.data.error === 'expired_token')))
