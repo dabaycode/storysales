@@ -4,6 +4,7 @@ import { RootState, useAppDispatch } from '@store';
 import { GroupsType } from '@features/groups';
 import _ from 'lodash';
 import { useSelector } from 'react-redux';
+import { STORY_HEIGHT, STORY_HEIGHT_LARGE, STORY_WIDTH } from '@features/consts';
 import { useDebounce } from '@hooks';
 import { Story } from '../types';
 import { useCurrentStoriesSlice } from '.';
@@ -60,8 +61,13 @@ export const useAddStoryChangesToSave = ({
               ...updatedWidget,
               positionByResolutions: {
                 ...updatedWidget.positionByResolutions,
-                [`${presetWidth}x${presetHeight}`]: {
-                  ...updatedWidget.positionByResolutions[`${presetWidth}x${presetHeight}`],
+                [`${STORY_WIDTH}x${STORY_HEIGHT}`]: {
+                  ...updatedWidget.positionByResolutions[`${STORY_WIDTH}x${STORY_HEIGHT}`],
+                  realWidth,
+                  realHeight
+                },
+                [`${STORY_WIDTH}x${STORY_HEIGHT_LARGE}`]: {
+                  ...updatedWidget.positionByResolutions[`${STORY_WIDTH}x${STORY_HEIGHT_LARGE}`],
                   realWidth,
                   realHeight
                 }
@@ -99,8 +105,13 @@ export const useAddStoryChangesToSave = ({
               ...addedWidget,
               positionByResolutions: {
                 ...addedWidget.positionByResolutions,
-                [`${presetWidth}x${presetHeight}`]: {
-                  ...addedWidget.positionByResolutions[`${presetWidth}x${presetHeight}`],
+                [`${STORY_WIDTH}x${STORY_HEIGHT}`]: {
+                  ...addedWidget.positionByResolutions[`${STORY_WIDTH}x${STORY_HEIGHT}`],
+                  realWidth,
+                  realHeight
+                },
+                [`${STORY_WIDTH}x${STORY_HEIGHT_LARGE}`]: {
+                  ...addedWidget.positionByResolutions[`${STORY_WIDTH}x${STORY_HEIGHT_LARGE}`],
                   realWidth,
                   realHeight
                 }

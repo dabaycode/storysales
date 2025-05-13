@@ -1,3 +1,4 @@
+import { STORY_HEIGHT, STORY_HEIGHT_LARGE, STORY_WIDTH } from '@features';
 import { WidgetObjectType, WidgetPositionType } from '@storysdk/react';
 
 export const getNewWidgetPositions = (
@@ -33,8 +34,12 @@ export const getNewWidgetPositions = (
       }
     }
   } else {
-    currentWidgetPositionsCopy[`${storyWidth}x${storyHeight}`] = {
-      ...currentWidgetPositionsCopy[`${storyWidth}x${storyHeight}`],
+    currentWidgetPositionsCopy[`${STORY_WIDTH}x${STORY_HEIGHT}`] = {
+      ...currentWidgetPositionsCopy[`${STORY_WIDTH}x${STORY_HEIGHT}`],
+      ...widgetPosition
+    };
+    currentWidgetPositionsCopy[`${STORY_WIDTH}x${STORY_HEIGHT_LARGE}`] = {
+      ...currentWidgetPositionsCopy[`${STORY_WIDTH}x${STORY_HEIGHT_LARGE}`],
       ...widgetPosition
     };
   }

@@ -46,8 +46,6 @@ export const EditorHeader: React.FC = memo(() => {
   const currentGroup = useGetCurrentGroup(type, templateId ?? groupId, !!templateId);
   const [storiesBackground, setStoriesBackground] = useState<ColorValue | undefined>();
 
-  console.log('currentGroup', currentGroup);
-
   const stories = useSelector((store: RootState) => store[currentStoriesType].stories);
   const appLocale = useSelector((store: RootState) => store.appManager.currentLocale);
   const selectedLayersGroupId = useSelector(
