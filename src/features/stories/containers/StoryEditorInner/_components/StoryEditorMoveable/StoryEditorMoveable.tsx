@@ -116,7 +116,10 @@ export const StoryEditorMoveable: React.FC<StoryEditorMoveableProps> = memo((pro
     });
   };
 
-  const handleDragStart = () => {
+  const handleDragStart = (e: any) => {
+    if (e.inputEvent && e.inputEvent.detail === 2) {
+      return;
+    }
     onMove(true);
   };
 

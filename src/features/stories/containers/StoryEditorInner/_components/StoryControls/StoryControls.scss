@@ -21,6 +21,7 @@
   font-family: 'Inter', Helvetica, sans-serif;
   user-select: none;
   height: 120px;
+  pointer-events: none;
 
   &::after {
     content: '';

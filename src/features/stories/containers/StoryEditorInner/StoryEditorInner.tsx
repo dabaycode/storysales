@@ -32,7 +32,6 @@ import { useDebounce } from '@hooks';
 import { StoryEditorMoveable } from './_components/StoryEditorMoveable';
 import { WidgetContextMenu } from './_components/WidgetContextMenu';
 import './StoryEditorInner.scss';
-import { StoryControls } from './_components/StoryControls';
 
 type StoryStateType = Story & {
   isOrderChanged?: boolean;
