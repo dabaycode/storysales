@@ -410,31 +410,66 @@ export const storiesSlice = createSlice({
 
       if (selectedLayersGroupId && selectedStoryId) {
         const stories = getStoriesFlattenedArr(state.stories);
+        const currentPosition =
+          state.stories[selectedLayersGroupId].layers[selectedStoryId].position;
+        const targetPosition = payload;
 
-        const duplicatedPositionLayers = stories.filter(({ position }) => position === payload);
+        if (currentPosition === targetPosition) {
+          return;
+        }
 
-        duplicatedPositionLayers.forEach((duplicatedPositionLayer) => {
-          state.stories[duplicatedPositionLayer.layerData.layersGroupId].position =
-            state.stories[selectedLayersGroupId].layers[selectedStoryId].position;
-          state.stories[duplicatedPositionLayer.layerData.layersGroupId].layers[
-            duplicatedPositionLayer.id
-          ].position = state.stories[selectedLayersGroupId].layers[selectedStoryId].position;
+        const sortedStories = [...stories].sort((a, b) => a.position - b.position);
 
-          state.editor.changedObjects = [
-            ...state.editor.changedObjects,
-            {
-              id: nanoid(),
-              layersGroupId: duplicatedPositionLayer.layerData.layersGroupId,
-              storyId: duplicatedPositionLayer.id,
-              saveStatus: SaveStatus.NOT_SAVED
+        if (targetPosition < currentPosition) {
+          sortedStories.forEach((story) => {
+            if (story.position >= targetPosition && story.position < currentPosition) {
+              state.stories[story.layerData.layersGroupId].position = story.position + 1;
+              for (const layerId in state.stories[story.layerData.layersGroupId].layers) {
+                if (state.stories[story.layerData.layersGroupId].layers[layerId]) {
+                  state.stories[story.layerData.layersGroupId].layers[layerId].position =
+                    story.position + 1;
+
+                  state.editor.changedObjects = [
+                    ...state.editor.changedObjects,
+                    {
+                      id: nanoid(),
+                      layersGroupId: story.layerData.layersGroupId,
+                      storyId: layerId,
+                      saveStatus: SaveStatus.NOT_SAVED
+                    }
+                  ];
+                }
+              }
             }
-          ];
-        });
+          });
+        } else if (targetPosition > currentPosition) {
+          sortedStories.forEach((story) => {
+            if (story.position > currentPosition && story.position <= targetPosition) {
+              state.stories[story.layerData.layersGroupId].position = story.position - 1;
+              for (const layerId in state.stories[story.layerData.layersGroupId].layers) {
+                if (state.stories[story.layerData.layersGroupId].layers[layerId]) {
+                  state.stories[story.layerData.layersGroupId].layers[layerId].position =
+                    story.position - 1;
+
+                  state.editor.changedObjects = [
+                    ...state.editor.changedObjects,
+                    {
+                      id: nanoid(),
+                      layersGroupId: story.layerData.layersGroupId,
+                      storyId: layerId,
+                      saveStatus: SaveStatus.NOT_SAVED
+                    }
+                  ];
+                }
+              }
+            }
+          });
+        }
 
         for (const layerId in state.stories[selectedLayersGroupId].layers) {
           if (state.stories[selectedLayersGroupId].layers[layerId]) {
-            state.stories[selectedLayersGroupId].position = payload;
-            state.stories[selectedLayersGroupId].layers[layerId].position = payload;
+            state.stories[selectedLayersGroupId].position = targetPosition;
+            state.stories[selectedLayersGroupId].layers[layerId].position = targetPosition;
 
             state.editor.changedObjects = [
               ...state.editor.changedObjects,
