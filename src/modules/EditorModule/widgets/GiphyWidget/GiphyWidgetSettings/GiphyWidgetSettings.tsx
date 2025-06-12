@@ -14,7 +14,7 @@ import {
   GiphyWidgetParamsType,
   WidgetPositionLimitsType,
   WidgetPositionType
-} from '@storysdk/react';
+} from '@storysdk/types';
 import { Icon } from '@components';
 
 type GiphyWidgetSettingsProps = {

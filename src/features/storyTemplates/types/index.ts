@@ -1,5 +1,5 @@
 import { StoryLayers } from '@features/stories';
-import { GroupType } from '@storysdk/react';
+import { GroupType } from '@storysdk/types';
 
 export * from './TemplateStoriesState';
 

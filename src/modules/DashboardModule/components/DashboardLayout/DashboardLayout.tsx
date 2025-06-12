@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import block from 'bem-cn';
-import { useHistory, useLocation, useParams } from 'react-router-dom';
+import { useParams } from 'react-router-dom';
 import { useSelector } from 'react-redux';
 import { ConfirmEmailModal } from '@modules/AuthModule/_components';
 import { AddAppPage } from '@modules';
@@ -13,13 +13,13 @@ import {
   groupsSlice,
   EditGroupModal,
   GroupsType,
-  Templates,
   useFetchProduct
 } from '@features';
 import { useTranslation } from 'react-i18next';
 import { useFetchGroups } from '@features/groups/hooks';
+import { UserRole } from '@features/user/types';
 import { Header } from '@components';
-import { useAuth, useGetUserSubscription, usePrevious } from '@hooks';
+import { useAuth, useGetUserSubscription } from '@hooks';
 import { AppSideNav } from '../AppSideNav/AppSideNav';
 import { RootState, useAppDispatch } from '../../../../store';
 import './DashboardLayout.scss';
@@ -33,20 +33,17 @@ interface DashboardLayoutProps {
 
 export const DashboardLayout: React.FC<DashboardLayoutProps> = (props) => {
   const { children, isNoRedirect } = props;
-  const { appId, category } = useParams<{
+  const { appId } = useParams<{
     appId: string;
-    category?: Templates.Category;
   }>();
   const userState = useSelector((store: RootState) => store.user);
   const app = useSelector((store: RootState) => store.appManager);
   const [isShowedNotification, setIsShowedNotification] = useState(false);
   const dispatch = useAppDispatch();
-  const location = useLocation();
-  const history = useHistory();
+
   const [isConfirmOpen, setIsConfrimOpen] = useState(false);
-  const groups = useSelector((store: RootState) => store.groups);
+
   const onboardings = useSelector((store: RootState) => store.onboardings);
-  const [isShouldRedirect, setIsShouldRedirect] = useState(false);
 
   const { t } = useTranslation();
 
@@ -70,39 +67,14 @@ export const DashboardLayout: React.FC<DashboardLayoutProps> = (props) => {
   useSelectApp(appId);
   useFetchGroups({
     appId,
-    type: category === Templates.Category.ONBOARDING ? GroupsType.ONBOARDING : GroupsType.GROUP
+    type: GroupsType.GROUP
+  });
+  useFetchGroups({
+    appId,
+    type: GroupsType.ONBOARDING
   });
 
   const userSubcription = useGetUserSubscription();
-  const prevAppId = usePrevious(appId);
-
-  useEffect(() => {
-    if (!isShouldRedirect) {
-      setIsShouldRedirect(prevAppId !== appId);
-    }
-  }, [prevAppId, appId]);
-
-  useEffect(() => {
-    if (!isShouldRedirect) {
-      return;
-    }
-
-    if (
-      location.pathname.includes('stories') &&
-      groups.status === 'loaded' &&
-      !groups.groups.length
-    ) {
-      setIsShouldRedirect(false);
-      history.push(`/dashboard/${appId}/onboarding`);
-    } else if (
-      location.pathname.includes('onboarding') &&
-      onboardings.status === 'loaded' &&
-      !onboardings.onboardings.length
-    ) {
-      setIsShouldRedirect(false);
-      history.push(`/dashboard/${appId}/stories`);
-    }
-  }, [isShouldRedirect, groups, onboardings]);
 
   useEffect(() => {
     if (!userSubcription.isLoaded) return;
@@ -132,7 +104,13 @@ export const DashboardLayout: React.FC<DashboardLayoutProps> = (props) => {
         withLogo={false}
       />
 
-      <AppSideNav className={`${b('side-nav')}`} isLoading={!app.current} />
+      <AppSideNav
+        className={`${b('side-nav')}`}
+        isLoading={!app.current && onboardings.status !== 'loaded'}
+        isOnboardingAvailable={
+          !!onboardings.onboardings.length || userState.user.role === UserRole.ADMIN
+        }
+      />
 
       <section className={b('content')}>
         {app.appsList.length === 0 && !app.current && app.status === 'loaded' ? (

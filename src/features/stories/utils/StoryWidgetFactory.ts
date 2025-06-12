@@ -27,7 +27,7 @@ import {
   WidgetObjectType,
   WidgetPositionType,
   WidgetsTypes
-} from '@storysdk/react';
+} from '@storysdk/types';
 import { getInitWidgetSizes } from '@utils';
 import i18n from '../../../i18n/i18n';
 import { getScalableValue } from './calculateWidgetsValues';

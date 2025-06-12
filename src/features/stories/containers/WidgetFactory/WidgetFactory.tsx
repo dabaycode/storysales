@@ -5,7 +5,7 @@ import { getWidgetPositionLimits } from '@features/stories/consts';
 import { RootState, useAppDispatch } from '@store';
 import { useSelector } from 'react-redux';
 import { WidgetObjectTypeExtended, fetchUpdateApp } from '@features';
-import { WidgetObjectType, WidgetsTypes } from '@storysdk/react';
+import { WidgetObjectType, WidgetsTypes } from '@storysdk/types';
 import { useCurrentWidgetPosititon, useDebounce, useWidgetElementsSize } from '@hooks';
 import { WidgetElementsSizes, renderWidgetControl } from '../../utils';
 import { WidgetLines } from './_components/WidgetLines';

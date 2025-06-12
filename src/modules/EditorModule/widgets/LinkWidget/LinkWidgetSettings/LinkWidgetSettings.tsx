@@ -25,14 +25,13 @@ import {
   LinkWidgetParamsType,
   WidgetPositionLimitsType,
   WidgetPositionType
-} from '@storysdk/react';
+} from '@storysdk/types';
 import { useCurrentStoriesSlice } from '@features/stories/hooks';
 import { useParams } from 'react-router-dom';
 import { GroupsType } from '@features';
 import { useAppDispatch } from '@store';
 import { Icon } from '@components';
 import { Drop } from '@custom';
-import { useDebounce } from '@hooks';
 import { getUrlFromString } from '@utils';
 
 const COLOR_THEMES: ColorThemesItemColor[] = [

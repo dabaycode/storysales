@@ -1,5 +1,5 @@
 import { StoriesGroupSettings, Story, StoriesGroupAnalytic } from '@features';
-import { WidgetsTypes } from '@storysdk/react';
+import { WidgetsTypes } from '@storysdk/types';
 
 export interface AnalitycsStoriesGroupBase {
   id: string;

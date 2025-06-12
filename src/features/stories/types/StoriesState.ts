@@ -1,4 +1,4 @@
-import { BackgroundColorType, WidgetObjectType } from '@storysdk/react';
+import { BackgroundColorType, WidgetObjectType } from '@storysdk/types';
 import { GroupPositionType, SaveStatus, StoryLayers, StoryStatus } from '.';
 
 export enum EditorMode {

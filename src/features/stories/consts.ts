@@ -1,4 +1,4 @@
-import { WidgetPositionLimitsType, WidgetsTypes } from '@storysdk/react';
+import { WidgetPositionLimitsType, WidgetsTypes } from '@storysdk/types';
 import { SettingsAnswersType } from './types';
 
 export const getWidgetPositionLimits = (type: WidgetsTypes): WidgetPositionLimitsType => {

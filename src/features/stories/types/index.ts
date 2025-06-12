@@ -20,7 +20,7 @@ import {
   TimerState,
   WidgetObjectType,
   WidgetPositionType
-} from '@storysdk/react';
+} from '@storysdk/types';
 
 export * from './StoriesState';
 

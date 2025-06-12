@@ -23,7 +23,7 @@ import {
   ScoreType
 } from '@features';
 import { useParams } from 'react-router-dom';
-import { WidgetsTypes } from '@storysdk/react';
+import { WidgetsTypes } from '@storysdk/types';
 import {
   useCurrentStoriesSlice,
   useCurrentStoriesType,

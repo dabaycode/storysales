@@ -7,7 +7,6 @@ import { ErrorFallback } from '@components';
 import { App } from './App';
 import 'react-error-overlay';
 import 'emoji-mart/css/emoji-mart.css';
-import 'react-loading-skeleton/dist/skeleton.css';
 import './i18n/i18n';
 import '@storysdk/core/dist/bundle.css';
 import './index.scss';
@@ -18,7 +17,7 @@ createAxiosResponseInterceptor();
 Sentry.init({
   dsn:
     'https://f1f6243c4469af3336043158e8914f52@o4508824947589120.ingest.us.sentry.io/4508824959057920',
-  integrations: [Sentry.browserTracingIntegration(), Sentry.browserTracingIntegration()],
+  integrations: [Sentry.browserTracingIntegration()],
   tracesSampleRate: 1.0, // 100% всех транзакций (можно снизить в проде)
   replaysSessionSampleRate: 0.1, // 10% записей пользовательских сессий
   replaysOnErrorSampleRate: 1.0, // 100% записей при ошибке

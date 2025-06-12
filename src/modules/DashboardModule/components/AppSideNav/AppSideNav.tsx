@@ -30,10 +30,11 @@ interface AppSideNavProps {
   isLoading?: boolean;
   onlyLogo?: boolean;
   className?: string;
+  isOnboardingAvailable?: boolean;
 }
 
 export const AppSideNav: React.FC<AppSideNavProps> = (props) => {
-  const { className, isLoading, onlyLogo } = props;
+  const { className, isLoading, onlyLogo, isOnboardingAvailable } = props;
   const location = useLocation();
   const currentAppId = useSelector((store: RootState) => store.appManager.current?.id);
   const tab = location.pathname.split('/')[3];
@@ -138,20 +139,22 @@ export const AppSideNav: React.FC<AppSideNavProps> = (props) => {
                 <IconDashboardStories className={b('icon').toString()} />
                 {t('dashboard.sideMenu.stories')}
               </Link>
-              <Link
-                className={b('link', {
-                  current: tab === 'onboarding'
-                })}
-                to={`/dashboard/${currentAppId}/onboarding`}
-                onClick={() => setIsMenuOpen(false)}
-              >
-                <IconDashboardOnboarding
-                  className={b('icon', {
-                    filled: true
-                  }).toString()}
-                />
-                {t('dashboard.sideMenu.onboarding')}
-              </Link>
+              {isOnboardingAvailable && (
+                <Link
+                  className={b('link', {
+                    current: tab === 'onboarding'
+                  })}
+                  to={`/dashboard/${currentAppId}/onboarding`}
+                  onClick={() => setIsMenuOpen(false)}
+                >
+                  <IconDashboardOnboarding
+                    className={b('icon', {
+                      filled: true
+                    }).toString()}
+                  />
+                  {t('dashboard.sideMenu.onboarding')}
+                </Link>
+              )}
               <Link
                 className={b('link', {
                   current: tab === 'templates'

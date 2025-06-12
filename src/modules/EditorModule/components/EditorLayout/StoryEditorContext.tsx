@@ -1,5 +1,5 @@
 import { GroupPositionType, Story } from '@features';
-import { WidgetObjectType } from '@storysdk/react';
+import { WidgetObjectType } from '@storysdk/types';
 import React, { createContext, useContext, useReducer } from 'react';
 import { getNewWidgetPositions } from '@utils';
 

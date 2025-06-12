@@ -13,6 +13,7 @@ import {
   useGetActionByCollaboratorRole
 } from '@features';
 import { AppFeatures } from '@features/user/consts';
+import { UserRole } from '@features/user/types';
 import { Icon } from '@components';
 import { CreateGroupModal } from '../CreateGroupModal/CreateGroupModal';
 import { RootState, useAppDispatch } from '../../../../store';
@@ -45,6 +46,7 @@ export const GroupsLine: React.FC<GroupsLineProps> = ({
   const history = useHistory();
   const appState = useSelector((state: RootState) => state);
   const currentLocale = appState.appManager.currentLocale;
+  const user = appState.user.user;
 
   const onActionClick = useGetActionByAccess();
   const onActionClickCollaborator = useGetActionByCollaboratorRole();
@@ -109,39 +111,45 @@ export const GroupsLine: React.FC<GroupsLineProps> = ({
     );
   }
 
+  const isShowCreateButton =
+    (type === GroupsType.ONBOARDING && user.role === UserRole.ADMIN) || type === GroupsType.GROUP;
+
   return (
     <>
       <div className={b({ showed: !!appId })}>
         <div className={b('groupsList')}>
-          <button
-            className={b('groupItem', { grey: true })}
-            onClick={() => {
-              onActionClickCollaborator(
-                type === GroupsType.GROUP
-                  ? AppCollaborationFeatures.CREATE_STORIES
-                  : AppCollaborationFeatures.CREATE_ONBOARDING,
-                () => {
-                  onActionClick(
-                    type === GroupsType.GROUP
-                      ? AppFeatures.CREATE_STORIES_GROUP
-                      : AppFeatures.CREATE_ONBOARDING_GROUP,
-                    () => {
-                      handleOpenModal();
-                    }
-                  );
-                }
-              );
-            }}
-          >
-            <span className={b('addGroup', { squared: type === GroupsType.ONBOARDING })}>
-              <Icon className={b('addGroupIcon').toString()} name="add-large" variant="editor" />
-            </span>
-            <div className={b('groupTitle')}>
-              {type === GroupsType.ONBOARDING
-                ? t('dashboard.header.addOnboarding')
-                : t('dashboard.header.addGroup')}
-            </div>
-          </button>
+          {isShowCreateButton && (
+            <button
+              className={b('groupItem', { grey: true })}
+              onClick={() => {
+                onActionClickCollaborator(
+                  type === GroupsType.GROUP
+                    ? AppCollaborationFeatures.CREATE_STORIES
+                    : AppCollaborationFeatures.CREATE_ONBOARDING,
+                  () => {
+                    onActionClick(
+                      type === GroupsType.GROUP
+                        ? AppFeatures.CREATE_STORIES_GROUP
+                        : AppFeatures.CREATE_ONBOARDING_GROUP,
+                      () => {
+                        handleOpenModal();
+                      }
+                    );
+                  }
+                );
+              }}
+            >
+              <span className={b('addGroup', { squared: type === GroupsType.ONBOARDING })}>
+                <Icon className={b('addGroupIcon').toString()} name="add-large" variant="editor" />
+              </span>
+              <div className={b('groupTitle')}>
+                {type === GroupsType.ONBOARDING
+                  ? t('dashboard.header.addOnboarding')
+                  : t('dashboard.header.addGroup')}
+              </div>
+            </button>
+          )}
+
           {loadStatus === 'loaded' &&
             sortedGroups.map((group) => (
               <GroupListItem

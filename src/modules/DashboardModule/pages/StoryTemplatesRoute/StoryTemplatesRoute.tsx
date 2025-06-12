@@ -60,22 +60,6 @@ export const StoryTemplatesRoute: React.FC = () => {
 
   const [croppedImage, setCroppedImage] = useState<CropProps>(initialCroppedState);
 
-  // const selectedStories = useMemo(() => {
-  //   const activeStoriesArr = getActiveStoriesFlattenedArr(templateStories.stories);
-
-  //   return activeStoriesArr.filter((story) =>
-  //     selectedStoryLayers.find((layer) => layer.id === story.layerData.layersGroupId)
-  //   );
-  // }, [selectedStoryLayers, templateStories.stories]);
-
-  // const createFromTemplate = useCreateStoriesFromTemplate({
-  //   currentAppId,
-  //   currentGroup,
-  //   templateSettings: currentTemplate?.settings,
-  //   onBeforeCreating: () => setIsContinueDisabled(true),
-  //   onAfterCreating: isMobile ? handleGoToDashboard : handleGoToEditor
-  // });
-
   const chooseStory = useCallback(
     (story: Story) => {
       if (selectedStoryLayers.find((layer) => layer.id === story.layerData.layersGroupId)) {

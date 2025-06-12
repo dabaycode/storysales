@@ -118,34 +118,6 @@ export const StoriesTemplatesCatalogContainer: React.FC<StoriesTemplatesCatalogC
       <div className={b()}>
         <div className={b('header')}>
           <h1 className={b('title')}>{t('dashboard.templates.title')}</h1>
-
-          <div className={b('nav')}>
-            <Link
-              className={b('navItem', {
-                active: category === Templates.Category.STORIES,
-                disabled: templatesStatus === 'pending'
-              })}
-              to={`/dashboard/${currentAppId}/templates/stories`}
-            >
-              <IconDashboardStories className={b('navItemIcon').toString()} />
-              {t('dashboard.sideMenu.stories')}
-            </Link>
-            <Link
-              className={b('navItem', {
-                active: category === Templates.Category.ONBOARDING,
-                disabled: templatesStatus === 'pending'
-              })}
-              to={`/dashboard/${currentAppId}/templates/onboarding`}
-            >
-              <IconDashboardOnboarding
-                className={b('navItemIcon', {
-                  filled: true
-                }).toString()}
-              />
-              {t('dashboard.sideMenu.onboarding')}
-            </Link>
-          </div>
-
           <div className={b('btnsContainer')}>
             {isAdmin && (
               <FreshButton

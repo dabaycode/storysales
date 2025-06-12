@@ -1,4 +1,4 @@
-import { WidgetsTypes } from '@storysdk/react';
+import { WidgetsTypes } from '@storysdk/types';
 import { SizePresets } from './groups';
 
 export const KB_IN_MB = 1024;

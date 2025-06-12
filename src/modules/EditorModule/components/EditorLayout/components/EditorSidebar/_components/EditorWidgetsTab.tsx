@@ -14,9 +14,9 @@ import {
   QuizOpenAnswerWidget,
   QuizRateWidget,
   SliderWidget,
-  TalkAboutWidget,
-  WidgetsTypes
+  TalkAboutWidget
 } from '@storysdk/react';
+import { WidgetsTypes, BackgroundColorType } from '@storysdk/types';
 import { useStoryEditorDispatch } from '@modules';
 import { useGetCurrentApp } from '@features/stories/hooks';
 import { WIDGET_PARAMS } from './consts';
@@ -61,6 +61,7 @@ export const EditorWidgetsTab: React.FC = () => {
         })}
       >
         <SliderWidget
+          id="slider-widget-preview"
           isReadOnly
           params={{
             color: 'white',
@@ -69,9 +70,9 @@ export const EditorWidgetsTab: React.FC = () => {
             text: t('editor.widgets.howAreYou'),
             fontFamily: 'Roboto',
             fontParams: { style: 'normal', weight: 400 },
-            fontColor: { type: 'color', value: '#000000' }
+            fontColor: { type: BackgroundColorType.COLOR, value: '#000000' }
           }}
-          onChangeParams={() => undefined}
+          storyId="preview"
         />
       </WidgetItem>
       <WidgetItem
@@ -96,6 +97,7 @@ export const EditorWidgetsTab: React.FC = () => {
         })}
       >
         <QuestionWidget
+          id="question-widget-preview"
           isReadOnly
           params={{
             question: t('editor.widgets.howAreYou'),
@@ -105,10 +107,8 @@ export const EditorWidgetsTab: React.FC = () => {
             isTitleHidden: false,
             fontFamily: 'Roboto',
             fontParams: { style: 'normal', weight: 500 },
-            fontColor: { type: 'color', value: '#FFFFFF' }
+            fontColor: { type: BackgroundColorType.COLOR, value: '#FFFFFF' }
           }}
-          onChange={() => undefined}
-          onChangeParams={() => undefined}
         />
       </WidgetItem>
       <WidgetItem
@@ -133,6 +133,7 @@ export const EditorWidgetsTab: React.FC = () => {
         })}
       >
         <TalkAboutWidget
+          id="talk-about-widget-preview"
           isReadOnly
           params={{
             text: t('editor.widgets.talkAbout'),
@@ -141,7 +142,7 @@ export const EditorWidgetsTab: React.FC = () => {
             isTitleHidden: false,
             fontFamily: 'Roboto',
             fontParams: { style: 'normal', weight: 500 },
-            fontColor: { type: 'color', value: '#000000' }
+            fontColor: { type: BackgroundColorType.COLOR, value: '#000000' }
           }}
         />
       </WidgetItem>
@@ -164,6 +165,7 @@ export const EditorWidgetsTab: React.FC = () => {
         })}
       >
         <EmojiReactionWidget
+          id="emoji-reaction-widget-preview"
           isReadOnly
           params={{
             color: 'white',
@@ -213,6 +215,7 @@ export const EditorWidgetsTab: React.FC = () => {
         })}
       >
         <ChooseAnswerWidget
+          id="choose-answer-widget-preview"
           isReadOnly
           params={{
             text: t('editor.widgets.chooseAnswer'),
@@ -237,10 +240,7 @@ export const EditorWidgetsTab: React.FC = () => {
               }
             ],
             correct: 'A',
-            isTitleHidden: false,
-            fontFamily: 'Roboto',
-            fontParams: { style: 'normal', weight: 400 },
-            fontColor: { type: 'color', value: '#000000' }
+            isTitleHidden: false
           }}
         />
       </WidgetItem>
@@ -267,6 +267,7 @@ export const EditorWidgetsTab: React.FC = () => {
         })}
       >
         <QuizOneAnswerWidget
+          id="quiz-one-answer-widget-preview"
           isReadOnly
           params={{
             title: t('editor.widgets.quizOneAnswer'),
@@ -294,12 +295,12 @@ export const EditorWidgetsTab: React.FC = () => {
             titleFont: {
               fontFamily: 'Roboto',
               fontParams: { style: 'normal', weight: 500 },
-              fontColor: { type: 'color', value: '#FFFFFF' }
+              fontColor: { type: BackgroundColorType.COLOR, value: '#FFFFFF' }
             },
             answersFont: {
               fontFamily: 'Roboto',
               fontParams: { style: 'normal', weight: 500 },
-              fontColor: { type: 'color', value: '#000000' }
+              fontColor: { type: BackgroundColorType.COLOR, value: '#000000' }
             }
           }}
         />
@@ -327,6 +328,7 @@ export const EditorWidgetsTab: React.FC = () => {
         })}
       >
         <QuizMultipleAnswerWidget
+          id="quiz-multiple-answer-widget-preview"
           isReadOnly
           params={{
             title: t('editor.widgets.quizMultipleAnswer'),
@@ -354,12 +356,12 @@ export const EditorWidgetsTab: React.FC = () => {
             titleFont: {
               fontFamily: 'Roboto',
               fontParams: { style: 'normal', weight: 500 },
-              fontColor: { type: 'color', value: '#FFFFFF' }
+              fontColor: { type: BackgroundColorType.COLOR, value: '#FFFFFF' }
             },
             answersFont: {
               fontFamily: 'Roboto',
               fontParams: { style: 'normal', weight: 500 },
-              fontColor: { type: 'color', value: '#000000' }
+              fontColor: { type: BackgroundColorType.COLOR, value: '#000000' }
             }
           }}
         />
@@ -387,6 +389,7 @@ export const EditorWidgetsTab: React.FC = () => {
         })}
       >
         <QuizMultipleAnswerWithImageWidget
+          id="quiz-multiple-answer-with-image-widget-preview"
           isReadOnly
           params={{
             title: t('editor.widgets.quizMultipleAnswerWithImage'),
@@ -412,12 +415,12 @@ export const EditorWidgetsTab: React.FC = () => {
             titleFont: {
               fontFamily: 'Roboto',
               fontParams: { style: 'normal', weight: 500 },
-              fontColor: { type: 'color', value: '#FFFFFF' }
+              fontColor: { type: BackgroundColorType.COLOR, value: '#FFFFFF' }
             },
             answersFont: {
               fontFamily: 'Roboto',
               fontParams: { style: 'normal', weight: 500 },
-              fontColor: { type: 'color', value: '#000000' }
+              fontColor: { type: BackgroundColorType.COLOR, value: '#000000' }
             }
           }}
         />
@@ -445,13 +448,14 @@ export const EditorWidgetsTab: React.FC = () => {
         })}
       >
         <QuizOpenAnswerWidget
+          id="quiz-open-answer-widget-preview"
           isReadOnly
           params={{
             title: t('editor.widgets.quizOpenAnswer'),
             isTitleHidden: false,
             fontFamily: 'Roboto',
             fontParams: { style: 'normal', weight: 500 },
-            fontColor: { type: 'color', value: '#FFFFFF' }
+            fontColor: { type: BackgroundColorType.COLOR, value: '#FFFFFF' }
           }}
         />
       </WidgetItem>
@@ -478,6 +482,8 @@ export const EditorWidgetsTab: React.FC = () => {
         })}
       >
         <QuizRateWidget
+          elementsSize={{} as any}
+          id="quiz-rate-widget-preview"
           isReadOnly
           params={{
             title: t('editor.widgets.quizRate'),
@@ -490,7 +496,7 @@ export const EditorWidgetsTab: React.FC = () => {
             },
             fontFamily: 'Roboto',
             fontParams: { style: 'normal', weight: 500 },
-            fontColor: { type: 'color', value: '#FFFFFF' }
+            fontColor: { type: BackgroundColorType.COLOR, value: '#FFFFFF' }
           }}
         />
       </WidgetItem>

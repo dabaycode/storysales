@@ -148,18 +148,6 @@ const App = () => {
 
 export default App;`,
             language: 'jsx'
-          },
-          {
-            title: t('dashboard.setup.solutions.web.react_native.onboardingTitle'),
-            code: `import { StoryModal } from '@storysdk/react-native';
-
-// For onboarding implementation
-<StoryModal
-  token="YOUR_TOKEN"
-  groupId="ONBOARDING_ID" // Use your Onboarding ID here
-  onClose={() => setOnboardingComplete(true)}
-/>`,
-            language: 'jsx'
           }
         ],
         desc: t('dashboard.setup.solutions.web.react_native.desc')
