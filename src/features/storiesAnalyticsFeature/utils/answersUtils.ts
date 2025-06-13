@@ -1,4 +1,4 @@
-import { WidgetObjectType, WidgetsTypes } from '@storysdk/react';
+import { WidgetObjectType, WidgetsTypes } from '@storysdk/types';
 import { TFunction } from 'i18next';
 import { AllInteractiveWidgets } from '@features/stories/consts';
 import { convertEmoji } from '@utils';

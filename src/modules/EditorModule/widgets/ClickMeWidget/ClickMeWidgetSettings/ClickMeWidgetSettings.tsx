@@ -27,7 +27,7 @@ import {
   ClickMeWidgetParamsType,
   WidgetPositionLimitsType,
   WidgetPositionType
-} from '@storysdk/react';
+} from '@storysdk/types';
 import { Icon, IconResize } from '@components';
 
 export interface ClickMeWidgetSettingsProps {

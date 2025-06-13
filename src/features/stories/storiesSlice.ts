@@ -20,7 +20,7 @@ import {
 } from '@modules';
 import { RootState } from '@store';
 import { nanoid } from 'nanoid';
-import { BackgroundColorType, MediaType, WidgetObjectType, WidgetsTypes } from '@storysdk/react';
+import { BackgroundColorType, MediaType, WidgetObjectType, WidgetsTypes } from '@storysdk/types';
 import { DateTime } from 'luxon';
 import { asyncForEach, getStoriesByLayers, getStoriesFlattenedArr } from '@utils';
 import i18n from '../../i18n/i18n';
@@ -353,9 +353,8 @@ export const storiesSlice = createSlice({
             layerId !== action.payload &&
             state.stories[selectedLayersGroupId].layers[layerId]?.layerData.isActiveLayerInEditor
           ) {
-            state.stories[selectedLayersGroupId].layers[
-              layerId
-            ].layerData.isActiveLayerInEditor = false;
+            state.stories[selectedLayersGroupId].layers[layerId].layerData.isActiveLayerInEditor =
+              false;
           }
         }
 
@@ -736,9 +735,8 @@ export const storiesSlice = createSlice({
           })
         );
 
-        state.stories[selectedLayersGroupId].layers[selectedStoryId].widgets = state.stories[
-          selectedLayersGroupId
-        ].layers[selectedStoryId].widgets.concat(newWidgets);
+        state.stories[selectedLayersGroupId].layers[selectedStoryId].widgets =
+          state.stories[selectedLayersGroupId].layers[selectedStoryId].widgets.concat(newWidgets);
 
         if (action.payload.currentLocale) {
           const historyStoryData =
@@ -1570,8 +1568,9 @@ export const fetchRemoveLayersGroup = createAsyncThunk(
     });
 
     await asyncForEach(layers, async (layer: Story) => {
-      const { data, error } = await (await API.stories.remove({ ...params, storyId: layer.id }))
-        .data;
+      const { data, error } = await (
+        await API.stories.remove({ ...params, storyId: layer.id })
+      ).data;
 
       if (data === 'ok' && !error) {
         isRemoved = true;

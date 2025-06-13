@@ -27,7 +27,7 @@ import {
   useStoryEditorDispatch
 } from '@modules';
 import { getWidgetPositionLimits } from '@features/stories/consts';
-import { WidgetObjectType, WidgetPositionType, WidgetsTypes } from '@storysdk/react';
+import { WidgetObjectType, WidgetPositionType, WidgetsTypes } from '@storysdk/types';
 import { useDebounce } from '@hooks';
 import { StoryEditorMoveable } from './_components/StoryEditorMoveable';
 import { WidgetContextMenu } from './_components/WidgetContextMenu';

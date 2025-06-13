@@ -10,7 +10,8 @@ import {
 } from '@features';
 import { useTranslation } from 'react-i18next';
 import { useHistory } from 'react-router-dom';
-import { CustomGroupControl, GroupType } from '@storysdk/react';
+import { CustomGroupControl } from '@storysdk/react';
+import { GroupType } from '@storysdk/types';
 import Skeleton from 'react-loading-skeleton';
 import { useSelector } from 'react-redux';
 import { RootState } from '@store';

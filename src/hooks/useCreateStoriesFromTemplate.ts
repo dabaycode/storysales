@@ -18,7 +18,7 @@ import { nanoid } from 'nanoid';
 import { useParams } from 'react-router-dom';
 import { useCurrentStoriesType } from '@features/stories/hooks';
 import { useSelector } from 'react-redux';
-import { BackgroundColorType, WidgetsTypes } from '@storysdk/react';
+import { BackgroundColorType, WidgetsTypes } from '@storysdk/types';
 import { asyncForEach } from '@utils';
 
 interface UseCreateStoriesFromTemplateProps {

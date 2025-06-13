@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { WidgetObjectType, WidgetPositionType } from '@storysdk/react';
+import { WidgetObjectType, WidgetPositionType } from '@storysdk/types';
 import { calulateWidgetSizeValues, getInitWidgetSizes } from '@utils';
 
 export type WidgetSizeType = {

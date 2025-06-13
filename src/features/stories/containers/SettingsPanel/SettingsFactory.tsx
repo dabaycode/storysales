@@ -38,7 +38,7 @@ import {
   getAlignHorizontalPosition,
   getAlignVerticalPosition
 } from '@features';
-import { WidgetPositionLimitsType, WidgetPositionType, WidgetsTypes } from '@storysdk/react';
+import { WidgetPositionLimitsType, WidgetPositionType, WidgetsTypes } from '@storysdk/types';
 import { useParams } from 'react-router-dom';
 import { useCurrentStoriesType, useGetCurrentGroup } from '@features/stories/hooks';
 import { useCurrentSizePreset, useCurrentWidgetPosititon } from '@hooks';

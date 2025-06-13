@@ -25,7 +25,7 @@ import {
   MediaType,
   WidgetPositionType,
   WidgetsTypes
-} from '@storysdk/react';
+} from '@storysdk/types';
 import { useParams } from 'react-router-dom';
 import { Icon } from '@components';
 

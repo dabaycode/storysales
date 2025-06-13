@@ -7,7 +7,7 @@ import { Swiper, SwiperSlide } from 'swiper/react';
 import SwiperCore, { Navigation } from 'swiper';
 import { WidgetInitSize } from '@features/stories/consts';
 import { useTranslation } from 'react-i18next';
-import { WidgetObjectType, WidgetsTypes } from '@storysdk/react';
+import { WidgetObjectType, WidgetsTypes } from '@storysdk/types';
 import { OutputAnswerItemType, STAT_WIDGETS_TYPES, WIDGETS_WITH_BACKGROUND } from '@features';
 import { getAnswer, isShowPercent } from '@features/storiesAnalyticsFeature/utils';
 import { IconSliderArrow } from '@components';

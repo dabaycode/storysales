@@ -1,4 +1,4 @@
-import { WidgetsTypes } from '@storysdk/react';
+import { WidgetsTypes } from '@storysdk/types';
 
 export const getWidgetImageParts = (type: WidgetsTypes) => {
   const parts = {

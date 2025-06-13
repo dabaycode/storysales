@@ -22,7 +22,7 @@ export const AuthLayout = ({
   children,
   template
 }: PropsType) => {
-  const hadnleGoodle = useCallback(() => { }, []);
+  const hadnleGoodle = useCallback(() => {}, []);
 
   return (
     <div className={cn(`${CLASS_NAME}`)}>
@@ -33,25 +33,23 @@ export const AuthLayout = ({
       </header>
 
       {template === 'form' ? (
-        <>
-          <section className={cn(`${CLASS_NAME}__content`)}>
-            <h2 className={cn(`${CLASS_NAME}__title`)}>{title}</h2>
+        <section className={cn(`${CLASS_NAME}__content`)}>
+          <h2 className={cn(`${CLASS_NAME}__title`)}>{title}</h2>
 
-            {withGoogle && (
-              <div className={cn(`${CLASS_NAME}__google`)}>
-                <Button
-                  block
-                  color="white"
-                  iconName="google"
-                  text={googleTitle}
-                  onClick={hadnleGoodle}
-                />
-              </div>
-            )}
+          {withGoogle && (
+            <div className={cn(`${CLASS_NAME}__google`)}>
+              <Button
+                block
+                color="white"
+                iconName="google"
+                text={googleTitle}
+                onClick={hadnleGoodle}
+              />
+            </div>
+          )}
 
-            <div className={cn(`${CLASS_NAME}__form-wrapper`)}>{children}</div>
-          </section>
-        </>
+          <div className={cn(`${CLASS_NAME}__form-wrapper`)}>{children}</div>
+        </section>
       ) : (
         <>{children}</>
       )}

@@ -1,14 +1,13 @@
 import React, { useEffect, useState, useRef, useCallback } from 'react';
 import './TextWidgetInput.scss';
 import block from 'bem-cn';
+import { renderBackgroundStyles, renderTextBackgroundStyles } from '@storysdk/react';
 import {
   BackgroundColorType,
   TextWidgetParamsType,
   WidgetComponent,
-  WidgetObjectType,
-  renderBackgroundStyles,
-  renderTextBackgroundStyles
-} from '@storysdk/react';
+  WidgetObjectType
+} from '@storysdk/types';
 import { useDebounce } from '@hooks';
 
 const b = block('TextWidgetInput');

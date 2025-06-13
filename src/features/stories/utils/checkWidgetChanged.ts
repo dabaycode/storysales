@@ -1,4 +1,4 @@
-import { WidgetObjectType } from '@storysdk/react';
+import { WidgetObjectType } from '@storysdk/types';
 import _ from 'lodash';
 
 export const checkWidgetChanged = (

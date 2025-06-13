@@ -96,11 +96,11 @@ export const fetchInitSubscriptions = createAsyncThunk(
             appId: subscription.metadata.app_id,
             plan: subscription.items.data.length
               ? {
-                id: subscription.items.data[0].plan.id,
-                amount: subscription.items.data[0].plan.amount,
-                interval: subscription.items.data[0].plan.interval,
-                currency: subscription.items.data[0].plan.currency
-              }
+                  id: subscription.items.data[0].plan.id,
+                  amount: subscription.items.data[0].plan.amount,
+                  interval: subscription.items.data[0].plan.interval,
+                  currency: subscription.items.data[0].plan.currency
+                }
               : undefined
           }))
         )
@@ -301,28 +301,28 @@ export const fetchInitSubscription = createAsyncThunk(
         lastPaymentTotal: subscriptionData.data.latest_invoice.total,
         coupon: subscriptionData.data.latest_invoice.discount?.coupon
           ? {
-            duration: subscriptionData.data.latest_invoice.discount.coupon.duration,
-            valid: subscriptionData.data.latest_invoice.discount.coupon.valid,
-            durationInMonths:
-              subscriptionData.data.latest_invoice.discount.coupon.duration_in_months
-          }
+              duration: subscriptionData.data.latest_invoice.discount.coupon.duration,
+              valid: subscriptionData.data.latest_invoice.discount.coupon.valid,
+              durationInMonths:
+                subscriptionData.data.latest_invoice.discount.coupon.duration_in_months
+            }
           : undefined,
         defaultPaymentMethod: subscriptionData.data.default_payment_method
           ? {
-            type: subscriptionData.data.default_payment_method.type,
-            brand: subscriptionData.data.default_payment_method.card.brand,
-            last4: subscriptionData.data.default_payment_method.card.last4
-          }
+              type: subscriptionData.data.default_payment_method.type,
+              brand: subscriptionData.data.default_payment_method.card.brand,
+              last4: subscriptionData.data.default_payment_method.card.last4
+            }
           : undefined,
         plan: appPlan
           ? {
-            id: appPlan.id,
-            amount: appPlan.amount,
-            interval: appPlan.interval,
-            currency: appPlan.currency,
-            name: appPlan.product.name,
-            description: appPlan.product.description
-          }
+              id: appPlan.id,
+              amount: appPlan.amount,
+              interval: appPlan.interval,
+              currency: appPlan.currency,
+              name: appPlan.product.name,
+              description: appPlan.product.description
+            }
           : undefined
       };
 

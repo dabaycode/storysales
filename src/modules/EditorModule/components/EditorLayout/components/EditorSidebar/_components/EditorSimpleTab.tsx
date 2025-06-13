@@ -19,7 +19,7 @@ import {
 } from '@modules/EditorModule/widgets';
 import { useSelector } from 'react-redux';
 import StoryWidgetFactory from '@features/stories/utils/StoryWidgetFactory';
-import { ClickMeState, TextState, TextWidgetParamsType, WidgetsTypes } from '@storysdk/react';
+import { ClickMeState, TextState, TextWidgetParamsType, WidgetsTypes } from '@storysdk/types';
 import { useCurrentStoriesType } from '@features/stories/hooks';
 import { useParams } from 'react-router-dom';
 import { useCreateMediaWidget } from '@hooks';

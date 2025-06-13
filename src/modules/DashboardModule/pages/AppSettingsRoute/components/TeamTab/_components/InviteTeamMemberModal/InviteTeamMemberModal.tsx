@@ -49,9 +49,9 @@ export const InviteTeamMemberModal: React.FC<InviteTeamMemberModalProps> = (prop
   const [collaboratorForm, setCollaboratorForm] = useState<State>(
     data
       ? {
-        email: data.email,
-        role: data.role
-      }
+          email: data.email,
+          role: data.role
+        }
       : initialState
   );
 
@@ -128,77 +128,75 @@ export const InviteTeamMemberModal: React.FC<InviteTeamMemberModalProps> = (prop
   };
 
   return (
-    <>
-      <FreshModal
-        isOpen={isOpen}
-        onClose={() => {
-          setCollaboratorForm(initialState);
-          onClose();
-        }}
-      >
-        <div className={b()}>
-          <FreshModalTitle>{t('dashboard.modals.inviteTeamMember.inviteUser')}</FreshModalTitle>
-          <FormGroup>
-            <FormLabel invalid={isInvalid} isBlack={!data}>
-              {t('dashboard.modals.inviteTeamMember.enterEmail')}
-            </FormLabel>
-            <FreshInput
-              className={b('input', {
-                disabled: !!data?.email
-              })}
-              fieldName="email"
-              invalid={isInvalid}
-              isDisabled={!!data?.email}
-              placeholder={t('dashboard.modals.inviteTeamMember.enterEmail')}
-              type="text"
-              value={collaboratorForm.email}
-              onChange={handleChangeEmail}
-            />
-          </FormGroup>
-          <FormGroup>
-            <FormLabel isBlack>{t('dashboard.modals.inviteTeamMember.chooseRole')}</FormLabel>
-            <FreshDrop
-              control={
-                <FreshInput
-                  isDisabled
-                  rightIcon={IconSelectArrowFresh}
-                  type="text"
-                  value={collaboratorsRoleMap[collaboratorForm.role]}
-                />
-              }
-            >
-              <div className={b('drop')}>
-                {Object.keys(accessibleCollaboratorsRoleMap).map((key) => (
-                  <div
-                    className={b('dropItem')}
-                    key={key}
-                    onClick={() => handleChangeRole(key as CollabaratorRole)}
-                  >
-                    <span>{collaboratorsRoleMap[key as CollabaratorRole]}</span>
-                  </div>
-                ))}
-              </div>
-            </FreshDrop>
-          </FormGroup>
-          <FormGroup>
-            <div className={b('desc')}>{t('dashboard.modals.inviteTeamMember.membersText')}</div>
-          </FormGroup>
-          <FormGroup className={b('lastDesc').toString()}>
-            <div className={b('desc')}>{t('dashboard.modals.inviteTeamMember.adminsText')}</div>
-          </FormGroup>
-
-          <FreshButton
-            className={b('btn')}
-            disabled={buttonDisabled}
-            text={
-              data
-                ? t('dashboard.modals.inviteTeamMember.editRole')
-                : t('dashboard.modals.inviteTeamMember.inviteUser')
-            }
-            onClick={data ? handleEditUser : handleAddUser}
+    <FreshModal
+      isOpen={isOpen}
+      onClose={() => {
+        setCollaboratorForm(initialState);
+        onClose();
+      }}
+    >
+      <div className={b()}>
+        <FreshModalTitle>{t('dashboard.modals.inviteTeamMember.inviteUser')}</FreshModalTitle>
+        <FormGroup>
+          <FormLabel invalid={isInvalid} isBlack={!data}>
+            {t('dashboard.modals.inviteTeamMember.enterEmail')}
+          </FormLabel>
+          <FreshInput
+            className={b('input', {
+              disabled: !!data?.email
+            })}
+            fieldName="email"
+            invalid={isInvalid}
+            isDisabled={!!data?.email}
+            placeholder={t('dashboard.modals.inviteTeamMember.enterEmail')}
+            type="text"
+            value={collaboratorForm.email}
+            onChange={handleChangeEmail}
           />
-        </div>
-      </FreshModal>
-    </>
+        </FormGroup>
+        <FormGroup>
+          <FormLabel isBlack>{t('dashboard.modals.inviteTeamMember.chooseRole')}</FormLabel>
+          <FreshDrop
+            control={
+              <FreshInput
+                isDisabled
+                rightIcon={IconSelectArrowFresh}
+                type="text"
+                value={collaboratorsRoleMap[collaboratorForm.role]}
+              />
+            }
+          >
+            <div className={b('drop')}>
+              {Object.keys(accessibleCollaboratorsRoleMap).map((key) => (
+                <div
+                  className={b('dropItem')}
+                  key={key}
+                  onClick={() => handleChangeRole(key as CollabaratorRole)}
+                >
+                  <span>{collaboratorsRoleMap[key as CollabaratorRole]}</span>
+                </div>
+              ))}
+            </div>
+          </FreshDrop>
+        </FormGroup>
+        <FormGroup>
+          <div className={b('desc')}>{t('dashboard.modals.inviteTeamMember.membersText')}</div>
+        </FormGroup>
+        <FormGroup className={b('lastDesc').toString()}>
+          <div className={b('desc')}>{t('dashboard.modals.inviteTeamMember.adminsText')}</div>
+        </FormGroup>
+
+        <FreshButton
+          className={b('btn')}
+          disabled={buttonDisabled}
+          text={
+            data
+              ? t('dashboard.modals.inviteTeamMember.editRole')
+              : t('dashboard.modals.inviteTeamMember.inviteUser')
+          }
+          onClick={data ? handleEditUser : handleAddUser}
+        />
+      </div>
+    </FreshModal>
   );
 };

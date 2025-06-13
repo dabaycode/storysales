@@ -24,7 +24,7 @@ import {
   QuizOpenAnswerWidgetParamsType,
   WidgetPositionLimitsType,
   WidgetPositionType
-} from '@storysdk/react';
+} from '@storysdk/types';
 import { Icon, SwitchGroup } from '@components';
 
 interface QuizOpenAnswerWidgetSettingsProps {

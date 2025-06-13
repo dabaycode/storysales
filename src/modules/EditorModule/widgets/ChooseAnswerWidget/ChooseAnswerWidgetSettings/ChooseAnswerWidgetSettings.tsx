@@ -18,7 +18,7 @@ import {
   ChooseAnswerWidgetParamsType,
   WidgetPositionLimitsType,
   WidgetPositionType
-} from '@storysdk/react';
+} from '@storysdk/types';
 import { useParams } from 'react-router-dom';
 import { useCurrentStoriesSlice } from '@features/stories/hooks';
 import { Icon, SwitchGroup } from '@components';

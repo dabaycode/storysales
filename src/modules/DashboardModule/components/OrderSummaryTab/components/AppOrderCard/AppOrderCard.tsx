@@ -58,13 +58,16 @@ export const AppOrderCard: React.FC<AppOrderCardProps> = ({ app, subscription })
   const [isModalOpen, setIsModalOpen] = useState(false);
 
   const getPlanLimits = (plan: AppPlan) =>
-    `${!LimitsByPlan[plan][AppLimits.STORIES_COUNT]
-      ? '∞'
-      : LimitsByPlan[plan][AppLimits.STORIES_COUNT]
-    } ${t('user.stories')} / ${!LimitsByPlan[plan][AppLimits.APPS_COUNT] ? '∞' : LimitsByPlan[plan][AppLimits.APPS_COUNT]
-    } ${t('user.project')} / ${!LimitsByPlan[plan][AppLimits.COLLABORATORS_COUNT]
-      ? '∞'
-      : LimitsByPlan[plan][AppLimits.COLLABORATORS_COUNT]
+    `${
+      !LimitsByPlan[plan][AppLimits.STORIES_COUNT]
+        ? '∞'
+        : LimitsByPlan[plan][AppLimits.STORIES_COUNT]
+    } ${t('user.stories')} / ${
+      !LimitsByPlan[plan][AppLimits.APPS_COUNT] ? '∞' : LimitsByPlan[plan][AppLimits.APPS_COUNT]
+    } ${t('user.project')} / ${
+      !LimitsByPlan[plan][AppLimits.COLLABORATORS_COUNT]
+        ? '∞'
+        : LimitsByPlan[plan][AppLimits.COLLABORATORS_COUNT]
     } ${t('user.seats')}`;
 
   const descriptionEl = useMemo(() => {
@@ -180,15 +183,15 @@ export const AppOrderCard: React.FC<AppOrderCardProps> = ({ app, subscription })
               {(subscription.status === 'active' ||
                 subscription.status === 'paused' ||
                 (subscription.status === 'trialing' && !userSubcription.isTrialing)) && (
-                  <a
-                    className={b('infoItemLink')}
-                    onClick={() => {
-                      dispatch(productsSlice.actions.setPlansModalType('update'));
-                    }}
-                  >
-                    {t('dashboard.billing.change')}
-                  </a>
-                )}
+                <a
+                  className={b('infoItemLink')}
+                  onClick={() => {
+                    dispatch(productsSlice.actions.setPlansModalType('update'));
+                  }}
+                >
+                  {t('dashboard.billing.change')}
+                </a>
+              )}
             </p>
 
             {userSubcription.isUnpaid && (

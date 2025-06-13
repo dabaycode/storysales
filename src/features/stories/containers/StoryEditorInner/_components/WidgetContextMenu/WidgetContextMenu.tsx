@@ -6,7 +6,7 @@ import { getReducedValue, getScalableValue, makeNewWidgetFromExist } from '@feat
 import { StoryEditorAction, useStoryEditorDispatch } from '@modules';
 import './WidgetContextMenu.scss';
 import { useTranslation } from 'react-i18next';
-import { WidgetObjectType, WidgetPositionType } from '@storysdk/react';
+import { WidgetObjectType, WidgetPositionType } from '@storysdk/types';
 
 const b = block('WidgetContextMenu');
 

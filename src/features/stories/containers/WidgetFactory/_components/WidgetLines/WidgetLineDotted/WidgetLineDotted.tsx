@@ -30,10 +30,11 @@ export const WidgetLineDotted: React.FC<WidgetLineDottedProps> = (props) => {
     isVertical
   } = props;
 
-  const background = `repeating-linear-gradient(to ${isVertical ? 'bottom' : 'right'
-    },#EB5757 0,#EB5757 ${getScalableValue(10)}px,transparent ${getScalableValue(
-      10
-    )}px,transparent ${getScalableValue(15)}px)`;
+  const background = `repeating-linear-gradient(to ${
+    isVertical ? 'bottom' : 'right'
+  },#EB5757 0,#EB5757 ${getScalableValue(10)}px,transparent ${getScalableValue(
+    10
+  )}px,transparent ${getScalableValue(15)}px)`;
 
   return (
     <div

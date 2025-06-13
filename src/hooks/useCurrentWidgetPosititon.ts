@@ -1,5 +1,5 @@
 import { SIZE_PRESETS, STORY_HEIGHT, STORY_WIDTH } from '@features';
-import { WidgetObjectType, WidgetPositionType } from '@storysdk/react';
+import { WidgetObjectType, WidgetPositionType } from '@storysdk/types';
 import { useEffect, useMemo, useState } from 'react';
 
 export const useCurrentWidgetPosititon = (

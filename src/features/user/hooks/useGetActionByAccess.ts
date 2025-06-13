@@ -38,10 +38,10 @@ export const useGetActionByAccess = () => {
             text: t('notification.subscription.needAction'),
             action: isAppOwner
               ? {
-                text: t('plans.upgrade'),
-                link: '/account/billing',
-                icon: 'upgrade-arrow'
-              }
+                  text: t('plans.upgrade'),
+                  link: '/account/billing',
+                  icon: 'upgrade-arrow'
+                }
               : undefined
           })
         );
@@ -66,10 +66,10 @@ export const useGetActionByAccess = () => {
               : t('notification.subscription.dontHaveAccessCollaborator'),
             action: isAppOwner
               ? {
-                text: t('plans.upgrade'),
-                link: '/account/billing',
-                icon: 'upgrade-arrow'
-              }
+                  text: t('plans.upgrade'),
+                  link: '/account/billing',
+                  icon: 'upgrade-arrow'
+                }
               : undefined
           })
         );

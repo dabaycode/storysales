@@ -1,6 +1,6 @@
 import React from 'react';
 import { OutputAnswerItemType } from '@features';
-import { WidgetObjectType, WidgetsTypes } from '@storysdk/react';
+import { WidgetObjectType, WidgetsTypes } from '@storysdk/types';
 import block from 'bem-cn';
 import { t } from 'i18next';
 import { getAnswer, getWidgetTitle, isShowPercent } from '@features/storiesAnalyticsFeature/utils';
@@ -41,11 +41,9 @@ export const WidgetAnalyticsAnswers: React.FC<WidgetAnalyticsAnswersProps> = ({
     <div className={b()}>
       {Object.prototype.hasOwnProperty.call(widgetsTitleMap, widget.content.type) && (
         <p className={b('statListTitle')}>
-          <>
-            {/* @ts-ignore */}
-            {widgetsTitleMap[widget.content.type]}
-            {widgetNumber && widgetNumber > 0 && isShowNumber && `#${widgetNumber}`}
-          </>
+          {/* @ts-ignore */}
+          {widgetsTitleMap[widget.content.type]}
+          {widgetNumber && widgetNumber > 0 && isShowNumber && `#${widgetNumber}`}
         </p>
       )}
 

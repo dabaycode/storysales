@@ -50,8 +50,9 @@ export const SettingsSelect: React.FC<SettingsSelectProps> = (props) => {
         onClick={handleToggle}
       >
         {leftTitleChildren}
-        <span className={`${b('title')} ${titleClassName ?? ''}`}>{`${displayValue ?? selectedTitle ?? value
-          }`}</span>
+        <span className={`${b('title')} ${titleClassName ?? ''}`}>{`${
+          displayValue ?? selectedTitle ?? value
+        }`}</span>
         <Icon className={b('chevron').toString()} name="chevron-down-fresh" variant="icons" />
       </button>
       <div className={b('menu', { open: isVisible })} ref={ref}>

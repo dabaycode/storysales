@@ -19,6 +19,7 @@ import {
 import { WidgetsTypes, BackgroundColorType } from '@storysdk/types';
 import { useStoryEditorDispatch } from '@modules';
 import { useGetCurrentApp } from '@features/stories/hooks';
+import { getInitWidgetSizes } from '@utils';
 import { WIDGET_PARAMS } from './consts';
 import { WidgetItem, WidgetList } from './WidgetList/WidgetList';
 import { NoWidgetsAccessMessage } from './NoWidgetsAccessMessage';
@@ -482,7 +483,7 @@ export const EditorWidgetsTab: React.FC = () => {
         })}
       >
         <QuizRateWidget
-          elementsSize={{} as any}
+          elementsSize={getInitWidgetSizes(WidgetsTypes.QUIZ_RATE)}
           id="quiz-rate-widget-preview"
           isReadOnly
           params={{

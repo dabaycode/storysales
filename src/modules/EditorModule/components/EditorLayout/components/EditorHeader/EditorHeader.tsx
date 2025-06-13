@@ -17,7 +17,8 @@ import {
   fetchUpdateGroup,
   fetchUpdateOnboarding
 } from '@features';
-import { BackgroundColorType, ColorValue, CustomGroupControl } from '@storysdk/react';
+import { CustomGroupControl } from '@storysdk/react';
+import { BackgroundColorType, ColorValue } from '@storysdk/types';
 import { useTranslation } from 'react-i18next';
 import { useCurrentStoriesType, useGetCurrentGroup } from '@features/stories/hooks';
 import { ColorPicker } from '@modules/EditorModule/widgets';

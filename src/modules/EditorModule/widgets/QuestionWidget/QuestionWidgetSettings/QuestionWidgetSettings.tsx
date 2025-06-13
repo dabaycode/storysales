@@ -19,7 +19,7 @@ import {
   QuestionWidgetParamsType,
   WidgetPositionLimitsType,
   WidgetPositionType
-} from '@storysdk/react';
+} from '@storysdk/types';
 import { getChangedOpacityColor, getOpacityFromColor } from '@modules/EditorModule/utils';
 import { Icon, SwitchGroup } from '@components';
 import { ColorPicker, DropIcon, SettingsBox } from '../../_components';

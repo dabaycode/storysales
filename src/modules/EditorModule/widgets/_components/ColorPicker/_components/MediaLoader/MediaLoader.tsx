@@ -13,7 +13,7 @@ import {
   MAX_VIDEO_SIZE_MB,
   MessageTypes
 } from '@features';
-import { BackgroundFillType, MediaType } from '@storysdk/react';
+import { BackgroundFillType, MediaType } from '@storysdk/types';
 import { Icon, IconUploadArrow } from '@components';
 import './MediaLoader.scss';
 

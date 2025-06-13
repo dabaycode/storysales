@@ -9,7 +9,7 @@ import {
 } from '@features';
 import StoryWidgetFactory from '@features/stories/utils/StoryWidgetFactory';
 import { WIDGET_PARAMS } from '@modules/EditorModule/components/EditorLayout/components/EditorSidebar/_components/consts';
-import { MediaType, WidgetsTypes, WidgetObjectType } from '@storysdk/react';
+import { MediaType, WidgetsTypes, WidgetObjectType } from '@storysdk/types';
 import { nanoid } from 'nanoid';
 import { useAppDispatch } from '@store';
 import { useParams } from 'react-router-dom';

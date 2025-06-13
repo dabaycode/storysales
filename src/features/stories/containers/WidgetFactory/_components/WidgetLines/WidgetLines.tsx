@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { STORY_HEIGHT, STORY_WIDTH } from '@features';
-import { WidgetPositionType } from '@storysdk/react';
+import { WidgetPositionType } from '@storysdk/types';
 import { WidgetLine } from './WidgetLine';
 import { WidgetOutline } from './WidgetOutline';
 import { WidgetLineDotted } from './WidgetLineDotted';

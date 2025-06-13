@@ -39,8 +39,8 @@ export const OrderSummaryTab: React.FC<OrderSummaryTabProps> = () => {
         </div>
         <div className={b('cards')}>
           {products.length > 0 &&
-            productsStatus === 'loaded' &&
-            (app.current || (app.status === 'loaded' && !app.appsList.length)) ? (
+          productsStatus === 'loaded' &&
+          (app.current || (app.status === 'loaded' && !app.appsList.length)) ? (
             <>
               <PriceMauCard
                 currentPlan={{

@@ -40,10 +40,10 @@ export const useRedirectByAccess = ({
           action:
             !app || isAppOwner
               ? {
-                text: t('plans.upgrade'),
-                link: '/account/billing',
-                icon: 'upgrade-arrow'
-              }
+                  text: t('plans.upgrade'),
+                  link: '/account/billing',
+                  icon: 'upgrade-arrow'
+                }
               : undefined
         })
       );
@@ -58,10 +58,10 @@ export const useRedirectByAccess = ({
           action:
             !app || isAppOwner
               ? {
-                text: t('plans.upgrade'),
-                link: '/account/billing',
-                icon: 'upgrade-arrow'
-              }
+                  text: t('plans.upgrade'),
+                  link: '/account/billing',
+                  icon: 'upgrade-arrow'
+                }
               : undefined
         })
       );

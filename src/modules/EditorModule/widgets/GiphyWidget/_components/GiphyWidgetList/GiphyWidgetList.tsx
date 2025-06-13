@@ -6,7 +6,7 @@ import { DEFAULT_WIDGET_PARAMS, SIZE_PRESETS, getScalableValue } from '@features
 import { nanoid } from 'nanoid';
 import { useTranslation } from 'react-i18next';
 import { getWidgetPositionLimits } from '@features/stories/consts';
-import { WidgetObjectType, WidgetsTypes } from '@storysdk/react';
+import { WidgetObjectType, WidgetsTypes } from '@storysdk/types';
 import { StoryEditorAction, useStoryEditorDispatch } from '@modules';
 import './GiphyWidgetList.scss';
 

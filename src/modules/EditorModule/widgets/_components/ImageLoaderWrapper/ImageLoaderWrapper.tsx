@@ -42,13 +42,14 @@ export const ImageLoaderWrapper: React.FC<Props> = (props) => {
         if (
           files[0] &&
           files[0].size / KB_IN_MB >
-          (files[0].type.includes('video') ? MAX_VIDEO_SIZE_KB : MAX_FILE_SIZE_KB)
+            (files[0].type.includes('video') ? MAX_VIDEO_SIZE_KB : MAX_FILE_SIZE_KB)
         ) {
           dispatch(
             informSlice.actions.addMessage({
               type: MessageTypes.WARN,
-              text: `${t('errors.fileSize')} ${files[0].type.includes('video') ? MAX_VIDEO_SIZE_MB : MAX_FILE_SIZE_MB
-                }MB.`
+              text: `${t('errors.fileSize')} ${
+                files[0].type.includes('video') ? MAX_VIDEO_SIZE_MB : MAX_FILE_SIZE_MB
+              }MB.`
             })
           );
         } else if (files[0].type.includes('image')) {

@@ -47,9 +47,9 @@ export const Drop = ({
         onClick={
           !isPreventClose
             ? (e) => {
-              e.stopPropagation();
-              setDropdownOpen(false);
-            }
+                e.stopPropagation();
+                setDropdownOpen(false);
+              }
             : undefined
         }
       >

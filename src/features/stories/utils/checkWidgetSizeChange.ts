@@ -1,4 +1,4 @@
-import { WidgetObjectType } from '@storysdk/react';
+import { WidgetObjectType } from '@storysdk/types';
 
 export const checkWidgetSizeChange = (
   prevWidget: WidgetObjectType,

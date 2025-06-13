@@ -1,5 +1,5 @@
 import { Story } from '@features';
-import { BackgroundColorType } from '@storysdk/react';
+import { BackgroundColorType } from '@storysdk/types';
 import { nanoid } from 'nanoid';
 
 export const StoryMock: Story = {

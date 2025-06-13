@@ -2,7 +2,7 @@ import { createAsyncThunk, createSlice, PayloadAction } from '@reduxjs/toolkit';
 import { API } from '@services';
 import { GroupsType, informSlice, MessageTypes, StoriesGroup } from '@features';
 import { RootState } from '@store';
-import { BackgroundColorType, ColorValue } from '@storysdk/react';
+import { BackgroundColorType, ColorValue } from '@storysdk/types';
 import { asyncForEach } from '@utils';
 import i18n from '../../i18n/i18n';
 

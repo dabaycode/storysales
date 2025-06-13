@@ -107,8 +107,9 @@ export const TeamTab: React.FC = () => {
 
   const getCollaboratorRow = (collaborator: Collabarator): FreshTableDataRow => ({
     user: collaborator.email,
-    role: `${collaboratorsRoleMap[collaborator.role]} ${collaborator.status === CollabaratorStatus.NEW ? `(${t('dashboard.team.waitText')})` : ''
-      }`,
+    role: `${collaboratorsRoleMap[collaborator.role]} ${
+      collaborator.status === CollabaratorStatus.NEW ? `(${t('dashboard.team.waitText')})` : ''
+    }`,
     action: (
       <div className={b('actions')}>
         {collaborator.status === CollabaratorStatus.NEW && (
@@ -205,10 +206,10 @@ export const TeamTab: React.FC = () => {
         data={
           currentCollaborator
             ? {
-              id: currentCollaborator.id,
-              email: currentCollaborator.email,
-              role: currentCollaborator.role
-            }
+                id: currentCollaborator.id,
+                email: currentCollaborator.email,
+                role: currentCollaborator.role
+              }
             : undefined
         }
         isOpen={isInviteModalOpen || !!currentCollaborator}

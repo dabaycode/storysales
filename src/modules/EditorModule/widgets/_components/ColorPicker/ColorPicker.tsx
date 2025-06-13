@@ -5,7 +5,7 @@ import { BackgroundBlob } from '@features/stories/types';
 import { useParams } from 'react-router-dom';
 import { GroupsType } from '@features';
 import { useCurrentStoriesSlice, useCurrentStoriesType } from '@features/stories/hooks';
-import { BackgroundColorType, BackgroundFillType, MediaType } from '@storysdk/react';
+import { BackgroundColorType, BackgroundFillType, MediaType } from '@storysdk/types';
 import { useTranslation } from 'react-i18next';
 import { BackgroundSelector } from '@modules';
 import { useSelector } from 'react-redux';

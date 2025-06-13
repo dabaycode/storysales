@@ -13,7 +13,7 @@ import { t } from 'i18next';
 import { useSelector } from 'react-redux';
 import Skeleton from 'react-loading-skeleton';
 import { checkIsInteractiveWidgetsExists } from '@features/storiesAnalyticsFeature/utils';
-import { WidgetObjectType } from '@storysdk/react';
+import { WidgetObjectType } from '@storysdk/types';
 import { getAnswerVariantsData } from '@utils';
 import './StoryAnalyticsCard.scss';
 

@@ -50,7 +50,7 @@ export const StoryPreview: React.FC<StoryPreviewProps> = memo((props) => {
         const positionLimits = getWidgetPositionLimits(widget.content.type);
         const currentPosition =
           widget.positionByResolutions[
-          `${STORY_WIDTH}x${isOnboarding ? STORY_HEIGHT_LARGE : STORY_HEIGHT}`
+            `${STORY_WIDTH}x${isOnboarding ? STORY_HEIGHT_LARGE : STORY_HEIGHT}`
           ];
 
         return (

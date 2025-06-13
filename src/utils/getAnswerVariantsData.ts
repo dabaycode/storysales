@@ -1,4 +1,4 @@
-import { WidgetsTypes } from '@storysdk/react';
+import { WidgetsTypes } from '@storysdk/types';
 import { getPercent } from './getPercent';
 
 const getEmptyAnswers = (type: WidgetsTypes, params?: any, count?: number) => {

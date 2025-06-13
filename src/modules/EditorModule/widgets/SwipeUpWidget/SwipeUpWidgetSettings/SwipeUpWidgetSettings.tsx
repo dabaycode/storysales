@@ -19,7 +19,7 @@ import {
   SwipeUpWidgetParamsType,
   WidgetPositionLimitsType,
   WidgetPositionType
-} from '@storysdk/react';
+} from '@storysdk/types';
 import { Icon, IconResize } from '@components';
 import { MaterialIconsPicker } from '../../_components/MaterialIconsPicker';
 

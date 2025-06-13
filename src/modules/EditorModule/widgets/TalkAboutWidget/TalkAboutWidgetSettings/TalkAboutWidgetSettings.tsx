@@ -21,7 +21,7 @@ import {
   TalkAboutWidgetParamsType,
   WidgetPositionLimitsType,
   WidgetPositionType
-} from '@storysdk/react';
+} from '@storysdk/types';
 import { useCurrentStoriesSlice } from '@features/stories/hooks';
 import { useParams } from 'react-router-dom';
 import { Drop } from '@custom';

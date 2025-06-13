@@ -7,7 +7,7 @@ import {
   BackgroundFillType,
   BackgroundType,
   MediaType
-} from '@storysdk/react';
+} from '@storysdk/types';
 import { BackgroundBlob } from '@features/stories/types';
 import block from 'bem-cn';
 import React, { useEffect, useState } from 'react';

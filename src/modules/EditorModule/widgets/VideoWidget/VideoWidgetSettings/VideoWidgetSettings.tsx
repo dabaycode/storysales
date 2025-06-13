@@ -15,7 +15,7 @@ import {
   VideoWidgetParamsType,
   WidgetPositionType,
   WidgetsTypes
-} from '@storysdk/react';
+} from '@storysdk/types';
 import { nanoid } from 'nanoid';
 import {
   BackgroundBlob,

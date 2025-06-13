@@ -10,7 +10,7 @@ import {
   Templates
 } from '@features';
 import { DateTime } from 'luxon';
-import { WidgetObjectType } from '@storysdk/react';
+import { WidgetObjectType } from '@storysdk/types';
 import { Auth } from '@utils';
 
 export const API = {

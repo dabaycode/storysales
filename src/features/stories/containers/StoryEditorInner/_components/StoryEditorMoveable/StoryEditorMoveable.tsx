@@ -17,7 +17,7 @@ import Moveable, {
   OnRotateStart,
   OnSnap
 } from 'react-moveable';
-import { WidgetPositionLimitsType, WidgetPositionType } from '@storysdk/react';
+import { WidgetPositionLimitsType, WidgetPositionType } from '@storysdk/types';
 import { StoryEditorAction, useStoryEditorDispatch } from '@modules';
 import './StoryEditorMoveable.scss';
 

@@ -1,5 +1,5 @@
 import { DEFAULT_WIDGET_PARAMS } from '@features/consts';
-import { WidgetPositionType, WidgetsTypes } from '@storysdk/react';
+import { WidgetPositionType, WidgetsTypes } from '@storysdk/types';
 import { StoryActionType, StoryEditorAction } from '@modules';
 import { Dispatch } from 'react';
 import { getInitWidgetSizes } from '@utils';

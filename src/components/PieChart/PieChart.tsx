@@ -93,10 +93,11 @@ export const PieChart: React.FC<PieChartProps> = ({
                     {' '}
                     {totalValue === 0
                       ? '0%'
-                      : `${(item.value / totalValue) * 100 > 1
-                        ? ((item.value / totalValue) * 100).toFixed(0)
-                        : '<1'
-                      }%`}
+                      : `${
+                          (item.value / totalValue) * 100 > 1
+                            ? ((item.value / totalValue) * 100).toFixed(0)
+                            : '<1'
+                        }%`}
                   </span>
                 </div>
               ))}

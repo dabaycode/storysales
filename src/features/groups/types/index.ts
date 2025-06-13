@@ -2,7 +2,7 @@ import { SizePresetKeys } from '@features/consts';
 import { ScoreType } from '@features/stories';
 import { Templates } from '@features/storyTemplates';
 import { BackgroundType } from '@modules';
-import { ColorValue } from '@storysdk/react';
+import { ColorValue } from '@storysdk/types';
 
 export interface StoriesGroupAnalytic {
   click: number;

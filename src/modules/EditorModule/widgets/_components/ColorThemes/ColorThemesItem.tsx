@@ -1,6 +1,7 @@
 import React from 'react';
 import block from 'bem-cn';
-import { ColorValue, GradientValue, renderBackgroundStyles } from '@storysdk/react';
+import { renderBackgroundStyles } from '@storysdk/react';
+import { ColorValue, GradientValue } from '@storysdk/types';
 import './ColorThemesItem.scss';
 
 const b = block('ColorThemesItem');

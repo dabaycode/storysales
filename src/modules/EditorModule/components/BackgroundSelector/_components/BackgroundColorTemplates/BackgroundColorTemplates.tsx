@@ -14,7 +14,7 @@ import { RootState, useAppDispatch } from '@store';
 import { useCurrentStoriesSlice, useCurrentStoriesType } from '@features/stories/hooks';
 import { GroupsType } from '@features';
 import { useSelector } from 'react-redux';
-import { BackgroundColorType } from '@storysdk/react';
+import { BackgroundColorType } from '@storysdk/types';
 
 const b = block('BackgroundColorTemplates');
 

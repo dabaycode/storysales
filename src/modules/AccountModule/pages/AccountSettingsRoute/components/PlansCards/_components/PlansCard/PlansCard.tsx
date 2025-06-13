@@ -229,7 +229,7 @@ export const PlansCard: FC<PlansCardProps> = ({
               className={b('button').toString()}
               color={
                 (isActive && !isTrialing) ||
-                  (isDowngradable && !isActive && !isUpgradable && !isTrialing)
+                (isDowngradable && !isActive && !isUpgradable && !isTrialing)
                   ? 'grey-light'
                   : 'pink'
               }

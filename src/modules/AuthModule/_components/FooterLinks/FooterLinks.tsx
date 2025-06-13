@@ -14,7 +14,7 @@ export const FooterLinks = ({ links }: PropTypes) => (
     {links.map((link) => (
       <>
         {link.isExternal ? (
-          <a className={b('link')} href={link.href} target="_blank">
+          <a className={b('link')} href={link.href} rel="noreferrer" target="_blank">
             {link.title}
           </a>
         ) : (

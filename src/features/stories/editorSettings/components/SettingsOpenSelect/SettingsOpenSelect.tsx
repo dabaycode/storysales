@@ -16,16 +16,14 @@ export const SettingsOpenSelect: React.FC<SettingsSelectProps> = (props) => {
 
   return (
     <div className={`${b()} ${className ?? ''}`}>
-      <>
-        {options.map((option) => (
-          <button
-            className={b('option', { current: option.value === value })}
-            onClick={() => onChange(option.value)}
-          >
-            {option.title}
-          </button>
-        ))}
-      </>
+      {options.map((option) => (
+        <button
+          className={b('option', { current: option.value === value })}
+          onClick={() => onChange(option.value)}
+        >
+          {option.title}
+        </button>
+      ))}
     </div>
   );
 };

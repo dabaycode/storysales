@@ -25,7 +25,7 @@ import {
   QuizRateWidgetParamsType,
   WidgetPositionLimitsType,
   WidgetPositionType
-} from '@storysdk/react';
+} from '@storysdk/types';
 import { Icon, SwitchGroup } from '@components';
 
 interface QuizRateWidgetSettingsProps {

@@ -60,25 +60,25 @@ export const fetchInitProducts = createAsyncThunk(
         prices:
           product.name === 'Free' && product.prices.length
             ? [
-              {
-                id: product.prices[0].id,
-                unitAmount: 0,
-                currency: 'usd',
-                interval: 'month'
-              },
-              {
-                id: product.prices[0].id,
-                unitAmount: 0,
-                currency: 'usd',
-                interval: 'year'
-              }
-            ]
+                {
+                  id: product.prices[0].id,
+                  unitAmount: 0,
+                  currency: 'usd',
+                  interval: 'month'
+                },
+                {
+                  id: product.prices[0].id,
+                  unitAmount: 0,
+                  currency: 'usd',
+                  interval: 'year'
+                }
+              ]
             : product.prices.map((price: any) => ({
-              id: price.id,
-              unitAmount: price.unit_amount,
-              currency: price.currency,
-              interval: price.recurring?.interval
-            })),
+                id: price.id,
+                unitAmount: price.unit_amount,
+                currency: price.currency,
+                interval: price.recurring?.interval
+              })),
         features: product.marketing_features
       }));
 
@@ -101,12 +101,12 @@ export const fetchInitProduct = createAsyncThunk(
       if (productData.data.active) {
         const lastTireWithUpTo = productData.data.default_price.tiers
           ? [...productData.data.default_price.tiers]
-            .filter((tier: any) => tier.up_to)
-            .sort((a: any, b: any) => a.up_to - b.up_to)
-            .pop()
+              .filter((tier: any) => tier.up_to)
+              .sort((a: any, b: any) => a.up_to - b.up_to)
+              .pop()
           : {
-            up_to: 0
-          };
+              up_to: 0
+            };
 
         const product = {
           id: productData.data.id,

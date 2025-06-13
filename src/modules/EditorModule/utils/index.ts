@@ -5,7 +5,7 @@ import { getScalableValue } from '@features';
 import React from 'react';
 import parseColor from 'parse-color';
 import { GoogleFont } from '@features/stories/editorSettings/components/SettingsFontSelector/SettingsFontSelector';
-import { BackgroundType, BorderType, WidgetPositionLimitsType } from '@storysdk/react';
+import { BackgroundType, BorderType, WidgetPositionLimitsType } from '@storysdk/types';
 import _ from 'lodash';
 import { getFontsLink } from '@utils';
 

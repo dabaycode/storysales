@@ -1,4 +1,4 @@
-import { WidgetPositionType } from '@storysdk/react';
+import { WidgetPositionType } from '@storysdk/types';
 import { ElementVerticalAlign, GroupPositionType } from '../types';
 
 export const getAlignVerticalPosition = (

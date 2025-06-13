@@ -37,7 +37,7 @@ import {
   QuizMultipleAnswerWithImageWidgetParamsType,
   WidgetPositionLimitsType,
   WidgetPositionType
-} from '@storysdk/react';
+} from '@storysdk/types';
 import { useCurrentStoriesSlice } from '@features/stories/hooks';
 import { useParams } from 'react-router-dom';
 import { Icon, SwitchGroup } from '@components';
@@ -51,9 +51,9 @@ interface QuizMultipleAnswerWithImageWidgetSettingsProps {
   onChangeAlign(alignParams: SettingAlignOnChangeType): void;
 }
 
-export const QuizMultipleAnswerWithImageWidgetSettings: React.FC<QuizMultipleAnswerWithImageWidgetSettingsProps> = (
-  props
-) => {
+export const QuizMultipleAnswerWithImageWidgetSettings: React.FC<
+  QuizMultipleAnswerWithImageWidgetSettingsProps
+> = (props) => {
   const { params, position, positionLimits, onChange, onChangeAlign, onChangePosition } = props;
 
   const imageFiles = useRef<File[] | null>(null);

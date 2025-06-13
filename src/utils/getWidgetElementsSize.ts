@@ -1,4 +1,4 @@
-import { WidgetObjectType, WidgetsTypes } from '@storysdk/react';
+import { WidgetObjectType, WidgetsTypes } from '@storysdk/types';
 import { calculateElementSize, calculateElementSizeByHeight } from '@modules';
 import { WidgetElementsSizes } from '@features/stories/utils';
 import { WidgetSizeType } from '@hooks';

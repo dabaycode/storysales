@@ -1,7 +1,7 @@
 import React from 'react';
 import { getScalableValue } from '@features';
 import block from 'bem-cn';
-import { WidgetPositionType } from '@storysdk/react';
+import { WidgetPositionType } from '@storysdk/types';
 import './WidgetOutline.scss';
 
 const b = block('WidgetOutline');

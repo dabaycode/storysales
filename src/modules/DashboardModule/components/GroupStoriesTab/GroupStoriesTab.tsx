@@ -40,15 +40,15 @@ export const GroupStoriesTab: React.FC<StoriesTabType> = ({ type }) => {
     () =>
       currentLocale
         ? getActiveStoriesFlattenedArr(stories).find(
-          (story) =>
-            (story.isHasUnpublishedChanges &&
-              (story.storyData[currentLocale].status === StoryStatus.DRAFT ||
-                story.storyData[currentLocale].status === StoryStatus.ACTIVE)) ||
-            story.storyData[currentLocale].status === StoryStatus.DRAFT ||
-            (story.storyData[currentLocale].status === StoryStatus.UNPUBLISHED &&
-              (!subscription.mauLimit ||
-                (subscription.mauLimit && subscription.mauUsage < subscription.mauLimit)))
-        )
+            (story) =>
+              (story.isHasUnpublishedChanges &&
+                (story.storyData[currentLocale].status === StoryStatus.DRAFT ||
+                  story.storyData[currentLocale].status === StoryStatus.ACTIVE)) ||
+              story.storyData[currentLocale].status === StoryStatus.DRAFT ||
+              (story.storyData[currentLocale].status === StoryStatus.UNPUBLISHED &&
+                (!subscription.mauLimit ||
+                  (subscription.mauLimit && subscription.mauUsage < subscription.mauLimit)))
+          )
         : false,
     [stories]
   );

@@ -63,7 +63,8 @@ export const FreshCalendar = ({
 
   const month: string = useMemo(
     () =>
-      `${getMonthName(lang, DateTime.fromSeconds(getDate).month - 1)} ${DateTime.fromSeconds(getDate).year
+      `${getMonthName(lang, DateTime.fromSeconds(getDate).month - 1)} ${
+        DateTime.fromSeconds(getDate).year
       }`,
     [lang, getDate]
   );

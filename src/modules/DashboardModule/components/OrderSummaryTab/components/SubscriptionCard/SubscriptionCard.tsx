@@ -72,10 +72,10 @@ export const SubscriptionCard: React.FC = () => {
             <span className={b('infoItemValue')}>
               {userSubcription.subscriptionFinish && userSubcription.price > 0
                 ? DateTime.fromSeconds(userSubcription.subscriptionFinish).toLocaleString({
-                  month: 'long',
-                  day: 'numeric',
-                  year: 'numeric'
-                })
+                    month: 'long',
+                    day: 'numeric',
+                    year: 'numeric'
+                  })
                 : '-'}
             </span>
           </p>

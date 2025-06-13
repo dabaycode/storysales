@@ -19,7 +19,7 @@ import {
 import { getChangedOpacityColor, getOpacityFromColor } from '@modules/EditorModule/utils';
 import { SettingsFontSelector } from '@features/stories/editorSettings/components/SettingsFontSelector/SettingsFontSelector';
 import { useTranslation } from 'react-i18next';
-import { BackgroundColorType, TextWidgetParamsType, WidgetPositionType } from '@storysdk/react';
+import { BackgroundColorType, TextWidgetParamsType, WidgetPositionType } from '@storysdk/types';
 import block from 'bem-cn';
 import { Icon } from '@components';
 import './TextWidgetSettings.scss';

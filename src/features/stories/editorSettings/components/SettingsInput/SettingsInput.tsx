@@ -85,7 +85,7 @@ export const SettingsInput: React.FC<Props> = memo((props) => {
           steps={1}
           value={tempValue !== undefined ? +tempValue : 100}
           onChange={handleChangeScrub}
-          onScrubEnd={() => { }}
+          onScrubEnd={() => {}}
         >
           {content}
         </Scrubber>

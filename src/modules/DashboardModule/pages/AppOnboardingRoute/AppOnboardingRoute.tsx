@@ -86,7 +86,8 @@ export const AppOnboardingRoute: React.FC = () => {
 
   const dashboardRiderectLink = useMemo(
     () =>
-      `/dashboard/${appId}/onboarding/${groupsList.onboardings.length ? groupsList.onboardings[0].id : ''
+      `/dashboard/${appId}/onboarding/${
+        groupsList.onboardings.length ? groupsList.onboardings[0].id : ''
       }`,
     [appId, groupsList.onboardings]
   );

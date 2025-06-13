@@ -1,6 +1,6 @@
 import { COPY_WIDGET_DEVIATION } from '@features/consts';
 import { nanoid } from 'nanoid';
-import { WidgetObjectType } from '@storysdk/react';
+import { WidgetObjectType } from '@storysdk/types';
 
 export const makeNewWidgetFromExist = ({
   widget,

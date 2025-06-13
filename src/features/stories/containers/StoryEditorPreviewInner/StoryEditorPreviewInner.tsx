@@ -1,6 +1,6 @@
 import React, { RefObject, memo, useState, useEffect } from 'react';
 import block from 'bem-cn';
-import { WidgetObjectType } from '@storysdk/react';
+import { WidgetObjectType } from '@storysdk/types';
 import { GroupsType, StoriesGroup } from '@features/groups';
 import StoryObjectComponent from '../WidgetFactory/WidgetFactory';
 import { StoryControls } from '../StoryEditorInner/_components/StoryControls';

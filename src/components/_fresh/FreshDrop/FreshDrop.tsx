@@ -41,17 +41,17 @@ export const FreshDrop: React.FC<PropsTypes> = ({
         onClick={
           !isPreventClose
             ? (e) => {
-              e.stopPropagation();
+                e.stopPropagation();
 
-              if (targetElementForClose) {
-                const targetElement = e.target as HTMLElement;
-                if (targetElement.closest(targetElementForClose)) {
+                if (targetElementForClose) {
+                  const targetElement = e.target as HTMLElement;
+                  if (targetElement.closest(targetElementForClose)) {
+                    setDropdownOpen(false);
+                  }
+                } else {
                   setDropdownOpen(false);
                 }
-              } else {
-                setDropdownOpen(false);
               }
-            }
             : undefined
         }
       >

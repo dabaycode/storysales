@@ -4,7 +4,6 @@ import { useParams } from 'react-router-dom';
 import { DateTime } from 'luxon';
 import { useTranslation } from 'react-i18next';
 import { CropProps, fetchCreateOnboarding } from '@features';
-import { BackgroundColorType } from '@storysdk/react';
 import { FormGroup, FormLabel } from '@components';
 import { FreshModalTitle, FreshButton, FreshInput } from '@components/_fresh';
 import { useAppDispatch } from '../../../../store';

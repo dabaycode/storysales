@@ -17,7 +17,7 @@ import {
   EmojiReactionWidgetParamsType,
   WidgetPositionLimitsType,
   WidgetPositionType
-} from '@storysdk/react';
+} from '@storysdk/types';
 import { useParams } from 'react-router-dom';
 import { useCurrentStoriesSlice } from '@features/stories/hooks';
 import { Drop } from '@custom';

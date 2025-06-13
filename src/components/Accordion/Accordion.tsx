@@ -29,7 +29,7 @@ export const Accordion: React.FunctionComponent<Props> = (props) => {
     <div className={b()}>
       <div
         className={b('header', { noClickable: toggleSwitch })}
-        onClick={toggleSwitch ? () => { } : handleToggle}
+        onClick={toggleSwitch ? () => {} : handleToggle}
       >
         <div className={b('titleColumn')}>
           {icon && (

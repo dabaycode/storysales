@@ -1,4 +1,4 @@
-import { WidgetObjectType } from '@storysdk/react';
+import { WidgetObjectType } from '@storysdk/types';
 import { InteractiveWidgetsInPlan } from '../consts';
 
 export const getInteractiveWidgetIds = (widgets?: WidgetObjectType[]) => {

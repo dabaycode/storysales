@@ -45,7 +45,7 @@ import { useParams } from 'react-router-dom';
 import { useSelector } from 'react-redux';
 import { AppPlan } from '@features/user/types';
 import { useTranslation } from 'react-i18next';
-import { BackgroundColorType, BackgroundType, MediaType } from '@storysdk/react';
+import { BackgroundColorType, BackgroundType, MediaType } from '@storysdk/types';
 import { nanoid } from 'nanoid';
 import { FileDrop } from 'react-file-drop';
 import { useCreateMediaWidget, useGetUserSubscription } from '@hooks';

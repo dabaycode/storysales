@@ -1,6 +1,6 @@
 import { LayerData, Story } from '@features';
 import { BackgroundType } from '@modules';
-import { BackgroundColorType } from '@storysdk/react';
+import { BackgroundColorType } from '@storysdk/types';
 import { DateTime } from 'luxon';
 import { nanoid } from 'nanoid';
 

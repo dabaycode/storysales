@@ -37,7 +37,7 @@ import {
 } from '@features';
 import { EditorMode, EditorStoriesMode, ScheduleTimeType, Story } from '@features/stories/types';
 import { StoryEditorAction, useStoryEditor, useStoryEditorDispatch } from '@modules';
-import { BackgroundColorType } from '@storysdk/react';
+import { BackgroundColorType } from '@storysdk/types';
 import { useCardScale, useCardSize, useCurrentSizePreset, useElementSize } from '@hooks';
 import { fetchUpdateLayersGroupSchedule, storiesSlice } from '../../storiesSlice';
 import AddStory from '../AddStory/AddStory';

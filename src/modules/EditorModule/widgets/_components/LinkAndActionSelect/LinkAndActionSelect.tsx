@@ -17,7 +17,7 @@ import {
 } from '@features';
 import { useParams } from 'react-router-dom';
 import { useCurrentStoriesType } from '@features/stories/hooks';
-import { BackgroundColorType } from '@storysdk/react';
+import { BackgroundColorType } from '@storysdk/types';
 import { useDebounce } from '@hooks';
 import { IconExtLink, IconStory, IconUrl } from '@components';
 import { getActiveStories, getInitStoryParams } from '@utils';

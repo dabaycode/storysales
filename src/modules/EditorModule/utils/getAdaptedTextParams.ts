@@ -1,4 +1,4 @@
-import { TextWidgetParamsType, WidgetsTypes } from '@storysdk/react';
+import { TextWidgetParamsType, WidgetsTypes } from '@storysdk/types';
 
 export const getAdaptedTextParams = (
   widgetType: WidgetsTypes,

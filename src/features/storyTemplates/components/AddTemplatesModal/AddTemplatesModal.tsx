@@ -84,7 +84,8 @@ export const AddTemplatesModal: React.FC<AddTemplatesModalProps> = (props) => {
 
   const handleAfterCreating = () => {
     history.push(
-      `/editor/${props.appId}/${category === Templates.Category.STORIES ? 'group' : 'onboarding'
+      `/editor/${props.appId}/${
+        category === Templates.Category.STORIES ? 'group' : 'onboarding'
       }/${chosenGroup}`
     );
   };

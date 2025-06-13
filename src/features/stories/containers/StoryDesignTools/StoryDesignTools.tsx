@@ -54,7 +54,7 @@ import {
 import { useGroupPublish } from '@features/groups/hooks';
 import { COLOR_DEFAULT } from '@modules/EditorModule/widgets/_components/ColorPicker/constants/colorPickerStyles';
 import block from 'bem-cn';
-import { BackgroundColorType, BackgroundType, MediaType } from '@storysdk/react';
+import { BackgroundColorType, BackgroundType, MediaType } from '@storysdk/types';
 import { AppFeatures } from '@features/user/consts';
 import { DateTime } from 'luxon';
 import { Icon, SwitchGroup } from '@components';
@@ -573,14 +573,15 @@ export const StoryDesignTools: React.FC = () => {
         {selectedStory?.isHasUnpublishedChanges && (
           <div className={b('publishTextContainer')}>
             <p className={b('publishText')}>{t('editor.unpublishChangesText')}</p>
-            {app.currentLocale && selectedStory.storyData[app.currentLocale].history?.published_at && (
-              <p className={b('publishText', { grey: true })}>
-                {t('editor.lastPublishing')}{' '}
-                {DateTime.fromISO(
-                  selectedStory.storyData[app.currentLocale].history.published_at ?? ''
-                ).toLocaleString(DateTime.DATETIME_MED)}
-              </p>
-            )}
+            {app.currentLocale &&
+              selectedStory.storyData[app.currentLocale].history?.published_at && (
+                <p className={b('publishText', { grey: true })}>
+                  {t('editor.lastPublishing')}{' '}
+                  {DateTime.fromISO(
+                    selectedStory.storyData[app.currentLocale].history.published_at ?? ''
+                  ).toLocaleString(DateTime.DATETIME_MED)}
+                </p>
+              )}
           </div>
         )}
         <SettingsBox.Field>

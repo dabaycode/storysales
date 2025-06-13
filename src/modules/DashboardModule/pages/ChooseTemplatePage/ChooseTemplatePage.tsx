@@ -75,14 +75,16 @@ export const ChooseTemplatePage: React.FC<ChooseTemplatePageProps> = ({
 
   const handleGoToEditor = useCallback(() => {
     history.push(
-      `/editor/${currentAppId}/${currentGroup.type === GroupsType.GROUP ? 'group' : 'onboarding'}/${currentGroup.type === GroupsType.GROUP ? currentGroupId : currentOnboardingId
+      `/editor/${currentAppId}/${currentGroup.type === GroupsType.GROUP ? 'group' : 'onboarding'}/${
+        currentGroup.type === GroupsType.GROUP ? currentGroupId : currentOnboardingId
       }`
     );
   }, [history, currentAppId, currentGroup.type, currentGroupId, currentOnboardingId]);
 
   const handleGoToDashboard = useCallback(() => {
     history.push(
-      `/dashboard/${currentAppId}/${currentGroup.type === GroupsType.GROUP ? 'stories' : 'onboarding'
+      `/dashboard/${currentAppId}/${
+        currentGroup.type === GroupsType.GROUP ? 'stories' : 'onboarding'
       }/${currentGroup.type === GroupsType.GROUP ? currentGroupId : currentOnboardingId}`
     );
   }, [history, currentAppId, currentGroup.type, currentGroupId, currentOnboardingId]);

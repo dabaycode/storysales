@@ -1,5 +1,5 @@
 import { STORY_HEIGHT, STORY_HEIGHT_LARGE, STORY_WIDTH } from '@features';
-import { WidgetObjectType, WidgetPositionType } from '@storysdk/react';
+import { WidgetObjectType, WidgetPositionType } from '@storysdk/types';
 
 export const getNewWidgetPositions = (
   widgetPosition: WidgetPositionType,
