@@ -27,3 +27,4 @@ export * from './checkIsValidHex';
 export * from './shortNumber';
 export * from './formatNumber';
 export * from './getCurrencySymbol';
+export * from './getEditorUrl';

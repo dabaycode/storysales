@@ -1,7 +1,6 @@
 import { SizePresetKeys } from '@features/consts';
 import { ScoreType } from '@features/stories';
 import { Templates } from '@features/storyTemplates';
-import { BackgroundType } from '@modules';
 import { ColorValue } from '@storysdk/types';
 
 export interface StoriesGroupAnalytic {
@@ -25,10 +24,39 @@ export interface StoriesGroupBase {
   statistic?: StoriesGroupAnalytic;
   description?: string;
   category?: Templates.Category;
+  parentGroupId?: string;
   groupData?: {
     [key: string]: any;
   };
   type: GroupsType;
+}
+
+export type PlatformStyleSettings = {
+  ios?: string;
+  android?: string;
+  react?: string;
+  web?: string;
+};
+
+export interface GroupStyleSettings {
+  itemStyle?: PlatformStyleSettings;
+  titlePosition?: PlatformStyleSettings;
+  isShowMockup?: boolean;
+  strokeThickness?: number;
+  activeColor?: string;
+  inactiveColor?: string;
+  width?: number;
+  height?: number;
+  // Widget-specific settings
+  showTitle?: boolean;
+  title?: string;
+  position?: string;
+  size?: string;
+  showPlayButton?: boolean;
+  autoplay?: boolean;
+  allowDragDrop?: boolean;
+  radius?: number;
+  border?: number;
 }
 
 export interface StoriesGroupSettings {
@@ -43,6 +71,7 @@ export interface StoriesGroupSettings {
   sizePreset?: SizePresetKeys;
   position?: number;
   background?: ColorValue;
+  style?: GroupStyleSettings;
 }
 
 export interface StoriesGroup extends StoriesGroupBase {
@@ -65,7 +94,16 @@ export interface CropProps {
 export enum GroupsType {
   GROUP = 'group',
   ONBOARDING = 'onboarding',
-  TEMPLATE = 'template'
+  TEMPLATE = 'template',
+  PARENT_GROUP = 'parent-group',
+  PREVIEW_WIDGET = 'preview-widget',
+  CAROUSEL = 'carousel'
+}
+
+export enum GroupTypeAlias {
+  HIGHLIGHTS = 'highlights',
+  CAROUSEL = 'carousel',
+  POPVIDEO = 'popvideo'
 }
 
 export type SizePreset = {

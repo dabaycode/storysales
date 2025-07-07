@@ -153,7 +153,7 @@ export const AppSettingsTab: React.FC = () => {
                   invalid={!formData.title}
                   placeholder={t('dashboard.apps.appNamePlaceholder')}
                   type="text"
-                  value={formData.title as string}
+                  value={formData.title || ''}
                   onChange={handleChange}
                 />
               </div>
@@ -208,7 +208,7 @@ export const AppSettingsTab: React.FC = () => {
                       }
                       placeholder={t('dashboard.apps.ownDomainPlaceholder')}
                       type="text"
-                      value={formData.domain as string}
+                      value={formData.domain || ''}
                       onChange={handleChange}
                     />
 
@@ -244,7 +244,7 @@ export const AppSettingsTab: React.FC = () => {
       <DeleteAppModal
         handleDeleteApp={handleDeleteApp}
         isOpen={isDeleteOpen}
-        title={formData.title as string}
+        title={formData.title || ''}
         onClose={() => setDeleteOpen(false)}
       />
     </>

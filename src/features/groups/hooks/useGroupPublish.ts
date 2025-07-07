@@ -39,7 +39,12 @@ export const useGroupPublish = (
       dispatch(
         fetchChangeOnboardingPublishStatus({ groupId, appId, active: isGroupShouldBePublished })
       );
-    } else if (type === GroupsType.GROUP) {
+    } else if (
+      type === GroupsType.GROUP ||
+      type === GroupsType.PARENT_GROUP ||
+      type === GroupsType.CAROUSEL ||
+      type === GroupsType.PREVIEW_WIDGET
+    ) {
       dispatch(fetchChangeGroupPublishStatus({ groupId, appId, active: isGroupShouldBePublished }));
     }
   }, [stories]);

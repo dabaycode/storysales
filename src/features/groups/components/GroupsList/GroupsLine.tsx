@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useMemo } from 'react';
+import React, { useState, useMemo } from 'react';
 import block from 'bem-cn';
 import { useParams, useHistory } from 'react-router-dom';
 import { useSelector } from 'react-redux';
@@ -10,7 +10,8 @@ import {
   GroupsType,
   StoriesGroup,
   useGetActionByAccess,
-  useGetActionByCollaboratorRole
+  useGetActionByCollaboratorRole,
+  groupsSlice
 } from '@features';
 import { AppFeatures } from '@features/user/consts';
 import { UserRole } from '@features/user/types';
@@ -27,25 +28,22 @@ interface GroupsLineProps {
   groups: StoriesGroup[];
   loadStatus: string;
   currentAppId?: string;
-  redirectLink: string;
+  parentGroupId?: string;
   type?: GroupsType;
-  onLoad(appId: string): void;
   onSelect(id: string): void;
 }
 
 export const GroupsLine: React.FC<GroupsLineProps> = ({
   groups,
   currentAppId,
-  redirectLink,
+  parentGroupId,
   loadStatus,
   type = GroupsType.GROUP,
-  onLoad,
   onSelect
 }) => {
-  const dispatch = useAppDispatch();
   const history = useHistory();
+  const dispatch = useAppDispatch();
   const appState = useSelector((state: RootState) => state);
-  const currentLocale = appState.appManager.currentLocale;
   const user = appState.user.user;
 
   const onActionClick = useGetActionByAccess();
@@ -62,28 +60,18 @@ export const GroupsLine: React.FC<GroupsLineProps> = ({
     [groups]
   );
 
-  useEffect(() => {
-    if (
-      appState.appManager.current?.id &&
-      currentLocale &&
-      appState.appManager.status === 'loaded'
-    ) {
-      onLoad(appState.appManager.current.id);
-    }
-  }, [dispatch, currentLocale, appState.appManager.current?.id, appState.appManager.status]);
-
-  useEffect(() => {
-    if (groups.length > 0 && appId === currentAppId && !groupId) {
-      history.push(redirectLink);
-    }
-  }, [redirectLink]);
-
   const handleOpenModal = () => setOpen(true);
   const handleCloseModal = (groupId?: string) => {
     if (groupId) {
-      history.push(
-        `/dashboard/${appId}/${type === GroupsType.GROUP ? 'stories' : 'onboarding'}/${groupId}`
-      );
+      if (type === GroupsType.GROUP && parentGroupId) {
+        history.push(`/dashboard/${appId}/highlights/${parentGroupId}/${groupId}`);
+      } else {
+        history.push(
+          `/dashboard/${appId}/${type === GroupsType.GROUP ? 'stories' : 'onboarding'}/${groupId}`
+        );
+      }
+
+      dispatch(groupsSlice.actions.select(groupId));
     }
 
     setOpen(false);
@@ -171,6 +159,7 @@ export const GroupsLine: React.FC<GroupsLineProps> = ({
           currentAppId={currentAppId}
           currentImage={croppedImage}
           isOpen={isOpen}
+          parentGroupId={parentGroupId}
           onClose={handleCloseModal}
           onImageLoaded={setCroppedImage}
         />

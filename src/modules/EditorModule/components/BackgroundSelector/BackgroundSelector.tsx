@@ -24,6 +24,7 @@ interface BackgroundSelectorProps {
   isGrey?: boolean;
   isTemplatesModeOn?: boolean;
   initialTab?: BackgroundColorType | MediaType;
+  theme?: 'light' | 'dark';
   onChange(value: BackgroundType | BackgroundBlob): void;
 }
 
@@ -35,6 +36,7 @@ export const BackgroundSelector: React.FC<BackgroundSelectorProps> = ({
   initialTab,
   isGrey,
   isTemplatesModeOn,
+  theme = 'dark',
   onChange
 }) => {
   const b = block('BackgroundSelector');
@@ -88,7 +90,7 @@ export const BackgroundSelector: React.FC<BackgroundSelectorProps> = ({
   };
 
   return (
-    <div className={b()}>
+    <div className={b({ theme })}>
       <div className={b('header')}>
         {availableTypes.includes(BackgroundColorType.COLOR) && (
           <button
@@ -124,7 +126,12 @@ export const BackgroundSelector: React.FC<BackgroundSelectorProps> = ({
             })}
             onClick={() => setTab(MediaType.IMAGE)}
           >
-            <ImageIcon color={currentTab === MediaType.IMAGE ? '#FF00D0' : '#474764'} />
+            <ImageIcon
+              color={(() => {
+                if (currentTab === MediaType.IMAGE) return '#FF00D0';
+                return theme === 'light' ? '#9CA3AF' : '#474764';
+              })()}
+            />
           </button>
         )}
       </div>
@@ -173,7 +180,7 @@ export const BackgroundSelector: React.FC<BackgroundSelectorProps> = ({
             availableTypes={[MediaType.IMAGE, MediaType.VIDEO].filter((mediaType) =>
               availableTypes.includes(mediaType)
             )}
-            value={value.type === MediaType.IMAGE ? (value.value as string) : null}
+            value={value.type === MediaType.IMAGE ? (value.value as string) : ''}
             onLoad={handleChangeFile}
           />
         </div>

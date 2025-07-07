@@ -63,9 +63,10 @@ export const SearchSelect: React.FC<SearchSelectProps> = ({
           minHeight: listCount ? `${listCount * 44}px` : undefined
         }}
       >
-        {filteredOptions.map((option) => (
+        {filteredOptions.map((option, index) => (
           <div
             className={b('optionsItem', { selected: option.value === selectedValue })}
+            key={`search-option-${option.value}-${index}`}
             onClick={() => onChange(option.value)}
           >
             {option.icon && (

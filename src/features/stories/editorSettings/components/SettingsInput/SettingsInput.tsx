@@ -17,6 +17,7 @@ interface Props {
   className?: string;
   inputClassName?: string;
   grow?: boolean;
+  light?: boolean;
   onChange?(value: string | number): void;
 }
 
@@ -37,18 +38,30 @@ export const SettingsInput: React.FC<Props> = memo((props) => {
     min,
     max,
     inputClassName,
-    className
+    className,
+    light
   } = props;
 
   const [isFirst, setIsFirst] = useState<boolean>(true);
-  const [tempValue, setTempValue] = useState<string | number>(value);
+  const [tempValue, setTempValue] = useState<string | number>(() => {
+    if (value !== undefined) {
+      return value;
+    }
+    return type === 'number' ? 0 : '';
+  });
 
   useEffect(() => {
     if (!isFirst && value !== tempValue) {
-      setTempValue(value);
+      let newTempValue: string | number;
+      if (value !== undefined) {
+        newTempValue = value;
+      } else {
+        newTempValue = type === 'number' ? 0 : '';
+      }
+      setTempValue(newTempValue);
     }
     setIsFirst(false);
-  }, [value]);
+  }, [value, type]);
 
   useEffect(() => {
     if (!isFirst && tempValue !== value) {
@@ -85,7 +98,7 @@ export const SettingsInput: React.FC<Props> = memo((props) => {
           steps={1}
           value={tempValue !== undefined ? +tempValue : 100}
           onChange={handleChangeScrub}
-          onScrubEnd={() => {}}
+          onScrubEnd={() => { }}
         >
           {content}
         </Scrubber>
@@ -102,7 +115,8 @@ export const SettingsInput: React.FC<Props> = memo((props) => {
         withPrefix: !!prefix,
         withPostfix: !!postfix,
         grow: !!grow,
-        disabled
+        disabled,
+        light: !!light
       })} ${className || ''}`}
     >
       {prefix && wrapScrub(<div className={b('prefix')}>{prefix}</div>)}

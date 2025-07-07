@@ -5,7 +5,6 @@ import { AppSettingsRoute } from './pages/AppSettingsRoute/AppSettingsRoute';
 import { AppAnalyticsRoute } from './pages/AppAnalyticsRoute/AppAnalyticsRoute';
 import { DashboardLayout } from './components/DashboardLayout';
 import { AppOnboardingRoute } from './pages/AppOnboardingRoute';
-import { AppAnalyticsStoriesRoute } from './pages/AppAnalyticsStoriesRoute';
 import { StoryTemplatesRoute } from './pages/StoryTemplatesRoute';
 import { StartUseLayout } from './components';
 import { AppBillingRoute } from './pages/AppBillingRoute';
@@ -26,12 +25,27 @@ export const DashboardModule: React.FC = () => (
         <StoryTemplatesRoute />
       </DashboardLayout>
     </Route>
-    <Route exact path="/dashboard/:appId/stories">
+    <Route exact path="/dashboard/:appId/highlights/:parentGroupId/:groupId">
       <DashboardLayout>
         <AppStoriesRoute />
       </DashboardLayout>
     </Route>
-    <Route exact path="/dashboard/:appId/stories/:groupId">
+    <Route exact path="/dashboard/:appId/carousel/:groupId">
+      <DashboardLayout>
+        <AppStoriesRoute />
+      </DashboardLayout>
+    </Route>
+    <Route exact path="/dashboard/:appId/popvideo/:groupId">
+      <DashboardLayout>
+        <AppStoriesRoute />
+      </DashboardLayout>
+    </Route>
+    <Route exact path="/dashboard/:appId/highlights/:parentGroupId">
+      <DashboardLayout>
+        <AppStoriesRoute />
+      </DashboardLayout>
+    </Route>
+    <Route exact path="/dashboard/:appId">
       <DashboardLayout>
         <AppStoriesRoute />
       </DashboardLayout>

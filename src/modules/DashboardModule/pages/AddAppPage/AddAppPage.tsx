@@ -1,5 +1,5 @@
 import React from 'react';
-import { CreateAppContainer } from '@features';
+import { CreateAppWithGroupContainer } from '@features';
 import { useTranslation } from 'react-i18next';
 import block from 'bem-cn';
 import './AddAppPage.scss';
@@ -11,7 +11,10 @@ export const AddAppPage: React.FC = () => {
 
   return (
     <div className={b()}>
-      <CreateAppContainer className={b('container')} title={t('dashboard.apps.addFirstApp')} />
+      <CreateAppWithGroupContainer
+        className={b('container')}
+        title={t('dashboard.apps.addFirstApp')}
+      />
     </div>
   );
 };

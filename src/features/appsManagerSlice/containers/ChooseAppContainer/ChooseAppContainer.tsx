@@ -58,10 +58,10 @@ export const ChooseAppContainer: React.FC = () => {
               <div className={b('item')}>
                 <FreshDrop
                   control={
-                    <button className={b('selectBtn')}>
+                    <div className={b('selectBtn')}>
                       <span className={b('selectBtnText')}>{state.current.title}</span>
                       <IconSelectArrowFresh className={b('selectBtnArrow').toString()} />
-                    </button>
+                    </div>
                   }
                   targetElementForClose=".SearchSelect__optionsItem"
                 >

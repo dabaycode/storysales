@@ -14,7 +14,7 @@ import {
   useSetBodyOverflow
 } from '@features/stories/hooks';
 import { useGroupPublish } from '@features/groups/hooks';
-import { GroupsType } from '@features/groups';
+import { GroupsType, AddGroup } from '@features/groups';
 import {
   StoryCardMessage,
   StoryLimitedWidgets,
@@ -34,7 +34,7 @@ import { BackgroundColorType } from '@storysdk/types';
 import { AppCollaborationFeatures, useGetActionByCollaboratorRole } from '@features';
 import { Icon } from '@components';
 import { useGetUserSubscription } from '@hooks';
-import { getActiveStoriesFlattenedArr } from '@utils';
+import { getActiveStoriesFlattenedArr, getEditorUrl } from '@utils';
 import AddStory from '../AddStory/AddStory';
 import {
   fetchCreateStory,
@@ -53,14 +53,18 @@ type PropsType = {
 };
 
 export const DashboardStories: React.FC<PropsType> = ({ isLoading, type }) => {
-  const { appId, groupId } = useParams<{ appId: string; groupId: string }>();
+  const { appId, groupId, parentGroupId } = useParams<{
+    appId: string;
+    groupId?: string;
+    parentGroupId: string;
+  }>();
 
   const dispatch = useAppDispatch();
   const app = useSelector((store: RootState) => store.appManager);
   const stories = useSelector((store: RootState) => store.stories.stories);
   const storiesStatus = useSelector((store: RootState) => store.stories.status);
   const filter = useSelector((state: RootState) => state.stories.filter);
-  const currentGroup = useGetCurrentGroup(type, groupId);
+  const currentGroup = useGetCurrentGroup(type, groupId ?? parentGroupId);
   const onDefaultLocale = useIsDefaultLanguageChoosen();
   const [storyToSchedule, setStoryToSchedule] = useState<Story | null>(null);
   const [publishedStoryId, setPublishedStoryId] = useState<{
@@ -146,7 +150,7 @@ export const DashboardStories: React.FC<PropsType> = ({ isLoading, type }) => {
     dispatch(
       fetchRemoveLayersGroup({
         appId,
-        groupId,
+        groupId: groupId ?? parentGroupId,
         layersGroupId
       })
     );
@@ -156,7 +160,7 @@ export const DashboardStories: React.FC<PropsType> = ({ isLoading, type }) => {
     dispatch(
       fetchUpdateLayersGroupStatus({
         appId,
-        groupId,
+        groupId: groupId ?? parentGroupId,
         layersGroupId,
         status: StoryStatus.ACTIVE,
         noNotification: true
@@ -171,7 +175,12 @@ export const DashboardStories: React.FC<PropsType> = ({ isLoading, type }) => {
 
   const handleUnpublish = (layersGroupId: string) => () => {
     dispatch(
-      fetchUpdateLayersGroupStatus({ appId, groupId, layersGroupId, status: StoryStatus.DRAFT })
+      fetchUpdateLayersGroupStatus({
+        appId,
+        groupId: groupId ?? parentGroupId,
+        layersGroupId,
+        status: StoryStatus.DRAFT
+      })
     );
   };
 
@@ -189,7 +198,7 @@ export const DashboardStories: React.FC<PropsType> = ({ isLoading, type }) => {
         dispatch(
           fetchCreateStory({
             appId,
-            groupId,
+            groupId: groupId ?? parentGroupId,
             type,
             story: {
               ...stories[story.layerData.layersGroupId].layers[layerId],
@@ -221,7 +230,7 @@ export const DashboardStories: React.FC<PropsType> = ({ isLoading, type }) => {
     dispatch(
       fetchUpdateLayersGroupSchedule({
         appId,
-        groupId,
+        groupId: groupId ?? parentGroupId,
         layersGroupId,
         time
       })
@@ -296,17 +305,21 @@ export const DashboardStories: React.FC<PropsType> = ({ isLoading, type }) => {
 
   return (
     <div className={b()}>
-      {type === GroupsType.GROUP && (
-        <div className={b('storyItem')}>
-          <div className={b('story', { add: onDefaultLocale })}>
-            {onDefaultLocale ? (
-              <AddStory type={type} />
-            ) : (
-              <StoryCardMessage text={t('editor.noCreateStories')} theme="light" />
-            )}
-          </div>
+      <div className={b('storyItem')}>
+        <div className={b('story', { add: onDefaultLocale })}>
+          {onDefaultLocale ? (
+            <>
+              {type === GroupsType.PARENT_GROUP && !groupId ? (
+                <AddGroup type={type} />
+              ) : (
+                <AddStory type={type} />
+              )}
+            </>
+          ) : (
+            <StoryCardMessage text={t('editor.noCreateStories')} theme="light" />
+          )}
         </div>
-      )}
+      </div>
 
       {!!app.currentLocale &&
         storiesArr.map((story) => {
@@ -339,7 +352,12 @@ export const DashboardStories: React.FC<PropsType> = ({ isLoading, type }) => {
                         <Link
                           className={b('btn')}
                           to={{
-                            pathname: `/editor/${appId}/${type}/${groupId}`,
+                            pathname: getEditorUrl({
+                              appId,
+                              type,
+                              groupId: groupId ?? parentGroupId,
+                              parentGroupId
+                            }),
                             state: {
                               storyId: story.id,
                               layersGroupId: story.layerData.layersGroupId
@@ -528,7 +546,7 @@ export const DashboardStories: React.FC<PropsType> = ({ isLoading, type }) => {
 
       {shareStoryId && (
         <StoryShareModal
-          groupId={groupId}
+          groupId={groupId ?? parentGroupId}
           isOpen
           layerId={publishedStoryId?.layerId || shareStoryId?.layerId || ''}
           storyId={publishedStoryId?.storyId || shareStoryId?.storyId || ''}

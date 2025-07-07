@@ -141,7 +141,7 @@ export const AccountSettingsTab: React.FunctionComponent = () => {
           <div className={s('filedSet', { noBorder: true })}>
             <div className={s('fieldGroup')}>
               <p className={s('fieldLabel')}>{t('form.email')}</p>
-              <FreshOutput className={`${b('descGroup')}`} value={formData.email as string} />
+              <FreshOutput className={`${b('descGroup')}`} value={formData.email || ''} />
             </div>
           </div>
 
@@ -153,7 +153,7 @@ export const AccountSettingsTab: React.FunctionComponent = () => {
                 invalid={!formData.name}
                 placeholder="Name"
                 type="text"
-                value={formData.name as string}
+                value={formData.name || ''}
                 onChange={(params) => handleChangeName(params.value)}
               />
             </div>

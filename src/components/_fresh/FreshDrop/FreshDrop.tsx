@@ -8,6 +8,7 @@ type PropsTypes = {
   control: any;
   children: any;
   isRight?: boolean;
+  className?: string;
   isPreventClose?: boolean;
   targetElementForClose?: string;
   handleOpen?: (isOpen: boolean) => void;
@@ -17,6 +18,7 @@ export const FreshDrop: React.FC<PropsTypes> = ({
   control,
   children,
   isRight,
+  className,
   isPreventClose,
   targetElementForClose,
   handleOpen
@@ -31,7 +33,11 @@ export const FreshDrop: React.FC<PropsTypes> = ({
   }, [dropdownOpen, handleOpen]);
 
   return (
-    <Dropdown className={CLASS_NAME} isOpen={dropdownOpen} toggle={toggleDropdown}>
+    <Dropdown
+      className={`${CLASS_NAME} ${className || ''}`}
+      isOpen={dropdownOpen}
+      toggle={toggleDropdown}
+    >
       <DropdownToggle className={`${CLASS_NAME}__toggle`} color="transperent">
         {control}
       </DropdownToggle>
@@ -41,17 +47,17 @@ export const FreshDrop: React.FC<PropsTypes> = ({
         onClick={
           !isPreventClose
             ? (e) => {
-                e.stopPropagation();
+              e.stopPropagation();
 
-                if (targetElementForClose) {
-                  const targetElement = e.target as HTMLElement;
-                  if (targetElement.closest(targetElementForClose)) {
-                    setDropdownOpen(false);
-                  }
-                } else {
+              if (targetElementForClose) {
+                const targetElement = e.target as HTMLElement;
+                if (targetElement.closest(targetElementForClose)) {
                   setDropdownOpen(false);
                 }
+              } else {
+                setDropdownOpen(false);
               }
+            }
             : undefined
         }
       >

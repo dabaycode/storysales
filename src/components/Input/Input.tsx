@@ -48,9 +48,9 @@ const Input: React.FC<InputProps> = (props) => {
         {type === 'password' && (
           <button className={b('control')} type="button" onClick={handleToggleType}>
             {stateType === 'password' ? (
-              <IconPasswordHidden className={b('controlIcon')} />
+              <IconPasswordHidden className={b('controlIcon').toString()} />
             ) : (
-              <IconPasswordShown className={b('controlIcon')} />
+              <IconPasswordShown className={b('controlIcon').toString()} />
             )}
           </button>
         )}

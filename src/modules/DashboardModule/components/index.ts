@@ -19,3 +19,6 @@ export * from './AnalyticsOsStat';
 export * from './AnalyticsCountriesStat';
 export * from './AnalyticsAppsStat';
 export * from './AccountSideNav';
+export * from './WidgetSettingsTab';
+export * from './WidgetStyleTab';
+export { WidgetStyleTabSelector } from './WidgetStyleTab';

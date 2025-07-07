@@ -18,3 +18,4 @@ export * from './useCurrentWidgetPosititon';
 export * from './useGetUserSubscription';
 export * from './useCreateMediaWidget';
 export * from './useIsMobile';
+export * from './useGetCurrentGroupType';

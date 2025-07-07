@@ -39,7 +39,7 @@ type PropsType = {
   light?: boolean;
   className?: string;
   availableTypes: BackgroundFillType[];
-  position?: 'header' | 'editor';
+  position?: 'header' | 'editor' | 'dashboard';
   onChange(value: BackgroundType | BackgroundBlob): void;
 };
 
@@ -177,7 +177,13 @@ export const ColorPicker = ({
           renderBackgroundMiniature()
         )}
       </button>
-      <div className={b('dropdown', { open: isVisible, bottom: position === 'header' })} ref={ref}>
+      <div
+        className={b('dropdown', {
+          open: isVisible,
+          bottom: position === 'header' || position === 'dashboard'
+        })}
+        ref={ref}
+      >
         <BackgroundSelector
           availableTypes={availableTypes}
           initialTab={
@@ -185,6 +191,7 @@ export const ColorPicker = ({
               ? BackgroundColorType.COLOR
               : pickerOpen
           }
+          theme="dark"
           value={value}
           onChange={onChange}
         />

@@ -38,7 +38,13 @@ import {
 import { EditorMode, EditorStoriesMode, ScheduleTimeType, Story } from '@features/stories/types';
 import { StoryEditorAction, useStoryEditor, useStoryEditorDispatch } from '@modules';
 import { BackgroundColorType } from '@storysdk/types';
-import { useCardScale, useCardSize, useCurrentSizePreset, useElementSize } from '@hooks';
+import {
+  useCardScale,
+  useCardSize,
+  useCurrentSizePreset,
+  useElementSize,
+  useGetCurrentGroupType
+} from '@hooks';
 import { fetchUpdateLayersGroupSchedule, storiesSlice } from '../../storiesSlice';
 import AddStory from '../AddStory/AddStory';
 import { StoryEditor } from '../StoryEditor';
@@ -66,13 +72,20 @@ interface EditorStoriesProps {
 export const EditorStories: React.FC<EditorStoriesProps> = () => {
   const dispatch = useAppDispatch();
 
-  const { appId, groupId, templateId, type, category } = useParams<{
+  const { appId, groupId, templateId, parentGroupId, category } = useParams<{
     groupId?: string;
     templateId?: string;
     appId?: string;
+    parentGroupId?: string;
     category?: Templates.Category;
-    type: GroupsType;
   }>();
+
+  // Determine group type from URL path
+  const type =
+    useGetCurrentGroupType({
+      groupId,
+      parentGroupId
+    }) ?? GroupsType.GROUP;
 
   const { state } = useLocation();
 

@@ -4,12 +4,14 @@
   &__groups {
     background: map-get($fresh-theme-colors, 'grey-background');
     margin-bottom: 24px;
-
-
   }
 
   &__tabs {
     padding-right: 24px;
+  }
+
+  &__categories {
+    margin-bottom: 24px;
   }
 
   &__tabsControl {

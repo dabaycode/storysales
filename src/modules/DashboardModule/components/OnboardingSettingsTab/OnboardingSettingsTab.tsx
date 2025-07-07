@@ -178,7 +178,7 @@ export const OnboardingSettingsTab: React.FC = () => {
                 invalid={!formData.name}
                 placeholder={t(`dashboard.onboardings.groupName`)}
                 type="text"
-                value={formData.name ?? undefined}
+                value={formData.name ?? ''}
                 onChange={handleChangeName}
               />
             </div>

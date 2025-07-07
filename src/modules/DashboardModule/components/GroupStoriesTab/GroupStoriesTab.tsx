@@ -1,4 +1,4 @@
-import React, { useMemo } from 'react';
+import React, { useEffect, useMemo } from 'react';
 import block from 'bem-cn';
 import { useParams, Link } from 'react-router-dom';
 import { useSelector } from 'react-redux';
@@ -16,7 +16,7 @@ import { useFetchStories } from '@features/stories/hooks';
 import { useGroup } from '@features/groups/hooks';
 import { Icon, IconEditFresh } from '@components';
 import { FreshButton } from '@components/_fresh';
-import { getActiveStoriesFlattenedArr } from '@utils';
+import { getActiveStoriesFlattenedArr, getEditorUrl } from '@utils';
 import { useGetUserSubscription } from '@hooks';
 import './GroupStoriesTab.scss';
 
@@ -27,12 +27,16 @@ interface StoriesTabType {
 }
 
 export const GroupStoriesTab: React.FC<StoriesTabType> = ({ type }) => {
-  const { appId, groupId } = useParams<{ appId: string; groupId: string }>();
-  useFetchStories({ type, appId, groupId });
+  const { appId, parentGroupId, groupId } = useParams<{
+    appId: string;
+    parentGroupId: string;
+    groupId?: string;
+  }>();
+  useFetchStories({ type, appId, groupId: groupId ?? parentGroupId });
 
   const groupsList = useSelector((store: RootState) => store.groups);
   const storiesStatus = useSelector((store: RootState) => store.stories.status);
-  const storiesGroup = useGroup(groupId, type);
+  const storiesGroup = useGroup(groupId ?? parentGroupId, type);
   const stories = useSelector((store: RootState) => store.stories.stories);
   const currentLocale = useSelector((store: RootState) => store.appManager.currentLocale);
   const subscription = useGetUserSubscription();
@@ -40,15 +44,15 @@ export const GroupStoriesTab: React.FC<StoriesTabType> = ({ type }) => {
     () =>
       currentLocale
         ? getActiveStoriesFlattenedArr(stories).find(
-            (story) =>
-              (story.isHasUnpublishedChanges &&
-                (story.storyData[currentLocale].status === StoryStatus.DRAFT ||
-                  story.storyData[currentLocale].status === StoryStatus.ACTIVE)) ||
-              story.storyData[currentLocale].status === StoryStatus.DRAFT ||
-              (story.storyData[currentLocale].status === StoryStatus.UNPUBLISHED &&
-                (!subscription.mauLimit ||
-                  (subscription.mauLimit && subscription.mauUsage < subscription.mauLimit)))
-          )
+          (story) =>
+            (story.isHasUnpublishedChanges &&
+              (story.storyData[currentLocale].status === StoryStatus.DRAFT ||
+                story.storyData[currentLocale].status === StoryStatus.ACTIVE)) ||
+            story.storyData[currentLocale].status === StoryStatus.DRAFT ||
+            (story.storyData[currentLocale].status === StoryStatus.UNPUBLISHED &&
+              (!subscription.mauLimit ||
+                (subscription.mauLimit && subscription.mauUsage < subscription.mauLimit)))
+        )
         : false,
     [stories]
   );
@@ -60,12 +64,11 @@ export const GroupStoriesTab: React.FC<StoriesTabType> = ({ type }) => {
     dispatch(
       fetchUpdateAllGroupStoriesStatus({
         appId,
-        groupId,
+        groupId: groupId ?? parentGroupId,
         status
       })
     );
   };
-
   if (groupsList.status === 'pending' || storiesStatus === 'pending') {
     return (
       <div className={b()}>
@@ -123,7 +126,15 @@ export const GroupStoriesTab: React.FC<StoriesTabType> = ({ type }) => {
               onClick={() => handleChangeSatusToAllStories(StoryStatus.ACTIVE)}
             />
 
-            <Link className={b('btn')} to={`/editor/${appId}/${type}/${groupId}`}>
+            <Link
+              className={b('btn')}
+              to={getEditorUrl({
+                appId,
+                type,
+                groupId: groupId ?? parentGroupId,
+                parentGroupId
+              })}
+            >
               <IconEditFresh className={b('btnIcon').toString()} />
               <span>{t('dashboard.stories.openEditor')}</span>
             </Link>

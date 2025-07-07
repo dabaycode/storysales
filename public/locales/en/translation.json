@@ -240,11 +240,25 @@
                 "cancel": "Cancel",
                 "delete": "Delete onboarding"
             },
+            "deleteWidget": {
+                "title": "Delete",
+                "cancel": "Cancel",
+                "delete": "Delete widget"
+            },
             "addNewApp": {
                 "title": "Add your app",
                 "appName": "App Name",
                 "appNamePlaceholder": "Enter app name",
-                "addBtn": "Add app"
+                "addBtn": "Add app",
+                "continue": "Continue",
+                "highlights": "Highlights",
+                "carousel": "Carousel",
+                "popVideo": "Pop Video",
+                "addGroup": "Add group to create stories"
+            },
+            "addWidget": {
+                "title": "Add widget",
+                "continue": "Continue"
             },
             "addNewGroup": {
                 "title": "Add new story group",
@@ -438,6 +452,7 @@
             "downgrade": "Downgrade"
         },
         "groups": {
+            "addWidget": "+ New Widget",
             "identificator": "Identificator",
             "identificatorDesc": "Use this ID to show group",
             "title": "Group Settings",
@@ -454,6 +469,35 @@
             "deleteGroup": "Delete group",
             "copyLink": "Copy",
             "copied": "Copied"
+        },
+        "widgets": {
+            "title": "Widget Settings",
+            "name": "Widget Name",
+            "displayPeriod": "Display period",
+            "startDate": "Start date",
+            "endDate": "End date",
+            "dateDesc": "Your story will be live starting from the Start Date. If you wish to give a due date for your story, you can give an End Date.",
+            "publishedGroup": "Published group",
+            "autoplayVideos": "Autoplay videos",
+            "applyForAllSdk": "Apply style for all SDK",
+            "shareLink": "Share link (only for published stories)",
+            "qrDesc": "Scan QR code to launch your story. You can print and share QR code offline with your customers.",
+            "deleteWidget": "Delete widget",
+            "copyLink": "Copy",
+            "copied": "Copied",
+            "widgetId": "Widget ID",
+            "titlePlaceholder": "Enter title",
+            "styles": {
+                "title": "Style settings",
+                "desc": "Choose widget display style for all platforms or configure separately for each",
+                "previewSettings": "Preview settings for Web",
+                "mockupDesc": "Only for desktop. For mobile we use only style without",
+                "changeSize": "Change size",
+                "strokeThickness": "Stroke thickness",
+                "activeColor": "Active color",
+                "inactiveColor": "Inactive color",
+                "design": "Design"
+            }
         },
         "onboardings": {
             "onboardings": "Onboardings",
@@ -755,6 +799,7 @@
         "finishDate": "Finish date",
         "searchGiphy": "Search GIPHY",
         "noCreateStories": "Creating new stories availbale only in default language",
+        "noGroup": "Create group to add stories",
         "hiddenStory": "This story was hidden for this language",
         "openColorPicker": "Open color picker",
         "saveChangesModal": {
@@ -762,6 +807,8 @@
         },
         "noTemplates": "We have no templates yet",
         "widgets": {
+            "title": "Widget Settings",
+            "styles": "Widget Styles",
             "text": "Fonts",
             "rectangle": "Rectangle",
             "ellipse": "Ellipse",
@@ -784,6 +831,26 @@
             "answers": {
                 "answer1": "Answer 1",
                 "answer2": "Answer 2"
+            },
+            "showTitle": "Title",
+            "addPlayButton": "Add play button",
+            "autoplay": "Autoplay (without audio)",
+            "allowDragDrop": "Allow drag and drop widget",
+            "radius": "Radius",
+            "border": "Border",
+            "position": "Position",
+            "size": "Size",
+            "positions": {
+                "leftTop": "Left top",
+                "leftBottom": "Left bottom",
+                "rightTop": "Right top",
+                "rightBottom": "Right bottom",
+                "center": "Center"
+            },
+            "sizes": {
+                "small": "Small size",
+                "medium": "Medium size",
+                "large": "Large size"
             }
         }
     },

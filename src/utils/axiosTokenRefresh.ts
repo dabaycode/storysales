@@ -1,6 +1,21 @@
 import axios, { AxiosError } from 'axios';
 import { Auth } from '@utils';
 
+let isRefreshing = false;
+let failedQueue: Array<{ resolve: Function; reject: Function }> = [];
+
+const processQueue = (error: any, token: string | null = null) => {
+  failedQueue.forEach(({ resolve, reject }) => {
+    if (error) {
+      reject(error);
+    } else {
+      resolve(token);
+    }
+  });
+
+  failedQueue = [];
+};
+
 export const createAxiosResponseInterceptor = () => {
   const interceptor = axios.interceptors.response.use(
     (response) => response,
@@ -15,17 +30,32 @@ export const createAxiosResponseInterceptor = () => {
        * Eject the interceptor so it doesn't loop in case
        * token refresh causes the 401 response
        */
-      axios.interceptors.response.eject(interceptor);
+      const originalRequest = error.config;
 
-      // Immediately recreate the interceptor for other requests
-      createAxiosResponseInterceptor();
-
-      if (!Auth.storage) {
-        // If no auth storage, redirect to login
+      if (!Auth.storage?.refreshToken) {
+        // If no refresh token, redirect to login immediately
         localStorage.removeItem('auth');
         window.location.href = '/';
         return Promise.reject(error);
       }
+
+      if (isRefreshing) {
+        // If already refreshing, queue this request
+        return new Promise((resolve, reject) => {
+          failedQueue.push({ resolve, reject });
+        })
+          .then((token) => {
+            if (token) {
+              originalRequest.headers.Authorization = `Bearer ${token}`;
+            }
+            return axios(originalRequest);
+          })
+          .catch((err) => Promise.reject(err));
+      }
+
+      // eslint-disable-next-line no-underscore-dangle
+      originalRequest._retry = true;
+      isRefreshing = true;
 
       try {
         const response = await axios({
@@ -36,7 +66,7 @@ export const createAxiosResponseInterceptor = () => {
           }
         });
 
-        if (!response.data.error) {
+        if (!response.data.error && response.data.data) {
           const accessData = {
             access_token: response.data.data.access_token,
             expiration_time: response.data.data.expiration_time,
@@ -55,16 +85,25 @@ export const createAxiosResponseInterceptor = () => {
           Auth.setStorage(newAuthData);
 
           // Update the original request config with new token
-          error.response.config.headers.Authorization = `Bearer ${response.data.data.access_token}`;
+          const newToken = response.data.data.access_token;
+
+          if (!originalRequest.headers) {
+            originalRequest.headers = {};
+          }
+          originalRequest.headers.Authorization = `Bearer ${newToken}`;
 
           // Make sure axios instance is updated for future requests
-          axios.defaults.headers.common.Authorization = `Bearer ${response.data.data.access_token}`;
+          axios.defaults.headers.common.Authorization = `Bearer ${newToken}`;
+
+          processQueue(null, newToken);
 
           // Clone and execute the original request with new token
-          return axios(error.response.config);
+          return axios(originalRequest);
         }
-        throw new Error('Error refreshing token');
+        throw new Error('Error refreshing token - invalid response');
       } catch (refreshError: unknown) {
+        processQueue(refreshError, null);
+
         // Execute logout only for refresh token errors (expired, invalid, etc.)
         const typedError = refreshError as AxiosError<{ error: string }>;
         if (
@@ -79,6 +118,8 @@ export const createAxiosResponseInterceptor = () => {
           window.location.href = '/';
         }
         return Promise.reject(refreshError);
+      } finally {
+        isRefreshing = false;
       }
     }
   );

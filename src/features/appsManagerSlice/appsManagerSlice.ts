@@ -267,10 +267,12 @@ export const fetchUpdateApp = createAsyncThunk(
 
 export const fetchGetLocales = createAsyncThunk(
   'appsManager/fetchGetLocales',
-  async (params, { dispatch }) => {
+  async (params, { dispatch, getState }) => {
     const { data } = await API.apps.getLocales();
 
     if (data.data && !data.error) {
+      const state = getState() as RootState;
+
       dispatch(
         appsManagerSlice.actions.initLocales(
           data.data.map((item: any) => ({
@@ -280,6 +282,10 @@ export const fetchGetLocales = createAsyncThunk(
           }))
         )
       );
+
+      if (!state.appManager.currentLocale) {
+        dispatch(appsManagerSlice.actions.setCurrentLocale('en'));
+      }
     }
   }
 );

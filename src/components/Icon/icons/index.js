@@ -310,3 +310,8 @@ export {
 
 export * from './IconStoryPause';
 export * from './IconStoryClose';
+export * from './IconHighlights';
+export * from './IconCarousel';
+export * from './IconPopVideo';
+export * from './IconApp';
+export * from './IconThickness';

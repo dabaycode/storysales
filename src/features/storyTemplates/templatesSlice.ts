@@ -1,6 +1,7 @@
 import { createAsyncThunk, createSlice, PayloadAction } from '@reduxjs/toolkit';
 import { API } from '@services';
-import { GroupsType, informSlice, MessageTypes, StoriesTemplateBase, Templates } from '@features';
+import { informSlice, MessageTypes, StoriesTemplateBase, Templates } from '@features';
+import { GroupsType } from '@features/groups/types';
 import { RootState } from '@store';
 import i18n from '../../i18n/i18n';
 

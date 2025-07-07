@@ -61,7 +61,7 @@ export const FreshInput = ({
         disabled={isDisabled}
         placeholder={placeholder}
         type={type}
-        value={value}
+        value={value ?? ''}
         onChange={handleChange}
         onClick={onClick}
       />

@@ -64,4 +64,48 @@
       }
     }
   }
+
+  // Light theme styles
+  &_theme {
+    &_light {
+      .BackgroundSelector__tabControl {
+        &_type {
+          &_color {
+            background: #E5E7EB;
+
+            &.BackgroundSelector__tabControl_current {
+              background: map-get($fresh-theme-colors, 'pink');
+            }
+          }
+
+          &_gradient {
+            background: linear-gradient(180deg, #FFFFFF 0%, #E5E7EB 100%);
+            opacity: 0.7;
+
+            &.BackgroundSelector__tabControl_current {
+              background: linear-gradient(180deg, #FFFFFF 0%, map-get($fresh-theme-colors, 'pink') 100%);
+              opacity: 1;
+            }
+          }
+
+          &_image {
+            background: transparent;
+
+            &.BackgroundSelector__tabControl_current {
+              background: rgba(255, 0, 208, 0.1);
+            }
+          }
+        }
+      }
+
+      .BackgroundSelector__tabs_grey {
+
+        .MediaLoader__fileDrop,
+        .Picker__input {
+          background-color: #F9FAFB;
+          border-color: #E5E7EB;
+        }
+      }
+    }
+  }
 }

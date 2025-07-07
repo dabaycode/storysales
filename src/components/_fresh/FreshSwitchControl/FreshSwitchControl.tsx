@@ -9,21 +9,23 @@ interface Props {
   onToggle(): void;
   isChecked: boolean;
   isDisabled?: boolean;
+  size?: 'sm' | 'lg';
 }
 
 export const FreshSwitchControl: React.FunctionComponent<Props> = ({
   className,
   onToggle,
   isChecked,
-  isDisabled
+  isDisabled,
+  size = 'lg'
 }) => {
   const b = block('FreshSwitchControl');
 
   return (
     <CustomInput
-      bsSize="lg"
+      bsSize={size}
       checked={isChecked}
-      className={`${b('switch')} ${className}`}
+      className={`${b('switch', { [size]: true })} ${className}`}
       disabled={isDisabled}
       id={`accordion_${nanoid()}`}
       type="switch"

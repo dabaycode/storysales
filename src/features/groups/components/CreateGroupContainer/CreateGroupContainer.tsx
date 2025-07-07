@@ -5,6 +5,7 @@ import { DateTime } from 'luxon';
 import { useTranslation } from 'react-i18next';
 import {
   CropProps,
+  GroupsType,
   informSlice,
   KB_IN_MB,
   MAX_GROUP_AVATAR_SIZE_KB,
@@ -23,6 +24,7 @@ const b = block('CreateGroupContainer');
 interface CreateGroupContainerProps {
   currentAppId?: string;
   className?: string;
+  parentGroupId?: string;
   onClose?(groupId?: string): void;
   currentImage: CropProps;
   clearCurrentImage(): void;
@@ -45,6 +47,7 @@ const NAME_MAX_LENGTH = 20;
 export const CreateGroupContainer: React.FC<CreateGroupContainerProps> = (props) => {
   const {
     currentAppId,
+    parentGroupId,
     currentImage,
     className,
     defaultName,
@@ -60,7 +63,7 @@ export const CreateGroupContainer: React.FC<CreateGroupContainerProps> = (props)
   const [buttonDisabled, setButtonDisabled] = useState(true);
   const [groupForm, setGroupForm] = useState(initialState);
 
-  const lastGroupPosition = useGetGroupLastPosition();
+  const lastGroupPosition = useGetGroupLastPosition(GroupsType.GROUP);
 
   useEffect(() => {
     if (defaultName) {
@@ -89,7 +92,8 @@ export const CreateGroupContainer: React.FC<CreateGroupContainerProps> = (props)
           name: groupForm.name,
           image: currentImage.blob,
           startTime: DateTime.now().set({ hour: 0, minute: 0 }).toMillis().toString(),
-          position: lastGroupPosition + 1
+          position: lastGroupPosition + 1,
+          parentGroupId
         })
       )
         .unwrap()

@@ -85,7 +85,7 @@ export const AndroidSettingsTab = () => {
               invalid={!formData.id}
               placeholder="Google Play package name"
               type="text"
-              value={formData.id as string}
+              value={formData.id || ''}
               onChange={handleChange}
             />
           </div>
@@ -100,7 +100,7 @@ export const AndroidSettingsTab = () => {
               invalid={!formData.instance}
               placeholder="Add Instance"
               type="text"
-              value={formData.instance as string}
+              value={formData.instance || ''}
               onChange={handleChange}
             />
 

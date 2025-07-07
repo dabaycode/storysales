@@ -292,6 +292,7 @@ export const API = {
       name: string;
       image: string;
       type: GroupsType;
+      parentGroupId?: string;
       fileId?: string;
       startTime?: string;
       endTime?: string;
@@ -301,6 +302,7 @@ export const API = {
       const reqParams = {
         app_id: params.appId,
         title: {},
+        parent_id: params.parentGroupId ?? undefined,
         type: params.type,
         file_id: params.fileId || '',
         image_url: {},
@@ -328,6 +330,7 @@ export const API = {
     update(params: any) {
       const reqParams = {
         title: params.title,
+        parent_id: params.parentGroupId ?? undefined,
         image_url: params.image,
         file_id: params.fileId ?? '',
         start_time: params.startTime ? `${params.startTime}` : '',

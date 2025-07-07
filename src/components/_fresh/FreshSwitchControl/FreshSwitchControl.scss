@@ -9,6 +9,7 @@
 
     .custom-control-label {
       cursor: pointer !important;
+
       &::before {
         background-color: map-get($fresh-theme-colors, 'grey-light') !important;
         border-radius: 1000px !important;
@@ -18,7 +19,7 @@
         top: 0 !important;
         left: 0 !important;
       }
-      
+
       &::after {
         box-shadow: 0px 4px 8px rgba(43, 30, 42, 0.1);
         width: 20px !important;
@@ -30,16 +31,16 @@
       }
     }
 
-    .custom-control-input ~ .custom-control-label::before {
+    .custom-control-input~.custom-control-label::before {
       box-shadow: none !important;
     }
 
-    .custom-control-input:checked ~ .custom-control-label::before {
+    .custom-control-input:checked~.custom-control-label::before {
       color: #fff !important;
       border-color: transparent !important;
-      background-color: map-get($fresh-theme-colors, 'pink')!important;
+      background-color: map-get($fresh-theme-colors, 'pink') !important;
     }
-    
+
 
     .custom-control-input {
       width: 36px !important;
@@ -49,5 +50,35 @@
     // .custom-control-input:checked ~ .custom-control-label::after {
     //   transform: translateX(0.5rem) !important;
     // }
+
+    // Стили для sm версии (24x16)
+    &_sm {
+      min-height: 16px !important;
+      height: 16px !important;
+      padding-right: 24px !important;
+
+      .custom-control-label {
+        &::before {
+          width: 26px !important;
+          height: 16px !important;
+        }
+
+        &::after {
+          width: 12px !important;
+          height: 12px !important;
+          top: 2px !important;
+          left: 2px !important;
+        }
+      }
+
+      .custom-control-input {
+        width: 24px !important;
+        height: 16px !important;
+      }
+
+      .custom-control-input:checked~.custom-control-label::after {
+        transform: translateX(10px) !important;
+      }
+    }
   }
 }

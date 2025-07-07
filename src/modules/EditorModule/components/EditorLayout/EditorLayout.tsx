@@ -15,7 +15,7 @@ import {
 import { useFetchGroups } from '@features/groups/hooks';
 import { useCurrentStoriesType } from '@features/stories/hooks';
 import { useTranslation } from 'react-i18next';
-import { useAuth, useIsAdmin, useIsMobile } from '@hooks';
+import { useAuth, useIsAdmin, useIsMobile, useGetCurrentGroupType } from '@hooks';
 import { FreshButton } from '@components/_fresh';
 import { StoryEditorProvider } from './StoryEditorContext';
 import { EditorHeader, EditorSidebar } from './components';
@@ -25,11 +25,19 @@ import './EditorLayout.scss';
 const b = block('EditorLayout');
 
 export const EditorLayout: React.FC = ({ children }) => {
-  const { appId, type, category } = useParams<{
+  const { appId, groupId, parentGroupId, category } = useParams<{
     appId?: string;
-    type: GroupsType;
+    groupId?: string;
+    parentGroupId?: string;
     category?: Templates.Category;
   }>();
+
+  // Determine group type from URL path
+  const type =
+    useGetCurrentGroupType({
+      groupId,
+      parentGroupId
+    }) ?? GroupsType.GROUP;
 
   const { t } = useTranslation();
 

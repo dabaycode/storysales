@@ -27,10 +27,11 @@ export const LocaleItemGroup: React.FC<LocaleItemGroupProps> = ({
   onMakeDefault
 }) => (
   <div className={b()}>
-    {appLocales.map((item) => (
+    {appLocales.map((item, index) => (
       <LocaleItem
         isDefault={item.shortName === defaultLang}
         isDeleteAvailable={isDeleteAvailable}
+        key={`locale-item-${item.shortName}-${index}`}
         localeItem={item}
         onDeleteLocale={onDeleteLocale}
         onMakeDefault={onMakeDefault}

@@ -11,7 +11,7 @@ export const useGetCurrentGroup = (
   const onboardings = useSelector((store: RootState) => store.onboardings.onboardings);
   const templates = useSelector((store: RootState) => store.templates.templates);
 
-  const groupList = type === GroupsType.GROUP ? groups : onboardings;
+  const groupList = type === GroupsType.ONBOARDING ? onboardings : groups;
   const list: any = isTemplate ? templates : groupList;
 
   const currentGroup = list.find((group: any) => group.id === id);

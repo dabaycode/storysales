@@ -58,7 +58,10 @@ export const FreshTable: React.FC<FreshTableProps> = ({
   >
     <div className={b('tableHeader')}>
       {headerCols.map((col, index) => (
-        <div className={b('tableCol', { first: index === 0, head: true, start: alignStart })}>
+        <div
+          className={b('tableCol', { first: index === 0, head: true, start: alignStart })}
+          key={`header-col-${col.key}-${index}`}
+        >
           <p className={b('tableText', { bold: true })}>{col.title}</p>
         </div>
       ))}
@@ -66,8 +69,8 @@ export const FreshTable: React.FC<FreshTableProps> = ({
 
     {isLoading ? (
       <>
-        {Array.from(Array(3)).map((_) => (
-          <div className={b('tableRow')}>
+        {Array.from(Array(3)).map((_, rowIndex) => (
+          <div className={b('tableRow')} key={`skeleton-row-${rowIndex}`}>
             {headerCols.map((col: FreshTableHeaderCol, index) => (
               <div
                 className={b('tableCol', { first: index === 0, skelet: true })}
@@ -90,7 +93,11 @@ export const FreshTable: React.FC<FreshTableProps> = ({
       <>
         {dataRows.length > 0 ? (
           <div className={b('tableContent')}>
-            {dataRows.map((row) => renderDataRow(row, headerCols, alignStart))}
+            {dataRows.map((row, index) => (
+              <React.Fragment key={`data-row-${index}`}>
+                {renderDataRow(row, headerCols, alignStart)}
+              </React.Fragment>
+            ))}
           </div>
         ) : (
           <div

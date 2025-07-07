@@ -86,11 +86,16 @@ export const AppOnboardingRoute: React.FC = () => {
 
   const dashboardRiderectLink = useMemo(
     () =>
-      `/dashboard/${appId}/onboarding/${
-        groupsList.onboardings.length ? groupsList.onboardings[0].id : ''
+      `/dashboard/${appId}/onboarding/${groupsList.onboardings.length ? groupsList.onboardings[0].id : ''
       }`,
     [appId, groupsList.onboardings]
   );
+
+  useEffect(() => {
+    if (groupsList.onboardings.length > 0 && !groupId) {
+      history.push(dashboardRiderectLink);
+    }
+  }, [groupsList.onboardings, groupId]);
 
   const handleGroupsLoad = (id: string) => {
     dispatch(fetchOnboardings({ appId: id }));
@@ -102,6 +107,12 @@ export const AppOnboardingRoute: React.FC = () => {
     dispatch(groupsSlice.actions.select(id));
   };
 
+  useEffect(() => {
+    if ((!groupsList.onboardings.length && groupsList.status !== 'loaded') || !groupId) {
+      handleGroupsLoad(appId);
+    }
+  }, [groupsList.onboardings, groupId, appId]);
+
   return (
     <div className={b()}>
       <div className={b('groups')}>
@@ -109,9 +120,7 @@ export const AppOnboardingRoute: React.FC = () => {
           currentAppId={groupsList.appId ?? undefined}
           groups={groupsList.onboardings}
           loadStatus={groupsList.status}
-          redirectLink={dashboardRiderectLink}
           type={GroupsType.ONBOARDING}
-          onLoad={handleGroupsLoad}
           onSelect={handleGroupSelect}
         />
       </div>

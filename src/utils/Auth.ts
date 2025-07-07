@@ -15,7 +15,7 @@ interface AuthData {
   expirationTime: string;
 }
 
-const HALF_HOUR_IN_SECONDS = 30000;
+const HALF_HOUR_IN_SECONDS = 1800; // 30 minutes * 60 seconds
 
 export class Auth {
   static get isLoggedIn(): boolean {
@@ -84,24 +84,42 @@ export class Auth {
   }
 
   static refreshAccessToken() {
-    const jwt = parseJwt(Auth.storage?.accessToken);
+    if (!Auth.storage?.accessToken) {
+      return;
+    }
 
-    if (Auth.storage && DateTime.now().toSeconds() - HALF_HOUR_IN_SECONDS > jwt.exp) {
+    const jwt = parseJwt(Auth.storage.accessToken);
+
+    if (!jwt || !jwt.exp) {
+      Auth.clear();
+      window.location.href = '/';
+      return;
+    }
+
+    if (DateTime.now().toSeconds() + HALF_HOUR_IN_SECONDS > jwt.exp) {
       axios({
         method: 'post',
         url: '/auth/refresh',
         data: {
           refresh_token: Auth.storage.refreshToken
         }
-      }).then((response: any) => {
-        if (!response.data.error) {
-          Auth.updateStorage(response.data.data);
+      })
+        .then((response: any) => {
+          if (!response.data.error) {
+            Auth.updateStorage(response.data.data);
 
-          axios.defaults.headers.common = {
-            Authorization: `Bearer ${response.data.data.access_token}`
-          };
-        }
-      });
+            axios.defaults.headers.common = {
+              Authorization: `Bearer ${response.data.data.access_token}`
+            };
+          } else {
+            Auth.clear();
+            window.location.href = '/';
+          }
+        })
+        .catch(() => {
+          Auth.clear();
+          window.location.href = '/';
+        });
     }
   }
 }

@@ -1,0 +1,73 @@
+@import './src/variables.scss';
+
+.AddGroup {
+  height: 100%;
+  width: 100%;
+  border: 0;
+  padding: 0;
+  background-color: #ffffff;
+  border: none;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  flex-direction: column;
+
+  &:hover {
+    .AddGroup__circle {
+      background-color: map-get($fresh-theme-colors, 'pink');
+    }
+
+    .AddGroup__plus-icon {
+      stroke: #ffffff;
+    }
+  }
+
+  &:focus {
+    outline: none;
+  }
+
+  &:not(:hover) &__circle {
+    display: flex;
+  }
+
+  &__circle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 64px;
+    height: 64px;
+    border-radius: 50px;
+    background-color: map-get($fresh-theme-colors, 'grey-background');
+    transition: .225s all ease-in-out;
+
+    @media (max-width: map-get($grid-breakpoints, lg)) {
+      width: 40px;
+      height: 40px;
+
+      svg {
+        width: 10px;
+        height: 10px;
+      }
+    }
+  }
+
+  &__plus-icon {
+    display: block;
+    transition: .225s all ease-in-out;
+  }
+
+  &__text {
+    font-weight: 600;
+    font-size: 14px;
+    line-height: 20px;
+    color: map-get($fresh-theme-colors, 'grey');
+    margin: 0;
+    margin-top: 14px;
+
+    @media (max-width: map-get($grid-breakpoints, lg)) {
+      font-size: 10px;
+      line-height: 14px;
+    }
+  }
+}

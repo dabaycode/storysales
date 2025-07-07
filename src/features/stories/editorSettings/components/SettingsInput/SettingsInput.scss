@@ -68,4 +68,13 @@
     }
   }
 
+  &_light {
+    background: #FFFFFF;
+    color: #A49BA4;
+
+    .SettingsInput__input {
+      color: #05051D;
+    }
+  }
+
 }

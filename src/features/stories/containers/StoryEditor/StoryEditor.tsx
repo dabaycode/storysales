@@ -410,6 +410,7 @@ export const StoryEditor: React.FC<StoryEditorProps> = ({
                   initialTab={MediaType.IMAGE}
                   isGrey
                   isTemplatesModeOn
+                  theme="dark"
                   value={story?.background}
                   onChange={handleChangeBackground}
                 />

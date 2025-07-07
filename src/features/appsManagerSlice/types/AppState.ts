@@ -10,6 +10,12 @@ export enum AppGroupStyle {
   RECTANGLE = 'rectangle'
 }
 
+// eslint-disable-next-line no-shadow
+export enum CarouselWidgetStyle {
+  TITLE_TOP = 'title-top',
+  TITLE_BOTTOM = 'title-bottom'
+}
+
 export interface AppSettings {
   isShowMockup?: boolean;
   groupView?: {

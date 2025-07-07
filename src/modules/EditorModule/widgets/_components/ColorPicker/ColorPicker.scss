@@ -44,6 +44,10 @@
     text-transform: uppercase;
   }
 
+  &__button_light &__colorInput {
+    color: #05051D;
+  }
+
   &__dropdown {
     position: absolute;
     top: 0;
@@ -66,6 +70,12 @@
 
     &_open {
       display: block;
+    }
+
+    &_light {
+      background: #FFFFFF;
+      border: 1px solid #E5E7EB;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
     }
   }
 

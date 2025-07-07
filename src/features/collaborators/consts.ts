@@ -2,6 +2,7 @@ import { CollabaratorRole } from './types';
 
 export enum AppCollaborationFeatures {
   CREATE_STORIES = 'CREATE_STORIES',
+  CREATE_GROUPS = 'CREATE_GROUPS',
   CREATE_ONBOARDING = 'CREATE_ONBOARDING',
   PUBLISH_STORIES = 'PUBLISH_STORIES',
   ARCHIVE_APP = 'ARCHIVE_APP',
@@ -20,6 +21,7 @@ export enum AppCollaborationFeatures {
 export const AccesibleFeaturesByCollaboratorRole = {
   [CollabaratorRole.OWNER]: {
     [AppCollaborationFeatures.CREATE_STORIES]: true,
+    [AppCollaborationFeatures.CREATE_GROUPS]: true,
     [AppCollaborationFeatures.CREATE_ONBOARDING]: true,
     [AppCollaborationFeatures.PUBLISH_STORIES]: true,
     [AppCollaborationFeatures.ARCHIVE_APP]: true,
@@ -36,6 +38,7 @@ export const AccesibleFeaturesByCollaboratorRole = {
   },
   [CollabaratorRole.ADMIN]: {
     [AppCollaborationFeatures.CREATE_STORIES]: true,
+    [AppCollaborationFeatures.CREATE_GROUPS]: true,
     [AppCollaborationFeatures.CREATE_ONBOARDING]: true,
     [AppCollaborationFeatures.PUBLISH_STORIES]: true,
     [AppCollaborationFeatures.ARCHIVE_APP]: false,
@@ -52,6 +55,7 @@ export const AccesibleFeaturesByCollaboratorRole = {
   },
   [CollabaratorRole.MEMBER]: {
     [AppCollaborationFeatures.CREATE_STORIES]: true,
+    [AppCollaborationFeatures.CREATE_GROUPS]: true,
     [AppCollaborationFeatures.CREATE_ONBOARDING]: true,
     [AppCollaborationFeatures.PUBLISH_STORIES]: true,
     [AppCollaborationFeatures.ARCHIVE_APP]: false,

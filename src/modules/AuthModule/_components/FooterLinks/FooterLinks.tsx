@@ -11,8 +11,8 @@ type PropTypes = {
 
 export const FooterLinks = ({ links }: PropTypes) => (
   <section className={b()}>
-    {links.map((link) => (
-      <>
+    {links.map((link, index) => (
+      <React.Fragment key={`footer-link-${index}`}>
         {link.isExternal ? (
           <a className={b('link')} href={link.href} rel="noreferrer" target="_blank">
             {link.title}
@@ -22,7 +22,7 @@ export const FooterLinks = ({ links }: PropTypes) => (
             {link.title}
           </Link>
         )}
-      </>
+      </React.Fragment>
     ))}
   </section>
 );

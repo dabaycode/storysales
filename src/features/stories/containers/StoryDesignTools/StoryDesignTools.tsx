@@ -67,12 +67,11 @@ import './StoryDesignTools.scss';
 const b = block('StoryDesignTools');
 
 export const StoryDesignTools: React.FC = () => {
-  const { appId, groupId, templateId, type, category } = useParams<{
+  const { appId, groupId, templateId, type } = useParams<{
     appId?: string;
     groupId?: string;
     templateId?: string;
     type: GroupsType;
-    category?: Templates.Category;
   }>();
   const dispatch = useAppDispatch();
 
@@ -489,10 +488,6 @@ export const StoryDesignTools: React.FC = () => {
     }
   };
 
-  const handleScheduleClick = () => {
-    dispatch(currentStoriesSlice.actions.setScheduleLayersGroupId(selectedLayersGroupId));
-  };
-
   return (
     <SettingsBox withToggle={process.env.NODE_ENV !== 'production'}>
       <SettingsBox.Title>{t('editor.storySettings')}</SettingsBox.Title>
@@ -573,15 +568,14 @@ export const StoryDesignTools: React.FC = () => {
         {selectedStory?.isHasUnpublishedChanges && (
           <div className={b('publishTextContainer')}>
             <p className={b('publishText')}>{t('editor.unpublishChangesText')}</p>
-            {app.currentLocale &&
-              selectedStory.storyData[app.currentLocale].history?.published_at && (
-                <p className={b('publishText', { grey: true })}>
-                  {t('editor.lastPublishing')}{' '}
-                  {DateTime.fromISO(
-                    selectedStory.storyData[app.currentLocale].history.published_at ?? ''
-                  ).toLocaleString(DateTime.DATETIME_MED)}
-                </p>
-              )}
+            {app.currentLocale && selectedStory.storyData[app.currentLocale].history?.published_at && (
+              <p className={b('publishText', { grey: true })}>
+                {t('editor.lastPublishing')}{' '}
+                {DateTime.fromISO(
+                  selectedStory.storyData[app.currentLocale].history.published_at ?? ''
+                ).toLocaleString(DateTime.DATETIME_MED)}
+              </p>
+            )}
           </div>
         )}
         <SettingsBox.Field>

@@ -134,11 +134,12 @@ export const StyleTab: React.FC = () => {
 
       <div className={s('fieldGroup')}>
         <div className={b('groupViewContainer')}>
-          {groupViewData.map((item: string) => (
+          {groupViewData.map((item: string, index) => (
             <GroupViewContainer
               handleSelect={() => handleChange({ fieldName: subTab, value: item })}
               // @ts-ignore
               isActive={formData[subTab] === item}
+              key={`group-view-${item}-${index}`}
               type={item}
             />
           ))}

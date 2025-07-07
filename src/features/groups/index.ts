@@ -11,3 +11,7 @@ export * from './components/CreateOnboardingContainer';
 export * from './components/EditGroupModal';
 export * from './components/EditGroupContainer';
 export * from './components/GroupListItem/GroupListItem';
+export * from './components/GroupCategoriesLine';
+export * from './components/CreateWidgetModal';
+export * from './components/AddGroup';
+export * from './components/DeleteGroupModal';

@@ -21,12 +21,12 @@ export const useFetchApps = (redirectToDashboard?: boolean) => {
               localStorage.removeItem('joinAppId');
             }
 
-            history.push(`/dashboard/${appId}/stories`);
+            history.push(`/dashboard/${appId}`);
           }
         });
       });
     } else if (appsState.status === 'loaded' && appsState.current?.id && redirectToDashboard) {
-      history.push(`/dashboard/${appsState.current.id}/stories`);
+      history.push(`/dashboard/${appsState.current.id}`);
     } else if (appsState.status === 'loaded' && !appsState.current && !appsState.appsList.length) {
       dispatch(appsManagerSlice.actions.setIsFirstUsing(true));
     }

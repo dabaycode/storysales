@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useState, useCallback, useRef } from 'react';
 import { ColorResult } from 'react-color';
 import { SettingsInput } from '@features';
 import block from 'bem-cn';
@@ -41,8 +41,9 @@ export const PickerInput: React.FC<PickerInputProps> = ({
   handleChange
 }) => {
   const [colorsState, setColorsState] = useState<ColorState>({});
+  const prevColorRGBRef = useRef<ColorResult['rgb']>();
 
-  const setNewColorState = (color: ColorResult['rgb']) => {
+  const setNewColorState = useCallback((color: ColorResult['rgb']) => {
     const colorTranslator = new ColorTranslator({
       R: color.r,
       G: color.g,
@@ -65,13 +66,28 @@ export const PickerInput: React.FC<PickerInputProps> = ({
         r: colorTranslator.RGBAObject.R
       }
     });
-  };
+  }, []);
+
+  // Функция для глубокого сравнения цветов
+  const isColorChanged = useCallback(
+    (newColor: ColorResult['rgb'], oldColor?: ColorResult['rgb']) => {
+      if (!oldColor || !newColor) return true;
+      return (
+        newColor.r !== oldColor.r ||
+        newColor.g !== oldColor.g ||
+        newColor.b !== oldColor.b ||
+        newColor.a !== oldColor.a
+      );
+    },
+    []
+  );
 
   useEffect(() => {
-    if (colorRGB) {
+    if (colorRGB && isColorChanged(colorRGB, prevColorRGBRef.current)) {
       setNewColorState(colorRGB);
+      prevColorRGBRef.current = colorRGB;
     }
-  }, [colorRGB]);
+  }, [colorRGB, setNewColorState, isColorChanged]);
 
   const handleChangeOpacity = (value: number | string) => {
     handleChange({
@@ -97,7 +113,7 @@ export const PickerInput: React.FC<PickerInputProps> = ({
                 width: '100%'
               }
             }}
-            value={colorsState.hex?.replace('#', '')}
+            value={colorsState.hex?.replace('#', '') ?? ''}
             onChange={handleChange}
           />
 
@@ -118,7 +134,7 @@ export const PickerInput: React.FC<PickerInputProps> = ({
             <input
               className={b('inputItem')}
               type="number"
-              value={colorsState.rgb?.r}
+              value={colorsState.rgb?.r ?? 0}
               onChange={(e) => {
                 handleChange({
                   r: e.target.value,
@@ -131,7 +147,7 @@ export const PickerInput: React.FC<PickerInputProps> = ({
             <input
               className={b('inputItem')}
               type="number"
-              value={colorsState.rgb?.g}
+              value={colorsState.rgb?.g ?? 0}
               onChange={(e) => {
                 handleChange({
                   r: colorsState.rgb?.r,
@@ -144,7 +160,7 @@ export const PickerInput: React.FC<PickerInputProps> = ({
             <input
               className={b('inputItem')}
               type="number"
-              value={colorsState.rgb?.b}
+              value={colorsState.rgb?.b ?? 0}
               onChange={(e) => {
                 handleChange({
                   r: colorsState.rgb?.r,
@@ -173,7 +189,7 @@ export const PickerInput: React.FC<PickerInputProps> = ({
             <input
               className={b('inputItem')}
               type="number"
-              value={colorsState.hsl?.h}
+              value={colorsState.hsl?.h ?? 0}
               onChange={(e) => {
                 handleChange({
                   h: e.target.value,
@@ -186,7 +202,7 @@ export const PickerInput: React.FC<PickerInputProps> = ({
             <input
               className={b('inputItem')}
               type="number"
-              value={colorsState.hsl?.s}
+              value={colorsState.hsl?.s ?? 0}
               onChange={(e) => {
                 handleChange({
                   h: colorsState.hsl?.h,
@@ -199,7 +215,7 @@ export const PickerInput: React.FC<PickerInputProps> = ({
             <input
               className={b('inputItem')}
               type="number"
-              value={colorsState.hsl?.l}
+              value={colorsState.hsl?.l ?? 0}
               onChange={(e) => {
                 handleChange({
                   h: colorsState.hsl?.h,

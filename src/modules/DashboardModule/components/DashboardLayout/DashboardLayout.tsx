@@ -67,10 +67,6 @@ export const DashboardLayout: React.FC<DashboardLayoutProps> = (props) => {
   useSelectApp(appId);
   useFetchGroups({
     appId,
-    type: GroupsType.GROUP
-  });
-  useFetchGroups({
-    appId,
     type: GroupsType.ONBOARDING
   });
 

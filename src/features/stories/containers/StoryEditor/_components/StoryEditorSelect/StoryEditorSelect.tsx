@@ -1,4 +1,4 @@
-import React, { memo, useCallback, useEffect, useState } from 'react';
+import React, { memo, useCallback, useEffect, useState, useRef } from 'react';
 import block from 'bem-cn';
 import { Story } from '@features';
 import './StoryEditorSelect.scss';
@@ -67,6 +67,7 @@ const getXY = (
 export const StoryEditorSelect: React.FC<StoryEditorSelectProps> = memo(
   ({ container, selectable, scale, selectedStory, onChange }) => {
     const [selected, setSelected] = useState<string[]>([]);
+    const isMountedRef = useRef(true);
 
     const [isHidden, setIsHidden] = useState(true);
     const [isMousePressed, setIsMousePressed] = useState(false);
@@ -287,7 +288,7 @@ export const StoryEditorSelect: React.FC<StoryEditorSelectProps> = memo(
 
       const resizeObserver = new ResizeObserver((entries) => {
         window.requestAnimationFrame((): void | undefined => {
-          if (!Array.isArray(entries) || !entries.length || !container) {
+          if (!Array.isArray(entries) || !entries.length || !container || !isMountedRef.current) {
             return;
           }
 
@@ -305,7 +306,7 @@ export const StoryEditorSelect: React.FC<StoryEditorSelectProps> = memo(
       resizeObserver.observe(container);
       // eslint-disable-next-line consistent-return
       return () => resizeObserver.disconnect();
-    }, []);
+    }, [container]);
 
     useEffect(() => {
       document.addEventListener('mousedown', handleMouseDown);
@@ -318,6 +319,13 @@ export const StoryEditorSelect: React.FC<StoryEditorSelectProps> = memo(
         document.removeEventListener('mouseup', handleMouseUp);
       };
     }, [handleMouseDown, handleMouseMove, handleMouseUp]);
+
+    useEffect(
+      () => () => {
+        isMountedRef.current = false;
+      },
+      []
+    );
 
     const { left, top, width, height } = areaPosition;
 

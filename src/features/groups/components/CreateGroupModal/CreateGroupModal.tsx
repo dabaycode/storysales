@@ -6,13 +6,22 @@ interface Props {
   isOpen: boolean;
   currentImage: CropProps;
   currentAppId?: string;
+  parentGroupId?: string;
   onClose(groupId?: string): void;
   clearCurrentImage(): void;
   onImageLoaded(params: CropProps): void;
 }
 
 export const CreateGroupModal: React.FC<Props> = (props) => {
-  const { isOpen, currentImage, currentAppId, onClose, onImageLoaded, clearCurrentImage } = props;
+  const {
+    isOpen,
+    currentImage,
+    currentAppId,
+    parentGroupId,
+    onClose,
+    onImageLoaded,
+    clearCurrentImage
+  } = props;
 
   return (
     <FreshModal isOpen={isOpen} onClose={() => onClose()}>
@@ -20,6 +29,7 @@ export const CreateGroupModal: React.FC<Props> = (props) => {
         clearCurrentImage={clearCurrentImage}
         currentAppId={currentAppId}
         currentImage={currentImage}
+        parentGroupId={parentGroupId}
         onClose={onClose}
         onImageLoaded={onImageLoaded}
       />

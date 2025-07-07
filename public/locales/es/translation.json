@@ -131,6 +131,11 @@
                 "cancel": "Cancelar",
                 "delete": "Eliminar incorporación"
             },
+            "deleteWidget": {
+                "title": "Eliminar",
+                "cancel": "Cancelar",
+                "delete": "Eliminar widget"
+            },
             "addNewApp": {
                 "title": "Añade tu aplicación",
                 "appName": "Nombre de la aplicación",
@@ -549,6 +554,8 @@
         },
         "noTemplates": "Aún no tenemos plantillas",
         "widgets": {
+            "title": "Configuración de widgets",
+            "styles": "Estilos de widgets",
             "text": "Fuentes",
             "rectangle": "Rectángulo",
             "ellipse": "Elipse",
@@ -570,6 +577,32 @@
             "answers": {
                 "answer1": "respuesta 1",
                 "answer2": "Respuesta 2"
+            },
+            "showTitle": "Título",
+            "addPlayButton": "Agregar botón de reproducción",
+            "autoplay": "Reproducción automática (sin audio)",
+            "allowDragDrop": "Permitir arrastrar y soltar widget",
+            "radius": "Radio",
+            "border": "Borde",
+            "position": "Posición",
+            "size": "Tamaño",
+            "positions": {
+                "leftTop": "Izquierda arriba",
+                "leftBottom": "Izquierda abajo",
+                "rightTop": "Derecha arriba",
+                "rightBottom": "Derecha abajo",
+                "center": "Centro"
+            },
+            "sizes": {
+                "small": "Tamaño pequeño",
+                "medium": "Tamaño mediano",
+                "large": "Tamaño grande"
+            },
+            "styles": {
+                "title": "Estilos de widgets",
+                "desc": "Elija el estilo de visualización de widgets para todas las plataformas o configure por separado para cada una",
+                "previewSettings": "Configuración de vista previa",
+                "mockupDesc": "Elija cómo se mostrarán los widgets en vista previa"
             }
         }
     },

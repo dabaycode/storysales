@@ -16,7 +16,7 @@ import { StoryEditorAction, useStoryEditorDispatch } from '@modules';
 import { useCurrentStoriesType } from '@features/stories/hooks';
 import { AppFeatures } from '@features/user/consts';
 import { Icon, IconAddPlus } from '@components';
-import { getInitStoryParams } from '@utils';
+import { getInitStoryParams, getEditorUrl } from '@utils';
 import { useIsMobile } from '@hooks';
 import { fetchCreateStory } from '../../storiesSlice';
 import './AddStory.scss';
@@ -36,11 +36,12 @@ const AddStory: React.FC<AddStoryProps> = ({ isEditorMode, type, view = 'card' }
 
   const isMobile = useIsMobile();
 
-  const { appId, groupId, templateId, category } = useParams<{
+  const { appId, groupId, templateId, category, parentGroupId } = useParams<{
     appId: string;
     groupId: string;
     templateId?: string;
     category?: Templates.Category;
+    parentGroupId?: string;
   }>();
   const dispatch = useAppDispatch();
   const storyEditorDispatch = useStoryEditorDispatch();
@@ -99,7 +100,12 @@ const AddStory: React.FC<AddStoryProps> = ({ isEditorMode, type, view = 'card' }
         if (!result.payload || isMobile) return;
 
         history.push({
-          pathname: `/editor/${appId}/${type}/${groupId}`,
+          pathname: getEditorUrl({
+            appId,
+            type,
+            groupId,
+            parentGroupId
+          }),
           state: {
             storyId: result.payload.id,
             layersGroupId: result.payload.layerData.layersGroupId

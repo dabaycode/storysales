@@ -58,7 +58,7 @@ export const EditGroupContainer: React.FC<CreateGroupContainerProps> = (props) =
   const [buttonDisabled, setButtonDisabled] = useState(true);
   const [groupForm, setGroupForm] = useState(initialState);
 
-  const lastGroupPosition = useGetGroupLastPosition();
+  const lastGroupPosition = useGetGroupLastPosition(GroupsType.GROUP);
 
   const initialCroppedState = {
     dataUrl: group?.image || '',

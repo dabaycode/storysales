@@ -1,9 +1,10 @@
 import { createAsyncThunk, createSlice, PayloadAction } from '@reduxjs/toolkit';
 import { API } from '@services';
-import { GroupsType, informSlice, MessageTypes, StoriesGroup } from '@features';
+import { informSlice, MessageTypes } from '@features';
 import { RootState } from '@store';
 import { BackgroundColorType, ColorValue } from '@storysdk/types';
 import i18n from '../../i18n/i18n';
+import { GroupsType, StoriesGroup } from './types';
 
 interface State {
   onboardings: StoriesGroup[];

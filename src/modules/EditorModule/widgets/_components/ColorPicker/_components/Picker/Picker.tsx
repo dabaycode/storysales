@@ -170,6 +170,7 @@ export const Picker = CustomPicker<Props>((props) => {
         <>
           {props.gradientColors?.map((color, index) => (
             <div
+              key={`gradient-input-wrapper-${index}`}
               onClick={() => {
                 if (props.onToggleGradientColor) {
                   props.onToggleGradientColor(index === 0 ? 'first' : 'second');

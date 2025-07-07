@@ -169,7 +169,7 @@ export const GroupSettingsTab: React.FC = () => {
         setDeleteOpen(false);
 
         if (app.current) {
-          history.push(`/dashboard/${app.current.id}/stories`);
+          history.push(`/dashboard/${app.current.id}/highlights/${storiesGroup.parentGroupId}`);
         }
       });
     }
@@ -205,7 +205,7 @@ export const GroupSettingsTab: React.FC = () => {
                 invalid={!formData.name}
                 placeholder={t(`dashboard.groups.groupName`)}
                 type="text"
-                value={formData.name ?? undefined}
+                value={formData.name ?? ''}
                 onChange={handleChangeName}
               />
             </div>

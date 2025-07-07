@@ -8,11 +8,19 @@ const b = block('SettingsSlider');
 
 type PropsType = {
   value: number;
+  valuePostfix?: string;
   title: string;
+  className?: string;
   onChange(value: number): void;
 };
 
-export const SettingsSlider: React.FC<PropsType> = ({ value, title, onChange }) => {
+export const SettingsSlider: React.FC<PropsType> = ({
+  value,
+  valuePostfix,
+  title,
+  className,
+  onChange
+}) => {
   const Thumb = useCallback((props: any) => <div {...props} className={b('thumb')} />, []);
   const SliderTrack = useCallback(
     (props: any, state: any) => (
@@ -26,7 +34,7 @@ export const SettingsSlider: React.FC<PropsType> = ({ value, title, onChange }) 
   };
 
   return (
-    <div className={b()}>
+    <div className={`${b()} ${className || ''}`}>
       <span className={b('title')}>{title}</span>
       <div className={b('slider')}>
         <ReactSlider
@@ -38,7 +46,10 @@ export const SettingsSlider: React.FC<PropsType> = ({ value, title, onChange }) 
           onChange={handleChange}
         />
       </div>
-      <span className={b('value')}>{value}</span>
+      <span className={b('value')}>
+        {value}
+        {valuePostfix}
+      </span>
     </div>
   );
 };

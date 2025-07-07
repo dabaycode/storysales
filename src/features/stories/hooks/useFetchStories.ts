@@ -25,6 +25,7 @@ export const useFetchStories = (params: {
   const templateStoriesStatus = useSelector((store: RootState) => store.templateStories.status);
   const appLoadingStatus = useSelector((store: RootState) => store.appManager.status);
   const prevLocale = usePrevious(currentLocale);
+  const prevGroupId = usePrevious(groupId);
 
   const getGroupLoadingStatus = () => {
     switch (type) {
@@ -34,6 +35,10 @@ export const useFetchStories = (params: {
         return onboardingStatus;
       case GroupsType.TEMPLATE:
         return templateStatus;
+      case GroupsType.PARENT_GROUP:
+      case GroupsType.CAROUSEL:
+      case GroupsType.PREVIEW_WIDGET:
+        return groupStatus;
       default:
         return '';
     }
@@ -53,7 +58,8 @@ export const useFetchStories = (params: {
 
     if (
       storiesLoadingStatus !== 'pending' ||
-      (currentLocale && prevLocale && currentLocale !== prevLocale)
+      (currentLocale && prevLocale && currentLocale !== prevLocale) ||
+      (groupId && prevGroupId && groupId !== prevGroupId)
     ) {
       if (type === GroupsType.TEMPLATE && templateId) {
         dispatch(fetchGetTemplateStories({ templateId, currentLocale }));
@@ -66,6 +72,7 @@ export const useFetchStories = (params: {
     appId,
     currentLocale,
     prevLocale,
+    prevGroupId,
     groupLoadingStatus,
     appLoadingStatus,
     stopFetching,

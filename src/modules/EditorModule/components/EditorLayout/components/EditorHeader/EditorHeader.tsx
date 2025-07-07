@@ -15,16 +15,17 @@ import {
   STORY_WIDTH,
   STORY_HEIGHT,
   fetchUpdateGroup,
-  fetchUpdateOnboarding
+  fetchUpdateOnboarding,
+  StoriesGroup
 } from '@features';
 import { CustomGroupControl } from '@storysdk/react';
 import { BackgroundColorType, ColorValue } from '@storysdk/types';
 import { useTranslation } from 'react-i18next';
 import { useCurrentStoriesType, useGetCurrentGroup } from '@features/stories/hooks';
 import { ColorPicker } from '@modules/EditorModule/widgets';
-import { getStoriesFlattenedArr } from '@utils';
+import { getStoriesFlattenedArr, getEditorUrl } from '@utils';
 import { HeaderButton, IconShare } from '@components';
-import { useCurrentSizePreset, useDebounce } from '@hooks';
+import { useCurrentSizePreset, useDebounce, useGetCurrentGroupType } from '@hooks';
 import './EditorHeader.scss';
 import '@storysdk/react/dist/bundle.css';
 
@@ -32,13 +33,20 @@ const b = block('EditorHeader');
 
 export const EditorHeader: React.FC = memo(() => {
   const history = useHistory();
-  const { appId, groupId, templateId, type, category } = useParams<{
+  const { appId, groupId, templateId, parentGroupId, category } = useParams<{
     appId?: string;
     groupId?: string;
     templateId?: string;
-    type: GroupsType;
+    parentGroupId?: string;
     category?: Templates.Category;
   }>();
+
+  // Determine group type from URL path
+  const type =
+    useGetCurrentGroupType({
+      groupId,
+      parentGroupId
+    }) ?? GroupsType.GROUP;
 
   const dispatch = useAppDispatch();
   const { t } = useTranslation();
@@ -100,7 +108,12 @@ export const EditorHeader: React.FC = memo(() => {
       storiesBackgroundDebounced &&
       storiesBackgroundDebounced.value !== currentGroup.settings?.background?.value
     ) {
-      if (currentGroup.type === GroupsType.GROUP) {
+      if (
+        currentGroup.type === GroupsType.GROUP ||
+        currentGroup.type === GroupsType.PARENT_GROUP ||
+        currentGroup.type === GroupsType.CAROUSEL ||
+        currentGroup.type === GroupsType.PREVIEW_WIDGET
+      ) {
         dispatch(
           fetchUpdateGroup({
             appId: currentApp?.id,
@@ -144,6 +157,9 @@ export const EditorHeader: React.FC = memo(() => {
   const getGroups = () => {
     switch (type) {
       case GroupsType.GROUP:
+      case GroupsType.PARENT_GROUP:
+      case GroupsType.CAROUSEL:
+      case GroupsType.PREVIEW_WIDGET:
         return groups;
       case GroupsType.ONBOARDING:
         return onboardings;
@@ -159,10 +175,34 @@ export const EditorHeader: React.FC = memo(() => {
   const [isPreviewOpen, setIsPreviewOpen] = useState<boolean>(false);
   const currentLocale = useSelector((store: RootState) => store.appManager.currentLocale);
 
-  const dashboardGroupsUrl = useMemo(
-    () => `/dashboard/${appId}/${type === GroupsType.GROUP ? 'stories' : 'onboarding'}/${groupId}`,
-    [appId, groupId, type]
-  );
+  const getDashboardUrl = (groupType: GroupsType) => {
+    switch (groupType) {
+      case GroupsType.PARENT_GROUP:
+        return parentGroupId && groupId !== parentGroupId
+          ? `/dashboard/${appId}/highlights/${parentGroupId}/${groupId}`
+          : `/dashboard/${appId}/highlights/${groupId}`;
+      case GroupsType.CAROUSEL:
+        return `/dashboard/${appId}/carousel/${groupId}`;
+      case GroupsType.PREVIEW_WIDGET:
+        return `/dashboard/${appId}/popvideo/${groupId}`;
+      case GroupsType.ONBOARDING:
+        return `/dashboard/${appId}/onboarding/${groupId}`;
+      case GroupsType.GROUP:
+        // Fallback for legacy GROUP type - assume it's highlights
+        return parentGroupId && groupId !== parentGroupId
+          ? `/dashboard/${appId}/highlights/${parentGroupId}/${groupId}`
+          : `/dashboard/${appId}/highlights/${groupId}`;
+      default:
+        return `/dashboard/${appId}`;
+    }
+  };
+
+  const dashboardGroupsUrl = useMemo(() => getDashboardUrl(type), [
+    appId,
+    groupId,
+    parentGroupId,
+    type
+  ]);
   const dashboardTemplatesUrl = useMemo(() => `/dashboard/templates/${category}`, [category]);
 
   const handleGoBack = useCallback(() => {
@@ -175,11 +215,18 @@ export const EditorHeader: React.FC = memo(() => {
         history.push(`/templateEditor/template/${category}/${newGroupId}`);
         dispatch(templatesSlice.actions.select(newGroupId));
       } else {
-        history.push(`/editor/${appId}/${type}/${newGroupId}`);
+        history.push(
+          getEditorUrl({
+            appId: appId!,
+            type,
+            groupId: newGroupId,
+            parentGroupId
+          })
+        );
         dispatch(groupsSlice.actions.select(newGroupId));
       }
     },
-    [appId, category, dispatch, history, type]
+    [appId, category, dispatch, history, type, parentGroupId]
   );
 
   const handleClosePreviewModal = () => {
@@ -231,7 +278,11 @@ export const EditorHeader: React.FC = memo(() => {
         )}
       </div>
       <div className={b('column')}>
-        <GroupSelector currentId={currentId} groups={groupList} onChange={handleSelectGroup} />
+        <GroupSelector
+          currentId={currentId}
+          groups={groupList.filter((group: StoriesGroup) => group.type !== GroupsType.PARENT_GROUP)}
+          onChange={handleSelectGroup}
+        />
       </div>
       <div className={b('column', { right: true })}>
         {isPublished && type !== GroupsType.TEMPLATE && (

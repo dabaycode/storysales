@@ -1,3 +1,4 @@
+import axios from 'axios';
 import {
   appsManagerSlice,
   collaboratorsSlice,
@@ -31,4 +32,7 @@ export const logout = (dispatch: any) => {
   dispatch(storiesAnalyticsGroupSlice.actions.reset());
 
   Auth.clear();
+
+  // Очищаем заголовки авторизации из axios
+  delete axios.defaults.headers.common.Authorization;
 };

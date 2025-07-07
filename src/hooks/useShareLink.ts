@@ -1,4 +1,4 @@
-import { GroupsType } from '@features';
+import { GroupsType } from '@features/groups/types';
 import { useGroup } from '@features/groups/hooks';
 import { useGetStory } from '@features/stories/hooks';
 import { useMemo } from 'react';

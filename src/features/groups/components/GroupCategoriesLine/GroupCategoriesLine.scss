@@ -1,0 +1,80 @@
+@import 'src/variables.scss';
+
+.GroupCategoriesLine {
+  overflow-x: auto;
+  padding: 2px 0; // небольшой отступ для фокуса
+  @include use-light-scroll;
+
+  &::-webkit-scrollbar-thumb {
+    border: 5px solid map-get($fresh-theme-colors, 'grey-background');
+  }
+
+  &__content {
+    display: flex;
+    gap: 12px;
+    padding: 0;
+  }
+
+  &__groupSelectButton {
+    padding: 12px 16px;
+    font-size: 14px;
+    line-height: 20px;
+    white-space: nowrap;
+    flex-shrink: 0;
+
+    &_skeleton {
+      display: flex;
+      align-items: center;
+      background: #F7F7F7;
+      border-radius: 8px;
+      pointer-events: none;
+      padding: 0;
+    }
+  }
+
+  &__icon {
+    width: auto;
+    height: 20px;
+
+    &_fillWhite {
+      fill: #fff;
+    }
+
+    &_strokeBlack {
+      stroke: #05051D;
+    }
+  }
+
+  // Мобильная версия
+  @media (max-width: map-get($grid-breakpoints, md)) {
+    &__content {
+      gap: 8px;
+    }
+
+    &__groupSelectButton {
+      padding: 8px 12px;
+      font-size: 12px;
+      line-height: 18px;
+    }
+
+    &__icon {
+      height: 16px;
+    }
+  }
+
+  @media (max-width: map-get($grid-breakpoints, sm)) {
+    &__content {
+      gap: 6px;
+    }
+
+    &__groupSelectButton {
+      padding: 6px 10px;
+      font-size: 11px;
+      line-height: 16px;
+    }
+
+    &__icon {
+      height: 14px;
+    }
+  }
+}

@@ -131,9 +131,9 @@ export const AppSideNav: React.FC<AppSideNavProps> = (props) => {
             <div className={b('linkContainer')}>
               <Link
                 className={b('link', {
-                  current: tab === 'stories'
+                  current: tab === 'highlights' || tab === 'carousel' || tab === 'popvideo'
                 })}
-                to={`/dashboard/${currentAppId}/stories`}
+                to={`/dashboard/${currentAppId}`}
                 onClick={() => setIsMenuOpen(false)}
               >
                 <IconDashboardStories className={b('icon').toString()} />
@@ -160,9 +160,7 @@ export const AppSideNav: React.FC<AppSideNavProps> = (props) => {
                   current: tab === 'templates'
                 })}
                 to={
-                  userSubcription.isConfirmed
-                    ? `/dashboard/${currentAppId}/templates/stories`
-                    : undefined
+                  userSubcription.isConfirmed ? `/dashboard/${currentAppId}/templates/stories` : '#'
                 }
                 onClick={() => {
                   if (!userSubcription.isConfirmed) {
@@ -183,9 +181,7 @@ export const AppSideNav: React.FC<AppSideNavProps> = (props) => {
                 className={b('link', {
                   current: tab === 'analytics'
                 })}
-                to={
-                  userSubcription.isConfirmed ? `/dashboard/${currentAppId}/analytics` : undefined
-                }
+                to={userSubcription.isConfirmed ? `/dashboard/${currentAppId}/analytics` : '#'}
                 onClick={() => {
                   if (!userSubcription.isConfirmed) {
                     showEmailNotification();
@@ -204,9 +200,7 @@ export const AppSideNav: React.FC<AppSideNavProps> = (props) => {
                       current: tab === 'integrations'
                     })}
                     to={
-                      userSubcription.isConfirmed
-                        ? `/dashboard/${currentAppId}/integrations`
-                        : undefined
+                      userSubcription.isConfirmed ? `/dashboard/${currentAppId}/integrations` : '#'
                     }
                     onClick={() => setIsMenuOpen(false)}
                   >
@@ -217,11 +211,7 @@ export const AppSideNav: React.FC<AppSideNavProps> = (props) => {
                     className={b('link', {
                       current: tab === 'settings'
                     })}
-                    to={
-                      userSubcription.isConfirmed
-                        ? `/dashboard/${currentAppId}/settings`
-                        : undefined
-                    }
+                    to={userSubcription.isConfirmed ? `/dashboard/${currentAppId}/settings` : '#'}
                     onClick={() => {
                       if (!userSubcription.isConfirmed) {
                         showEmailNotification();
