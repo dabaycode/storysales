@@ -1,7 +1,7 @@
 import React, { useCallback, useEffect, useMemo } from 'react';
 import block from 'bem-cn';
 import { useTranslation } from 'react-i18next';
-import { useHistory } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 import {
   Story,
   StoryChoosePreview,
@@ -52,7 +52,7 @@ export const StoriesTemplatesItemContainer: React.FC<StoriesTemplatesItemContain
 }) => {
   const { t } = useTranslation();
 
-  const history = useHistory();
+  const navigate = useNavigate();
   const templates = useSelector((state: RootState) => state.templates);
   const templateStories = useSelector((state: RootState) => state.templateStories);
   const currentAppId = useSelector((state: RootState) => state.appManager.current?.id);
@@ -79,7 +79,7 @@ export const StoriesTemplatesItemContainer: React.FC<StoriesTemplatesItemContain
     }
 
     if (currentAppId) {
-      history.push(`/dashboard/${currentAppId}/templates/${category}`);
+      navigate(`/dashboard/${currentAppId}/templates/${category}`);
     }
   }, [category, history, currentAppId, onBack]);
 
@@ -100,7 +100,7 @@ export const StoriesTemplatesItemContainer: React.FC<StoriesTemplatesItemContain
   const currentStories = getActiveStoriesFlattenedArr(templateStories.stories);
 
   const openEditor = useCallback(() => {
-    history.push(`/templateEditor/template/${currentTemplate?.category}/${templateId}`);
+    navigate(`/templateEditor/template/${currentTemplate?.category}/${templateId}`);
   }, [history, templateId, currentTemplate]);
 
   useEffect(() => {

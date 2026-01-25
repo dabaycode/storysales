@@ -1,5 +1,5 @@
 import React, { useMemo } from 'react';
-import { Link, useHistory } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import block from 'bem-cn';
 import cn from 'classnames';
 import { useTranslation } from 'react-i18next';
@@ -38,11 +38,11 @@ export const Header: React.FC<HeaderProps> = (props) => {
   const { leftNav, centerNav, className, withLogo = true, noSubscriptionStatus } = props;
 
   const dispatch = useAppDispatch();
-  const history = useHistory();
+  const navigate = useNavigate();
 
   const handleLogout = () => {
     logout(dispatch);
-    history.push('/');
+    navigate('/');
   };
 
   const { t } = useTranslation();
@@ -80,7 +80,7 @@ export const Header: React.FC<HeaderProps> = (props) => {
     if (userSubcription.isUnpaid && !noSubscriptionStatus) {
       return (
         <HeaderAction
-          actionLink={`${process.env.REACT_APP_STRIPE_BILLING_LINK}?prefilled_email=${user.email}`}
+          actionLink={`${import.meta.env.VITE_STRIPE_BILLING_LINK}?prefilled_email=${user.email}`}
           actionText={t('user.managePayments')}
           isExternal
           text={t('user.billingIssue')}
@@ -99,7 +99,7 @@ export const Header: React.FC<HeaderProps> = (props) => {
               size="sm"
               text={t('plans.upgrade')}
               onClick={() => {
-                history.push('/account/billing');
+                navigate('/account/billing');
               }}
             />
           )}

@@ -1,7 +1,7 @@
 import React, { useEffect } from 'react';
 import { useQueryParam, StringParam } from 'use-query-params';
 import { FormSubmitHandler } from 'redux-form';
-import { useHistory } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 import axios from 'axios';
 import { SignInForm } from '@forms';
 import { userSlice, informSlice, MessageTypes } from '@features';
@@ -13,7 +13,7 @@ import { useAppDispatch } from '../../../store';
 import { FooterLinks } from '../_components';
 
 export const SignInPage: React.FC = () => {
-  const history = useHistory();
+  const navigate = useNavigate();
   const dispatch = useAppDispatch();
 
   const { t } = useTranslation();
@@ -23,7 +23,7 @@ export const SignInPage: React.FC = () => {
 
   if (localStorage.getItem('auth')) {
     if (!figmaToken) {
-      history.push('/dashboard');
+      navigate('/dashboard');
     }
   }
 
@@ -34,7 +34,7 @@ export const SignInPage: React.FC = () => {
   }, [joinApp]);
 
   const handleSubmit: FormSubmitHandler = (data: any) => {
-    fetch(`${process.env.REACT_APP_API_URL}/auth/sign-in`, {
+    fetch(`${import.meta.env.VITE_API_URL}/auth/sign-in`, {
       method: 'post',
       body: JSON.stringify(data),
       headers: figmaToken ? { Authorization: figmaToken && `Bearer ${figmaToken}` } : undefined
@@ -52,9 +52,9 @@ export const SignInPage: React.FC = () => {
           axios.defaults.headers.common = { Authorization: `Bearer ${response.access_token}` };
 
           if (figmaToken) {
-            history.push('/returnToFigma');
+            navigate('/returnToFigma');
           } else {
-            history.push('/dashboard');
+            navigate('/dashboard');
           }
 
           ReactGA.event({

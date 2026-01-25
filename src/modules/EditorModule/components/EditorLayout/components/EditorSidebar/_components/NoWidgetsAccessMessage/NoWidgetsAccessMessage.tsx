@@ -2,7 +2,7 @@ import React from 'react';
 import './NoWidgetsAccessMessage.scss';
 import block from 'bem-cn';
 import { useTranslation } from 'react-i18next';
-import { useHistory } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 import { FreshButton } from '@components/_fresh';
 import { Icon } from '@components';
 
@@ -14,7 +14,7 @@ interface NoWidgetsAccessMessageProps {
 
 export const NoWidgetsAccessMessage: React.FC<NoWidgetsAccessMessageProps> = ({ isAppOwner }) => {
   const { t } = useTranslation();
-  const history = useHistory();
+  const navigate = useNavigate();
 
   return (
     <div className={b()}>
@@ -29,7 +29,7 @@ export const NoWidgetsAccessMessage: React.FC<NoWidgetsAccessMessageProps> = ({ 
           size="md"
           text={t('plans.upgrade')}
           onClick={() => {
-            history.push('/account/billing');
+            navigate('/account/billing');
           }}
         />
       )}

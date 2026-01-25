@@ -1,6 +1,6 @@
 import React, { useState, useMemo } from 'react';
 import block from 'bem-cn';
-import { useParams, useHistory } from 'react-router-dom';
+import { useParams, useNavigate } from 'react-router-dom';
 import { useSelector } from 'react-redux';
 import { useTranslation } from 'react-i18next';
 import {
@@ -41,7 +41,7 @@ export const GroupsLine: React.FC<GroupsLineProps> = ({
   type = GroupsType.GROUP,
   onSelect
 }) => {
-  const history = useHistory();
+  const navigate = useNavigate();
   const dispatch = useAppDispatch();
   const appState = useSelector((state: RootState) => state);
   const user = appState.user.user;
@@ -64,9 +64,9 @@ export const GroupsLine: React.FC<GroupsLineProps> = ({
   const handleCloseModal = (groupId?: string) => {
     if (groupId) {
       if (type === GroupsType.GROUP && parentGroupId) {
-        history.push(`/dashboard/${appId}/highlights/${parentGroupId}/${groupId}`);
+        navigate(`/dashboard/${appId}/highlights/${parentGroupId}/${groupId}`);
       } else {
-        history.push(
+        navigate(
           `/dashboard/${appId}/${type === GroupsType.GROUP ? 'stories' : 'onboarding'}/${groupId}`
         );
       }

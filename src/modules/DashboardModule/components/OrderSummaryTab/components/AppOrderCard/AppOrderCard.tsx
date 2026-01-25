@@ -168,7 +168,7 @@ export const AppOrderCard: React.FC<AppOrderCardProps> = ({ app, subscription })
                 </span>
                 <a
                   className={b('infoItemLink')}
-                  href={`${process.env.REACT_APP_STRIPE_BILLING_LINK}?prefilled_email=${userEmail}`}
+                  href={`${import.meta.env.VITE_STRIPE_BILLING_LINK}?prefilled_email=${userEmail}`}
                   rel="noreferrer"
                   target="_blank"
                 >
@@ -238,7 +238,7 @@ export const AppOrderCard: React.FC<AppOrderCardProps> = ({ app, subscription })
               text={t('dashboard.billing.goToBilling')}
               onClick={() => {
                 window.open(
-                  `${process.env.REACT_APP_STRIPE_BILLING_LINK}?prefilled_email=${userEmail}`,
+                  `${import.meta.env.VITE_STRIPE_BILLING_LINK}?prefilled_email=${userEmail}`,
                   '_blank'
                 );
               }}

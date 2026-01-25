@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import block from 'bem-cn';
-import { useParams, useHistory } from 'react-router-dom';
+import { useParams, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import {
   AppCollaborationFeatures,
@@ -29,7 +29,7 @@ const AddGroup: React.FC<AddGroupProps> = ({ type = GroupsType.GROUP }) => {
   }>();
 
   const { t } = useTranslation();
-  const history = useHistory();
+  const navigate = useNavigate();
   const dispatch = useAppDispatch();
   const [isModalOpen, setIsModalOpen] = useState(false);
 
@@ -48,9 +48,9 @@ const AddGroup: React.FC<AddGroupProps> = ({ type = GroupsType.GROUP }) => {
   const handleCloseModal = (groupId?: string) => {
     if (groupId) {
       if (type === GroupsType.GROUP && parentGroupId) {
-        history.push(`/dashboard/${appId}/highlights/${parentGroupId}/${groupId}`);
+        navigate(`/dashboard/${appId}/highlights/${parentGroupId}/${groupId}`);
       } else {
-        history.push(
+        navigate(
           `/dashboard/${appId}/${type === GroupsType.GROUP ? 'stories' : 'onboarding'}/${groupId}`
         );
       }

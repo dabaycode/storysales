@@ -1,4 +1,4 @@
-@import 'src/variables.scss';
+@import '@/variables.scss';
 
 .NavButton {
   color: map-get($fresh-theme-colors, 'black');

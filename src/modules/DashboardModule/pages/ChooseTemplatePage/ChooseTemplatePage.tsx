@@ -17,7 +17,7 @@ import {
 } from '@features';
 import block from 'bem-cn';
 import { useTranslation } from 'react-i18next';
-import { useHistory } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 import { RootState } from '@store';
 import { useSelector } from 'react-redux';
 import { FreshButton } from '@components/_fresh';
@@ -71,10 +71,10 @@ export const ChooseTemplatePage: React.FC<ChooseTemplatePageProps> = ({
     }
   }, [templateId, templates.templates]);
 
-  const history = useHistory();
+  const navigate = useNavigate();
 
   const handleGoToEditor = useCallback(() => {
-    history.push(
+    navigate(
       `/editor/${currentAppId}/${currentGroup.type === GroupsType.GROUP ? 'group' : 'onboarding'}/${
         currentGroup.type === GroupsType.GROUP ? currentGroupId : currentOnboardingId
       }`
@@ -82,7 +82,7 @@ export const ChooseTemplatePage: React.FC<ChooseTemplatePageProps> = ({
   }, [history, currentAppId, currentGroup.type, currentGroupId, currentOnboardingId]);
 
   const handleGoToDashboard = useCallback(() => {
-    history.push(
+    navigate(
       `/dashboard/${currentAppId}/${
         currentGroup.type === GroupsType.GROUP ? 'stories' : 'onboarding'
       }/${currentGroup.type === GroupsType.GROUP ? currentGroupId : currentOnboardingId}`

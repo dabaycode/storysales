@@ -8,6 +8,7 @@ interface Props {
   disabled?: boolean;
   onScrubEnd(): void;
   onChange(value: number): void;
+  children?: React.ReactNode;
 }
 
 interface State {

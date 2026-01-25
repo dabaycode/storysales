@@ -184,7 +184,7 @@ export const fetchCreateApp = createAsyncThunk(
           trialEnd: appData.data.subscription_trial_finish,
           subscriptionStart: appData.data.subscription_start,
           subscriptionEnd: appData.data.subscription_finish,
-          isStartTrial: appData.data.price_id === process.env.REACT_APP_STRIPE_DEFAULT_PRICE_ID,
+          isStartTrial: appData.data.price_id === import.meta.env.VITE_STRIPE_DEFAULT_PRICE_ID,
           storiesCount: 0,
           collaboratorsCount: 0
         };
@@ -330,7 +330,7 @@ export const fetchGetApp = createAsyncThunk(
           trialEnd: data.data.subscription_trial_finish,
           subscriptionStart: data.data.subscription_start,
           subscriptionEnd: data.data.subscription_finish,
-          isStartTrial: data.data.price_id === process.env.REACT_APP_STRIPE_DEFAULT_PRICE_ID,
+          isStartTrial: data.data.price_id === import.meta.env.VITE_STRIPE_DEFAULT_PRICE_ID,
           storiesCount: data.data.stories_count.all_stories_count,
           publishedStoriesCount: data.data.stories_count.active_stories_count,
           collaboratorsCount: data.data.collaborators_count

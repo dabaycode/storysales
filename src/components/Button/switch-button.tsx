@@ -1,5 +1,5 @@
 import React from 'react';
-import { CustomInput } from 'reactstrap';
+import { Input } from 'reactstrap';
 import { Button } from './Button';
 
 type PropTypes = {
@@ -25,6 +25,9 @@ export const SwitchButton = ({
   ...props
 }: PropTypes) => (
   <Button className={className} color={color} disabled={disabled} size={size} tag="div">
-    <CustomInput disabled={disabled} id={id} label={label} name={name} type="switch" {...props} />
+    <div className="form-check form-switch">
+      {label && <label className="form-check-label" htmlFor={id}>{label}</label>}
+      <Input disabled={disabled} id={id} name={name} type="checkbox" {...props} />
+    </div>
   </Button>
 );

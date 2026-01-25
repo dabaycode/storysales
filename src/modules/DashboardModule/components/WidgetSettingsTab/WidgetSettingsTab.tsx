@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import block from 'bem-cn';
 import { useSelector } from 'react-redux';
-import { useHistory, useParams } from 'react-router-dom';
+import { useNavigate, useParams } from 'react-router-dom';
 import { DeleteWidgetModal } from '@features/groups/components/DeleteGroupModal/DeleteWidgetModal';
 import {
   CropProps,
@@ -62,7 +62,7 @@ export const WidgetSettingsTab: React.FC = () => {
   };
 
   const dispatch = useAppDispatch();
-  const history = useHistory();
+  const navigate = useNavigate();
 
   const [isDeleteOpen, setDeleteOpen] = useState<boolean>(false);
   const [croppedImage, setCroppedImage] = useState<CropProps>(initialCroppedState);
@@ -185,7 +185,7 @@ export const WidgetSettingsTab: React.FC = () => {
         setDeleteOpen(false);
 
         if (app.current) {
-          history.push(`/dashboard/${app.current.id}`);
+          navigate(`/dashboard/${app.current.id}`);
         }
       });
     }

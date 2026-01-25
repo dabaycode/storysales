@@ -11,9 +11,10 @@ interface Props {
   size?: 'sm' | 'md' | 'lg';
   template?: 'dark' | 'light';
   className?: string;
+  children?: React.ReactNode;
 }
 
-export const ModalTitle: React.FunctionComponent<{ centered?: true }> = (props) => {
+export const ModalTitle: React.FunctionComponent<{ centered?: true; children?: React.ReactNode }> = (props) => {
   const { centered, children } = props;
 
   return <div className={b('title', { centered })}>{children}</div>;

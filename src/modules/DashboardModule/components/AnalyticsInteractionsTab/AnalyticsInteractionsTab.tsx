@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import block from 'bem-cn';
-import { useHistory, useParams } from 'react-router-dom';
+import { useNavigate, useParams } from 'react-router-dom';
 import { RootState, useAppDispatch } from '@store';
 import { useSelector } from 'react-redux';
 import {
@@ -26,7 +26,7 @@ export const AnalyticsInteractionsTab = () => {
   const dispatch = useAppDispatch();
 
   const { appId, groupId } = useParams<{ appId: string; groupId?: string }>();
-  const history = useHistory();
+  const navigate = useNavigate();
 
   const groupData = useSelector((store: RootState) => store.storiesAnalyticsGroup.data);
   const loadStatus = useSelector((store: RootState) => store.storiesAnalyticsGroup.status);
@@ -97,7 +97,7 @@ export const AnalyticsInteractionsTab = () => {
                   })}
                   key={group.id}
                   onClick={() => {
-                    history.push(`/dashboard/${appId}/analytics/${group.id}/stories`);
+                    navigate(`/dashboard/${appId}/analytics/${group.id}/stories`);
                   }}
                 >
                   <img className={b('groupImg')} src={group.image} />

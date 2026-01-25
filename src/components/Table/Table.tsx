@@ -4,7 +4,9 @@ import './Table.scss';
 
 const b = block('Table');
 
-interface Props {}
+interface Props {
+  children?: React.ReactNode;
+}
 
 export const Table: React.FunctionComponent<Props> = (props) => {
   const { children } = props;

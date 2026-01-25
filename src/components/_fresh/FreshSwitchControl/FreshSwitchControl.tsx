@@ -1,6 +1,6 @@
 import React from 'react';
 import block from 'bem-cn';
-import { CustomInput } from 'reactstrap';
+import { Input } from 'reactstrap';
 import { nanoid } from 'nanoid';
 import './FreshSwitchControl.scss';
 
@@ -22,14 +22,15 @@ export const FreshSwitchControl: React.FunctionComponent<Props> = ({
   const b = block('FreshSwitchControl');
 
   return (
-    <CustomInput
-      bsSize={size}
-      checked={isChecked}
-      className={`${b('switch', { [size]: true })} ${className}`}
-      disabled={isDisabled}
-      id={`accordion_${nanoid()}`}
-      type="switch"
-      onChange={onToggle}
-    />
+    <div className={`form-check form-switch ${size === 'sm' ? 'form-check-sm' : ''}`}>
+      <Input
+        checked={isChecked}
+        className={`${b('switch', { [size]: true })} ${className || ''}`}
+        disabled={isDisabled}
+        id={`accordion_${nanoid()}`}
+        type="checkbox"
+        onChange={onToggle}
+      />
+    </div>
   );
 };

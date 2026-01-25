@@ -1,7 +1,7 @@
 import React from 'react';
 import axios from 'axios';
 import { FormSubmitHandler } from 'redux-form';
-import { useHistory } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 import { SignUpForm } from '@forms';
 import { userSlice, informSlice, MessageTypes } from '@features';
 import { useTranslation } from 'react-i18next';
@@ -12,17 +12,17 @@ import { useAppDispatch } from '../../../store';
 import { FooterLinks } from '../_components';
 
 export const SignUpPage: React.FunctionComponent = (props) => {
-  const history = useHistory();
+  const navigate = useNavigate();
   const dispatch = useAppDispatch();
 
   const { t } = useTranslation();
 
   if (localStorage.getItem('auth')) {
-    history.push('/dashboard');
+    navigate('/dashboard');
   }
 
   const handleSubmit: FormSubmitHandler = (data: any) => {
-    fetch(`${process.env.REACT_APP_API_URL}/auth/sign-up`, {
+    fetch(`${import.meta.env.VITE_API_URL}/auth/sign-up`, {
       method: 'post',
       body: JSON.stringify({
         ...data,
@@ -40,7 +40,7 @@ export const SignUpPage: React.FunctionComponent = (props) => {
           });
 
           axios.defaults.headers.common = { Authorization: `Bearer ${response.access_token}` };
-          history.push('/dashboard');
+          navigate('/dashboard');
 
           ReactGA.event({
             category: 'User',

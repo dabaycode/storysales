@@ -111,7 +111,7 @@ export const SubscriptionCard: React.FC = () => {
           text={t('dashboard.billing.goToBilling')}
           onClick={() => {
             window.open(
-              `${process.env.REACT_APP_STRIPE_BILLING_LINK}?prefilled_email=${userEmail}`,
+              `${import.meta.env.VITE_STRIPE_BILLING_LINK}?prefilled_email=${userEmail}`,
               '_blank'
             );
           }}

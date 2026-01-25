@@ -1,7 +1,8 @@
 import React from 'react';
 import block from 'bem-cn';
 import { useTranslation } from 'react-i18next';
-import { Emoji, EmojiData } from 'emoji-mart';
+import { Emoji } from '@components';
+import data from '@emoji-mart/data';
 import { EmojiWidget } from '@modules';
 import { SettingsAnswersType } from '@features';
 import { Icon } from '@components';
@@ -19,7 +20,7 @@ interface SettingsAnswersPropsType {
   handleDropChangeOpen?: (isOpen: boolean) => void;
   handleCheckCorrectAnswer?: (id: string) => () => void;
   handleChangeAnswer?: (id: string) => (event: any) => void;
-  handleChangeEmoji?: (index: number) => (emoji: EmojiData) => void;
+  handleChangeEmoji?: (index: number) => (emoji: any) => void;
   handleRemoveAnswer: (id: any) => () => void;
   handleAddAnswer?: () => void;
   handleImageChange?: (answerId: string, files: File[]) => void;
@@ -50,7 +51,7 @@ export const SettingsAnswers: React.FC<SettingsAnswersPropsType> = ({
               <>
                 {answer.emoji && handleChangeEmoji && (
                   <Drop
-                    control={<Emoji emoji={answer.emoji.name} set="apple" size={18} />}
+                    control={<Emoji data={data} emoji={answer.emoji.name} size={18} />}
                     handleOpen={handleDropChangeOpen}
                     isPreventClose
                   >

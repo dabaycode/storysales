@@ -1,4 +1,4 @@
-import { useHistory } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 import { useAppDispatch } from '@store';
 import { MessageTypes, informSlice } from '@features/inform';
 import { useTranslation } from 'react-i18next';
@@ -18,7 +18,7 @@ export const useRedirectByAccess = ({
 }) => {
   const userSubcription = useGetUserSubscription();
   const plan = useGetUserPlanByApp(app);
-  const history = useHistory();
+  const navigate = useNavigate();
   const dispatch = useAppDispatch();
 
   const { t } = useTranslation();
@@ -27,9 +27,9 @@ export const useRedirectByAccess = ({
 
   if (!AccesibleFeaturesByPlan[plan][feature]) {
     if (redirectLink) {
-      history.push(redirectLink);
+      navigate(redirectLink);
     } else {
-      history.goBack();
+      navigate(-1);
     }
 
     if (userSubcription.isTrialing) {

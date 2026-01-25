@@ -111,7 +111,7 @@ export const fetchCreateGroup = createAsyncThunk(
       return null;
     }
 
-    let imageUrl = `${process.env.REACT_APP_SITE_URL}/images/group-default.jpg`;
+    let imageUrl = `${import.meta.env.VITE_SITE_URL}/images/group-default.jpg`;
     let fileId;
 
     if (params.image) {

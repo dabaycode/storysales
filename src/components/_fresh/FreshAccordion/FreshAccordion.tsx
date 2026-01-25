@@ -2,7 +2,6 @@ import React from 'react';
 import block from 'bem-cn';
 import cn from 'classnames';
 import './FreshAccordion.scss';
-import { CustomInput } from 'reactstrap';
 import { Icon, Input, SwitchButton } from '@components';
 import { FreshSwitchControl } from '@components/_fresh';
 
@@ -13,6 +12,7 @@ interface Props {
   icon?: string;
   toggleSwitch?: boolean;
   onChange?(isShowed: boolean): void;
+  children?: React.ReactNode;
 }
 
 export const FreshAccordion: React.FunctionComponent<Props> = (props) => {

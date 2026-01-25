@@ -24,7 +24,8 @@ import {
 } from '@features';
 import { useAppDispatch } from '@store';
 import { useTranslation } from 'react-i18next';
-import { EmojiData } from 'emoji-mart';
+// EmojiData type is no longer exported, using any instead
+type EmojiData = any;
 import { nanoid } from 'nanoid';
 import {
   BackgroundColorType,

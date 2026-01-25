@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { useHistory } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 import { useSelector } from 'react-redux';
 import { MessageTypes, informSlice } from '@features';
 import { useTranslation } from 'react-i18next';
@@ -10,7 +10,7 @@ import { FooterLinks } from '../_components';
 
 export const ConfirmEmailPage: React.FC = () => {
   const userState = useSelector((store: RootState) => store.user);
-  const history = useHistory();
+  const navigate = useNavigate();
   const [isSending, setSending] = useState(false);
   const dispatch = useAppDispatch();
 
@@ -18,14 +18,14 @@ export const ConfirmEmailPage: React.FC = () => {
 
   useEffect(() => {
     if (localStorage.getItem('auth')) {
-      history.push('/dashboard');
+      navigate('/dashboard');
     } else if (!userState.user.email || userState.user.isEmailConfirmed) {
-      history.push('/');
+      navigate('/');
     }
   }, [history, userState]);
 
   const resendConfirmEmail = (email: string) => {
-    fetch(`${process.env.REACT_APP_API_URL}/auth/resend-confirm-email`, {
+    fetch(`${import.meta.env.VITE_API_URL}/auth/resend-confirm-email`, {
       method: 'post',
       body: JSON.stringify({ email })
     })

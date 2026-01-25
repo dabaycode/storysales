@@ -13,9 +13,10 @@ interface FreshModalProps {
   className?: string;
   isProhibitedOutsideClick?: boolean;
   onClose?(): void;
+  children?: React.ReactNode;
 }
 
-export const FreshModalTitle: React.FC<{ centered?: true }> = (props) => {
+export const FreshModalTitle: React.FC<{ centered?: true; children?: React.ReactNode }> = (props) => {
   const { centered, children } = props;
 
   return <div className={b('title', { centered })}>{children}</div>;

@@ -1,5 +1,5 @@
 import React, { memo, useCallback, useMemo, useState } from 'react';
-import classNames from 'classnames/bind';
+import classNames from 'classnames';
 import { getWeekDays, getMonthName, getAllDaysInMonth, getDaysOfNextMonth } from './_utils';
 import { CalendarHeader } from './_components/CalendarHeader';
 import { CalendarTime } from './_components/CalendarTime';
@@ -56,13 +56,15 @@ export const Calendar = memo(
     );
 
     const handlePrevMonth = useCallback(() => {
-      const prevMont = getDate.setMonth(getDate.getMonth() - 1);
-      setDate(new Date(prevMont));
+      const newDate = new Date(getDate);
+      newDate.setMonth(newDate.getMonth() - 1);
+      setDate(newDate);
     }, [getDate]);
 
     const handleNextMonth = useCallback(() => {
-      const nextMont = getDate.setMonth(getDate.getMonth() + 1);
-      setDate(new Date(nextMont));
+      const newDate = new Date(getDate);
+      newDate.setMonth(newDate.getMonth() + 1);
+      setDate(newDate);
     }, [getDate]);
 
     const handleChangeTime = useCallback(

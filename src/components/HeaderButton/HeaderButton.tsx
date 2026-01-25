@@ -12,6 +12,7 @@ interface Props {
   iconVariant?: string;
   disabled?: boolean;
   className?: string;
+  children?: React.ReactNode;
 }
 
 export const HeaderButton: React.FC<Props> = memo((props) => {

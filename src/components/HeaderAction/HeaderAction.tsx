@@ -1,6 +1,6 @@
 import React from 'react';
 import block from 'bem-cn';
-import { useHistory } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 import { FreshButton } from '@components/_fresh';
 import { Icon, IconWarningCircleFresh } from '@components';
 import './HeaderAction.scss';
@@ -26,7 +26,7 @@ export const HeaderAction: React.FC<HeaderActionProps> = ({
   btnIcon,
   onClick
 }) => {
-  const history = useHistory();
+  const navigate = useNavigate();
 
   return (
     <div className={b()}>
@@ -50,7 +50,7 @@ export const HeaderAction: React.FC<HeaderActionProps> = ({
             if (isExternal) {
               window.open(actionLink, '_blank');
             } else {
-              history.push(actionLink);
+              navigate(actionLink);
             }
           }
         }}

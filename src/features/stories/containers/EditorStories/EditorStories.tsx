@@ -421,7 +421,7 @@ export const EditorStories: React.FC<EditorStoriesProps> = () => {
       const selectedLayer = layerId ? stories[layerId].layers[storyId] : null;
 
       if (selectedLayer?.layerData.shortDataId) {
-        const shareLink = `${process.env.REACT_APP_SITE_URL}/share/${selectedLayer?.layerData.shortDataId}`;
+        const shareLink = `${import.meta.env.VITE_SITE_URL}/share/${selectedLayer?.layerData.shortDataId}`;
 
         dispatch(
           informSlice.actions.addMessage({

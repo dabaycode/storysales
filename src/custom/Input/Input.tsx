@@ -43,7 +43,7 @@ export const Input = ({
   steps
 }: PropsType) => {
   const handleChange = useCallback(
-    (event) => {
+    (event: React.ChangeEvent<HTMLInputElement>) => {
       if (!isReadOnly && onChange) {
         onChange({
           fieldName,

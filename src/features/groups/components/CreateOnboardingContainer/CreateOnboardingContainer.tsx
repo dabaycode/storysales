@@ -70,7 +70,7 @@ export const CreateOnboardingContainer: React.FC<Props> = (props) => {
     if (currentImage) {
       dispatch(
         fetchCreateOnboarding({
-          appId: currentAppId ?? appId,
+          appId: currentAppId ?? appId ?? '',
           name: groupForm.name,
           image: null,
           startTime: DateTime.now().set({ hour: 0, minute: 0 }).toMillis().toString()
@@ -93,7 +93,7 @@ export const CreateOnboardingContainer: React.FC<Props> = (props) => {
         <img
           alt=""
           className={b('image')}
-          src={`${process.env.REACT_APP_SITE_URL}/images/onboarding-active.webp`}
+          src={`${import.meta.env.VITE_SITE_URL}/images/onboarding-active.webp`}
         />
       </div>
       <FormGroup>

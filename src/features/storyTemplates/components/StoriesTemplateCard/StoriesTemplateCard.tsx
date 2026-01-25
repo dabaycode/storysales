@@ -9,7 +9,7 @@ import {
   useGetTemplateStories
 } from '@features';
 import { useTranslation } from 'react-i18next';
-import { useHistory } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 import { CustomGroupControl } from '@storysdk/react';
 import { GroupType } from '@storysdk/types';
 import Skeleton from 'react-loading-skeleton';
@@ -65,7 +65,7 @@ export const StoriesTemplateCard: React.FC<StoriesTemplateCardProps> = ({
 
   const currentApp = useSelector((state: RootState) => state.appManager.current);
   const currentAppId = currentApp?.id;
-  const history = useHistory();
+  const navigate = useNavigate();
 
   const onClick = useCallback(() => {
     if (!template) return;
@@ -73,7 +73,7 @@ export const StoriesTemplateCard: React.FC<StoriesTemplateCardProps> = ({
     if (onSelectTemplate) {
       onSelectTemplate(template.id);
     } else if (currentAppId) {
-      history.push(
+      navigate(
         `/dashboard/${currentAppId}/templates/${template.category === Templates.Category.STORIES ? 'stories' : 'onboarding'
         }/${template.id}`
       );
@@ -128,7 +128,7 @@ export const StoriesTemplateCard: React.FC<StoriesTemplateCardProps> = ({
       <CustomGroupControl
         group={{
           id: template?.id,
-          imageUrl: `${process.env.REACT_APP_SITE_URL}/images/group-default.jpg`,
+          imageUrl: `${import.meta.env.VITE_SITE_URL}/images/group-default.jpg`,
           title: template.title,
           type:
             template.category === Templates.Category.STORIES
@@ -192,7 +192,7 @@ export const StoriesTemplateCard: React.FC<StoriesTemplateCardProps> = ({
           <CustomGroupControl
             group={{
               id: template?.id,
-              imageUrl: `${process.env.REACT_APP_SITE_URL}/images/group-default.jpg`,
+              imageUrl: `${import.meta.env.VITE_SITE_URL}/images/group-default.jpg`,
               title: template.title,
               type:
                 template.category === Templates.Category.STORIES

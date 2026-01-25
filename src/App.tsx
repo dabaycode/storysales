@@ -1,8 +1,8 @@
 import React, { useEffect } from 'react';
 import { Provider as ReduxProvider } from 'react-redux';
 import { QueryParamProvider } from 'use-query-params';
-import { ReactRouter5Adapter } from 'use-query-params/adapters/react-router-5';
-import { parse, stringify } from 'query-string';
+import { ReactRouter6Adapter } from 'use-query-params/adapters/react-router-6';
+import queryString from 'query-string';
 import { BrowserRouter as Router } from 'react-router-dom';
 import { AuthModule, DashboardModule, EditorModule, AccountModule, SharingModule } from '@modules';
 import { FontsContainer } from '@features';
@@ -17,7 +17,7 @@ const TRACKING_ID = 'G-LY917W3YSL';
 export const App: React.FC = () => {
   useEffect(() => {
     Auth.refreshAccessToken();
-    if (process.env.NODE_ENV === 'production') {
+    if (import.meta.env.PROD) {
       ReactGA.initialize(TRACKING_ID);
       ReactGA.send({ hitType: 'pageview', page: window.location.pathname });
     }
@@ -28,10 +28,10 @@ export const App: React.FC = () => {
       <LocaleWrapper>
         <Router>
           <QueryParamProvider
-            adapter={ReactRouter5Adapter}
+            adapter={ReactRouter6Adapter}
             options={{
-              searchStringToObject: parse,
-              objectToSearchString: stringify
+              searchStringToObject: queryString.parse,
+              objectToSearchString: queryString.stringify
             }}
           >
             <AuthModule />

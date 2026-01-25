@@ -3,7 +3,7 @@ import block from 'bem-cn';
 import { useSelector } from 'react-redux';
 import { RootState, useAppDispatch } from '@store';
 import SimpleBar from 'simplebar-react';
-import { useHistory, useParams } from 'react-router-dom';
+import { useNavigate, useParams } from 'react-router-dom';
 import {
   useFetchApps,
   useSelectApp,
@@ -43,7 +43,7 @@ export const EditorLayout: React.FC = ({ children }) => {
 
   const isAdmin = useIsAdmin();
   const isMobile = useIsMobile();
-  const history = useHistory();
+  const navigate = useNavigate();
 
   const currentStoriesType = useCurrentStoriesType(type ?? GroupsType.GROUP);
 
@@ -93,7 +93,7 @@ export const EditorLayout: React.FC = ({ children }) => {
         <FreshButton
           className={b('mobileButton').toString()}
           text={t('editor.goBackToDashboard')}
-          onClick={() => history.push(`/dashboard`)}
+          onClick={() => navigate(`/dashboard`)}
         />
       </div>
     );

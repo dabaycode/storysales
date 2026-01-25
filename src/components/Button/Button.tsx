@@ -82,7 +82,7 @@ export const Button = ({
     'sr-only': validOnlyIcon
   });
 
-  const handleClick = useCallback((event) => onClick({ event, params: { id } }), [id, onClick]);
+  const handleClick = useCallback((event: React.MouseEvent<HTMLButtonElement>) => onClick({ event, params: { id } }), [id, onClick]);
 
   return (
     <ButtonReactstrap

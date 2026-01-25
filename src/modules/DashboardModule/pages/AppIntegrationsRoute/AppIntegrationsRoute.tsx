@@ -33,7 +33,7 @@ export const AppIntegrationsRoute: React.FC = () => {
     // {
     //   id: 'billing',
     //   title: t('user.billing'),
-    //   link: `${process.env.REACT_APP_STRIPE_BILLING_LINK}?prefilled_email=${userEmail}`
+    //   link: `${import.meta.env.VITE_STRIPE_BILLING_LINK}?prefilled_email=${userEmail}`
     // }
   ];
 

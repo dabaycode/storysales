@@ -1,5 +1,5 @@
 import React, { memo, useCallback, useEffect, useRef } from 'react';
-import classNames from 'classnames/bind';
+import classNames from 'classnames';
 import './FreshCalendarTimeSelectOption.scss';
 
 const CLASS_NAME = 'FreshCalendarTimeSelectOption';

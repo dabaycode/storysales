@@ -1,6 +1,7 @@
 import React from 'react';
 import block from 'bem-cn';
-import { Emoji } from 'emoji-mart';
+import { Emoji } from '@components';
+import data from '@emoji-mart/data';
 import { GroupsType, LayerWidgetObjectType, ScoreType, SettingsAnswersType } from '@features';
 import { useTranslation } from 'react-i18next';
 import { RootState, useAppDispatch } from '@store';
@@ -92,7 +93,7 @@ export const SettingsScoreAnswers: React.FC<SettingsAnswersPropsType> = ({
         <div className={b('answerItem')} key={`answerScore-${answer.id}`}>
           <div className={b('leftAnswerChild')}>
             {leftChildType === SettingsAnswersType.EMOJI && answer.emoji && (
-              <Emoji emoji={answer.emoji.name} set="apple" size={18} />
+              <Emoji data={data} emoji={answer.emoji.name} size={18} />
             )}
 
             {leftChildType === SettingsAnswersType.IMAGE && (

@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import block from 'bem-cn';
-import { useHistory, useParams } from 'react-router-dom';
+import { useNavigate, useParams } from 'react-router-dom';
 import {
   AddTemplatesModal,
   CreateGroupModal,
@@ -33,7 +33,7 @@ export const StoryTemplatesRoute: React.FC = () => {
     templateId?: string;
   }>();
 
-  const history = useHistory();
+  const navigate = useNavigate();
   const isAdmin = useIsAdmin();
   const dispatch = useAppDispatch();
   const [createGroupModal, setCreateGroupModal] = useState<Templates.Category | null>(null);
@@ -43,7 +43,7 @@ export const StoryTemplatesRoute: React.FC = () => {
 
   useEffect(() => {
     if (!category && appId) {
-      history.push(`/dashboard/${appId}/templates/stories`);
+      navigate(`/dashboard/${appId}/templates/stories`);
     }
   }, [history, category, appId]);
 

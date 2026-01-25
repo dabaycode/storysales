@@ -4,7 +4,7 @@ import { useSelector } from 'react-redux';
 import { RootState } from '@store';
 import { renderWidgetControl } from '@features/stories/utils';
 import { Swiper, SwiperSlide } from 'swiper/react';
-import SwiperCore, { Navigation } from 'swiper';
+import { Navigation } from 'swiper/modules';
 import { WidgetInitSize } from '@features/stories/consts';
 import { useTranslation } from 'react-i18next';
 import { WidgetObjectType, WidgetsTypes } from '@storysdk/types';
@@ -14,7 +14,8 @@ import { IconSliderArrow } from '@components';
 import { FreshModal } from '@components/_fresh';
 import { getAnswerVariantsData, shortEnglishHumanizer } from '@utils';
 import './StoryAnalyticsModal.scss';
-import 'swiper/swiper.scss';
+import 'swiper/css';
+import 'swiper/css/navigation';
 
 const b = block('StoryAnalyticsModal');
 
@@ -22,8 +23,6 @@ interface StoryAnalyticsModalProps {
   isOpen: boolean;
   onClose(): void;
 }
-
-SwiperCore.use([Navigation]);
 
 export const StoryAnalyticsModal: React.FC<StoryAnalyticsModalProps> = (props) => {
   const { isOpen, onClose } = props;
@@ -91,6 +90,7 @@ export const StoryAnalyticsModal: React.FC<StoryAnalyticsModalProps> = (props) =
                 <p className={b('title')}>{t('dashboard.analytics.storyModal.title')}</p>
                 <div className={b('widgetsContainer')}>
                   <Swiper
+                    modules={[Navigation]}
                     centeredSlides
                     navigation={{
                       prevEl: navigationPrevRef.current,

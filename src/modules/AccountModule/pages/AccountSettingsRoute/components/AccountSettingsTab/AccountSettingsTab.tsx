@@ -66,7 +66,7 @@ export const AccountSettingsTab: React.FunctionComponent = () => {
       return;
     }
 
-    fetch(`${process.env.REACT_APP_API_URL}/auth/reset-password`, {
+    fetch(`${import.meta.env.VITE_API_URL}/auth/reset-password`, {
       method: 'post',
       body: JSON.stringify({ email: user.user.email })
     })
@@ -92,7 +92,7 @@ export const AccountSettingsTab: React.FunctionComponent = () => {
   }, [user.user]);
 
   const handleSubmitNewPasswordForm = (data: any) => {
-    fetch(`${process.env.REACT_APP_API_URL}/auth/new-password`, {
+    fetch(`${import.meta.env.VITE_API_URL}/auth/new-password`, {
       method: 'post',
       body: JSON.stringify(data)
     })

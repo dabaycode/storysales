@@ -3,7 +3,7 @@ import block from 'bem-cn';
 import { useSelector } from 'react-redux';
 import { useTranslation } from 'react-i18next';
 import { useFetchApps, useFetchProduct, useSelectApp } from '@features';
-import { useHistory } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 import { AccountSideNav } from '@modules/DashboardModule/components';
 import { Header, NavButton } from '@components';
 import { useAuth } from '@hooks';
@@ -23,7 +23,7 @@ export const AccountModuleLayout: React.FC = (props) => {
   useSelectApp(app.current?.id);
 
   const { t } = useTranslation();
-  const history = useHistory();
+  const navigate = useNavigate();
 
   const isHasOwnedApp = useMemo(
     () => app.appsList.length > 0 && app.appsList.find((app) => app.ownerId === user.id),
@@ -39,8 +39,8 @@ export const AccountModuleLayout: React.FC = (props) => {
             text={t('dashboard.header.backToProjects')}
             onClick={() =>
               app.current?.id
-                ? history.push(`/dashboard/${app.current.id}/stories`)
-                : history.push(`/dashboard`)
+                ? navigate(`/dashboard/${app.current.id}/stories`)
+                : navigate(`/dashboard`)
             }
           />
         }

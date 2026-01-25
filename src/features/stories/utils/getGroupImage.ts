@@ -9,9 +9,9 @@ export const getGroupImage = (
 ) => {
   if (groupsType === GroupsType.ONBOARDING) {
     if (currentGroup.id === groupId || hoveringGroup === currentGroup.id) {
-      return `${process.env.REACT_APP_SITE_URL}/images/onboarding-active.webp`;
+      return `${import.meta.env.VITE_SITE_URL}/images/onboarding-active.webp`;
     }
-    return `${process.env.REACT_APP_SITE_URL}/images/onboarding-default.webp`;
+    return `${import.meta.env.VITE_SITE_URL}/images/onboarding-default.webp`;
   }
 
   return image;

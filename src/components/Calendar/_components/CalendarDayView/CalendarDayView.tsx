@@ -1,5 +1,5 @@
 import React, { memo, SyntheticEvent, useCallback, useMemo } from 'react';
-import classNames from 'classnames/bind';
+import classNames from 'classnames';
 import { getLocale } from '../../_utils/getLocale';
 import './CalendarDayView.scss';
 

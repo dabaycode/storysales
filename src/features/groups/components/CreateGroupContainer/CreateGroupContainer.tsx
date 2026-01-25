@@ -88,7 +88,7 @@ export const CreateGroupContainer: React.FC<CreateGroupContainerProps> = (props)
       setButtonDisabled(true);
       dispatch(
         fetchCreateGroup({
-          appId: currentAppId || appId,
+          appId: currentAppId || appId || '',
           name: groupForm.name,
           image: currentImage.blob,
           startTime: DateTime.now().set({ hour: 0, minute: 0 }).toMillis().toString(),

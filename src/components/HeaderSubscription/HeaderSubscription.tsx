@@ -1,7 +1,7 @@
 import React, { useMemo } from 'react';
 import block from 'bem-cn';
 import { useTranslation } from 'react-i18next';
-import { useHistory } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 import { useGetUserSubscription } from '@hooks';
 import { IconInfoSuccess, IconInfoWarning } from '@components/Icon';
 import { shortNumber, shortNumberWithComma } from '@utils';
@@ -16,7 +16,7 @@ interface HeaderSubscriptionProps {
 export const HeaderSubscription: React.FC<HeaderSubscriptionProps> = ({ isWarning }) => {
   const userSubcription = useGetUserSubscription();
   const { t } = useTranslation();
-  const history = useHistory();
+  const navigate = useNavigate();
 
   const progressPercent = useMemo(() => {
     const value =
@@ -41,7 +41,7 @@ export const HeaderSubscription: React.FC<HeaderSubscriptionProps> = ({ isWarnin
     <div
       className={b()}
       onClick={() => {
-        history.push('/account/usage');
+        navigate('/account/usage');
       }}
     >
       {getIcon()}

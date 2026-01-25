@@ -19,14 +19,14 @@ export const useShareLink = ({
 
   const link = useMemo(() => {
     if (story?.layerData.shortDataId) {
-      return `${process.env.REACT_APP_SITE_URL}/share/${story?.layerData.shortDataId}`;
+      return `${import.meta.env.VITE_SITE_URL}/share/${story?.layerData.shortDataId}`;
     }
 
     if (storiesGroup?.settings?.shortDataId) {
-      return `${process.env.REACT_APP_SITE_URL}/share/${storiesGroup?.settings?.shortDataId}`;
+      return `${import.meta.env.VITE_SITE_URL}/share/${storiesGroup?.settings?.shortDataId}`;
     }
 
-    return `${process.env.REACT_APP_SITE_URL}`;
+    return `${import.meta.env.VITE_SITE_URL}`;
   }, [story?.layerData.shortDataId, storiesGroup?.settings?.shortDataId]);
 
   return link;

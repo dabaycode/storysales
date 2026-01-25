@@ -98,7 +98,7 @@ export const StoryChoosePreview: React.FC<StoryChoosePreviewProps> = ({
         <CustomGroupControl
           group={{
             id: template.id,
-            imageUrl: `${process.env.REACT_APP_SITE_URL}/images/group-default.jpg`,
+            imageUrl: `${import.meta.env.VITE_SITE_URL}/images/group-default.jpg`,
             title: template.title,
             type:
               template?.category === Templates.Category.STORIES

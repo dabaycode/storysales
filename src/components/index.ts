@@ -39,3 +39,4 @@ export * from './LineChart';
 export * from './PieChart';
 export * from './MonthPicker';
 export * from './ErrorFallback';
+export * from './Emoji';

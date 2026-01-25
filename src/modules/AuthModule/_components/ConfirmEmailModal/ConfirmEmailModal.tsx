@@ -23,7 +23,7 @@ export const ConfirmEmailModal: React.FC<Props> = (props) => {
   const { t } = useTranslation();
 
   const resendConfirmEmail = (email: string) => {
-    fetch(`${process.env.REACT_APP_API_URL}/auth/resend-confirm-email`, {
+    fetch(`${import.meta.env.VITE_API_URL}/auth/resend-confirm-email`, {
       method: 'post',
       body: JSON.stringify({ email })
     })

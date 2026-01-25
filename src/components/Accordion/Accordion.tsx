@@ -2,7 +2,7 @@ import React from 'react';
 import block from 'bem-cn';
 import cn from 'classnames';
 import './Accordion.scss';
-import { CustomInput } from 'reactstrap';
+import { Input } from 'reactstrap';
 import { Icon } from '@components';
 
 const b = block('Accordion');
@@ -12,6 +12,7 @@ interface Props {
   icon?: string;
   toggleSwitch?: boolean;
   onChange?(isShowed: boolean): void;
+  children?: React.ReactNode;
 }
 
 export const Accordion: React.FunctionComponent<Props> = (props) => {
@@ -38,13 +39,15 @@ export const Accordion: React.FunctionComponent<Props> = (props) => {
           <div className={b('title')}>{title}</div>
         </div>
         {toggleSwitch && (
-          <CustomInput
-            bsSize="lg"
-            className={`${b('switch')}`}
-            id={`accordion_${title.replace(/\s/g, '')}`}
-            type="switch"
-            onClick={handleToggle}
-          />
+          <div className="form-check form-switch">
+            <Input
+              checked={isShowed}
+              className={`${b('switch')}`}
+              id={`accordion_${title.replace(/\s/g, '')}`}
+              type="checkbox"
+              onChange={handleToggle}
+            />
+          </div>
         )}
       </div>
       <div className={b('body', { showed: isShowed })}>{children}</div>

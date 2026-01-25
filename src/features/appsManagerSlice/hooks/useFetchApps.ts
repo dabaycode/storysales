@@ -2,12 +2,12 @@ import { useEffect } from 'react';
 import { appsManagerSlice, fetchGetApps, fetchGetLocales } from '@features';
 import { useSelector } from 'react-redux';
 import { RootState, useAppDispatch } from '@store';
-import { useHistory } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 
 export const useFetchApps = (redirectToDashboard?: boolean) => {
   const appsState = useSelector((store: RootState) => store.appManager);
   const dispatch = useAppDispatch();
-  const history = useHistory();
+  const navigate = useNavigate();
 
   useEffect(() => {
     if (appsState.status === 'idle') {
@@ -21,12 +21,12 @@ export const useFetchApps = (redirectToDashboard?: boolean) => {
               localStorage.removeItem('joinAppId');
             }
 
-            history.push(`/dashboard/${appId}`);
+            navigate(`/dashboard/${appId}`);
           }
         });
       });
     } else if (appsState.status === 'loaded' && appsState.current?.id && redirectToDashboard) {
-      history.push(`/dashboard/${appsState.current.id}`);
+      navigate(`/dashboard/${appsState.current.id}`);
     } else if (appsState.status === 'loaded' && !appsState.current && !appsState.appsList.length) {
       dispatch(appsManagerSlice.actions.setIsFirstUsing(true));
     }

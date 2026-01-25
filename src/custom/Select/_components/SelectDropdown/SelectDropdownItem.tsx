@@ -15,7 +15,7 @@ type PropsType = {
 
 export const SelectDropdownItem = ({ selectedId = '', fieldName, option, onChange }: PropsType) => {
   const handleChange = useCallback(
-    (event) => {
+    (event: React.MouseEvent<HTMLButtonElement>) => {
       onChange({ event, value: option, fieldName });
     },
     [fieldName, option, onChange]

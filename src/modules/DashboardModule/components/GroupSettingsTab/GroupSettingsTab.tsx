@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import block from 'bem-cn';
 import { useSelector } from 'react-redux';
-import { useHistory, useParams } from 'react-router-dom';
+import { useNavigate, useParams } from 'react-router-dom';
 import { DeleteGroupModal } from '@features/groups/components/DeleteGroupModal/DeleteGroupModal';
 import {
   CropProps,
@@ -60,7 +60,7 @@ export const GroupSettingsTab: React.FC = () => {
   };
 
   const dispatch = useAppDispatch();
-  const history = useHistory();
+  const navigate = useNavigate();
 
   const [isDeleteOpen, setDeleteOpen] = useState<boolean>(false);
   const [croppedImage, setCroppedImage] = useState<CropProps>(initialCroppedState);
@@ -169,7 +169,7 @@ export const GroupSettingsTab: React.FC = () => {
         setDeleteOpen(false);
 
         if (app.current) {
-          history.push(`/dashboard/${app.current.id}/highlights/${storiesGroup.parentGroupId}`);
+          navigate(`/dashboard/${app.current.id}/highlights/${storiesGroup.parentGroupId}`);
         }
       });
     }

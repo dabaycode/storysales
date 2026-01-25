@@ -2,7 +2,7 @@ import React from 'react';
 import block from 'bem-cn';
 import { useTranslation } from 'react-i18next';
 import './StoryLimitedWidgets.scss';
-import { useHistory } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 import { GroupsType, Story, fetchRemoveStory, fetchUpdateStory } from '@features';
 import { useAppDispatch } from '@store';
 import { FreshButton } from '@components/_fresh';
@@ -30,7 +30,7 @@ export const StoryLimitedWidgets: React.FC<StoryLimitedWidgetsProps> = ({
   borderRadius
 }) => {
   const { t } = useTranslation();
-  const history = useHistory();
+  const navigate = useNavigate();
   const dispatch = useAppDispatch();
   const handleDeleteWidgets = () => {
     const newStory = {
@@ -78,7 +78,7 @@ export const StoryLimitedWidgets: React.FC<StoryLimitedWidgetsProps> = ({
         size="md"
         text={t('plans.upgrade')}
         onClick={() => {
-          history.push('/account/billing');
+          navigate('/account/billing');
         }}
       />
 

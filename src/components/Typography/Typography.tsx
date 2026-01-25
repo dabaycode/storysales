@@ -11,6 +11,7 @@ interface Props {
   align?: 'left' | 'center' | 'right';
   color?: 'dark' | 'light';
   className?: string;
+  children?: React.ReactNode;
 }
 
 export const Typography: React.FunctionComponent<Props> = (props) => {

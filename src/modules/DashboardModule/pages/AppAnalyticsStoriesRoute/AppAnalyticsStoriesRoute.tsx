@@ -7,7 +7,7 @@ import {
 } from '@modules/DashboardModule/components';
 import { useSelector } from 'react-redux';
 import { RootState, useAppDispatch } from '@store';
-import { useHistory, useParams } from 'react-router-dom';
+import { useNavigate, useParams } from 'react-router-dom';
 import {
   fetchAnalyticsStoriesGroup,
   useRedirectByAccess,
@@ -27,7 +27,7 @@ export const AppAnalyticsStoriesRoute: React.FC = () => {
     tab: 'stories' | 'logics';
   }>();
 
-  const history = useHistory();
+  const navigate = useNavigate();
 
   const dispatch = useAppDispatch();
   const groupData = useSelector((store: RootState) => store.storiesAnalyticsGroup.data);
@@ -64,7 +64,7 @@ export const AppAnalyticsStoriesRoute: React.FC = () => {
 
   useEffect(() => {
     if (appId && prevAppId && appId !== prevAppId) {
-      history.push(`/dashboard/${appId}/analytics`);
+      navigate(`/dashboard/${appId}/analytics`);
     }
   }, [appId]);
 

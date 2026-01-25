@@ -1,11 +1,9 @@
 import React from 'react';
-import { Route, Switch } from 'react-router-dom';
+import { Route, Routes } from 'react-router-dom';
 import { SharingRoute } from './pages';
 
-export const SharingModule: React.FC = (props) => (
-  <Switch>
-    <Route exact path="/share/:shortId">
-      <SharingRoute />
-    </Route>
-  </Switch>
+export const SharingModule: React.FC = () => (
+  <Routes>
+    <Route path="/share/:shortId" element={<SharingRoute />} />
+  </Routes>
 );

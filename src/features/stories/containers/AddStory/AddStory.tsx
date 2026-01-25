@@ -1,7 +1,7 @@
 import React, { useMemo } from 'react';
 import block from 'bem-cn';
 import { useSelector } from 'react-redux';
-import { useHistory, useParams } from 'react-router-dom';
+import { useNavigate, useParams } from 'react-router-dom';
 import { RootState, useAppDispatch } from '@store';
 import {
   AppCollaborationFeatures,
@@ -30,7 +30,7 @@ interface AddStoryProps {
 }
 
 const AddStory: React.FC<AddStoryProps> = ({ isEditorMode, type, view = 'card' }) => {
-  const history = useHistory();
+  const navigate = useNavigate();
   const currentStoriesType = useCurrentStoriesType(type);
   const stories = useSelector((store: RootState) => store[currentStoriesType]);
 
@@ -81,7 +81,7 @@ const AddStory: React.FC<AddStoryProps> = ({ isEditorMode, type, view = 'card' }
       );
 
       if (!isEditorMode) {
-        history.push({
+        navigate({
           pathname: `/editor/template/${templateId}/${category}`
         });
       }
@@ -99,7 +99,7 @@ const AddStory: React.FC<AddStoryProps> = ({ isEditorMode, type, view = 'card' }
       ).then((result: any) => {
         if (!result.payload || isMobile) return;
 
-        history.push({
+        navigate({
           pathname: getEditorUrl({
             appId,
             type,

@@ -1,15 +1,15 @@
 import React, { useEffect } from 'react';
-import { useHistory, useLocation } from 'react-router-dom';
+import { useNavigate, useLocation } from 'react-router-dom';
 import axios from 'axios';
 import { Auth } from '@utils';
 
 export const MicrosoftAuthRedirectPage: React.FC = () => {
-  const history = useHistory();
+  const navigate = useNavigate();
   const searchParamsString = useLocation().search.substring(0);
 
   useEffect(() => {
     if (searchParamsString) {
-      fetch(`${process.env.REACT_APP_API_URL}/auth/microsoft_callback${searchParamsString}`, {
+      fetch(`${import.meta.env.VITE_API_URL}/auth/microsoft_callback${searchParamsString}`, {
         method: 'get'
       })
         .then((r) => r.json())
@@ -20,16 +20,16 @@ export const MicrosoftAuthRedirectPage: React.FC = () => {
               user: { ...response.user }
             });
             axios.defaults.headers.common = { Authorization: `Bearer ${response.access_token}` };
-            history.push('/dashboard');
+            navigate('/dashboard');
           } else {
-            history.push('/');
+            navigate('/');
           }
         })
         .catch(() => {
-          history.push('/');
+          navigate('/');
         });
     } else {
-      history.push('/');
+      navigate('/');
     }
   }, [history, searchParamsString]);
 

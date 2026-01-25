@@ -1,5 +1,5 @@
 import React, { useRef } from 'react';
-import classNames from 'classnames/bind';
+import classNames from 'classnames';
 import './CalendarTimeSelect.scss';
 import { CalendarTimeSelectOption } from './CalendarTimeSelectOption';
 

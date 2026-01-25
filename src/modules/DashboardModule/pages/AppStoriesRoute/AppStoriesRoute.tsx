@@ -12,7 +12,7 @@ import {
 } from '@features';
 import { GroupsType, GroupTypeAlias } from '@features/groups/types';
 import { useTranslation } from 'react-i18next';
-import { useHistory, useParams } from 'react-router-dom';
+import { useNavigate, useParams } from 'react-router-dom';
 import { useGetGroupLastPosition } from '@features/groups/hooks';
 import { RootState, useAppDispatch } from '@store';
 import { useSelector } from 'react-redux';
@@ -52,7 +52,7 @@ export const AppStoriesRoute: React.FC = () => {
 
   const groupsList = useSelector((store: RootState) => store.groups);
   const dispatch = useAppDispatch();
-  const history = useHistory();
+  const navigate = useNavigate();
   const stories = useSelector((store: RootState) => store.stories);
   const appLocalizations = useSelector(
     (store: RootState) => store.appManager.current?.appLocalization.languages
@@ -160,9 +160,9 @@ export const AppStoriesRoute: React.FC = () => {
 
   const handleGroupSelect = (id: string) => {
     if (currentGroupType === GroupsType.PARENT_GROUP) {
-      history.push(`/dashboard/${appId}/highlights/${parentGroupId}/${id}`);
+      navigate(`/dashboard/${appId}/highlights/${parentGroupId}/${id}`);
     } else {
-      history.push(`/dashboard/${appId}`);
+      navigate(`/dashboard/${appId}`);
     }
 
     dispatch(groupsSlice.actions.select(id));
@@ -170,7 +170,7 @@ export const AppStoriesRoute: React.FC = () => {
 
   const handleHighLevelGroupSelect = (group: StoriesGroup) => {
     const alias = groupTypeToAlias[group.type as keyof typeof groupTypeToAlias];
-    history.push(`/dashboard/${appId}/${alias}/${group.id}`);
+    navigate(`/dashboard/${appId}/${alias}/${group.id}`);
   };
 
   const getGroupTitle = useCallback(
@@ -213,7 +213,7 @@ export const AppStoriesRoute: React.FC = () => {
           setIsAddWisgetModalOpen(false);
           if (result.payload) {
             const alias = groupTypeToAlias[selectedGroupType as keyof typeof groupTypeToAlias];
-            history.push(`/dashboard/${appId}/${alias}/${result.payload}`);
+            navigate(`/dashboard/${appId}/${alias}/${result.payload}`);
             dispatch(groupsSlice.actions.selectHighLevelGroup(result.payload));
           }
         })
@@ -260,7 +260,7 @@ export const AppStoriesRoute: React.FC = () => {
         firstGroup.type !== GroupsType.ONBOARDING &&
         firstGroup.type !== GroupsType.TEMPLATE
       ) {
-        history.push(
+        navigate(
           `/dashboard/${appId}/${groupTypeToAlias[firstGroup.type as keyof typeof groupTypeToAlias]
           }/${firstGroup.id}`
         );
@@ -274,13 +274,13 @@ export const AppStoriesRoute: React.FC = () => {
         );
 
         if (firstParentGroup) {
-          history.push(`/dashboard/${appId}/highlights/${firstParentGroup.id}`);
+          navigate(`/dashboard/${appId}/highlights/${firstParentGroup.id}`);
         }
       } else if (!groupId) {
         const groups = groupsList.groups.filter((group) => group.parentGroupId === parentGroupId);
 
         if (groups.length > 0) {
-          history.push(
+          navigate(
             `/dashboard/${appId}/${groupTypeToAlias[currentGroupType as keyof typeof groupTypeToAlias]
             }/${parentGroupId}/${groups[0].id}`
           );
@@ -298,7 +298,7 @@ export const AppStoriesRoute: React.FC = () => {
 
       // Только перенаправляем если группа не указана в URL или не найдена и есть доступные группы
       if (carouselGroups.length > 0 && !groupId) {
-        history.push(`/dashboard/${appId}/carousel/${carouselGroups[0].id}`);
+        navigate(`/dashboard/${appId}/carousel/${carouselGroups[0].id}`);
       }
     }
 
@@ -312,7 +312,7 @@ export const AppStoriesRoute: React.FC = () => {
 
       // Только перенаправляем если группа не указана в URL или не найдена и есть доступные группы
       if (previewWidgetGroups.length > 0 && !groupId) {
-        history.push(`/dashboard/${appId}/popvideo/${previewWidgetGroups[0].id}`);
+        navigate(`/dashboard/${appId}/popvideo/${previewWidgetGroups[0].id}`);
       }
     }
   }, [groupId, parentGroupId, groupType, currentGroupType, groupsList, history, appId]);

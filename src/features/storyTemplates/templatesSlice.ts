@@ -63,7 +63,7 @@ export const fetchCreateTemplate = createAsyncThunk(
     const languages = state.appManager.locales;
     const currentLocale = state.appManager.currentLocale;
 
-    let imageUrl = `${process.env.REACT_APP_SITE_URL}/images/group-default.jpg`;
+    let imageUrl = `${import.meta.env.VITE_SITE_URL}/images/group-default.jpg`;
     let fileId;
 
     if (params.image) {

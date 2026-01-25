@@ -6,7 +6,7 @@ import {
   AnalyticsStoryGroupsTab
 } from '@modules/DashboardModule/components';
 import { useRedirectIfNotConfirmed } from '@features';
-import { useHistory, useParams } from 'react-router-dom';
+import { useNavigate, useParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { useSelector } from 'react-redux';
 import { RootState } from '@store';
@@ -28,14 +28,14 @@ export const AppAnalyticsRoute: React.FC = () => {
   const prevAppId = usePrevious(appId);
 
   const { t } = useTranslation();
-  const history = useHistory();
+  const navigate = useNavigate();
   const groups = useSelector((store: RootState) => store.groupsAnalytic.data);
 
   const firstGroupId = groups.length ? groups[0].id : '';
 
   useEffect(() => {
     if (appId && prevAppId && appId !== prevAppId) {
-      history.push(`/dashboard/${appId}/analytics`);
+      navigate(`/dashboard/${appId}/analytics`);
     }
   }, [appId]);
 
@@ -45,7 +45,7 @@ export const AppAnalyticsRoute: React.FC = () => {
       title: t('dashboard.analytics.storyGroups'),
       component: AnalyticsStoryGroupsTab,
       onClick: () => {
-        history.push(`/dashboard/${appId}/analytics`);
+        navigate(`/dashboard/${appId}/analytics`);
       }
     },
     {
@@ -53,7 +53,7 @@ export const AppAnalyticsRoute: React.FC = () => {
       title: t('dashboard.analytics.interactions'),
       component: tab === 'logics' ? AnalyticsLogicsTab : AnalyticsInteractionsTab,
       onClick: () => {
-        history.push(
+        navigate(
           `/dashboard/${appId}/analytics/${groupId ?? firstGroupId}/${tab ?? 'stories'}`
         );
       }

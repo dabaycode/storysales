@@ -2,7 +2,7 @@ import { RootState, useAppDispatch } from '@store';
 import { MessageTypes, informSlice } from '@features/inform';
 import { App } from '@features/appsManagerSlice';
 import { useSelector } from 'react-redux';
-import { useHistory } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { AccesibleFeaturesByCollaboratorRole, AppCollaborationFeatures } from '../consts';
 import { CollabaratorRole } from '../types';
@@ -18,7 +18,7 @@ export const useRedirectByAccessCollaborator = ({
 }) => {
   const dispatch = useAppDispatch();
   const user = useSelector((store: RootState) => store.user.user);
-  const history = useHistory();
+  const navigate = useNavigate();
   const { t } = useTranslation();
 
   const collaboratorRole =
@@ -28,9 +28,9 @@ export const useRedirectByAccessCollaborator = ({
 
   if (!AccesibleFeaturesByCollaboratorRole[collaboratorRole][feature]) {
     if (redirectLink) {
-      history.push(redirectLink);
+      navigate(redirectLink);
     } else {
-      history.goBack();
+      navigate(-1);
     }
 
     dispatch(

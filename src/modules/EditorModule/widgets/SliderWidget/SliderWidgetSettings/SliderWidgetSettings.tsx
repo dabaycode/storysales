@@ -1,5 +1,6 @@
 import React, { memo, useCallback, useMemo } from 'react';
-import { Emoji } from 'emoji-mart';
+import { Emoji } from '@components';
+import data from '@emoji-mart/data';
 import {
   SettingsBox,
   WidgetThemes,
@@ -208,7 +209,7 @@ export const SliderWidgetSettings = memo(
           <Drop
             control={
               <Button className="box-button1" color="black" iconName="xxx" onlyIcon>
-                <Emoji emoji={emoji.name} set="apple" size={24} />
+                <Emoji data={data} emoji={emoji.name} size={24} />
               </Button>
             }
             handleOpen={handleDropOpen}

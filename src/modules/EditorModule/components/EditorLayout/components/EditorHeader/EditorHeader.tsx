@@ -1,5 +1,5 @@
 import React, { useState, useMemo, memo, useCallback, useEffect, useRef } from 'react';
-import { useHistory, useParams } from 'react-router-dom';
+import { useNavigate, useParams } from 'react-router-dom';
 import { useSelector } from 'react-redux';
 import block from 'bem-cn';
 import { RootState, useAppDispatch } from '@store';
@@ -32,7 +32,7 @@ import '@storysdk/react/dist/bundle.css';
 const b = block('EditorHeader');
 
 export const EditorHeader: React.FC = memo(() => {
-  const history = useHistory();
+  const navigate = useNavigate();
   const { appId, groupId, templateId, parentGroupId, category } = useParams<{
     appId?: string;
     groupId?: string;
@@ -206,16 +206,16 @@ export const EditorHeader: React.FC = memo(() => {
   const dashboardTemplatesUrl = useMemo(() => `/dashboard/templates/${category}`, [category]);
 
   const handleGoBack = useCallback(() => {
-    history.push(type === GroupsType.TEMPLATE ? dashboardTemplatesUrl : dashboardGroupsUrl);
+    navigate(type === GroupsType.TEMPLATE ? dashboardTemplatesUrl : dashboardGroupsUrl);
   }, [dashboardGroupsUrl, dashboardTemplatesUrl, history, type]);
 
   const handleSelectGroup = useCallback(
     (newGroupId: string) => {
       if (type === GroupsType.TEMPLATE) {
-        history.push(`/templateEditor/template/${category}/${newGroupId}`);
+        navigate(`/templateEditor/template/${category}/${newGroupId}`);
         dispatch(templatesSlice.actions.select(newGroupId));
       } else {
-        history.push(
+        navigate(
           getEditorUrl({
             appId: appId!,
             type,

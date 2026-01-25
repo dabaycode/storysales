@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import block from 'bem-cn';
 import cn from 'classnames';
 import { useSelector } from 'react-redux';
-import { useHistory } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { RootState, useAppDispatch } from '@store';
 import { fetchUpdateApp, fetchRemoveApp } from '@features/appsManagerSlice/appsManagerSlice';
@@ -33,7 +33,7 @@ export const AppSettingsTab: React.FC = () => {
   };
 
   const dispatch = useAppDispatch();
-  const history = useHistory();
+  const navigate = useNavigate();
 
   const [isDeleteOpen, setDeleteOpen] = useState<boolean>(false);
   const [formData, setFormData] = useState<FormProps>(initialFormData);
@@ -112,7 +112,7 @@ export const AppSettingsTab: React.FC = () => {
         })
       ).then(() => {
         setDeleteOpen(false);
-        history.push(`/dashboard`);
+        navigate(`/dashboard`);
       });
     }
   };

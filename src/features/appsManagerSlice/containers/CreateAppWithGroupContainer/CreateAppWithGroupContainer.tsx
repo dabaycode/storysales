@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import block from 'bem-cn';
 import './CreateAppWithGroupContainer.scss';
 import { useTranslation } from 'react-i18next';
-import { useHistory } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 import { RootState, useAppDispatch } from '@store';
 import { useSelector } from 'react-redux';
 import { fetchCreateGroup } from '@features';
@@ -41,7 +41,7 @@ export const CreateAppWithGroupContainer: React.FC<Props> = (props) => {
 
   const isFirstUsing = useSelector((store: RootState) => store.appManager.isFirstUsing);
 
-  const history = useHistory();
+  const navigate = useNavigate();
   const { t } = useTranslation();
 
   useEffect(() => {
@@ -91,11 +91,11 @@ export const CreateAppWithGroupContainer: React.FC<Props> = (props) => {
             })
           ).then(() => {
             if (groupType === GroupsType.PREVIEW_WIDGET) {
-              history.push(`/dashboard/${appId}/popvideo`);
+              navigate(`/dashboard/${appId}/popvideo`);
             } else if (groupType === GroupsType.CAROUSEL) {
-              history.push(`/dashboard/${appId}/carousel`);
+              navigate(`/dashboard/${appId}/carousel`);
             } else if (groupType === GroupsType.PARENT_GROUP) {
-              history.push(`/dashboard/${appId}/highlights`);
+              navigate(`/dashboard/${appId}/highlights`);
             }
 
             setFormState(initFormState);
@@ -105,7 +105,7 @@ export const CreateAppWithGroupContainer: React.FC<Props> = (props) => {
             }
           });
         } else {
-          history.push(`/dashboard`);
+          navigate(`/dashboard`);
           setFormState(initFormState);
 
           if (setOpenModal) {

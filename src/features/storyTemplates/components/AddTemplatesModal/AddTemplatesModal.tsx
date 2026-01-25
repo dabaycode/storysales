@@ -10,7 +10,7 @@ import {
   StoryLayer,
   Templates
 } from '@features';
-import { useHistory } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 import { RootState } from '@store';
 import { useSelector } from 'react-redux';
 import { FreshButton, FreshModal, FreshModalTitle } from '@components/_fresh';
@@ -42,7 +42,7 @@ export const AddTemplatesModal: React.FC<AddTemplatesModalProps> = (props) => {
     onOpenAddModal,
     onClose
   } = props;
-  const history = useHistory();
+  const navigate = useNavigate();
   const { t } = useTranslation();
 
   const templateSettings = useSelector(
@@ -83,7 +83,7 @@ export const AddTemplatesModal: React.FC<AddTemplatesModalProps> = (props) => {
   }, [chosenStories.length, chosenGroup]);
 
   const handleAfterCreating = () => {
-    history.push(
+    navigate(
       `/editor/${props.appId}/${
         category === Templates.Category.STORIES ? 'group' : 'onboarding'
       }/${chosenGroup}`

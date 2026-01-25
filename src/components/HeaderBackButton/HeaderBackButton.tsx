@@ -1,5 +1,5 @@
 import React from 'react';
-import { useHistory } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 import block from 'bem-cn';
 import { Icon } from '@components';
 import './HeaderBackButton.scss';
@@ -11,13 +11,13 @@ interface HeaderBackButtonProps {
 }
 
 export const HeaderBackButton: React.FC<HeaderBackButtonProps> = ({ link }) => {
-  const history = useHistory();
+  const navigate = useNavigate();
 
   return (
     <button
       className={b()}
       onClick={() => {
-        link ? history.push(link) : history.goBack();
+        link ? navigate(link) : navigate(-1);
       }}
     >
       <Icon className={b('icon').toString()} name="back-fresh" variant="editor" />

@@ -1,6 +1,7 @@
 import React, { useEffect, useState, useCallback } from 'react';
 import block from 'bem-cn';
-import { Emoji, EmojiData } from 'emoji-mart';
+import { Emoji } from '@components';
+import data from '@emoji-mart/data';
 import { SettingsBox, EmojiWidget, WidgetThemes, WidgetThemesColor } from '@modules';
 import { useAppDispatch } from '@store';
 import {
@@ -56,8 +57,7 @@ export const EmojiReactionWidgetSettings: React.FunctionComponent<Props> = (prop
     }
   };
 
-  const handleAddEmoji = (emoji: EmojiData) => {
-    // @ts-ignore
+  const handleAddEmoji = (emoji: any) => {
     onChange({ ...params, emoji: [...params.emoji, { name: emoji.id, unicode: emoji.unified }] });
   };
 
@@ -91,12 +91,10 @@ export const EmojiReactionWidgetSettings: React.FunctionComponent<Props> = (prop
     dispatch(currentStoriesSlice.actions.setIsPickerOpen(isEmojiOpen || isEmojiChangeOpen));
   }, [isEmojiOpen, isEmojiChangeOpen, dispatch]);
 
-  const handleChangeEmoji = (i: number) => (newEmoji: EmojiData) => {
+  const handleChangeEmoji = (i: number) => (newEmoji: any) => {
     onChange({
       ...params,
-      // @ts-ignore
       emoji: params.emoji.map((emoji, index) =>
-        // @ts-ignore
         index === i ? { name: newEmoji.id, unicode: newEmoji.unified } : emoji
       )
     });
@@ -170,7 +168,7 @@ export const EmojiReactionWidgetSettings: React.FunctionComponent<Props> = (prop
               <div className={b('itemEmoji')}>
                 <span className={b('itemEmojiIconWrapper')}>
                   <FreshDrop
-                    control={<Emoji emoji={emoji.name} set="apple" size={18} />}
+                    control={<Emoji data={data} emoji={emoji.name} size={18} />}
                     handleOpen={handleDropChangeOpen}
                     isPreventClose
                   >

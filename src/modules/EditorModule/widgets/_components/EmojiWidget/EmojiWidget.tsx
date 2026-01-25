@@ -1,18 +1,19 @@
 import React, { memo, useCallback } from 'react';
 import cn from 'classnames';
 import './EmojiWidget.scss';
-import { EmojiData, Picker } from 'emoji-mart';
+import Picker from '@emoji-mart/react';
+import data from '@emoji-mart/data';
 
 const CLASS_NAME = 'EmojiWidget';
 
 type PropsType = {
   selectedEmoji?: string;
-  onChange: (emoji: EmojiData) => void;
+  onChange: (emoji: any) => void;
 };
 
 export const EmojiWidget = memo(({ selectedEmoji, onChange }: PropsType) => {
   const handleChange = useCallback(
-    (emoji) => {
+    (emoji: any) => {
       onChange(emoji);
     },
     [onChange]
@@ -21,12 +22,13 @@ export const EmojiWidget = memo(({ selectedEmoji, onChange }: PropsType) => {
     <div className={cn(CLASS_NAME)}>
       <div className={cn(`${CLASS_NAME}__emoji`)}>
         <Picker
-          emoji={selectedEmoji}
-          native
-          set="apple"
+          data={data}
+          emojiSize={18}
+          locale="en"
+          previewPosition="none"
+          skinTonePosition="none"
           theme="dark"
-          title="Pick your emoji…"
-          onSelect={handleChange}
+          onEmojiSelect={handleChange}
         />
       </div>
     </div>

@@ -19,7 +19,7 @@ export const SignInForm = reduxForm({
   const dispatch = useAppDispatch();
 
   const gLogin = () => {
-    fetch(`${process.env.REACT_APP_API_URL}/auth/google_login`, {
+    fetch(`${import.meta.env.VITE_API_URL}/auth/google_login`, {
       method: 'GET',
       credentials: 'same-origin'
     })
@@ -52,7 +52,7 @@ export const SignInForm = reduxForm({
   };
 
   const microsoftLogin = () => {
-    fetch(`${process.env.REACT_APP_API_URL}/auth/microsoft_login`, {
+    fetch(`${import.meta.env.VITE_API_URL}/auth/microsoft_login`, {
       method: 'GET',
       credentials: 'same-origin'
     })

@@ -1,5 +1,5 @@
 import React from 'react';
-import { Switch, Route } from 'react-router-dom';
+import { Routes, Route } from 'react-router-dom';
 import {
   SignInPage,
   SignUpPage,
@@ -14,16 +14,16 @@ import {
 } from './pages';
 
 export const AuthModule: React.FunctionComponent = () => (
-  <Switch>
-    <Route component={SignInPage} exact path="/" />
-    <Route component={SignUpPage} path="/signup" />
-    <Route component={ReturnToFigmaPage} exact path="/returnToFigma" />
-    <Route component={ResetPasswordPage} path="/auth/reset-password" />
-    <Route component={NewPasswordPage} path="/auth/new-password" />
-    <Route component={GoogleAuthRedirectPage} path="/auth/google_callback" />
-    <Route component={MicrosoftAuthRedirectPage} path="/auth/microsoft_callback" />
-    <Route component={ConfirmEmailRedirectPage} exact path="/confirm/:token" />
-    <Route component={JoinTheTeamRedirectPage} exact path="/team/:appId/join/:id" />
-    <Route component={ConfirmEmailPage} path="/confirm" />
-  </Switch>
+  <Routes>
+    <Route path="/" element={<SignInPage />} />
+    <Route path="/signup" element={<SignUpPage />} />
+    <Route path="/returnToFigma" element={<ReturnToFigmaPage />} />
+    <Route path="/auth/reset-password" element={<ResetPasswordPage />} />
+    <Route path="/auth/new-password" element={<NewPasswordPage />} />
+    <Route path="/auth/google_callback" element={<GoogleAuthRedirectPage />} />
+    <Route path="/auth/microsoft_callback" element={<MicrosoftAuthRedirectPage />} />
+    <Route path="/confirm/:token" element={<ConfirmEmailRedirectPage />} />
+    <Route path="/team/:appId/join/:id" element={<JoinTheTeamRedirectPage />} />
+    <Route path="/confirm" element={<ConfirmEmailPage />} />
+  </Routes>
 );

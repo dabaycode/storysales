@@ -1,5 +1,5 @@
 import React, { memo, useCallback, useMemo } from 'react';
-import classNames from 'classnames/bind';
+import classNames from 'classnames';
 import './CalendarTime.scss';
 import { CalendarTimeType } from '../../_types';
 import { getTimeOptions } from '../../_utils/getTimeOptions';
@@ -19,14 +19,14 @@ export const CalendarTime = memo(({ minutes, hours, onChange }: PropsType) => {
   const minutesOptions = useMemo(() => getTimeOptions(60), []);
 
   const handleChangeHours = useCallback(
-    (selected) => {
+    (selected: number) => {
       onChange({ minutes, hours: selected });
     },
     [minutes, onChange]
   );
 
   const handleChangeMinutes = useCallback(
-    (selected) => {
+    (selected: number) => {
       onChange({ hours, minutes: selected });
     },
     [hours, onChange]

@@ -7,7 +7,7 @@ import { AppleStock } from '@visx/mock-data/lib/mocks/appleStock';
 import { API } from '@services';
 import { AnalyticsAppsStat } from '@modules/DashboardModule/components';
 import { useSelector } from 'react-redux';
-import { useHistory } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 import { LineChart, MonthPicker } from '@components';
 import { useIsMobile } from '@hooks';
 import { MauCounter } from '../MauCounter';
@@ -21,7 +21,7 @@ interface UsageTabProps {
 
 export const UsageTab: React.FC<UsageTabProps> = ({ isActive }) => {
   const { t } = useTranslation();
-  const history = useHistory();
+  const navigate = useNavigate();
   const isMobile = useIsMobile();
 
   const user = useSelector((state: RootState) => state.user.user);
@@ -108,7 +108,7 @@ export const UsageTab: React.FC<UsageTabProps> = ({ isActive }) => {
           mau={activeUsers.reduce((acc, item) => acc + item.close, 0)}
           mauLimit={user.mauLimit}
           month={currentMonth}
-          onUpgradeClick={() => history.push('/account/billing')}
+          onUpgradeClick={() => navigate('/account/billing')}
         />
         <div className={b('chart')}>
           <div className={b('chartTitle')}>{t('dashboard.usage.monthlyActiveUsers')}</div>

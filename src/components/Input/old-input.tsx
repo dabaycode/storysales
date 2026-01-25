@@ -1,7 +1,6 @@
 import React, { useState, forwardRef, useCallback, useEffect } from 'react';
 import cn from 'classnames';
-import { Input as InputComponent } from 'reactstrap';
-import { InputType } from 'reactstrap/lib/Input';
+import { Input as InputComponent, InputProps } from 'reactstrap';
 import { Icon } from '@components';
 import './old-input.scss';
 
@@ -31,7 +30,7 @@ type PropsType = {
   required?: boolean;
   size?: string;
   text?: string;
-  type?: InputType;
+  type?: InputProps['type'];
   value?: any;
   inputProps?: object;
   [key: string]: any;
@@ -116,7 +115,7 @@ export const OldInput = forwardRef(
     );
 
     const handleChange = useCallback(
-      (event) => {
+      (event: React.ChangeEvent<HTMLInputElement>) => {
         onChange({ fieldName, value: event.target.value, event });
       },
       [fieldName, onChange]

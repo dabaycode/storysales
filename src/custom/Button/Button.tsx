@@ -32,7 +32,7 @@ export const Button = ({
   block
 }: PropsType) => {
   const handleClick = useCallback(
-    (event) => {
+    (event: React.MouseEvent<HTMLButtonElement>) => {
       if (onClick) {
         onClick({ event, name });
       }

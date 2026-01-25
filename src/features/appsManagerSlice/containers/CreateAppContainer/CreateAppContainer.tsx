@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import block from 'bem-cn';
 import './CreateAppContainer.scss';
 import { useTranslation } from 'react-i18next';
-import { useHistory } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 import { RootState, useAppDispatch } from '@store';
 import { useSelector } from 'react-redux';
 import { FormGroup, FormLabel } from '@components';
@@ -37,7 +37,7 @@ export const CreateAppContainer: React.FC<Props> = (props) => {
 
   const isFirstUsing = useSelector((store: RootState) => store.appManager.isFirstUsing);
 
-  const history = useHistory();
+  const navigate = useNavigate();
   const { t } = useTranslation();
 
   useEffect(() => {
@@ -65,9 +65,9 @@ export const CreateAppContainer: React.FC<Props> = (props) => {
         }
 
         if (appId) {
-          history.push(`/dashboard/${appId}/stories`);
+          navigate(`/dashboard/${appId}/stories`);
         } else {
-          history.push(`/dashboard`);
+          navigate(`/dashboard`);
         }
 
         setFormState(initFormState);

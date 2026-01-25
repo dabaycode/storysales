@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import block from 'bem-cn';
 import Skeleton from 'react-loading-skeleton';
 import { useSelector } from 'react-redux';
-import { useHistory, useLocation } from 'react-router-dom';
+import { useNavigate, useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { AppFeatures, CreateAppModal, useGetActionByAccess } from '@features';
 import { IconAddPlus, IconSelectArrowFresh, SearchSelect } from '@components';
@@ -13,7 +13,7 @@ import './ChooseAppContainer.scss';
 const b = block('ChooseAppContainer');
 
 export const ChooseAppContainer: React.FC = () => {
-  const history = useHistory();
+  const navigate = useNavigate();
   const location = useLocation();
 
   const state = useSelector((store: RootState) => store.appManager);
@@ -42,7 +42,7 @@ export const ChooseAppContainer: React.FC = () => {
   };
 
   const handleSelect = (value: string) => {
-    history.push(getNavigationPath(value));
+    navigate(getNavigationPath(value));
   };
 
   return (

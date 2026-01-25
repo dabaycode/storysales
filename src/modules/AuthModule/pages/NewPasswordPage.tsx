@@ -1,6 +1,6 @@
 import React from 'react';
 import { FormSubmitHandler } from 'redux-form';
-import { useHistory } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 import { NewPasswordForm } from '@forms';
 import { MessageTypes, informSlice } from '@features';
 import { useTranslation } from 'react-i18next';
@@ -10,13 +10,13 @@ import { useAppDispatch } from '../../../store';
 import { FooterLinks } from '../_components';
 
 export const NewPasswordPage: React.FC = () => {
-  const history = useHistory();
+  const navigate = useNavigate();
   const dispatch = useAppDispatch();
 
   const { t } = useTranslation();
 
   const handleSubmit: FormSubmitHandler = (data) => {
-    fetch(`${process.env.REACT_APP_API_URL}/auth/new-password`, {
+    fetch(`${import.meta.env.VITE_API_URL}/auth/new-password`, {
       method: 'post',
       body: JSON.stringify(data)
     })
@@ -24,7 +24,7 @@ export const NewPasswordPage: React.FC = () => {
       .then((response) => {
         if (!response.error) {
           Auth.updateStorage(response);
-          history.push('/dashboard');
+          navigate('/dashboard');
         } else {
           dispatch(
             informSlice.actions.addMessage({

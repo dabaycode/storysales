@@ -489,7 +489,7 @@ export const StoryDesignTools: React.FC = () => {
   };
 
   return (
-    <SettingsBox withToggle={process.env.NODE_ENV !== 'production'}>
+    <SettingsBox withToggle={import.meta.env.DEV}>
       <SettingsBox.Title>{t('editor.storySettings')}</SettingsBox.Title>
       <SettingsBox.Group isGap title={t('editor.storySize')}>
         <ControlGroup isLocked>
@@ -509,7 +509,7 @@ export const StoryDesignTools: React.FC = () => {
           />
         </ControlGroup>
       </SettingsBox.Group>
-      {process.env.NODE_ENV !== 'production' && (
+      {import.meta.env.DEV && (
         <SettingsBox.Group title={t('editor.layers')} onAction={handleAddLayer}>
           <SettingsOpenLayerSelect
             defaultId={selectedLayerGroup.defaultLayerId}

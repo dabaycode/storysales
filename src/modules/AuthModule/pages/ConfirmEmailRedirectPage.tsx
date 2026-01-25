@@ -1,20 +1,20 @@
 import React, { useEffect } from 'react';
-import { useHistory, useParams } from 'react-router-dom';
+import { useNavigate, useParams } from 'react-router-dom';
 import { useSelector } from 'react-redux';
 import { RootState } from '@store';
 import axios from 'axios';
 import { Auth } from '@utils';
 
 export const ConfirmEmailRedirectPage: React.FC = () => {
-  const history = useHistory();
+  const navigate = useNavigate();
   const { token } = useParams<{ token: string }>();
   const userState = useSelector((store: RootState) => store.user);
 
   useEffect(() => {
     if (Auth.isLoggedIn && userState.user.isEmailConfirmed) {
-      history.push('/dashboard');
+      navigate('/dashboard');
     } else if (token) {
-      fetch(`${process.env.REACT_APP_API_URL}/auth/confirm-email/${token}`, {
+      fetch(`${import.meta.env.VITE_API_URL}/auth/confirm-email/${token}`, {
         method: 'get'
       })
         .then((r) => r.json())
@@ -27,16 +27,16 @@ export const ConfirmEmailRedirectPage: React.FC = () => {
 
             axios.defaults.headers.common = { Authorization: `Bearer ${response.access_token}` };
 
-            history.push('/dashboard');
+            navigate('/dashboard');
           } else {
-            history.push('/');
+            navigate('/');
           }
         })
         .catch(() => {
-          history.push('/');
+          navigate('/');
         });
     } else {
-      history.push('/');
+      navigate('/');
     }
   }, [history, token]);
 

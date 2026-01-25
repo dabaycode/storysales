@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import block from 'bem-cn';
 import { useSelector } from 'react-redux';
-import { useHistory, useParams } from 'react-router-dom';
+import { useNavigate, useParams } from 'react-router-dom';
 import { DeleteGroupModal } from '@features/groups/components/DeleteGroupModal/DeleteGroupModal';
 import {
   AppCollaborationFeatures,
@@ -49,7 +49,7 @@ export const OnboardingSettingsTab: React.FC = () => {
   };
 
   const dispatch = useAppDispatch();
-  const history = useHistory();
+  const navigate = useNavigate();
 
   const [isDeleteOpen, setDeleteOpen] = useState<boolean>(false);
   const [formData, setFormData] = useState<FormProps>(initialFormData);
@@ -147,7 +147,7 @@ export const OnboardingSettingsTab: React.FC = () => {
         setDeleteOpen(false);
 
         if (app.current) {
-          history.push(`/dashboard/${app.current.id}/onboarding`);
+          navigate(`/dashboard/${app.current.id}/onboarding`);
         }
       });
     }
@@ -267,7 +267,7 @@ export const OnboardingSettingsTab: React.FC = () => {
 
       <DeleteGroupModal
         handleDeleteGroup={handleDeleteGroup}
-        image={`${process.env.REACT_APP_SITE_URL}/images/onboarding-active.webp`}
+        image={`${import.meta.env.VITE_SITE_URL}/images/onboarding-active.webp`}
         isOnboarding
         isOpen={isDeleteOpen}
         title={formData.name as string}

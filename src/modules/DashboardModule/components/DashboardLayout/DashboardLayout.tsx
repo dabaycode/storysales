@@ -82,7 +82,7 @@ export const DashboardLayout: React.FC<DashboardLayoutProps> = (props) => {
           text: t('notification.subscription.billingIssue'),
           action: {
             text: t('user.updatePaymentMethod'),
-            link: `${process.env.REACT_APP_STRIPE_BILLING_LINK}?prefilled_email=${userState.user.email}`,
+            link: `${import.meta.env.VITE_STRIPE_BILLING_LINK}?prefilled_email=${userState.user.email}`,
             isExternal: true
           }
         })

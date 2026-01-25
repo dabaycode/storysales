@@ -2,7 +2,7 @@ import React, { useEffect, useMemo, useState } from 'react';
 import block from 'bem-cn';
 import { fetchOnboardings, GroupsLine, groupsSlice, GroupsType, LocaleSelector } from '@features';
 import { useTranslation } from 'react-i18next';
-import { useHistory, useParams } from 'react-router-dom';
+import { useNavigate, useParams } from 'react-router-dom';
 import { useGroup } from '@features/groups/hooks';
 import { RootState, useAppDispatch } from '@store';
 import { useSelector } from 'react-redux';
@@ -20,7 +20,7 @@ export const AppOnboardingRoute: React.FC = () => {
   const groupsList = useSelector((store: RootState) => store.onboardings);
   const storiesGroup = useGroup(groupId, GroupsType.ONBOARDING);
   const dispatch = useAppDispatch();
-  const history = useHistory();
+  const navigate = useNavigate();
   const stories = useSelector((store: RootState) => store.stories);
   const appLocalizations = useSelector(
     (store: RootState) => store.appManager.current?.appLocalization.languages
@@ -93,7 +93,7 @@ export const AppOnboardingRoute: React.FC = () => {
 
   useEffect(() => {
     if (groupsList.onboardings.length > 0 && !groupId) {
-      history.push(dashboardRiderectLink);
+      navigate(dashboardRiderectLink);
     }
   }, [groupsList.onboardings, groupId]);
 
@@ -102,7 +102,7 @@ export const AppOnboardingRoute: React.FC = () => {
   };
 
   const handleGroupSelect = (id: string) => {
-    history.push(`/dashboard/${appId}/onboarding/${id}`);
+    navigate(`/dashboard/${appId}/onboarding/${id}`);
 
     dispatch(groupsSlice.actions.select(id));
   };

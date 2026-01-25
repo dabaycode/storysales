@@ -1,7 +1,7 @@
 import React, { useCallback } from 'react';
 import block from 'bem-cn';
 import { useTranslation } from 'react-i18next';
-import { useHistory } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 import { Message, MessageTypes } from '@features/inform/types';
 import { useAppDispatch } from '@store';
 import { productsSlice } from '@features/products/productsSlice';
@@ -35,7 +35,7 @@ export const InformMessage: React.FC<Props> = ({
 }) => {
   const { t } = useTranslation();
 
-  const history = useHistory();
+  const navigate = useNavigate();
   const dispatch = useAppDispatch();
 
   const renderTitle = useCallback(() => {
@@ -135,9 +135,9 @@ export const InformMessage: React.FC<Props> = ({
           text={action.text}
           onClick={() => {
             if (action.link === '/account/billing') {
-              history.push('/account/billing');
+              navigate('/account/billing');
             } else if (action.link === '/resendConfirmation') {
-              fetch(`${process.env.REACT_APP_API_URL}/auth/resend-confirm-email`, {
+              fetch(`${import.meta.env.VITE_API_URL}/auth/resend-confirm-email`, {
                 method: 'post',
                 body: JSON.stringify({ email: action.value })
               })
@@ -155,7 +155,7 @@ export const InformMessage: React.FC<Props> = ({
             } else if (action.isExternal) {
               window.open(action.link, '_blank');
             } else {
-              history?.push(action.link);
+              navigate(action.link);
             }
 
             closeMessage(id);

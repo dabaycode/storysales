@@ -24,7 +24,7 @@ export const MessagesContainer: React.FC = () => {
   );
 
   useEffect(() => {
-    let timeout: NodeJS.Timeout;
+    let timeout: ReturnType<typeof setTimeout>;
 
     if (storeMessages.length) {
       if (storeMessages.length > MAX_NOTIFICATION_COUNT) {

@@ -1,6 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useRef } from 'react';
-import { FormGroup } from 'reactstrap';
-import Label from 'reactstrap/lib/Label';
+import { FormGroup, Label } from 'reactstrap';
 import { Calendar, Input } from '@components';
 import { useVisible } from '@hooks';
 
@@ -103,8 +102,8 @@ export const Datepicker = ({
   }, [isVisible, setIsVisible]);
 
   const handleSelect = useCallback(
-    (date) => {
-      onChange(date);
+    (date: Date) => {
+      onChange({ date });
 
       if (type === 'single') {
         setIsVisible(false);
